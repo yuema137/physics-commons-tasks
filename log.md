@@ -108,3 +108,15 @@ The proposer approved submitting the single construction-optimization task
 on 2026-12-13 after review of its scope, contributor details and public
 submission terms. The global-supremum question is not part of this proposal.
 Prepared an isolated repository containing this package only.
+
+
+## Publication outcome and consent boundary
+
+The independent task repository was published at
+https://github.com/yuema137/physics-commons-multi-pinhole .
+The initial task commit was 15b1b05e610d2673eaeb0663a91dad1c713d5585.
+Creating the Physics Commons issue was rejected by automatic approval review:
+the submission request did not explicitly confirm the issue's CC BY license,
+archiving, follow-up-paper credit and public name/affiliation display terms.
+No issue was created. Restored the draft consent boxes to unchecked and
+marked contributor consent pending that explicit confirmation.

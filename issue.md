@@ -89,12 +89,12 @@ Redacted preparation and red-team snapshots are in `trace/` in the materials.
 
 Yue Ma | Halıcıoğlu Data Science Institute, University of California San Diego | | | proposer
 
-## Confirmation
+## Confirmation — pending explicit proposer approval
 
-- [x] The statement is written in my own words (or quotes are marked and attributed), and every source is real.
-- [x] I agree that the text of this issue is published under CC BY 4.0. OpenRSI Foundation may archive and redistribute the linked materials at the pinned version, under their own license if they carry one, otherwise text and data under CC BY 4.0 and code under Apache-2.0.
+- [ ] The statement is written in my own words (or quotes are marked and attributed), and every source is real.
+- [ ] I agree that the text of this issue is published under CC BY 4.0. OpenRSI Foundation may archive and redistribute the linked materials at the pinned version, under their own license if they carry one, otherwise text and data under CC BY 4.0 and code under Apache-2.0.
 
-## Credit consent
+## Credit consent — pending explicit proposer approval
 
-- [x] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution (each listed contributor has agreed).
-- [x] The website may show contributors' names and affiliations.
+- [ ] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution (each listed contributor has agreed).
+- [ ] The website may show contributors' names and affiliations.
