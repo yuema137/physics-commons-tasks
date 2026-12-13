@@ -1,5 +1,3 @@
-# [New problem] Multi-pinhole apertures with higher energy concentration under defocus
-
 ## Field
 
 Optics — scalar diffraction and aperture design.
@@ -72,9 +70,10 @@ examples, tests, Docker environment and replay outputs are included.
 
 ## Materials
 
-Task package: https://github.com/yuema137/physics-commons-tasks/tree/main/tasks/multi-pinhole-defocus
+[Complete task package, pinned to commit 4b2f0b7](https://github.com/yuema137/physics-commons-tasks/tree/4b2f0b722c892e419eeb10ebbcc94efcf2106836/tasks/multi-pinhole-defocus)
 
-The submitted issue links to a fixed commit containing this task package.
+Includes the task statement, checker, pinned Docker environment, examples,
+14-test validation record, literature note, and redacted trajectories.
 
 ## Tools used
 

@@ -6,8 +6,11 @@
   "created_at": "2026-12-13T19:41:30Z",
   "repository": "OpenRSI-Foundation/physics-commons",
   "materials_repository": "https://github.com/yuema137/physics-commons-tasks",
-  "materials_commit": "2a50520d740893f228badba07475ae5ce20ba3b3",
+  "materials_commit": "4b2f0b722c892e419eeb10ebbcc94efcf2106836",
   "labels": [],
-  "posted_body_sha256": "ecf9f269c535ce8e8d817a785492b1f328fd4cf6884734ed12e58b4b98990ded",
-  "collection_task_path": "tasks/multi-pinhole-defocus"
+  "posted_body_sha256": "53402899b660301fc1eaf2706d77f268fa5917b52c47f4e5f9a033519151e1fb",
+  "collection_task_path": "tasks/multi-pinhole-defocus",
+  "original_materials_commit": "2a50520d740893f228badba07475ae5ce20ba3b3",
+  "original_posted_body_sha256": "ecf9f269c535ce8e8d817a785492b1f328fd4cf6884734ed12e58b4b98990ded",
+  "materials_path": "tasks/multi-pinhole-defocus"
 }
