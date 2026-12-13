@@ -30,6 +30,6 @@
 拟署名：Yue Ma | Halıcıoğlu Data Science Institute, University of California San Diego | proposer。
 单位名称核对自 https://datascience.ucsd.edu/ 。
 
-发布到独立仓库 `yuema137/physics-commons-multi-pinhole`，内容只包括此任务包。
+发布到合集仓库 `yuema137/physics-commons-tasks`，每道题放在自己的目录中。
 英文 Issue 在 `issue.md`。文档采用 CC BY 4.0，代码采用 Apache-2.0。
 提议者已确认提交此题；许可、归档和署名展示条款已获明确确认。

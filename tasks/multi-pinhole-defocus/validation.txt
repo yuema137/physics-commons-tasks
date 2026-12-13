@@ -91,3 +91,10 @@ Command: docker build -t physics-commons-multi-pinhole:proposal .
 RESTRICTED OFFLINE REPLAY
 Command: docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges --user 65534:65534 --memory 512m --cpus 2 --pids-limit 64 physics-commons-multi-pinhole:proposal examples/central
 {"analytic_error_bound": 1.9666829216913025e-12, "energy_lower": 0.15644996810774037, "energy_upper": 0.15644996811169037, "holes": 1, "quadrature": {"angular": 64, "radial": 16}, "score": 62.5799, "valid": true}
+
+
+COLLECTION LAYOUT CHECK (2026-12-13)
+Scientific/runtime files compared byte-for-byte before and after relocation: 10.
+Command, from tasks/multi-pinhole-defocus/:
+  python3 -m unittest discover -s tests -p 'test_*.py' -v
+Observed: Ran 14 tests in 25.294s; OK.

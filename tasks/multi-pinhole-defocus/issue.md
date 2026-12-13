@@ -72,7 +72,7 @@ examples, tests, Docker environment and replay outputs are included.
 
 ## Materials
 
-Task repository: https://github.com/yuema137/physics-commons-multi-pinhole
+Task package: https://github.com/yuema137/physics-commons-tasks/tree/main/tasks/multi-pinhole-defocus
 
 The submitted issue links to a fixed commit containing this task package.
 

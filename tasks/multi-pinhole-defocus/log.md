@@ -139,3 +139,11 @@ The posted body was read back and matched the approved body exactly; the
 title and pinned materials commit 2a50520 were verified. The API returned an
 empty label list despite the CLI label request; the issue title identifies
 it as a new problem. The proposal is submitted for review, not yet accepted.
+
+
+## Collection repository organization
+
+At the proposer's request, the repository was renamed to
+physics-commons-tasks and this task moved to tasks/multi-pinhole-defocus/.
+Existing commit history is retained. The mathematical statement, checker,
+tests, examples and Docker definition are unchanged by this move.
