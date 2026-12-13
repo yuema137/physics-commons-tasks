@@ -1,0 +1,18 @@
+{
+  "id": "tesla-valve",
+  "title": "Passive fluidic-diode shape design under a forward pressure budget",
+  "status": "local-draft-for-review",
+  "iypt": {"year": 2018, "problem": 10},
+  "field": "fluid mechanics",
+  "submission": "design.json",
+  "checker": "verifier/check.py",
+  "objective": "maximize certified reverse-to-forward pressure-drop ratio",
+  "model": "fixed exact P2/P1 Galerkin model on a periodic two-dimensional channel",
+  "continuum_error_certificate": false,
+  "inertia_parameter": 10,
+  "forward_pressure_budget": 80,
+  "reference": {"kind": "analytic reciprocal straight channel", "forward_pressure_drop": 6, "diodicity": 1},
+  "published_record": null,
+  "levels": null,
+  "requires_global_optimality_proof": false
+}

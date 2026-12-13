@@ -1,0 +1,7 @@
+# Physical motivation and prior work
+
+- IYPT 2018 problem 10, Tesla Valve: https://iypt.org/problems/problems-for-the-31st-iypt-2018/ . The experiment asks about passive directional flow resistance. This task formulates a continuum steady shape-design question inspired by it.
+- Nguyen, Abouezzi & Ristroph (2021), *Early turbulence and pulsatile flows enhance diodicity of Tesla’s macrofluidic valve*, Nature Communications 12, 2884, https://doi.org/10.1038/s41467-021-23009-y . Demonstrates directional resistance and pulsatile applications. Its experimental transition and three-dimensional geometry are not validation of this two-dimensional primary-branch model.
+- Guo et al. (2020), *Design Applicable 3D Microfluidic Functional Units Using 2D Topology Optimization with Length Scale Constraints*, Micromachines 11(6), 613, https://doi.org/10.3390/mi11060613 . Establishes closely related geometry/topology optimization work and discusses finite-depth effects.
+
+The field already has substantial design research. The new question is the specified free-polygon periodic continuum design family with certified primary-branch pressure bounds, not the discovery of flow rectification. A definitive novelty check for that precise formulation remains part of human review. No experimental error model or empirical data is invented. The frame, pressure budget, and input representation are task-defined normalizations. Re is submitted and comparisons are made only at equal Re.

@@ -1,0 +1,4 @@
+{
+  "status": "interrupted",
+  "reason": "Duplicate host compiler stopped after completed offline Docker target-binding control; endpoint control moved to a single Linux run due slow host import loading."
+}

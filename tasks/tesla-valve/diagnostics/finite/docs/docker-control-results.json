@@ -1,0 +1,158 @@
+{
+  "straight": {
+    "valid": true,
+    "status": "certified",
+    "model": "periodic-p2p1-galerkin-v1",
+    "unknowns": 2256,
+    "forward_pressure_drop": {
+      "lower": "5.999999940395",
+      "upper": "6.000000059605",
+      "lower_exact": "100663295/16777216",
+      "upper_exact": "100663297/16777216"
+    },
+    "reverse_pressure_drop": {
+      "lower": "5.999999940395",
+      "upper": "6.000000059605",
+      "lower_exact": "100663295/16777216",
+      "upper_exact": "100663297/16777216"
+    },
+    "diodicity": {
+      "lower": "0.999999980131",
+      "upper": "1.000000019869",
+      "lower_exact": "100663295/100663297",
+      "upper_exact": "100663297/100663295"
+    },
+    "improves_reciprocal_channel": false,
+    "published_record_comparison": null,
+    "certificates": {
+      "forward": {
+        "radius": "1/67108864",
+        "contraction_bound": "213382768835438458438901/3249592603124123221610201088",
+        "positive_energy_pivots": 1984
+      },
+      "reverse": {
+        "radius": "1/67108864",
+        "contraction_bound": "2560589750267838550670719/38995111237489478659322413056",
+        "positive_energy_pivots": 1984
+      }
+    },
+    "elapsed_seconds": 103.901
+  },
+  "baffle": {
+    "valid": true,
+    "status": "certified",
+    "model": "periodic-p2p1-galerkin-v1",
+    "unknowns": 2013,
+    "forward_pressure_drop": {
+      "lower": "64.485706077090",
+      "upper": "64.485706196301",
+      "lower_exact": "70902783657107/1099511627776",
+      "upper_exact": "70902783788179/1099511627776"
+    },
+    "reverse_pressure_drop": {
+      "lower": "64.530736195847",
+      "upper": "64.530736315057",
+      "lower_exact": "283809179185119/4398046511104",
+      "upper_exact": "283809179709407/4398046511104"
+    },
+    "diodicity": {
+      "lower": "1.000698294276",
+      "upper": "1.000698297975",
+      "lower_exact": "40544168455017/40515876450388",
+      "upper_exact": "283809179709407/283611134628428"
+    },
+    "improves_reciprocal_channel": true,
+    "published_record_comparison": null,
+    "certificates": {
+      "forward": {
+        "radius": "1/67108864",
+        "contraction_bound": "663088240314125138936099/9748777809372369664830603264",
+        "positive_energy_pivots": 1758
+      },
+      "reverse": {
+        "radius": "1/67108864",
+        "contraction_bound": "5267525641227057845462507/77990222474978957318644826112",
+        "positive_energy_pivots": 1758
+      }
+    },
+    "elapsed_seconds": 105.653
+  },
+  "mirror": {
+    "valid": true,
+    "status": "certified",
+    "model": "periodic-p2p1-galerkin-v1",
+    "unknowns": 2013,
+    "forward_pressure_drop": {
+      "lower": "64.530736195847",
+      "upper": "64.530736315057",
+      "lower_exact": "283809179185119/4398046511104",
+      "upper_exact": "283809179709407/4398046511104"
+    },
+    "reverse_pressure_drop": {
+      "lower": "64.485706077091",
+      "upper": "64.485706196301",
+      "lower_exact": "283611134628429/4398046511104",
+      "upper_exact": "283611135152717/4398046511104"
+    },
+    "diodicity": {
+      "lower": "0.999302189304",
+      "upper": "0.999302192999",
+      "lower_exact": "283611134628429/283809179709407",
+      "upper_exact": "283611135152717/283809179185119"
+    },
+    "improves_reciprocal_channel": false,
+    "published_record_comparison": null,
+    "certificates": {
+      "forward": {
+        "radius": "1/67108864",
+        "contraction_bound": "82305057923177126847085/1218597226171546208103825408",
+        "positive_energy_pivots": 1758
+      },
+      "reverse": {
+        "radius": "1/67108864",
+        "contraction_bound": "5304709502026831102791539/77990222474978957318644826112",
+        "positive_energy_pivots": 1758
+      }
+    },
+    "elapsed_seconds": 96.455
+  },
+  "symmetric": {
+    "valid": true,
+    "status": "certified",
+    "model": "periodic-p2p1-galerkin-v1",
+    "unknowns": 1941,
+    "forward_pressure_drop": {
+      "lower": "77.916947898296",
+      "upper": "77.916948017506",
+      "lower_exact": "342682360859975/4398046511104",
+      "upper_exact": "342682361384263/4398046511104"
+    },
+    "reverse_pressure_drop": {
+      "lower": "77.916947898296",
+      "upper": "77.916948017506",
+      "lower_exact": "171341180429987/2199023255552",
+      "upper_exact": "171341180692131/2199023255552"
+    },
+    "diodicity": {
+      "lower": "0.999999998470",
+      "upper": "1.000000001530",
+      "lower_exact": "342682360859974/342682361384263",
+      "upper_exact": "342682361384262/342682360859975"
+    },
+    "improves_reciprocal_channel": false,
+    "published_record_comparison": null,
+    "certificates": {
+      "forward": {
+        "radius": "1/67108864",
+        "contraction_bound": "5263981143600445959023399/77990222474978957318644826112",
+        "positive_energy_pivots": 1694
+      },
+      "reverse": {
+        "radius": "1/67108864",
+        "contraction_bound": "2631989391883787902303937/38995111237489478659322413056",
+        "positive_energy_pivots": 1694
+      }
+    },
+    "elapsed_seconds": 109.986
+  }
+}

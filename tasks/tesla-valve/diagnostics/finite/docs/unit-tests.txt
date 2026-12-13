@@ -1,0 +1,14 @@
+test_centered_jacobian_matches_finite_difference (test_model.ModelTests.test_centered_jacobian_matches_finite_difference) ... ok
+test_closed_cross_section_rejected (test_model.ModelTests.test_closed_cross_section_rejected) ... ok
+test_disconnected_fluid_rejected (test_model.ModelTests.test_disconnected_fluid_rejected) ... ok
+test_element_integrals_and_skew_symmetry (test_model.ModelTests.test_element_integrals_and_skew_symmetry) ... ok
+test_indefinite_energy_matrix_rejected (test_model.ModelTests.test_indefinite_energy_matrix_rejected) ... ok
+test_nonlinearity_does_no_spurious_work (test_model.ModelTests.test_nonlinearity_does_no_spurious_work) ... ok
+test_straight_channel_is_exact_poiseuille (test_model.ModelTests.test_straight_channel_is_exact_poiseuille) ... ok
+test_straight_root_and_energy_certificates (test_model.ModelTests.test_straight_root_and_energy_certificates) ... ok
+test_wall_at_period_seam_rejected (test_model.ModelTests.test_wall_at_period_seam_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 17.958s
+
+OK

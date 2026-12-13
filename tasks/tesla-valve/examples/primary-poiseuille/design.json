@@ -1,0 +1,15 @@
+{
+  "schema": 2,
+  "obstacles": [],
+  "reynolds": "1/100",
+  "bounds": {
+    "forward": [
+      "6",
+      "6"
+    ],
+    "reverse": [
+      "6",
+      "6"
+    ]
+  }
+}

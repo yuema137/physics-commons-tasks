@@ -1,0 +1,70 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 309B 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/iypt-batch-lean:4.34.0-rc1
+#2 DONE 0.3s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 73B done
+#3 DONE 0.1s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [1/5] FROM docker.io/library/iypt-batch-lean:4.34.0-rc1@sha256:9e34ce468d47dff32b8d54e434f8c35dba2f07cbb804117f29fae06c86ba58d1
+#5 resolve docker.io/library/iypt-batch-lean:4.34.0-rc1@sha256:9e34ce468d47dff32b8d54e434f8c35dba2f07cbb804117f29fae06c86ba58d1
+#5 resolve docker.io/library/iypt-batch-lean:4.34.0-rc1@sha256:9e34ce468d47dff32b8d54e434f8c35dba2f07cbb804117f29fae06c86ba58d1 1.8s done
+#5 DONE 1.8s
+
+#4 [internal] load build context
+#4 transferring context: 76.08kB 0.0s done
+#4 DONE 0.0s
+
+#6 [2/5] WORKDIR /task
+#6 CACHED
+
+#7 [3/5] COPY . .
+#7 DONE 0.1s
+
+#8 [4/5] RUN python3 tools/preload_mathlib.py
+#8 24.38 Current branch: HEAD
+#8 24.38 Using cache from origin: (some leanprover-community/mathlib4)
+#8 24.38 Attempting to download 361 file(s) from leanprover-community/mathlib4 cache at https://lakecache.blob.core.windows.net/mathlib4-master
+#8 26.24 Downloaded: 1 file(s) [attempted 1/361 = 0%, 70 KB/s], Decompressed: 0Downloaded: 21 file(s) [attempted 21/361 = 5%, 5 KB/s], Decompressed: 1Downloaded: 57 file(s) [attempted 57/361 = 15%, 175 KB/s], Decompressed: 15Downloaded: 78 file(s) [attempted 78/361 = 21%, 292 KB/s], Decompressed: 15Downloaded: 97 file(s) [attempted 97/361 = 26%, 591 KB/s], Decompressed: 15Downloaded: 113 file(s) [attempted 113/361 = 31%, 454 KB/s], Decompressed: 15Downloaded: 178 file(s) [attempted 178/361 = 49%, 275 KB/s], Decompressed: 51Downloaded: 215 file(s) [attempted 215/361 = 59%, 170 KB/s], Decompressed: 51Downloaded: 262 file(s) [attempted 262/361 = 72%, 517 KB/s], Decompressed: 51Downloaded: 300 file(s) [attempted 300/361 = 83%, 1528 KB/s], Decompressed: 51Downloaded: 351 file(s) [attempted 351/361 = 97%, 176 KB/s], Decompressed: 51Downloaded: 357 file(s) [attempted 357/361 = 98%, 496 KB/s], Decompressed: 51Downloaded: 361 file(s) [attempted 361/361 = 100%, 274 KB/s], Decompressed: 164Downloaded: 361 file(s) [attempted 361/361 = 100%, 274 KB/s], Decompressed: 164
+#8 30.44 Decompressed 361 file(s)
+#8 30.44 Already decompressed 3366 file(s)
+#8 DONE 31.7s
+
+#9 [5/5] RUN python3 -m unittest discover -s tests -v
+#9 0.681 test_concave_polygon_is_exactly_triangulated (test_geometry.GeometryTests.test_concave_polygon_is_exactly_triangulated) ... ok
+#9 0.684 test_free_reynolds_and_overlapping_obstacles (test_geometry.GeometryTests.test_free_reynolds_and_overlapping_obstacles) ... ok
+#9 0.692 test_orientation_and_redundant_vertices (test_geometry.GeometryTests.test_orientation_and_redundant_vertices) ... ok
+#9 0.692 test_pressure_budget_checked (test_geometry.GeometryTests.test_pressure_budget_checked) ... ok
+#9 0.693 test_reversing_edge_rejected (test_geometry.GeometryTests.test_reversing_edge_rejected) ... ok
+#9 0.693 test_self_intersection_rejected (test_geometry.GeometryTests.test_self_intersection_rejected) ... ok
+#9 0.693 test_thin_rational_feature_not_disallowed (test_geometry.GeometryTests.test_thin_rational_feature_not_disallowed) ... ok
+#9 0.694 test_wall_and_periodic_seam_contacts_allowed (test_geometry.GeometryTests.test_wall_and_periodic_seam_contacts_allowed) ... ok
+#9 0.694 test_frozen_target (test_proof_contract.ProofContract.test_frozen_target) ... ok
+#9 0.694 test_source_accepts_plain_proof (test_proof_contract.ProofContract.test_source_accepts_plain_proof) ... ok
+#9 0.694 test_source_rejects_admissions_and_code (test_proof_contract.ProofContract.test_source_rejects_admissions_and_code) ... ok
+#9 0.695 
+#9 0.695 ----------------------------------------------------------------------
+#9 0.695 Ran 11 tests in 0.014s
+#9 0.695 
+#9 0.695 OK
+#9 DONE 1.5s
+
+#10 exporting to image
+#10 exporting layers
+#10 exporting layers 16.8s done
+#10 exporting manifest sha256:87fe4301fd11722b16929f426b1500813ae461a5dba2d28cad39aeab9eb1bf95 0.0s done
+#10 exporting config sha256:b2c928636af063e271dd8df1fff8f71c1bcee6d32011c8bfad30da87689f07d9 0.0s done
+#10 exporting attestation manifest sha256:a1024c1c6d823abdf537fd71977991b0c3d3e63257fe493f53d2da3858cf2f5d 0.0s done
+#10 exporting manifest list sha256:c13d0dc687e2a1905ebacadde3a2467c7b83a12bb2c608d2369bfc3b0c185e1d 0.0s done
+#10 naming to docker.io/library/iypt-tesla-continuum:latest done
+#10 unpacking to docker.io/library/iypt-tesla-continuum:latest
+#10 unpacking to docker.io/library/iypt-tesla-continuum:latest 3.9s done
+#10 DONE 20.8s

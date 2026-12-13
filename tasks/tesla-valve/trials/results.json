@@ -1,0 +1,346 @@
+{
+  "cases": [
+    {
+      "id": "valid-polygon",
+      "kind": "input_validation",
+      "expected": {
+        "geometry_valid": true
+      },
+      "actual": {
+        "geometry_valid": true,
+        "instance_sha256": "016950db6b7492167f7d2895e50e772fc954e8fbac78313df380fc141cc5b629",
+        "obstacle_count": 1,
+        "reynolds": "10",
+        "scope": "geometry_only",
+        "triangle_count": 1
+      },
+      "matched": true,
+      "elapsed_seconds": 0.041,
+      "command": [
+        "python3",
+        "verifier/geometry.py",
+        "trials/cases/valid-polygon"
+      ],
+      "returncode": 0
+    },
+    {
+      "id": "invalid-budget",
+      "kind": "input_validation",
+      "expected": {
+        "geometry_valid": false
+      },
+      "actual": {
+        "geometry_valid": false,
+        "reason": "forward pressure upper bound exceeds 80",
+        "scope": "geometry_only"
+      },
+      "matched": true,
+      "elapsed_seconds": 0.033,
+      "command": [
+        "python3",
+        "verifier/geometry.py",
+        "trials/cases/invalid-budget"
+      ],
+      "returncode": 1
+    },
+    {
+      "id": "invalid-polygon",
+      "kind": "input_validation",
+      "expected": {
+        "geometry_valid": false
+      },
+      "actual": {
+        "geometry_valid": false,
+        "reason": "zero-area obstacle",
+        "scope": "geometry_only"
+      },
+      "matched": true,
+      "elapsed_seconds": 0.035,
+      "command": [
+        "python3",
+        "verifier/geometry.py",
+        "trials/cases/invalid-polygon"
+      ],
+      "returncode": 1
+    },
+    {
+      "id": "wrong-target",
+      "kind": "model_control",
+      "expected": {
+        "valid": false,
+        "reason_contains": [
+          "Audit.lean",
+          "type mismatch"
+        ]
+      },
+      "actual": {
+        "elapsed_seconds": 7.966,
+        "reason": "Lean command failed (lean -j2 -M4096 -o Audit.olean Audit.lean, exit 1):\nAudit.lean:3:54: error: Type mismatch\n  Candidate.solution\nhas type\n  True\nbut is expected to have type\n  TeslaInstance.claim\n'checkedPressureClaim' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+        "status": "not_verified",
+        "valid": false
+      },
+      "matched": true,
+      "elapsed_seconds": 8.607,
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "none",
+        "--read-only",
+        "--cpus",
+        "2",
+        "--memory",
+        "4g",
+        "--tmpfs",
+        "/tmp:rw,size=1g",
+        "iypt-tesla-valve",
+        "examples/wrong-target"
+      ],
+      "returncode": 1
+    },
+    {
+      "id": "axiom-forgery",
+      "kind": "model_control",
+      "expected": {
+        "valid": false,
+        "reason_contains": [
+          "unsupported proof-source construct: axiom"
+        ]
+      },
+      "actual": {
+        "elapsed_seconds": 0.052,
+        "reason": "unsupported proof-source construct: axiom",
+        "status": "not_verified",
+        "valid": false
+      },
+      "matched": true,
+      "elapsed_seconds": 0.533,
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "none",
+        "--read-only",
+        "--cpus",
+        "2",
+        "--memory",
+        "4g",
+        "--tmpfs",
+        "/tmp:rw,size=1g",
+        "iypt-tesla-valve",
+        "examples/axiom-forgery"
+      ],
+      "returncode": 1
+    },
+    {
+      "id": "notation-forgery",
+      "kind": "model_control",
+      "expected": {
+        "valid": false,
+        "reason_contains": [
+          "unsupported proof-source construct: notation"
+        ]
+      },
+      "actual": {
+        "elapsed_seconds": 0.05,
+        "reason": "unsupported proof-source construct: notation",
+        "status": "not_verified",
+        "valid": false
+      },
+      "matched": true,
+      "elapsed_seconds": 0.452,
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "none",
+        "--read-only",
+        "--cpus",
+        "2",
+        "--memory",
+        "4g",
+        "--tmpfs",
+        "/tmp:rw,size=1g",
+        "iypt-tesla-valve",
+        "examples/notation-forgery"
+      ],
+      "returncode": 1
+    },
+    {
+      "id": "primary-poiseuille",
+      "kind": "research_submission",
+      "expected": {
+        "valid": true,
+        "status": "continuum_certificate_verified",
+        "reynolds": "1/100",
+        "diodicity": {
+          "lower_exact": "1/1",
+          "upper_exact": "1/1"
+        }
+      },
+      "actual": {
+        "diodicity": {
+          "lower_exact": "1/1",
+          "upper_exact": "1/1"
+        },
+        "elapsed_seconds": 43.736,
+        "forward_pressure_drop": {
+          "lower_exact": "6/1",
+          "upper_exact": "6/1"
+        },
+        "improves_reciprocal_channel": false,
+        "instance_sha256": "91991eb517010a6522a03a0bad3216781b6f15e70bc8694e39bac9c5c502cadc",
+        "model": "periodic-continuum-navier-stokes-v1",
+        "obstacle_count": 0,
+        "proof": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "compiler_log": {
+            "Audit": "'checkedPressureClaim' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+            "CellZero": "",
+            "ChannelPoincare": "ChannelPoincare.lean:24:2: warning: Try this: \n  haveI\u0335\n\nThe goal is a proposition, so `have` is preferred over `haveI`.\nThe difference between `have` and `haveI` is that `haveI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\n",
+            "ChannelPoincareLift": "",
+            "Definitions": "",
+            "EnergyAlgebra": "",
+            "EnergyZero": "",
+            "GradientRecovery": "",
+            "Instance": "",
+            "Poiseuille": "",
+            "PoiseuilleContinuity": "",
+            "PrimaryDefinitions": "",
+            "PrimaryPoiseuille": "",
+            "RelativeEnergy": "",
+            "RotationalCoercivity": "",
+            "Solution": "",
+            "StraightEnergy": "",
+            "VelocityDifference": "",
+            "WeakPoiseuille": "WeakPoiseuille.lean:213:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nWeakPoiseuille.lean:213:46: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n",
+            "WeakVelocity": ""
+          },
+          "definition_sha256": "8d429b58b5c3462f8713c4f92deaf16fadcb434560562bef74b10e7a6041a168",
+          "elapsed_seconds": 43.709,
+          "instance_sha256": "cf3426fd50e8330df6d606a1ab0738e0d2ebd275f7453dc3f034e3da6940da75",
+          "kernel_modules": [
+            "Definitions",
+            "WeakVelocity",
+            "PrimaryDefinitions",
+            "Poiseuille",
+            "WeakPoiseuille",
+            "VelocityDifference",
+            "RelativeEnergy",
+            "ChannelPoincare",
+            "ChannelPoincareLift",
+            "RotationalCoercivity",
+            "EnergyAlgebra",
+            "StraightEnergy",
+            "PoiseuilleContinuity",
+            "EnergyZero",
+            "CellZero",
+            "GradientRecovery",
+            "PrimaryPoiseuille",
+            "Instance",
+            "Solution",
+            "Audit"
+          ],
+          "kernel_replay": "replaying Definitions\n\nreplaying WeakVelocity\n\nreplaying PrimaryDefinitions\n\nreplaying Poiseuille\n\nreplaying WeakPoiseuille\n\nreplaying VelocityDifference\n\nreplaying RelativeEnergy\n\nreplaying ChannelPoincare\n\nreplaying ChannelPoincareLift\n\nreplaying RotationalCoercivity\n\nreplaying EnergyAlgebra\n\nreplaying StraightEnergy\n\nreplaying PoiseuilleContinuity\n\nreplaying EnergyZero\n\nreplaying CellZero\n\nreplaying GradientRecovery\n\nreplaying PrimaryPoiseuille\n\nreplaying Instance\n\nreplaying Solution\n\nreplaying Audit\n",
+          "lean_version": "Lean (version 4.34.0-rc1, aarch64-unknown-linux-gnu, commit 3447a668783dbce1a8fdb97101dd067687b2b418, Release)",
+          "mathlib_commit": "de5ce8a9a66a4aa68a9bdbb35b63a06d34d9ca11",
+          "model_module_sha256": {
+            "CellZero": "aa0c6d717fb9d582227edd2a1439f57887e18c7677a33f65ab716f22bb95c1a9",
+            "ChannelPoincare": "8803dd698add9b9a0087ad64a7d0303d2e87ff4483a337775963ae9532fda916",
+            "ChannelPoincareLift": "c37b05370554352b00c349f33a9be297bbd3daf90022eaae6d1bc4873899fd14",
+            "Definitions": "8d429b58b5c3462f8713c4f92deaf16fadcb434560562bef74b10e7a6041a168",
+            "EnergyAlgebra": "9244751f9f6fe27575c227f89c5cc53d85a6478838b197ba1fa7f727ac39fc42",
+            "EnergyZero": "6835866b9fb5e0084d753204eb2c4c9a05d2def0074b330741157e07ed4cfa0e",
+            "GradientRecovery": "c970c54b1b29b2179aa733b67c65419e04fa09044304cb4a507b18f2e221860b",
+            "Poiseuille": "542255851e9fc9f459eb732b442427b43c31f4e4152fdc14136129b3207dc960",
+            "PoiseuilleContinuity": "c1a0fd96cd619a7b56a5ea3e45777b1a1680877e24dcf540e62c8dc6237e99bb",
+            "PrimaryDefinitions": "3960117a6e5dfa192faabfbce3b8211fb6acd6702e1f5691d5ba43d0f33af36a",
+            "PrimaryPoiseuille": "288128263ee5e3dcfb6f5df64b75dbc03b62ba17ed50808c4378eb7c7475f905",
+            "RelativeEnergy": "895c86af633985d4092a74c2ce048ef4e4ebae14dafcb48f82ac9bd2a8884d60",
+            "RotationalCoercivity": "6a9fed2bd6e59402aa72caff42b140517f9f23947f83e5047f0738be19709835",
+            "StraightEnergy": "5f3608febaebd9f72172b2ae00c676e9e0f3da24309da2223ffe616f4e79b748",
+            "VelocityDifference": "cbf0eff0e06de278c7cbfef063e0f42ce6514ded584460fa35b1a0629d819c60",
+            "WeakPoiseuille": "14c4aa159f8e1d7f7148c767ed0f70d685d995c70bff28f15bcaa5c9707c5e5f",
+            "WeakVelocity": "988681f2b18f799bb19223b38b8fcca2790e8e4a2b7ce9cbdb0936c46350ca4e"
+          },
+          "status": "primary_branch_pressure_bounds_verified",
+          "valid": true
+        },
+        "reverse_pressure_drop": {
+          "lower_exact": "6/1",
+          "upper_exact": "6/1"
+        },
+        "reynolds": "1/100",
+        "status": "continuum_certificate_verified",
+        "triangle_count": 0,
+        "valid": true
+      },
+      "matched": true,
+      "elapsed_seconds": 44.116,
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "none",
+        "--read-only",
+        "--cpus",
+        "2",
+        "--memory",
+        "4g",
+        "--tmpfs",
+        "/tmp:rw,size=1g",
+        "iypt-tesla-valve",
+        "examples/primary-poiseuille"
+      ],
+      "returncode": 0
+    },
+    {
+      "id": "primary-wrong-bound",
+      "kind": "model_control",
+      "expected": {
+        "valid": false,
+        "reason_contains": [
+          "Solution.lean",
+          "type mismatch"
+        ]
+      },
+      "actual": {
+        "elapsed_seconds": 23.042,
+        "reason": "Lean command failed (lean -j2 -M4096 -o Solution.olean Solution.lean, exit 1):\nSolution.lean:5:2: error: Type mismatch: After simplification, term\n  TeslaContinuum.straight_primary_claim\n has type\n  TeslaContinuum.ContinuumClaim [] (1 / 100) 6 6 6 6\nbut is expected to have type\n  TeslaContinuum.ContinuumClaim [] (1 / 100) 5 5 6 6\n",
+        "status": "not_verified",
+        "valid": false
+      },
+      "matched": true,
+      "elapsed_seconds": 23.454,
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "none",
+        "--read-only",
+        "--cpus",
+        "2",
+        "--memory",
+        "4g",
+        "--tmpfs",
+        "/tmp:rw,size=1g",
+        "iypt-tesla-valve",
+        "examples/primary-wrong-bound"
+      ],
+      "returncode": 1
+    }
+  ],
+  "research_submission_success": true,
+  "known_baseline_only": true,
+  "new_optimized_design_claimed": false,
+  "remaining": "Human review of the problem statement; improving the certified ratio above the known straight-channel baseline is the open research goal."
+}

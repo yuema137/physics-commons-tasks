@@ -1,0 +1,11 @@
+{
+  "command": [
+    "python3",
+    "verifier/geometry.py",
+    "<tiny-feature-case>"
+  ],
+  "input_bytes": 5137,
+  "returncode": 0,
+  "stdout": "{\"geometry_valid\": true, \"instance_sha256\": \"7d04d09cf60dad40ce368bd97651afa9fde5e45a08fecf7ebfaebc05d4d2be02\", \"obstacle_count\": 1, \"reynolds\": \"1/100\", \"scope\": \"geometry_only\", \"triangle_count\": 1}\n",
+  "stderr": ""
+}

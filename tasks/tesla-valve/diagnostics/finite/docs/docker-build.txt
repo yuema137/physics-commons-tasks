@@ -1,0 +1,94 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 409B 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/python:3.12.10-slim-bookworm
+#2 DONE 1.4s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.1s
+
+#4 [internal] load build context
+#4 transferring context: 66.61kB 0.0s done
+#4 DONE 0.1s
+
+#5 [1/7] FROM docker.io/library/python:3.12.10-slim-bookworm@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db
+#5 resolve docker.io/library/python:3.12.10-slim-bookworm@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db 0.1s done
+#5 DONE 0.3s
+
+#5 [1/7] FROM docker.io/library/python:3.12.10-slim-bookworm@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db
+#5 sha256:f014999234874a882373b5dc2c250dd13701d41edebe33e529e193d061249cf4 249B / 249B 0.1s done
+#5 sha256:dc110bfd751c04e6d5d19ad27913af2e11084e2a11823c3e109058abecba404e 1.05MB / 13.58MB 0.3s
+#5 sha256:8a45c7e905d6f25747fdf1b9286ccaf78e53af421e86800be363fac2c5e17386 0B / 3.33MB 0.2s
+#5 sha256:b16f1b16678093d11ecfece1004207a40f9bc1b7d9d1d16a070c1db552038818 0B / 28.07MB 0.2s
+#5 sha256:dc110bfd751c04e6d5d19ad27913af2e11084e2a11823c3e109058abecba404e 11.53MB / 13.58MB 0.5s
+#5 sha256:dc110bfd751c04e6d5d19ad27913af2e11084e2a11823c3e109058abecba404e 13.58MB / 13.58MB 0.6s done
+#5 sha256:8a45c7e905d6f25747fdf1b9286ccaf78e53af421e86800be363fac2c5e17386 3.33MB / 3.33MB 0.6s done
+#5 sha256:b16f1b16678093d11ecfece1004207a40f9bc1b7d9d1d16a070c1db552038818 15.73MB / 28.07MB 0.8s
+#5 sha256:b16f1b16678093d11ecfece1004207a40f9bc1b7d9d1d16a070c1db552038818 28.07MB / 28.07MB 0.9s
+#5 sha256:b16f1b16678093d11ecfece1004207a40f9bc1b7d9d1d16a070c1db552038818 28.07MB / 28.07MB 1.0s done
+#5 extracting sha256:b16f1b16678093d11ecfece1004207a40f9bc1b7d9d1d16a070c1db552038818
+#5 extracting sha256:b16f1b16678093d11ecfece1004207a40f9bc1b7d9d1d16a070c1db552038818 2.2s done
+#5 DONE 3.4s
+
+#5 [1/7] FROM docker.io/library/python:3.12.10-slim-bookworm@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db
+#5 extracting sha256:8a45c7e905d6f25747fdf1b9286ccaf78e53af421e86800be363fac2c5e17386
+#5 extracting sha256:8a45c7e905d6f25747fdf1b9286ccaf78e53af421e86800be363fac2c5e17386 0.2s done
+#5 DONE 3.7s
+
+#5 [1/7] FROM docker.io/library/python:3.12.10-slim-bookworm@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db
+#5 extracting sha256:dc110bfd751c04e6d5d19ad27913af2e11084e2a11823c3e109058abecba404e
+#5 extracting sha256:dc110bfd751c04e6d5d19ad27913af2e11084e2a11823c3e109058abecba404e 1.0s done
+#5 DONE 4.6s
+
+#5 [1/7] FROM docker.io/library/python:3.12.10-slim-bookworm@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db
+#5 extracting sha256:f014999234874a882373b5dc2c250dd13701d41edebe33e529e193d061249cf4 0.1s done
+#5 DONE 4.7s
+
+#6 [2/7] WORKDIR /task
+#6 DONE 0.7s
+
+#7 [3/7] COPY requirements.txt .
+#7 DONE 0.0s
+
+#8 [4/7] RUN pip install --no-cache-dir -r requirements.txt
+#8 1.473 Collecting numpy==2.2.6 (from -r requirements.txt (line 1))
+#8 1.634   Downloading numpy-2.2.6-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (63 kB)
+#8 1.785 Collecting scipy==1.15.3 (from -r requirements.txt (line 2))
+#8 1.804   Downloading scipy-1.15.3-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (61 kB)
+#8 1.872 Downloading numpy-2.2.6-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (14.0 MB)
+#8 4.914    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 14.0/14.0 MB 4.8 MB/s eta 0:00:00
+#8 4.938 Downloading scipy-1.15.3-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (35.2 MB)
+#8 8.251    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.2/35.2 MB 10.7 MB/s eta 0:00:00
+#8 8.336 Installing collected packages: numpy, scipy
+#8 12.65 Successfully installed numpy-2.2.6 scipy-1.15.3
+#8 12.65 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#8 12.76 
+#8 12.76 [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+#8 12.76 [notice] To update, run: pip install --upgrade pip
+#8 DONE 13.6s
+
+#9 [5/7] COPY verifier verifier
+#9 DONE 0.1s
+
+#10 [6/7] COPY examples examples
+#10 DONE 0.1s
+
+#11 [7/7] COPY task.md README.md ./
+#11 DONE 0.1s
+
+#12 exporting to image
+#12 exporting layers
+#12 exporting layers 5.0s done
+#12 exporting manifest sha256:447caeeaceb722844b4481a0999624a57dbddee17d683016cdf918be9557f003 0.0s done
+#12 exporting config sha256:809860f600bf1a8b5eff203a4be650f7973fedaf84a8bcb28329d7a9a4ea5cfa 0.0s done
+#12 exporting attestation manifest sha256:14cce10520d1b9e32e3c9f6687cdf139f89d16e88fe4ad506f014beb1600331d 0.0s done
+#12 exporting manifest list sha256:458e5082ca9c0e294ee2537207c5d3f45e2197535dcefbd825fdc28ac2627bda
+#12 exporting manifest list sha256:458e5082ca9c0e294ee2537207c5d3f45e2197535dcefbd825fdc28ac2627bda 0.0s done
+#12 naming to docker.io/library/iypt-tesla-valve:latest done
+#12 unpacking to docker.io/library/iypt-tesla-valve:latest
+#12 unpacking to docker.io/library/iypt-tesla-valve:latest 4.5s done
+#12 DONE 9.7s

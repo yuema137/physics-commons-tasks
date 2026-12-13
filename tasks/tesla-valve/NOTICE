@@ -1,0 +1,11 @@
+Physics Commons proposal: passive fluidic-diode shape design on its primary steady branch.
+
+Proposer: Yue Ma, Halıcıoğlu Data Science Institute, University of California San Diego.
+
+Original proposal text, notes and recorded data: CC BY 4.0.
+Original verifier, proof and validation code: Apache License 2.0.
+See LICENSES/. Mathlib and cited works retain their existing licenses and author credits.
+
+The physical theme is credited to IYPT 2018 problem10 and the related works listed in docs/literature.md. The present precise continuum design question and its verification package are newly prepared.
+
+Preparation used OpenAI Codex with delegated implementation and independent AI review, Lean4/Mathlib, Python and Docker. NumPy/SciPy were used for the archived finite-model diagnostic. The submitted reference is a known straight-channel solution, not a new optimized design.

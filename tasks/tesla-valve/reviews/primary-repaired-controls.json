@@ -1,0 +1,25 @@
+{
+  "geometry-tamper": {
+    "command": [
+      "python3",
+      "/task/verifier/check.py",
+      "<case-root>/geometry-tamper"
+    ],
+    "elapsed_seconds": 31.549,
+    "returncode": 1,
+    "stderr": "",
+    "stdout": "{\"elapsed_seconds\": 31.454, \"reason\": \"Lean command failed (lean -j2 -M4096 -o Solution.olean Solution.lean, exit 1):\\nSolution.lean:5:2: error: Type mismatch: After simplification, term\\n  TeslaContinuum.straight_primary_claim\\n has type\\n  TeslaContinuum.ContinuumClaim [] (1 / 100) 6 6 6 6\\nbut is expected to have type\\n  TeslaContinuum.ContinuumClaim [((1, 0), (2, 0), 1, 1)] (1 / 100) 6 6 6 6\\n\", \"status\": \"not_verified\", \"valid\": false}\n"
+  },
+  "tiny-feature": {
+    "command": [
+      "python3",
+      "/task/verifier/geometry.py",
+      "<case-root>/tiny-feature"
+    ],
+    "elapsed_seconds": 0.087,
+    "input_bytes": 5137,
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "{\"geometry_valid\": true, \"instance_sha256\": \"7d04d09cf60dad40ce368bd97651afa9fde5e45a08fecf7ebfaebc05d4d2be02\", \"obstacle_count\": 1, \"reynolds\": \"1/100\", \"scope\": \"geometry_only\", \"triangle_count\": 1}\n"
+  }
+}

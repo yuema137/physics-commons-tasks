@@ -1,0 +1,16 @@
+test_concave_polygon_is_exactly_triangulated (test_geometry.GeometryTests) ... ok
+test_free_reynolds_and_overlapping_obstacles (test_geometry.GeometryTests) ... ok
+test_orientation_and_redundant_vertices (test_geometry.GeometryTests) ... ok
+test_pressure_budget_checked (test_geometry.GeometryTests) ... ok
+test_reversing_edge_rejected (test_geometry.GeometryTests) ... ok
+test_self_intersection_rejected (test_geometry.GeometryTests) ... ok
+test_thin_rational_feature_not_disallowed (test_geometry.GeometryTests) ... ok
+test_wall_and_periodic_seam_contacts_allowed (test_geometry.GeometryTests) ... ok
+test_frozen_target (test_proof_contract.ProofContract) ... ok
+test_source_accepts_plain_proof (test_proof_contract.ProofContract) ... ok
+test_source_rejects_admissions_and_code (test_proof_contract.ProofContract) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.017s
+
+OK

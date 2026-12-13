@@ -1,0 +1,22 @@
+{
+  "platform": "iypt-tesla-primary-support; Python 3.12; offline; read-only; 2 CPUs; 4 GiB",
+  "driver": "primary_controls.py",
+  "geometry_tamper": {
+    "input": "nonempty triangle [(1,0),(1,1),(2,0)], Re=1/100, pressure bounds 6/6, unchanged empty-channel proof",
+    "returncode": 1,
+    "elapsed_seconds": 25.286,
+    "actual_status": "not_verified",
+    "reason": "Lean command failed (lean -j2 -M4096 -o Instance.olean Instance.lean, exit 1): Instance.lean:3:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', which is 'noncomputable'",
+    "expected_stage": "Solution.lean must reject the empty-channel proof against a nonempty geometry",
+    "finding": "High: nonempty generated geometries fail before candidate proof checking"
+  },
+  "tiny_feature": {
+    "input": "triangle [(0,0),(1/10^5000,0),(0,1)]",
+    "input_bytes": 5137,
+    "returncode": 1,
+    "elapsed_seconds": 0.076,
+    "actual": {"geometry_valid": false, "reason": "invalid rational number", "scope": "geometry_only"},
+    "host_python39_control": "same input admitted; geometry_valid true",
+    "finding": "Low: Python 3.12 default integer-string limit silently narrows advertised rational input precision"
+  }
+}

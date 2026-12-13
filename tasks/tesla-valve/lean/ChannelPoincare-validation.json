@@ -1,0 +1,22 @@
+{
+  "theorem": "TeslaContinuum.interval_poincare_sq",
+  "statement": "integral_0^2 f^2 <= 4 * integral_0^2 (deriv f)^2",
+  "assumptions": [
+    "ContinuousOn f [0,2]",
+    "DifferentiableOn real f (0,2)",
+    "f(0)=0",
+    "interval-integrable squared derivative"
+  ],
+  "source_sha256": "8803dd698add9b9a0087ad64a7d0303d2e87ff4483a337775963ae9532fda916",
+  "lean_version": "4.34.0-rc1",
+  "mathlib_commit": "de5ce8a9a66a4aa68a9bdbb35b63a06d34d9ca11",
+  "compiler_exit_code": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "kernel_replay": "replaying ChannelPoincare\n",
+  "kernel_replay_exit_code": 0,
+  "scope": "one-dimensional analytic lemma; two-dimensional channel lift is a separate module"
+}

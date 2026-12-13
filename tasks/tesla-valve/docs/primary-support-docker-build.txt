@@ -1,0 +1,27 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from tesla-primary-support.Dockerfile
+#1 transferring dockerfile: 399B 0.1s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/iypt-tesla-continuum:latest
+#2 DONE 0.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B 0.0s done
+#3 DONE 0.1s
+
+#4 [1/4] FROM docker.io/library/iypt-tesla-continuum:latest@sha256:c13d0dc687e2a1905ebacadde3a2467c7b83a12bb2c608d2369bfc3b0c185e1d
+#4 resolve docker.io/library/iypt-tesla-continuum:latest@sha256:c13d0dc687e2a1905ebacadde3a2467c7b83a12bb2c608d2369bfc3b0c185e1d 0.0s done
+#4 DONE 0.0s
+
+#5 [2/4] WORKDIR /opt/mathlib
+#5 DONE 0.0s
+
+#6 [3/4] RUN lake exe cache get Mathlib/MeasureTheory/Integral/Prod.lean Mathlib/MeasureTheory/Integral/IntervalIntegral/IntegrationByParts.lean Mathlib/MeasureTheory/Integral/IntervalIntegral/DistLEIntegral.lean Mathlib/MeasureTheory/Function/L2Space.lean Mathlib/Tactic/Linarith.lean
+#6 10.70 Current branch: HEAD
+#6 10.70 Using cache from origin: (some leanprover-community/mathlib4)
+#6 10.70 Attempting to download 108 file(s) from leanprover-community/mathlib4 cache at https://lakecache.blob.core.windows.net/mathlib4-master
+#6 311.1 Downloaded: 0 file(s) [attempted 1/108 = 0%], Decompressed: 0, 1 download failed
+#6 CANCELED
+ERROR: failed to build: failed to solve: Canceled: context canceled

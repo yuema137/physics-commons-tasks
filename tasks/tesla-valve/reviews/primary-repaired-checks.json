@@ -1,0 +1,6 @@
+{
+  "python312_tiny_feature_admitted": true,
+  "nonempty_instance_reaches_solution_check": true,
+  "empty_proof_rejected_for_actual_nonempty_claim": true,
+  "no_stderr": true
+}

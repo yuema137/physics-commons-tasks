@@ -1,0 +1,1 @@
+{"elapsed_seconds": 44.87, "reason": "Lean command failed:\nAudit.lean:3:54: error: Type mismatch\n  Candidate.solution\nhas type\n  True\nbut is expected to have type\n  TeslaInstance.claim\n'checkedPressureClaim' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n", "status": "not_verified", "valid": false}

@@ -1,0 +1,43 @@
+{
+  "id": "tesla-valve",
+  "title": "Passive fluidic-diode shape design on its primary steady branch",
+  "status": "local-draft-for-human-review",
+  "iypt": {
+    "year": 2018,
+    "problem": 10
+  },
+  "field": "fluid mechanics",
+  "submission": [
+    "design.json",
+    "Solution.lean"
+  ],
+  "checker": "verifier/check.py",
+  "objective": "maximize certified reverse-to-forward pressure-drop lower bound at the same Reynolds parameter",
+  "model": "continuum two-dimensional periodic steady Navier–Stokes, locally unique primary branch",
+  "reynolds": "positive submitted rational; compare at fixed value",
+  "forward_pressure_budget": 80,
+  "geometry": "arbitrary finite rational polygon union in a 4 by 2 periodic cell",
+  "primary_positive_fixture_verified": true,
+  "levels": null,
+  "requires_global_optimality_proof": false,
+  "contributor": {
+    "name": "Yue Ma",
+    "affiliation": "Halıcıoğlu Data Science Institute, University of California San Diego"
+  },
+  "frozen_model_compilation_verified": true,
+  "primary_wrong_target_rejected_offline": true,
+  "actual_trials": {
+    "cases": 8,
+    "matched_controls": 8,
+    "complete_primary_submission_verified": true
+  },
+  "primary_baseline": {
+    "reynolds": "1/100",
+    "forward_pressure_drop": "6",
+    "reverse_pressure_drop": "6",
+    "diodicity": "1",
+    "kind": "known analytic straight channel"
+  },
+  "known_baseline_only": true,
+  "new_optimized_design_claimed": false
+}
