@@ -1,7 +1,7 @@
 {
   "id": "multi-pinhole-defocus",
   "version": 3,
-  "status": "proposed",
+  "status": "submitted-for-review",
   "title": "Multi-pinhole apertures with higher energy concentration under defocus",
   "field": "optics",
   "statement": "task.md",
@@ -28,5 +28,6 @@
     "role": "proposer",
     "credit_consent": "explicitly_confirmed_by_proposer"
   },
-  "goal": "Submit a circular-hole arrangement with energy concentration E as high as possible."
+  "goal": "Submit a circular-hole arrangement with energy concentration E as high as possible.",
+  "issue_url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/862"
 }

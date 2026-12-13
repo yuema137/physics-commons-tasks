@@ -1,0 +1,12 @@
+{
+  "number": 862,
+  "html_url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/862",
+  "state": "open",
+  "title": "[New problem] Multi-pinhole apertures with higher energy concentration under defocus",
+  "created_at": "2026-12-13T19:41:30Z",
+  "repository": "OpenRSI-Foundation/physics-commons",
+  "materials_repository": "https://github.com/yuema137/physics-commons-multi-pinhole",
+  "materials_commit": "2a50520d740893f228badba07475ae5ce20ba3b3",
+  "labels": [],
+  "posted_body_sha256": "ecf9f269c535ce8e8d817a785492b1f328fd4cf6884734ed12e58b4b98990ded"
+}

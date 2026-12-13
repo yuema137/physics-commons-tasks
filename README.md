@@ -66,7 +66,7 @@ the four-hole example illustrates the format. The parameter instance and
 reference level were chosen for this proposal. Related published designs
 are discussed in the literature note.
 
-Prepared for submission to Physics Commons.
+Submitted to Physics Commons: [proposal #862](https://github.com/OpenRSI-Foundation/physics-commons/issues/862).
 Repository: https://github.com/yuema137/physics-commons-multi-pinhole .
 Original text/documentation uses CC BY 4.0 and
 original code uses Apache-2.0; see `LICENSES/` and `NOTICE`.

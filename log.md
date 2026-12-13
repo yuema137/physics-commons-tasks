@@ -128,3 +128,14 @@ After the terms were listed separately, the proposer replied "同意并提交"
 (agree and submit). CC BY issue licensing, redistribution/archiving under
 the package licenses, contribution-based follow-up-paper credit and public
 name/affiliation display are now explicitly confirmed.
+
+
+## Proposal submitted
+
+GitHub integration issue creation returned HTTP 403 (integration permission).
+The authenticated GitHub CLI successfully created proposal #862:
+https://github.com/OpenRSI-Foundation/physics-commons/issues/862
+The posted body was read back and matched the approved body exactly; the
+title and pinned materials commit 2a50520 were verified. The API returned an
+empty label list despite the CLI label request; the issue title identifies
+it as a new problem. The proposal is submitted for review, not yet accepted.
