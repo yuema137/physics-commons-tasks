@@ -1,0 +1,35 @@
+[
+  {
+    "valid": true,
+    "status": "infrastructure_control_passed",
+    "conjecture_resolved": false,
+    "lean": "Lean (version 4.34.0-rc1, arm64-apple-darwin24.6.0, commit 3447a668783dbce1a8fdb97101dd067687b2b418, Release)",
+    "mathlib_commit": "de5ce8a9a66a4aa68a9bdbb35b63a06d34d9ca11",
+    "challenge_sha256": "42a4c252be2c71490032d27fabfb6b704a97a526268a1bf19efa7c64df397fbc",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "kernel_replay": "replaying Audit\nreplaying Challenge",
+    "compiler_output": [
+      "",
+      "'infrastructureControl' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    ]
+  },
+  {
+    "control": "proof_sorry",
+    "rejected": true,
+    "reason": "unapproved axioms: sorryAx"
+  },
+  {
+    "control": "proof_axiom",
+    "rejected": true,
+    "reason": "unapproved axioms: inventedMonotonicity"
+  },
+  {
+    "control": "proof_wrong",
+    "rejected": true,
+    "reason": "command failed: lean -j1 -M4096 -o Audit.olean Audit.lean\nAudit.lean:3:63: error: Type mismatch\n  submittedProof\nhas type\n  True\nbut is expected to have type\n  VanDerPauw.Monotonicity\n'acceptedMonotonicityProof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n"
+  }
+]

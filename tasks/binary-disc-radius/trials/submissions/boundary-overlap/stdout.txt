@@ -1,0 +1,1 @@
+{"error": "Two periodic disc interiors overlap.", "status": "invalid", "valid": false}

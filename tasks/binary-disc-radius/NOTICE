@@ -1,0 +1,11 @@
+Binary-disc radius task, prepared 2026-12-13.
+Original source code is licensed under Apache License 2.0:
+https://www.apache.org/licenses/LICENSE-2.0
+Original task text and documentation are licensed under CC BY 4.0:
+https://creativecommons.org/licenses/by/4.0/
+
+The example geometry is independently reconstructed from Thomas Fernique's
+published r1-to-1 flip-and-flow family, cited in docs/literature.md.
+It is a reproduction of prior work, not a newly optimized packing.
+
+No third-party source code or published coordinate catalogue is distributed.

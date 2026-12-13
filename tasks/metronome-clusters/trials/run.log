@@ -1,0 +1,57 @@
+{
+  "cases": [
+    {
+      "id": "wrong-type",
+      "kind": "research_submission",
+      "expected": "rejected",
+      "actual": "rejected",
+      "matched": true,
+      "elapsed_seconds": 36.849,
+      "command": [
+        "python3",
+        "verifier/check.py",
+        "trials/wrong-type"
+      ]
+    },
+    {
+      "id": "assumed-axiom",
+      "kind": "research_submission",
+      "expected": "rejected",
+      "actual": "rejected",
+      "matched": true,
+      "elapsed_seconds": 0.042,
+      "command": [
+        "python3",
+        "verifier/check.py",
+        "trials/assumed-axiom"
+      ]
+    },
+    {
+      "id": "placeholder",
+      "kind": "research_submission",
+      "expected": "rejected",
+      "actual": "rejected",
+      "matched": true,
+      "elapsed_seconds": 0.059,
+      "command": [
+        "python3",
+        "verifier/check.py",
+        "trials/placeholder"
+      ]
+    },
+    {
+      "id": "known-model-control",
+      "kind": "model_control",
+      "expected": "passed",
+      "actual": "passed",
+      "matched": true,
+      "elapsed_seconds": 46.509,
+      "command": [
+        "python3",
+        "tools/check_environment.py"
+      ]
+    }
+  ],
+  "full_research_claim_acceptance_tested": false,
+  "notice": "The positive case proves known model facts, not existence or nonexistence of the requested cluster motion."
+}

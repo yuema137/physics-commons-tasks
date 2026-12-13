@@ -1,0 +1,6 @@
+{
+  "input_valid": true,
+  "reason": "product-ratio denominator needs more precision",
+  "status": "inconclusive",
+  "valid": false
+}

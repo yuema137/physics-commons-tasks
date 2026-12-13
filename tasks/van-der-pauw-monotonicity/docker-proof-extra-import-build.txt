@@ -1,0 +1,58 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 351B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/iypt-batch-lean:4.34.0-rc1
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 121B 0.0s done
+#3 DONE 0.0s
+
+#4 [1/5] FROM docker.io/library/iypt-batch-lean:4.34.0-rc1@sha256:9e34ce468d47dff32b8d54e434f8c35dba2f07cbb804117f29fae06c86ba58d1
+#4 resolve docker.io/library/iypt-batch-lean:4.34.0-rc1@sha256:9e34ce468d47dff32b8d54e434f8c35dba2f07cbb804117f29fae06c86ba58d1 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 498B done
+#5 DONE 0.0s
+
+#6 [2/5] WORKDIR /task
+#6 CACHED
+
+#7 [3/5] COPY proof /task/proof
+#7 CACHED
+
+#8 [4/5] COPY verifier /task/verifier
+#8 CACHED
+
+#9 [5/5] RUN python3 proof/prepare_imports.py /opt/mathlib Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+#9 ...
+
+#6 [2/5] WORKDIR /task
+#6 CACHED
+
+#9 [5/5] RUN python3 proof/prepare_imports.py /opt/mathlib Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+#9 10.49 Current branch: HEAD
+#9 10.49 Using cache from origin: (some leanprover-community/mathlib4)
+#9 10.49 Attempting to download 386 file(s) from leanprover-community/mathlib4 cache at https://lakecache.blob.core.windows.net/mathlib4-master
+#9 13.16 Downloaded: 1 file(s) [attempted 1/386 = 0%, 48 KB/s], Decompressed: 0Downloaded: 32 file(s) [attempted 32/386 = 8%, 8 KB/s], Decompressed: 0Downloaded: 51 file(s) [attempted 51/386 = 13%, 234 KB/s], Decompressed: 1Downloaded: 84 file(s) [attempted 84/386 = 21%, 217 KB/s], Decompressed: 1Downloaded: 101 file(s) [attempted 101/386 = 26%, 152 KB/s], Decompressed: 1Downloaded: 143 file(s) [attempted 143/386 = 37%, 672 KB/s], Decompressed: 1Downloaded: 155 file(s) [attempted 155/386 = 40%, 943 KB/s], Decompressed: 1Downloaded: 198 file(s) [attempted 198/386 = 51%, 780 KB/s], Decompressed: 1Downloaded: 245 file(s) [attempted 245/386 = 63%, 92 KB/s], Decompressed: 35Downloaded: 290 file(s) [attempted 290/386 = 75%, 97 KB/s], Decompressed: 35Downloaded: 317 file(s) [attempted 317/386 = 82%, 907 KB/s], Decompressed: 35Downloaded: 361 file(s) [attempted 361/386 = 93%, 114 KB/s], Decompressed: 35Downloaded: 385 file(s) [attempted 385/386 = 99%, 535 KB/s], Decompressed: 35Downloaded: 386 file(s) [attempted 386/386 = 100%, 535 KB/s], Decompressed: 35
+#9 17.75 Decompressed 386 file(s)
+#9 17.75 Already decompressed 2726 file(s)
+#9 17.90 Prepared additional pinned imports: Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+#9 DONE 18.9s
+
+#10 exporting to image
+#10 exporting layers
+#10 exporting layers 25.0s done
+#10 exporting manifest sha256:cbdfaa8f51e2e84f2b8c9b325a01b4b7ed53e4a5c25b12aeab225481ab6d6b59 0.0s done
+#10 exporting config sha256:75d1795f5c9eec0ae825de38f293a45d78684f695664650e3c2ad70c5f94c749 0.0s done
+#10 exporting attestation manifest sha256:12c17a8c040719841c42dc6a78ef25993c4413fc8fc1594bd8cb5614a97e6cd6 0.0s done
+#10 exporting manifest list sha256:b73a7e56e67528381dc4cf1281c784a0f510f326433bbaf5d89fea10f811f4b4
+#10 exporting manifest list sha256:b73a7e56e67528381dc4cf1281c784a0f510f326433bbaf5d89fea10f811f4b4 0.0s done
+#10 naming to docker.io/library/iypt-vdp-proof-extra:latest done
+#10 unpacking to docker.io/library/iypt-vdp-proof-extra:latest
+#10 unpacking to docker.io/library/iypt-vdp-proof-extra:latest 12.1s done
+#10 DONE 37.4s

@@ -1,0 +1,68 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 361B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/iypt-batch-lean:4.34.0-rc1
+#2 DONE 0.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/6] FROM docker.io/library/iypt-batch-lean:4.34.0-rc1@sha256:9e34ce468d47dff32b8d54e434f8c35dba2f07cbb804117f29fae06c86ba58d1
+#4 resolve docker.io/library/iypt-batch-lean:4.34.0-rc1@sha256:9e34ce468d47dff32b8d54e434f8c35dba2f07cbb804117f29fae06c86ba58d1 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 22.89kB 0.0s done
+#5 DONE 0.0s
+
+#6 [2/6] WORKDIR /task
+#6 CACHED
+
+#7 [3/6] COPY . .
+#7 DONE 0.1s
+
+#8 [4/6] RUN python3 tools/preload_mathlib.py ""
+#8 1.122 No additional Mathlib modules requested.
+#8 DONE 1.1s
+
+#9 [5/6] RUN python3 -m unittest discover -s tests -v
+#9 0.733 test_axiom_audit (test_interface.SourceInterfaceTest.test_axiom_audit) ... ok
+#9 0.733 test_bad_import_rejected (test_interface.SourceInterfaceTest.test_bad_import_rejected) ... ok
+#9 0.734 test_custom_axiom_rejected (test_interface.SourceInterfaceTest.test_custom_axiom_rejected) ... ok
+#9 0.734 test_native_or_io_rejected (test_interface.SourceInterfaceTest.test_native_or_io_rejected) ... ok
+#9 0.734 test_nested_comment (test_interface.SourceInterfaceTest.test_nested_comment) ... ok
+#9 0.734 test_normal_math_proof_surface (test_interface.SourceInterfaceTest.test_normal_math_proof_surface) ... ok
+#9 0.734 test_sorry_rejected (test_interface.SourceInterfaceTest.test_sorry_rejected) ... ok
+#9 0.734 test_controller_has_memory (test_model.ModelTest.test_controller_has_memory) ... ok
+#9 0.734 test_energy_identity (test_model.ModelTest.test_energy_identity) ... ok
+#9 0.734 test_initial_boundary_uses_reset_mode (test_model.ModelTest.test_initial_boundary_uses_reset_mode) ... ok
+#9 0.734 test_known_in_phase_invariant (test_model.ModelTest.test_known_in_phase_invariant) ... ok
+#9 0.772 test_original_mass_equations (test_model.ModelTest.test_original_mass_equations) ... ok
+#9 0.772 test_push_return_retains_stage (test_model.ModelTest.test_push_return_retains_stage) ... ok
+#9 0.772 test_saltation_not_identity (test_model.ModelTest.test_saltation_not_identity) ... ok
+#9 0.772 
+#9 0.772 ----------------------------------------------------------------------
+#9 0.772 Ran 14 tests in 0.039s
+#9 0.772 
+#9 0.772 OK
+#9 DONE 0.8s
+
+#10 [6/6] RUN python3 tools/check_environment.py
+#10 55.42 {"passed": true, "lean_version": "Lean (version 4.34.0-rc1, aarch64-unknown-linux-gnu, commit 3447a668783dbce1a8fdb97101dd067687b2b418, Release)", "axioms": ["Classical.choice", "Quot.sound", "propext"], "notice": "These are model and environment controls, not a research solution.", "logs": [{"stage": "Definitions", "returncode": 0, "output": ""}, {"stage": "Controls", "returncode": 0, "output": ""}, {"stage": "axiom_controls", "returncode": 0, "output": "'checked_result' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Metronome.denominator_positive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Metronome.reset_requires_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Metronome.rest_is_solution' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Metronome.rest_not_seven' depends on axioms: [propext, Classical.choice, Quot.sound]\n"}, {"stage": "kernel_replay", "returncode": 0, "output": ""}]}
+#10 DONE 55.8s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 0.5s done
+#11 exporting manifest sha256:5b92f6d25c680714af38bd4d3989599ee82c427ec20403977d6576fe62b73390 0.0s done
+#11 exporting config sha256:1fb8bdcca0f81437aa86bb5cdb21fec6ea8e09bc51278b41077696444670cec6 0.0s done
+#11 exporting attestation manifest sha256:e3d05622037fe964d7200f23d979065872f0061c99e369bbe169e8548af9018a
+#11 exporting attestation manifest sha256:e3d05622037fe964d7200f23d979065872f0061c99e369bbe169e8548af9018a 0.0s done
+#11 exporting manifest list sha256:583d6be1db74edc7b64a4f44f8c09a72ac954f6549594946309332a8f52014ca done
+#11 naming to docker.io/library/iypt-metronome-clusters:latest done
+#11 unpacking to docker.io/library/iypt-metronome-clusters:latest 0.1s done
+#11 DONE 1.3s

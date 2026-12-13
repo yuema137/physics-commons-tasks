@@ -10,6 +10,14 @@ notes under `tasks/`.
 |---|---|---|
 | Multi-pinhole apertures with higher energy concentration under defocus | [Task package](tasks/multi-pinhole-defocus/) · [Statement](tasks/multi-pinhole-defocus/task.md) | [#862](https://github.com/OpenRSI-Foundation/physics-commons/issues/862) |
 
+| Static apertures for broadband ultrasound reception | [Package](tasks/broadband-acoustic-lens/) · [Statement](tasks/broadband-acoustic-lens/task.md) | Proposal prepared |
+| More than five stable clusters in identical driven pendulum clocks | [Package](tasks/metronome-clusters/) · [Statement](tasks/metronome-clusters/task.md) | Proposal prepared |
+| Largest radius ratio retaining a binary-disc packing advantage | [Package](tasks/binary-disc-radius/) · [Statement](tasks/binary-disc-radius/task.md) | Proposal prepared |
+| Monotonicity of the van der Pauw response as a circular hole grows | [Package](tasks/van-der-pauw-monotonicity/) · [Statement](tasks/van-der-pauw-monotonicity/task.md) | Proposal prepared |
+
+The Lean proof tasks share the pinned environment in `container/`; build it as
+explained in [container/README.md](container/README.md), then follow each task README.
+
 ## Run a task
 
 ```sh
@@ -31,3 +39,4 @@ retain the original package layout. This repository was previously named
 Original documentation is [CC BY 4.0](tasks/multi-pinhole-defocus/LICENSES/CC-BY-4.0.txt)
 and original code is [Apache-2.0](tasks/multi-pinhole-defocus/LICENSES/Apache-2.0.txt),
 as recorded in each task's notice. Cited publications retain their own rights.
+

@@ -1,0 +1,52 @@
+{
+  "numerical_host": {
+    "tests": 13,
+    "passed": 13,
+    "log": "validation.txt"
+  },
+  "numerical_container": {
+    "tests": 13,
+    "passed": 13,
+    "offline": true,
+    "read_only_root": true,
+    "log": "docker-tests.txt"
+  },
+  "lean_host": {
+    "infrastructure_kernel_replay": true,
+    "false_proof_controls_rejected": 3,
+    "log": "proof-controls.json"
+  },
+  "lean_linux_container": {
+    "infrastructure_kernel_replay": true,
+    "offline": true,
+    "read_only_root": true,
+    "temporary_filesystem": "/tmp",
+    "self_test": "docker-proof-self-test.json",
+    "false_proof_controls_rejected": 3,
+    "false_proof_logs": [
+      "docker-proof-sorry.json",
+      "docker-proof-axiom.json",
+      "docker-proof-wrong.json"
+    ]
+  },
+  "additional_mathlib_imports": {
+    "module": "Mathlib.Analysis.SpecialFunctions.Gamma.Basic",
+    "absent_from_base": true,
+    "cache_files_fetched": 386,
+    "offline_import_compilation": true,
+    "wrong_target_still_rejected": true,
+    "log": "docker-proof-extra-import.json"
+  },
+  "research_solution_produced": false,
+  "public_trial_submissions": {
+    "results": "trials/results.json",
+    "commands_and_interpretation": "trials/README.md",
+    "genuine_known_disk_model_control": "trials/outputs/known_disk_response.json",
+    "actual_research_answer_available": false,
+    "counterexample_acceptance_positive_tested": false,
+    "full_monotonicity_proof_acceptance_positive_tested": false,
+    "cases": 7,
+    "expected_behaviors_matched": 7,
+    "research_answers_accepted": 0
+  }
+}

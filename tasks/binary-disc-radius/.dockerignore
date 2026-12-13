@@ -1,0 +1,8 @@
+__pycache__
+*.pyc
+.git
+docs/source-lower-bound.sage
+docker-build.txt
+docker-check-output.json
+validation.txt
+SHA256SUMS

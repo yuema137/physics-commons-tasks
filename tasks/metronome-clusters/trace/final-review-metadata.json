@@ -1,0 +1,20 @@
+{
+  "reviewed_definitions_sha256": "2cf874750dea426878e1b4445e5d69d9a221268464d80c4a089328eeceda2761",
+  "general_model_review": "algebraically compared to original coupled pendulum/beam mass system",
+  "broad_quantifiers": "exists finite n >=2, physical parameters, reference path, primitive period, >=6 genuine same-time-history clusters, excludes complete individual antiphase pairing",
+  "boundary_obstruction_lean_compiled": true,
+  "python_suite_passed": 14,
+  "scientific_target_solved": false,
+  "broad_controls_compiled": 8,
+  "broad_controls_kernel_replayed": true,
+  "broad_excluded_middle_compiled_and_exact_target_rejected": true,
+  "unresolved_concrete_findings": 0,
+  "confirmed_repaired_findings": [
+    {
+      "severity": "Medium",
+      "finding": "Closed-region initial data admitted outgoing old-mode guard states with no valid first flight."
+    }
+  ],
+  "legacy_false_proofs_rejected": 5,
+  "total_final_and_legacy_false_proofs_rejected": 6
+}

@@ -1,0 +1,18 @@
+test_asymmetric_known_case (test_verifier.AnnularResponse.test_asymmetric_known_case) ... ok
+test_close_contact_and_radius (test_verifier.AnnularResponse.test_close_contact_and_radius) ... ok
+test_cyclic_relabeling (test_verifier.AnnularResponse.test_cyclic_relabeling) ... ok
+test_disk_limit (test_verifier.AnnularResponse.test_disk_limit) ... ok
+test_independent_fourier_formula (test_verifier.AnnularResponse.test_independent_fourier_formula) ... ok
+test_invalid_inputs (test_verifier.AnnularResponse.test_invalid_inputs) ... ok
+test_near_one_is_inconclusive_not_counterexample (test_verifier.AnnularResponse.test_near_one_is_inconclusive_not_counterexample) ... ok
+test_precision_refinement (test_verifier.AnnularResponse.test_precision_refinement) ... ok
+test_product_underflow_is_inconclusive (test_verifier.AnnularResponse.test_product_underflow_is_inconclusive) ... ok
+test_symmetric_known_case (test_verifier.AnnularResponse.test_symmetric_known_case) ... ok
+test_pi_and_trig_float_replay (test_verifier.DirectedArithmetic.test_pi_and_trig_float_replay) ... ok
+test_rational_arithmetic_enclosures (test_verifier.DirectedArithmetic.test_rational_arithmetic_enclosures) ... ok
+test_trig_against_exact_rational_series (test_verifier.DirectedArithmetic.test_trig_against_exact_rational_series) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.244s
+
+OK

@@ -1,0 +1,24 @@
+{
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "challenge_sha256": "42a4c252be2c71490032d27fabfb6b704a97a526268a1bf19efa7c64df397fbc",
+  "compiler_output": [
+    "",
+    "'knownDiskKernel' depends on axioms: [propext, Classical.choice, Quot.sound]\n'knownDiskResponse' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  ],
+  "control_sha256": "2b48dced444775cb16d743cfd43d5309e649d70e0bbe4815ed0e1ebbe7c5868e",
+  "kernel_replay": "replaying DiskControl\nreplaying Challenge",
+  "lean": "Lean (version 4.34.0-rc1, arm64-apple-darwin24.6.0, commit 3447a668783dbce1a8fdb97101dd067687b2b418, Release)",
+  "mathlib_commit": "de5ce8a9a66a4aa68a9bdbb35b63a06d34d9ca11",
+  "proved": [
+    "G(0,t)=sin(pi*t)",
+    "F(0;1/4,1/2,3/4)=1"
+  ],
+  "research_problem_resolved": false,
+  "scope": "Known no-hole model control; no growing-hole monotonicity claim.",
+  "status": "known_disk_response_verified",
+  "valid": true
+}

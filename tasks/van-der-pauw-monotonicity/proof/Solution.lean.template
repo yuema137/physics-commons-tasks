@@ -1,0 +1,5 @@
+import Challenge
+
+-- Replace this file with a complete proof. A file containing `sorry` is rejected.
+theorem submittedProof : VanDerPauw.Monotonicity := by
+  sorry

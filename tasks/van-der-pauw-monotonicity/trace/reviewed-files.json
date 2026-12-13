@@ -1,0 +1,9 @@
+{
+  "task.md": "da2f003af776d10595b6a44e58f11e096a4ab8840d591d63dd9cf5133d92e490",
+  "docs/verification.md": "8247cad3bd14ccac09529600b665ecb6b599b0a6a2b8cb6644d36a65d6346b27",
+  "verifier/check.py": "ace965319085c02bec32c37b2f8b64ca8b2edf137b7ebde463b14599b4332330",
+  "verifier/model.py": "7a2a3e7752f011132b80234afb777bd66d216e87b01160a73d98ac67c9c4afed",
+  "verifier/intervals.py": "7d8d30676939b36a8a9d2f2afbaac343fc5419a5681ef7926abe448b3bb1ffd7",
+  "verifier/check_proof.py": "a2d9dd7626f373b1a19f2fd0797e24da576569b1d31fa5e2123f07bb6eeec32e",
+  "proof/Challenge.lean": "42a4c252be2c71490032d27fabfb6b704a97a526268a1bf19efa7c64df397fbc"
+}

@@ -1,0 +1,278 @@
+{
+  "recorded_utc": "2026-12-13T21:10:28.999914+00:00",
+  "python": "3.9.6",
+  "method": "Independently generated submission files; separate public checker CLI processes.",
+  "cases": [
+    {
+      "id": "square-positive",
+      "kind": "model_control",
+      "expected": {
+        "exit_code": 0,
+        "valid": true,
+        "meets_density_target": true,
+        "improves_reference": false
+      },
+      "actual": {
+        "exit_code": 0,
+        "arithmetic_work_units": 13,
+        "candidate_visits": 4,
+        "density_comparison_exact_margin": "92/625",
+        "density_interval": [
+          "0.9110618695410400391541665811510558364171",
+          "0.9110618695410400391541665811510558364172"
+        ],
+        "hexagonal_density_interval": [
+          "0.9068996821171089252970391288210778661420",
+          "0.9068996821171089252970391288210778661421"
+        ],
+        "improves_reference": false,
+        "large_discs": 1,
+        "meets_density_target": true,
+        "radius_ratio": "2/5",
+        "radius_ratio_interval": [
+          "0.4000000000000000000000000000000000000000",
+          "0.4000000000000000000000000000000000000000"
+        ],
+        "reduced_gram": [
+          "4",
+          "0",
+          "4"
+        ],
+        "reference": "Fernique r1-to-1 flip-and-flow endpoint",
+        "reference_ratio_interval": [
+          "32285360795828213738660421984784366896593741987499/50000000000000000000000000000000000000000000000000",
+          "64570721591656427477320843969568733793187483974999/100000000000000000000000000000000000000000000000000"
+        ],
+        "small_discs": 1,
+        "spatial_bins": [
+          1,
+          1
+        ],
+        "status": "valid",
+        "translate_tests": 12,
+        "valid": true
+      },
+      "matched": true,
+      "elapsed_seconds": 0.052942334,
+      "command": [
+        "python3",
+        "verifier/check.py",
+        "trials/submissions/square-positive"
+      ],
+      "input": "trials/submissions/square-positive/packing.json",
+      "reason": "A known square arrangement: center spacing sqrt(2)>1.4; density 1.16*pi/4 exceeds hexagonal density.",
+      "known_result": true,
+      "new_research_result": false
+    },
+    {
+      "id": "boundary-overlap",
+      "kind": "model_control",
+      "expected": {
+        "exit_code": 1,
+        "valid": false
+      },
+      "actual": {
+        "exit_code": 1,
+        "error": "Two periodic disc interiors overlap.",
+        "status": "invalid",
+        "valid": false
+      },
+      "matched": true,
+      "elapsed_seconds": 0.048171166,
+      "command": [
+        "python3",
+        "verifier/check.py",
+        "trials/submissions/boundary-overlap"
+      ],
+      "input": "trials/submissions/boundary-overlap/packing.json",
+      "reason": "Centers within one cell are 2.97 apart, but the small disc copy across the left boundary is only 0.03 from the large center; the radius sum is 1.4.",
+      "known_result": false,
+      "new_research_result": false
+    },
+    {
+      "id": "legal-dilute",
+      "kind": "model_control",
+      "expected": {
+        "exit_code": 0,
+        "valid": true,
+        "meets_density_target": false,
+        "improves_reference": false
+      },
+      "actual": {
+        "exit_code": 0,
+        "arithmetic_work_units": 1,
+        "candidate_visits": 4,
+        "density_comparison_exact_margin": "-40533/625",
+        "density_interval": [
+          "0.4049163864626844618462962582893581495187",
+          "0.4049163864626844618462962582893581495188"
+        ],
+        "hexagonal_density_interval": [
+          "0.9068996821171089252970391288210778661420",
+          "0.9068996821171089252970391288210778661421"
+        ],
+        "improves_reference": false,
+        "large_discs": 1,
+        "meets_density_target": false,
+        "radius_ratio": "2/5",
+        "radius_ratio_interval": [
+          "0.4000000000000000000000000000000000000000",
+          "0.4000000000000000000000000000000000000000"
+        ],
+        "reduced_gram": [
+          "9",
+          "0",
+          "9"
+        ],
+        "reference": "Fernique r1-to-1 flip-and-flow endpoint",
+        "reference_ratio_interval": [
+          "32285360795828213738660421984784366896593741987499/50000000000000000000000000000000000000000000000000",
+          "64570721591656427477320843969568733793187483974999/100000000000000000000000000000000000000000000000000"
+        ],
+        "small_discs": 1,
+        "spatial_bins": [
+          1,
+          1
+        ],
+        "status": "valid",
+        "translate_tests": 0,
+        "valid": true
+      },
+      "matched": true,
+      "elapsed_seconds": 0.060197208,
+      "command": [
+        "python3",
+        "verifier/check.py",
+        "trials/submissions/legal-dilute"
+      ],
+      "input": "trials/submissions/legal-dilute/packing.json",
+      "reason": "Increasing the square side to 3 leaves a legal packing but lowers its density to 1.16*pi/9.",
+      "known_result": true,
+      "new_research_result": false
+    },
+    {
+      "id": "published-near-endpoint",
+      "kind": "research_submission",
+      "expected": {
+        "exit_code": 0,
+        "valid": true,
+        "meets_density_target": true,
+        "improves_reference": false
+      },
+      "actual": {
+        "exit_code": 0,
+        "arithmetic_work_units": 125,
+        "candidate_visits": 16,
+        "density_comparison_exact_margin": "1540602158768812414738827703933066475414517920147341009041122264898575507742418361905811557477876993670592501/976562500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "density_interval": [
+          "0.9068996821245318814906183223271974617751",
+          "0.9068996821245318814906183223271974617752"
+        ],
+        "hexagonal_density_interval": [
+          "0.9068996821171089252970391288210778661420",
+          "0.9068996821171089252970391288210778661421"
+        ],
+        "improves_reference": false,
+        "large_discs": 2,
+        "meets_density_target": true,
+        "radius_ratio": "6457072159/10000000000",
+        "radius_ratio_interval": [
+          "0.6457072159000000000000000000000000000000",
+          "0.6457072159000000000000000000000000000000"
+        ],
+        "reduced_gram": [
+          "508543200846340953143552283119761870747457620472483969960011/50000000000000000000000000000000000000000000000000000000000",
+          "-665031140172195315891744900880132195546640646513228728682967/250000000000000000000000000000000000000000000000000000000000",
+          "508543200846340953143552283119761870747457620472483969960011/50000000000000000000000000000000000000000000000000000000000"
+        ],
+        "reference": "Fernique r1-to-1 flip-and-flow endpoint",
+        "reference_ratio_interval": [
+          "32285360795828213738660421984784366896593741987499/50000000000000000000000000000000000000000000000000",
+          "64570721591656427477320843969568733793187483974999/100000000000000000000000000000000000000000000000000"
+        ],
+        "small_discs": 2,
+        "spatial_bins": [
+          1,
+          1
+        ],
+        "status": "valid",
+        "translate_tests": 13,
+        "valid": true
+      },
+      "matched": true,
+      "elapsed_seconds": 0.325662166,
+      "command": [
+        "python3",
+        "verifier/check.py",
+        "trials/submissions/published-near-endpoint"
+      ],
+      "input": "trials/submissions/published-near-endpoint/packing.json",
+      "reason": "Reproduce the cited family just below its known crossing; passing the density target is a reproduction, not a new record.",
+      "known_result": true,
+      "new_research_result": false
+    },
+    {
+      "id": "published-family-larger-r",
+      "kind": "research_submission",
+      "expected": {
+        "exit_code": 0,
+        "valid": true,
+        "meets_density_target": false,
+        "improves_reference": false
+      },
+      "actual": {
+        "exit_code": 0,
+        "arithmetic_work_units": 125,
+        "candidate_visits": 16,
+        "density_comparison_exact_margin": "-116680890721841631926915737733410534234692639700634158988016625170778047436415687664600802982818002748548960762211/1562500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "density_interval": [
+          "0.9068993307466260261641082647300891815647",
+          "0.9068993307466260261641082647300891815648"
+        ],
+        "hexagonal_density_interval": [
+          "0.9068996821171089252970391288210778661420",
+          "0.9068996821171089252970391288210778661421"
+        ],
+        "improves_reference": false,
+        "large_discs": 2,
+        "meets_density_target": false,
+        "radius_ratio": "161427/250000",
+        "radius_ratio_interval": [
+          "0.6457080000000000000000000000000000000000",
+          "0.6457080000000000000000000000000000000000"
+        ],
+        "reduced_gram": [
+          "10170877235443434198377864939866594474122476835323587020179711/1000000000000000000000000000000000000000000000000000000000000",
+          "-2660135174920769582278899810554587628285867798436130664762559/1000000000000000000000000000000000000000000000000000000000000",
+          "10170877235443434198377864939866594474122476835323587020179711/1000000000000000000000000000000000000000000000000000000000000"
+        ],
+        "reference": "Fernique r1-to-1 flip-and-flow endpoint",
+        "reference_ratio_interval": [
+          "32285360795828213738660421984784366896593741987499/50000000000000000000000000000000000000000000000000",
+          "64570721591656427477320843969568733793187483974999/100000000000000000000000000000000000000000000000000"
+        ],
+        "small_discs": 2,
+        "spatial_bins": [
+          1,
+          1
+        ],
+        "status": "valid",
+        "translate_tests": 13,
+        "valid": true
+      },
+      "matched": true,
+      "elapsed_seconds": 0.155822291,
+      "command": [
+        "python3",
+        "verifier/check.py",
+        "trials/submissions/published-family-larger-r"
+      ],
+      "input": "trials/submissions/published-family-larger-r/packing.json",
+      "reason": "Try the same published family at a slightly larger ratio: the discs remain legal but density drops below the required threshold. This does not exclude a better arrangement.",
+      "known_result": true,
+      "new_research_result": false
+    }
+  ],
+  "all_expected_outcomes_matched": true,
+  "new_research_results": 0
+}

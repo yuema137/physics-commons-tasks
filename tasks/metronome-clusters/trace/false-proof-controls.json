@@ -1,0 +1,84 @@
+{
+  "periodic_rest_is_wrong_target": {
+    "claim_kind": "existence",
+    "elapsed_seconds": 264.901,
+    "lean_version": "Lean (version 4.34.0-rc1, arm64-apple-darwin24.6.0, commit 3447a668783dbce1a8fdb97101dd067687b2b418, Release)",
+    "log": [
+      {
+        "output": "",
+        "returncode": 0,
+        "stage": "Definitions"
+      },
+      {
+        "output": "",
+        "returncode": 0,
+        "stage": "Solution"
+      },
+      {
+        "output": "/var/folders/v6/w270mz6n7bz4zgk94fn07ljc0000gn/T/metronome-proof-pefrq8r8/Audit.lean:2:60: error: Type mismatch\n  Candidate.solution\nhas type\n  \u2203 p T, Metronome.Periodic p T\nbut is expected to have type\n  Metronome.NewSevenClusterMotion\n'checked_result' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+        "returncode": 1,
+        "stage": "Audit"
+      }
+    ],
+    "message": "Lean rejected Audit",
+    "valid": false
+  },
+  "excluded_middle_is_not_existence": {
+    "claim_kind": "existence",
+    "elapsed_seconds": 175.149,
+    "lean_version": "Lean (version 4.34.0-rc1, arm64-apple-darwin24.6.0, commit 3447a668783dbce1a8fdb97101dd067687b2b418, Release)",
+    "log": [
+      {
+        "output": "",
+        "returncode": 0,
+        "stage": "Definitions"
+      },
+      {
+        "output": "",
+        "returncode": 0,
+        "stage": "Solution"
+      },
+      {
+        "output": "/var/folders/v6/w270mz6n7bz4zgk94fn07ljc0000gn/T/metronome-proof-h_grdm63/Audit.lean:2:55: error: Type mismatch\n  Candidate.solution\nhas type\n  Metronome.NewSevenClusterMotion \u2228 \u00acMetronome.NewSevenClusterMotion\nbut is expected to have type\n  Metronome.NewClusterMotion\n'checked_result' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+        "returncode": 1,
+        "stage": "Audit"
+      }
+    ],
+    "message": "Lean rejected Audit",
+    "valid": false
+  },
+  "excluded_middle_is_not_nonexistence": {
+    "claim_kind": "nonexistence",
+    "elapsed_seconds": 86.083,
+    "lean_version": "Lean (version 4.34.0-rc1, arm64-apple-darwin24.6.0, commit 3447a668783dbce1a8fdb97101dd067687b2b418, Release)",
+    "log": [
+      {
+        "output": "",
+        "returncode": 0,
+        "stage": "Definitions"
+      },
+      {
+        "output": "",
+        "returncode": 0,
+        "stage": "Solution"
+      },
+      {
+        "output": "/var/folders/v6/w270mz6n7bz4zgk94fn07ljc0000gn/T/metronome-proof-dsl165dh/Audit.lean:2:57: error: Type mismatch\n  Candidate.solution\nhas type\n  Metronome.NewSevenClusterMotion \u2228 \u00acMetronome.NewSevenClusterMotion\nbut is expected to have type\n  \u00acMetronome.NewClusterMotion\n'checked_result' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+        "returncode": 1,
+        "stage": "Audit"
+      }
+    ],
+    "message": "Lean rejected Audit",
+    "valid": false
+  },
+  "assumed_target": {
+    "elapsed_seconds": 0.001,
+    "message": "unsupported proof-source construct: axiom",
+    "valid": false
+  },
+  "unfinished_target": {
+    "elapsed_seconds": 0.001,
+    "message": "unsupported proof-source construct: sorry",
+    "valid": false
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "unreduced_oracle_cases": 160,
+  "legal_oracle_cases": 111,
+  "sample_bins": [
+    [
+      7,
+      8
+    ],
+    [
+      7,
+      10
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      9,
+      10
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      5,
+      5
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      5,
+      11
+    ],
+    [
+      2,
+      5
+    ],
+    [
+      3,
+      6
+    ],
+    [
+      6,
+      9
+    ],
+    [
+      7,
+      9
+    ]
+  ],
+  "oblique_and_basis_controls": 16,
+  "wrapped_boundary_collision_rejected": true,
+  "oversized_rational_status": {
+    "error": "Numerator or denominator exceeds 8192 bits.",
+    "status": "inconclusive",
+    "valid": null
+  },
+  "oversized_rational_exit": 2,
+  "mismatches": 0
+}

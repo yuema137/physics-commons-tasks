@@ -1,0 +1,47 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 343B 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#2 DONE 0.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 32B
+#3 transferring context: 160B 0.0s done
+#3 DONE 0.0s
+
+#4 [1/4] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#4 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 76.11kB 0.0s done
+#5 DONE 0.0s
+
+#6 [2/4] WORKDIR /task
+#6 CACHED
+
+#7 [3/4] COPY . .
+#7 DONE 0.1s
+
+#8 [4/4] RUN python -m unittest discover -s tests -p 'test_*.py'
+#8 2.200 ..........................
+#8 3.279 ----------------------------------------------------------------------
+#8 3.279 Ran 26 tests in 1.091s
+#8 3.279 
+#8 3.279 OK
+#8 DONE 3.4s
+
+#9 exporting to image
+#9 exporting layers
+#9 exporting layers 0.2s done
+#9 exporting manifest sha256:7294baa7b1eab8041eacff47dd3ffa02ab697c92ac2b11d571e85737b91fb607 0.0s done
+#9 exporting config sha256:202b982dd18ac327da30a1ff8ac4a5c749f7464c4ceceb5e45491745b7eae598 0.0s done
+#9 exporting attestation manifest sha256:cb5cbb56e3f06999fd77008c96376a7558f1d0b30a1be306a84b35b9a6a96c63 0.1s done
+#9 exporting manifest list sha256:f2d73cf97c687a4c2467996ad7cacc5f10ef5ea5347a1de303ba3ad07dc05e1b
+#9 exporting manifest list sha256:f2d73cf97c687a4c2467996ad7cacc5f10ef5ea5347a1de303ba3ad07dc05e1b 0.1s done
+#9 naming to docker.io/library/iypt-binary-disc-radius:latest done
+#9 unpacking to docker.io/library/iypt-binary-disc-radius:latest 0.1s done
+#9 DONE 0.6s

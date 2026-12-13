@@ -1,0 +1,9 @@
+{
+  "exit": 2,
+  "token_characters": 4935,
+  "stdout": {
+    "error": "Numerator or denominator exceeds 8192 bits.",
+    "status": "inconclusive",
+    "valid": null
+  }
+}

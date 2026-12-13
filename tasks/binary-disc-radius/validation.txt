@@ -1,0 +1,63 @@
+Validation executed 2026-12-13T20:54:12.096477+00:00
+$ /Library/Developer/CommandLineTools/usr/bin/python3 --version
+Python 3.9.6
+exit_code=0
+
+$ /Library/Developer/CommandLineTools/usr/bin/python3 -m unittest discover -s tests -p test_*.py -v
+test_pi_known_decimal_control (test_checker.ArithmeticTests) ... ok
+test_reference_is_certified_not_rounded (test_checker.ArithmeticTests) ... ok
+test_sqrt_bounds_exact (test_checker.ArithmeticTests) ... ok
+test_distinct_entries_same_periodic_center_rejected (test_checker.GeometryTests) ... ok
+test_exact_equal_density_is_not_strict_improvement (test_checker.GeometryTests) ... ok
+test_extremely_skew_basis_preserves_answer (test_checker.GeometryTests) ... ok
+test_no_new_record_from_rounded_paper_endpoint (test_checker.GeometryTests) ... ok
+test_overlap_across_cell_boundary (test_checker.GeometryTests) ... ok
+test_overlap_within_cell (test_checker.GeometryTests) ... ok
+test_published_family (test_checker.GeometryTests) ... ok
+test_reflection_of_lattice (test_checker.GeometryTests) ... ok
+test_self_image_overlap (test_checker.GeometryTests) ... ok
+test_simple_known_positive (test_checker.GeometryTests) ... ok
+test_skew_interdisc_collision_far_outside_adjacent_cells (test_checker.GeometryTests) ... ok
+test_skew_self_image_far_outside_adjacent_cells (test_checker.GeometryTests) ... ok
+test_supercell_has_same_density (test_checker.GeometryTests) ... ok
+test_tangency_is_accepted (test_checker.GeometryTests) ... ok
+test_valid_but_dilute (test_checker.GeometryTests) ... ok
+test_candidate_resource_limit_is_inconclusive_exception (test_checker.InputTests) ... ok
+test_cli_precision_exhaustion_is_not_physical_invalidity (test_checker.InputTests) ... ok
+test_distance_resource_limit_is_inconclusive_exception (test_checker.InputTests) ... ok
+test_floating_point_tokens_rejected (test_checker.InputTests) ... ok
+test_missing_species_rejected (test_checker.InputTests) ... ok
+test_more_than_96_digits_are_supported (test_checker.InputTests) ... ok
+test_nondegenerate_lattice_required (test_checker.InputTests) ... ok
+test_precision_resource_limit_is_inconclusive_exception (test_checker.InputTests) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 6.771s
+
+OK
+exit_code=0
+
+$ /Library/Developer/CommandLineTools/usr/bin/python3 tests/reference_endpoint.py
+{"derivative_lower": "23.78365449372435776305", "derivative_positive_on_whole_interval": true, "endpoint_interval": ["32285360795828213738660421984784366896593741987499/50000000000000000000000000000000000000000000000000", "64570721591656427477320843969568733793187483974999/100000000000000000000000000000000000000000000000000"], "endpoint_signs_certified": true, "negative_left": ["-0.00000000000000000000000000000000000000000000000015921813577093993", "-0.00000000000000000000000000000000000000000000000015921813577093992"], "positive_right": ["0.00000000000000000000000000000000000000000000000007888112183808069", "0.00000000000000000000000000000000000000000000000007888112183808070"]}
+exit_code=0
+
+$ /Library/Developer/CommandLineTools/usr/bin/python3 verifier/check.py examples/square-positive
+{"arithmetic_work_units": 13, "candidate_visits": 4, "density_comparison_exact_margin": "92/625", "density_interval": ["0.9110618695410400391541665811510558364171", "0.9110618695410400391541665811510558364172"], "hexagonal_density_interval": ["0.9068996821171089252970391288210778661420", "0.9068996821171089252970391288210778661421"], "improves_reference": false, "large_discs": 1, "meets_density_target": true, "radius_ratio": "2/5", "radius_ratio_interval": ["0.4000000000000000000000000000000000000000", "0.4000000000000000000000000000000000000000"], "reduced_gram": ["4", "0", "4"], "reference": "Fernique r1-to-1 flip-and-flow endpoint", "reference_ratio_interval": ["32285360795828213738660421984784366896593741987499/50000000000000000000000000000000000000000000000000", "64570721591656427477320843969568733793187483974999/100000000000000000000000000000000000000000000000000"], "small_discs": 1, "spatial_bins": [1, 1], "status": "valid", "translate_tests": 12, "valid": true}
+exit_code=0
+
+$ /Library/Developer/CommandLineTools/usr/bin/python3 verifier/check.py examples/equal-density
+{"arithmetic_work_units": 7, "candidate_visits": 4, "density_comparison_exact_margin": "0", "density_interval": ["0.9068996821171089252970391288210778661420", "0.9068996821171089252970391288210778661421"], "hexagonal_density_interval": ["0.9068996821171089252970391288210778661420", "0.9068996821171089252970391288210778661421"], "improves_reference": false, "large_discs": 1, "meets_density_target": false, "radius_ratio": "2/5", "radius_ratio_interval": ["0.4000000000000000000000000000000000000000", "0.4000000000000000000000000000000000000000"], "reduced_gram": ["4", "0", "2523/625"], "reference": "Fernique r1-to-1 flip-and-flow endpoint", "reference_ratio_interval": ["32285360795828213738660421984784366896593741987499/50000000000000000000000000000000000000000000000000", "64570721591656427477320843969568733793187483974999/100000000000000000000000000000000000000000000000000"], "small_discs": 1, "spatial_bins": [1, 1], "status": "valid", "translate_tests": 6, "valid": true}
+exit_code=0
+
+$ /Library/Developer/CommandLineTools/usr/bin/python3 verifier/check.py examples/dilute
+{"arithmetic_work_units": 1, "candidate_visits": 4, "density_comparison_exact_margin": "-40533/625", "density_interval": ["0.4049163864626844618462962582893581495187", "0.4049163864626844618462962582893581495188"], "hexagonal_density_interval": ["0.9068996821171089252970391288210778661420", "0.9068996821171089252970391288210778661421"], "improves_reference": false, "large_discs": 1, "meets_density_target": false, "radius_ratio": "2/5", "radius_ratio_interval": ["0.4000000000000000000000000000000000000000", "0.4000000000000000000000000000000000000000"], "reduced_gram": ["9", "0", "9"], "reference": "Fernique r1-to-1 flip-and-flow endpoint", "reference_ratio_interval": ["32285360795828213738660421984784366896593741987499/50000000000000000000000000000000000000000000000000", "64570721591656427477320843969568733793187483974999/100000000000000000000000000000000000000000000000000"], "small_discs": 1, "spatial_bins": [1, 1], "status": "valid", "translate_tests": 0, "valid": true}
+exit_code=0
+
+$ /Library/Developer/CommandLineTools/usr/bin/python3 verifier/check.py examples/published-06456
+{"arithmetic_work_units": 125, "candidate_visits": 16, "density_comparison_exact_margin": "5106573620212543048163139581824152284808774281421838332048775916934240832992573764434475131485123167664174798697317141/500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000", "density_interval": ["0.9069477511554099342272923711743929772996", "0.9069477511554099342272923711743929772997"], "hexagonal_density_interval": ["0.9068996821171089252970391288210778661420", "0.9068996821171089252970391288210778661421"], "improves_reference": false, "large_discs": 2, "meets_density_target": true, "radius_ratio": "807/1250", "radius_ratio_interval": ["0.6456000000000000000000000000000000000000", "0.6456000000000000000000000000000000000000"], "reduced_gram": ["5084528269583124963218811145797666538657332610501709627851579/500000000000000000000000000000000000000000000000000000000000", "-1329336636463148920669959771033924690020165568850924579031199/500000000000000000000000000000000000000000000000000000000000", "10169056539166249926437622291595333077314665221003419255703159/1000000000000000000000000000000000000000000000000000000000000"], "reference": "Fernique r1-to-1 flip-and-flow endpoint", "reference_ratio_interval": ["32285360795828213738660421984784366896593741987499/50000000000000000000000000000000000000000000000000", "64570721591656427477320843969568733793187483974999/100000000000000000000000000000000000000000000000000"], "small_discs": 2, "spatial_bins": [1, 1], "status": "valid", "translate_tests": 13, "valid": true}
+exit_code=0
+
+$ /Library/Developer/CommandLineTools/usr/bin/python3 verifier/check.py examples/published-near-endpoint
+{"arithmetic_work_units": 125, "candidate_visits": 16, "density_comparison_exact_margin": "1540602158768812414738827703933066475414517920147341009041122264898575507742418361905811557477876993670592501/976562500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000", "density_interval": ["0.9068996821245318814906183223271974617751", "0.9068996821245318814906183223271974617752"], "hexagonal_density_interval": ["0.9068996821171089252970391288210778661420", "0.9068996821171089252970391288210778661421"], "improves_reference": false, "large_discs": 2, "meets_density_target": true, "radius_ratio": "6457072159/10000000000", "radius_ratio_interval": ["0.6457072159000000000000000000000000000000", "0.6457072159000000000000000000000000000000"], "reduced_gram": ["508543200846340953143552283119761870747457620472483969960011/50000000000000000000000000000000000000000000000000000000000", "-665031140172195315891744900880132195546640646513228728682967/250000000000000000000000000000000000000000000000000000000000", "508543200846340953143552283119761870747457620472483969960011/50000000000000000000000000000000000000000000000000000000000"], "reference": "Fernique r1-to-1 flip-and-flow endpoint", "reference_ratio_interval": ["32285360795828213738660421984784366896593741987499/50000000000000000000000000000000000000000000000000", "64570721591656427477320843969568733793187483974999/100000000000000000000000000000000000000000000000000"], "small_discs": 2, "spatial_bins": [1, 1], "status": "valid", "translate_tests": 13, "valid": true}
+exit_code=0
+

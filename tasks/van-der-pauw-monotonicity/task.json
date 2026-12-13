@@ -1,0 +1,26 @@
+{
+  "id": "van-der-pauw-monotonicity",
+  "title": "Does enlarging a circular hole always decrease the van der Pauw response?",
+  "status": "local_draft",
+  "inspiration": {
+    "tournament": "IYPT",
+    "year": 2016,
+    "problem": 12
+  },
+  "answer_types": [
+    "lean_proof",
+    "certified_counterexample"
+  ],
+  "statement": "task.md",
+  "counterexample_checker": "verifier/check.py",
+  "proof_checker": "verifier/check_proof.py",
+  "performance_levels": null,
+  "python": "3.12.8",
+  "lean": "4.34.0-rc1",
+  "mathlib_commit": "de5ce8a9a66a4aa68a9bdbb35b63a06d34d9ca11",
+  "contributor": {
+    "name": "Yue Ma",
+    "affiliation": "Halıcıoğlu Data Science Institute, University of California San Diego"
+  },
+  "trials": "trials/results.json"
+}

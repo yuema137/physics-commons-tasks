@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "definitions_sha256": "f212d8b609a0d56bd17d5599b696591bae9394cf473b7bd21408c80b368117ae",
+  "logs": [
+    {
+      "command": [
+        "<lean-home>/toolchains/leanprover--lean4---v4.34.0-rc1/bin/lean",
+        "-j1",
+        "-M4096",
+        "-o",
+        "Definitions.olean",
+        "Definitions.lean"
+      ],
+      "returncode": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "<lean-home>/toolchains/leanprover--lean4---v4.34.0-rc1/bin/lean",
+        "-j1",
+        "-M4096",
+        "-o",
+        "Independent.olean",
+        "Independent.lean"
+      ],
+      "returncode": 0,
+      "output": "'IndependentReview.periodic_has_positive_period' depends on axioms: [propext, Classical.choice, Quot.sound]\n'IndependentReview.attraction_is_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]\n'IndependentReview.constant_waveform_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]\n'IndependentReview.zero_guard_direction_needed' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "command": [
+        "<lean-home>/toolchains/leanprover--lean4---v4.34.0-rc1/bin/leanchecker",
+        "-v",
+        "Definitions",
+        "Independent"
+      ],
+      "returncode": 0,
+      "output": "replaying Independent\nreplaying Definitions\n"
+    }
+  ],
+  "notice": "Known model controls only; no target conjecture proof."
+}

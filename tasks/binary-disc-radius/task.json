@@ -1,0 +1,29 @@
+{
+  "id": "binary-disc-radius",
+  "title": "Nearly equal discs that pack more densely when mixed",
+  "field": "statistical mechanics and discrete geometry",
+  "status": "reviewed proposal ready for publication",
+  "inspiration": "IYPT 2015 problem 1: Packing",
+  "submission": "packing.json",
+  "checker": "python3 verifier/check.py SUBMISSION_DIRECTORY",
+  "objective": "Maximize the small/large radius ratio among legal periodic binary disc packings strictly denser than pi/(2 sqrt(3)).",
+  "performance": ["radius_ratio", "density_interval", "meets_density_target", "improves_reference"],
+  "arithmetic": "Exact rational nonoverlap and threshold comparison; rational density enclosure.",
+  "resources": {
+    "file_bytes": 16777216,
+    "motif_count_cap": null,
+    "rational_component_bits": 8192,
+    "candidate_visits": 25000000,
+    "distance_tests": 25000000,
+    "arithmetic_work_units": 500000000,
+    "resource_exhaustion": "status=inconclusive, valid=null"
+  },
+  "reference": {
+    "name": "Fernique r1-to-1 flip-and-flow endpoint",
+    "lower": "0.64570721591656427477320843969568733793187483974998",
+    "upper": "0.64570721591656427477320843969568733793187483974999",
+    "source": "https://arxiv.org/abs/2107.14079v3"
+  },
+  "known_exclusion": "Fernique's Corollary 2 (arXiv v3) excludes advantage for r>=0.6468.",
+  "contributors": [{"name": "Yue Ma", "affiliation": "Halıcıoğlu Data Science Institute, University of California San Diego", "role": "proposer"}]
+}

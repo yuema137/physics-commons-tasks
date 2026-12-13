@@ -1,0 +1,19 @@
+test_axiom_audit (test_interface.SourceInterfaceTest) ... ok
+test_bad_import_rejected (test_interface.SourceInterfaceTest) ... ok
+test_custom_axiom_rejected (test_interface.SourceInterfaceTest) ... ok
+test_native_or_io_rejected (test_interface.SourceInterfaceTest) ... ok
+test_nested_comment (test_interface.SourceInterfaceTest) ... ok
+test_normal_math_proof_surface (test_interface.SourceInterfaceTest) ... ok
+test_sorry_rejected (test_interface.SourceInterfaceTest) ... ok
+test_controller_has_memory (test_model.ModelTest) ... ok
+test_energy_identity (test_model.ModelTest) ... ok
+test_initial_boundary_uses_reset_mode (test_model.ModelTest) ... ok
+test_known_in_phase_invariant (test_model.ModelTest) ... ok
+test_original_mass_equations (test_model.ModelTest) ... ok
+test_push_return_retains_stage (test_model.ModelTest) ... ok
+test_saltation_not_identity (test_model.ModelTest) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.086s
+
+OK

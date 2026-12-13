@@ -1,0 +1,18 @@
+[
+  {
+    "module": "Definitions",
+    "returncode": 0,
+    "output": ""
+  },
+  {
+    "module": "BroadControls",
+    "returncode": 0,
+    "output": ""
+  },
+  {
+    "module": "kernel_replay",
+    "returncode": 0,
+    "output": "replaying BroadControls\nreplaying Definitions\n",
+    "definitions_sha256": "2cf874750dea426878e1b4445e5d69d9a221268464d80c4a089328eeceda2761"
+  }
+]

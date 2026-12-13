@@ -1,0 +1,12 @@
+{
+  "initial_angle": 0,
+  "initial_angular_velocity": 1,
+  "old_mode": "waitPositive",
+  "old_closed_region_admits_state": true,
+  "right_hand_angular_derivative": 1,
+  "required_first_flight_duration": "h>0",
+  "old_first_flight_constraint": "angle(t)<=0 for 0<=t<=h",
+  "obstruction": "Continuous velocity stays positive on a sufficiently short initial subflight; angle starts at zero and therefore immediately becomes positive. This contradicts the closed waitPositive region.",
+  "uniform_phase_neighborhood": "Immediately before any transverse upward zero crossing, this outgoing boundary state is arbitrarily close to the orbit with the same old controller mode. Thus no uniform positive neighborhood can require old-mode complete solutions for all closed-region states.",
+  "repair": "Normalize outgoing boundary modes before initialization, or quantify only right-initialized compatible controller states. Do not remove nearby-solution existence."
+}

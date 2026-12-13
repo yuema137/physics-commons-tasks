@@ -1,0 +1,7 @@
+{
+  "mass_system_cases": 90,
+  "max_acceleration_error": 1.9895196601282805e-13,
+  "max_energy_derivative_error": 3.793398040130569e-09,
+  "memory_control": true,
+  "notice": "Independent original mass-system solve with varied positive parameters; length and gamma retain diagnostic instance parameterization. General Lean length/gamma formulas separately inspected."
+}

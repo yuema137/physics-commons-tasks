@@ -1,0 +1,1 @@
+{"reason": "command failed: lean -j1 -M4096 -o Audit.olean Audit.lean\nAudit.lean:3:63: error: Type mismatch\n  submittedProof\nhas type\n  True\nbut is expected to have type\n  VanDerPauw.Monotonicity\n'acceptedMonotonicityProof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n", "status": "proof_not_verified", "valid": false}

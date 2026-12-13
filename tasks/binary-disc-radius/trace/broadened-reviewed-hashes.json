@@ -1,0 +1,6 @@
+{
+  "task.md": "cc047ce203b631dae1ff1d27fde596f26dc0772eaffa1200098e04ad2b378c44",
+  "verifier/check.py": "502ba01b446f8b6fa5d3ecffdd9d9a4d48540a712df1eb689e64d310c1a6b48c",
+  "docs/verification.md": "f69bc0fa8c5c0b1d0dcf38b4d041d96f0ccaa96f7642dbc9e224a86d5e62881b",
+  "tests/reference_endpoint.py": "879157f5f5797cafbdc77622d0455c1d810c9011fe2ca851f4199feb82875b14"
+}

@@ -1,0 +1,8 @@
+{
+  "lean": "<lean-home>/toolchains/leanprover--lean4---v4.34.0-rc1/bin/lean",
+  "replay": "<lean-home>/toolchains/leanprover--lean4---v4.34.0-rc1/bin/leanchecker",
+  "library_path_roots": 9,
+  "all_library_paths_exist": false,
+  "version": "Lean (version 4.34.0-rc1, arm64-apple-darwin24.6.0, commit 3447a668783dbce1a8fdb97101dd067687b2b418, Release)",
+  "notice": "Direct final checker environment() returned pinned toolchain and manifest-based roots. Optional Cli cache root is absent locally; imported model dependencies are installed. This is an environment inspection, not an end-to-end final-container receipt."
+}

@@ -1,0 +1,16 @@
+{
+  "source_hashes": {
+    "task.md": "45dc4b84486d4c7977b0a167b6ab85984b0ae0d526b5395cc3b50957f54cefbc",
+    "lean/Definitions.lean": "f212d8b609a0d56bd17d5599b696591bae9394cf473b7bd21408c80b368117ae",
+    "verifier/check.py": "653944d65b3958bff6cdad239b46b4d4e064792678ba0d1a918ff0ea0a9f30d1",
+    "verifier/model.py": "d73c439549f201fb84ccd1bddc532306a48fa8a3c3ceb2ae3307d790b24e4190"
+  },
+  "mechanics": {
+    "mass_system_cases": 90,
+    "max_acceleration_error": 1.4210854715202004e-14,
+    "max_energy_derivative_error": 3.6987637952456964e-10,
+    "memory_control": true
+  },
+  "lean_controls_passed": true,
+  "false_proof_controls": 5
+}

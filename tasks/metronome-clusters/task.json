@@ -1,0 +1,17 @@
+{
+  "id": "metronome-more-than-five-clusters",
+  "title": "More than five stable metronome clusters",
+  "inspired_by": "IYPT 2017 problem 16",
+  "status": "local_draft",
+  "verification": "lean",
+  "claim_kinds": [
+    "existence",
+    "nonexistence"
+  ],
+  "theorem": "Metronome.NewClusterMotion",
+  "lean": "4.34.0-rc1",
+  "mathlib_commit": "de5ce8a9a66a4aa68a9bdbb35b63a06d34d9ca11",
+  "levels": false,
+  "proposer": "Yue Ma",
+  "affiliation": "Halıcıoğlu Data Science Institute, University of California San Diego"
+}
