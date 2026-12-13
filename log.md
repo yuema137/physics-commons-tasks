@@ -120,3 +120,11 @@ the submission request did not explicitly confirm the issue's CC BY license,
 archiving, follow-up-paper credit and public name/affiliation display terms.
 No issue was created. Restored the draft consent boxes to unchecked and
 marked contributor consent pending that explicit confirmation.
+
+
+## Explicit terms confirmation
+
+After the terms were listed separately, the proposer replied "同意并提交"
+(agree and submit). CC BY issue licensing, redistribution/archiving under
+the package licenses, contribution-based follow-up-paper credit and public
+name/affiliation display are now explicitly confirmed.
