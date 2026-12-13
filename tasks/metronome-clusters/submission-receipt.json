@@ -1,0 +1,12 @@
+{
+  "task": "metronome-clusters",
+  "number": 891,
+  "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/891",
+  "title": "[Newly posed problem] More than five stable clusters in identical driven pendulum clocks",
+  "state": "open",
+  "author": "yuema137",
+  "created_at": "2026-12-13T22:46:32Z",
+  "materials_commit": "5ac7f1292ee9a44a344933f6eb9040a84d861a73",
+  "body_sha256": "9841acd7c88905a1442aea7099f5f559dda6d396d682ffa32d8e354f85959f8d",
+  "body_verified": true
+}

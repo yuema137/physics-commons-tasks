@@ -1,7 +1,7 @@
 {
   "id": "broadband-acoustic-lens",
   "version": 1,
-  "status": "publication-ready",
+  "status": "submitted-for-review",
   "title": "Static binary apertures for broadband coherent ultrasound reception",
   "field": "acoustics",
   "statement": "task.md",
@@ -45,5 +45,6 @@
       "affiliation": "Halıcıoğlu Data Science Institute, University of California San Diego",
       "role": "proposer"
     }
-  ]
+  ],
+  "proposal_url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/890"
 }

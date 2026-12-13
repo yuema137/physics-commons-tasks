@@ -2,7 +2,7 @@
   "id": "metronome-more-than-five-clusters",
   "title": "More than five stable metronome clusters",
   "inspired_by": "IYPT 2017 problem 16",
-  "status": "local_draft",
+  "status": "submitted-for-review",
   "verification": "lean",
   "claim_kinds": [
     "existence",
@@ -13,5 +13,6 @@
   "mathlib_commit": "de5ce8a9a66a4aa68a9bdbb35b63a06d34d9ca11",
   "levels": false,
   "proposer": "Yue Ma",
-  "affiliation": "Halıcıoğlu Data Science Institute, University of California San Diego"
+  "affiliation": "Halıcıoğlu Data Science Institute, University of California San Diego",
+  "proposal_url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/891"
 }

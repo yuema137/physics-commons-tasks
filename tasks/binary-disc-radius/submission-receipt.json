@@ -1,0 +1,12 @@
+{
+  "task": "binary-disc-radius",
+  "number": 892,
+  "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/892",
+  "title": "[New problem] Largest radius ratio retaining a binary-disc packing advantage",
+  "state": "open",
+  "author": "yuema137",
+  "created_at": "2026-12-13T22:46:53Z",
+  "materials_commit": "5ac7f1292ee9a44a344933f6eb9040a84d861a73",
+  "body_sha256": "e07b16572d7141d7922173a0d4f45bd563e80c15b3a34f967c1c0cfd22927720",
+  "body_verified": true
+}

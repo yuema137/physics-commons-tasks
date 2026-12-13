@@ -10,10 +10,12 @@ notes under `tasks/`.
 |---|---|---|
 | Multi-pinhole apertures with higher energy concentration under defocus | [Task package](tasks/multi-pinhole-defocus/) · [Statement](tasks/multi-pinhole-defocus/task.md) | [#862](https://github.com/OpenRSI-Foundation/physics-commons/issues/862) |
 
-| Static apertures for broadband ultrasound reception | [Package](tasks/broadband-acoustic-lens/) · [Statement](tasks/broadband-acoustic-lens/task.md) | Proposal prepared |
-| More than five stable clusters in identical driven pendulum clocks | [Package](tasks/metronome-clusters/) · [Statement](tasks/metronome-clusters/task.md) | Proposal prepared |
-| Largest radius ratio retaining a binary-disc packing advantage | [Package](tasks/binary-disc-radius/) · [Statement](tasks/binary-disc-radius/task.md) | Proposal prepared |
-| Monotonicity of the van der Pauw response as a circular hole grows | [Package](tasks/van-der-pauw-monotonicity/) · [Statement](tasks/van-der-pauw-monotonicity/task.md) | Proposal prepared |
+| Static apertures for broadband ultrasound reception | [Package](tasks/broadband-acoustic-lens/) · [Statement](tasks/broadband-acoustic-lens/task.md) | [#890](https://github.com/OpenRSI-Foundation/physics-commons/issues/890) |
+| More than five stable clusters in identical driven pendulum clocks | [Package](tasks/metronome-clusters/) · [Statement](tasks/metronome-clusters/task.md) | [#891](https://github.com/OpenRSI-Foundation/physics-commons/issues/891) |
+| Largest radius ratio retaining a binary-disc packing advantage | [Package](tasks/binary-disc-radius/) · [Statement](tasks/binary-disc-radius/task.md) | [#892](https://github.com/OpenRSI-Foundation/physics-commons/issues/892) |
+| Monotonicity of the van der Pauw response as a circular hole grows | [Package](tasks/van-der-pauw-monotonicity/) · [Statement](tasks/van-der-pauw-monotonicity/task.md) | [#893](https://github.com/OpenRSI-Foundation/physics-commons/issues/893) |
+
+| Passive fluidic-diode shape design on its primary steady branch | [Package](tasks/tesla-valve/) · [Statement](tasks/tesla-valve/task.md) | [#894](https://github.com/OpenRSI-Foundation/physics-commons/issues/894) |
 
 The Lean proof tasks share the pinned environment in `container/`; build it as
 explained in [container/README.md](container/README.md), then follow each task README.

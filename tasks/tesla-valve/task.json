@@ -1,7 +1,7 @@
 {
   "id": "tesla-valve",
   "title": "Passive fluidic-diode shape design on its primary steady branch",
-  "status": "local-draft-for-human-review",
+  "status": "submitted-for-review",
   "iypt": {
     "year": 2018,
     "problem": 10
@@ -39,5 +39,6 @@
     "kind": "known analytic straight channel"
   },
   "known_baseline_only": true,
-  "new_optimized_design_claimed": false
+  "new_optimized_design_claimed": false,
+  "proposal_url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/894"
 }

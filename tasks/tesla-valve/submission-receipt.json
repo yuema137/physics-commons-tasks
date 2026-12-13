@@ -1,0 +1,12 @@
+{
+  "task": "tesla-valve",
+  "number": 894,
+  "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/894",
+  "title": "[Newly posed problem] Passive fluidic-diode shape design on its primary steady branch",
+  "state": "open",
+  "author": "yuema137",
+  "created_at": "2026-12-13T22:48:53Z",
+  "materials_commit": "ededc1154e1c18c79ad55ee9591a1f5af13ed896",
+  "body_sha256": "b9bee6a55dc6057ec5240fc4f0994e99026172277e6ef1ba7702a944ed116270",
+  "body_verified": true
+}

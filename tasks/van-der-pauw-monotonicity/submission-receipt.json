@@ -1,0 +1,12 @@
+{
+  "task": "van-der-pauw-monotonicity",
+  "number": 893,
+  "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/893",
+  "title": "[New problem] Monotonicity of the van der Pauw response as a circular hole grows",
+  "state": "open",
+  "author": "yuema137",
+  "created_at": "2026-12-13T22:47:14Z",
+  "materials_commit": "5ac7f1292ee9a44a344933f6eb9040a84d861a73",
+  "body_sha256": "9e5be0ac94dfdd31babcf00c1b1a5ac9246688412bff712c1bfe009018751d71",
+  "body_verified": true
+}

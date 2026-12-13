@@ -2,12 +2,17 @@
   "id": "binary-disc-radius",
   "title": "Nearly equal discs that pack more densely when mixed",
   "field": "statistical mechanics and discrete geometry",
-  "status": "reviewed proposal ready for publication",
+  "status": "submitted-for-review",
   "inspiration": "IYPT 2015 problem 1: Packing",
   "submission": "packing.json",
   "checker": "python3 verifier/check.py SUBMISSION_DIRECTORY",
   "objective": "Maximize the small/large radius ratio among legal periodic binary disc packings strictly denser than pi/(2 sqrt(3)).",
-  "performance": ["radius_ratio", "density_interval", "meets_density_target", "improves_reference"],
+  "performance": [
+    "radius_ratio",
+    "density_interval",
+    "meets_density_target",
+    "improves_reference"
+  ],
   "arithmetic": "Exact rational nonoverlap and threshold comparison; rational density enclosure.",
   "resources": {
     "file_bytes": 16777216,
@@ -25,5 +30,12 @@
     "source": "https://arxiv.org/abs/2107.14079v3"
   },
   "known_exclusion": "Fernique's Corollary 2 (arXiv v3) excludes advantage for r>=0.6468.",
-  "contributors": [{"name": "Yue Ma", "affiliation": "Halıcıoğlu Data Science Institute, University of California San Diego", "role": "proposer"}]
+  "contributors": [
+    {
+      "name": "Yue Ma",
+      "affiliation": "Halıcıoğlu Data Science Institute, University of California San Diego",
+      "role": "proposer"
+    }
+  ],
+  "proposal_url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/892"
 }

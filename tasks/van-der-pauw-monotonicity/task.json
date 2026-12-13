@@ -1,7 +1,7 @@
 {
   "id": "van-der-pauw-monotonicity",
   "title": "Does enlarging a circular hole always decrease the van der Pauw response?",
-  "status": "local_draft",
+  "status": "submitted-for-review",
   "inspiration": {
     "tournament": "IYPT",
     "year": 2016,
@@ -22,5 +22,6 @@
     "name": "Yue Ma",
     "affiliation": "Halıcıoğlu Data Science Institute, University of California San Diego"
   },
-  "trials": "trials/results.json"
+  "trials": "trials/results.json",
+  "proposal_url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/893"
 }
