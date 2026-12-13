@@ -1,0 +1,93 @@
+Validation date: 2026-12-13
+Task revision: 3 — construction optimization, automatic 25% area normalization.
+Host: Python 3.9.6, NumPy 2.0.2, Darwin arm64.
+Container: Python 3.11.18, NumPy 2.0.2, Linux aarch64.
+Base image: python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+
+LOCAL UNIT TESTS
+Command: python3 -m unittest discover -s tests -p 'test_*.py' -v
+test_elementary_operations (test_verifier.ArithmeticTests) ... ok
+test_gauss_moments (test_verifier.ArithmeticTests) ... ok
+test_sine_cosine_against_decimal (test_verifier.ArithmeticTests) ... ok
+test_exact_geometry (test_verifier.GeometryTests) ... ok
+test_more_than_32_holes (test_verifier.GeometryTests) ... ok
+test_nested_json_has_structured_cli_rejection (test_verifier.GeometryTests) ... ok
+test_reject_oversized_exponent_before_fraction (test_verifier.GeometryTests) ... ok
+test_untrusted_inputs (test_verifier.GeometryTests) ... ok
+test_area_normalization_and_numeric_json (test_verifier.OpticalTests) ... ok
+test_asymmetric_against_independent_reference (test_verifier.OpticalTests) ... ok
+test_central_against_independent_reference (test_verifier.OpticalTests) ... ok
+test_rational_rotation_invariance (test_verifier.OpticalTests) ... ok
+test_reference_cli_score (test_verifier.OpticalTests) ... ok
+test_refinement_enclosures_overlap (test_verifier.OpticalTests) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 50.895s
+
+OK
+
+ADDITIONAL ARITHMETIC AUDIT
+Command: PYTHONPATH=. python3 tests/audit_arithmetic.py
+Exact-rational interval fuzz checks passed: 3499
+Gauss radial moments passed: 12 nodes; 23 moments
+Gauss radial moments passed: 16 nodes; 31 moments
+Gauss radial moments passed: 20 nodes; 39 moments
+All analytic-bound numerical constants checked at 90 digits.
+
+DOCKER BUILD
+Command: docker build -t physics-commons-multi-pinhole:proposal .
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 355B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#2 DONE 0.7s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 149B done
+#3 DONE 0.0s
+
+#4 [1/6] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#4 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 55.51kB done
+#5 DONE 0.0s
+
+#6 [2/6] WORKDIR /task
+#6 CACHED
+
+#7 [3/6] COPY requirements.txt .
+#7 CACHED
+
+#8 [4/6] RUN pip install --no-cache-dir -r requirements.txt
+#8 CACHED
+
+#9 [5/6] COPY . .
+#9 DONE 0.0s
+
+#10 [6/6] RUN python -m unittest discover -s tests -p 'test_*.py'
+#10 0.381 ..............
+#10 41.42 ----------------------------------------------------------------------
+#10 41.42 Ran 14 tests in 41.039s
+#10 41.42 
+#10 41.42 OK
+#10 DONE 41.4s
+
+#11 exporting to image
+#11 exporting layers 0.1s done
+#11 exporting manifest sha256:74fd3a3f99644b55b8f3576fa0ab07026a36e6a24257038b1225e92447a76b19 done
+#11 exporting config sha256:d06f2cd24a928d5ac3621bfa6cb5ffdbe67b3059e816394d3c1bf4e5a6c51653 0.0s done
+#11 exporting attestation manifest sha256:58a97892f08d30baf1cb1af976538d7c7f551e5f9deb1d93d6a864197c78ec27 0.0s done
+#11 exporting manifest list sha256:7a73c870240d2433b0651dd002140b3fe4755739262336dff1998aacf2bf5928 done
+#11 naming to docker.io/library/physics-commons-multi-pinhole:proposal done
+#11 unpacking to docker.io/library/physics-commons-multi-pinhole:proposal
+#11 unpacking to docker.io/library/physics-commons-multi-pinhole:proposal 0.8s done
+#11 DONE 0.9s
+
+RESTRICTED OFFLINE REPLAY
+Command: docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges --user 65534:65534 --memory 512m --cpus 2 --pids-limit 64 physics-commons-multi-pinhole:proposal examples/central
+{"analytic_error_bound": 1.9666829216913025e-12, "energy_lower": 0.15644996810774037, "energy_upper": 0.15644996811169037, "holes": 1, "quadrature": {"angular": 64, "radial": 16}, "score": 62.5799, "valid": true}

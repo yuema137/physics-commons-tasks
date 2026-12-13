@@ -1,0 +1,32 @@
+{
+  "id": "multi-pinhole-defocus",
+  "version": 3,
+  "status": "proposed",
+  "title": "Multi-pinhole apertures with higher energy concentration under defocus",
+  "field": "optics",
+  "statement": "task.md",
+  "model": {
+    "pupil_radius": "1",
+    "area_fraction": "1/4",
+    "defocus_phase_coefficient_radians": "8",
+    "collection_disk_radius": "2",
+    "fourier_exponent": "-i q dot u",
+    "research_hole_count": "arbitrary positive finite integer",
+    "parameter_provenance": "proposal-defined"
+  },
+  "construction_checker": {
+    "command": "python verifier/check.py SUBMISSION_DIRECTORY",
+    "input": "aperture.json",
+    "input_coordinates": "JSON numbers or numeric strings, parsed as exact rationals",
+    "score": "400 times the lower endpoint of E, rounded down to four decimal places",
+    "score_direction": "maximize",
+    "area_normalization": "Scale centers and radii by 1/(2*sqrt(sum r_j^2)) before evaluation."
+  },
+  "contributor": {
+    "name": "Yue Ma",
+    "affiliation": "Halıcıoğlu Data Science Institute, University of California San Diego",
+    "role": "proposer",
+    "credit_consent": "confirmed_by_proposer"
+  },
+  "goal": "Submit a circular-hole arrangement with energy concentration E as high as possible."
+}

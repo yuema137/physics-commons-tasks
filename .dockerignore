@@ -1,0 +1,11 @@
+__pycache__
+**/__pycache__
+*.pyc
+.venv
+.git
+trace
+issue.md
+SHA256SUMS
+validation.txt
+check_output.txt
+log.md

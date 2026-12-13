@@ -1,0 +1,5 @@
+$ python3 verifier/check.py examples/central
+{"analytic_error_bound": 1.9666829216913025e-12, "energy_lower": 0.15644996810774037, "energy_upper": 0.15644996811169037, "holes": 1, "quadrature": {"angular": 64, "radial": 16}, "score": 62.5799, "valid": true}
+
+$ python3 verifier/check.py examples/four
+{"analytic_error_bound": 1.9666829216913025e-12, "energy_lower": 0.07454287710224246, "energy_upper": 0.07454287710618625, "holes": 4, "quadrature": {"angular": 64, "radial": 16}, "score": 29.8171, "valid": true}
