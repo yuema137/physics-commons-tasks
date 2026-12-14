@@ -1,5 +1,8 @@
 # Annular van der Pauw monotonicity
 
+Proposal submitted for review: [#893](https://github.com/OpenRSI-Foundation/physics-commons/issues/893).
+
+
 Does enlarging a central insulating circular hole always decrease the
 van der Pauw function, with four fixed outer point contacts? Submit either
 a complete Lean proof or an explicit, rigorously checked counterexample.

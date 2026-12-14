@@ -1,5 +1,8 @@
 # Passive fluidic-diode shape design
 
+Proposal submitted for review: [#894](https://github.com/OpenRSI-Foundation/physics-commons/issues/894).
+
+
 Design a periodic two-dimensional channel that requires more pressure for backward flow than for the same forward flow. Compare designs at the same positive Reynolds parameter and keep the forward pressure drop at most 80. The geometry is any finite union of rational polygons; there is no fixed grid. Read [task.md](task.md) and the undergraduate Chinese explanation [REVIEW.zh.md](REVIEW.zh.md).
 
 ## Verified baseline

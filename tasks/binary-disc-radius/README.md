@@ -1,5 +1,8 @@
 # Binary-disc radius task
 
+Proposal submitted for review: [#892](https://github.com/OpenRSI-Foundation/physics-commons/issues/892).
+
+
 Construct a two-size periodic disc packing denser than equal-disc hexagonal
 packing, with the small/large radius ratio as high as possible.
 
@@ -36,6 +39,6 @@ exact geometry validity and certified performance, without level labels.
 
 Proposer: Yue Ma, Halıcıoğlu Data Science Institute,
 University of California San Diego. Prepared locally for human review;
-this package has not been submitted to Physics Commons.
+the proposal has been submitted to Physics Commons for review.
 
 Original code: Apache-2.0. Original text: CC BY 4.0. See NOTICE.

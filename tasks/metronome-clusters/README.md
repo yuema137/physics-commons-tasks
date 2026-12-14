@@ -1,5 +1,8 @@
 # More than five stable metronome clusters
 
+Proposal submitted for review: [#891](https://github.com/OpenRSI-Foundation/physics-commons/issues/891).
+
+
 Local Physics Commons task draft, inspired by IYPT 2017 problem 16.
 The task asks whether more than five stable periodic clusters can occur beyond
 the complete antiphase-pair family. Population size and shared positive physical
@@ -8,7 +11,7 @@ hysteretic escapement are retained. The question and exact result are in [task.m
 and [lean/Definitions.lean](lean/Definitions.lean).
 
 The numerical tools preserve the full model, but only the Lean checker can
-accept a research answer. The task has not been solved or publicly submitted.
+accept a research answer. The research question remains open; the proposal has been submitted for review.
 
 ## Run
 

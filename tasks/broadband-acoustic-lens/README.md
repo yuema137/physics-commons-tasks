@@ -1,5 +1,8 @@
 # Broadband acoustic reception with nested aperture contours
 
+Proposal submitted for review: [#890](https://github.com/OpenRSI-Foundation/physics-commons/issues/890).
+
+
 A Physics Commons task inspired by IYPT 2016 problem 3. Design a
 single static opening pattern to improve the weakest receive power gain over
 360–440 kHz. A finite circular receiver coherently averages complex pressure.
