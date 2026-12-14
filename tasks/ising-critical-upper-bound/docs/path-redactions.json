@@ -1,0 +1,6 @@
+{
+  "redacted_paths": [
+    "trials/final-proof-replay.json"
+  ],
+  "note": "Only local machine paths were redacted; these are selected execution receipts, not a full trajectory."
+}

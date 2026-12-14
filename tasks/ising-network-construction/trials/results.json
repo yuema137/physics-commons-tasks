@@ -1,0 +1,1006 @@
+{
+  "all_match": true,
+  "trials": [
+    {
+      "name": "square",
+      "command": [
+        "python3",
+        "verifier/check.py",
+        "trials/inputs/square"
+      ],
+      "expected_status": "verified",
+      "observed": {
+        "status": "verified",
+        "valid": true,
+        "q_budget": 12,
+        "actual_max_degree": 4,
+        "vertex_orbits": 1,
+        "edge_orbits": 2,
+        "face_orbits": 1,
+        "faces": [
+          {
+            "darts": [
+              0,
+              2,
+              1,
+              3
+            ],
+            "twice_area": "2",
+            "winding": [
+              0,
+              0
+            ]
+          }
+        ],
+        "polynomial_computation": {
+          "algorithm": "degree-one/two elimination and frontier parity dynamic programming",
+          "virtual_edges": 2,
+          "eliminated_vertices": 0,
+          "state_visits": 3,
+          "peak_states": 4
+        },
+        "critical_polynomial": [
+          1,
+          -2,
+          -1
+        ],
+        "critical_weight_interval": [
+          "500753470387389255430907/1208925819614629174706176",
+          "125188367596847313857727/302231454903657293676544"
+        ],
+        "theta_interval": [
+          "22472922856181411186261371329/9903520314283042199192993792",
+          "179783382849451289490091377985/79228162514264337593543950336"
+        ],
+        "theta_decimal_interval": [
+          "2.26918531421302196811",
+          "2.26918531421302196812"
+        ],
+        "reference": {
+          "name": "triangular-base Apollonian construction",
+          "degree": 12,
+          "iterations": 1,
+          "theta_interval": [
+            "198349673299654810063390749557/39614081257132168796771975168",
+            "99174836649827405031695374783/19807040628566084398385987584"
+          ],
+          "scope": "named attainable baseline, not a claim of best-known performance at every q"
+        },
+        "comparison_with_reference": "strictly_below",
+        "work_used": 378
+      },
+      "exit_code": 0,
+      "elapsed_seconds": 0.06555895799999999,
+      "matches": true
+    },
+    {
+      "name": "triangular",
+      "command": [
+        "python3",
+        "verifier/check.py",
+        "trials/inputs/triangular"
+      ],
+      "expected_status": "verified",
+      "observed": {
+        "status": "verified",
+        "valid": true,
+        "q_budget": 12,
+        "actual_max_degree": 6,
+        "vertex_orbits": 1,
+        "edge_orbits": 3,
+        "face_orbits": 2,
+        "faces": [
+          {
+            "darts": [
+              0,
+              2,
+              5
+            ],
+            "twice_area": "1",
+            "winding": [
+              0,
+              0
+            ]
+          },
+          {
+            "darts": [
+              1,
+              3,
+              4
+            ],
+            "twice_area": "1",
+            "winding": [
+              0,
+              0
+            ]
+          }
+        ],
+        "polynomial_computation": {
+          "algorithm": "degree-one/two elimination and frontier parity dynamic programming",
+          "virtual_edges": 3,
+          "eliminated_vertices": 0,
+          "state_visits": 7,
+          "peak_states": 8
+        },
+        "critical_polynomial": [
+          1,
+          -3,
+          -3,
+          1
+        ],
+        "critical_weight_interval": [
+          "323930697074873010018955/1208925819614629174706176",
+          "80982674268718252504739/302231454903657293676544"
+        ],
+        "theta_interval": [
+          "288466325496197438007348035123/79228162514264337593543950336",
+          "288466325496197438007348971109/79228162514264337593543950336"
+        ],
+        "theta_decimal_interval": [
+          "3.64095690650734957445",
+          "3.64095690650734957446"
+        ],
+        "reference": {
+          "name": "triangular-base Apollonian construction",
+          "degree": 12,
+          "iterations": 1,
+          "theta_interval": [
+            "198349673299654810063390749557/39614081257132168796771975168",
+            "99174836649827405031695374783/19807040628566084398385987584"
+          ],
+          "scope": "named attainable baseline, not a claim of best-known performance at every q"
+        },
+        "comparison_with_reference": "strictly_below",
+        "work_used": 469
+      },
+      "exit_code": 0,
+      "elapsed_seconds": 0.058812791999999975,
+      "matches": true
+    },
+    {
+      "name": "laves-star",
+      "command": [
+        "python3",
+        "verifier/check.py",
+        "trials/inputs/laves-star"
+      ],
+      "expected_status": "verified",
+      "observed": {
+        "status": "verified",
+        "valid": true,
+        "q_budget": 12,
+        "actual_max_degree": 12,
+        "vertex_orbits": 3,
+        "edge_orbits": 9,
+        "face_orbits": 6,
+        "faces": [
+          {
+            "darts": [
+              0,
+              9,
+              6
+            ],
+            "twice_area": "1/3",
+            "winding": [
+              0,
+              0
+            ]
+          },
+          {
+            "darts": [
+              1,
+              17,
+              14
+            ],
+            "twice_area": "1/3",
+            "winding": [
+              0,
+              0
+            ]
+          },
+          {
+            "darts": [
+              2,
+              11,
+              8
+            ],
+            "twice_area": "1/3",
+            "winding": [
+              0,
+              0
+            ]
+          },
+          {
+            "darts": [
+              3,
+              13,
+              16
+            ],
+            "twice_area": "1/3",
+            "winding": [
+              0,
+              0
+            ]
+          },
+          {
+            "darts": [
+              4,
+              15,
+              12
+            ],
+            "twice_area": "1/3",
+            "winding": [
+              0,
+              0
+            ]
+          },
+          {
+            "darts": [
+              5,
+              7,
+              10
+            ],
+            "twice_area": "1/3",
+            "winding": [
+              0,
+              0
+            ]
+          }
+        ],
+        "polynomial_computation": {
+          "algorithm": "degree-one/two elimination and frontier parity dynamic programming",
+          "virtual_edges": 9,
+          "eliminated_vertices": 0,
+          "state_visits": 159,
+          "peak_states": 48
+        },
+        "critical_polynomial": [
+          1,
+          -3,
+          -9,
+          -5,
+          -9,
+          -21,
+          -15,
+          -3
+        ],
+        "critical_weight_interval": [
+          "238284942287640899130007/1208925819614629174706176",
+          "29785617785955112391251/151115727451828646838272"
+        ],
+        "theta_interval": [
+          "99174836649827405031695068585/19807040628566084398385987584",
+          "396699346599309620126781983793/79228162514264337593543950336"
+        ],
+        "theta_decimal_interval": [
+          "5.00704969054264476969",
+          "5.00704969054264476970"
+        ],
+        "reference": {
+          "name": "triangular-base Apollonian construction",
+          "degree": 12,
+          "iterations": 1,
+          "theta_interval": [
+            "198349673299654810063390749557/39614081257132168796771975168",
+            "99174836649827405031695374783/19807040628566084398385987584"
+          ],
+          "scope": "named attainable baseline, not a claim of best-known performance at every q"
+        },
+        "comparison_with_reference": "not_separated",
+        "work_used": 1079
+      },
+      "exit_code": 0,
+      "elapsed_seconds": 0.06863966600000002,
+      "matches": true
+    },
+    {
+      "name": "triangular-supercell-2x2",
+      "command": [
+        "python3",
+        "verifier/check.py",
+        "trials/inputs/triangular-supercell-2x2"
+      ],
+      "expected_status": "verified",
+      "observed": {
+        "status": "verified",
+        "valid": true,
+        "q_budget": 12,
+        "actual_max_degree": 6,
+        "vertex_orbits": 4,
+        "edge_orbits": 12,
+        "face_orbits": 8,
+        "faces": [
+          {
+            "darts": [
+              0,
+              8,
+              5
+            ],
+            "twice_area": "1/4",
+            "winding": [
+              0,
+              0
+            ]
+          },
+          {
+            "darts": [
+              1,
+              15,
+              16
+            ],
+            "twice_area": "1/4",
+            "winding": [
+              0,
+              0
+            ]
+          },
+          {
+            "darts": [
+              2,
+              11,
+              6
+            ],
+            "twice_area": "1/4",
+            "winding": [
+              0,
+              0
+            ]
+          },
+          {
+            "darts": [
+              3,
+              4,
+              13
+            ],
+            "twice_area": "1/4",
+            "winding": [
+              0,
+              0
+            ]
+          },
+          {
+            "darts": [
+              7,
+              21,
+              22
+            ],
+            "twice_area": "1/4",
+            "winding": [
+              0,
+              0
+            ]
+          },
+          {
+            "darts": [
+              9,
+              10,
+              19
+            ],
+            "twice_area": "1/4",
+            "winding": [
+              0,
+              0
+            ]
+          },
+          {
+            "darts": [
+              12,
+              20,
+              17
+            ],
+            "twice_area": "1/4",
+            "winding": [
+              0,
+              0
+            ]
+          },
+          {
+            "darts": [
+              14,
+              23,
+              18
+            ],
+            "twice_area": "1/4",
+            "winding": [
+              0,
+              0
+            ]
+          }
+        ],
+        "polynomial_computation": {
+          "algorithm": "degree-one/two elimination and frontier parity dynamic programming",
+          "virtual_edges": 12,
+          "eliminated_vertices": 0,
+          "state_visits": 467,
+          "peak_states": 102
+        },
+        "critical_polynomial": [
+          1,
+          0,
+          -6,
+          -16,
+          -33,
+          -48,
+          -52,
+          -48,
+          -33,
+          -16,
+          -6,
+          0,
+          1
+        ],
+        "critical_weight_interval": [
+          "323930697074873010018955/1208925819614629174706176",
+          "80982674268718252504739/302231454903657293676544"
+        ],
+        "theta_interval": [
+          "288466325496197438007348035123/79228162514264337593543950336",
+          "288466325496197438007348971109/79228162514264337593543950336"
+        ],
+        "theta_decimal_interval": [
+          "3.64095690650734957445",
+          "3.64095690650734957446"
+        ],
+        "reference": {
+          "name": "triangular-base Apollonian construction",
+          "degree": 12,
+          "iterations": 1,
+          "theta_interval": [
+            "198349673299654810063390749557/39614081257132168796771975168",
+            "99174836649827405031695374783/19807040628566084398385987584"
+          ],
+          "scope": "named attainable baseline, not a claim of best-known performance at every q"
+        },
+        "comparison_with_reference": "strictly_below",
+        "work_used": 1838
+      },
+      "exit_code": 0,
+      "elapsed_seconds": 0.06968687499999998,
+      "matches": true
+    },
+    {
+      "name": "apollonian-degree24",
+      "command": [
+        "python3",
+        "verifier/check.py",
+        "trials/inputs/apollonian-degree24"
+      ],
+      "expected_status": "verified",
+      "observed": {
+        "status": "verified",
+        "valid": true,
+        "q_budget": 24,
+        "actual_max_degree": 24,
+        "vertex_orbits": 9,
+        "edge_orbits": 27,
+        "face_orbits": 18,
+        "faces": [
+          {
+            "darts": [
+              0,
+              21,
+              18
+            ],
+            "twice_area": "1/9",
+            "winding": [
+              0,
+              0
+            ]
+          },
+          {
+            "darts": [
+              1,
+              27,
+              24
+            ],
+            "twice_area": "1/9",
+            "winding": [
+              0,
+              0
+            ]
+          },
+          {
+            "darts": [
+              2,
+              33,
+              30
+            ],
+            "twice_area": "1/9",
+            "winding": [
+              0,
+              0
+            ]
+          },
+          {
+            "darts": [
+              3,
+              39,
+              36
+            ],
+            "twice_area": "1/9",
+            "winding": [
+              0,
+              0
+            ]
+          },
+          {
+            "darts": [
+              4,
+              45,
+              42
+            ],
+            "twice_area": "1/9",
+            "winding": [
+              0,
+              0
+            ]
+          },
+          {
+            "darts": [
+              5,
+              51,
+              48
+            ],
+            "twice_area": "1/9",
+            "winding": [
+              0,
+              0
+            ]
+          },
+          {
+            "darts": [
+              6,
+              19,
+              22
+            ],
+            "twice_area": "1/9",
+            "winding": [
+              0,
+              0
+            ]
+          },
+          {
+            "darts": [
+              7,
+              53,
+              50
+            ],
+            "twice_area": "1/9",
+            "winding": [
+              0,
+              0
+            ]
+          },
+          {
+            "darts": [
+              8,
+              31,
+              34
+            ],
+            "twice_area": "1/9",
+            "winding": [
+              0,
+              0
+            ]
+          },
+          {
+            "darts": [
+              9,
+              23,
+              20
+            ],
+            "twice_area": "1/9",
+            "winding": [
+              0,
+              0
+            ]
+          },
+          {
+            "darts": [
+              10,
+              49,
+              52
+            ],
+            "twice_area": "1/9",
+            "winding": [
+              0,
+              0
+            ]
+          },
+          {
+            "darts": [
+              11,
+              35,
+              32
+            ],
+            "twice_area": "1/9",
+            "winding": [
+              0,
+              0
+            ]
+          },
+          {
+            "darts": [
+              12,
+              43,
+              46
+            ],
+            "twice_area": "1/9",
+            "winding": [
+              0,
+              0
+            ]
+          },
+          {
+            "darts": [
+              13,
+              41,
+              38
+            ],
+            "twice_area": "1/9",
+            "winding": [
+              0,
+              0
+            ]
+          },
+          {
+            "darts": [
+              14,
+              25,
+              28
+            ],
+            "twice_area": "1/9",
+            "winding": [
+              0,
+              0
+            ]
+          },
+          {
+            "darts": [
+              15,
+              47,
+              44
+            ],
+            "twice_area": "1/9",
+            "winding": [
+              0,
+              0
+            ]
+          },
+          {
+            "darts": [
+              16,
+              37,
+              40
+            ],
+            "twice_area": "1/9",
+            "winding": [
+              0,
+              0
+            ]
+          },
+          {
+            "darts": [
+              17,
+              29,
+              26
+            ],
+            "twice_area": "1/9",
+            "winding": [
+              0,
+              0
+            ]
+          }
+        ],
+        "polynomial_computation": {
+          "algorithm": "degree-one/two elimination and frontier parity dynamic programming",
+          "virtual_edges": 27,
+          "eliminated_vertices": 0,
+          "state_visits": 50571,
+          "peak_states": 13228
+        },
+        "critical_polynomial": [
+          1,
+          -3,
+          -15,
+          -23,
+          -108,
+          -384,
+          -916,
+          -2244,
+          -5034,
+          -9282,
+          -15450,
+          -23706,
+          -31732,
+          -37260,
+          -39444,
+          -36580,
+          -28335,
+          -18003,
+          -9199,
+          -3495,
+          -840,
+          -92
+        ],
+        "critical_weight_interval": [
+          "92380817969505211928261/604462909807314587353088",
+          "184761635939010423856523/1208925819614629174706176"
+        ],
+        "theta_interval": [
+          "128585321698124687563143658927/19807040628566084398385987584",
+          "514341286792498750252577463767/79228162514264337593543950336"
+        ],
+        "theta_decimal_interval": [
+          "6.49189972946672972363",
+          "6.49189972946672972364"
+        ],
+        "reference": {
+          "name": "triangular-base Apollonian construction",
+          "degree": 24,
+          "iterations": 2,
+          "theta_interval": [
+            "514341286792498750252576497609/79228162514264337593543950336",
+            "514341286792498750252576497613/79228162514264337593543950336"
+          ],
+          "scope": "named attainable baseline, not a claim of best-known performance at every q"
+        },
+        "comparison_with_reference": "not_separated",
+        "work_used": 53365
+      },
+      "exit_code": 0,
+      "elapsed_seconds": 0.10928483299999997,
+      "matches": true
+    },
+    {
+      "name": "curved-square",
+      "command": [
+        "python3",
+        "verifier/check.py",
+        "trials/inputs/curved-square"
+      ],
+      "expected_status": "verified",
+      "observed": {
+        "status": "verified",
+        "valid": true,
+        "q_budget": 12,
+        "actual_max_degree": 4,
+        "vertex_orbits": 1,
+        "edge_orbits": 2,
+        "face_orbits": 1,
+        "faces": [
+          {
+            "darts": [
+              0,
+              2,
+              1,
+              3
+            ],
+            "twice_area": "2",
+            "winding": [
+              0,
+              0
+            ]
+          }
+        ],
+        "polynomial_computation": {
+          "algorithm": "degree-one/two elimination and frontier parity dynamic programming",
+          "virtual_edges": 2,
+          "eliminated_vertices": 0,
+          "state_visits": 3,
+          "peak_states": 4
+        },
+        "critical_polynomial": [
+          1,
+          -2,
+          -1
+        ],
+        "critical_weight_interval": [
+          "500753470387389255430907/1208925819614629174706176",
+          "125188367596847313857727/302231454903657293676544"
+        ],
+        "theta_interval": [
+          "22472922856181411186261371329/9903520314283042199192993792",
+          "179783382849451289490091377985/79228162514264337593543950336"
+        ],
+        "theta_decimal_interval": [
+          "2.26918531421302196811",
+          "2.26918531421302196812"
+        ],
+        "reference": {
+          "name": "triangular-base Apollonian construction",
+          "degree": 12,
+          "iterations": 1,
+          "theta_interval": [
+            "198349673299654810063390749557/39614081257132168796771975168",
+            "99174836649827405031695374783/19807040628566084398385987584"
+          ],
+          "scope": "named attainable baseline, not a claim of best-known performance at every q"
+        },
+        "comparison_with_reference": "strictly_below",
+        "work_used": 379
+      },
+      "exit_code": 0,
+      "elapsed_seconds": 0.06349637499999994,
+      "matches": true
+    },
+    {
+      "name": "square-with-leaf",
+      "command": [
+        "python3",
+        "verifier/check.py",
+        "trials/inputs/square-with-leaf"
+      ],
+      "expected_status": "verified",
+      "observed": {
+        "status": "verified",
+        "valid": true,
+        "q_budget": 12,
+        "actual_max_degree": 5,
+        "vertex_orbits": 2,
+        "edge_orbits": 3,
+        "face_orbits": 1,
+        "faces": [
+          {
+            "darts": [
+              0,
+              2,
+              1,
+              3,
+              4,
+              5
+            ],
+            "twice_area": "2",
+            "winding": [
+              0,
+              0
+            ]
+          }
+        ],
+        "polynomial_computation": {
+          "algorithm": "degree-one/two elimination and frontier parity dynamic programming",
+          "virtual_edges": 2,
+          "eliminated_vertices": 1,
+          "state_visits": 3,
+          "peak_states": 4
+        },
+        "critical_polynomial": [
+          1,
+          -2,
+          -1
+        ],
+        "critical_weight_interval": [
+          "500753470387389255430907/1208925819614629174706176",
+          "125188367596847313857727/302231454903657293676544"
+        ],
+        "theta_interval": [
+          "22472922856181411186261371329/9903520314283042199192993792",
+          "179783382849451289490091377985/79228162514264337593543950336"
+        ],
+        "theta_decimal_interval": [
+          "2.26918531421302196811",
+          "2.26918531421302196812"
+        ],
+        "reference": {
+          "name": "triangular-base Apollonian construction",
+          "degree": 12,
+          "iterations": 1,
+          "theta_interval": [
+            "198349673299654810063390749557/39614081257132168796771975168",
+            "99174836649827405031695374783/19807040628566084398385987584"
+          ],
+          "scope": "named attainable baseline, not a claim of best-known performance at every q"
+        },
+        "comparison_with_reference": "strictly_below",
+        "work_used": 391
+      },
+      "exit_code": 0,
+      "elapsed_seconds": 0.09724975000000002,
+      "matches": true
+    },
+    {
+      "name": "crossing-diagonals",
+      "command": [
+        "python3",
+        "verifier/check.py",
+        "trials/inputs/crossing-diagonals"
+      ],
+      "expected_status": "invalid",
+      "observed": {
+        "status": "invalid",
+        "valid": false,
+        "reason": "periodic edges intersect away from their common physical endpoint"
+      },
+      "exit_code": 1,
+      "elapsed_seconds": 0.05080737499999999,
+      "matches": true
+    },
+    {
+      "name": "disconnected-infinite-lift",
+      "command": [
+        "python3",
+        "verifier/check.py",
+        "trials/inputs/disconnected-infinite-lift"
+      ],
+      "expected_status": "invalid",
+      "observed": {
+        "status": "invalid",
+        "valid": false,
+        "reason": "infinite periodic graph disconnected (cycle-shift lattice is not Z^2)"
+      },
+      "exit_code": 1,
+      "elapsed_seconds": 0.03053312499999994,
+      "matches": true
+    },
+    {
+      "name": "reversed-duplicate",
+      "command": [
+        "python3",
+        "verifier/check.py",
+        "trials/inputs/reversed-duplicate"
+      ],
+      "expected_status": "invalid",
+      "observed": {
+        "status": "invalid",
+        "valid": false,
+        "reason": "physical repeated bond"
+      },
+      "exit_code": 1,
+      "elapsed_seconds": 0.052144957999999964,
+      "matches": true
+    },
+    {
+      "name": "degree-budget",
+      "command": [
+        "python3",
+        "verifier/check.py",
+        "trials/inputs/degree-budget"
+      ],
+      "expected_status": "invalid",
+      "observed": {
+        "status": "invalid",
+        "valid": false,
+        "reason": "actual maximum degree exceeds q_budget"
+      },
+      "exit_code": 1,
+      "elapsed_seconds": 0.037577792,
+      "matches": true
+    },
+    {
+      "name": "resource-control",
+      "command": [
+        "python3",
+        "verifier/check.py",
+        "trials/inputs/resource-control",
+        "--work-limit",
+        "1"
+      ],
+      "expected_status": "inconclusive",
+      "observed": {
+        "status": "inconclusive",
+        "valid": null,
+        "reason": "arithmetic work or elapsed-time budget exhausted"
+      },
+      "exit_code": 2,
+      "elapsed_seconds": 0.04573312500000004,
+      "matches": true
+    },
+    {
+      "name": "large-budget-token",
+      "command": [
+        "python3",
+        "verifier/check.py",
+        "trials/inputs/large-budget-token"
+      ],
+      "expected_status": "inconclusive",
+      "observed": {
+        "status": "inconclusive",
+        "valid": null,
+        "reason": "integer exceeds arithmetic budget"
+      },
+      "exit_code": 2,
+      "elapsed_seconds": 0.04973099999999997,
+      "matches": true
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+Ising universal upper-bound task
+Copyright 2026 Yue Ma.
+Original task documentation: CC BY 4.0. Original Python and Lean source: Apache 2.0.
+Graph verifier shared with ../ising-network-construction/.
+Curve interval module by the task contributors, shared from ../../support/ising_curve.py.
+Proof checker adapted from the van-der-pauw-monotonicity task by the same contributor.
+Lean and Mathlib are separately installed pinned dependencies under their own licences.
+Primary papers are cited as scientific sources; their full text is not redistributed.

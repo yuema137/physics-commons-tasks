@@ -26,6 +26,9 @@ WORKDIR /opt/mathlib
 RUN lake exe cache get \
     Mathlib/Analysis/SpecialFunctions/Trigonometric/Basic.lean \
     Mathlib/Topology/Algebra/InfiniteSum/Real.lean \
-    Mathlib/Analysis/Calculus/Deriv/Basic.lean Mathlib/Tactic.lean
+    Mathlib/Analysis/Calculus/Deriv/Basic.lean Mathlib/Tactic.lean \
+    Mathlib/Analysis/SpecialFunctions/Log/Basic.lean \
+    Mathlib/Analysis/SpecialFunctions/Pow/Real.lean \
+    Mathlib/Analysis/Real/Sqrt.lean Mathlib/Topology/Defs/Filter.lean
 ENV PYTHONDONTWRITEBYTECODE=1
 WORKDIR /task

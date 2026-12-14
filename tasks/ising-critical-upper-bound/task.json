@@ -1,0 +1,50 @@
+{
+  "id": "ising-critical-upper-bound",
+  "title": "Is there a universal temperature limit for planar Ising networks?",
+  "status": "prepared-with-author-solution",
+  "field": "statistical mechanics",
+  "answer_types": [
+    "lean_proof",
+    "certified_counterexample"
+  ],
+  "statement": "task.md",
+  "counterexample_checker": "python3 verifier/check.py SUBMISSION_DIRECTORY",
+  "proof_checker": "python3 verifier/check_proof.py SUBMISSION_DIRECTORY",
+  "performance_levels": null,
+  "python": "3.12.8",
+  "lean": "4.34.0-rc1",
+  "mathlib_commit": "de5ce8a9a66a4aa68a9bdbb35b63a06d34d9ca11",
+  "resources": {
+    "file_bytes": 16777216,
+    "rational_token_characters": 2500,
+    "rational_component_bits": 8192,
+    "arithmetic_work_units": 5000000,
+    "seconds": 120,
+    "precision_bits": [
+      32,
+      1024
+    ],
+    "curve_iterations": [
+      1,
+      200000
+    ],
+    "unit_cell_vertex_cap": null,
+    "resource_exhaustion": "status=inconclusive, valid=null",
+    "frontier_state_cap": 1000000,
+    "budgets_configurable": true
+  },
+  "contributor": {
+    "name": "Yue Ma",
+    "affiliation": "Halıcıoğlu Data Science Institute, University of California San Diego"
+  },
+  "trials": "trials/results.json",
+  "sources": [
+    "https://doi.org/10.1103/y4zd-dffy",
+    "https://arxiv.org/html/2605.10017v2",
+    "https://doi.org/10.1214/EJP.v18-2352"
+  ],
+  "open_problem": false,
+  "companion_task": "ising-network-construction",
+  "scientific_status": "author_solution_available_for_separate_review",
+  "author_solution_available": true
+}

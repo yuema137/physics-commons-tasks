@@ -1,0 +1,5 @@
+**/__pycache__
+**/*.olean
+**/*.ilean
+.git
+trials/outputs

@@ -42,3 +42,14 @@ Original documentation is [CC BY 4.0](tasks/multi-pinhole-defocus/LICENSES/CC-BY
 and original code is [Apache-2.0](tasks/multi-pinhole-defocus/LICENSES/Apache-2.0.txt),
 as recorded in each task's notice. Cited publications retain their own rights.
 
+
+## Ising-network proposals
+
+| Task | Materials | Submission status |
+| --- | --- | --- |
+| Higher critical temperatures in planar periodic Ising networks | [Task package](tasks/ising-network-construction/) | Proposal being submitted |
+| Proposed universal planar Ising temperature curve | [Task package](tasks/ising-critical-upper-bound/) | Proposal being submitted; author solution prepared separately |
+
+The construction comparison is frozen to the published 2026 Apollonian-family
+baseline. Research answers do not change this task threshold. The author answer
+found during preparation is kept separate from these task-only packages.
