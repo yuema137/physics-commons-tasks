@@ -47,8 +47,8 @@ as recorded in each task's notice. Cited publications retain their own rights.
 
 | Task | Materials | Submission status |
 | --- | --- | --- |
-| Higher critical temperatures in planar periodic Ising networks | [Task package](tasks/ising-network-construction/) | Proposal being submitted |
-| Proposed universal planar Ising temperature curve | [Task package](tasks/ising-critical-upper-bound/) | Proposal being submitted; author solution prepared separately |
+| Higher critical temperatures in planar periodic Ising networks | [Task package](tasks/ising-network-construction/) | [#901](https://github.com/OpenRSI-Foundation/physics-commons/issues/901) · awaiting review |
+| Proposed universal planar Ising temperature curve | [Task package](tasks/ising-critical-upper-bound/) | [#902](https://github.com/OpenRSI-Foundation/physics-commons/issues/902) · awaiting review; author solution separate |
 
 The construction comparison is frozen to the published 2026 Apollonian-family
 baseline. Research answers do not change this task threshold. The author answer

@@ -1,0 +1,13 @@
+{
+  "id": "ising-network-construction",
+  "issue_number": 901,
+  "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/901",
+  "author": "yuema137",
+  "title": "[New problem] Higher critical temperatures in planar periodic Ising networks",
+  "created_at": "2026-12-14T01:07:37Z",
+  "status": "submitted-for-review",
+  "materials_commit": "68527a5733d65daadfd2306eade61f12f1d4d1f7",
+  "body_matches_local_draft": true,
+  "reference_policy": "Frozen published constructions; new author solution separate",
+  "solution_submitted": false
+}

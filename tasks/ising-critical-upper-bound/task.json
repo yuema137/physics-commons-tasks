@@ -1,7 +1,7 @@
 {
   "id": "ising-critical-upper-bound",
   "title": "Is there a universal temperature limit for planar Ising networks?",
-  "status": "prepared-with-author-solution",
+  "status": "submitted-for-review",
   "field": "statistical mechanics",
   "answer_types": [
     "lean_proof",
@@ -46,5 +46,6 @@
   "open_problem": false,
   "companion_task": "ising-network-construction",
   "scientific_status": "author_solution_available_for_separate_review",
-  "author_solution_available": true
+  "author_solution_available": true,
+  "proposal_url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/902"
 }

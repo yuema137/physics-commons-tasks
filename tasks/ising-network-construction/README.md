@@ -1,3 +1,5 @@
+Proposal submitted for review: [#901](https://github.com/OpenRSI-Foundation/physics-commons/issues/901).
+
 # Planar Ising network construction
 
 Design a periodic planar uniform-coupling Ising network with a high critical
@@ -42,8 +44,7 @@ docker run --rm --network none --read-only --cpus 2 --memory 2g \
 The companion task asks whether the proposed universal curve bounds all allowed
 networks. Author research answers are prepared separately and do not change this
 task's frozen published comparison baseline.
-This construction task does not require a universal optimality proof. Neither
-task has been submitted. Preparation and independent red-team results are
+This construction task does not require a universal optimality proof. Both task proposals have been submitted for review. Preparation and independent red-team results are
 recorded in the parent batch directory.
 
 Task text: CC BY 4.0. Code: Apache 2.0. Contributor: Yue Ma,

@@ -1,3 +1,5 @@
+Proposal submitted for review: [#902](https://github.com/OpenRSI-Foundation/physics-commons/issues/902).
+
 # Universal temperature curve for periodic planar Ising networks
 
 Read [task.md](task.md) for the precise prove-or-refute question. An author solution

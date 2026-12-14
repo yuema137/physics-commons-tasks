@@ -1,7 +1,7 @@
 {
   "id": "ising-network-construction",
   "title": "Build a planar Ising network that stays ordered at a higher temperature",
-  "status": "local-review",
+  "status": "submitted-for-review",
   "field": "statistical mechanics",
   "statement": "task.md",
   "submission": "network.json",
@@ -38,5 +38,6 @@
     "affiliation": "Halıcıoğlu Data Science Institute, University of California San Diego"
   },
   "companion_task": "ising-critical-upper-bound",
-  "trials": "trials/results.json"
+  "trials": "trials/results.json",
+  "proposal_url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/901"
 }
