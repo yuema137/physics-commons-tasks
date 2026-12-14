@@ -1,0 +1,29 @@
+{
+  "repository": "https://github.com/yuema137/physics-commons-tasks",
+  "materials_commit": "72cc036833ae527e36522fdf96b76ab95e1f81d4",
+  "submitted": [
+    {
+      "number": 915,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/915",
+      "title": "[Newly posed problem] Material-adaptive design of certified complete elastic band gaps",
+      "state": "open",
+      "author": "yuema137",
+      "created_at": "2026-12-14T05:17:15Z",
+      "body_verified": true,
+      "materials_commit": "72cc036833ae527e36522fdf96b76ab95e1f81d4",
+      "body_sha256": "c48b4f945d826d1647138b12f479b83206a15c6ac046cb595d90820849d459e3"
+    },
+    {
+      "number": 916,
+      "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/916",
+      "title": "[Newly posed problem] Certified elastic band-gap guarantees over continuous material families",
+      "state": "open",
+      "author": "yuema137",
+      "created_at": "2026-12-14T05:17:26Z",
+      "body_verified": true,
+      "materials_commit": "72cc036833ae527e36522fdf96b76ab95e1f81d4",
+      "body_sha256": "8cb8305d4c506511384d60faa43abdd23b55d30bdf3e60191ff49b96f5b7c463"
+    }
+  ],
+  "status": "awaiting-platform-review"
+}

@@ -1,3 +1,5 @@
+> Submitted for Physics Commons review: [construction and method #915](https://github.com/OpenRSI-Foundation/physics-commons/issues/915) and [uniform guarantee #916](https://github.com/OpenRSI-Foundation/physics-commons/issues/916). Both proposal bodies were read back and verified. Platform acceptance is pending.
+
 # Release review complete
 
 The current task and associated uniform-guarantee proof problem passed the

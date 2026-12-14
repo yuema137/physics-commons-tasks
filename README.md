@@ -58,8 +58,8 @@ found during preparation is kept separate from these task-only packages.
 
 | Task | Materials | Status |
 | --- | --- | --- |
-| Material-adaptive complete elastic band gaps | [Task and checker](tasks/phononic-complete-gap/) | Proposal prepared |
-| Uniform guarantees over continuous material families | [Separate statement and checker](tasks/phononic-complete-gap/proof-task/) | Companion proposal prepared |
+| Material-adaptive complete elastic band gaps | [Task and checker](tasks/phononic-complete-gap/) | [#915](https://github.com/OpenRSI-Foundation/physics-commons/issues/915) · awaiting review |
+| Uniform guarantees over continuous material families | [Separate statement and checker](tasks/phononic-complete-gap/proof-task/) | [#916](https://github.com/OpenRSI-Foundation/physics-commons/issues/916) · awaiting review |
 
 The construction task checks each material pair separately. Reusable-method
 runs supply coverage evidence; the companion checker proves a guarantee over
