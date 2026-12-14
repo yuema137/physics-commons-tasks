@@ -1,0 +1,200 @@
+{
+  "verifier_sources": {
+    "verifier/check.py": "f67259e8c373ab08b7ee79a8a3207340892ba9cce1a3486dfd607dc39fbf7266",
+    "verifier/check_uniform.py": "3f86b951a39b71bd335d57a2fc36194c4e9e33ab83f5e414d2a58f2081645368",
+    "verifier/cr_bounds.py": "d3fa81dd51862f1621de82ca09f59a88f615230ae75cfbe5f04368f1a8cc8b7c",
+    "verifier/elasticity.py": "44b87c783dcff294b467e3fc81f35d10adae96ff4a1b2e1c531c446f8a88257b",
+    "verifier/exact.py": "5d0688dfef86e5a4d92490c436cc13f8318812ba330355ae3db1b9df51db4b8a",
+    "verifier/geometry.py": "893afa554e4ebaf15034358b9ea8162dfdf2bb65060f02fb91342e23671a4ee5",
+    "verifier/material_domain.py": "a78796a3e2e457ec1a8dc355099ed4f7c255746a05731caa9363fc16dd0a9137",
+    "verifier/materials.py": "5f145d2f9b35a51fad8a322a32318b959356ec0934ed07d2041e770623192209"
+  },
+  "evaluator_sources": {
+    "evaluate_method.py": "79e386b0cc206598fefd42a7d82f61d6f8a9b0457b99285506dd8d14254b5282",
+    "evaluation_common.py": "8503b0fd32243bda0f70edb12c55be041a04e4d5fccb7d80d58965b881042dc5",
+    "sample_material_suite.py": "fa5142b0dd430d1877134aced3a6dde5f3b4138daa0c96f1184704dd3f414220"
+  },
+  "scope": "listed-material-instances",
+  "method_sha256": "38d8cd90050b526c2433251f42d5372aafd1da51adf27f7904d8a636780549e9",
+  "method_files": [
+    [
+      "README.md",
+      "27e11825ef6c9ff90a26f491038fdc9a5c54fdd41800b568da4e6687631dfd6c"
+    ],
+    [
+      "classic-cube/certificate.json",
+      "fa2727b7097e29c71650d95ceffcf286fc122ac802584f32d9ab3e460407656d"
+    ],
+    [
+      "classic-cube/structure.json",
+      "4bc854158c1c37ce09436e7d8f8db00a7678ec43fca0094c476da283f951f778"
+    ],
+    [
+      "design.py",
+      "3df4756f29ad8536e1752c596d8e3fe0d6c9a3bbff57a42f77c1ef89b3e69031"
+    ]
+  ],
+  "image_id": "sha256:2a8672446c0121077a60b69c2dbc2e8ce5561ce15afb6318710e2814cf301569",
+  "sampling_seed": "918273",
+  "seed": 0,
+  "repeats": 1,
+  "reproducibility_checked": false,
+  "limits": {
+    "generation_seconds": 120,
+    "verification_seconds": 120,
+    "verification_work": 10000000000,
+    "memory": "2g",
+    "cpus": 2
+  },
+  "cases": [
+    {
+      "case": "fresh-0000",
+      "material_instance": {
+        "sha256": "b4ec9d1d91c0511b910b8e87fdf782641e6580d2b16e713060a8364664676c37",
+        "materials": [
+          {
+            "density_kg_m3": "1",
+            "young_GPa": "1",
+            "poisson": "84537467197/429496729600"
+          },
+          {
+            "density_kg_m3": "647929230473/21474836480",
+            "young_GPa": "412028886380179/429496729600",
+            "poisson": "33490243291/429496729600"
+          }
+        ],
+        "normalization": "material-A shear modulus and density equal one"
+      },
+      "runs": [
+        {
+          "repeat": 0,
+          "generation_exitcode": 0,
+          "generation_status": "completed",
+          "container_command": [
+            "docker",
+            "run",
+            "--rm",
+            "--name",
+            "phononic-method-0998f59dc4634f65957f7f8fd33d0a56",
+            "--network=none",
+            "--read-only",
+            "--user",
+            "65534:65534",
+            "--memory",
+            "2g",
+            "--cpus",
+            "2",
+            "--pids-limit",
+            "128",
+            "--cap-drop=ALL",
+            "--security-opt=no-new-privileges",
+            "--tmpfs",
+            "/tmp:rw,nosuid,nodev,size=256m",
+            "--mount",
+            "type=bind,src=/task/trials/method-fresh-evaluation/method,dst=/method,readonly",
+            "--mount",
+            "type=bind,src=/task/trials/method-fresh-evaluation/inputs/fresh-0000,dst=/input,readonly",
+            "--mount",
+            "type=bind,src=/task/trials/method-fresh-evaluation/outputs/fresh-0000/0,dst=/output",
+            "--env",
+            "PHONONIC_SEED=0",
+            "--env",
+            "PYTHONDONTWRITEBYTECODE=1",
+            "--entrypoint",
+            "python",
+            "sha256:2a8672446c0121077a60b69c2dbc2e8ce5561ce15afb6318710e2814cf301569",
+            "/method/design.py",
+            "--instance",
+            "/input/instance.json",
+            "--output",
+            "/output"
+          ],
+          "generation_wall_seconds": 0.25088820792734623,
+          "output_sha256": null,
+          "verification": {
+            "valid": null,
+            "status": "missing-or-nonregular-output"
+          }
+        }
+      ],
+      "all_runs_certified": false,
+      "byte_identical": null,
+      "certified_score_identical": null
+    },
+    {
+      "case": "fresh-0001",
+      "material_instance": {
+        "sha256": "e25de958f5cff9b0e0c16aed11c349885a9449af73aef21932bc035099beb4bb",
+        "materials": [
+          {
+            "density_kg_m3": "1",
+            "young_GPa": "1",
+            "poisson": "-159913583731/214748364800"
+          },
+          {
+            "density_kg_m3": "2440540689889/42949672960",
+            "young_GPa": "12549119360113/107374182400",
+            "poisson": "-14851104221/429496729600"
+          }
+        ],
+        "normalization": "material-A shear modulus and density equal one"
+      },
+      "runs": [
+        {
+          "repeat": 0,
+          "generation_exitcode": 0,
+          "generation_status": "completed",
+          "container_command": [
+            "docker",
+            "run",
+            "--rm",
+            "--name",
+            "phononic-method-c18c31066f2a470b8be88520785ad785",
+            "--network=none",
+            "--read-only",
+            "--user",
+            "65534:65534",
+            "--memory",
+            "2g",
+            "--cpus",
+            "2",
+            "--pids-limit",
+            "128",
+            "--cap-drop=ALL",
+            "--security-opt=no-new-privileges",
+            "--tmpfs",
+            "/tmp:rw,nosuid,nodev,size=256m",
+            "--mount",
+            "type=bind,src=/task/trials/method-fresh-evaluation/method,dst=/method,readonly",
+            "--mount",
+            "type=bind,src=/task/trials/method-fresh-evaluation/inputs/fresh-0001,dst=/input,readonly",
+            "--mount",
+            "type=bind,src=/task/trials/method-fresh-evaluation/outputs/fresh-0001/0,dst=/output",
+            "--env",
+            "PHONONIC_SEED=0",
+            "--env",
+            "PYTHONDONTWRITEBYTECODE=1",
+            "--entrypoint",
+            "python",
+            "sha256:2a8672446c0121077a60b69c2dbc2e8ce5561ce15afb6318710e2814cf301569",
+            "/method/design.py",
+            "--instance",
+            "/input/instance.json",
+            "--output",
+            "/output"
+          ],
+          "generation_wall_seconds": 0.24500229209661484,
+          "output_sha256": null,
+          "verification": {
+            "valid": null,
+            "status": "missing-or-nonregular-output"
+          }
+        }
+      ],
+      "all_runs_certified": false,
+      "byte_identical": null,
+      "certified_score_identical": null
+    }
+  ],
+  "all_cases_certified": false
+}

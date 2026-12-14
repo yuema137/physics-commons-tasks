@@ -1,0 +1,7 @@
+{
+  "point_bound_passed": false,
+  "global_gap_verified": false,
+  "exception": "Invalid",
+  "reason": "complementary spectral-count inequality is not strict",
+  "seconds": 7.187234540935606
+}

@@ -1,0 +1,17 @@
+{
+  "id": "identical",
+  "materials": [
+    {
+      "name": "A",
+      "density_kg_m3": 1000,
+      "young_GPa": "2",
+      "poisson": "1/4"
+    },
+    {
+      "name": "B",
+      "density_kg_m3": 1000,
+      "young_GPa": "2",
+      "poisson": "1/4"
+    }
+  ]
+}

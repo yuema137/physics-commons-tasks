@@ -1,0 +1,23 @@
+{
+  "record_type": "summary-of-observed-docker-tool-output",
+  "image": "iypt-phononic-gap:materials-review",
+  "image_manifest": "sha256:2a8672446c0121077a60b69c2dbc2e8ce5561ce15afb6318710e2814cf301569",
+  "command": "docker run --rm --network=none --read-only --memory=2g --cpus=2 iypt-phononic-gap:materials-review examples/classic-cube --instance instances/epoxy-wc.json",
+  "returncode": 0,
+  "valid": true,
+  "relative_gap": "1/50",
+  "omega_interval": [
+    "99/20",
+    "101/20"
+  ],
+  "band_count": 6,
+  "error_bound": 5.626832953303366e-06,
+  "shift_lower": 9.999999999999999e-06,
+  "pivots": 102312,
+  "negative_index_upper_bound": 6,
+  "factor_entries": 17400137,
+  "native_seconds": 18.052606,
+  "work_units": 5935819106,
+  "material_instance_sha256": "62483f2b067206af450e447473957005d804d6e220410be6ac9e59c9e5d905ed",
+  "source_hashes_file": "material-generalization-docker-meta.json"
+}

@@ -1,0 +1,38 @@
+Independent pre-publication red-team audit of a three-layer elastic band-gap problem.
+
+Workspace: <WORKSPACE>
+Task root: research/iypt-batch-2/tasks/phononic-complete-gap/
+Read the CURRENT files yourself. You have fresh context. Prior reviewer conclusions and author reports are evidence of what was attempted, not assumptions of correctness. The user has explicitly requested this new independent review and previously authorized Claude Opus 5.5 and OpenAI Codex GPT-6.2-Astra to read the unpublished task materials.
+
+This is a READ-ONLY audit. Read files and reason; do not execute Python, run tests, invoke Docker, enter a plan workflow, create a plan file, or ask to implement. The parent agent owns all experiments and repairs. Do not send content outside this audit or publish anything. Return your review in your final response.
+
+Actual user intent and scope:
+- A physically meaningful 3-D lossless isotropic small-strain two-solid periodic composite, perfectly bonded, arbitrary stable materials (rho>0, E>0, -1<nu<1/2), general rational lattice, finite exact polyhedral geometries, free volume fractions/topology/band index. No artificial tiny grid or fixed number of components.
+- Layer 1: externally given material pair; construct geometry and rigorously certify a complete all-k, all-polarization continuum gap. Score relative bandwidth for that same material input. No global optimality proof.
+- Layer 2: reusable program evaluated on frozen/repeated and fresh material inputs; every claimed output is checked with Layer 1. Reproducibility/coverage/cost/physical explanation are evaluated; finite cases do not establish universal performance.
+- Layer 3 is now a separate specific proof problem: for every REAL material parameter in an external compact four-coordinate box (rho_B/rho_A,E_B/E_A,nu_A,nu_B), a piecewise geometry selector guarantees relative gap at least G. A complete parameter partition, fully reverified anchors and exact energy/mass comparison implement this theorem. This is not a global upper-bound/optimality proof and not all stable materials at once.
+- Use clear undergraduate-readable prose. Fix an actual gap in correctness or task design without narrowing the scientific scope to make checking easier. Keep partial/failed outputs distinct from proven impossibility.
+
+Read at least:
+1. task.md, REVIEW.zh.md, task.json; proof-task/task.md and task.json.
+2. verifier/materials.py, elasticity.py, cr_bounds.py, check.py (parameter threading, auxetic stability, homotopy/comparator, all-k speed), geometry.py as needed.
+3. verifier/material_domain.py, check_uniform.py, docs/uniform-verification.md, docs/cell-bracket.md and relevant docs/verification.md.
+4. tools/evaluate_method.py, sample_material_suite.py, evaluation_common.py, check_material_suite.py, select_uniform.py; docs/method-evaluation.md and general-method.md.
+5. tests/test_materials.py, test_method_uniform.py; tools/run_uniform_controls.py; reference-replay fixture.
+6. Actual evidence: trials/unit-tests-three-layers.txt; trials/method-evaluation-smoke/report.json; trials/method-current-replay/report.json; trials/fresh-material-inputs/suite.json; trials/method-fresh-evaluation/report.json; trials/uniform-cube-docker-result.json; trials/uniform-negative-controls.json. Pay attention to the expected unresolved fixture cases rather than calling all fixture outcomes successes.
+7. Prior fixed-pair review context: red-team/CONSENSUS.zh.md, ASTRA-BACKWARD-REVIEW.md, CLAUDE-BACKWARD-REVIEW.md. New author-only audits: GENERAL-MATERIALS.md and THREE-LAYER-AUDIT.md. The latter do not count as independent reviews.
+
+Questions to decide independently:
+A. Does every accepted individual certificate still imply a genuine continuum gap for arbitrary stable isotropic pairs, including lambda<0? Check normalization, positive bulk/shear comparison and transport, compliance, CR coercivity and Lipschitz bounds. Could a supplied design change or mix up the evaluator's material pair, or use cached data for a different pair?
+B. Does check_uniform really establish its quantified all-real-parameter statement? Re-derive normalized K/mu/rho ranges and the directions of L/U mass-energy comparisons. Check parameter correlations, endpoints, indices, strict/non-strict gap edges, complete partition coverage, repeated references, anchor re-verification, and whether the geometry remains the same during comparison. Seek a concrete false-acceptance example, not a generic claim that floating-point is risky.
+C. Is Layer 2 reproducible and honestly scored? Check method/image freeze, fresh input timing, seeds, no missing-case selection, clean repeats, isolation, timeout cleanup, regular/bounded files, independent checking and verification receipts. Distinguish actual host execution/security/measurement errors from declared resource limitations. Consider what a malicious submitted method can do through writable outputs. Does the report assert stronger reproducibility or universality than it checked?
+D. Do the statements precisely match implemented acceptance, especially the finite family representation of the third layer and the absence of a single global cross-material score? Are novelty/open-problem claims appropriately modest relative to an optimization task with an existing classical control? Identify any scientific loophole, vacuous success or misleading research target.
+
+Return:
+- Findings ranked blocker/high/medium/low with exact file/line references, the causal argument or counterexample, and smallest proposed repair. No implementation code.
+- Separate genuine false acceptance, false rejection/practical limitations, model/statement mismatch, and evidence/reporting issues.
+- What you checked and did not check. Do not say you ran tests.
+- An explicit publication recommendation: ready / ready after listed fixes / not ready, with reasons. Do not require solving the open optimization problem as a release gate. Do not silently change the task to demand global optimality or a proof over the whole unbounded material domain.
+- A short Chinese plain-language summary for the human.
+
+This is analysis only. Do NOT edit, create, or delete any files. Do NOT write code.

@@ -1,0 +1,11 @@
+{
+  "stage": "completed-reviews-and-final-container-replay",
+  "source_sha256": {
+    "verifier/check.py": "e6b6e482ff3c62f15733b8e86dafeb2fa99ef22f5f389b77d292951a7573208a",
+    "verifier/exact.py": "5d0688dfef86e5a4d92490c436cc13f8318812ba330355ae3db1b9df51db4b8a",
+    "verifier/geometry.py": "893afa554e4ebaf15034358b9ea8162dfdf2bb65060f02fb91342e23671a4ee5",
+    "verifier/elasticity.py": "6fbda2f1d67c241bd60cf7c81328feb9bcc98eee53a4ecd682a6c0308d9475c6",
+    "verifier/cr_bounds.py": "3aded0bf818c2887834aa8bdc3337e065f4969079c9dc3f91466674e12bb9b35",
+    "native/inertia.rs": "0ba00b3795e5bbfd11fb6a18fc3090683c4758bb1b29be5fa81b559d747077c5"
+  }
+}

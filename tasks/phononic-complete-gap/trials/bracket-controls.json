@@ -1,0 +1,78 @@
+{
+  "controls": [
+    {
+      "name": "nonzero-clamped-trace",
+      "expected_valid": false,
+      "result": {
+        "reason": "Dirichlet trial field must vanish on the entire cell boundary",
+        "status": "invalid-certificate",
+        "valid": false
+      },
+      "returncode": 1,
+      "seconds": 1.8422439158894122,
+      "control_passed": true
+    },
+    {
+      "name": "wrong-band-index",
+      "expected_valid": false,
+      "result": {
+        "reason": "shifted numerical factor does not certify the requested bracket",
+        "status": "invalid-certificate",
+        "valid": false
+      },
+      "returncode": 1,
+      "seconds": 27.269454833120108,
+      "control_passed": true
+    },
+    {
+      "name": "invalid-modified-form-shear",
+      "expected_valid": false,
+      "result": {
+        "reason": "cell bracket requires positive shear no larger than either material shear",
+        "status": "invalid-certificate",
+        "valid": false
+      },
+      "returncode": 1,
+      "seconds": 25.141279582865536,
+      "control_passed": true
+    },
+    {
+      "name": "homogeneous-material-no-gap",
+      "expected_valid": false,
+      "result": {
+        "reason": "Dirichlet Rayleigh upper bound is not strict",
+        "status": "invalid-certificate",
+        "valid": false
+      },
+      "returncode": 1,
+      "seconds": 20.48280637478456,
+      "control_passed": true
+    },
+    {
+      "name": "resource-exhaustion",
+      "expected_valid": null,
+      "result": {
+        "reason": "certificate verification budget exhausted",
+        "status": "inconclusive",
+        "valid": null
+      },
+      "returncode": 2,
+      "seconds": 0.2439859160222113,
+      "control_passed": true
+    },
+    {
+      "name": "nonbijective-inertia-order",
+      "expected_valid": false,
+      "result": {
+        "reason": "inertia order is not a permutation",
+        "status": "invalid-certificate",
+        "valid": false
+      },
+      "returncode": 1,
+      "seconds": 24.533935625106096,
+      "control_passed": true
+    }
+  ],
+  "passed": 6,
+  "total": 6
+}

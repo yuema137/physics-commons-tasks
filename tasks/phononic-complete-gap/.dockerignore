@@ -1,0 +1,6 @@
+__pycache__
+**/__pycache__
+*.pyc
+SHA256SUMS
+verifier/inertia_native
+verifier/inertia_native.new

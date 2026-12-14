@@ -1,0 +1,90 @@
+{
+  "image": "iypt-phononic-gap:review",
+  "image_manifest": "sha256:cab29a5da97860d6dee9ca780ffeb310fbfd0fc7a97bf8589a4292b49fb4f1c6",
+  "network": "none",
+  "filesystem": "read-only",
+  "memory_limit": "2g",
+  "cpu_limit": 2,
+  "checker_budget_seconds": 120,
+  "checker_budget_work": 10000000000,
+  "controls": [
+    {
+      "name": "classical-cube",
+      "exit_code": 0,
+      "result": {
+        "C_squared_upper": "253/21240",
+        "band_count": 6,
+        "cr_threshold": "216669240/5915147",
+        "inertia": {
+          "absolute_factor_product_norm_upper": 61594.91533767602,
+          "algorithm": "one-sided-backward-error-LDL",
+          "backend": "one-sided-backward-error",
+          "count_kind": "upper-bound",
+          "error_bound": 5.626832953303366e-06,
+          "factor_entries": 17400137,
+          "matrix_norm_upper": 324.76945001003025,
+          "minimum_absolute_pivot": 0.01186081623258316,
+          "negative": 6,
+          "pivots": 102312,
+          "protocol": 1,
+          "seconds": 17.461833,
+          "shift_lower": 9.999999999999999e-06,
+          "status": "verified",
+          "work": 5933891551
+        },
+        "material_fractions": [
+          "19/27",
+          "8/27"
+        ],
+        "method": "cell-bracket",
+        "model": "continuous-3d-linear-elasticity-all-bloch-vectors",
+        "omega_interval": [
+          "99/20",
+          "101/20"
+        ],
+        "relative_gap": "1/50",
+        "valid": true,
+        "work_units": 5935819106
+      }
+    },
+    {
+      "name": "uniform-scale-2",
+      "exit_code": 0,
+      "result": {
+        "C_squared_upper": "253/5310",
+        "band_count": 6,
+        "cr_threshold": "54167310/5915147",
+        "inertia": {
+          "absolute_factor_product_norm_upper": 123189.83067535204,
+          "algorithm": "one-sided-backward-error-LDL",
+          "backend": "one-sided-backward-error",
+          "count_kind": "upper-bound",
+          "error_bound": 1.1253665906606732e-05,
+          "factor_entries": 17400137,
+          "matrix_norm_upper": 649.5389000200605,
+          "minimum_absolute_pivot": 0.02372163246516632,
+          "negative": 6,
+          "pivots": 102312,
+          "protocol": 1,
+          "seconds": 15.318577,
+          "shift_lower": 1.9999999999999998e-05,
+          "status": "verified",
+          "work": 5933891551
+        },
+        "material_fractions": [
+          "19/27",
+          "8/27"
+        ],
+        "method": "cell-bracket",
+        "model": "continuous-3d-linear-elasticity-all-bloch-vectors",
+        "omega_interval": [
+          "99/40",
+          "101/40"
+        ],
+        "relative_gap": "1/50",
+        "valid": true,
+        "work_units": 5935819106
+      }
+    }
+  ]
+}

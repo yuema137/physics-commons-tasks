@@ -1,0 +1,56 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 600B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/rust:1.97.1-bookworm@sha256:0e2bcaef56d041a486784e54104a81aebe0da44bd03019bd70bc0401e42e4a97
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 136B done
+#4 DONE 0.0s
+
+#5 [stage-1 1/4] FROM docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#5 resolve docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 done
+#5 DONE 0.0s
+
+#6 [native_builder 1/4] FROM docker.io/library/rust:1.97.1-bookworm@sha256:0e2bcaef56d041a486784e54104a81aebe0da44bd03019bd70bc0401e42e4a97
+#6 resolve docker.io/library/rust:1.97.1-bookworm@sha256:0e2bcaef56d041a486784e54104a81aebe0da44bd03019bd70bc0401e42e4a97 done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 57.68kB 0.0s done
+#7 DONE 0.0s
+
+#8 [native_builder 2/4] WORKDIR /build
+#8 CACHED
+
+#9 [native_builder 3/4] COPY native/inertia.rs .
+#9 CACHED
+
+#10 [stage-1 2/4] WORKDIR /task
+#10 CACHED
+
+#11 [native_builder 4/4] RUN rustc --edition=2021 -O -C panic=abort -C strip=symbols inertia.rs -o inertia_native
+#11 CACHED
+
+#12 [stage-1 3/4] COPY . .
+#12 DONE 0.1s
+
+#13 [stage-1 4/4] COPY --from=native_builder /build/inertia_native /task/verifier/inertia_native
+#13 DONE 0.0s
+
+#14 exporting to image
+#14 exporting layers
+#14 exporting layers 0.9s done
+#14 exporting manifest sha256:2411e604e093843aad65abb3215d3c9376bfe811cc71f2df7f0db6217af86cb7 done
+#14 exporting config sha256:1ba933eb2c2cf8c134ed6520099e7096b83e718b2199fe57d6247ddb14fd3d85 done
+#14 exporting attestation manifest sha256:935da8a5649dda2df31914dbb8942d8c6d7c5bfd0e30cfed5245b7ea19b9d28a done
+#14 exporting manifest list sha256:262e54449471dad81f01b376e0d6eb7aedf08bed6f1a962fb9b585d095793792 done
+#14 naming to docker.io/library/iypt-phononic-gap:round-2 done
+#14 unpacking to docker.io/library/iypt-phononic-gap:round-2 0.1s done
+#14 DONE 1.0s

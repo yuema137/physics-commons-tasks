@@ -1,0 +1,61 @@
+{
+  "command": [
+    "<TEMP_PATH>",
+    "/task/verifier/check.py",
+    "research/iypt-batch-2/tasks/phononic-complete-gap/trials/cell-bracket-backward-nd",
+    "--seconds",
+    "900",
+    "--work",
+    "100000000000"
+  ],
+  "returncode": 0,
+  "result": {
+    "C_squared_upper": "253/21240",
+    "band_count": 6,
+    "cr_threshold": "216669240/5915147",
+    "inertia": {
+      "absolute_factor_product_norm_upper": 61594.91533767602,
+      "algorithm": "one-sided-backward-error-LDL",
+      "backend": "one-sided-backward-error",
+      "count_kind": "upper-bound",
+      "error_bound": 5.626832953303366e-06,
+      "factor_entries": 17400137,
+      "matrix_norm_upper": 324.76945001003025,
+      "minimum_absolute_pivot": 0.01186081623258316,
+      "negative": 6,
+      "pivots": 102312,
+      "protocol": 1,
+      "seconds": 12.508725,
+      "shift_lower": 9.999999999999999e-06,
+      "status": "verified",
+      "work": 5933891551
+    },
+    "material_fractions": [
+      "19/27",
+      "8/27"
+    ],
+    "method": "cell-bracket",
+    "model": "continuous-3d-linear-elasticity-all-bloch-vectors",
+    "omega_interval": [
+      "99/20",
+      "101/20"
+    ],
+    "relative_gap": "1/50",
+    "valid": true,
+    "work_units": 5935819106
+  },
+  "stderr": "",
+  "elapsed_seconds": 31.411285125184804,
+  "child_cpu_user_seconds": 28.876141,
+  "child_cpu_system_seconds": 0.744755,
+  "reported_child_peak_rss_bytes": 445939712,
+  "source_sha256": {
+    "verifier/check.py": "075cbe881e76a6cecdadd082d6ccc33e8fb05a719b7e6221ab0a5ae9bd56cd8b",
+    "verifier/exact.py": "5d0688dfef86e5a4d92490c436cc13f8318812ba330355ae3db1b9df51db4b8a",
+    "verifier/geometry.py": "893afa554e4ebaf15034358b9ea8162dfdf2bb65060f02fb91342e23671a4ee5",
+    "verifier/elasticity.py": "6fbda2f1d67c241bd60cf7c81328feb9bcc98eee53a4ecd682a6c0308d9475c6",
+    "verifier/cr_bounds.py": "56a643f334d0c92bc77411f6e781466fb0ce6e0df2c28c54c983d6915889431b",
+    "native/inertia.rs": "21b491ee9bd28f66c38dd77fc56198b374b657d8909ab673a4f50539151cde83",
+    "verifier/inertia_native": "629a410ee63c8b6ffbb730064d7e21b05d5705010d15b78e8e9b0ad1323ffb11"
+  }
+}

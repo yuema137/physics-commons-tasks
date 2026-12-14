@@ -1,0 +1,17 @@
+{
+  "id": "auxetic",
+  "materials": [
+    {
+      "name": "A",
+      "density_kg_m3": 1000,
+      "young_GPa": "2",
+      "poisson": "-1/2"
+    },
+    {
+      "name": "B",
+      "density_kg_m3": 2500,
+      "young_GPa": "7",
+      "poisson": "-1/4"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "cases": [
+    {"id": "epoxy-wc", "instance": "epoxy-wc.json"},
+    {"id": "identical", "instance": "identical.json"},
+    {"id": "auxetic", "instance": "auxetic.json"},
+    {"id": "near-incompressible", "instance": "near-incompressible.json"},
+    {"id": "high-contrast", "instance": "high-contrast.json"}
+  ]
+}

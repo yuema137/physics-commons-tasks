@@ -1,0 +1,46 @@
+{
+  "image": "iypt-phononic-gap:dev",
+  "image_manifest": "sha256:3e0702599e0bd18e5833e2724fc509e90754553f85d0112c133cab02f5cabac0",
+  "network": "none",
+  "filesystem": "read-only",
+  "memory": "512m",
+  "cpus": 2,
+  "controls": [
+    {
+      "name": "point",
+      "exit_code": 0,
+      "result": {
+        "band_count": 3,
+        "k": [
+          "0",
+          "0",
+          "0"
+        ],
+        "omega_j_plus_one_lower": "5/2",
+        "omega_j_upper": "1/10",
+        "point_bounds_verified": true,
+        "scope": "one-wave-vector",
+        "seconds": 10.71672808800001,
+        "work_units": 154978
+      }
+    },
+    {
+      "name": "false-gap",
+      "exit_code": 1,
+      "result": {
+        "reason": "wave-vector cover margin is insufficient",
+        "status": "invalid-certificate",
+        "valid": false
+      }
+    },
+    {
+      "name": "budget",
+      "exit_code": 2,
+      "result": {
+        "reason": "certificate verification budget exhausted",
+        "status": "inconclusive",
+        "valid": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "unit_test_count": 44,
+  "uniform_cli_controls": {
+    "results": [
+      {
+        "case": "overclaimed-uniform-gap",
+        "expected_valid": false,
+        "result": {
+          "reason": "material-parameter transport does not guarantee the claimed gap throughout this leaf",
+          "status": "invalid-certificate",
+          "valid": false
+        },
+        "passed": true
+      },
+      {
+        "case": "partition-outside-domain",
+        "expected_valid": false,
+        "result": {
+          "reason": "parameter split must be strictly inside the selected interval",
+          "status": "invalid-certificate",
+          "valid": false
+        },
+        "passed": true
+      },
+      {
+        "case": "resource-exhaustion",
+        "expected_valid": null,
+        "result": {
+          "reason": "certificate verification budget exhausted",
+          "status": "inconclusive",
+          "valid": null
+        },
+        "passed": true
+      },
+      {
+        "case": "tampered-continuum-anchor",
+        "expected_valid": false,
+        "result": {
+          "reason": "tetrahedron volumes do not add up to the unit cell",
+          "status": "invalid-certificate",
+          "valid": false
+        },
+        "passed": true
+      }
+    ],
+    "passed": 4,
+    "total": 4
+  },
+  "uniform_positive": {
+    "receipt": "uniform-cube-docker-result.json",
+    "image_manifest": "sha256:2fc976744029e72d560a851a09d42eb2c2a11a0355740ef2a87a41a9fa69ac0f",
+    "command": "docker run --rm --network=none --read-only --memory=2g --cpus=2 --entrypoint python iypt-phononic-gap:three-layers verifier/check_uniform.py examples/uniform-cube --domain instances/uniform-cube-domain.json",
+    "relative_gap": "2/125"
+  },
+  "repeated_method": "method-evaluation-smoke/report.json",
+  "final_method_replay": "method-current-replay/report.json",
+  "frozen_fresh_cases": "method-fresh-evaluation/report.json",
+  "new_independent_review": "pending"
+}

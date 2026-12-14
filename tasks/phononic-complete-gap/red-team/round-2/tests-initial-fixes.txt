@@ -1,0 +1,57 @@
+test_complex_rank_is_not_real_rank (test_core.ExactTests.test_complex_rank_is_not_real_rank) ... ok
+test_interval_matrix_margin (test_core.ExactTests.test_interval_matrix_margin) ... ok
+test_inverse_sheared (test_core.ExactTests.test_inverse_sheared) ... ok
+test_pi (test_core.ExactTests.test_pi) ... ok
+test_equal_volume_overlap_and_hole_rejected (test_core.GeometryTests.test_equal_volume_overlap_and_hole_rejected) ... ok
+test_general_lattice_and_free_fraction (test_core.GeometryTests.test_general_lattice_and_free_fraction) ... ok
+test_hole_and_duplicate_cells_rejected (test_core.GeometryTests.test_hole_and_duplicate_cells_rejected) ... ok
+test_nonmatching_periodic_triangulation_rejected (test_core.GeometryTests.test_nonmatching_periodic_triangulation_rejected) ... ok
+test_seam_disagreement_rejected (test_core.GeometryTests.test_seam_disagreement_rejected) ... ok
+test_all_continuum_grams_complex_two_material_fields (test_core.SpectralTests.test_all_continuum_grams_complex_two_material_fields) ... ok
+test_exact_integrals_against_independent_quadrature (test_core.SpectralTests.test_exact_integrals_against_independent_quadrature) ... ok
+test_gamma_gap_is_not_global_homogeneous_gap (test_core.SpectralTests.test_gamma_gap_is_not_global_homogeneous_gap) ... ok
+test_gamma_translations_and_rigid_mode_count (test_core.SpectralTests.test_gamma_translations_and_rigid_mode_count) ... ok
+test_nonzero_wave_vector_phase_fitted_point (test_core.SpectralTests.test_nonzero_wave_vector_phase_fitted_point) ... ok
+test_omitting_a_rigid_mode_cannot_certify_lower_bound (test_core.SpectralTests.test_omitting_a_rigid_mode_cannot_certify_lower_bound) ... ok
+test_resource_exhaustion (test_core.SpectralTests.test_resource_exhaustion) ... ok
+test_untrusted_homotopy_jump_rejected (test_core.SpectralTests.test_untrusted_homotopy_jump_rejected) ... ok
+test_wrong_point_or_band_dimension_rejected (test_core.SpectralTests.test_wrong_point_or_band_dimension_rejected) ... ok
+test_cr_assembly_and_inertia_against_independent_form (test_cr.FormTests.test_cr_assembly_and_inertia_against_independent_form) ... ok
+test_real_zero_gram_optimization (test_cr.FormTests.test_real_zero_gram_optimization) ... ok
+test_trace_and_coercivity_requirements (test_cr.FormTests.test_trace_and_coercivity_requirements) ... ok
+test_backward_shift_and_error_margin (test_cr.InertiaTests.test_backward_shift_and_error_margin) ... ok
+test_known_inertia_congruences (test_cr.InertiaTests.test_known_inertia_congruences) ... ok
+test_order_and_budget (test_cr.InertiaTests.test_order_and_budget) ... ok
+test_rational_to_binary_enclosures (test_cr.InertiaTests.test_rational_to_binary_enclosures) ... ok
+test_uncertainty_is_inconclusive (test_cr.InertiaTests.test_uncertainty_is_inconclusive) ... ok
+test_admissibility_and_auxetic_inputs (test_materials.MaterialTests.test_admissibility_and_auxetic_inputs) ... ok
+test_auxetic_comparator_and_point (test_materials.MaterialTests.test_auxetic_comparator_and_point) ... ok
+test_auxetic_compliance_against_independent_quadrature (test_materials.MaterialTests.test_auxetic_compliance_against_independent_quadrature) ... ok
+test_bulk_shear_transport (test_materials.MaterialTests.test_bulk_shear_transport) ... ok
+test_cli_external_material_binding (test_materials.MaterialTests.test_cli_external_material_binding) ... ok
+test_homogeneous_limit_and_material_injection (test_materials.MaterialTests.test_homogeneous_limit_and_material_injection) ... ok
+test_independent_gram_and_cr_for_different_pairs (test_materials.MaterialTests.test_independent_gram_and_cr_for_different_pairs) ... ok
+test_modified_form_coercivity_for_negative_lambda (test_materials.MaterialTests.test_modified_form_coercivity_for_negative_lambda) ... ok
+test_normalization_and_common_unit_scaling (test_materials.MaterialTests.test_normalization_and_common_unit_scaling) ... ok
+test_suite_preserves_missing_and_invalid_cases (test_materials.MaterialTests.test_suite_preserves_missing_and_invalid_cases) ... ok
+test_method_uniform (unittest.loader._FailedTest.test_method_uniform) ... ERROR
+
+======================================================================
+ERROR: test_method_uniform (unittest.loader._FailedTest.test_method_uniform)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_method_uniform
+Traceback (most recent call last):
+  File "<HOME>/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "/task/tests/test_method_uniform.py", line 19, in <module>
+    from evaluate_method import checked_output
+ImportError: cannot import name 'checked_output' from 'evaluate_method' (/task/tools/evaluate_method.py)
+
+
+----------------------------------------------------------------------
+Ran 37 tests in 1.558s
+
+FAILED (errors=1)

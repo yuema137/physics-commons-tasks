@@ -1,0 +1,37 @@
+{
+  "id": "phononic-uniform-guarantee",
+  "title": "Prove a complete elastic band-gap guarantee across a material family",
+  "status": "ready-for-submission",
+  "statement": "task.md",
+  "parent_task": "../task.md",
+  "working_directory": "..",
+  "checker": "python3 verifier/check_uniform.py FAMILY_DIRECTORY --domain DOMAIN_JSON",
+  "input": "external rational four-parameter box quantifying every real point",
+  "submission": [
+    "family.json",
+    "reference directories with instance.json, structure.json and certificate.json"
+  ],
+  "objective": "Maximize the uniformly certified relative gap G for the same externally supplied material domain.",
+  "proof_representation": "Finite complete box partition with independently reverified continuum anchor gaps and exact material-energy/mass transport inequalities.",
+  "reference_control": {
+    "family": "../examples/uniform-cube",
+    "domain": "../instances/uniform-cube-domain.json",
+    "uniform_relative_gap": "2/125",
+    "scope": "classical unoptimized verification fixture"
+  },
+  "global_optimality_proof_required": false,
+  "performance_levels": null,
+  "contributor": {
+    "name": "Yue Ma",
+    "affiliation": "Halıcıoğlu Data Science Institute, University of California San Diego"
+  },
+  "validation_summary": {
+    "unit_tests_passed": 56,
+    "actual_adversarial_container_controls_passed": 11,
+    "uniform_negative_resource_controls_passed": 4,
+    "selector_binding_controls_passed": 2,
+    "uniform_complete_gap_control": "2/125 for every real parameter in the declared domain",
+    "independent_review_of_new_uniform_reduction": "complete; two fresh Codex GPT-6.2-Astra contexts, read-only source and receipt audit",
+    "final_consensus": "../red-team/round-2/CONSENSUS.zh.md"
+  }
+}

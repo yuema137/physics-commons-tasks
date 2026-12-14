@@ -1,0 +1,92 @@
+{
+  "sources": {
+    "verifier/check.py": "f67259e8c373ab08b7ee79a8a3207340892ba9cce1a3486dfd607dc39fbf7266",
+    "verifier/cr_bounds.py": "d3fa81dd51862f1621de82ca09f59a88f615230ae75cfbe5f04368f1a8cc8b7c",
+    "verifier/elasticity.py": "44b87c783dcff294b467e3fc81f35d10adae96ff4a1b2e1c531c446f8a88257b",
+    "verifier/exact.py": "5d0688dfef86e5a4d92490c436cc13f8318812ba330355ae3db1b9df51db4b8a",
+    "verifier/geometry.py": "893afa554e4ebaf15034358b9ea8162dfdf2bb65060f02fb91342e23671a4ee5",
+    "verifier/materials.py": "5f145d2f9b35a51fad8a322a32318b959356ec0934ed07d2041e770623192209"
+  },
+  "results": [
+    {
+      "case": "retained-positive",
+      "command": [
+        "<TEMP_PATH>",
+        "verifier/check.py",
+        "examples/classic-cube",
+        "--instance",
+        "instances/epoxy-wc.json"
+      ],
+      "returncode": 0,
+      "wall_seconds": 49.700443874811754,
+      "result": {
+        "C_squared_upper": "253/21240",
+        "band_count": 6,
+        "cr_threshold": "216669240/5915147",
+        "inertia": {
+          "absolute_factor_product_norm_upper": 61594.91533767602,
+          "algorithm": "one-sided-backward-error-LDL",
+          "backend": "one-sided-backward-error",
+          "count_kind": "upper-bound",
+          "error_bound": 5.626832953303366e-06,
+          "factor_entries": 17400137,
+          "matrix_norm_upper": 324.76945001003025,
+          "minimum_absolute_pivot": 0.01186081623258316,
+          "negative": 6,
+          "pivots": 102312,
+          "protocol": 1,
+          "seconds": 22.579369,
+          "shift_lower": 9.999999999999999e-06,
+          "status": "verified",
+          "work": 5933891551
+        },
+        "material_fractions": [
+          "19/27",
+          "8/27"
+        ],
+        "material_instance": {
+          "materials": [
+            {
+              "density_kg_m3": "1180",
+              "poisson": "3679/10000",
+              "young_GPa": "21719/5000"
+            },
+            {
+              "density_kg_m3": "13800",
+              "poisson": "3459/10000",
+              "young_GPa": "3875559/10000"
+            }
+          ],
+          "normalization": "material-A shear modulus and density equal one",
+          "sha256": "62483f2b067206af450e447473957005d804d6e220410be6ac9e59c9e5d905ed"
+        },
+        "method": "cell-bracket",
+        "model": "continuous-3d-linear-elasticity-all-bloch-vectors",
+        "omega_interval": [
+          "99/20",
+          "101/20"
+        ],
+        "relative_gap": "1/50",
+        "valid": true,
+        "work_units": 5935819106
+      }
+    },
+    {
+      "case": "changed-material-rejection",
+      "command": [
+        "<TEMP_PATH>",
+        "verifier/check.py",
+        "examples/classic-cube",
+        "--instance",
+        "instances/identical.json"
+      ],
+      "returncode": 1,
+      "wall_seconds": 22.419360041851178,
+      "result": {
+        "reason": "Dirichlet Rayleigh upper bound is not strict",
+        "status": "invalid-certificate",
+        "valid": false
+      }
+    }
+  ]
+}

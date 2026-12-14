@@ -1,0 +1,322 @@
+{
+  "scope": "listed-material-instances",
+  "method_sha256": "38d8cd90050b526c2433251f42d5372aafd1da51adf27f7904d8a636780549e9",
+  "method_files": [
+    [
+      "README.md",
+      "27e11825ef6c9ff90a26f491038fdc9a5c54fdd41800b568da4e6687631dfd6c"
+    ],
+    [
+      "classic-cube/certificate.json",
+      "fa2727b7097e29c71650d95ceffcf286fc122ac802584f32d9ab3e460407656d"
+    ],
+    [
+      "classic-cube/structure.json",
+      "4bc854158c1c37ce09436e7d8f8db00a7678ec43fca0094c476da283f951f778"
+    ],
+    [
+      "design.py",
+      "3df4756f29ad8536e1752c596d8e3fe0d6c9a3bbff57a42f77c1ef89b3e69031"
+    ]
+  ],
+  "image_id": "sha256:2a8672446c0121077a60b69c2dbc2e8ce5561ce15afb6318710e2814cf301569",
+  "sampling_seed": null,
+  "seed": 0,
+  "repeats": 2,
+  "limits": {
+    "generation_seconds": 120,
+    "verification_seconds": 120,
+    "verification_work": 10000000000,
+    "memory": "2g",
+    "cpus": 2
+  },
+  "cases": [
+    {
+      "case": "epoxy-wc",
+      "material_instance": {
+        "sha256": "62483f2b067206af450e447473957005d804d6e220410be6ac9e59c9e5d905ed",
+        "materials": [
+          {
+            "density_kg_m3": "1180",
+            "young_GPa": "21719/5000",
+            "poisson": "3679/10000"
+          },
+          {
+            "density_kg_m3": "13800",
+            "young_GPa": "3875559/10000",
+            "poisson": "3459/10000"
+          }
+        ],
+        "normalization": "material-A shear modulus and density equal one"
+      },
+      "runs": [
+        {
+          "repeat": 0,
+          "generation_exitcode": 0,
+          "generation_status": "completed",
+          "generation_wall_seconds": 2.527851917082444,
+          "output_sha256": {
+            "structure.json": "4bc854158c1c37ce09436e7d8f8db00a7678ec43fca0094c476da283f951f778",
+            "certificate.json": "fa2727b7097e29c71650d95ceffcf286fc122ac802584f32d9ab3e460407656d"
+          },
+          "verification": {
+            "C_squared_upper": "253/21240",
+            "band_count": 6,
+            "cr_threshold": "216669240/5915147",
+            "inertia": {
+              "absolute_factor_product_norm_upper": 61594.91533767602,
+              "algorithm": "one-sided-backward-error-LDL",
+              "backend": "one-sided-backward-error",
+              "count_kind": "upper-bound",
+              "error_bound": 5.626832953303366e-06,
+              "factor_entries": 17400137,
+              "matrix_norm_upper": 324.76945001003025,
+              "minimum_absolute_pivot": 0.01186081623258316,
+              "negative": 6,
+              "pivots": 102312,
+              "protocol": 1,
+              "seconds": 11.479363,
+              "shift_lower": 9.999999999999999e-06,
+              "status": "verified",
+              "work": 5933891551
+            },
+            "material_fractions": [
+              "19/27",
+              "8/27"
+            ],
+            "material_instance": {
+              "materials": [
+                {
+                  "density_kg_m3": "1180",
+                  "poisson": "3679/10000",
+                  "young_GPa": "21719/5000"
+                },
+                {
+                  "density_kg_m3": "13800",
+                  "poisson": "3459/10000",
+                  "young_GPa": "3875559/10000"
+                }
+              ],
+              "normalization": "material-A shear modulus and density equal one",
+              "sha256": "62483f2b067206af450e447473957005d804d6e220410be6ac9e59c9e5d905ed"
+            },
+            "method": "cell-bracket",
+            "model": "continuous-3d-linear-elasticity-all-bloch-vectors",
+            "omega_interval": [
+              "99/20",
+              "101/20"
+            ],
+            "relative_gap": "1/50",
+            "valid": true,
+            "work_units": 5935819106
+          },
+          "verification_wall_seconds": 32.918014915892854
+        },
+        {
+          "repeat": 1,
+          "generation_exitcode": 0,
+          "generation_status": "completed",
+          "generation_wall_seconds": 0.3677061249036342,
+          "output_sha256": {
+            "structure.json": "4bc854158c1c37ce09436e7d8f8db00a7678ec43fca0094c476da283f951f778",
+            "certificate.json": "fa2727b7097e29c71650d95ceffcf286fc122ac802584f32d9ab3e460407656d"
+          },
+          "verification": {
+            "C_squared_upper": "253/21240",
+            "band_count": 6,
+            "cr_threshold": "216669240/5915147",
+            "inertia": {
+              "absolute_factor_product_norm_upper": 61594.91533767602,
+              "algorithm": "one-sided-backward-error-LDL",
+              "backend": "one-sided-backward-error",
+              "count_kind": "upper-bound",
+              "error_bound": 5.626832953303366e-06,
+              "factor_entries": 17400137,
+              "matrix_norm_upper": 324.76945001003025,
+              "minimum_absolute_pivot": 0.01186081623258316,
+              "negative": 6,
+              "pivots": 102312,
+              "protocol": 1,
+              "seconds": 10.789355,
+              "shift_lower": 9.999999999999999e-06,
+              "status": "verified",
+              "work": 5933891551
+            },
+            "material_fractions": [
+              "19/27",
+              "8/27"
+            ],
+            "material_instance": {
+              "materials": [
+                {
+                  "density_kg_m3": "1180",
+                  "poisson": "3679/10000",
+                  "young_GPa": "21719/5000"
+                },
+                {
+                  "density_kg_m3": "13800",
+                  "poisson": "3459/10000",
+                  "young_GPa": "3875559/10000"
+                }
+              ],
+              "normalization": "material-A shear modulus and density equal one",
+              "sha256": "62483f2b067206af450e447473957005d804d6e220410be6ac9e59c9e5d905ed"
+            },
+            "method": "cell-bracket",
+            "model": "continuous-3d-linear-elasticity-all-bloch-vectors",
+            "omega_interval": [
+              "99/20",
+              "101/20"
+            ],
+            "relative_gap": "1/50",
+            "valid": true,
+            "work_units": 5935819106
+          },
+          "verification_wall_seconds": 27.384783249814063
+        }
+      ],
+      "all_runs_certified": true,
+      "byte_identical": true,
+      "certified_score_identical": true
+    },
+    {
+      "case": "identical",
+      "material_instance": {
+        "sha256": "f087a8b0622246369928d1d841de65785fb332be774f22fa0d3951257d7cea3a",
+        "materials": [
+          {
+            "density_kg_m3": "1000",
+            "young_GPa": "2",
+            "poisson": "1/4"
+          },
+          {
+            "density_kg_m3": "1000",
+            "young_GPa": "2",
+            "poisson": "1/4"
+          }
+        ],
+        "normalization": "material-A shear modulus and density equal one"
+      },
+      "runs": [
+        {
+          "repeat": 0,
+          "generation_exitcode": 0,
+          "generation_status": "completed",
+          "generation_wall_seconds": 0.30999095807783306,
+          "output_sha256": {
+            "structure.json": "2672e8dca802276400235fcecf4b05d54fe35c5fa19ed8bd31053c8057a021d4",
+            "certificate.json": "c9e2ff99ab5a1ed1a9686d15f2b793dad5acd3bb6220f1b22e6cb337c1ed3ea8"
+          },
+          "verification": {
+            "claim": "no-positive-complete-gap-for-any-arrangement",
+            "material_instance": {
+              "materials": [
+                {
+                  "density_kg_m3": "1000",
+                  "poisson": "1/4",
+                  "young_GPa": "2"
+                },
+                {
+                  "density_kg_m3": "1000",
+                  "poisson": "1/4",
+                  "young_GPa": "2"
+                }
+              ],
+              "normalization": "material-A shear modulus and density equal one",
+              "sha256": "f087a8b0622246369928d1d841de65785fb332be774f22fa0d3951257d7cea3a"
+            },
+            "method": "homogeneous-no-gap",
+            "relative_gap": "0",
+            "valid": true,
+            "work_units": 24
+          },
+          "verification_wall_seconds": 0.02834345819428563
+        },
+        {
+          "repeat": 1,
+          "generation_exitcode": 0,
+          "generation_status": "completed",
+          "generation_wall_seconds": 0.30082487501204014,
+          "output_sha256": {
+            "structure.json": "2672e8dca802276400235fcecf4b05d54fe35c5fa19ed8bd31053c8057a021d4",
+            "certificate.json": "c9e2ff99ab5a1ed1a9686d15f2b793dad5acd3bb6220f1b22e6cb337c1ed3ea8"
+          },
+          "verification": {
+            "claim": "no-positive-complete-gap-for-any-arrangement",
+            "material_instance": {
+              "materials": [
+                {
+                  "density_kg_m3": "1000",
+                  "poisson": "1/4",
+                  "young_GPa": "2"
+                },
+                {
+                  "density_kg_m3": "1000",
+                  "poisson": "1/4",
+                  "young_GPa": "2"
+                }
+              ],
+              "normalization": "material-A shear modulus and density equal one",
+              "sha256": "f087a8b0622246369928d1d841de65785fb332be774f22fa0d3951257d7cea3a"
+            },
+            "method": "homogeneous-no-gap",
+            "relative_gap": "0",
+            "valid": true,
+            "work_units": 24
+          },
+          "verification_wall_seconds": 0.02707737497985363
+        }
+      ],
+      "all_runs_certified": true,
+      "byte_identical": true,
+      "certified_score_identical": true
+    },
+    {
+      "case": "auxetic",
+      "material_instance": {
+        "sha256": "36c419866498a1929a53946efc1ff97e9b3447b1aec9dea8c4849e0b2751b258",
+        "materials": [
+          {
+            "density_kg_m3": "1000",
+            "young_GPa": "2",
+            "poisson": "-1/2"
+          },
+          {
+            "density_kg_m3": "2500",
+            "young_GPa": "7",
+            "poisson": "-1/4"
+          }
+        ],
+        "normalization": "material-A shear modulus and density equal one"
+      },
+      "runs": [
+        {
+          "repeat": 0,
+          "generation_exitcode": 0,
+          "generation_status": "completed",
+          "generation_wall_seconds": 0.29861408402211964,
+          "output_sha256": null,
+          "verification": {
+            "valid": null,
+            "status": "missing-or-nonregular-output"
+          }
+        },
+        {
+          "repeat": 1,
+          "generation_exitcode": 0,
+          "generation_status": "completed",
+          "generation_wall_seconds": 0.25034924992360175,
+          "output_sha256": null,
+          "verification": {
+            "valid": null,
+            "status": "missing-or-nonregular-output"
+          }
+        }
+      ],
+      "all_runs_certified": false,
+      "byte_identical": false,
+      "certified_score_identical": false
+    }
+  ],
+  "all_cases_certified": false
+}

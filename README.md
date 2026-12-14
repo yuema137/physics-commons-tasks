@@ -53,3 +53,15 @@ as recorded in each task's notice. Cited publications retain their own rights.
 The construction comparison is frozen to the published 2026 Apollonian-family
 baseline. Research answers do not change this task threshold. The author answer
 found during preparation is kept separate from these task-only packages.
+
+## Certified elastic-gap design proposals
+
+| Task | Materials | Status |
+| --- | --- | --- |
+| Material-adaptive complete elastic band gaps | [Task and checker](tasks/phononic-complete-gap/) | Proposal prepared |
+| Uniform guarantees over continuous material families | [Separate statement and checker](tasks/phononic-complete-gap/proof-task/) | Companion proposal prepared |
+
+The construction task checks each material pair separately. Reusable-method
+runs supply coverage evidence; the companion checker proves a guarantee over
+every real parameter point of a specified domain. The reference controls are
+classical, unoptimized and not claimed as new scientific records.

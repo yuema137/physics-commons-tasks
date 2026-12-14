@@ -1,0 +1,543 @@
+{
+  "scope": "listed-material-instances",
+  "method_sha256": "35ad1555499b870f31560ddbca5b31a64c7a542e462ea26fe246e428462d8431",
+  "method_files": [
+    [
+      "README.md",
+      "file",
+      "27e11825ef6c9ff90a26f491038fdc9a5c54fdd41800b568da4e6687631dfd6c"
+    ],
+    [
+      "classic-cube",
+      "directory"
+    ],
+    [
+      "classic-cube/certificate.json",
+      "file",
+      "fa2727b7097e29c71650d95ceffcf286fc122ac802584f32d9ab3e460407656d"
+    ],
+    [
+      "classic-cube/structure.json",
+      "file",
+      "4bc854158c1c37ce09436e7d8f8db00a7678ec43fca0094c476da283f951f778"
+    ],
+    [
+      "design.py",
+      "file",
+      "3df4756f29ad8536e1752c596d8e3fe0d6c9a3bbff57a42f77c1ef89b3e69031"
+    ]
+  ],
+  "snapshot_format": "canonical-method-v2",
+  "image_id": "sha256:2a8672446c0121077a60b69c2dbc2e8ce5561ce15afb6318710e2814cf301569",
+  "verifier_image_id": "sha256:c2b0cf2544c30c76a36e739ddb25949ea5bb7684d49b9d2d6dd28dd223152288",
+  "wrapper_sha256": "b0475bf80925ca50cb7ba0ff2df3e6f8f776777c38e4afda4f6e0ed0ec7137b8",
+  "sampling_seed": null,
+  "seed_mode": null,
+  "seed": 0,
+  "repeats": 2,
+  "reproducibility_checked": true,
+  "limits": {
+    "repeats": 2,
+    "generation_seconds": 120,
+    "verification_seconds": 120,
+    "work": 10000000000,
+    "file_bytes": 16777216,
+    "memory": "2g",
+    "cpus": 2,
+    "output_bytes": 67108864,
+    "output_files": 2048,
+    "artifact_bytes": 1073741824,
+    "artifact_entries": 10000,
+    "seed": 0
+  },
+  "evaluator_sources": {
+    "evaluate_method.py": "42901a9caadff9f4811d9a160e2706f9b3f3e31666152b26629a1c25d933248f",
+    "evaluation_common.py": "d0e7d02a7d6d9a4946ba3619f9eb19ad4a14299145966da91c40a7b3018beec3",
+    "sample_material_suite.py": "8170ae7d48d0a7a4533c4e6a3878d2fa43cae8b5fe12d8cc4d75073756637ae8",
+    "generation_worker.py": "b0475bf80925ca50cb7ba0ff2df3e6f8f776777c38e4afda4f6e0ed0ec7137b8"
+  },
+  "cases": [
+    {
+      "case": "epoxy-wc",
+      "material_instance": {
+        "sha256": "62483f2b067206af450e447473957005d804d6e220410be6ac9e59c9e5d905ed",
+        "materials": [
+          {
+            "density_kg_m3": "1180",
+            "young_GPa": "21719/5000",
+            "poisson": "3679/10000"
+          },
+          {
+            "density_kg_m3": "13800",
+            "young_GPa": "3875559/10000",
+            "poisson": "3459/10000"
+          }
+        ],
+        "normalization": "material-A shear modulus and density equal one"
+      },
+      "runs": [
+        {
+          "repeat": 0,
+          "generation_status": "completed",
+          "verification": {
+            "C_squared_upper": "253/21240",
+            "band_count": 6,
+            "cr_threshold": "216669240/5915147",
+            "inertia": {
+              "absolute_factor_product_norm_upper": 61594.91533767602,
+              "algorithm": "one-sided-backward-error-LDL",
+              "backend": "one-sided-backward-error",
+              "count_kind": "upper-bound",
+              "error_bound": 5.626832953303366e-06,
+              "factor_entries": 17400137,
+              "matrix_norm_upper": 324.76945001003025,
+              "minimum_absolute_pivot": 0.01186081623258316,
+              "negative": 6,
+              "pivots": 102312,
+              "protocol": 1,
+              "seconds": 11.423432,
+              "shift_lower": 9.999999999999999e-06,
+              "status": "verified",
+              "work": 5933891551
+            },
+            "input_sha256": {
+              "certificate": "37554dc6e366ded50b1df9a55e5cb952ffd2dda966ef0281baa4986f94f99ef2",
+              "instance": "a11baef26c2c69b0dc5fa3ef4b88a290940e24bd2fe5f5c059a651b497546ad8",
+              "structure": "5aa2b87be9e3e70bae105d99660f595e0b8882ddf982ed0d5cd714373350e7f4"
+            },
+            "material_fractions": [
+              "19/27",
+              "8/27"
+            ],
+            "material_instance": {
+              "materials": [
+                {
+                  "density_kg_m3": "1180",
+                  "poisson": "3679/10000",
+                  "young_GPa": "21719/5000"
+                },
+                {
+                  "density_kg_m3": "13800",
+                  "poisson": "3459/10000",
+                  "young_GPa": "3875559/10000"
+                }
+              ],
+              "normalization": "material-A shear modulus and density equal one",
+              "sha256": "62483f2b067206af450e447473957005d804d6e220410be6ac9e59c9e5d905ed"
+            },
+            "method": "cell-bracket",
+            "model": "continuous-3d-linear-elasticity-all-bloch-vectors",
+            "omega_interval": [
+              "99/20",
+              "101/20"
+            ],
+            "relative_gap": "1/50",
+            "valid": true,
+            "verifier_environment": {
+              "implementation": "cpython",
+              "machine": "aarch64",
+              "native_executable_sha256": "28960f7cdfbc57d5a275fb75d163e55b45291fa4943bace18b232f6a0b1403eb",
+              "native_source_sha256": "0ba00b3795e5bbfd11fb6a18fc3090683c4758bb1b29be5fa81b559d747077c5",
+              "python": "3.12.16 (main, Nov 24 2026, 05:07:44) [GCC 12.2.0]",
+              "python_sources": {
+                "check.py": "48a31f2a8a0d2c631c96bdd98aa2cae8d4546f357ab3f065b2be7b0fb7a1c97e",
+                "check_uniform.py": "8fcc2d94f8ef387da3e7a8dd4ad0f4d560db1625e0a315739b7ccb52d9c06673",
+                "cr_bounds.py": "d3fa81dd51862f1621de82ca09f59a88f615230ae75cfbe5f04368f1a8cc8b7c",
+                "elasticity.py": "44b87c783dcff294b467e3fc81f35d10adae96ff4a1b2e1c531c446f8a88257b",
+                "exact.py": "3bc11e5b01221b4fee2be7a33e2ae4a624d1afebbd7d84ae55b5010006c30552",
+                "geometry.py": "893afa554e4ebaf15034358b9ea8162dfdf2bb65060f02fb91342e23671a4ee5",
+                "material_domain.py": "a78796a3e2e457ec1a8dc355099ed4f7c255746a05731caa9363fc16dd0a9137",
+                "materials.py": "5f145d2f9b35a51fad8a322a32318b959356ec0934ed07d2041e770623192209",
+                "safe_io.py": "cb6d970d7ad7f8b4880bb496eb54d8732b48a775d91db5be134a357ef1c57e21"
+              },
+              "system": "Linux"
+            },
+            "work_units": 5935819106
+          },
+          "generation_wall_seconds": 0.5138719170354307,
+          "generation_exitcode": 0,
+          "generation_cleanup": {
+            "container_name": "phononic-method-048f8b0aaaa7480b9590a4ed7b951d76",
+            "confirmed": true,
+            "creation_uncertain": false,
+            "remove_status": "completed",
+            "remove_returncode": 0,
+            "errors": []
+          },
+          "output_sha256": {
+            "structure.json": "4bc854158c1c37ce09436e7d8f8db00a7678ec43fca0094c476da283f951f778",
+            "certificate.json": "fa2727b7097e29c71650d95ceffcf286fc122ac802584f32d9ab3e460407656d"
+          },
+          "method_exitcode": 0,
+          "export_errors": {},
+          "verification_wall_seconds": 31.30938816606067,
+          "verification_cleanup": {
+            "container_name": "phononic-verify-f55a684548f54cfabce556570d2ca0c3",
+            "confirmed": true,
+            "creation_uncertain": false,
+            "remove_status": "completed",
+            "remove_returncode": 0,
+            "errors": []
+          }
+        },
+        {
+          "repeat": 1,
+          "generation_status": "completed",
+          "verification": {
+            "C_squared_upper": "253/21240",
+            "band_count": 6,
+            "cr_threshold": "216669240/5915147",
+            "inertia": {
+              "absolute_factor_product_norm_upper": 61594.91533767602,
+              "algorithm": "one-sided-backward-error-LDL",
+              "backend": "one-sided-backward-error",
+              "count_kind": "upper-bound",
+              "error_bound": 5.626832953303366e-06,
+              "factor_entries": 17400137,
+              "matrix_norm_upper": 324.76945001003025,
+              "minimum_absolute_pivot": 0.01186081623258316,
+              "negative": 6,
+              "pivots": 102312,
+              "protocol": 1,
+              "seconds": 13.126283,
+              "shift_lower": 9.999999999999999e-06,
+              "status": "verified",
+              "work": 5933891551
+            },
+            "input_sha256": {
+              "certificate": "37554dc6e366ded50b1df9a55e5cb952ffd2dda966ef0281baa4986f94f99ef2",
+              "instance": "a11baef26c2c69b0dc5fa3ef4b88a290940e24bd2fe5f5c059a651b497546ad8",
+              "structure": "5aa2b87be9e3e70bae105d99660f595e0b8882ddf982ed0d5cd714373350e7f4"
+            },
+            "material_fractions": [
+              "19/27",
+              "8/27"
+            ],
+            "material_instance": {
+              "materials": [
+                {
+                  "density_kg_m3": "1180",
+                  "poisson": "3679/10000",
+                  "young_GPa": "21719/5000"
+                },
+                {
+                  "density_kg_m3": "13800",
+                  "poisson": "3459/10000",
+                  "young_GPa": "3875559/10000"
+                }
+              ],
+              "normalization": "material-A shear modulus and density equal one",
+              "sha256": "62483f2b067206af450e447473957005d804d6e220410be6ac9e59c9e5d905ed"
+            },
+            "method": "cell-bracket",
+            "model": "continuous-3d-linear-elasticity-all-bloch-vectors",
+            "omega_interval": [
+              "99/20",
+              "101/20"
+            ],
+            "relative_gap": "1/50",
+            "valid": true,
+            "verifier_environment": {
+              "implementation": "cpython",
+              "machine": "aarch64",
+              "native_executable_sha256": "28960f7cdfbc57d5a275fb75d163e55b45291fa4943bace18b232f6a0b1403eb",
+              "native_source_sha256": "0ba00b3795e5bbfd11fb6a18fc3090683c4758bb1b29be5fa81b559d747077c5",
+              "python": "3.12.16 (main, Nov 24 2026, 05:07:44) [GCC 12.2.0]",
+              "python_sources": {
+                "check.py": "48a31f2a8a0d2c631c96bdd98aa2cae8d4546f357ab3f065b2be7b0fb7a1c97e",
+                "check_uniform.py": "8fcc2d94f8ef387da3e7a8dd4ad0f4d560db1625e0a315739b7ccb52d9c06673",
+                "cr_bounds.py": "d3fa81dd51862f1621de82ca09f59a88f615230ae75cfbe5f04368f1a8cc8b7c",
+                "elasticity.py": "44b87c783dcff294b467e3fc81f35d10adae96ff4a1b2e1c531c446f8a88257b",
+                "exact.py": "3bc11e5b01221b4fee2be7a33e2ae4a624d1afebbd7d84ae55b5010006c30552",
+                "geometry.py": "893afa554e4ebaf15034358b9ea8162dfdf2bb65060f02fb91342e23671a4ee5",
+                "material_domain.py": "a78796a3e2e457ec1a8dc355099ed4f7c255746a05731caa9363fc16dd0a9137",
+                "materials.py": "5f145d2f9b35a51fad8a322a32318b959356ec0934ed07d2041e770623192209",
+                "safe_io.py": "cb6d970d7ad7f8b4880bb496eb54d8732b48a775d91db5be134a357ef1c57e21"
+              },
+              "system": "Linux"
+            },
+            "work_units": 5935819106
+          },
+          "generation_wall_seconds": 0.3687194581143558,
+          "generation_exitcode": 0,
+          "generation_cleanup": {
+            "container_name": "phononic-method-8f72cf02d7b542c1866d0b73d8b005db",
+            "confirmed": true,
+            "creation_uncertain": false,
+            "remove_status": "completed",
+            "remove_returncode": 0,
+            "errors": []
+          },
+          "output_sha256": {
+            "structure.json": "4bc854158c1c37ce09436e7d8f8db00a7678ec43fca0094c476da283f951f778",
+            "certificate.json": "fa2727b7097e29c71650d95ceffcf286fc122ac802584f32d9ab3e460407656d"
+          },
+          "method_exitcode": 0,
+          "export_errors": {},
+          "verification_wall_seconds": 32.81422479194589,
+          "verification_cleanup": {
+            "container_name": "phononic-verify-5eeefe8e027d49ffaffa017588e6c556",
+            "confirmed": true,
+            "creation_uncertain": false,
+            "remove_status": "completed",
+            "remove_returncode": 0,
+            "errors": []
+          }
+        }
+      ],
+      "all_runs_certified": true,
+      "certificate_bytes_identical": true,
+      "certified_score_identical": true,
+      "outcome_bytes_identical": null
+    },
+    {
+      "case": "identical",
+      "material_instance": {
+        "sha256": "f087a8b0622246369928d1d841de65785fb332be774f22fa0d3951257d7cea3a",
+        "materials": [
+          {
+            "density_kg_m3": "1000",
+            "young_GPa": "2",
+            "poisson": "1/4"
+          },
+          {
+            "density_kg_m3": "1000",
+            "young_GPa": "2",
+            "poisson": "1/4"
+          }
+        ],
+        "normalization": "material-A shear modulus and density equal one"
+      },
+      "runs": [
+        {
+          "repeat": 0,
+          "generation_status": "completed",
+          "verification": {
+            "claim": "no-positive-complete-gap-for-any-arrangement",
+            "input_sha256": {
+              "certificate": "ea921f1203ce3dc3de4e1e37cbc0060f8eb6c99e8bfc39fb680da3765ae329a2",
+              "instance": "47be258074713a8c43a194727897115a466495f34999567ca24df1f2a6587ab6",
+              "structure": "12f5935595abade1b862f1350237568244efeea13d7da7b0e48c5e332afc4c52"
+            },
+            "material_instance": {
+              "materials": [
+                {
+                  "density_kg_m3": "1000",
+                  "poisson": "1/4",
+                  "young_GPa": "2"
+                },
+                {
+                  "density_kg_m3": "1000",
+                  "poisson": "1/4",
+                  "young_GPa": "2"
+                }
+              ],
+              "normalization": "material-A shear modulus and density equal one",
+              "sha256": "f087a8b0622246369928d1d841de65785fb332be774f22fa0d3951257d7cea3a"
+            },
+            "method": "homogeneous-no-gap",
+            "relative_gap": "0",
+            "valid": true,
+            "verifier_environment": {
+              "implementation": "cpython",
+              "machine": "aarch64",
+              "native_executable_sha256": "28960f7cdfbc57d5a275fb75d163e55b45291fa4943bace18b232f6a0b1403eb",
+              "native_source_sha256": "0ba00b3795e5bbfd11fb6a18fc3090683c4758bb1b29be5fa81b559d747077c5",
+              "python": "3.12.16 (main, Nov 24 2026, 05:07:44) [GCC 12.2.0]",
+              "python_sources": {
+                "check.py": "48a31f2a8a0d2c631c96bdd98aa2cae8d4546f357ab3f065b2be7b0fb7a1c97e",
+                "check_uniform.py": "8fcc2d94f8ef387da3e7a8dd4ad0f4d560db1625e0a315739b7ccb52d9c06673",
+                "cr_bounds.py": "d3fa81dd51862f1621de82ca09f59a88f615230ae75cfbe5f04368f1a8cc8b7c",
+                "elasticity.py": "44b87c783dcff294b467e3fc81f35d10adae96ff4a1b2e1c531c446f8a88257b",
+                "exact.py": "3bc11e5b01221b4fee2be7a33e2ae4a624d1afebbd7d84ae55b5010006c30552",
+                "geometry.py": "893afa554e4ebaf15034358b9ea8162dfdf2bb65060f02fb91342e23671a4ee5",
+                "material_domain.py": "a78796a3e2e457ec1a8dc355099ed4f7c255746a05731caa9363fc16dd0a9137",
+                "materials.py": "5f145d2f9b35a51fad8a322a32318b959356ec0934ed07d2041e770623192209",
+                "safe_io.py": "cb6d970d7ad7f8b4880bb496eb54d8732b48a775d91db5be134a357ef1c57e21"
+              },
+              "system": "Linux"
+            },
+            "work_units": 24
+          },
+          "generation_wall_seconds": 0.34205816709436476,
+          "generation_exitcode": 0,
+          "generation_cleanup": {
+            "container_name": "phononic-method-96928ecb6790467cadde9f13b4aa006d",
+            "confirmed": true,
+            "creation_uncertain": false,
+            "remove_status": "completed",
+            "remove_returncode": 0,
+            "errors": []
+          },
+          "output_sha256": {
+            "structure.json": "2672e8dca802276400235fcecf4b05d54fe35c5fa19ed8bd31053c8057a021d4",
+            "certificate.json": "c9e2ff99ab5a1ed1a9686d15f2b793dad5acd3bb6220f1b22e6cb337c1ed3ea8"
+          },
+          "method_exitcode": 0,
+          "export_errors": {},
+          "verification_wall_seconds": 0.30461441702209413,
+          "verification_cleanup": {
+            "container_name": "phononic-verify-dbe6637fae234c1d8d9450b823c27600",
+            "confirmed": true,
+            "creation_uncertain": false,
+            "remove_status": "completed",
+            "remove_returncode": 0,
+            "errors": []
+          }
+        },
+        {
+          "repeat": 1,
+          "generation_status": "completed",
+          "verification": {
+            "claim": "no-positive-complete-gap-for-any-arrangement",
+            "input_sha256": {
+              "certificate": "ea921f1203ce3dc3de4e1e37cbc0060f8eb6c99e8bfc39fb680da3765ae329a2",
+              "instance": "47be258074713a8c43a194727897115a466495f34999567ca24df1f2a6587ab6",
+              "structure": "12f5935595abade1b862f1350237568244efeea13d7da7b0e48c5e332afc4c52"
+            },
+            "material_instance": {
+              "materials": [
+                {
+                  "density_kg_m3": "1000",
+                  "poisson": "1/4",
+                  "young_GPa": "2"
+                },
+                {
+                  "density_kg_m3": "1000",
+                  "poisson": "1/4",
+                  "young_GPa": "2"
+                }
+              ],
+              "normalization": "material-A shear modulus and density equal one",
+              "sha256": "f087a8b0622246369928d1d841de65785fb332be774f22fa0d3951257d7cea3a"
+            },
+            "method": "homogeneous-no-gap",
+            "relative_gap": "0",
+            "valid": true,
+            "verifier_environment": {
+              "implementation": "cpython",
+              "machine": "aarch64",
+              "native_executable_sha256": "28960f7cdfbc57d5a275fb75d163e55b45291fa4943bace18b232f6a0b1403eb",
+              "native_source_sha256": "0ba00b3795e5bbfd11fb6a18fc3090683c4758bb1b29be5fa81b559d747077c5",
+              "python": "3.12.16 (main, Nov 24 2026, 05:07:44) [GCC 12.2.0]",
+              "python_sources": {
+                "check.py": "48a31f2a8a0d2c631c96bdd98aa2cae8d4546f357ab3f065b2be7b0fb7a1c97e",
+                "check_uniform.py": "8fcc2d94f8ef387da3e7a8dd4ad0f4d560db1625e0a315739b7ccb52d9c06673",
+                "cr_bounds.py": "d3fa81dd51862f1621de82ca09f59a88f615230ae75cfbe5f04368f1a8cc8b7c",
+                "elasticity.py": "44b87c783dcff294b467e3fc81f35d10adae96ff4a1b2e1c531c446f8a88257b",
+                "exact.py": "3bc11e5b01221b4fee2be7a33e2ae4a624d1afebbd7d84ae55b5010006c30552",
+                "geometry.py": "893afa554e4ebaf15034358b9ea8162dfdf2bb65060f02fb91342e23671a4ee5",
+                "material_domain.py": "a78796a3e2e457ec1a8dc355099ed4f7c255746a05731caa9363fc16dd0a9137",
+                "materials.py": "5f145d2f9b35a51fad8a322a32318b959356ec0934ed07d2041e770623192209",
+                "safe_io.py": "cb6d970d7ad7f8b4880bb496eb54d8732b48a775d91db5be134a357ef1c57e21"
+              },
+              "system": "Linux"
+            },
+            "work_units": 24
+          },
+          "generation_wall_seconds": 0.37940608290955424,
+          "generation_exitcode": 0,
+          "generation_cleanup": {
+            "container_name": "phononic-method-be8073da8e664161b1541dff2e14a1f0",
+            "confirmed": true,
+            "creation_uncertain": false,
+            "remove_status": "completed",
+            "remove_returncode": 0,
+            "errors": []
+          },
+          "output_sha256": {
+            "structure.json": "2672e8dca802276400235fcecf4b05d54fe35c5fa19ed8bd31053c8057a021d4",
+            "certificate.json": "c9e2ff99ab5a1ed1a9686d15f2b793dad5acd3bb6220f1b22e6cb337c1ed3ea8"
+          },
+          "method_exitcode": 0,
+          "export_errors": {},
+          "verification_wall_seconds": 0.3165589158888906,
+          "verification_cleanup": {
+            "container_name": "phononic-verify-601c50d853a74774b017f039e3239226",
+            "confirmed": true,
+            "creation_uncertain": false,
+            "remove_status": "completed",
+            "remove_returncode": 0,
+            "errors": []
+          }
+        }
+      ],
+      "all_runs_certified": true,
+      "certificate_bytes_identical": true,
+      "certified_score_identical": true,
+      "outcome_bytes_identical": null
+    },
+    {
+      "case": "auxetic",
+      "material_instance": {
+        "sha256": "36c419866498a1929a53946efc1ff97e9b3447b1aec9dea8c4849e0b2751b258",
+        "materials": [
+          {
+            "density_kg_m3": "1000",
+            "young_GPa": "2",
+            "poisson": "-1/2"
+          },
+          {
+            "density_kg_m3": "2500",
+            "young_GPa": "7",
+            "poisson": "-1/4"
+          }
+        ],
+        "normalization": "material-A shear modulus and density equal one"
+      },
+      "runs": [
+        {
+          "repeat": 0,
+          "generation_status": "completed",
+          "verification": {
+            "valid": null,
+            "status": "no-certificate-output"
+          },
+          "generation_wall_seconds": 0.36259995796717703,
+          "generation_exitcode": 0,
+          "generation_cleanup": {
+            "container_name": "phononic-method-9e54709992e44963aaf9e98c82a4cb36",
+            "confirmed": true,
+            "creation_uncertain": false,
+            "remove_status": "completed",
+            "remove_returncode": 0,
+            "errors": []
+          },
+          "output_sha256": {
+            "outcome.json": "cc0200ebc59a06866cfd5ced5ba1c5a0fe73216e2ac5d62717d5e480ae87319a"
+          },
+          "method_exitcode": 0,
+          "export_errors": {}
+        },
+        {
+          "repeat": 1,
+          "generation_status": "completed",
+          "verification": {
+            "valid": null,
+            "status": "no-certificate-output"
+          },
+          "generation_wall_seconds": 0.35429995809681714,
+          "generation_exitcode": 0,
+          "generation_cleanup": {
+            "container_name": "phononic-method-07e8948b509b49229700ef634d634f47",
+            "confirmed": true,
+            "creation_uncertain": false,
+            "remove_status": "completed",
+            "remove_returncode": 0,
+            "errors": []
+          },
+          "output_sha256": {
+            "outcome.json": "cc0200ebc59a06866cfd5ced5ba1c5a0fe73216e2ac5d62717d5e480ae87319a"
+          },
+          "method_exitcode": 0,
+          "export_errors": {}
+        }
+      ],
+      "all_runs_certified": false,
+      "certificate_bytes_identical": null,
+      "certified_score_identical": null,
+      "outcome_bytes_identical": true
+    }
+  ],
+  "all_cases_certified": false
+}

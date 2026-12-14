@@ -1,0 +1,90 @@
+{
+  "method_sha256": "35ad1555499b870f31560ddbca5b31a64c7a542e462ea26fe246e428462d8431",
+  "method_files": [
+    [
+      "README.md",
+      "file",
+      "27e11825ef6c9ff90a26f491038fdc9a5c54fdd41800b568da4e6687631dfd6c"
+    ],
+    [
+      "classic-cube",
+      "directory"
+    ],
+    [
+      "classic-cube/certificate.json",
+      "file",
+      "fa2727b7097e29c71650d95ceffcf286fc122ac802584f32d9ab3e460407656d"
+    ],
+    [
+      "classic-cube/structure.json",
+      "file",
+      "4bc854158c1c37ce09436e7d8f8db00a7678ec43fca0094c476da283f951f778"
+    ],
+    [
+      "design.py",
+      "file",
+      "3df4756f29ad8536e1752c596d8e3fe0d6c9a3bbff57a42f77c1ef89b3e69031"
+    ]
+  ],
+  "snapshot": "method-snapshot",
+  "snapshot_format": "canonical-method-v2",
+  "image_id": "sha256:2a8672446c0121077a60b69c2dbc2e8ce5561ce15afb6318710e2814cf301569",
+  "verifier_image_id": "sha256:c2b0cf2544c30c76a36e739ddb25949ea5bb7684d49b9d2d6dd28dd223152288",
+  "evaluation_config": {
+    "repeats": 2,
+    "generation_seconds": 120,
+    "verification_seconds": 120,
+    "work": 10000000000,
+    "file_bytes": 16777216,
+    "memory": "2g",
+    "cpus": 2,
+    "output_bytes": 67108864,
+    "output_files": 2048,
+    "artifact_bytes": 1073741824,
+    "artifact_entries": 10000,
+    "seed": 0
+  },
+  "wrapper_sha256": "b0475bf80925ca50cb7ba0ff2df3e6f8f776777c38e4afda4f6e0ed0ec7137b8",
+  "wrapper_snapshot": "generation_worker.py",
+  "sampling_bits": 32,
+  "sampling_count": 2,
+  "domain": {
+    "coordinates": [
+      "density_ratio",
+      "young_ratio",
+      "poisson_A",
+      "poisson_B"
+    ],
+    "bounds": [
+      [
+        "1/10",
+        "100"
+      ],
+      [
+        "1/100",
+        "1000"
+      ],
+      [
+        "-4/5",
+        "49/100"
+      ],
+      [
+        "-4/5",
+        "49/100"
+      ]
+    ]
+  },
+  "cases": [
+    {
+      "id": "fresh-0000",
+      "instance": "fresh-0000.json"
+    },
+    {
+      "id": "fresh-0001",
+      "instance": "fresh-0001.json"
+    }
+  ],
+  "sampling_seed": "5412909054712108651307161415126721402",
+  "sampling": "independent uniform rational coordinates in the supplied box",
+  "seed_mode": "post-freeze-entropy"
+}

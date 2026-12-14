@@ -1,0 +1,8 @@
+{
+  "cases": [
+    {
+      "id": "identical",
+      "instance": "identical.json"
+    }
+  ]
+}

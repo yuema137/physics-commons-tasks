@@ -1,0 +1,16 @@
+{
+  "cases": [
+    {
+      "id": "epoxy-wc",
+      "instance": "epoxy-wc.json"
+    },
+    {
+      "id": "identical",
+      "instance": "identical.json"
+    },
+    {
+      "id": "auxetic",
+      "instance": "auxetic.json"
+    }
+  ]
+}

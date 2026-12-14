@@ -1,0 +1,23 @@
+test_complex_rank_is_not_real_rank (test_core.ExactTests.test_complex_rank_is_not_real_rank) ... ok
+test_interval_matrix_margin (test_core.ExactTests.test_interval_matrix_margin) ... ok
+test_inverse_sheared (test_core.ExactTests.test_inverse_sheared) ... ok
+test_pi (test_core.ExactTests.test_pi) ... ok
+test_equal_volume_overlap_and_hole_rejected (test_core.GeometryTests.test_equal_volume_overlap_and_hole_rejected) ... ok
+test_general_lattice_and_free_fraction (test_core.GeometryTests.test_general_lattice_and_free_fraction) ... ok
+test_hole_and_duplicate_cells_rejected (test_core.GeometryTests.test_hole_and_duplicate_cells_rejected) ... ok
+test_nonmatching_periodic_triangulation_rejected (test_core.GeometryTests.test_nonmatching_periodic_triangulation_rejected) ... ok
+test_seam_disagreement_rejected (test_core.GeometryTests.test_seam_disagreement_rejected) ... ok
+test_all_continuum_grams_complex_two_material_fields (test_core.SpectralTests.test_all_continuum_grams_complex_two_material_fields) ... ok
+test_exact_integrals_against_independent_quadrature (test_core.SpectralTests.test_exact_integrals_against_independent_quadrature) ... ok
+test_gamma_gap_is_not_global_homogeneous_gap (test_core.SpectralTests.test_gamma_gap_is_not_global_homogeneous_gap) ... ok
+test_gamma_translations_and_rigid_mode_count (test_core.SpectralTests.test_gamma_translations_and_rigid_mode_count) ... ok
+test_nonzero_wave_vector_phase_fitted_point (test_core.SpectralTests.test_nonzero_wave_vector_phase_fitted_point) ... ok
+test_omitting_a_rigid_mode_cannot_certify_lower_bound (test_core.SpectralTests.test_omitting_a_rigid_mode_cannot_certify_lower_bound) ... ok
+test_resource_exhaustion (test_core.SpectralTests.test_resource_exhaustion) ... ok
+test_untrusted_homotopy_jump_rejected (test_core.SpectralTests.test_untrusted_homotopy_jump_rejected) ... ok
+test_wrong_point_or_band_dimension_rejected (test_core.SpectralTests.test_wrong_point_or_band_dimension_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 1.272s
+
+OK

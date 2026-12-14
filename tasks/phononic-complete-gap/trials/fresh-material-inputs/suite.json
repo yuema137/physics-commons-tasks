@@ -1,0 +1,61 @@
+{
+  "cases": [
+    {
+      "id": "fresh-0000",
+      "instance": "fresh-0000.json"
+    },
+    {
+      "id": "fresh-0001",
+      "instance": "fresh-0001.json"
+    }
+  ],
+  "method_sha256": "38d8cd90050b526c2433251f42d5372aafd1da51adf27f7904d8a636780549e9",
+  "image_id": "sha256:2a8672446c0121077a60b69c2dbc2e8ce5561ce15afb6318710e2814cf301569",
+  "method_files": [
+    [
+      "README.md",
+      "27e11825ef6c9ff90a26f491038fdc9a5c54fdd41800b568da4e6687631dfd6c"
+    ],
+    [
+      "classic-cube/certificate.json",
+      "fa2727b7097e29c71650d95ceffcf286fc122ac802584f32d9ab3e460407656d"
+    ],
+    [
+      "classic-cube/structure.json",
+      "4bc854158c1c37ce09436e7d8f8db00a7678ec43fca0094c476da283f951f778"
+    ],
+    [
+      "design.py",
+      "3df4756f29ad8536e1752c596d8e3fe0d6c9a3bbff57a42f77c1ef89b3e69031"
+    ]
+  ],
+  "sampling_seed": "918273",
+  "sampling": "independent uniform rational coordinates in the supplied box",
+  "sampling_bits": 32,
+  "domain": {
+    "coordinates": [
+      "density_ratio",
+      "young_ratio",
+      "poisson_A",
+      "poisson_B"
+    ],
+    "bounds": [
+      [
+        "1/10",
+        "100"
+      ],
+      [
+        "1/100",
+        "1000"
+      ],
+      [
+        "-4/5",
+        "49/100"
+      ],
+      [
+        "-4/5",
+        "49/100"
+      ]
+    ]
+  }
+}

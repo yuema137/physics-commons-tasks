@@ -1,0 +1,106 @@
+{
+  "controls": [
+    {
+      "name": "single-direction-is-not-complete",
+      "expected_valid": false,
+      "output": {
+        "reason": "wave-vector cover margin is insufficient",
+        "status": "invalid-certificate",
+        "valid": false
+      },
+      "returncode": 1,
+      "control_passed": true
+    },
+    {
+      "name": "missing-rigid-mode",
+      "expected_valid": false,
+      "output": {
+        "reason": "complementary spectral-count inequality is not strict",
+        "status": "invalid-certificate",
+        "valid": false
+      },
+      "returncode": 1,
+      "control_passed": true
+    },
+    {
+      "name": "geometry-hole",
+      "expected_valid": false,
+      "output": {
+        "reason": "tetrahedron volumes do not add up to the unit cell",
+        "status": "invalid-certificate",
+        "valid": false
+      },
+      "returncode": 1,
+      "control_passed": true
+    },
+    {
+      "name": "wrong-point-upper-bound",
+      "expected_valid": false,
+      "output": {
+        "reason": "Rayleigh upper-bound inequality is not strict",
+        "status": "invalid-certificate",
+        "valid": false
+      },
+      "returncode": 1,
+      "control_passed": true
+    },
+    {
+      "name": "invalid-cover-axis",
+      "expected_valid": false,
+      "output": {
+        "reason": "invalid split axis",
+        "status": "invalid-certificate",
+        "valid": false
+      },
+      "returncode": 1,
+      "control_passed": true
+    },
+    {
+      "name": "resource-exhaustion",
+      "expected_valid": null,
+      "output": {
+        "reason": "certificate verification budget exhausted",
+        "status": "inconclusive",
+        "valid": null
+      },
+      "returncode": 2,
+      "control_passed": true
+    },
+    {
+      "name": "circular-anchor",
+      "expected_valid": false,
+      "output": {
+        "reason": "anchor must reference an earlier node",
+        "status": "invalid-certificate",
+        "valid": false
+      },
+      "returncode": 1,
+      "control_passed": true
+    },
+    {
+      "name": "complex-dependent-trials",
+      "expected_valid": false,
+      "output": {
+        "reason": "Rayleigh upper-bound inequality is not strict",
+        "status": "invalid-certificate",
+        "valid": false
+      },
+      "returncode": 1,
+      "control_passed": true
+    },
+    {
+      "name": "phase-fitted-point-is-not-complete",
+      "expected_valid": false,
+      "output": {
+        "reason": "wave-vector cover margin is insufficient",
+        "status": "invalid-certificate",
+        "valid": false
+      },
+      "returncode": 1,
+      "control_passed": true
+    }
+  ],
+  "passed": 9,
+  "total": 9,
+  "full_positive_gap_tested": false
+}

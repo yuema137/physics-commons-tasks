@@ -1,0 +1,1 @@
+{"id": "epoxy-wc", "materials": [{"density_kg_m3": 1180, "name": "Epoxy", "poisson": "0.3679", "young_GPa": "4.3438"}, {"density_kg_m3": 13800, "name": "Tungsten carbide", "poisson": "0.3459", "young_GPa": "387.5559"}]}

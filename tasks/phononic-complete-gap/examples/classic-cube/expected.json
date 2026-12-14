@@ -1,0 +1,8 @@
+{
+  "valid": true,
+  "relative_gap": "1/50",
+  "omega_interval": ["99/20", "101/20"],
+  "band_count": 6,
+  "method": "cell-bracket",
+  "material_fractions": ["19/27", "8/27"]
+}

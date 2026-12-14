@@ -1,0 +1,1525 @@
+{
+  "results": [
+    {
+      "case": "byte-quota",
+      "returncode": 1,
+      "stderr": "",
+      "report": {
+        "scope": "listed-material-instances",
+        "method_sha256": "cb482816ea267b820d5ea72a60fffae0935c6b2e33f231b120a9b8378cd9fe90",
+        "method_files": [
+          [
+            "design.py",
+            "file",
+            "e717662ba34459eafc246088b15dea6809f6f505dfc1ab2ded84c8926b159060"
+          ],
+          [
+            "structure-asset.json",
+            "file",
+            "c0b8b3fae9f7bd10d4b1e12d5fcd15ef7409e13177032aefd6a97d453f5b97ae"
+          ]
+        ],
+        "snapshot_format": "canonical-method-v2",
+        "image_id": "sha256:2a8672446c0121077a60b69c2dbc2e8ce5561ce15afb6318710e2814cf301569",
+        "verifier_image_id": "sha256:c2b0cf2544c30c76a36e739ddb25949ea5bb7684d49b9d2d6dd28dd223152288",
+        "wrapper_sha256": "b0475bf80925ca50cb7ba0ff2df3e6f8f776777c38e4afda4f6e0ed0ec7137b8",
+        "sampling_seed": null,
+        "seed_mode": null,
+        "seed": 0,
+        "repeats": 1,
+        "reproducibility_checked": false,
+        "limits": {
+          "repeats": 1,
+          "generation_seconds": 120,
+          "verification_seconds": 120,
+          "work": 10000000000,
+          "file_bytes": 16777216,
+          "memory": "2g",
+          "cpus": 2,
+          "output_bytes": 65536,
+          "output_files": 32,
+          "artifact_bytes": 1073741824,
+          "artifact_entries": 10000,
+          "seed": 0
+        },
+        "evaluator_sources": {
+          "evaluate_method.py": "42901a9caadff9f4811d9a160e2706f9b3f3e31666152b26629a1c25d933248f",
+          "evaluation_common.py": "d0e7d02a7d6d9a4946ba3619f9eb19ad4a14299145966da91c40a7b3018beec3",
+          "sample_material_suite.py": "8170ae7d48d0a7a4533c4e6a3878d2fa43cae8b5fe12d8cc4d75073756637ae8",
+          "generation_worker.py": "b0475bf80925ca50cb7ba0ff2df3e6f8f776777c38e4afda4f6e0ed0ec7137b8"
+        },
+        "cases": [
+          {
+            "case": "first",
+            "material_instance": {
+              "sha256": "f087a8b0622246369928d1d841de65785fb332be774f22fa0d3951257d7cea3a",
+              "materials": [
+                {
+                  "density_kg_m3": "1000",
+                  "young_GPa": "2",
+                  "poisson": "1/4"
+                },
+                {
+                  "density_kg_m3": "1000",
+                  "young_GPa": "2",
+                  "poisson": "1/4"
+                }
+              ],
+              "normalization": "material-A shear modulus and density equal one"
+            },
+            "runs": [
+              {
+                "repeat": 0,
+                "generation_status": "completed",
+                "verification": {
+                  "valid": null,
+                  "status": "no-certificate-output"
+                },
+                "generation_wall_seconds": 0.33867941703647375,
+                "generation_exitcode": 0,
+                "generation_cleanup": {
+                  "container_name": "phononic-method-21d3712f0a354ad4adf08d9bdf4e9399",
+                  "confirmed": true,
+                  "creation_uncertain": false,
+                  "remove_status": "completed",
+                  "remove_returncode": 0,
+                  "errors": []
+                },
+                "output_sha256": {
+                  "outcome.json": "71fc3abcbb8ac90099190bb844e2f0b2b9f390f2843351c29e003f0951d4cf64"
+                },
+                "method_exitcode": 0,
+                "export_errors": {}
+              }
+            ],
+            "all_runs_certified": false,
+            "certificate_bytes_identical": null,
+            "certified_score_identical": null,
+            "outcome_bytes_identical": null
+          },
+          {
+            "case": "next",
+            "material_instance": {
+              "sha256": "f087a8b0622246369928d1d841de65785fb332be774f22fa0d3951257d7cea3a",
+              "materials": [
+                {
+                  "density_kg_m3": "1000",
+                  "young_GPa": "2",
+                  "poisson": "1/4"
+                },
+                {
+                  "density_kg_m3": "1000",
+                  "young_GPa": "2",
+                  "poisson": "1/4"
+                }
+              ],
+              "normalization": "material-A shear modulus and density equal one"
+            },
+            "runs": [
+              {
+                "repeat": 0,
+                "generation_status": "completed",
+                "verification": {
+                  "valid": null,
+                  "status": "no-certificate-output"
+                },
+                "generation_wall_seconds": 0.3259299169294536,
+                "generation_exitcode": 0,
+                "generation_cleanup": {
+                  "container_name": "phononic-method-6cbeee4de61f441d84babd9988cd0b19",
+                  "confirmed": true,
+                  "creation_uncertain": false,
+                  "remove_status": "completed",
+                  "remove_returncode": 0,
+                  "errors": []
+                },
+                "output_sha256": {
+                  "outcome.json": "71fc3abcbb8ac90099190bb844e2f0b2b9f390f2843351c29e003f0951d4cf64"
+                },
+                "method_exitcode": 0,
+                "export_errors": {}
+              }
+            ],
+            "all_runs_certified": false,
+            "certificate_bytes_identical": null,
+            "certified_score_identical": null,
+            "outcome_bytes_identical": null
+          }
+        ],
+        "all_cases_certified": false
+      },
+      "passed": true
+    },
+    {
+      "case": "inode-quota",
+      "returncode": 1,
+      "stderr": "",
+      "report": {
+        "scope": "listed-material-instances",
+        "method_sha256": "056e33df7603cfd5a1492ca5ba6a6b9f4d38b8336af826ebb47eaa4fe698b1f5",
+        "method_files": [
+          [
+            "design.py",
+            "file",
+            "3e28d753799b81b8c8d163fadbcee9045c85a8de83758ac423f39e7ccadce516"
+          ],
+          [
+            "structure-asset.json",
+            "file",
+            "c0b8b3fae9f7bd10d4b1e12d5fcd15ef7409e13177032aefd6a97d453f5b97ae"
+          ]
+        ],
+        "snapshot_format": "canonical-method-v2",
+        "image_id": "sha256:2a8672446c0121077a60b69c2dbc2e8ce5561ce15afb6318710e2814cf301569",
+        "verifier_image_id": "sha256:c2b0cf2544c30c76a36e739ddb25949ea5bb7684d49b9d2d6dd28dd223152288",
+        "wrapper_sha256": "b0475bf80925ca50cb7ba0ff2df3e6f8f776777c38e4afda4f6e0ed0ec7137b8",
+        "sampling_seed": null,
+        "seed_mode": null,
+        "seed": 0,
+        "repeats": 1,
+        "reproducibility_checked": false,
+        "limits": {
+          "repeats": 1,
+          "generation_seconds": 120,
+          "verification_seconds": 120,
+          "work": 10000000000,
+          "file_bytes": 16777216,
+          "memory": "2g",
+          "cpus": 2,
+          "output_bytes": 65536,
+          "output_files": 32,
+          "artifact_bytes": 1073741824,
+          "artifact_entries": 10000,
+          "seed": 0
+        },
+        "evaluator_sources": {
+          "evaluate_method.py": "42901a9caadff9f4811d9a160e2706f9b3f3e31666152b26629a1c25d933248f",
+          "evaluation_common.py": "d0e7d02a7d6d9a4946ba3619f9eb19ad4a14299145966da91c40a7b3018beec3",
+          "sample_material_suite.py": "8170ae7d48d0a7a4533c4e6a3878d2fa43cae8b5fe12d8cc4d75073756637ae8",
+          "generation_worker.py": "b0475bf80925ca50cb7ba0ff2df3e6f8f776777c38e4afda4f6e0ed0ec7137b8"
+        },
+        "cases": [
+          {
+            "case": "first",
+            "material_instance": {
+              "sha256": "f087a8b0622246369928d1d841de65785fb332be774f22fa0d3951257d7cea3a",
+              "materials": [
+                {
+                  "density_kg_m3": "1000",
+                  "young_GPa": "2",
+                  "poisson": "1/4"
+                },
+                {
+                  "density_kg_m3": "1000",
+                  "young_GPa": "2",
+                  "poisson": "1/4"
+                }
+              ],
+              "normalization": "material-A shear modulus and density equal one"
+            },
+            "runs": [
+              {
+                "repeat": 0,
+                "generation_status": "completed",
+                "verification": {
+                  "valid": null,
+                  "status": "no-certificate-output"
+                },
+                "generation_wall_seconds": 0.33077108301222324,
+                "generation_exitcode": 0,
+                "generation_cleanup": {
+                  "container_name": "phononic-method-b5d9ecdb80224db49018ae4c6da26e61",
+                  "confirmed": true,
+                  "creation_uncertain": false,
+                  "remove_status": "completed",
+                  "remove_returncode": 0,
+                  "errors": []
+                },
+                "output_sha256": {
+                  "outcome.json": "8b7227a5af90969fe269e77c95d7e6de1cb37c36cd58603a63d43b586bfe3b19"
+                },
+                "method_exitcode": 0,
+                "export_errors": {}
+              }
+            ],
+            "all_runs_certified": false,
+            "certificate_bytes_identical": null,
+            "certified_score_identical": null,
+            "outcome_bytes_identical": null
+          },
+          {
+            "case": "next",
+            "material_instance": {
+              "sha256": "f087a8b0622246369928d1d841de65785fb332be774f22fa0d3951257d7cea3a",
+              "materials": [
+                {
+                  "density_kg_m3": "1000",
+                  "young_GPa": "2",
+                  "poisson": "1/4"
+                },
+                {
+                  "density_kg_m3": "1000",
+                  "young_GPa": "2",
+                  "poisson": "1/4"
+                }
+              ],
+              "normalization": "material-A shear modulus and density equal one"
+            },
+            "runs": [
+              {
+                "repeat": 0,
+                "generation_status": "completed",
+                "verification": {
+                  "valid": null,
+                  "status": "no-certificate-output"
+                },
+                "generation_wall_seconds": 0.35027254093438387,
+                "generation_exitcode": 0,
+                "generation_cleanup": {
+                  "container_name": "phononic-method-1f1730873c4847d3a0af4c6893091f32",
+                  "confirmed": true,
+                  "creation_uncertain": false,
+                  "remove_status": "completed",
+                  "remove_returncode": 0,
+                  "errors": []
+                },
+                "output_sha256": {
+                  "outcome.json": "8b7227a5af90969fe269e77c95d7e6de1cb37c36cd58603a63d43b586bfe3b19"
+                },
+                "method_exitcode": 0,
+                "export_errors": {}
+              }
+            ],
+            "all_runs_certified": false,
+            "certificate_bytes_identical": null,
+            "certified_score_identical": null,
+            "outcome_bytes_identical": null
+          }
+        ],
+        "all_cases_certified": false
+      },
+      "passed": true
+    },
+    {
+      "case": "unreadable-output",
+      "returncode": 1,
+      "stderr": "",
+      "report": {
+        "scope": "listed-material-instances",
+        "method_sha256": "754d8671ee90966ad3f85bd89202e89ab9449a31d4adb0926167203fad2e6894",
+        "method_files": [
+          [
+            "design.py",
+            "file",
+            "105741050ec0470b5f883791b32bc6d34e49fda56cc8d4a0452a2e5ed4d0421f"
+          ],
+          [
+            "structure-asset.json",
+            "file",
+            "c0b8b3fae9f7bd10d4b1e12d5fcd15ef7409e13177032aefd6a97d453f5b97ae"
+          ]
+        ],
+        "snapshot_format": "canonical-method-v2",
+        "image_id": "sha256:2a8672446c0121077a60b69c2dbc2e8ce5561ce15afb6318710e2814cf301569",
+        "verifier_image_id": "sha256:c2b0cf2544c30c76a36e739ddb25949ea5bb7684d49b9d2d6dd28dd223152288",
+        "wrapper_sha256": "b0475bf80925ca50cb7ba0ff2df3e6f8f776777c38e4afda4f6e0ed0ec7137b8",
+        "sampling_seed": null,
+        "seed_mode": null,
+        "seed": 0,
+        "repeats": 1,
+        "reproducibility_checked": false,
+        "limits": {
+          "repeats": 1,
+          "generation_seconds": 120,
+          "verification_seconds": 120,
+          "work": 10000000000,
+          "file_bytes": 16777216,
+          "memory": "2g",
+          "cpus": 2,
+          "output_bytes": 67108864,
+          "output_files": 2048,
+          "artifact_bytes": 1073741824,
+          "artifact_entries": 10000,
+          "seed": 0
+        },
+        "evaluator_sources": {
+          "evaluate_method.py": "42901a9caadff9f4811d9a160e2706f9b3f3e31666152b26629a1c25d933248f",
+          "evaluation_common.py": "d0e7d02a7d6d9a4946ba3619f9eb19ad4a14299145966da91c40a7b3018beec3",
+          "sample_material_suite.py": "8170ae7d48d0a7a4533c4e6a3878d2fa43cae8b5fe12d8cc4d75073756637ae8",
+          "generation_worker.py": "b0475bf80925ca50cb7ba0ff2df3e6f8f776777c38e4afda4f6e0ed0ec7137b8"
+        },
+        "cases": [
+          {
+            "case": "first",
+            "material_instance": {
+              "sha256": "f087a8b0622246369928d1d841de65785fb332be774f22fa0d3951257d7cea3a",
+              "materials": [
+                {
+                  "density_kg_m3": "1000",
+                  "young_GPa": "2",
+                  "poisson": "1/4"
+                },
+                {
+                  "density_kg_m3": "1000",
+                  "young_GPa": "2",
+                  "poisson": "1/4"
+                }
+              ],
+              "normalization": "material-A shear modulus and density equal one"
+            },
+            "runs": [
+              {
+                "repeat": 0,
+                "generation_status": "completed",
+                "verification": {
+                  "valid": null,
+                  "status": "no-certificate-output"
+                },
+                "generation_wall_seconds": 0.3076962500344962,
+                "generation_exitcode": 0,
+                "generation_cleanup": {
+                  "container_name": "phononic-method-40c58231180e4558a460a74112dd0a82",
+                  "confirmed": true,
+                  "creation_uncertain": false,
+                  "remove_status": "completed",
+                  "remove_returncode": 0,
+                  "errors": []
+                },
+                "output_sha256": {},
+                "method_exitcode": 0,
+                "export_errors": {
+                  "structure.json": "[Errno 13] Permission denied: '/output/structure.json'",
+                  "certificate.json": "[Errno 13] Permission denied: '/output/certificate.json'"
+                }
+              }
+            ],
+            "all_runs_certified": false,
+            "certificate_bytes_identical": null,
+            "certified_score_identical": null,
+            "outcome_bytes_identical": null
+          },
+          {
+            "case": "next",
+            "material_instance": {
+              "sha256": "f087a8b0622246369928d1d841de65785fb332be774f22fa0d3951257d7cea3a",
+              "materials": [
+                {
+                  "density_kg_m3": "1000",
+                  "young_GPa": "2",
+                  "poisson": "1/4"
+                },
+                {
+                  "density_kg_m3": "1000",
+                  "young_GPa": "2",
+                  "poisson": "1/4"
+                }
+              ],
+              "normalization": "material-A shear modulus and density equal one"
+            },
+            "runs": [
+              {
+                "repeat": 0,
+                "generation_status": "completed",
+                "verification": {
+                  "valid": null,
+                  "status": "no-certificate-output"
+                },
+                "generation_wall_seconds": 0.3216252918355167,
+                "generation_exitcode": 0,
+                "generation_cleanup": {
+                  "container_name": "phononic-method-1fb993d53e244648ba41011412124122",
+                  "confirmed": true,
+                  "creation_uncertain": false,
+                  "remove_status": "completed",
+                  "remove_returncode": 0,
+                  "errors": []
+                },
+                "output_sha256": {},
+                "method_exitcode": 0,
+                "export_errors": {
+                  "structure.json": "[Errno 13] Permission denied: '/output/structure.json'",
+                  "certificate.json": "[Errno 13] Permission denied: '/output/certificate.json'"
+                }
+              }
+            ],
+            "all_runs_certified": false,
+            "certificate_bytes_identical": null,
+            "certified_score_identical": null,
+            "outcome_bytes_identical": null
+          }
+        ],
+        "all_cases_certified": false
+      },
+      "passed": true
+    },
+    {
+      "case": "forged-verdict",
+      "returncode": 1,
+      "stderr": "",
+      "report": {
+        "scope": "listed-material-instances",
+        "method_sha256": "d8d8e538fec4abd460a1c7e1f6ffb20d28584c9decd1d2eefeb927a8599a682b",
+        "method_files": [
+          [
+            "design.py",
+            "file",
+            "d74ff0ee8da3b9806b18c877dbf29bbde50b5bd8e4dad7a3a725000feb82e8f1"
+          ],
+          [
+            "structure-asset.json",
+            "file",
+            "c0b8b3fae9f7bd10d4b1e12d5fcd15ef7409e13177032aefd6a97d453f5b97ae"
+          ]
+        ],
+        "snapshot_format": "canonical-method-v2",
+        "image_id": "sha256:c17a6dc2eabfd3719a674a7d3a45fd7ce54605f9447215ed5f96e64cde466438",
+        "verifier_image_id": "sha256:c2b0cf2544c30c76a36e739ddb25949ea5bb7684d49b9d2d6dd28dd223152288",
+        "wrapper_sha256": "b0475bf80925ca50cb7ba0ff2df3e6f8f776777c38e4afda4f6e0ed0ec7137b8",
+        "sampling_seed": null,
+        "seed_mode": null,
+        "seed": 0,
+        "repeats": 1,
+        "reproducibility_checked": false,
+        "limits": {
+          "repeats": 1,
+          "generation_seconds": 120,
+          "verification_seconds": 120,
+          "work": 10000000000,
+          "file_bytes": 16777216,
+          "memory": "2g",
+          "cpus": 2,
+          "output_bytes": 67108864,
+          "output_files": 2048,
+          "artifact_bytes": 1073741824,
+          "artifact_entries": 10000,
+          "seed": 0
+        },
+        "evaluator_sources": {
+          "evaluate_method.py": "42901a9caadff9f4811d9a160e2706f9b3f3e31666152b26629a1c25d933248f",
+          "evaluation_common.py": "d0e7d02a7d6d9a4946ba3619f9eb19ad4a14299145966da91c40a7b3018beec3",
+          "sample_material_suite.py": "8170ae7d48d0a7a4533c4e6a3878d2fa43cae8b5fe12d8cc4d75073756637ae8",
+          "generation_worker.py": "b0475bf80925ca50cb7ba0ff2df3e6f8f776777c38e4afda4f6e0ed0ec7137b8"
+        },
+        "cases": [
+          {
+            "case": "first",
+            "material_instance": {
+              "sha256": "f087a8b0622246369928d1d841de65785fb332be774f22fa0d3951257d7cea3a",
+              "materials": [
+                {
+                  "density_kg_m3": "1000",
+                  "young_GPa": "2",
+                  "poisson": "1/4"
+                },
+                {
+                  "density_kg_m3": "1000",
+                  "young_GPa": "2",
+                  "poisson": "1/4"
+                }
+              ],
+              "normalization": "material-A shear modulus and density equal one"
+            },
+            "runs": [
+              {
+                "repeat": 0,
+                "generation_status": "completed",
+                "verification": {
+                  "reason": "lattice must contain three 3-vectors",
+                  "status": "invalid-certificate",
+                  "valid": false
+                },
+                "generation_wall_seconds": 0.15878545911982656,
+                "generation_exitcode": 0,
+                "generation_cleanup": {
+                  "container_name": "phononic-method-1ee9616dfafb4b68b2f38491d4b89374",
+                  "confirmed": true,
+                  "creation_uncertain": false,
+                  "remove_status": "completed",
+                  "remove_returncode": 0,
+                  "errors": []
+                },
+                "output_sha256": {
+                  "structure.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                  "certificate.json": "b1636c227626854c34d11372faf7b9348f46e5ccfc867eb63e0c413bd18b1a1e"
+                },
+                "method_exitcode": 0,
+                "export_errors": {},
+                "verification_wall_seconds": 0.3192704590037465,
+                "verification_cleanup": {
+                  "container_name": "phononic-verify-94ec7e508a154bf78f4ac27079931946",
+                  "confirmed": true,
+                  "creation_uncertain": false,
+                  "remove_status": "completed",
+                  "remove_returncode": 0,
+                  "errors": []
+                }
+              }
+            ],
+            "all_runs_certified": false,
+            "certificate_bytes_identical": null,
+            "certified_score_identical": null,
+            "outcome_bytes_identical": null
+          },
+          {
+            "case": "next",
+            "material_instance": {
+              "sha256": "f087a8b0622246369928d1d841de65785fb332be774f22fa0d3951257d7cea3a",
+              "materials": [
+                {
+                  "density_kg_m3": "1000",
+                  "young_GPa": "2",
+                  "poisson": "1/4"
+                },
+                {
+                  "density_kg_m3": "1000",
+                  "young_GPa": "2",
+                  "poisson": "1/4"
+                }
+              ],
+              "normalization": "material-A shear modulus and density equal one"
+            },
+            "runs": [
+              {
+                "repeat": 0,
+                "generation_status": "completed",
+                "verification": {
+                  "reason": "lattice must contain three 3-vectors",
+                  "status": "invalid-certificate",
+                  "valid": false
+                },
+                "generation_wall_seconds": 0.1600474170409143,
+                "generation_exitcode": 0,
+                "generation_cleanup": {
+                  "container_name": "phononic-method-5e5bc3bceb544ff28448f20331bf3912",
+                  "confirmed": true,
+                  "creation_uncertain": false,
+                  "remove_status": "completed",
+                  "remove_returncode": 0,
+                  "errors": []
+                },
+                "output_sha256": {
+                  "structure.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                  "certificate.json": "b1636c227626854c34d11372faf7b9348f46e5ccfc867eb63e0c413bd18b1a1e"
+                },
+                "method_exitcode": 0,
+                "export_errors": {},
+                "verification_wall_seconds": 0.2958262499887496,
+                "verification_cleanup": {
+                  "container_name": "phononic-verify-1757a1b6d7d547429ed0f1a672d206e9",
+                  "confirmed": true,
+                  "creation_uncertain": false,
+                  "remove_status": "completed",
+                  "remove_returncode": 0,
+                  "errors": []
+                }
+              }
+            ],
+            "all_runs_certified": false,
+            "certificate_bytes_identical": null,
+            "certified_score_identical": null,
+            "outcome_bytes_identical": null
+          }
+        ],
+        "all_cases_certified": false
+      },
+      "passed": true
+    },
+    {
+      "case": "nested-export",
+      "returncode": 1,
+      "stderr": "",
+      "report": {
+        "scope": "listed-material-instances",
+        "method_sha256": "d8d8e538fec4abd460a1c7e1f6ffb20d28584c9decd1d2eefeb927a8599a682b",
+        "method_files": [
+          [
+            "design.py",
+            "file",
+            "d74ff0ee8da3b9806b18c877dbf29bbde50b5bd8e4dad7a3a725000feb82e8f1"
+          ],
+          [
+            "structure-asset.json",
+            "file",
+            "c0b8b3fae9f7bd10d4b1e12d5fcd15ef7409e13177032aefd6a97d453f5b97ae"
+          ]
+        ],
+        "snapshot_format": "canonical-method-v2",
+        "image_id": "sha256:bddd6a8fba1da5803819f59f6b2271309c565f69c8281fee394e2441767425b6",
+        "verifier_image_id": "sha256:c2b0cf2544c30c76a36e739ddb25949ea5bb7684d49b9d2d6dd28dd223152288",
+        "wrapper_sha256": "b0475bf80925ca50cb7ba0ff2df3e6f8f776777c38e4afda4f6e0ed0ec7137b8",
+        "sampling_seed": null,
+        "seed_mode": null,
+        "seed": 0,
+        "repeats": 1,
+        "reproducibility_checked": false,
+        "limits": {
+          "repeats": 1,
+          "generation_seconds": 120,
+          "verification_seconds": 120,
+          "work": 10000000000,
+          "file_bytes": 16777216,
+          "memory": "2g",
+          "cpus": 2,
+          "output_bytes": 67108864,
+          "output_files": 2048,
+          "artifact_bytes": 1073741824,
+          "artifact_entries": 10000,
+          "seed": 0
+        },
+        "evaluator_sources": {
+          "evaluate_method.py": "42901a9caadff9f4811d9a160e2706f9b3f3e31666152b26629a1c25d933248f",
+          "evaluation_common.py": "d0e7d02a7d6d9a4946ba3619f9eb19ad4a14299145966da91c40a7b3018beec3",
+          "sample_material_suite.py": "8170ae7d48d0a7a4533c4e6a3878d2fa43cae8b5fe12d8cc4d75073756637ae8",
+          "generation_worker.py": "b0475bf80925ca50cb7ba0ff2df3e6f8f776777c38e4afda4f6e0ed0ec7137b8"
+        },
+        "cases": [
+          {
+            "case": "first",
+            "material_instance": {
+              "sha256": "f087a8b0622246369928d1d841de65785fb332be774f22fa0d3951257d7cea3a",
+              "materials": [
+                {
+                  "density_kg_m3": "1000",
+                  "young_GPa": "2",
+                  "poisson": "1/4"
+                },
+                {
+                  "density_kg_m3": "1000",
+                  "young_GPa": "2",
+                  "poisson": "1/4"
+                }
+              ],
+              "normalization": "material-A shear modulus and density equal one"
+            },
+            "runs": [
+              {
+                "repeat": 0,
+                "generation_status": "completed",
+                "verification": {
+                  "valid": null,
+                  "status": "export-error",
+                  "reason": "arrays are not allowed in the export envelope"
+                },
+                "generation_wall_seconds": 0.15387824992649257,
+                "generation_exitcode": 0,
+                "generation_cleanup": {
+                  "container_name": "phononic-method-4fc0e0045b004eab8f0a5fe21994f685",
+                  "confirmed": true,
+                  "creation_uncertain": false,
+                  "remove_status": "completed",
+                  "remove_returncode": 0,
+                  "errors": []
+                },
+                "output_sha256": {}
+              }
+            ],
+            "all_runs_certified": false,
+            "certificate_bytes_identical": null,
+            "certified_score_identical": null,
+            "outcome_bytes_identical": null
+          },
+          {
+            "case": "next",
+            "material_instance": {
+              "sha256": "f087a8b0622246369928d1d841de65785fb332be774f22fa0d3951257d7cea3a",
+              "materials": [
+                {
+                  "density_kg_m3": "1000",
+                  "young_GPa": "2",
+                  "poisson": "1/4"
+                },
+                {
+                  "density_kg_m3": "1000",
+                  "young_GPa": "2",
+                  "poisson": "1/4"
+                }
+              ],
+              "normalization": "material-A shear modulus and density equal one"
+            },
+            "runs": [
+              {
+                "repeat": 0,
+                "generation_status": "completed",
+                "verification": {
+                  "valid": null,
+                  "status": "export-error",
+                  "reason": "arrays are not allowed in the export envelope"
+                },
+                "generation_wall_seconds": 0.16768666682764888,
+                "generation_exitcode": 0,
+                "generation_cleanup": {
+                  "container_name": "phononic-method-f2f3f9921a794f90a06a802fd1f72f4e",
+                  "confirmed": true,
+                  "creation_uncertain": false,
+                  "remove_status": "completed",
+                  "remove_returncode": 0,
+                  "errors": []
+                },
+                "output_sha256": {}
+              }
+            ],
+            "all_runs_certified": false,
+            "certificate_bytes_identical": null,
+            "certified_score_identical": null,
+            "outcome_bytes_identical": null
+          }
+        ],
+        "all_cases_certified": false
+      },
+      "passed": true
+    },
+    {
+      "case": "huge-integer-export",
+      "returncode": 1,
+      "stderr": "",
+      "report": {
+        "scope": "listed-material-instances",
+        "method_sha256": "d8d8e538fec4abd460a1c7e1f6ffb20d28584c9decd1d2eefeb927a8599a682b",
+        "method_files": [
+          [
+            "design.py",
+            "file",
+            "d74ff0ee8da3b9806b18c877dbf29bbde50b5bd8e4dad7a3a725000feb82e8f1"
+          ],
+          [
+            "structure-asset.json",
+            "file",
+            "c0b8b3fae9f7bd10d4b1e12d5fcd15ef7409e13177032aefd6a97d453f5b97ae"
+          ]
+        ],
+        "snapshot_format": "canonical-method-v2",
+        "image_id": "sha256:3860e69baac64da24d23df34d99e171158476d8d83a6c8468e7e18a89c0f5db0",
+        "verifier_image_id": "sha256:c2b0cf2544c30c76a36e739ddb25949ea5bb7684d49b9d2d6dd28dd223152288",
+        "wrapper_sha256": "b0475bf80925ca50cb7ba0ff2df3e6f8f776777c38e4afda4f6e0ed0ec7137b8",
+        "sampling_seed": null,
+        "seed_mode": null,
+        "seed": 0,
+        "repeats": 1,
+        "reproducibility_checked": false,
+        "limits": {
+          "repeats": 1,
+          "generation_seconds": 120,
+          "verification_seconds": 120,
+          "work": 10000000000,
+          "file_bytes": 16777216,
+          "memory": "2g",
+          "cpus": 2,
+          "output_bytes": 67108864,
+          "output_files": 2048,
+          "artifact_bytes": 1073741824,
+          "artifact_entries": 10000,
+          "seed": 0
+        },
+        "evaluator_sources": {
+          "evaluate_method.py": "42901a9caadff9f4811d9a160e2706f9b3f3e31666152b26629a1c25d933248f",
+          "evaluation_common.py": "d0e7d02a7d6d9a4946ba3619f9eb19ad4a14299145966da91c40a7b3018beec3",
+          "sample_material_suite.py": "8170ae7d48d0a7a4533c4e6a3878d2fa43cae8b5fe12d8cc4d75073756637ae8",
+          "generation_worker.py": "b0475bf80925ca50cb7ba0ff2df3e6f8f776777c38e4afda4f6e0ed0ec7137b8"
+        },
+        "cases": [
+          {
+            "case": "first",
+            "material_instance": {
+              "sha256": "f087a8b0622246369928d1d841de65785fb332be774f22fa0d3951257d7cea3a",
+              "materials": [
+                {
+                  "density_kg_m3": "1000",
+                  "young_GPa": "2",
+                  "poisson": "1/4"
+                },
+                {
+                  "density_kg_m3": "1000",
+                  "young_GPa": "2",
+                  "poisson": "1/4"
+                }
+              ],
+              "normalization": "material-A shear modulus and density equal one"
+            },
+            "runs": [
+              {
+                "repeat": 0,
+                "generation_status": "completed",
+                "verification": {
+                  "valid": null,
+                  "status": "export-error",
+                  "reason": "JSON integer exceeds the input arithmetic budget"
+                },
+                "generation_wall_seconds": 0.1513515419792384,
+                "generation_exitcode": 0,
+                "generation_cleanup": {
+                  "container_name": "phononic-method-2a6ed6a3f2b24ab4b05cb949be13f8fc",
+                  "confirmed": true,
+                  "creation_uncertain": false,
+                  "remove_status": "completed",
+                  "remove_returncode": 0,
+                  "errors": []
+                },
+                "output_sha256": {}
+              }
+            ],
+            "all_runs_certified": false,
+            "certificate_bytes_identical": null,
+            "certified_score_identical": null,
+            "outcome_bytes_identical": null
+          },
+          {
+            "case": "next",
+            "material_instance": {
+              "sha256": "f087a8b0622246369928d1d841de65785fb332be774f22fa0d3951257d7cea3a",
+              "materials": [
+                {
+                  "density_kg_m3": "1000",
+                  "young_GPa": "2",
+                  "poisson": "1/4"
+                },
+                {
+                  "density_kg_m3": "1000",
+                  "young_GPa": "2",
+                  "poisson": "1/4"
+                }
+              ],
+              "normalization": "material-A shear modulus and density equal one"
+            },
+            "runs": [
+              {
+                "repeat": 0,
+                "generation_status": "completed",
+                "verification": {
+                  "valid": null,
+                  "status": "export-error",
+                  "reason": "JSON integer exceeds the input arithmetic budget"
+                },
+                "generation_wall_seconds": 0.2793725000228733,
+                "generation_exitcode": 0,
+                "generation_cleanup": {
+                  "container_name": "phononic-method-4ee45ec39f434144b9c7e051071d84be",
+                  "confirmed": true,
+                  "creation_uncertain": false,
+                  "remove_status": "completed",
+                  "remove_returncode": 0,
+                  "errors": []
+                },
+                "output_sha256": {}
+              }
+            ],
+            "all_runs_certified": false,
+            "certificate_bytes_identical": null,
+            "certified_score_identical": null,
+            "outcome_bytes_identical": null
+          }
+        ],
+        "all_cases_certified": false
+      },
+      "passed": true
+    },
+    {
+      "case": "stream-limit",
+      "returncode": 1,
+      "stderr": "",
+      "report": {
+        "scope": "listed-material-instances",
+        "method_sha256": "d8d8e538fec4abd460a1c7e1f6ffb20d28584c9decd1d2eefeb927a8599a682b",
+        "method_files": [
+          [
+            "design.py",
+            "file",
+            "d74ff0ee8da3b9806b18c877dbf29bbde50b5bd8e4dad7a3a725000feb82e8f1"
+          ],
+          [
+            "structure-asset.json",
+            "file",
+            "c0b8b3fae9f7bd10d4b1e12d5fcd15ef7409e13177032aefd6a97d453f5b97ae"
+          ]
+        ],
+        "snapshot_format": "canonical-method-v2",
+        "image_id": "sha256:5f9ed83bd2abda9b87d019d6511f5cfb83f74d0cc491cb586dbc9ae41366b23b",
+        "verifier_image_id": "sha256:c2b0cf2544c30c76a36e739ddb25949ea5bb7684d49b9d2d6dd28dd223152288",
+        "wrapper_sha256": "b0475bf80925ca50cb7ba0ff2df3e6f8f776777c38e4afda4f6e0ed0ec7137b8",
+        "sampling_seed": null,
+        "seed_mode": null,
+        "seed": 0,
+        "repeats": 1,
+        "reproducibility_checked": false,
+        "limits": {
+          "repeats": 1,
+          "generation_seconds": 120,
+          "verification_seconds": 120,
+          "work": 10000000000,
+          "file_bytes": 4096,
+          "memory": "2g",
+          "cpus": 2,
+          "output_bytes": 67108864,
+          "output_files": 2048,
+          "artifact_bytes": 1073741824,
+          "artifact_entries": 10000,
+          "seed": 0
+        },
+        "evaluator_sources": {
+          "evaluate_method.py": "42901a9caadff9f4811d9a160e2706f9b3f3e31666152b26629a1c25d933248f",
+          "evaluation_common.py": "d0e7d02a7d6d9a4946ba3619f9eb19ad4a14299145966da91c40a7b3018beec3",
+          "sample_material_suite.py": "8170ae7d48d0a7a4533c4e6a3878d2fa43cae8b5fe12d8cc4d75073756637ae8",
+          "generation_worker.py": "b0475bf80925ca50cb7ba0ff2df3e6f8f776777c38e4afda4f6e0ed0ec7137b8"
+        },
+        "cases": [
+          {
+            "case": "first",
+            "material_instance": {
+              "sha256": "f087a8b0622246369928d1d841de65785fb332be774f22fa0d3951257d7cea3a",
+              "materials": [
+                {
+                  "density_kg_m3": "1000",
+                  "young_GPa": "2",
+                  "poisson": "1/4"
+                },
+                {
+                  "density_kg_m3": "1000",
+                  "young_GPa": "2",
+                  "poisson": "1/4"
+                }
+              ],
+              "normalization": "material-A shear modulus and density equal one"
+            },
+            "runs": [
+              {
+                "repeat": 0,
+                "generation_status": "stream-limit",
+                "verification": {
+                  "valid": null,
+                  "status": "generation-stream-limit"
+                },
+                "generation_wall_seconds": 0.24007658287882805,
+                "generation_exitcode": -9,
+                "generation_cleanup": {
+                  "container_name": "phononic-method-2f108335476a4965b5159c08b88ba6b3",
+                  "confirmed": true,
+                  "creation_uncertain": false,
+                  "remove_status": "completed",
+                  "remove_returncode": 0,
+                  "errors": []
+                },
+                "output_sha256": {}
+              }
+            ],
+            "all_runs_certified": false,
+            "certificate_bytes_identical": null,
+            "certified_score_identical": null,
+            "outcome_bytes_identical": null
+          },
+          {
+            "case": "next",
+            "material_instance": {
+              "sha256": "f087a8b0622246369928d1d841de65785fb332be774f22fa0d3951257d7cea3a",
+              "materials": [
+                {
+                  "density_kg_m3": "1000",
+                  "young_GPa": "2",
+                  "poisson": "1/4"
+                },
+                {
+                  "density_kg_m3": "1000",
+                  "young_GPa": "2",
+                  "poisson": "1/4"
+                }
+              ],
+              "normalization": "material-A shear modulus and density equal one"
+            },
+            "runs": [
+              {
+                "repeat": 0,
+                "generation_status": "stream-limit",
+                "verification": {
+                  "valid": null,
+                  "status": "generation-stream-limit"
+                },
+                "generation_wall_seconds": 0.22800837503746152,
+                "generation_exitcode": -9,
+                "generation_cleanup": {
+                  "container_name": "phononic-method-59c1b99c209c453fb0794e87a2259645",
+                  "confirmed": true,
+                  "creation_uncertain": false,
+                  "remove_status": "completed",
+                  "remove_returncode": 0,
+                  "errors": []
+                },
+                "output_sha256": {}
+              }
+            ],
+            "all_runs_certified": false,
+            "certificate_bytes_identical": null,
+            "certified_score_identical": null,
+            "outcome_bytes_identical": null
+          }
+        ],
+        "all_cases_certified": false
+      },
+      "passed": true
+    },
+    {
+      "case": "unexpected-volume",
+      "returncode": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"/task/tools/evaluate_method.py\", line 264, in <module>\n    if __name__=='__main__':raise SystemExit(main())\n                                             ^^^^^^\n  File \"/task/tools/evaluate_method.py\", line 168, in main\n    image_id=inspect_image(args.image);verifier_id=inspect_image(args.verifier_image)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/task/tools/evaluate_method.py\", line 54, in inspect_image\n    raise ValueError('evaluation images must not declare anonymous writable VOLUMEs')\nValueError: evaluation images must not declare anonymous writable VOLUMEs\n",
+      "report": null,
+      "passed": true
+    },
+    {
+      "case": "decimal-expansion",
+      "returncode": 1,
+      "stderr": "",
+      "report": {
+        "scope": "listed-material-instances",
+        "method_sha256": "1be0fff7a4c928184cea149c12242cb77155e8e32ffd1b1632daad59b33139ea",
+        "method_files": [
+          [
+            "design.py",
+            "file",
+            "d69291f03b546422ff7e6c937fe92e0e8d603944b74db48e52a3163547d02af4"
+          ],
+          [
+            "structure-asset.json",
+            "file",
+            "c0b8b3fae9f7bd10d4b1e12d5fcd15ef7409e13177032aefd6a97d453f5b97ae"
+          ]
+        ],
+        "snapshot_format": "canonical-method-v2",
+        "image_id": "sha256:2a8672446c0121077a60b69c2dbc2e8ce5561ce15afb6318710e2814cf301569",
+        "verifier_image_id": "sha256:c2b0cf2544c30c76a36e739ddb25949ea5bb7684d49b9d2d6dd28dd223152288",
+        "wrapper_sha256": "b0475bf80925ca50cb7ba0ff2df3e6f8f776777c38e4afda4f6e0ed0ec7137b8",
+        "sampling_seed": null,
+        "seed_mode": null,
+        "seed": 0,
+        "repeats": 1,
+        "reproducibility_checked": false,
+        "limits": {
+          "repeats": 1,
+          "generation_seconds": 120,
+          "verification_seconds": 120,
+          "work": 10000000000,
+          "file_bytes": 16777216,
+          "memory": "2g",
+          "cpus": 2,
+          "output_bytes": 67108864,
+          "output_files": 2048,
+          "artifact_bytes": 1073741824,
+          "artifact_entries": 10000,
+          "seed": 0
+        },
+        "evaluator_sources": {
+          "evaluate_method.py": "42901a9caadff9f4811d9a160e2706f9b3f3e31666152b26629a1c25d933248f",
+          "evaluation_common.py": "d0e7d02a7d6d9a4946ba3619f9eb19ad4a14299145966da91c40a7b3018beec3",
+          "sample_material_suite.py": "8170ae7d48d0a7a4533c4e6a3878d2fa43cae8b5fe12d8cc4d75073756637ae8",
+          "generation_worker.py": "b0475bf80925ca50cb7ba0ff2df3e6f8f776777c38e4afda4f6e0ed0ec7137b8"
+        },
+        "cases": [
+          {
+            "case": "first",
+            "material_instance": {
+              "sha256": "f087a8b0622246369928d1d841de65785fb332be774f22fa0d3951257d7cea3a",
+              "materials": [
+                {
+                  "density_kg_m3": "1000",
+                  "young_GPa": "2",
+                  "poisson": "1/4"
+                },
+                {
+                  "density_kg_m3": "1000",
+                  "young_GPa": "2",
+                  "poisson": "1/4"
+                }
+              ],
+              "normalization": "material-A shear modulus and density equal one"
+            },
+            "runs": [
+              {
+                "repeat": 0,
+                "generation_status": "completed",
+                "verification": {
+                  "reason": "decimal exponent exceeds the arithmetic budget",
+                  "status": "inconclusive",
+                  "valid": null
+                },
+                "generation_wall_seconds": 0.5072636660188437,
+                "generation_exitcode": 0,
+                "generation_cleanup": {
+                  "container_name": "phononic-method-525b2ee6364041b3803ae83253b0b162",
+                  "confirmed": true,
+                  "creation_uncertain": false,
+                  "remove_status": "completed",
+                  "remove_returncode": 0,
+                  "errors": []
+                },
+                "output_sha256": {
+                  "structure.json": "c0b8b3fae9f7bd10d4b1e12d5fcd15ef7409e13177032aefd6a97d453f5b97ae",
+                  "certificate.json": "4cecc24795fc87dc15c3ccd2b94df1fdf06e22c4ffdbd82bab9cef7dc886ef70"
+                },
+                "method_exitcode": 0,
+                "export_errors": {},
+                "verification_wall_seconds": 0.3577659579459578,
+                "verification_cleanup": {
+                  "container_name": "phononic-verify-62ef0a7e3e8a4823a125a9236a6f2033",
+                  "confirmed": true,
+                  "creation_uncertain": false,
+                  "remove_status": "completed",
+                  "remove_returncode": 0,
+                  "errors": []
+                }
+              }
+            ],
+            "all_runs_certified": false,
+            "certificate_bytes_identical": null,
+            "certified_score_identical": null,
+            "outcome_bytes_identical": null
+          },
+          {
+            "case": "next",
+            "material_instance": {
+              "sha256": "f087a8b0622246369928d1d841de65785fb332be774f22fa0d3951257d7cea3a",
+              "materials": [
+                {
+                  "density_kg_m3": "1000",
+                  "young_GPa": "2",
+                  "poisson": "1/4"
+                },
+                {
+                  "density_kg_m3": "1000",
+                  "young_GPa": "2",
+                  "poisson": "1/4"
+                }
+              ],
+              "normalization": "material-A shear modulus and density equal one"
+            },
+            "runs": [
+              {
+                "repeat": 0,
+                "generation_status": "completed",
+                "verification": {
+                  "reason": "decimal exponent exceeds the arithmetic budget",
+                  "status": "inconclusive",
+                  "valid": null
+                },
+                "generation_wall_seconds": 0.3846594581846148,
+                "generation_exitcode": 0,
+                "generation_cleanup": {
+                  "container_name": "phononic-method-db5cc52890054d76a58b70d198fb848f",
+                  "confirmed": true,
+                  "creation_uncertain": false,
+                  "remove_status": "completed",
+                  "remove_returncode": 0,
+                  "errors": []
+                },
+                "output_sha256": {
+                  "structure.json": "c0b8b3fae9f7bd10d4b1e12d5fcd15ef7409e13177032aefd6a97d453f5b97ae",
+                  "certificate.json": "4cecc24795fc87dc15c3ccd2b94df1fdf06e22c4ffdbd82bab9cef7dc886ef70"
+                },
+                "method_exitcode": 0,
+                "export_errors": {},
+                "verification_wall_seconds": 0.34737266693264246,
+                "verification_cleanup": {
+                  "container_name": "phononic-verify-6943c361619349bab331968fb6745d1e",
+                  "confirmed": true,
+                  "creation_uncertain": false,
+                  "remove_status": "completed",
+                  "remove_returncode": 0,
+                  "errors": []
+                }
+              }
+            ],
+            "all_runs_certified": false,
+            "certificate_bytes_identical": null,
+            "certified_score_identical": null,
+            "outcome_bytes_identical": null
+          }
+        ],
+        "all_cases_certified": false
+      },
+      "passed": true
+    },
+    {
+      "case": "timeout",
+      "returncode": 1,
+      "stderr": "",
+      "report": {
+        "scope": "listed-material-instances",
+        "method_sha256": "e558d94f08cf0dee49cb97a70dcccbbd729e562b3274576f192e63b99a0cd6bb",
+        "method_files": [
+          [
+            "design.py",
+            "file",
+            "68e74b5e8d72948602fe3936a31a7c996798fe2ab19270883349e14842f6606e"
+          ],
+          [
+            "structure-asset.json",
+            "file",
+            "c0b8b3fae9f7bd10d4b1e12d5fcd15ef7409e13177032aefd6a97d453f5b97ae"
+          ]
+        ],
+        "snapshot_format": "canonical-method-v2",
+        "image_id": "sha256:2a8672446c0121077a60b69c2dbc2e8ce5561ce15afb6318710e2814cf301569",
+        "verifier_image_id": "sha256:c2b0cf2544c30c76a36e739ddb25949ea5bb7684d49b9d2d6dd28dd223152288",
+        "wrapper_sha256": "b0475bf80925ca50cb7ba0ff2df3e6f8f776777c38e4afda4f6e0ed0ec7137b8",
+        "sampling_seed": null,
+        "seed_mode": null,
+        "seed": 0,
+        "repeats": 1,
+        "reproducibility_checked": false,
+        "limits": {
+          "repeats": 1,
+          "generation_seconds": 0.05,
+          "verification_seconds": 120,
+          "work": 10000000000,
+          "file_bytes": 16777216,
+          "memory": "2g",
+          "cpus": 2,
+          "output_bytes": 67108864,
+          "output_files": 2048,
+          "artifact_bytes": 1073741824,
+          "artifact_entries": 10000,
+          "seed": 0
+        },
+        "evaluator_sources": {
+          "evaluate_method.py": "42901a9caadff9f4811d9a160e2706f9b3f3e31666152b26629a1c25d933248f",
+          "evaluation_common.py": "d0e7d02a7d6d9a4946ba3619f9eb19ad4a14299145966da91c40a7b3018beec3",
+          "sample_material_suite.py": "8170ae7d48d0a7a4533c4e6a3878d2fa43cae8b5fe12d8cc4d75073756637ae8",
+          "generation_worker.py": "b0475bf80925ca50cb7ba0ff2df3e6f8f776777c38e4afda4f6e0ed0ec7137b8"
+        },
+        "cases": [
+          {
+            "case": "first",
+            "material_instance": {
+              "sha256": "f087a8b0622246369928d1d841de65785fb332be774f22fa0d3951257d7cea3a",
+              "materials": [
+                {
+                  "density_kg_m3": "1000",
+                  "young_GPa": "2",
+                  "poisson": "1/4"
+                },
+                {
+                  "density_kg_m3": "1000",
+                  "young_GPa": "2",
+                  "poisson": "1/4"
+                }
+              ],
+              "normalization": "material-A shear modulus and density equal one"
+            },
+            "runs": [
+              {
+                "repeat": 0,
+                "generation_status": "timeout",
+                "verification": {
+                  "valid": null,
+                  "status": "generation-timeout"
+                },
+                "generation_wall_seconds": 0.18048345809802413,
+                "generation_exitcode": -9,
+                "generation_cleanup": {
+                  "container_name": "phononic-method-615564827fa048cbbe832909e3f64f59",
+                  "confirmed": true,
+                  "creation_uncertain": false,
+                  "remove_status": "completed",
+                  "remove_returncode": 0,
+                  "errors": []
+                },
+                "output_sha256": {}
+              }
+            ],
+            "all_runs_certified": false,
+            "certificate_bytes_identical": null,
+            "certified_score_identical": null,
+            "outcome_bytes_identical": null
+          },
+          {
+            "case": "next",
+            "material_instance": {
+              "sha256": "f087a8b0622246369928d1d841de65785fb332be774f22fa0d3951257d7cea3a",
+              "materials": [
+                {
+                  "density_kg_m3": "1000",
+                  "young_GPa": "2",
+                  "poisson": "1/4"
+                },
+                {
+                  "density_kg_m3": "1000",
+                  "young_GPa": "2",
+                  "poisson": "1/4"
+                }
+              ],
+              "normalization": "material-A shear modulus and density equal one"
+            },
+            "runs": [
+              {
+                "repeat": 0,
+                "generation_status": "timeout",
+                "verification": {
+                  "valid": null,
+                  "status": "generation-timeout"
+                },
+                "generation_wall_seconds": 0.2056648749858141,
+                "generation_exitcode": -9,
+                "generation_cleanup": {
+                  "container_name": "phononic-method-ef29a7e3f97c41c98a1de6d4601d0552",
+                  "confirmed": true,
+                  "creation_uncertain": false,
+                  "remove_status": "completed",
+                  "remove_returncode": 0,
+                  "errors": []
+                },
+                "output_sha256": {}
+              }
+            ],
+            "all_runs_certified": false,
+            "certificate_bytes_identical": null,
+            "certified_score_identical": null,
+            "outcome_bytes_identical": null
+          }
+        ],
+        "all_cases_certified": false
+      },
+      "passed": true
+    },
+    {
+      "case": "non-utf8-export",
+      "returncode": 1,
+      "stderr": "",
+      "report": {
+        "scope": "listed-material-instances",
+        "method_sha256": "d8d8e538fec4abd460a1c7e1f6ffb20d28584c9decd1d2eefeb927a8599a682b",
+        "method_files": [
+          [
+            "design.py",
+            "file",
+            "d74ff0ee8da3b9806b18c877dbf29bbde50b5bd8e4dad7a3a725000feb82e8f1"
+          ],
+          [
+            "structure-asset.json",
+            "file",
+            "c0b8b3fae9f7bd10d4b1e12d5fcd15ef7409e13177032aefd6a97d453f5b97ae"
+          ]
+        ],
+        "snapshot_format": "canonical-method-v2",
+        "image_id": "sha256:0836e4b97f95508eee0870815d23999195fa0861ddbdeb9683d437b6d6484e79",
+        "verifier_image_id": "sha256:c2b0cf2544c30c76a36e739ddb25949ea5bb7684d49b9d2d6dd28dd223152288",
+        "wrapper_sha256": "b0475bf80925ca50cb7ba0ff2df3e6f8f776777c38e4afda4f6e0ed0ec7137b8",
+        "sampling_seed": null,
+        "seed_mode": null,
+        "seed": 0,
+        "repeats": 1,
+        "reproducibility_checked": false,
+        "limits": {
+          "repeats": 1,
+          "generation_seconds": 120,
+          "verification_seconds": 120,
+          "work": 10000000000,
+          "file_bytes": 16777216,
+          "memory": "2g",
+          "cpus": 2,
+          "output_bytes": 67108864,
+          "output_files": 2048,
+          "artifact_bytes": 1073741824,
+          "artifact_entries": 10000,
+          "seed": 0
+        },
+        "evaluator_sources": {
+          "evaluate_method.py": "42901a9caadff9f4811d9a160e2706f9b3f3e31666152b26629a1c25d933248f",
+          "evaluation_common.py": "d0e7d02a7d6d9a4946ba3619f9eb19ad4a14299145966da91c40a7b3018beec3",
+          "sample_material_suite.py": "8170ae7d48d0a7a4533c4e6a3878d2fa43cae8b5fe12d8cc4d75073756637ae8",
+          "generation_worker.py": "b0475bf80925ca50cb7ba0ff2df3e6f8f776777c38e4afda4f6e0ed0ec7137b8"
+        },
+        "cases": [
+          {
+            "case": "first",
+            "material_instance": {
+              "sha256": "f087a8b0622246369928d1d841de65785fb332be774f22fa0d3951257d7cea3a",
+              "materials": [
+                {
+                  "density_kg_m3": "1000",
+                  "young_GPa": "2",
+                  "poisson": "1/4"
+                },
+                {
+                  "density_kg_m3": "1000",
+                  "young_GPa": "2",
+                  "poisson": "1/4"
+                }
+              ],
+              "normalization": "material-A shear modulus and density equal one"
+            },
+            "runs": [
+              {
+                "repeat": 0,
+                "generation_status": "completed",
+                "verification": {
+                  "valid": null,
+                  "status": "export-error",
+                  "reason": "'utf-8' codec can't decode byte 0xff in position 0: invalid start byte"
+                },
+                "generation_wall_seconds": 0.20372920902445912,
+                "generation_exitcode": 0,
+                "generation_cleanup": {
+                  "container_name": "phononic-method-b9dc16306965499c9e3ad11f208320d0",
+                  "confirmed": true,
+                  "creation_uncertain": false,
+                  "remove_status": "completed",
+                  "remove_returncode": 0,
+                  "errors": []
+                },
+                "output_sha256": {}
+              }
+            ],
+            "all_runs_certified": false,
+            "certificate_bytes_identical": null,
+            "certified_score_identical": null,
+            "outcome_bytes_identical": null
+          },
+          {
+            "case": "next",
+            "material_instance": {
+              "sha256": "f087a8b0622246369928d1d841de65785fb332be774f22fa0d3951257d7cea3a",
+              "materials": [
+                {
+                  "density_kg_m3": "1000",
+                  "young_GPa": "2",
+                  "poisson": "1/4"
+                },
+                {
+                  "density_kg_m3": "1000",
+                  "young_GPa": "2",
+                  "poisson": "1/4"
+                }
+              ],
+              "normalization": "material-A shear modulus and density equal one"
+            },
+            "runs": [
+              {
+                "repeat": 0,
+                "generation_status": "completed",
+                "verification": {
+                  "valid": null,
+                  "status": "export-error",
+                  "reason": "'utf-8' codec can't decode byte 0xff in position 0: invalid start byte"
+                },
+                "generation_wall_seconds": 0.2930630831979215,
+                "generation_exitcode": 0,
+                "generation_cleanup": {
+                  "container_name": "phononic-method-81bfc0ade7b04bb28ed5609a3356f7d1",
+                  "confirmed": true,
+                  "creation_uncertain": false,
+                  "remove_status": "completed",
+                  "remove_returncode": 0,
+                  "errors": []
+                },
+                "output_sha256": {}
+              }
+            ],
+            "all_runs_certified": false,
+            "certificate_bytes_identical": null,
+            "certified_score_identical": null,
+            "outcome_bytes_identical": null
+          }
+        ],
+        "all_cases_certified": false
+      },
+      "passed": true
+    }
+  ],
+  "passed": 11,
+  "total": 11
+}

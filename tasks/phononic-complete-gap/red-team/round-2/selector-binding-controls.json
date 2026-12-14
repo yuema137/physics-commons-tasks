@@ -1,0 +1,25 @@
+{
+  "results": [
+    {
+      "case": "unchanged-verified-family",
+      "returncode": 0,
+      "result": {
+        "status": "selection-only",
+        "receipt_inputs_match": true,
+        "reference": "references/cube",
+        "omega_interval": [
+          "124/25",
+          "126/25"
+        ],
+        "proof": "receipt matching alone does not authenticate a proof; use a trusted checker receipt or rerun check_uniform.py"
+      }
+    },
+    {
+      "case": "modified-reference",
+      "returncode": 1,
+      "reason": "selected reference does not match supplied receipt"
+    }
+  ],
+  "passed": 2,
+  "total": 2
+}

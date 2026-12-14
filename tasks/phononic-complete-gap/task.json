@@ -1,0 +1,120 @@
+{
+  "id": "phononic-complete-gap",
+  "title": "A general method for designing complete elastic band gaps from two materials",
+  "status": "ready-for-submission",
+  "field": "elastic waves and phononic materials",
+  "statement": "task.md",
+  "submission": [
+    "structure.json",
+    "certificate.json"
+  ],
+  "checker": "python3 verifier/check.py OUTPUT_DIRECTORY --instance INSTANCE_JSON",
+  "objective": "For each externally supplied pair of stable isotropic solids, construct a periodic geometry with as wide a certified relative complete elastic band gap as possible; compare results for the same material input.",
+  "performance_levels": null,
+  "challenge_threshold": null,
+  "python": ">=3.9",
+  "external_verifier_dependencies": [],
+  "optional_native_toolchain": "Rust 1.97.1 pinned in Docker; standard library only",
+  "arithmetic": "Exact rational geometry and polynomial integration; rational Taylor phase enclosures; exact, interval, or one-sided backward-error-certified matrix tests.",
+  "model": "Continuous lossless 3-D isotropic linear elasticity with perfectly bonded positive-stiffness solid phases.",
+  "verification_methods": [
+    "Rayleigh upper bounds",
+    "complementary-energy spectral-count lower bounds",
+    "comparison and homotopy anchors",
+    "full continuous wave-vector coverage",
+    "Dirichlet/free-modified-cell bracket with guaranteed CR lower bound"
+  ],
+  "reference_control": {
+    "geometry": "classical cube inclusion, tungsten-carbide fraction 8/27",
+    "relative_bandwidth": "1/50",
+    "solution": "examples/classic-cube",
+    "scope": "unoptimized verifier control; not a new discovery or a claim of exact band edges",
+    "material_instance": "instances/epoxy-wc.json"
+  },
+  "resources": {
+    "default_seconds": 120,
+    "default_work_units": 10000000000,
+    "default_file_bytes": 16777216,
+    "budgets_configurable": true,
+    "scientific_cell_size_cap": null,
+    "exhaustion": "inconclusive with valid=null"
+  },
+  "release_gates": {
+    "nonempty_composite_gap_through_main_checker": true,
+    "independent_scientific_review": true,
+    "offline_container_positive_and_scale_replay": true,
+    "human_statement_review": true,
+    "fixed_pair_core_independently_reviewed": true,
+    "general_material_local_derivation_and_regression": true,
+    "general_material_fresh_container_positive_replay": true,
+    "method_replay_and_fresh_case_protocol": true,
+    "uniform_parameter_proof_positive_and_negative_controls": true,
+    "uniform_proof_offline_container_replay": true
+  },
+  "contributor": {
+    "name": "Yue Ma",
+    "affiliation": "Halıcıoğlu Data Science Institute, University of California San Diego"
+  },
+  "method_submission": [
+    "method/design.py",
+    "method/README.md",
+    "method description",
+    "all attempted material-case results"
+  ],
+  "material_domain": {
+    "density": "positive kg/m^3",
+    "young_modulus": "positive GPa",
+    "poisson_ratio": "-1 < nu < 1/2",
+    "independent_relative_gap_parameters": [
+      "rho_B/rho_A",
+      "E_B/E_A",
+      "nu_A",
+      "nu_B"
+    ],
+    "input": "external evaluator-owned instance JSON"
+  },
+  "scoring": "Per material pair; finite cases do not prove universal optimality.",
+  "review_scope": "Fixed-pair core previously reviewed by Claude and Codex. General-material, uniform-proof and method-evaluation extension reviewed in two independent fresh Codex GPT-6.2-Astra contexts, with cross-review, repaired-source inspection and final receipt checks. Claude was unavailable for this round due to quota. Both final recommendations: ready.",
+  "contribution_types": {
+    "certified_construction": {
+      "main_task": true,
+      "deliverables": [
+        "structure.json",
+        "certificate.json"
+      ],
+      "evaluation": "Strict continuum gap verification for the external material instance; relative bandwidth compared per input."
+    },
+    "reusable_design_method": {
+      "deliverables": [
+        "method/design.py",
+        "method/README.md",
+        "method description",
+        "all attempted material-case results"
+      ],
+      "evaluation": "Reproducible cross-material results, including failures, costs and physical explanation; individual gap claims checked separately."
+    },
+    "universal_theorem": {
+      "separate_problem": true,
+      "status": "Uniform-domain performance guarantee implemented, independently reviewed and replayed; global optimality remains a stronger separate direction.",
+      "statement": "proof-task/task.md",
+      "evaluation": "Exact parameter-domain cover and energy/mass comparison, anchored by fully reverified continuum gap certificates."
+    }
+  },
+  "method_evaluator": "python3 tools/evaluate_method.py MANIFEST --method METHOD_DIRECTORY --image GENERATION_IMAGE --verifier-image TRUSTED_VERIFIER_IMAGE --output NEW_RUN_DIRECTORY --repeats 2",
+  "uniform_proof_task": {
+    "statement": "proof-task/task.md",
+    "metadata": "proof-task/task.json",
+    "checker": "python3 verifier/check_uniform.py FAMILY_DIRECTORY --domain DOMAIN_JSON",
+    "claim": "For every real material parameter in the evaluator-supplied stable box, the selected geometry has a complete relative gap of at least G."
+  },
+  "validation_summary": {
+    "unit_tests_passed": 56,
+    "actual_adversarial_container_controls_passed": 11,
+    "uniform_negative_resource_controls_passed": 4,
+    "selector_binding_controls_passed": 2,
+    "uniform_complete_gap_control": "2/125 for every real parameter in the declared domain",
+    "independent_review_of_new_uniform_reduction": "complete; two fresh Codex GPT-6.2-Astra contexts, read-only source and receipt audit",
+    "final_consensus": "red-team/round-2/CONSENSUS.zh.md"
+  },
+  "human_review_basis": "User confirmed the three-layer scope and verification in conversation; this audit round does not itself post publicly."
+}

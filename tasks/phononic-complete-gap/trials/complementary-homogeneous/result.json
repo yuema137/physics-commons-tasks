@@ -1,0 +1,14 @@
+{
+  "point_bound_passed": true,
+  "global_gap_verified": false,
+  "k": [
+    "0",
+    "0",
+    "0"
+  ],
+  "omega3_upper": "1/10",
+  "omega4_lower": "5/2",
+  "known_exact_omega4": "pi",
+  "work_units": 153690,
+  "seconds": 6.454093749867752
+}

@@ -1,0 +1,18 @@
+{
+  "status": "unverified-certificate-proposal",
+  "C_squared_upper": "253/21240",
+  "cr_threshold": "216669240/5915147",
+  "dirichlet_frequencies": [
+    3.636103442085824,
+    3.904142792555076,
+    3.904142792555593,
+    4.814224961597954,
+    4.814224961598163,
+    4.880011407728313
+  ],
+  "matrix_dimension": 102312,
+  "numeric_L_nonzeros": 37743469,
+  "numeric_U_nonzeros": 37743469,
+  "seconds": 6.416702625108883,
+  "relative_gap_if_verified": "1/50"
+}

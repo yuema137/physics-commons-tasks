@@ -1,0 +1,40 @@
+{
+  "status": "unverified-free-cr-feasibility-screen",
+  "core_segments": 4,
+  "shear": "1",
+  "tetrahedra": 1296,
+  "cr_dimension": 8424,
+  "cr_nonzeros": 165240,
+  "same_exact_cube_inclusion": true,
+  "material_fractions": [
+    "19/27",
+    "8/27"
+  ],
+  "C_squared_rational_upper": "253/2360",
+  "cr_eigenvalues": [
+    -3.2122835638318324e-12,
+    -2.5668538539090766e-12,
+    -2.2693989348747305e-12,
+    3.269874805624563,
+    3.2699248553318045,
+    3.297786449253877,
+    27.785010712003707,
+    28.84148361696757,
+    28.841486304020655,
+    31.597849407014955,
+    31.5978514562787,
+    32.02594552277637
+  ],
+  "dirichlet_frequencies": [
+    3.652694475450789,
+    3.944596297652725,
+    3.944596297652756,
+    5.015922567835924,
+    5.015922567835934,
+    5.055473751963587
+  ],
+  "corrected_seventh_frequency_estimate": 2.6426373063311264,
+  "positive_numeric_bracket": false,
+  "seconds": 0.45185316703282297,
+  "certified_gap": false
+}

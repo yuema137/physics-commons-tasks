@@ -1,0 +1,24 @@
+{
+  "result": "ready-for-submission",
+  "publicly_posted": false,
+  "independent_reviewers": [
+    "Codex GPT-6.2-Astra fresh context A",
+    "Codex GPT-6.2-Astra fresh context B"
+  ],
+  "claude_this_round": "launch failed due to quota; no review counted",
+  "unit_tests": 56,
+  "actual_adversarial_controls": 11,
+  "uniform_controls": 4,
+  "selector_binding_controls": 2,
+  "mixed_case_outcomes": {
+    "epoxy_wc": "1/50 twice",
+    "identical": "proven zero twice",
+    "auxetic": "unresolved twice"
+  },
+  "fresh_case_outcomes": "two post-freeze random cases repeated twice, all unresolved and retained",
+  "uniform_guarantee": "2/125 over every real parameter point in the declared box",
+  "source_manifest": "accepted-source-hashes.json",
+  "review_A": "ACCEPTED-A.md",
+  "review_B": "ACCEPTED-B.md",
+  "consensus": "CONSENSUS.zh.md"
+}

@@ -1,0 +1,28 @@
+{
+  "scope": "complementary-continuum-bound-at-one-wave-vector",
+  "controls": [
+    {
+      "name": "true-point-bound",
+      "expected": true,
+      "point_bounds_passed": true,
+      "reason": null,
+      "control_passed": true
+    },
+    {
+      "name": "overclaim-past-exact-pi",
+      "expected": false,
+      "point_bounds_passed": false,
+      "reason": "complementary spectral-count inequality is not strict",
+      "control_passed": true
+    },
+    {
+      "name": "omit-stress-equilibration",
+      "expected": false,
+      "point_bounds_passed": false,
+      "reason": "complementary spectral-count inequality is not strict",
+      "control_passed": true
+    }
+  ],
+  "passed": 3,
+  "total": 3
+}

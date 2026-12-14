@@ -1,0 +1,1 @@
+{"status": "selection-only", "reference": "references/cube", "omega_interval": ["124/25", "126/25"], "proof": "verify the entire family with verifier/check_uniform.py"}
