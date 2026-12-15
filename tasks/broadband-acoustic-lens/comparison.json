@@ -1,0 +1,18 @@
+{
+  "schema": "widefield-aperture-comparison-candidate-v1",
+  "status": "local-comparison-for-human-review",
+  "reference_control": "benchmarks/192-sequential_phase_lp_from_cylindrical_elliptic_rank.npz",
+  "reference_sha256": "ea1fd69380e0fd242d94227f5ad10c8ea77bd846bccfed6f07cf9bca366055aa",
+  "reference_continuum_receipt": "benchmarks/reference-192-continuum.json",
+  "reference_point_upper_receipt": "benchmarks/reference-192-witness.json",
+  "comparison_upper_exact": "5484789/1000000",
+  "improvement_rule": "certified candidate continuous minimum lower > comparison_upper_exact",
+  "reason": "Upward decimal rounding of a certified single-point upper for the strongest available creator reference; any candidate above it strictly exceeds that reference minimum.",
+  "reference_minimum_lower_from_continuum": 4.006937988017922,
+  "reference_minimum_upper_from_point": 5.484788834957482,
+  "geometry_admissibility_alone_is_improvement": false,
+  "reference_polygon_data": "benchmarks/reference-aperture.json",
+  "reference_polygon_data_sha256": "888130f9038800a2304934d4a0f455f5754bebc3fd661f79bc2d410aa589325c",
+  "reference_continuum_receipt_sha256": "1c8af1fc14c84a83a1d08670a57b058767937b1cd09f30593f1122c50a2a3c2d",
+  "reference_point_upper_receipt_sha256": "321e42603c590bc3f364d0d6c10f9c01041b5006ce6bb19cebee1cb5f8f44886"
+}

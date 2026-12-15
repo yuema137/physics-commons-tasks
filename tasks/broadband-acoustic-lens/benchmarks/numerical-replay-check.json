@@ -1,0 +1,6 @@
+{
+  "scope": "Initial matrix-product implementation emitted host floating-point status warnings; final direct-sum/einsum implementation replayed the same 96-grid case without warnings. Initial file is retained as history, not used as certificate.",
+  "max_absolute_min_gain_difference": 2.6645352591003757e-15,
+  "initial_source_sha256": "45b32a28a65bfecc80fe99255980031b29a01c94f1df8dae4d557f86d0bed6cb",
+  "final_source_sha256": "fd74908724d4d41c65a0e5222ce2591ed9d99f92f3825da76f6a23d0b439838c"
+}

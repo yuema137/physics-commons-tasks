@@ -1,0 +1,16 @@
+{
+  "origin": "benchmarks/certify_pixel_control.py",
+  "origin_sha256": "1084047412b43347353eda41aa2a4c16d5e953e0e40db50cedc9a71b4336250b",
+  "function_bodies_sha256": {
+    "A": "51977f8b5281259b82d41e405d8c399a3895ab6816767ef3bd46b0435e659997",
+    "coeff_bound": "2f2f2a615736866c8bba8fb3848f8c9fd42301df80f91f91545c7ace9a8781c0",
+    "quadrature_errors": "73140d18a39c72327e77a740b75e716b71a020106e1546eb9340ab6995db8b35",
+    "tail_bounds": "3c255f3e8320698fa13795f055d17c7769ee7c279f5078894d5a5179b04448e3",
+    "hz_coeff": "52176508eb96601e07b460b0e003fa61600469fc685e3a3a493475e4ba9c8f4e",
+    "poly": "01c424956485540b64e088b48dc5c87e65aa329af23fba0e15ed4f4eb5cb3407",
+    "outlo": "9b224ba0df7faa77da36dabe892fac7a7dc92814b5f9bf70a250bbe349cf0c57",
+    "outhi": "267e2bfc888872fa7bb88780ea163872724c4d7baebd42e52ff0ea88c4055454"
+  },
+  "copied_constants": "ctx.prec90,I,PI,EPS1/12,ZMAX60,ZMIN40,RQ3/4,GAUGE3/5,NJ22,NM16",
+  "new_file_sha256": "85c5aacad64810c62542291ec08022cf997711cfc2e7e1e4d6262cf448cefa27"
+}

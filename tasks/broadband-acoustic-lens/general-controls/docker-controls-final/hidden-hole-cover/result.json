@@ -1,0 +1,8 @@
+{
+  "status": "invalid_geometry",
+  "valid_geometry": false,
+  "improvement_verified": false,
+  "task_completed": false,
+  "reason": "cover crosses a contour or contains a hole boundary",
+  "total_wall_seconds": 0.0011690420000007862
+}

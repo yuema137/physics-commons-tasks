@@ -1,0 +1,15 @@
+{
+  "verifier/arb_kernel.py": "85c5aacad64810c62542291ec08022cf997711cfc2e7e1e4d6262cf448cefa27",
+  "verifier/check.py": "1b2bb4f7d83de8402b61c70794ae6d7bd74e765e106d54789999986517348774",
+  "verifier/geometry.py": "789261b2c63c6443f85dc966bb7c16813c83b51d6133f2c58a3eb65e99564b08",
+  "verifier/integral.py": "930b555db873c90d8182d0a008df80ccb86d3a2aa0686f50fe78cfa8d532b40c",
+  "verifier/test_geometry.py": "5b2d16ec440d5ddfeae979bcd2d3931b6cfe34b2e4dcfa0ed68208797b5fbf11",
+  "verifier/test_pipeline.py": "9d3720ca2bb300b90de31fe3cdc31a31d975855dce390e7058fae38ec922f36e",
+  "Dockerfile": "05d5da2bb98b6ad2a3df15e2538f2da43e1d6918e4ece0e01ee46bcbb96d0355",
+  "comparison.json": "ca66cf8d1e247de80e3511c1550b145a06e5a9c9155199d190ad29141cc73199",
+  "benchmarks/certify_pixel_control.py": "1084047412b43347353eda41aa2a4c16d5e953e0e40db50cedc9a71b4336250b",
+  "benchmarks/reference-192-witness.json": "321e42603c590bc3f364d0d6c10f9c01041b5006ce6bb19cebee1cb5f8f44886",
+  "benchmarks/reference-192-continuum.json": "1c8af1fc14c84a83a1d08670a57b058767937b1cd09f30593f1122c50a2a3c2d",
+  "benchmarks/reference-aperture.json": "888130f9038800a2304934d4a0f455f5754bebc3fd661f79bc2d410aa589325c",
+  "general-controls/reference192.json": "7724b697173dae11f24e65765f7b3ab9f6a364e6ee9d96141b6b89f102615f23"
+}

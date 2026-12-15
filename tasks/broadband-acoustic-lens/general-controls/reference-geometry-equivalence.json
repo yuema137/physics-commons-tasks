@@ -1,0 +1,12 @@
+{
+  "all_equal": true,
+  "cell_count": 9216,
+  "h_exact": "1/96",
+  "area_exact": "1",
+  "artifacts_sha256": {
+    "benchmarks/192-sequential_phase_lp_from_cylindrical_elliptic_rank.npz": "ea1fd69380e0fd242d94227f5ad10c8ea77bd846bccfed6f07cf9bca366055aa",
+    "benchmarks/reference-aperture.json": "888130f9038800a2304934d4a0f455f5754bebc3fd661f79bc2d410aa589325c",
+    "general-controls/reference192.json": "7724b697173dae11f24e65765f7b3ab9f6a364e6ee9d96141b6b89f102615f23"
+  },
+  "method": "Exact rational cell readback from exported polygons and general JSON, independently compared to all four reflected NPZ cells."
+}

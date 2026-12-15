@@ -1,0 +1,31 @@
+{
+  "function_AST_equal": {
+    "A": true,
+    "coeff_bound": true,
+    "quadrature_errors": true,
+    "tail_bounds": true,
+    "hz_coeff": true,
+    "poly": true,
+    "outlo": true,
+    "outhi": true
+  },
+  "constants_text_equal": true,
+  "manifest_count": 13,
+  "manifest_mismatches": [],
+  "receipt_sources_match_manifest": true,
+  "receipt_full_domain": true,
+  "receipt_bounds": [
+    4.006937988017922,
+    5.514158320117792
+  ],
+  "receipt_task_completed": false,
+  "reference_geometry_cells_equal": true,
+  "reference_cells": 9216,
+  "source_snapshot": "final-worker-source-hashes.json",
+  "exported_polygons_are_exact_rectangles": true,
+  "independent_final_tests": {
+    "passed": 20,
+    "seconds": 1.824,
+    "interpreter": "project Python3.12"
+  }
+}

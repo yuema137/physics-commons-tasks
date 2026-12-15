@@ -1,0 +1,16 @@
+{
+  "image_id": "sha256:78315cfea7e7ae2732a97a83958e45a772e0c92c77e07c70b4ec22ddbfc4b35f",
+  "tag": "iypt-broadband-scan:review-v3",
+  "full_reference_exit": 1,
+  "full_reference_receipt": "general-controls/docker-reference192-final-result.json",
+  "full_reference_reason": "Enclosure complete, no verified improvement over itself.",
+  "adversarial_summary": "general-controls/docker-controls-final-summary.json",
+  "controls_passed": 7,
+  "source_manifest": "general-controls/final-worker-source-hashes.json",
+  "network": "none",
+  "root_filesystem": "read-only",
+  "user": "65534:65534",
+  "memory": "3g",
+  "cpus": 1,
+  "input_mount": "single read-only candidate JSON file; no submitted executable code"
+}

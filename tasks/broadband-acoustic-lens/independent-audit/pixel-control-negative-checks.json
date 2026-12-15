@@ -1,0 +1,21 @@
+{
+  "empty": {
+    "rejected": "ValueError",
+    "reason": "area"
+  },
+  "wrongarea": {
+    "rejected": "ValueError",
+    "reason": "area"
+  },
+  "outdisk": {
+    "rejected": "ValueError",
+    "reason": "support"
+  },
+  "budget": {
+    "status": "resource_incomplete",
+    "lower": null
+  },
+  "current_source_sha256": "1084047412b43347353eda41aa2a4c16d5e953e0e40db50cedc9a71b4336250b",
+  "receipt_source_matches": false,
+  "reference_input": "research/submissions/890-reformulation/benchmarks/128-sequential_phase_lp_from_cylindrical_strip_rank.npz"
+}

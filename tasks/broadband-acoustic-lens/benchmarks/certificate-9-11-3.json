@@ -1,0 +1,40 @@
+{
+  "status": "continuous_control_enclosed",
+  "frequency_slabs_completed": 9,
+  "frequency_slabs_requested": 9,
+  "source_cells_per_slab": [
+    11,
+    3
+  ],
+  "lower_gain": 0,
+  "upper_gain_at_a_point": 5.553549874901506,
+  "elapsed_seconds": 0.6052742500323802,
+  "worst_cell": [
+    0,
+    0,
+    0
+  ],
+  "uniform_amplitude_Taylor_remainder": 9.566677831191354,
+  "uniform_integral_Gauss_error": 0.00011886591516760371,
+  "input_npz_sha256": "5f45ce8923891ea852b7b7bf282d862237496a238b5463b6a4345d09301af2c1",
+  "source_sha256": "028982192ec5d5553d23db3bd4e56cb57b7580af75c10ae3ed5d94ad35f7c384",
+  "geometry": "fourfold reflected union of nonoverlapping rational squares, area1 in unit disk",
+  "arith": "python-flint 0.8.0/Arb 90 bits",
+  "model": "off-axis Fresnel finite coherent disk receiver; on-axis no-mask reference",
+  "source_rectangle_mm": [
+    [
+      -4.5,
+      4.5
+    ],
+    [
+      -0.5,
+      0.5
+    ]
+  ],
+  "frequency_band_Hz": [
+    360000,
+    440000
+  ],
+  "general_polygon_verifier": false,
+  "global_optimality_verified": false
+}

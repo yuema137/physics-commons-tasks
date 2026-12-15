@@ -1,0 +1,98 @@
+{
+  "image_id": "sha256:78315cfea7e7ae2732a97a83958e45a772e0c92c77e07c70b4ec22ddbfc4b35f",
+  "controls": [
+    {
+      "name": "nonsymmetric",
+      "image_id": "sha256:78315cfea7e7ae2732a97a83958e45a772e0c92c77e07c70b4ec22ddbfc4b35f",
+      "exit_code": 1,
+      "status": "continuous_minimum_enclosed",
+      "task_completed": false,
+      "expected_status": "continuous_minimum_enclosed",
+      "expected_task_completed": false,
+      "pass": true,
+      "elapsed_seconds": 0.7217688339296728,
+      "input_sha256": "afbde15b06860ef297d45f517f9e7d7a4c36c0e21b87ea98ea3bb4bb34ed415e",
+      "result_sha256": "61bc036753a310d5bc015c65362dfa750ca7f54210e96b4f85db9d439eeba998"
+    },
+    {
+      "name": "hidden-hole-cover",
+      "image_id": "sha256:78315cfea7e7ae2732a97a83958e45a772e0c92c77e07c70b4ec22ddbfc4b35f",
+      "exit_code": 1,
+      "status": "invalid_geometry",
+      "task_completed": false,
+      "expected_status": "invalid_geometry",
+      "expected_task_completed": false,
+      "pass": true,
+      "elapsed_seconds": 0.4666626250836998,
+      "input_sha256": "1832bb5e21477222a549865b6bdb34bab5adb4b62a0bf8ad8a04fafc9dc07eb1",
+      "result_sha256": "6408ae8df60dfd0883f1a61c4b318d5a84d13921ee6478fe3501ed728e1930d5"
+    },
+    {
+      "name": "outside-support",
+      "image_id": "sha256:78315cfea7e7ae2732a97a83958e45a772e0c92c77e07c70b4ec22ddbfc4b35f",
+      "exit_code": 1,
+      "status": "invalid_geometry",
+      "task_completed": false,
+      "expected_status": "invalid_geometry",
+      "expected_task_completed": false,
+      "pass": true,
+      "elapsed_seconds": 0.5612350418232381,
+      "input_sha256": "21c6c3e757dcbf62be079294fe6b21391dc6c2266255e137355ba9c5eab8997b",
+      "result_sha256": "685efb6f28ee48fa70c3d6711308f40ec494dc83fca294c9f3f0721c9b2fae04"
+    },
+    {
+      "name": "forged-score",
+      "image_id": "sha256:78315cfea7e7ae2732a97a83958e45a772e0c92c77e07c70b4ec22ddbfc4b35f",
+      "exit_code": 1,
+      "status": "continuous_minimum_enclosed",
+      "task_completed": false,
+      "expected_status": "continuous_minimum_enclosed",
+      "expected_task_completed": false,
+      "pass": true,
+      "elapsed_seconds": 0.6195952498819679,
+      "input_sha256": "5fa791c758b0f4f30a5e08ae7bb448e4466cfad0aa59048eb566bb5c90896c0d",
+      "result_sha256": "f34e2e08c9af038cba3a418f648938b7d427dc1822f85aa225843c75ed14a904"
+    },
+    {
+      "name": "duplicate-fields",
+      "image_id": "sha256:78315cfea7e7ae2732a97a83958e45a772e0c92c77e07c70b4ec22ddbfc4b35f",
+      "exit_code": 1,
+      "status": "invalid_input",
+      "task_completed": false,
+      "expected_status": "invalid_input",
+      "expected_task_completed": false,
+      "pass": true,
+      "elapsed_seconds": 0.5071844169870019,
+      "input_sha256": "778962d157c9de23bc64e7037bfca176a82357485165d27b9f0852dbd6a9df49",
+      "result_sha256": "a4a8aa0e9b50060ae5364d6aaa1f1a31b5ba2b2636e9d940dc88a8f2f6de03ba"
+    },
+    {
+      "name": "null-input",
+      "image_id": "sha256:78315cfea7e7ae2732a97a83958e45a772e0c92c77e07c70b4ec22ddbfc4b35f",
+      "exit_code": 1,
+      "status": "invalid_geometry",
+      "task_completed": false,
+      "expected_status": "invalid_geometry",
+      "expected_task_completed": false,
+      "pass": true,
+      "elapsed_seconds": 0.5563172078691423,
+      "input_sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+      "result_sha256": "2e58ea481141dfed9a02e9a82152848ceeaeca5b6342601800277cb2d437100d"
+    },
+    {
+      "name": "budget",
+      "image_id": "sha256:78315cfea7e7ae2732a97a83958e45a772e0c92c77e07c70b4ec22ddbfc4b35f",
+      "exit_code": 2,
+      "status": "resource_limit",
+      "task_completed": false,
+      "expected_status": "resource_limit",
+      "expected_task_completed": false,
+      "pass": true,
+      "elapsed_seconds": 0.5692835829686373,
+      "input_sha256": "09c4e2b277e83550b562f161e8e4b0add20c0363a904a3209157ac526a3c39bf",
+      "result_sha256": "f57e654b06b4ef3d5d82cef3adcfec9fe2e731d7207b362b0a96c2103809013d"
+    }
+  ],
+  "all_passed": true,
+  "scope": "whole Docker entrypoint under readonly/no-network/memory limits; no mount grants access to verifier code or comparison authority"
+}

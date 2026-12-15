@@ -1,0 +1,19 @@
+# Fixed-square continuous control audit
+
+Read-only source/mathematics review, 2026-12-15. No full control replay or optimization. Four cheap negative/resource controls ran in a private temporary folder; their evidence is in `pixel-control-negative-checks.json`.
+
+**Conclusion:** no concrete false lower-bound acceptance found after the owner replaced floating lower-bound squaring with Arb-internal squaring followed by outward export. This assessment applies to the fixed fourfold-reflected rational-square format and the stated equal-distance two-leg scalar Fresnel model. It is not a general polygon verifier audit.
+
+The source and aperture-to-receiver distances are both d=.133m. With z=2πfR²/(cd), the two u²/2 terms add to u²; thus `exp(i z (r²−3/5))` is correct here. The receiver factor has normalized radial integral `∫₀¹2ρ exp(i z ε²ρ²/2) J₀(z ε rρ)dρ`. Its double series coefficients are exactly the implemented factorial terms with denominator j+m+1. The source-only quadratic term and gauge are global phases and may be removed. Reflection symmetry permits cosine factors and coverage of the positive source quadrant.
+
+The J and exponential tail majorants use positive coefficient sums; the derivative weights 2j+m and division by ZMIN have the safe direction. The extra products in the tail decomposition are conservative. Over the actual fixed parameter ranges, 40<z<60, |q_z|<3/4, and |q_x|,|q_y|<7/3. Hence the derivative coefficient majorant exp(140t+60t²), with the implemented linear/quadratic prefactors for parameter derivatives, safely bounds sixth spatial derivatives. Positive Gauss weights and area1 give the stated sum of two coordinate Gauss errors. This review assumes Arb's documented Legendre-node/weight ball semantics and arithmetic, rather than re-proving its library.
+
+For H=zS/π, the implemented Hessian magnitudes `(2RQ+ZMAX RQ²)/π`, `(2ZMAX+ZMAX² RQ)/π`, and `ZMAX³/π` bound respectively zz, z/source, and source/source derivatives. Their quadratic remainder combines the full rectangular parameter cell. Derivative quadrature errors are charged as well as value errors; this is not only a sampled-value bound.
+
+The fixed on-axis no-mask reference has magnitude `|sinc(z ε²/8)|≤1`; therefore ignoring its denominator gives a weaker valid lower gain. At each upper-bound point, `1−(z ε²/8)²/6` is positive and below that magnitude, so its use below the squared numerator is conservative. The endpoint export adds a binary64 outward step. The repaired lower endpoint first squares inside Arb and then exports downward, avoiding the owner's identified floating squaring issue.
+
+The decoded geometry is a union of nonoverlapping squares with exact rational centers and h obtained by the declared bounded-denominator decoding, reflected fourfold. Area, support and grid lookup checks are sufficient for this format. This decoder must be declared as part of this control's format; it does not certify any arbitrary external polygon merely because an NPZ was loaded.
+
+Cheap controls rejected empty/wrong-area/out-of-disk masks and returned resource_incomplete with null lower for exhausted budget. At inspection source SHA256 was `1084047412b43347353eda41aa2a4c16d5e953e0e40db50cedc9a71b4336250b`; the saved 65×81×13 receipt still named pre-repair `028982192ec5d5553d23db3bd4e56cb57b7580af75c10ae3ed5d94ad35f7c384`. A fresh owner replay is needed before attributing its positive number to the repaired source. No scientific claim of global optimality or general-mask completeness is supported by this prototype.
+
+Post-review receipt update: owner replay `certificate-129-161-25.json` matches repaired source and control NPZ SHA256. It reports gain lower 4.891142709176285 and point upper 5.462322946385691. This was a receipt/hash check, without repeating the 32.87s computation; the earlier65 receipt remains historical.

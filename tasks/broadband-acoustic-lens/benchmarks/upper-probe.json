@@ -1,0 +1,45 @@
+{
+  "status": "uncertified_numerical_upper_probe",
+  "quadrature": [
+    90,
+    192,
+    28
+  ],
+  "frequency_support_Hz": [
+    360000.0,
+    380000.0,
+    400000.0,
+    420000.0,
+    440000.0
+  ],
+  "source_support_mm": [
+    [
+      -4.5,
+      -0.5
+    ],
+    [
+      -4.5,
+      0.5
+    ],
+    [
+      4.5,
+      -0.5
+    ],
+    [
+      4.5,
+      0.5
+    ]
+  ],
+  "weights": [
+    0.5097675545186936,
+    0.0,
+    1.0585847197869822e-16,
+    2.9543683343106423e-16,
+    0.4902324454813069
+  ],
+  "weighted_L2_upper_probe": 22.38216864199033,
+  "optimization_success": true,
+  "elapsed_seconds": 0.05967845814302564,
+  "explainer": "For real 0/1 aperture with area1 in disk area pi, b=1_A-1/pi has mean zero and L2 norm squared 1-1/pi. Weighted finite-scenario receive energy bounds the full maximin from above. Largest eigenvalue of the centered field covariance and a Cauchy cross term give the stated analytic upper formula. Quadrature/eigenvalues not enclosed here; hence numeric diagnostic, not a certified optimum bound.",
+  "source_sha256": "1cd0d9ff6501ec50dad3e06d429cf215933986fa486e68c7e0467e24b3ecfa4f"
+}

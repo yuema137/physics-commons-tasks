@@ -1,5 +1,2 @@
-.venv
-__pycache__
-*.pyc
-docs
-validation.txt
+**/__pycache__
+**/*.pyc

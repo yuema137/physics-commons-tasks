@@ -1,1 +1,0 @@
-"""Continuous-band aperture certification."""

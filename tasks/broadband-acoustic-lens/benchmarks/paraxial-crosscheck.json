@@ -1,0 +1,193 @@
+{
+  "status": "numerical_model_crosscheck_only",
+  "receiver_quadrature": [
+    20,
+    64
+  ],
+  "aperture_gauss_order": 3,
+  "rows": [
+    {
+      "f_Hz": 360000.0,
+      "source_mm": [
+        0.0,
+        0.0
+      ],
+      "fresnel_gain": 6.592622889915246,
+      "scalar_RS_gain": 6.732902303890406,
+      "relative_gain_change": 0.02127824028729841
+    },
+    {
+      "f_Hz": 360000.0,
+      "source_mm": [
+        0.0,
+        0.5
+      ],
+      "fresnel_gain": 6.535893097937174,
+      "scalar_RS_gain": 6.665415045061493,
+      "relative_gain_change": 0.019817023501378594
+    },
+    {
+      "f_Hz": 360000.0,
+      "source_mm": [
+        2.25,
+        0.0
+      ],
+      "fresnel_gain": 5.636535803842675,
+      "scalar_RS_gain": 5.468777104994599,
+      "relative_gain_change": -0.02976273099049731
+    },
+    {
+      "f_Hz": 360000.0,
+      "source_mm": [
+        2.25,
+        0.5
+      ],
+      "fresnel_gain": 5.4354930424239045,
+      "scalar_RS_gain": 5.28820333205802,
+      "relative_gain_change": -0.02709776449280521
+    },
+    {
+      "f_Hz": 360000.0,
+      "source_mm": [
+        4.5,
+        0.0
+      ],
+      "fresnel_gain": 5.805481881718523,
+      "scalar_RS_gain": 5.675102130122568,
+      "relative_gain_change": -0.02245804125347839
+    },
+    {
+      "f_Hz": 360000.0,
+      "source_mm": [
+        4.5,
+        0.5
+      ],
+      "fresnel_gain": 5.443538401053847,
+      "scalar_RS_gain": 5.309633844838168,
+      "relative_gain_change": -0.024598808045471987
+    },
+    {
+      "f_Hz": 400000.0,
+      "source_mm": [
+        0.0,
+        0.0
+      ],
+      "fresnel_gain": 5.859327619811752,
+      "scalar_RS_gain": 5.725714611306851,
+      "relative_gain_change": -0.022803471178693524
+    },
+    {
+      "f_Hz": 400000.0,
+      "source_mm": [
+        0.0,
+        0.5
+      ],
+      "fresnel_gain": 5.562236176688154,
+      "scalar_RS_gain": 5.4466500658806325,
+      "relative_gain_change": -0.02078051113542312
+    },
+    {
+      "f_Hz": 400000.0,
+      "source_mm": [
+        2.25,
+        0.0
+      ],
+      "fresnel_gain": 7.887413576854099,
+      "scalar_RS_gain": 7.869015702618039,
+      "relative_gain_change": -0.002332561118647214
+    },
+    {
+      "f_Hz": 400000.0,
+      "source_mm": [
+        2.25,
+        0.5
+      ],
+      "fresnel_gain": 7.533939866204687,
+      "scalar_RS_gain": 7.513733078746538,
+      "relative_gain_change": -0.002682100974656154
+    },
+    {
+      "f_Hz": 400000.0,
+      "source_mm": [
+        4.5,
+        0.0
+      ],
+      "fresnel_gain": 5.6144603639896795,
+      "scalar_RS_gain": 5.657330297590971,
+      "relative_gain_change": 0.007635628506036607
+    },
+    {
+      "f_Hz": 400000.0,
+      "source_mm": [
+        4.5,
+        0.5
+      ],
+      "fresnel_gain": 5.445559085349683,
+      "scalar_RS_gain": 5.482096872668538,
+      "relative_gain_change": 0.006709648494523268
+    },
+    {
+      "f_Hz": 440000.0,
+      "source_mm": [
+        0.0,
+        0.0
+      ],
+      "fresnel_gain": 5.881247943032375,
+      "scalar_RS_gain": 5.867045633190787,
+      "relative_gain_change": -0.0024148463011857135
+    },
+    {
+      "f_Hz": 440000.0,
+      "source_mm": [
+        0.0,
+        0.5
+      ],
+      "fresnel_gain": 5.441873515779961,
+      "scalar_RS_gain": 5.437200519601935,
+      "relative_gain_change": -0.0008587109135256288
+    },
+    {
+      "f_Hz": 440000.0,
+      "source_mm": [
+        2.25,
+        0.0
+      ],
+      "fresnel_gain": 5.771827947401994,
+      "scalar_RS_gain": 5.877382928428054,
+      "relative_gain_change": 0.018287963880415425
+    },
+    {
+      "f_Hz": 440000.0,
+      "source_mm": [
+        2.25,
+        0.5
+      ],
+      "fresnel_gain": 5.444198500154492,
+      "scalar_RS_gain": 5.553678279490835,
+      "relative_gain_change": 0.020109439311082333
+    },
+    {
+      "f_Hz": 440000.0,
+      "source_mm": [
+        4.5,
+        0.0
+      ],
+      "fresnel_gain": 5.7098832858576065,
+      "scalar_RS_gain": 5.6109176900293605,
+      "relative_gain_change": -0.01733233253179911
+    },
+    {
+      "f_Hz": 440000.0,
+      "source_mm": [
+        4.5,
+        0.5
+      ],
+      "fresnel_gain": 5.45488110156271,
+      "scalar_RS_gain": 5.38081196401365,
+      "relative_gain_change": -0.01357850632671731
+    }
+  ],
+  "max_absolute_relative_gain_change": 0.02976273099049731,
+  "elapsed_seconds": 3.5475290829781443,
+  "source_sha256": "fdd78be1dae00578d4d476103585c1a53aad6e2c450325ff160b05f9cf63c041"
+}

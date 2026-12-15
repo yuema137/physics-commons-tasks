@@ -1,0 +1,10 @@
+{
+  "point_source": true,
+  "shared_source": true,
+  "reference_input": true,
+  "point_receipt": true,
+  "continuum_receipt": true,
+  "polygon_data": true,
+  "same_reference_continuum_input": true,
+  "exact_threshold_above_exported_upper": true
+}

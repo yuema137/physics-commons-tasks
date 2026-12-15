@@ -1,0 +1,18 @@
+{
+  "status": "explicit_point_power_enclosed",
+  "f_Hz": 360000,
+  "source_mm": [
+    "81/40",
+    "1/2"
+  ],
+  "point_power_bounds": [
+    5.484788829052915,
+    5.484788834957482
+  ],
+  "candidate_continuous_minimum_upper": 5.484788834957482,
+  "elapsed_seconds": 0.24496754189021885,
+  "input_sha256": "ea1fd69380e0fd242d94227f5ad10c8ea77bd846bccfed6f07cf9bca366055aa",
+  "source_sha256": "87b1e7f17ff9c579679dc2c0619e74008d5abd45d93443b48022d420cf84b240",
+  "shared_proof_source_sha256": "1084047412b43347353eda41aa2a4c16d5e953e0e40db50cedc9a71b4336250b",
+  "scope": "one explicit point only; lower is NOT a lower bound for the continuous minimum"
+}

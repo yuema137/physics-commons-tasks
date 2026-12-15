@@ -1,0 +1,242 @@
+{
+  "status": "numerical_screening_only",
+  "grid_n": 128,
+  "reflection_group_count": 3149,
+  "open_groups": 1024,
+  "source_rectangle_mm": [
+    [
+      -4.5,
+      4.5
+    ],
+    [
+      -0.5,
+      0.5
+    ]
+  ],
+  "frequency_band_Hz": [
+    360000,
+    440000
+  ],
+  "training_scenarios": 189,
+  "validation_scenarios": 9471,
+  "candidates": [
+    {
+      "name": "optimized_radial_phase_rank",
+      "training_sampled_min_gain": 0.236428515402579,
+      "phase": 0.916297857297023,
+      "validation_sampled_min_gain": 0.22381880704724283,
+      "sampled_min_at_Hz_mm": [
+        395000.0,
+        4.5,
+        0.5
+      ],
+      "actual_open_area_dimensionless": 1.0,
+      "quadrature_order": 5
+    },
+    {
+      "name": "cylindrical_elliptic_rank",
+      "training_sampled_min_gain": 2.9837183112686736,
+      "gamma_phase": [
+        0.70625,
+        0.7853981633974483
+      ],
+      "validation_sampled_min_gain": 2.9837187079191274,
+      "sampled_min_at_Hz_mm": [
+        360000.0,
+        4.5,
+        0.5
+      ],
+      "actual_open_area_dimensionless": 1.0,
+      "quadrature_order": 5
+    },
+    {
+      "name": "multifocus_hologram_rank",
+      "training_sampled_min_gain": 1.0704558340129622,
+      "count_phase": [
+        9,
+        4.71238898038469
+      ],
+      "validation_sampled_min_gain": 1.0425164899667068,
+      "sampled_min_at_Hz_mm": [
+        440000.0,
+        4.3875,
+        0.0
+      ],
+      "actual_open_area_dimensionless": 1.0,
+      "quadrature_order": 5
+    },
+    {
+      "name": "cylindrical_strip_rank",
+      "training_sampled_min_gain": 1.5848732898572648,
+      "phase": 0.5890486225480862,
+      "validation_sampled_min_gain": 1.5848735823560087,
+      "sampled_min_at_Hz_mm": [
+        440000.0,
+        0.0,
+        0.5
+      ],
+      "actual_open_area_dimensionless": 1.0,
+      "quadrature_order": 5
+    },
+    {
+      "name": "sequential_phase_lp_from_cylindrical_elliptic_rank",
+      "training_sampled_min_gain": 5.433779678762371,
+      "validation_sampled_min_gain": 5.413495570016967,
+      "sampled_min_at_Hz_mm": [
+        360000.0,
+        2.025,
+        0.5
+      ],
+      "actual_open_area_dimensionless": 1.0,
+      "quadrature_order": 5
+    },
+    {
+      "name": "sequential_phase_lp_from_cylindrical_strip_rank",
+      "training_sampled_min_gain": 5.435493042423902,
+      "validation_sampled_min_gain": 5.426355130652419,
+      "sampled_min_at_Hz_mm": [
+        360000.0,
+        2.1374999999999997,
+        0.5
+      ],
+      "actual_open_area_dimensionless": 1.0,
+      "quadrature_order": 5
+    }
+  ],
+  "lp_traces": [
+    {
+      "seed": "cylindrical_elliptic_rank",
+      "iterations": [
+        {
+          "iteration": 0,
+          "relaxed_gain": 5.373380196670495,
+          "binary_gain": 5.367260161143502,
+          "fractional_cells": 9
+        },
+        {
+          "iteration": 1,
+          "relaxed_gain": 5.421002058967311,
+          "binary_gain": 5.410887963195369,
+          "fractional_cells": 10
+        },
+        {
+          "iteration": 2,
+          "relaxed_gain": 5.435479440169087,
+          "binary_gain": 5.433779678762371,
+          "fractional_cells": 9
+        },
+        {
+          "iteration": 3,
+          "relaxed_gain": 5.441204113200054,
+          "binary_gain": 5.4222255756280076,
+          "fractional_cells": 9
+        },
+        {
+          "iteration": 4,
+          "relaxed_gain": 5.444530019600216,
+          "binary_gain": 5.409076812889751,
+          "fractional_cells": 9
+        },
+        {
+          "iteration": 5,
+          "relaxed_gain": 5.445967932248696,
+          "binary_gain": 5.417567184065671,
+          "fractional_cells": 9
+        },
+        {
+          "iteration": 6,
+          "relaxed_gain": 5.4463050171306415,
+          "binary_gain": 5.430654101831193,
+          "fractional_cells": 9
+        },
+        {
+          "iteration": 7,
+          "relaxed_gain": 5.446344638219741,
+          "binary_gain": 5.431974221970755,
+          "fractional_cells": 9
+        },
+        {
+          "iteration": 8,
+          "relaxed_gain": 5.446348499233421,
+          "binary_gain": 5.431974221970755,
+          "fractional_cells": 9
+        },
+        {
+          "iteration": 9,
+          "relaxed_gain": 5.4463485036065,
+          "binary_gain": 5.431974221970755,
+          "fractional_cells": 9
+        }
+      ]
+    },
+    {
+      "seed": "cylindrical_strip_rank",
+      "iterations": [
+        {
+          "iteration": 0,
+          "relaxed_gain": 5.077198666009638,
+          "binary_gain": 5.064582578970396,
+          "fractional_cells": 9
+        },
+        {
+          "iteration": 1,
+          "relaxed_gain": 5.367292404865468,
+          "binary_gain": 5.369147465488436,
+          "fractional_cells": 9
+        },
+        {
+          "iteration": 2,
+          "relaxed_gain": 5.426702404350955,
+          "binary_gain": 5.420265055274832,
+          "fractional_cells": 9
+        },
+        {
+          "iteration": 3,
+          "relaxed_gain": 5.442912874960306,
+          "binary_gain": 5.422453566634543,
+          "fractional_cells": 9
+        },
+        {
+          "iteration": 4,
+          "relaxed_gain": 5.445577999237667,
+          "binary_gain": 5.4267067179973125,
+          "fractional_cells": 9
+        },
+        {
+          "iteration": 5,
+          "relaxed_gain": 5.446211472320264,
+          "binary_gain": 5.43183342062941,
+          "fractional_cells": 9
+        },
+        {
+          "iteration": 6,
+          "relaxed_gain": 5.446396581012773,
+          "binary_gain": 5.435493042423902,
+          "fractional_cells": 9
+        },
+        {
+          "iteration": 7,
+          "relaxed_gain": 5.446399764930919,
+          "binary_gain": 5.435493042423902,
+          "fractional_cells": 9
+        },
+        {
+          "iteration": 8,
+          "relaxed_gain": 5.446399765185907,
+          "binary_gain": 5.435493042423902,
+          "fractional_cells": 9
+        },
+        {
+          "iteration": 9,
+          "relaxed_gain": 5.446399765185918,
+          "binary_gain": 5.435493042423902,
+          "fractional_cells": 9
+        }
+      ]
+    }
+  ],
+  "elapsed_seconds": 7.999410665826872,
+  "space_frequency_continuum_certified": false,
+  "global_optimality_certified": false,
+  "file_sha256": "fd74908724d4d41c65a0e5222ce2591ed9d99f92f3825da76f6a23d0b439838c"
+}

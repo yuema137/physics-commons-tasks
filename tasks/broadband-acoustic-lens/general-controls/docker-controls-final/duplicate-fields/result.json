@@ -1,0 +1,8 @@
+{
+  "status": "invalid_input",
+  "valid_geometry": false,
+  "improvement_verified": false,
+  "task_completed": false,
+  "reason": "duplicate JSON field",
+  "total_wall_seconds": 0.00045662499999821193
+}

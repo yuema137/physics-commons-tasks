@@ -1,0 +1,90 @@
+{
+  "status": "numerical_offaxis_regression",
+  "radial_moments_exactly_identical": "The second open set is the first rotated by 90 degrees; integration of every radial function is invariant under this rotation. Both controls are exact rational cell unions.",
+  "rows": [
+    {
+      "f_Hz": 360000,
+      "source_mm": [
+        0.0,
+        0.0
+      ],
+      "original_gain": 4.867449858910471,
+      "rotated_90deg_gain": 4.867449858910473
+    },
+    {
+      "f_Hz": 360000,
+      "source_mm": [
+        4.5,
+        0.0
+      ],
+      "original_gain": 2.9963192921144355,
+      "rotated_90deg_gain": 0.4980190252061445
+    },
+    {
+      "f_Hz": 360000,
+      "source_mm": [
+        0.0,
+        4.5
+      ],
+      "original_gain": 0.49801902520614477,
+      "rotated_90deg_gain": 2.996319292114435
+    },
+    {
+      "f_Hz": 400000,
+      "source_mm": [
+        0.0,
+        0.0
+      ],
+      "original_gain": 6.2442865415051525,
+      "rotated_90deg_gain": 6.24428654150515
+    },
+    {
+      "f_Hz": 400000,
+      "source_mm": [
+        4.5,
+        0.0
+      ],
+      "original_gain": 5.466566555441773,
+      "rotated_90deg_gain": 0.36774483746784953
+    },
+    {
+      "f_Hz": 400000,
+      "source_mm": [
+        0.0,
+        4.5
+      ],
+      "original_gain": 0.36774483746784953,
+      "rotated_90deg_gain": 5.466566555441773
+    },
+    {
+      "f_Hz": 440000,
+      "source_mm": [
+        0.0,
+        0.0
+      ],
+      "original_gain": 3.165181341334468,
+      "rotated_90deg_gain": 3.1651813413344687
+    },
+    {
+      "f_Hz": 440000,
+      "source_mm": [
+        4.5,
+        0.0
+      ],
+      "original_gain": 4.154584643527014,
+      "rotated_90deg_gain": 0.8828697437884574
+    },
+    {
+      "f_Hz": 440000,
+      "source_mm": [
+        0.0,
+        4.5
+      ],
+      "original_gain": 0.8828697437884573,
+      "rotated_90deg_gain": 4.154584643527014
+    }
+  ],
+  "onaxis_max_numeric_difference": 2.6645352591003757e-15,
+  "source_sha256": "6bea5094ea9619bbe2f6fe4c95853d5b6b826ad9c9ee2779fb71a377d07b5352",
+  "scope": "Distinct off-axis response proves the old radial-moment-only checker is insufficient for the new objective; does not establish hardness or a global optimum."
+}

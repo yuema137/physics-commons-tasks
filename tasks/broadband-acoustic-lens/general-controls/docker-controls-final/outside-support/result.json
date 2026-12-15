@@ -1,0 +1,8 @@
+{
+  "status": "invalid_geometry",
+  "valid_geometry": false,
+  "improvement_verified": false,
+  "task_completed": false,
+  "reason": "normalized support disk",
+  "total_wall_seconds": 0.0011583750000028203
+}

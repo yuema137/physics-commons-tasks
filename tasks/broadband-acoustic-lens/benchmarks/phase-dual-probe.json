@@ -1,0 +1,37 @@
+{
+  "status": "numeric_pixel_phase_dual_upper_probe",
+  "two_scenarios": [
+    [
+      360000.0,
+      [
+        0.15,
+        0.016666666666666666
+      ]
+    ],
+    [
+      440000.0,
+      [
+        -0.15,
+        -0.016666666666666666
+      ]
+    ]
+  ],
+  "phase_grid_per_axis": 128,
+  "multiplier_grid": [
+    0.0,
+    0.125,
+    0.25,
+    0.375,
+    0.5,
+    0.625,
+    0.75,
+    0.875,
+    1.0
+  ],
+  "grid_phase_amplitude_upper": 3.7209317496915135,
+  "phase_cover_amplitude_error": 0.4237832963428217,
+  "pixel_gain_upper_probe": 17.1786628128234,
+  "elapsed_seconds": 12.762736167060211,
+  "scope": "All binary selections on this finite square grid, WITHOUT reflection symmetry. Not a certified upper for all continuum apertures: spatial quadrature and out-of-grid geometry are not enclosed.",
+  "source_sha256": "48fb87bf5086bee68673c027c6be2d0aa18f5fa1bb9720de9a6da75b4877bda8"
+}

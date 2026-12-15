@@ -1,0 +1,12 @@
+{
+  "receipt": "certificate-129-161-25.json",
+  "source_matches_current": true,
+  "input_matches": [
+    "benchmarks/exchange-2.npz",
+    "benchmarks/128-sequential_phase_lp_from_cylindrical_strip_rank.npz"
+  ],
+  "lower_gain": 4.891142709176285,
+  "upper_gain_at_a_point": 5.462322946385691,
+  "status": "continuous_control_enclosed",
+  "completed": 129
+}
