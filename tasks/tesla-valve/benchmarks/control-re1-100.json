@@ -1,0 +1,5 @@
+{
+  "schema": "tesla-reynolds-benchmark-v1",
+  "id": "small-re-checker-control",
+  "reynolds": "1/100"
+}

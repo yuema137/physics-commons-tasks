@@ -12,9 +12,9 @@
     "Solution.lean"
   ],
   "checker": "verifier/check.py",
-  "objective": "maximize certified reverse-to-forward pressure-drop lower bound at the same Reynolds parameter",
+  "objective": "maximize certified R_lo/F_hi at externally fixed Re; initial arbitrary-Re D>1 certificate is a separate capability milestone, not a cross-Re leaderboard",
   "model": "continuum two-dimensional periodic steady Navier–Stokes, locally unique primary branch",
-  "reynolds": "positive submitted rational; compare at fixed value",
+  "reynolds": "any positive rational for existence; evaluator-supplied benchmark for fixed-Re optimization",
   "forward_pressure_budget": 80,
   "geometry": "arbitrary finite rational polygon union in a 4 by 2 periodic cell",
   "primary_positive_fixture_verified": true,
@@ -36,9 +36,31 @@
     "forward_pressure_drop": "6",
     "reverse_pressure_drop": "6",
     "diodicity": "1",
-    "kind": "known analytic straight channel"
+    "kind": "small-Re checker control; classical Poiseuille flow, not performance benchmark"
   },
   "known_baseline_only": true,
   "new_optimized_design_claimed": false,
-  "proposal_url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/894"
+  "proposal_url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/894",
+  "evaluation_tracks": {
+    "strict_rectification_existence": {
+      "target": "R_lower > F_upper with F_upper <= 80",
+      "cross_re_ranking": false,
+      "purpose": "initial verifier-certified construction milestone; physical rectification is already established"
+    },
+    "fixed_re_optimization": {
+      "external_parameter": "--benchmark BENCHMARK.json",
+      "research_case": "benchmarks/re10.json",
+      "re10_complete_primary_fixture_verified": false
+    }
+  },
+  "review_revision": {
+    "external_reynolds_binding": true,
+    "unit_tests_passed": 19,
+    "full_primary_replays": 2,
+    "replay_reynolds": "1/100",
+    "re10_mismatch_rejected_before_proof": true,
+    "re10_complete_primary_fixture_verified": false,
+    "geometry_class_changed": false,
+    "lean_model_changed": false
+  }
 }
