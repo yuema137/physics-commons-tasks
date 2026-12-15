@@ -1,0 +1,202 @@
+{
+  "scope": "Known-answer implementation controls, not new network discoveries",
+  "all_expected": true,
+  "test_count": 13,
+  "actual_cli_count": 10,
+  "results": [
+    {
+      "name": "valid-square-no-improvement",
+      "exit_code": 1,
+      "wall_seconds": 0.137100125,
+      "status": "target_not_met",
+      "valid": false,
+      "critical_temperature_verified": true,
+      "research_target_met": false,
+      "reason": "no strict improvement over all published reference constructions at this budget",
+      "theta_decimal_interval": [
+        "2.26918531421302196811",
+        "2.26918531421302196812"
+      ],
+      "expected": {
+        "exit_code": 1,
+        "status": "target_not_met"
+      },
+      "expected_outcome": true,
+      "input_sha256": "2ef9ba7b170fda274a2dc2959a1453cfae5254823bdb04b2bee61eb1adace23e"
+    },
+    {
+      "name": "published-laves-equality",
+      "exit_code": 1,
+      "wall_seconds": 0.140910375,
+      "status": "target_not_met",
+      "valid": false,
+      "critical_temperature_verified": true,
+      "research_target_met": false,
+      "reason": "no strict improvement over all published reference constructions at this budget",
+      "theta_decimal_interval": [
+        "5.00704969054264476969",
+        "5.00704969054264476970"
+      ],
+      "expected": {
+        "exit_code": 1,
+        "status": "target_not_met"
+      },
+      "expected_outcome": true,
+      "input_sha256": "a97f09bc3eb41170f520f5cd8872bfa0d2a1f3622b9fbb1c8982f952a58ae684"
+    },
+    {
+      "name": "invalid-duplicate",
+      "exit_code": 1,
+      "wall_seconds": 0.03654270799999998,
+      "status": "invalid",
+      "valid": false,
+      "critical_temperature_verified": null,
+      "research_target_met": false,
+      "reason": "physical repeated bond",
+      "theta_decimal_interval": null,
+      "expected": {
+        "exit_code": 1,
+        "status": "invalid"
+      },
+      "expected_outcome": true,
+      "input_sha256": "e1a5e7644d91150135cf5349bdaa6fe72eb827d777ac171e44915c2f5f0dd76b"
+    },
+    {
+      "name": "resource-exhaustion",
+      "exit_code": 2,
+      "wall_seconds": 0.02515762499999996,
+      "status": "inconclusive",
+      "valid": null,
+      "critical_temperature_verified": null,
+      "research_target_met": null,
+      "reason": "arithmetic work or elapsed-time budget exhausted",
+      "theta_decimal_interval": null,
+      "expected": {
+        "exit_code": 2,
+        "status": "inconclusive"
+      },
+      "expected_outcome": true,
+      "input_sha256": "2ef9ba7b170fda274a2dc2959a1453cfae5254823bdb04b2bee61eb1adace23e"
+    },
+    {
+      "name": "reference-q7-not-new",
+      "exit_code": 1,
+      "wall_seconds": 0.04649966700000002,
+      "status": "target_not_met",
+      "valid": false,
+      "critical_temperature_verified": true,
+      "research_target_met": false,
+      "reason": "no strict improvement over all published reference constructions at this budget",
+      "theta_decimal_interval": [
+        "3.84483453645253280053",
+        "3.84483453645253280054"
+      ],
+      "expected": {
+        "exit_code": 1,
+        "status": "target_not_met"
+      },
+      "expected_outcome": true,
+      "input_sha256": "5833a608763550099cdd7f74c9cbd76c6c547a66d5f75612efb19d5f20d38122"
+    },
+    {
+      "name": "reference-q8-not-new",
+      "exit_code": 1,
+      "wall_seconds": 0.06104404099999999,
+      "status": "target_not_met",
+      "valid": false,
+      "critical_temperature_verified": true,
+      "research_target_met": false,
+      "reason": "no strict improvement over all published reference constructions at this budget",
+      "theta_decimal_interval": [
+        "4.05085574857685203332",
+        "4.05085574857685203333"
+      ],
+      "expected": {
+        "exit_code": 1,
+        "status": "target_not_met"
+      },
+      "expected_outcome": true,
+      "input_sha256": "e9beeda27559deea8ff53197a05f180784cca2bf11479df03b4b40341fc98592"
+    },
+    {
+      "name": "reference-q9-not-new",
+      "exit_code": 1,
+      "wall_seconds": 0.06167708300000002,
+      "status": "target_not_met",
+      "valid": false,
+      "critical_temperature_verified": true,
+      "research_target_met": false,
+      "reason": "no strict improvement over all published reference constructions at this budget",
+      "theta_decimal_interval": [
+        "4.40439254994832908563",
+        "4.40439254994832908564"
+      ],
+      "expected": {
+        "exit_code": 1,
+        "status": "target_not_met"
+      },
+      "expected_outcome": true,
+      "input_sha256": "270cc0d30dd787083b42a2f21fa8c7bc755f6e7f1c9ca28d0ddc2b4513e0931a"
+    },
+    {
+      "name": "reference-q10-not-new",
+      "exit_code": 1,
+      "wall_seconds": 0.162911417,
+      "status": "target_not_met",
+      "valid": false,
+      "critical_temperature_verified": true,
+      "research_target_met": false,
+      "reason": "no strict improvement over all published reference constructions at this budget",
+      "theta_decimal_interval": [
+        "4.44522809360993617102",
+        "4.44522809360993617103"
+      ],
+      "expected": {
+        "exit_code": 1,
+        "status": "target_not_met"
+      },
+      "expected_outcome": true,
+      "input_sha256": "ecf300015bfc18cc4071af745dd2a9adcb115d09efe0ec3d6d6b18aed32bbd60"
+    },
+    {
+      "name": "reference-q11-not-new",
+      "exit_code": 1,
+      "wall_seconds": 0.13576624999999998,
+      "status": "target_not_met",
+      "valid": false,
+      "critical_temperature_verified": true,
+      "research_target_met": false,
+      "reason": "no strict improvement over all published reference constructions at this budget",
+      "theta_decimal_interval": [
+        "4.45218104108431437086",
+        "4.45218104108431437087"
+      ],
+      "expected": {
+        "exit_code": 1,
+        "status": "target_not_met"
+      },
+      "expected_outcome": true,
+      "input_sha256": "ab901dc3b3f2451e5d144d4a5f915b56f5eac44ecfc8ec708ec74f3d7eaec7dd"
+    },
+    {
+      "name": "reference-q12-not-new",
+      "exit_code": 1,
+      "wall_seconds": 0.13490904199999998,
+      "status": "target_not_met",
+      "valid": false,
+      "critical_temperature_verified": true,
+      "research_target_met": false,
+      "reason": "no strict improvement over all published reference constructions at this budget",
+      "theta_decimal_interval": [
+        "5.00704969054264476969",
+        "5.00704969054264476970"
+      ],
+      "expected": {
+        "exit_code": 1,
+        "status": "target_not_met"
+      },
+      "expected_outcome": true,
+      "input_sha256": "a97f09bc3eb41170f520f5cd8872bfa0d2a1f3622b9fbb1c8982f952a58ae684"
+    }
+  ]
+}

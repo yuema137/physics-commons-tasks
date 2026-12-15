@@ -1,45 +1,45 @@
-# Build a planar Ising network that stays ordered at a higher temperature
+# Better planar Ising networks with seven to twelve neighbours per spin
 
-A two-dimensional Ising magnet has a spin at each node. Each spin is either +1
-or -1. Connected neighbours prefer to point the same way. At low temperature
-this can produce a collective magnetization; thermal fluctuations destroy it
-above a critical temperature, Tc.
+An Ising network has a tiny magnetic variable at each node: either +1 or -1.
+Every connected pair prefers the same sign. Thermal fluctuations destroy their
+collective ordering above the critical temperature Tc. Can the arrangement of
+the connections raise Tc while keeping both the strength of every connection
+and the number of neighbours available to each node fixed?
 
-Can a better arrangement of the connections raise Tc without making each
-connection stronger or allowing a node more neighbours? Design such networks
-and determine their critical temperatures with rigorous error bounds.
+## Research target
 
-## Physical model and design space
+Choose one neighbour budget q from **{7, 8, 9, 10, 11, 12}**. Construct a simple,
+connected planar network that repeats in two independent Euclidean directions.
+Every node must have at most q distinct neighbours. All physical bonds have the
+same ferromagnetic coupling J > 0, with no external magnetic field:
 
-Use the zero-field ferromagnetic Ising model
+    H = -J sum_{edges {i,j}} s_i s_j,       s_i in {-1,+1}.
 
-    H = -J sum_{edges {i,j}} s_i s_j,       J > 0,       s_i in {-1,+1}.
+The measured quantity is theta_c = kB Tc / J for the infinite periodic network.
+Distances do not alter J; this is a question about the interaction graph. The
+periodic cell, number of node types, distribution of degrees, connection pattern,
+and planar drawing remain free. Faces must be bounded topological disks; bonds
+may have polygonal bends but cannot cross except at their common nodes. Parallel
+physical bonds and physical self-bonds are forbidden.
 
-All bonds have the same coupling J. Distance does not additionally change the
-coupling: this problem concerns the connection pattern of the interaction
-network. Compare the dimensionless critical temperature theta_c = kB Tc / J.
+**Complete the task by strictly exceeding the frozen published construction
+benchmark at at least one of the six budgets.** The reference at q accounts for
+known constructions with maximum degree at most q, not just degree exactly q.
+Different budgets are compared separately. A construction is enough; a proof of
+global optimality is not required. Improvements smaller than a chosen percentage
+are allowed if the exact verifier can separate the temperatures.
 
-The infinite network repeats under two independent translations in the ordinary
-Euclidean plane. It must be connected and locally finite. It admits a planar
-embedding: bonds meet only at their common spin nodes, and each complementary
-face is a bounded topological disk. A face boundary may traverse a dangling
-bond in both directions. No physical self-bonds or repeated bonds are allowed.
+The evaluator owns the benchmark file and all reference networks. A submission
+cannot select a weaker threshold. These references were frozen after reading the
+reviewed pre-submission sources, including He (30 November 2026), Joseph and
+Boettcher (2026), and Joseph, Walsh and Boettcher (2026). A rounded value in a
+paper's table is not an exact passing threshold. The reference network is checked
+by the same exact graph algebra as the submission.
 
-Choose an integer neighbour budget q >= 6. Every spin has at most q distinct
-neighbours. At each q, seek the highest theta_c you can achieve. Different
-budgets are compared separately. The primitive cell, number of node types,
-degree distribution and connection pattern are free. They are not restricted
-to regular lattices, triangulations, or a prescribed construction family.
-
-Tc is the transition of the infinite periodic system, not a finite sample's
-estimated transition. More precisely, fix exterior spins to +1 in increasingly
-large finite regions, take their infinite-volume Gibbs limit, and let Tc be
-the supremum of temperatures with positive spontaneous magnetization. The
-finite equation below identifies that physical Tc by a published theorem.
-
-The objective is construction and certified performance. A universal proof
-that no network can do better is the separate companion task,
-[the critical-temperature bound conjecture](../ising-critical-upper-bound/task.md).
+Tc is the spontaneous-magnetization transition of the infinite system: fix exterior
+spins to +1 in larger and larger finite regions, take the infinite-volume Gibbs
+limit, and use the supremum of temperatures with positive spontaneous magnetization.
+The published theorem below identifies that transition with the finite critical equation.
 
 ## What to submit
 
@@ -123,43 +123,77 @@ bound encloses artanh, giving a rigorous rational interval for theta_c.
 values are 32 through 1024. Decimal intervals in the output are rounded
 outwards, so they are also bounds rather than ordinary rounded estimates.
 
-`status: verified` means the network is admissible and its critical temperature
-lies in the reported interval. This is a performance result for that network.
-There are no performance levels. Reproducing an included example tests the
-interface; it is not a new network design or a research improvement.
+## Frozen attainable references
 
-## Reference constructions and scientific comparison
+The following decimal displays are for orientation. Passing comparisons use the
+exact critical polynomials derived from the bundled reference graphs.
 
-The output compares the submitted network with a **named attainable baseline**:
-the triangular lattice followed by n Apollonian face subdivisions, with
-6*2^n <= q < 6*2^(n+1). The comparison uses certified intervals, not rounded
-numbers. In this construction every triangular face receives a new spin
-connected to its three corners. Existing bonds remain. It doubles the maximum
-degree. Its critical weight transforms exactly by
+| Budget q | Highest reviewed reference | theta_c (display only) |
+| --- | --- | --- |
+| 7 | Spotted Triangular | 3.84483453645253280053... |
+| 8 | Tri-Hexagonal | 4.05085574857685203332... |
+| 9 | Half-Interpolated Triangular | 4.40439254994832908563... |
+| 10 | SrCuBO-10 | 4.44522809360993617102... |
+| 11 | Rep-11 | 4.45218104108431437086... |
+| 12 | Laves-Star | 5.00704969054264476969... |
 
-    g(x) = 2x / (1+x+sqrt(1+6x-7x^2)),       x0 = 2-sqrt(3).
+At each budget, the checker also includes every listed lower-degree reference.
+The largest values increase along this list. No interpolation of these six
+numbers is used, and budgets between them are not separate tasks.
 
-The baseline temperature is 1/artanh(g^n(x0)). At q=12 the first subdivision
-is the Laves-Star lattice; the provided network has a certified temperature
-between 5.00704969054264476969 and 5.00704969054264476970.
+## What counts as a completed answer
 
-This baseline is not asserted to be the strongest published construction at
-every budget. The 2026 paper reports other families that do better between
-successive doubled degrees. A result above this baseline is therefore reported
-as exactly that. A claim to improve published performance must also compare
-with the strongest relevant known constructions under the same budget. The
-paper's rounded table entries alone are not strict comparison certificates.
-The companion task concerns a conjectured upper curve, not an attainable
-reference at every q.
+The checker reports these separately:
 
-The comparison baseline is frozen to the published construction family above.
-A construction found while preparing or solving this task is submitted as a
-separate solution; it does not change this reference threshold. The task keeps
-verified performance and research attribution separate.
+- `admissible`: the network satisfies the graph and neighbour-budget rules.
+- `critical_temperature_verified`: its infinite-system critical temperature lies
+  in the reported rational interval.
+- `research_target_met`: it strictly improves the evaluator-owned benchmark at
+  its chosen budget.
+
+Top-level `valid` refers to completion of this research answer: true only for a
+verified improvement, false for an inadmissible or non-improving answer, and null
+when the check cannot decide. Use `admissible` for graph validity alone.
+
+Only `status: target_met` completes the research target and returns exit code 0.
+A legal square lattice or a reproduced reference can have a verified temperature
+while `status: target_not_met` and `research_target_met: false` return exit code 1.
+An invalid design also returns exit code 1 with `valid: false`.
+
+Temperature comparison is done using the exact critical-weight intervals.
+Temperature increases as the critical weight decreases. The candidate's upper
+critical-weight bound must be smaller than every reference's lower bound.
+Identical critical polynomials are equality controls and do not pass. If bounds
+overlap without a proved ordering, the answer is inconclusive (exit code 2);
+the solver may increase `precision_bits` or submit a better graph.
+
+A benchmark marked `candidate` cannot award completion. The released evaluator
+uses the frozen benchmark bundled with the task; changing the benchmark creates
+a different task version. Its reference graphs are supplied for reproducibility.
+Their temperatures are recomputed, not trusted as self-reported decimal numbers.
+
+## Literature and benchmark review
+
+The earlier proposal compared only against a triangular-base Apollonian family.
+That is an attainable construction but not the strongest published one at every
+budget. In particular, Table 3 of Joseph, Walsh and Boettcher lists stronger
+small non-dyadic-degree constructions. Joseph and Boettcher establish optimality
+of the triangular lattice at q = 6, so q = 6 is outside this improvement task.
+He's pre-submission construction refutes the conjectured Apollonian curve at
+q = 192 and establishes square-root growth of the optimal temperature with the
+degree budget. Those facts are context, not an unsolved target of this task.
+The separate proof question must therefore be reposed rather than repeated.
+
+The exact small-degree reference list is bundled in `benchmarks/`. Its source
+audit is retained in the revision workspace. The selected thresholds are the
+strongest attainable constructions located in the reviewed pre-submission
+sources; this is not a theorem that they are globally optimal. No unpublished
+construction found while preparing this task is silently promoted to the baseline.
 
 ## Resource limits
 
-There is no fixed mathematical cap on cell size or q. The exact frontier
+There is no fixed mathematical cap on cell size or number of node types. The
+external research budgets are the six values listed above. The exact frontier
 computation can be exponential in graph width, so the supplied checker has a real computation
 budget: by default 5,000,000 work units and 120 elapsed seconds. Geometry tests,
 dynamic-program states, polynomial evaluations and series terms consume work. Larger
@@ -179,24 +213,21 @@ signs would be incorrect; this checker evaluates the signed polynomial itself.
 
 Rational drawings do not restrict the intended connection patterns: a finite
 noncrossing periodic polygonal drawing can be perturbed to rational coordinates
-while preserving its finite graph and incidences. The universal companion
-statement uses the corresponding finite combinatorial periodic embeddings.
+while preserving its finite graph and incidences. The drawing represents the underlying finite combinatorial periodic embedding.
 
-## Known-answer trials and sources
-
-Run `python3 trials/run_trials.py` to execute the public checker on the square,
-triangular, Laves-Star and degree-24 Apollonian lattices, a larger periodic
-cell, a curved-bond drawing, and a dangling-bond example. The same script runs
-invalid crossing, disconnected-lift, duplicate-bond and degree-budget cases,
-as well as resource-exhaustion controls. These are known-answer controls,
-not new physical discoveries.
+## Sources
 
 - D. Cimasoni and H. Duminil-Copin, *The critical temperature for the Ising model
-  on planar doubly periodic graphs*, Electronic Journal of Probability 18,
-  paper 44 (2013), Theorem 1.1, https://doi.org/10.1214/EJP.v18-2352;
-  author's text: https://www.unige.ch/~cimasoni/temp.pdf.
+  on planar doubly periodic graphs*, EJP 18 (2013), Theorem 1.1.
+  https://doi.org/10.1214/EJP.v18-2352
+- D. N. Joseph and I. Boettcher, *Exact critical-temperature bounds for
+  two-dimensional Ising models*, Physical Review E 113, 064113 (2026).
+  https://arxiv.org/abs/2601.02502v2
 - D. N. Joseph, C. M. Walsh and I. Boettcher, *Families of planar lattices with
   arbitrarily high Tc for the ferromagnetic Ising model*, Physical Review E 114,
-  024133 (2026), https://doi.org/10.1103/y4zd-dffy;
-  author version https://arxiv.org/html/2605.10017v2, especially Sections II,
-  VIII, IX and Table III.
+  024133 (2026), especially Table 3.
+  https://arxiv.org/html/2605.10017v2
+- Z. He, *Periodic planar triangulations beyond an Apollonian Ising bound*,
+  preprint (30 November 2026). https://doi.org/10.5281/zenodo.24699098
+  The retrieved primary-source PDF and metadata are retained in the revision's
+  literature directory; the record and version DOI should both be documented.

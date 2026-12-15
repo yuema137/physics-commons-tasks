@@ -1,43 +1,23 @@
 {
   "id": "ising-network-construction",
-  "title": "Build a planar Ising network that stays ordered at a higher temperature",
-  "status": "submitted-for-review",
-  "field": "statistical mechanics",
+  "title": "Improve published planar Ising constructions with seven to twelve neighbours per spin",
+  "status": "proposal-revision",
   "statement": "task.md",
+  "statement_zh": "task.zh.md",
   "submission": "network.json",
   "checker": "python3 verifier/check.py SUBMISSION_DIRECTORY",
-  "objective": "At each fixed integer q>=6, maximize certified theta_c=kB*Tc/J among uniform-coupling zero-field simple connected planar doubly periodic Ising networks of maximum degree at most q.",
-  "answer_types": [
-    "periodic_network"
-  ],
-  "performance_levels": null,
-  "arithmetic": "Exact rational periodic geometry, degree-one/two elimination and frontier parity dynamic programming for signed critical polynomial, exact root bracketing and series remainder enclosure.",
-  "reference": {
-    "family": "triangular-base Apollonian construction",
-    "degree": "largest 6*2^n <= q",
-    "scope": "named attainable baseline; not strongest known at every q",
-    "frozen_source": "Joseph–Walsh–Boettcher (2026), arXiv:2605.10017v2",
-    "author_solution_included": false,
-    "updates": "New task solutions do not change the frozen published comparison baseline."
-  },
-  "resources": {
-    "file_bytes": 16777216,
-    "integer_or_rational_token_characters": 2500,
-    "integer_or_rational_component_bits": 8192,
-    "default_work_units": 5000000,
-    "default_elapsed_seconds": 120,
-    "cell_size_cap": null,
-    "exhaustion": "inconclusive with valid=null",
-    "budgets_configurable": true,
-    "frontier_states": 1000000
-  },
+  "objective": "Choose q in {7,8,9,10,11,12}; construct a uniform-coupling simple connected planar doubly periodic network of maximum degree at most q whose certified critical temperature strictly exceeds the frozen strongest reviewed pre-submission attainable benchmark at that q. One budget suffices.",
+  "benchmark": "benchmarks/benchmark.json",
+  "benchmark_owner": "evaluator",
+  "research_completion_requires": "status target_met; graph/temperature verification alone is not completion",
+  "global_optimality_required": false,
+  "public_issue": "https://github.com/OpenRSI-Foundation/physics-commons/issues/901",
   "python": ">=3.9",
-  "external_dependencies": [],
+  "dependencies": [],
+  "benchmark_id": "small-degree-published-construction-improvement-2026-12-v1",
+  "top_level_valid": "true only when research_target_met is true; graph legality is admissible",
   "contributor": {
     "name": "Yue Ma",
     "affiliation": "Halıcıoğlu Data Science Institute, University of California San Diego"
-  },
-  "companion_task": "ising-critical-upper-bound",
-  "trials": "trials/results.json",
-  "proposal_url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/901"
+  }
 }

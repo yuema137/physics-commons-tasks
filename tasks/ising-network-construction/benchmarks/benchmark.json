@@ -1,0 +1,342 @@
+{
+  "schema": "ising-construction-benchmark-v2",
+  "id": "small-degree-published-construction-improvement-2026-12-v1",
+  "status": "frozen",
+  "q_budgets": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "objective": "Strictly improve every evaluator reference at any one listed neighbour budget; no global optimality proof required.",
+  "literature_scope": "Strongest attainable thresholds located in the audited pre-submission sources, not proved global optima. For each q all references with actual degree <=q are eligible; the listed maxima increase across this budget set.",
+  "literature_record_sha256": "a2221beb93116aa6965855aff23aada57e0bbf3cf249d6ca382983eb37652fe6",
+  "reviewed_sources": [
+    "https://arxiv.org/abs/2601.02502v2",
+    "https://arxiv.org/abs/2605.10017v2",
+    "https://doi.org/10.5281/zenodo.24699098"
+  ],
+  "he_preprint_context": {
+    "title": "Periodic planar triangulations beyond an Apollonian Ising bound",
+    "author": "Zixuan He",
+    "version_doi": "10.5281/zenodo.24699098",
+    "concept_doi": "10.5281/zenodo.24699097",
+    "issued": "2026-11-30",
+    "version": "1.0",
+    "sha256": "1835087a4929fb4f78e964373557f69db62b61e7216f053a398f65763a9d70f4",
+    "effect_on_selected_budgets": "Family G_m has qmax=6m+12 for nonnegative integer m; m=0 is existing Laves-Star at q12, m>=1 starts at q18. The paper reports no new construction with degree 7..11 and no improvement at q12."
+  },
+  "entries": {
+    "7": {
+      "literature_review_complete": true,
+      "strongest_reference_id": "q7-spotted-triangular",
+      "references": [
+        {
+          "id": "q7-spotted-triangular",
+          "network": "references/q7-spotted-triangular/network.json",
+          "sha256": "5833a608763550099cdd7f74c9cbd76c6c547a66d5f75612efb19d5f20d38122",
+          "source": {
+            "title": "Families of planar lattices with arbitrarily high Tc for the ferromagnetic Ising model",
+            "authors": "D. N. Joseph, C. M. Walsh, I. Boettcher",
+            "url": "https://arxiv.org/html/2605.10017v2",
+            "version": "v2",
+            "version_date": "2026-07-16",
+            "locator": "Figure 5 and Table 3"
+          }
+        }
+      ]
+    },
+    "8": {
+      "literature_review_complete": true,
+      "strongest_reference_id": "q8-tri-hexagonal",
+      "references": [
+        {
+          "id": "q7-spotted-triangular",
+          "network": "references/q7-spotted-triangular/network.json",
+          "sha256": "5833a608763550099cdd7f74c9cbd76c6c547a66d5f75612efb19d5f20d38122",
+          "source": {
+            "title": "Families of planar lattices with arbitrarily high Tc for the ferromagnetic Ising model",
+            "authors": "D. N. Joseph, C. M. Walsh, I. Boettcher",
+            "url": "https://arxiv.org/html/2605.10017v2",
+            "version": "v2",
+            "version_date": "2026-07-16",
+            "locator": "Figure 5 and Table 3"
+          }
+        },
+        {
+          "id": "q8-tri-hexagonal",
+          "network": "references/q8-tri-hexagonal/network.json",
+          "sha256": "e9beeda27559deea8ff53197a05f180784cca2bf11479df03b4b40341fc98592",
+          "source": {
+            "title": "Families of planar lattices with arbitrarily high Tc for the ferromagnetic Ising model",
+            "authors": "D. N. Joseph, C. M. Walsh, I. Boettcher",
+            "url": "https://arxiv.org/html/2605.10017v2",
+            "version": "v2",
+            "version_date": "2026-07-16",
+            "locator": "Figure 5 and Table 3"
+          }
+        }
+      ]
+    },
+    "9": {
+      "literature_review_complete": true,
+      "strongest_reference_id": "q9-half-interpolated",
+      "references": [
+        {
+          "id": "q7-spotted-triangular",
+          "network": "references/q7-spotted-triangular/network.json",
+          "sha256": "5833a608763550099cdd7f74c9cbd76c6c547a66d5f75612efb19d5f20d38122",
+          "source": {
+            "title": "Families of planar lattices with arbitrarily high Tc for the ferromagnetic Ising model",
+            "authors": "D. N. Joseph, C. M. Walsh, I. Boettcher",
+            "url": "https://arxiv.org/html/2605.10017v2",
+            "version": "v2",
+            "version_date": "2026-07-16",
+            "locator": "Figure 5 and Table 3"
+          }
+        },
+        {
+          "id": "q8-tri-hexagonal",
+          "network": "references/q8-tri-hexagonal/network.json",
+          "sha256": "e9beeda27559deea8ff53197a05f180784cca2bf11479df03b4b40341fc98592",
+          "source": {
+            "title": "Families of planar lattices with arbitrarily high Tc for the ferromagnetic Ising model",
+            "authors": "D. N. Joseph, C. M. Walsh, I. Boettcher",
+            "url": "https://arxiv.org/html/2605.10017v2",
+            "version": "v2",
+            "version_date": "2026-07-16",
+            "locator": "Figure 5 and Table 3"
+          }
+        },
+        {
+          "id": "q9-half-interpolated",
+          "network": "references/q9-half-interpolated/network.json",
+          "sha256": "270cc0d30dd787083b42a2f21fa8c7bc755f6e7f1c9ca28d0ddc2b4513e0931a",
+          "source": {
+            "title": "Families of planar lattices with arbitrarily high Tc for the ferromagnetic Ising model",
+            "authors": "D. N. Joseph, C. M. Walsh, I. Boettcher",
+            "url": "https://arxiv.org/html/2605.10017v2",
+            "version": "v2",
+            "version_date": "2026-07-16",
+            "locator": "Figure 5 and Table 3"
+          }
+        }
+      ]
+    },
+    "10": {
+      "literature_review_complete": true,
+      "strongest_reference_id": "q10-srcubo-10",
+      "references": [
+        {
+          "id": "q7-spotted-triangular",
+          "network": "references/q7-spotted-triangular/network.json",
+          "sha256": "5833a608763550099cdd7f74c9cbd76c6c547a66d5f75612efb19d5f20d38122",
+          "source": {
+            "title": "Families of planar lattices with arbitrarily high Tc for the ferromagnetic Ising model",
+            "authors": "D. N. Joseph, C. M. Walsh, I. Boettcher",
+            "url": "https://arxiv.org/html/2605.10017v2",
+            "version": "v2",
+            "version_date": "2026-07-16",
+            "locator": "Figure 5 and Table 3"
+          }
+        },
+        {
+          "id": "q8-tri-hexagonal",
+          "network": "references/q8-tri-hexagonal/network.json",
+          "sha256": "e9beeda27559deea8ff53197a05f180784cca2bf11479df03b4b40341fc98592",
+          "source": {
+            "title": "Families of planar lattices with arbitrarily high Tc for the ferromagnetic Ising model",
+            "authors": "D. N. Joseph, C. M. Walsh, I. Boettcher",
+            "url": "https://arxiv.org/html/2605.10017v2",
+            "version": "v2",
+            "version_date": "2026-07-16",
+            "locator": "Figure 5 and Table 3"
+          }
+        },
+        {
+          "id": "q9-half-interpolated",
+          "network": "references/q9-half-interpolated/network.json",
+          "sha256": "270cc0d30dd787083b42a2f21fa8c7bc755f6e7f1c9ca28d0ddc2b4513e0931a",
+          "source": {
+            "title": "Families of planar lattices with arbitrarily high Tc for the ferromagnetic Ising model",
+            "authors": "D. N. Joseph, C. M. Walsh, I. Boettcher",
+            "url": "https://arxiv.org/html/2605.10017v2",
+            "version": "v2",
+            "version_date": "2026-07-16",
+            "locator": "Figure 5 and Table 3"
+          }
+        },
+        {
+          "id": "q10-srcubo-10",
+          "network": "references/q10-srcubo-10/network.json",
+          "sha256": "ecf300015bfc18cc4071af745dd2a9adcb115d09efe0ec3d6d6b18aed32bbd60",
+          "source": {
+            "title": "Families of planar lattices with arbitrarily high Tc for the ferromagnetic Ising model",
+            "authors": "D. N. Joseph, C. M. Walsh, I. Boettcher",
+            "url": "https://arxiv.org/html/2605.10017v2",
+            "version": "v2",
+            "version_date": "2026-07-16",
+            "locator": "Figure 5 and Table 3"
+          }
+        }
+      ]
+    },
+    "11": {
+      "literature_review_complete": true,
+      "strongest_reference_id": "q11-rep-11",
+      "references": [
+        {
+          "id": "q7-spotted-triangular",
+          "network": "references/q7-spotted-triangular/network.json",
+          "sha256": "5833a608763550099cdd7f74c9cbd76c6c547a66d5f75612efb19d5f20d38122",
+          "source": {
+            "title": "Families of planar lattices with arbitrarily high Tc for the ferromagnetic Ising model",
+            "authors": "D. N. Joseph, C. M. Walsh, I. Boettcher",
+            "url": "https://arxiv.org/html/2605.10017v2",
+            "version": "v2",
+            "version_date": "2026-07-16",
+            "locator": "Figure 5 and Table 3"
+          }
+        },
+        {
+          "id": "q8-tri-hexagonal",
+          "network": "references/q8-tri-hexagonal/network.json",
+          "sha256": "e9beeda27559deea8ff53197a05f180784cca2bf11479df03b4b40341fc98592",
+          "source": {
+            "title": "Families of planar lattices with arbitrarily high Tc for the ferromagnetic Ising model",
+            "authors": "D. N. Joseph, C. M. Walsh, I. Boettcher",
+            "url": "https://arxiv.org/html/2605.10017v2",
+            "version": "v2",
+            "version_date": "2026-07-16",
+            "locator": "Figure 5 and Table 3"
+          }
+        },
+        {
+          "id": "q9-half-interpolated",
+          "network": "references/q9-half-interpolated/network.json",
+          "sha256": "270cc0d30dd787083b42a2f21fa8c7bc755f6e7f1c9ca28d0ddc2b4513e0931a",
+          "source": {
+            "title": "Families of planar lattices with arbitrarily high Tc for the ferromagnetic Ising model",
+            "authors": "D. N. Joseph, C. M. Walsh, I. Boettcher",
+            "url": "https://arxiv.org/html/2605.10017v2",
+            "version": "v2",
+            "version_date": "2026-07-16",
+            "locator": "Figure 5 and Table 3"
+          }
+        },
+        {
+          "id": "q10-srcubo-10",
+          "network": "references/q10-srcubo-10/network.json",
+          "sha256": "ecf300015bfc18cc4071af745dd2a9adcb115d09efe0ec3d6d6b18aed32bbd60",
+          "source": {
+            "title": "Families of planar lattices with arbitrarily high Tc for the ferromagnetic Ising model",
+            "authors": "D. N. Joseph, C. M. Walsh, I. Boettcher",
+            "url": "https://arxiv.org/html/2605.10017v2",
+            "version": "v2",
+            "version_date": "2026-07-16",
+            "locator": "Figure 5 and Table 3"
+          }
+        },
+        {
+          "id": "q11-rep-11",
+          "network": "references/q11-rep-11/network.json",
+          "sha256": "ab901dc3b3f2451e5d144d4a5f915b56f5eac44ecfc8ec708ec74f3d7eaec7dd",
+          "source": {
+            "title": "Exact critical-temperature bounds for two-dimensional Ising models",
+            "authors": "D. N. Joseph, I. Boettcher",
+            "url": "https://arxiv.org/html/2601.02502v2",
+            "version": "v2",
+            "version_date": "2026-05-27",
+            "locator": "Appendix H.24, representative qmax=11 lattice; cited by 2605.10017v2 Table 3"
+          }
+        }
+      ]
+    },
+    "12": {
+      "literature_review_complete": true,
+      "strongest_reference_id": "q12-laves-star",
+      "references": [
+        {
+          "id": "q7-spotted-triangular",
+          "network": "references/q7-spotted-triangular/network.json",
+          "sha256": "5833a608763550099cdd7f74c9cbd76c6c547a66d5f75612efb19d5f20d38122",
+          "source": {
+            "title": "Families of planar lattices with arbitrarily high Tc for the ferromagnetic Ising model",
+            "authors": "D. N. Joseph, C. M. Walsh, I. Boettcher",
+            "url": "https://arxiv.org/html/2605.10017v2",
+            "version": "v2",
+            "version_date": "2026-07-16",
+            "locator": "Figure 5 and Table 3"
+          }
+        },
+        {
+          "id": "q8-tri-hexagonal",
+          "network": "references/q8-tri-hexagonal/network.json",
+          "sha256": "e9beeda27559deea8ff53197a05f180784cca2bf11479df03b4b40341fc98592",
+          "source": {
+            "title": "Families of planar lattices with arbitrarily high Tc for the ferromagnetic Ising model",
+            "authors": "D. N. Joseph, C. M. Walsh, I. Boettcher",
+            "url": "https://arxiv.org/html/2605.10017v2",
+            "version": "v2",
+            "version_date": "2026-07-16",
+            "locator": "Figure 5 and Table 3"
+          }
+        },
+        {
+          "id": "q9-half-interpolated",
+          "network": "references/q9-half-interpolated/network.json",
+          "sha256": "270cc0d30dd787083b42a2f21fa8c7bc755f6e7f1c9ca28d0ddc2b4513e0931a",
+          "source": {
+            "title": "Families of planar lattices with arbitrarily high Tc for the ferromagnetic Ising model",
+            "authors": "D. N. Joseph, C. M. Walsh, I. Boettcher",
+            "url": "https://arxiv.org/html/2605.10017v2",
+            "version": "v2",
+            "version_date": "2026-07-16",
+            "locator": "Figure 5 and Table 3"
+          }
+        },
+        {
+          "id": "q10-srcubo-10",
+          "network": "references/q10-srcubo-10/network.json",
+          "sha256": "ecf300015bfc18cc4071af745dd2a9adcb115d09efe0ec3d6d6b18aed32bbd60",
+          "source": {
+            "title": "Families of planar lattices with arbitrarily high Tc for the ferromagnetic Ising model",
+            "authors": "D. N. Joseph, C. M. Walsh, I. Boettcher",
+            "url": "https://arxiv.org/html/2605.10017v2",
+            "version": "v2",
+            "version_date": "2026-07-16",
+            "locator": "Figure 5 and Table 3"
+          }
+        },
+        {
+          "id": "q11-rep-11",
+          "network": "references/q11-rep-11/network.json",
+          "sha256": "ab901dc3b3f2451e5d144d4a5f915b56f5eac44ecfc8ec708ec74f3d7eaec7dd",
+          "source": {
+            "title": "Exact critical-temperature bounds for two-dimensional Ising models",
+            "authors": "D. N. Joseph, I. Boettcher",
+            "url": "https://arxiv.org/html/2601.02502v2",
+            "version": "v2",
+            "version_date": "2026-05-27",
+            "locator": "Appendix H.24, representative qmax=11 lattice; cited by 2605.10017v2 Table 3"
+          }
+        },
+        {
+          "id": "q12-laves-star",
+          "network": "references/q12-laves-star/network.json",
+          "sha256": "a97f09bc3eb41170f520f5cd8872bfa0d2a1f3622b9fbb1c8982f952a58ae684",
+          "source": {
+            "title": "Families of planar lattices with arbitrarily high Tc for the ferromagnetic Ising model",
+            "authors": "D. N. Joseph, C. M. Walsh, I. Boettcher",
+            "url": "https://arxiv.org/html/2605.10017v2",
+            "version": "v2",
+            "version_date": "2026-07-16",
+            "locator": "Figure 1 (n=1), Sections IV\u2013V and Table 3"
+          }
+        }
+      ]
+    }
+  }
+}

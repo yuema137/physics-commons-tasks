@@ -1,0 +1,27 @@
+{
+  "schema": "ising-task-package-manifest-v1",
+  "task_id": "ising-network-construction",
+  "revision": "small-degree-published-construction-improvement-2026-12-v1",
+  "file_sha256": {
+    "README.md": "e1ed012461f8e2f4519e45a2e8a24fc5f12306d598eee91d36016fb31dc123ec",
+    "benchmarks/benchmark.json": "f4425a4ac1589b8147cb976b0f8461350409ae709873b78864da486224708169",
+    "benchmarks/references/q10-srcubo-10/network.json": "ecf300015bfc18cc4071af745dd2a9adcb115d09efe0ec3d6d6b18aed32bbd60",
+    "benchmarks/references/q11-rep-11/network.json": "ab901dc3b3f2451e5d144d4a5f915b56f5eac44ecfc8ec708ec74f3d7eaec7dd",
+    "benchmarks/references/q12-laves-star/network.json": "a97f09bc3eb41170f520f5cd8872bfa0d2a1f3622b9fbb1c8982f952a58ae684",
+    "benchmarks/references/q7-spotted-triangular/network.json": "5833a608763550099cdd7f74c9cbd76c6c547a66d5f75612efb19d5f20d38122",
+    "benchmarks/references/q8-tri-hexagonal/network.json": "e9beeda27559deea8ff53197a05f180784cca2bf11479df03b4b40341fc98592",
+    "benchmarks/references/q9-half-interpolated/network.json": "270cc0d30dd787083b42a2f21fa8c7bc755f6e7f1c9ca28d0ddc2b4513e0931a",
+    "examples/laves-star/network.json": "a97f09bc3eb41170f520f5cd8872bfa0d2a1f3622b9fbb1c8982f952a58ae684",
+    "examples/square/network.json": "2ef9ba7b170fda274a2dc2959a1453cfae5254823bdb04b2bee61eb1adace23e",
+    "submission-and-verification.zh.md": "124d747c4766d2099c58033fc3ec1e9218c03856a71e0da2a90ccf83d51847a4",
+    "task.json": "92e9aefbea0afa0c4ba7bbad56354a47e592e783b363a429bf7aacf86b9979a4",
+    "task.md": "543461c291a56d36288a0f6e5f0ad21175aa236b269ba9a44fc4f5610b8baaf7",
+    "task.zh.md": "de9da43dfb3f03a7ecd4013294ab2743fffc7a7d6f7524de45a3bde379a15aca",
+    "tests/test_completion.py": "b09a51401165ea5878b9588ad65e7e44c3ff600c43d4581f15cc798a9ceb9d54",
+    "verification/control-summary.json": "3b82ff26691c1db40c5108b2073b80f82adb1e35cb3c912dcd3dac314ad8d8df",
+    "verification/independent-audit.json": "bcaafe366500725b15a56ed994abcd0111ab3f58f5832cd0991f09fe23465f47",
+    "verification/literature-baselines.json": "a2221beb93116aa6965855aff23aada57e0bbf3cf249d6ca382983eb37652fe6",
+    "verifier/check.py": "30324d6ec7c6856127b8c0b86e68d02636af06e6d6a7934af033bf5bc12d856d",
+    "verifier/ising_core.py": "b7e8d00aa5b3ab38d4328167072692afe17e494afeb7e5bdd8f24592e5b7ef9b"
+  }
+}

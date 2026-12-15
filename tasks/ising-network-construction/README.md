@@ -1,51 +1,28 @@
-Proposal submitted for review: [#901](https://github.com/OpenRSI-Foundation/physics-commons/issues/901).
+# Planar Ising construction: small-degree published benchmarks
 
-# Planar Ising network construction
+Choose a neighbour budget from 7 through 12 and strictly improve its frozen
+published attainable reference. One budget suffices; global optimality is not
+required.
 
-Design a periodic planar uniform-coupling Ising network with a high critical
-temperature at a fixed maximum-neighbour budget. The public checker verifies
-geometry, periodic connectivity, the exact critical polynomial and a strict
-temperature interval. Read [task.md](task.md) for the model and answer contract,
-or [REVIEW.zh.md](REVIEW.zh.md) for the Chinese review.
+- [English statement and technical model](task.md)
+- [Chinese problem statement](task.zh.md)
+- [Chinese submission and verification guide](submission-and-verification.zh.md)
+- [Frozen evaluator benchmark](benchmarks/benchmark.json)
 
-Python 3.9 or later is sufficient; there are no external Python dependencies.
+Python >=3.9, standard library only:
 
-```sh
-python3 verifier/check.py examples/square
-python3 verifier/check.py examples/triangular
-python3 verifier/check.py examples/laves-star
-python3 trials/run_trials.py
-```
+    python3 verifier/check.py examples/laves-star
+    python3 -m unittest discover -s tests -v
 
-The square and triangular temperatures are 2/log(1+sqrt(2)) and 4/log(3).
-The Laves-Star temperature is the first exact Apollonian recurrence applied
-to the triangular value. All are controls, not optimized submissions.
+The included Laves-Star network is a known reference, so the first command should
+return exit 1, status target_not_met, valid false, and admissible true.
 
-An output interval is an enclosure for the infinite network, justified by the
-2013 critical-temperature theorem and exact arithmetic. The supplied algorithm combines degree-one/two elimination with exact frontier
-dynamic programming and can be exponential in graph width. Larger cells may exhaust the disclosed computation
-budget, yielding inconclusive. The mathematical design space has no small
-cell cap. Accepted known controls do not demonstrate acceptance of a new
-research improvement.
+Only target_met/valid true completes the research target. A valid graph and an
+accurately computed temperature alone do not complete it.
 
-Exit codes are 0 verified, 1 invalid, 2 inconclusive. `--work-limit` and
-`--seconds` configure resource budgets. Interval endpoints are exact rational
-strings; `theta_decimal_interval` is also rounded outwards. Polynomial
-coefficients are in increasing powers of x.
+Original task text is CC BY 4.0 and original code Apache-2.0, as declared in the
+associated Physics Commons proposal. Cited articles retain their own rights.
+No third-party article PDF or unpublished author answer is included.
 
-A frozen container can be built and run with:
-
-```sh
-docker build -t ising-network-construction .
-docker run --rm --network none --read-only --cpus 2 --memory 2g \
-  ising-network-construction examples/laves-star
-```
-
-The companion task asks whether the proposed universal curve bounds all allowed
-networks. Author research answers are prepared separately and do not change this
-task's frozen published comparison baseline.
-This construction task does not require a universal optimality proof. Both task proposals have been submitted for review. Preparation and independent red-team results are
-recorded in the parent batch directory.
-
-Task text: CC BY 4.0. Code: Apache 2.0. Contributor: Yue Ma,
-Halıcıoğlu Data Science Institute, University of California San Diego.
+Contributor: Yue Ma, Halicioglu Data Science Institute,
+University of California San Diego.
