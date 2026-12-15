@@ -3,6 +3,9 @@
   "task_id": "ising-network-construction",
   "revision": "small-degree-published-construction-improvement-2026-12-v1",
   "file_sha256": {
+    "LICENSES/Apache-2.0.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "LICENSES/CC-BY-4.0.txt": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+    "NOTICE": "c41d51cb7f0e5b0f72c392f513513cf5bece5cdc9eaf4c3aae8c03b9bdcee109",
     "README.md": "e1ed012461f8e2f4519e45a2e8a24fc5f12306d598eee91d36016fb31dc123ec",
     "benchmarks/benchmark.json": "f4425a4ac1589b8147cb976b0f8461350409ae709873b78864da486224708169",
     "benchmarks/references/q10-srcubo-10/network.json": "ecf300015bfc18cc4071af745dd2a9adcb115d09efe0ec3d6d6b18aed32bbd60",
