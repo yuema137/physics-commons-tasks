@@ -1,0 +1,172 @@
+{
+  "arguments": [
+    "examples/uniform-cube",
+    "--domain",
+    "instances/uniform-cube-domain.json"
+  ],
+  "elapsed_seconds": 28.740033915964887,
+  "expected_outcome": true,
+  "name": "smoke-positive",
+  "result": {
+    "claim": "uniform-certified-gap-for-every-real-parameter-in-domain",
+    "domain_sha256": "200333a02bf98e240e37b5d6ecd5ed9d3b6b0c34462a3d14e2460b22c62c3840",
+    "family_sha256": "324677d4efbaea6c8ce9b566ac8cbd58ff65d823d9b4ff5dc4f76b51d02a8da4",
+    "leaves": [
+      {
+        "bounds": [
+          [
+            "6899941/590000",
+            "690/59"
+          ],
+          [
+            "19377773281/217190000",
+            "19377816719/217190000"
+          ],
+          [
+            "36789/100000",
+            "36791/100000"
+          ],
+          [
+            "34589/100000",
+            "34591/100000"
+          ]
+        ],
+        "omega_interval": [
+          "124/25",
+          "126/25"
+        ],
+        "reference": 0,
+        "relative_gap": "2/125",
+        "squared_frequency_factors": [
+          "180698269/180713269",
+          "415612095300000/415574041810417"
+        ]
+      },
+      {
+        "bounds": [
+          [
+            "690/59",
+            "6900059/590000"
+          ],
+          [
+            "19377773281/217190000",
+            "19377816719/217190000"
+          ],
+          [
+            "36789/100000",
+            "36791/100000"
+          ],
+          [
+            "34589/100000",
+            "34591/100000"
+          ]
+        ],
+        "omega_interval": [
+          "124/25",
+          "126/25"
+        ],
+        "reference": 0,
+        "relative_gap": "2/125",
+        "squared_frequency_factors": [
+          "1246818056100000/1246932218182871",
+          "60233637/60228637"
+        ]
+      }
+    ],
+    "reference_input_sha256": {
+      "0": {
+        "certificate": "37554dc6e366ded50b1df9a55e5cb952ffd2dda966ef0281baa4986f94f99ef2",
+        "instance": "a11baef26c2c69b0dc5fa3ef4b88a290940e24bd2fe5f5c059a651b497546ad8",
+        "structure": "5aa2b87be9e3e70bae105d99660f595e0b8882ddf982ed0d5cd714373350e7f4"
+      }
+    },
+    "selector": "at a split choose left for coordinate<=split, right otherwise",
+    "uniform_relative_gap": "2/125",
+    "valid": true,
+    "verified_references": {
+      "0": {
+        "C_squared_upper": "253/21240",
+        "band_count": 6,
+        "cr_threshold": "216669240/5915147",
+        "inertia": {
+          "absolute_factor_product_norm_upper": 61594.91533767602,
+          "algorithm": "one-sided-backward-error-LDL",
+          "backend": "one-sided-backward-error",
+          "count_kind": "upper-bound",
+          "error_bound": 5.626832953303366e-06,
+          "factor_entries": 17400137,
+          "matrix_norm_upper": 324.76945001003025,
+          "minimum_absolute_pivot": 0.01186081623258316,
+          "negative": 6,
+          "pivots": 102312,
+          "protocol": 1,
+          "seconds": 11.505969,
+          "shift_lower": 9.999999999999999e-06,
+          "status": "verified",
+          "work": 5933891551
+        },
+        "material_fractions": [
+          "19/27",
+          "8/27"
+        ],
+        "material_instance": {
+          "materials": [
+            {
+              "density_kg_m3": "1180",
+              "poisson": "3679/10000",
+              "young_GPa": "21719/5000"
+            },
+            {
+              "density_kg_m3": "13800",
+              "poisson": "3459/10000",
+              "young_GPa": "3875559/10000"
+            }
+          ],
+          "normalization": "material-A shear modulus and density equal one",
+          "sha256": "62483f2b067206af450e447473957005d804d6e220410be6ac9e59c9e5d905ed"
+        },
+        "method": "cell-bracket",
+        "model": "continuous-3d-linear-elasticity-all-bloch-vectors",
+        "omega_interval": [
+          "99/20",
+          "101/20"
+        ],
+        "relative_gap": "1/50",
+        "valid": true,
+        "work_units": 5935819108
+      }
+    },
+    "verifier_environment": {
+      "implementation": "cpython",
+      "machine": "arm64",
+      "native_executable_sha256": "7e1e97dd86cab231216216c8b3e6428487cd3e0039d8e169384a39c1699b9195",
+      "native_source_sha256": "0ba00b3795e5bbfd11fb6a18fc3090683c4758bb1b29be5fa81b559d747077c5",
+      "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]",
+      "python_sources": {
+        "check.py": "48a31f2a8a0d2c631c96bdd98aa2cae8d4546f357ab3f065b2be7b0fb7a1c97e",
+        "check_uniform.py": "cc3efd349a19fc9dbbad935e96cc813324850fb00f1077f4333505a45df1339f",
+        "cr_bounds.py": "d3fa81dd51862f1621de82ca09f59a88f615230ae75cfbe5f04368f1a8cc8b7c",
+        "elasticity.py": "44b87c783dcff294b467e3fc81f35d10adae96ff4a1b2e1c531c446f8a88257b",
+        "exact.py": "3bc11e5b01221b4fee2be7a33e2ae4a624d1afebbd7d84ae55b5010006c30552",
+        "geometry.py": "893afa554e4ebaf15034358b9ea8162dfdf2bb65060f02fb91342e23671a4ee5",
+        "material_domain.py": "a78796a3e2e457ec1a8dc355099ed4f7c255746a05731caa9363fc16dd0a9137",
+        "materials.py": "5f145d2f9b35a51fad8a322a32318b959356ec0934ed07d2041e770623192209",
+        "safe_io.py": "cb6d970d7ad7f8b4880bb496eb54d8732b48a775d91db5be134a357ef1c57e21"
+      },
+      "system": "Darwin"
+    },
+    "verifier_sources": {
+      "check.py": "48a31f2a8a0d2c631c96bdd98aa2cae8d4546f357ab3f065b2be7b0fb7a1c97e",
+      "check_uniform.py": "cc3efd349a19fc9dbbad935e96cc813324850fb00f1077f4333505a45df1339f",
+      "cr_bounds.py": "d3fa81dd51862f1621de82ca09f59a88f615230ae75cfbe5f04368f1a8cc8b7c",
+      "elasticity.py": "44b87c783dcff294b467e3fc81f35d10adae96ff4a1b2e1c531c446f8a88257b",
+      "exact.py": "3bc11e5b01221b4fee2be7a33e2ae4a624d1afebbd7d84ae55b5010006c30552",
+      "geometry.py": "893afa554e4ebaf15034358b9ea8162dfdf2bb65060f02fb91342e23671a4ee5",
+      "material_domain.py": "a78796a3e2e457ec1a8dc355099ed4f7c255746a05731caa9363fc16dd0a9137",
+      "materials.py": "5f145d2f9b35a51fad8a322a32318b959356ec0934ed07d2041e770623192209",
+      "safe_io.py": "cb6d970d7ad7f8b4880bb496eb54d8732b48a775d91db5be134a357ef1c57e21"
+    },
+    "work_units": 5935819109
+  },
+  "returncode": 0
+}

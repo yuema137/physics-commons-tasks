@@ -1,4 +1,25 @@
-# Final round-2 release validation
+# Benchmark M revision validation
+
+The initial public uniform research benchmark is now
+[`instances/uniform-benchmark-M.json`](instances/uniform-benchmark-M.json).
+No positive certified guarantee on M is currently claimed. The old narrow
+`uniform-cube-domain.json` is smoke-test-only, including every historical
+1.6% receipt below. Changing the benchmark does not invalidate those receipts
+on their original small domain. Original source manifests and raw receipts
+are retained unchanged and identify historical source versions.
+
+New revision evidence is in [`validation/benchmark-M/`](validation/benchmark-M/).
+It records 59 passing tests and four actual CLI controls with expected outcomes.
+It includes exact material/transport diagnostics, the current unit-test log,
+a real CLI positive smoke replay, rejection of that family on M, resource
+exhaustion and a two-reference smoke replay under the new 20-billion default.
+The two-reference test duplicates the retained anchor to measure shared cost;
+it does not establish an additional physical result or M performance.
+See [the revision explanation](docs/benchmark-M-revision.md).
+
+---
+
+# Historical final round-2 release validation
 
 Both independent reviewers recommend ready. See
 [round-2 consensus](red-team/round-2/CONSENSUS.zh.md),
@@ -7,7 +28,7 @@ Both independent reviewers recommend ready. See
 GPT-6.2-Astra contexts; Claude's quota prevented its launch. Reviewers read
 sources and receipts only. The parent executed every test and replay.
 
-Current evidence under `red-team/round-2/`:
+Historical evidence under `red-team/round-2/`:
 
 - `tests-final.txt`: 56 tests passed.
 - `adversarial-controls.json`: 11/11 actual finite Docker controls passed.

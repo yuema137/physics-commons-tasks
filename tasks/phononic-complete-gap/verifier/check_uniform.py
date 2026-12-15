@@ -11,6 +11,9 @@ from materials import parse_instance
 from material_domain import parse_domain,frequency_factors
 from safe_io import read_json, environment_receipt, object_hash
 
+DEFAULT_SECONDS = 240
+DEFAULT_WORK = 20000000000
+
 
 def inside(root,relative):
     if type(relative) is not str:raise Invalid('reference path must be a string')
@@ -84,8 +87,8 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument('family_directory',type=Path)
     p.add_argument('--domain',type=Path,required=True)
-    p.add_argument('--seconds',type=float,default=240)
-    p.add_argument('--work',type=int,default=10000000000)
+    p.add_argument('--seconds',type=float,default=DEFAULT_SECONDS)
+    p.add_argument('--work',type=int,default=DEFAULT_WORK)
     p.add_argument('--file-bytes',type=int,default=16777216)
     args=p.parse_args();budget=Budget(args.seconds,args.work)
     try:

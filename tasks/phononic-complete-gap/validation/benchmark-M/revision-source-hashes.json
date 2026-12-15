@@ -1,0 +1,10 @@
+{
+  "verifier/check_uniform.py": "cc3efd349a19fc9dbbad935e96cc813324850fb00f1077f4333505a45df1339f",
+  "verifier/material_domain.py": "a78796a3e2e457ec1a8dc355099ed4f7c255746a05731caa9363fc16dd0a9137",
+  "verifier/materials.py": "5f145d2f9b35a51fad8a322a32318b959356ec0934ed07d2041e770623192209",
+  "instances/uniform-benchmark-M.json": "d81a2806f1c7fa6489c9d1865c7013173b626d3b2a1e7eecf263cc84e1e96e03",
+  "instances/uniform-cube-domain.json": "ec5cba033fd62a77ece9e621b8bad1c0704886c68c3d948c0865c0b48c5145fe",
+  "tests/test_uniform_benchmark.py": "9441c1e55ca8d2c11e543d3f945f8c6f88038200dee75c3f5c40f7471c3cfa42",
+  "validation/benchmark-M/run-controls.py": "810e994bbdf188217f2b26069d6af02efd53e4bb0d52c8f0f00f9f18f215d6c6",
+  "validation/benchmark-M/diagnose-domain.py": "6e488a13c29b8e239f43563677cb1a08d4954052ceec450fdd909d943325a2c5"
+}

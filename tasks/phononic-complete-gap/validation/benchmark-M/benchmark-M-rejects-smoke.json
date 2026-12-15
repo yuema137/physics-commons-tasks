@@ -1,0 +1,16 @@
+{
+  "arguments": [
+    "examples/uniform-cube",
+    "--domain",
+    "instances/uniform-benchmark-M.json"
+  ],
+  "elapsed_seconds": 27.834317124914378,
+  "expected_outcome": true,
+  "name": "benchmark-M-rejects-smoke",
+  "result": {
+    "reason": "material-parameter transport does not guarantee the claimed gap throughout this leaf",
+    "status": "invalid-certificate",
+    "valid": false
+  },
+  "returncode": 1
+}

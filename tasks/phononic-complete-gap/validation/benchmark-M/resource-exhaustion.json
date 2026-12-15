@@ -1,0 +1,18 @@
+{
+  "arguments": [
+    "examples/uniform-cube",
+    "--domain",
+    "instances/uniform-cube-domain.json",
+    "--work",
+    "1"
+  ],
+  "elapsed_seconds": 0.03357370803132653,
+  "expected_outcome": true,
+  "name": "resource-exhaustion",
+  "result": {
+    "reason": "certificate verification budget exhausted",
+    "status": "inconclusive",
+    "valid": null
+  },
+  "returncode": 2
+}

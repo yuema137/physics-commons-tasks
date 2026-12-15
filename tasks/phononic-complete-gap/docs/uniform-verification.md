@@ -1,5 +1,19 @@
 # Exact proof of a uniform material-domain guarantee
 
+## Research benchmark and smoke-test domain
+
+The initial research benchmark is M in
+[`instances/uniform-benchmark-M.json`](../instances/uniform-benchmark-M.json):
+density ratio [10,14], Young modulus ratio [75,105], nu_A [17/50,39/100],
+and nu_B [8/25,37/100]. All real points are quantified. It is strictly
+separated from the equal-density, equal-shear no-gap locus. No positive
+benchmark-M guarantee is claimed by the supplied examples.
+
+`instances/uniform-cube-domain.json` is **smoke-test-only**. The retained 1.6%
+reference on that tiny domain validates the proof mechanism, not performance
+on M. There is no required number of leaves or reference designs: a future
+single-anchor proof covering M remains admissible.
+
 ## External parameter domain
 
     {
@@ -98,9 +112,17 @@ From the parent task directory:
 
     python3 verifier/check_uniform.py examples/uniform-cube --domain instances/uniform-cube-domain.json
 
-Defaults: 240 seconds, 10 billion work units, 16 MiB per input file; budgets
-are configurable. Reference verification uses the same shared budget. A
-failure to enclose a matrix or a resource limit is inconclusive, not an
+The command above is the smoke test. To check a submitted benchmark-M family:
+
+    python3 verifier/check_uniform.py FAMILY_DIRECTORY --domain instances/uniform-benchmark-M.json
+
+Defaults: 240 seconds, 20 billion work units, 16 MiB per input file; budgets
+are configurable. Reference verification uses the same shared budget. The retained classical
+anchor costs about 5.94 billion work units in the recorded replay; two
+similarly sized distinct references would exceed the former 10-billion default.
+The new default allows that basic two-reference case. Larger or more expensive
+families may require increased `--work` and `--seconds`, reported with results.
+A failure to enclose a matrix or a resource limit is inconclusive, not an
 absence theorem. A gap or partition that fails the proof conditions is an
 invalid certificate. Successful output includes the exact domain fingerprint,
 verified references, canonical hashes of the family and used reference inputs,

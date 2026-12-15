@@ -1,0 +1,4 @@
+resource-exhaustion True 0.03
+smoke-positive True 28.74
+benchmark-M-rejects-smoke True 27.83
+two-reference-default-budget True 61.79

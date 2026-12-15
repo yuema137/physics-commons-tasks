@@ -1,7 +1,7 @@
 {
   "id": "phononic-uniform-guarantee",
   "title": "Prove a complete elastic band-gap guarantee across a material family",
-  "status": "submitted-awaiting-platform-review",
+  "status": "revision-prepared-for-platform-review",
   "statement": "task.md",
   "parent_task": "../task.md",
   "working_directory": "..",
@@ -17,7 +17,7 @@
     "family": "../examples/uniform-cube",
     "domain": "../instances/uniform-cube-domain.json",
     "uniform_relative_gap": "2/125",
-    "scope": "classical unoptimized verification fixture"
+    "scope": "smoke-test-only; classical unoptimized verification fixture, not a research benchmark"
   },
   "global_optimality_proof_required": false,
   "performance_levels": null,
@@ -30,14 +30,44 @@
     "actual_adversarial_container_controls_passed": 11,
     "uniform_negative_resource_controls_passed": 4,
     "selector_binding_controls_passed": 2,
-    "uniform_complete_gap_control": "2/125 for every real parameter in the declared domain",
+    "uniform_complete_gap_control": "2/125 on the narrow smoke-test domain only; no positive M guarantee claimed",
     "independent_review_of_new_uniform_reduction": "complete; two fresh Codex GPT-6.2-Astra contexts, read-only source and receipt audit",
-    "final_consensus": "../red-team/round-2/CONSENSUS.zh.md"
+    "final_consensus": "../red-team/round-2/CONSENSUS.zh.md",
+    "evidence_scope": "Historical round-2 source version; does not review the benchmark-M revision."
   },
   "submission_receipt": {
     "issue": "https://github.com/OpenRSI-Foundation/physics-commons/issues/916",
     "main": "https://github.com/OpenRSI-Foundation/physics-commons/issues/915",
     "materials_commit": "72cc036833ae527e36522fdf96b76ab95e1f81d4",
-    "body_verified": true
+    "body_verified": true,
+    "evidence_scope": "Historical original submission receipt; current revision awaits publication."
+  },
+  "benchmark": {
+    "id": "M",
+    "domain": "../instances/uniform-benchmark-M.json",
+    "role": "sole initial research benchmark",
+    "positive_uniform_guarantee_claimed": false,
+    "comparison": "larger certified G on the same fixed domain",
+    "minimum_leaves": null
+  },
+  "resources": {
+    "default_seconds": 240,
+    "default_work_units": 20000000000,
+    "budgets_configurable": true,
+    "reference_cache": "each distinct used reference is independently verified once"
+  },
+  "revision_validation": {
+    "scope": "Benchmark-M domain/documentation and uniform default-work revision; no positive M guarantee claimed",
+    "unit_tests_passed": 59,
+    "unit_log": "../validation/benchmark-M/unit-tests.txt",
+    "domain_diagnostics": "../validation/benchmark-M/domain-diagnostics.json",
+    "cli_receipts": "../validation/benchmark-M/controls-summary.json",
+    "verification_default_work_units": 20000000000,
+    "historical_manifests_unchanged": true,
+    "actual_cli_controls_passed": 4,
+    "smoke_uniform_gap": "2/125",
+    "benchmark_M_existing_family": "rejected for material-parameter transport",
+    "two_reference_smoke_work_units": 11871638215,
+    "two_reference_smoke_seconds": 61.78767333319411
   }
 }

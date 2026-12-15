@@ -1,0 +1,20 @@
+{
+  "references": [
+    "reference-0",
+    "reference-1"
+  ],
+  "cover": {
+    "axis": 0,
+    "split": "690/59",
+    "left": {
+      "reference": 0,
+      "omega_lower": "124/25",
+      "omega_upper": "126/25"
+    },
+    "right": {
+      "reference": 1,
+      "omega_lower": "124/25",
+      "omega_upper": "126/25"
+    }
+  }
+}

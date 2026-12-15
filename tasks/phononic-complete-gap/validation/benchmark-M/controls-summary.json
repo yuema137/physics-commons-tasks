@@ -1,0 +1,48 @@
+[
+  {
+    "name": "resource-exhaustion",
+    "arguments": [
+      "examples/uniform-cube",
+      "--domain",
+      "instances/uniform-cube-domain.json",
+      "--work",
+      "1"
+    ],
+    "returncode": 2,
+    "elapsed_seconds": 0.03357370803132653,
+    "expected_outcome": true
+  },
+  {
+    "name": "smoke-positive",
+    "arguments": [
+      "examples/uniform-cube",
+      "--domain",
+      "instances/uniform-cube-domain.json"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 28.740033915964887,
+    "expected_outcome": true
+  },
+  {
+    "name": "benchmark-M-rejects-smoke",
+    "arguments": [
+      "examples/uniform-cube",
+      "--domain",
+      "instances/uniform-benchmark-M.json"
+    ],
+    "returncode": 1,
+    "elapsed_seconds": 27.834317124914378,
+    "expected_outcome": true
+  },
+  {
+    "name": "two-reference-default-budget",
+    "arguments": [
+      "/var/folders/v6/w270mz6n7bz4zgk94fn07ljc0000gn/T/uniform-two-references-iy432ns6",
+      "--domain",
+      "instances/uniform-cube-domain.json"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 61.78767333319411,
+    "expected_outcome": true
+  }
+]

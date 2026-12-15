@@ -1,0 +1,95 @@
+{
+  "anchor_material_coordinates": [
+    "690/59",
+    "3875559/43438",
+    "3679/10000",
+    "3459/10000"
+  ],
+  "anchor_strictly_inside": true,
+  "claim_scope": "exact domain and transport checks only; no positive uniform guarantee on M",
+  "corner_and_midpoint_material_enclosure_checks": {
+    "passed": 81,
+    "total": 81
+  },
+  "current_anchor_squared_interval": [
+    "9801/400",
+    "10201/400"
+  ],
+  "current_anchor_whole_M_squared_gap_margin": "-72872749749681577/2846309395110090",
+  "domain": {
+    "bounds": [
+      [
+        "10",
+        "14"
+      ],
+      [
+        "75",
+        "105"
+      ],
+      [
+        "17/50",
+        "39/100"
+      ],
+      [
+        "8/25",
+        "37/100"
+      ]
+    ],
+    "coordinates": [
+      "density_ratio",
+      "young_ratio",
+      "poisson_A",
+      "poisson_B"
+    ]
+  },
+  "equal_density_equal_shear_locus_excluded": true,
+  "normalized_material_bounds_K_mu_rho": [
+    [
+      [
+        "67/24",
+        "139/33"
+      ],
+      [
+        "1",
+        "1"
+      ],
+      [
+        "1",
+        "1"
+      ]
+    ],
+    [
+      [
+        "1675/9",
+        "4865/13"
+      ],
+      [
+        "10050/137",
+        "4865/44"
+      ],
+      [
+        "10",
+        "14"
+      ]
+    ]
+  ],
+  "same_anchor_bound_pointwise_countercheck": {
+    "factors": [
+      "30534915/45195416",
+      "1"
+    ],
+    "meaning": "this anchor and bound fail even at this point; not physical gap impossibility",
+    "parameter": [
+      "14",
+      "75",
+      "17/50",
+      "37/100"
+    ],
+    "squared_gap_margin": "-131473604301/18078166400"
+  },
+  "squared_frequency_factors": [
+    "12893924159750/21894687654693",
+    "22470068431230/13553854262429"
+  ],
+  "stable_everywhere_by_positive_bounds": true
+}

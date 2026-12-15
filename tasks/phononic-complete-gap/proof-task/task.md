@@ -21,8 +21,27 @@ The evaluator supplies a compact four-dimensional box P in
 
 All endpoints are rational, both ratio intervals are positive, and the
 Poisson intervals lie strictly inside (-1,1/2). Every REAL parameter point
-in the box is part of the claim, including its boundaries. Degenerate
-intervals are allowed. There is no preset box width or contrast cap.
+in the box is part of the claim, including its boundaries.
+
+The sole initial research benchmark is **M**, supplied in
+[`instances/uniform-benchmark-M.json`](../instances/uniform-benchmark-M.json):
+
+| Coordinate | Closed interval |
+| --- | --- |
+| rho_B/rho_A | [10,14] |
+| E_B/E_A | [75,105] |
+| nu_A | [17/50,39/100] = [0.34,0.39] |
+| nu_B | [8/25,37/100] = [0.32,0.37] |
+
+M is a family of high-contrast material choices, not an assumed measurement
+error or manufacturing tolerance. It contains the supplied epoxy/WC point.
+Its density-ratio lower bound is greater than one, so it is strictly separated
+from the equal-density, equal-shear no-gap locus. The existing 2% anchor and
+its supplied transport bound do not give a positive guarantee on M.
+
+Other evaluator-supplied stable boxes remain meaningful extensions, including
+degenerate intervals, without a general contrast cap. Results on different
+domains are reported separately and are not ranked against the score on M.
 
 Construct a material-dependent design rule D and prove that for every p in P,
 D(p) supplies a complete gap of relative width at least G. Maximize G for the
@@ -36,7 +55,10 @@ The selector chooses the left branch when a coordinate is <= the split,
 and the right branch otherwise. Thus the family itself is an executable
 piecewise design rule. A finite certificate is not a fixed small geometry
 grid: the number of branches and the geometry in each branch can grow.
-Other proof representations would require their own justified checker.
+There is no minimum number of leaves or references. A single-anchor proof
+that genuinely covers all of M is fully admissible; partition complexity is
+not itself an objective. Other proof representations would require their
+own justified checker.
 
 ## Exact theorem certified
 
@@ -69,11 +91,25 @@ then checks the entire parameter partition and all transfer inequalities.
 No previous acceptance receipt or declared reference bandwidth is trusted.
 The format and derivation are in [uniform-verification.md](../docs/uniform-verification.md).
 
-The accepted control in `examples/uniform-cube` has G=2/125 (1.6%) on
-`instances/uniform-cube-domain.json`. It reuses the classical cube and is a
-control for the proof mechanism, not an optimized scientific finding or a
-restriction on allowable material domains. Research improvements may produce
-larger G on the same domain or useful guarantees on other specified domains.
+## Known results and verification controls
+
+No positive uniform guarantee on M is currently claimed by the supplied
+examples. Finding and certifying one is part of the open challenge. This is
+not a claim that no such construction exists or that the best G on M is zero.
+
+The accepted control in `examples/uniform-cube` has G=2/125 (1.6%) on the very
+narrow `instances/uniform-cube-domain.json`. That domain is **smoke-test-only**:
+it tests continuum-anchor replay, whole-real-domain coverage and exact
+transport. It is not a research benchmark or an invitation to optimize G on
+that tiny box. Its classical geometry and historical receipts are retained.
+The exact diagnostic and the distinction are recorded in
+[benchmark revision](../docs/benchmark-M-revision.md).
+
+The uniform checker defaults to 240 seconds and 20 billion shared work units.
+Each distinct reference is reverified once, and repeated leaves reuse it.
+Larger proof families can require explicitly increased budgets; resource
+exhaustion is inconclusive. Compare research results on the same domain and
+report their verification costs.
 
 This problem makes no requirement to prove globally optimal bandwidth across
 all geometries. Such a theorem would require a separately formulated problem.

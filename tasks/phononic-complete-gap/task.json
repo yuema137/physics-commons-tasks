@@ -74,7 +74,7 @@
     "input": "external evaluator-owned instance JSON"
   },
   "scoring": "Per material pair; finite cases do not prove universal optimality.",
-  "review_scope": "Fixed-pair core previously reviewed by Claude and Codex. General-material, uniform-proof and method-evaluation extension reviewed in two independent fresh Codex GPT-6.2-Astra contexts, with cross-review, repaired-source inspection and final receipt checks. Claude was unavailable for this round due to quota. Both final recommendations: ready.",
+  "review_scope": "Historical original source version only: Fixed-pair core previously reviewed by Claude and Codex. General-material, uniform-proof and method-evaluation extension reviewed in two independent fresh Codex GPT-6.2-Astra contexts, with cross-review, repaired-source inspection and final receipt checks. Claude was unavailable for this round due to quota. Both final recommendations: ready.",
   "contribution_types": {
     "certified_construction": {
       "main_task": true,
@@ -105,22 +105,40 @@
     "statement": "proof-task/task.md",
     "metadata": "proof-task/task.json",
     "checker": "python3 verifier/check_uniform.py FAMILY_DIRECTORY --domain DOMAIN_JSON",
-    "claim": "For every real material parameter in the evaluator-supplied stable box, the selected geometry has a complete relative gap of at least G."
+    "claim": "For every real material parameter in the evaluator-supplied stable box, the selected geometry has a complete relative gap of at least G.",
+    "initial_research_benchmark": "instances/uniform-benchmark-M.json",
+    "smoke_test_only": "instances/uniform-cube-domain.json"
   },
   "validation_summary": {
     "unit_tests_passed": 56,
     "actual_adversarial_container_controls_passed": 11,
     "uniform_negative_resource_controls_passed": 4,
     "selector_binding_controls_passed": 2,
-    "uniform_complete_gap_control": "2/125 for every real parameter in the declared domain",
+    "uniform_complete_gap_control": "2/125 on the narrow smoke-test domain only; no positive benchmark-M guarantee claimed",
     "independent_review_of_new_uniform_reduction": "complete; two fresh Codex GPT-6.2-Astra contexts, read-only source and receipt audit",
-    "final_consensus": "red-team/round-2/CONSENSUS.zh.md"
+    "final_consensus": "red-team/round-2/CONSENSUS.zh.md",
+    "evidence_scope": "Historical round-2 source version; does not review the benchmark-M revision."
   },
   "human_review_basis": "User confirmed the three-layer scope and verification in conversation; this audit round does not itself post publicly.",
   "submission_receipt": {
     "main": "https://github.com/OpenRSI-Foundation/physics-commons/issues/915",
     "companion": "https://github.com/OpenRSI-Foundation/physics-commons/issues/916",
     "materials_commit": "72cc036833ae527e36522fdf96b76ab95e1f81d4",
-    "body_verified": true
+    "body_verified": true,
+    "evidence_scope": "Historical original submission receipt; current revision awaits publication."
+  },
+  "revision_validation": {
+    "scope": "Benchmark-M domain/documentation and uniform default-work revision; no positive M guarantee claimed",
+    "unit_tests_passed": 59,
+    "unit_log": "validation/benchmark-M/unit-tests.txt",
+    "domain_diagnostics": "validation/benchmark-M/domain-diagnostics.json",
+    "cli_receipts": "validation/benchmark-M/controls-summary.json",
+    "verification_default_work_units": 20000000000,
+    "historical_manifests_unchanged": true,
+    "actual_cli_controls_passed": 4,
+    "smoke_uniform_gap": "2/125",
+    "benchmark_M_existing_family": "rejected for material-parameter transport",
+    "two_reference_smoke_work_units": 11871638215,
+    "two_reference_smoke_seconds": 61.78767333319411
   }
 }
