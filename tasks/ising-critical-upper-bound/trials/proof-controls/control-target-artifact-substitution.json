@@ -1,0 +1,64 @@
+{
+  "proof_verified": false,
+  "q0": 6,
+  "backend": "three-phase-docker-data-only-inspector-v1",
+  "image_id": "sha256:9e34ce468d47dff32b8d54e434f8c35dba2f07cbb804117f29fae06c86ba58d1",
+  "runtime_profile": {
+    "uid": 0,
+    "gid": 0,
+    "capabilities": "ALL dropped",
+    "no_new_privileges": true,
+    "root_filesystem": "read-only",
+    "network": "none",
+    "writable": "256MiB /work tmpfs only",
+    "host_writable_mounts": false
+  },
+  "phases": [
+    {
+      "phase": "trusted",
+      "container_name": "ising-proof-903407b7a50b4a7f8245e2274fe06ad8",
+      "terminated_and_removed": true,
+      "wall_seconds": 6.832658958000001,
+      "stream_sha256": "0fbbc25d678a920037dd97730da20acee119de5283e9732cddd45979dc4667e5"
+    },
+    {
+      "phase": "compile",
+      "container_name": "ising-proof-e49d06199d354b0092e638431551989d",
+      "terminated_and_removed": true,
+      "wall_seconds": 0.8698162079999996,
+      "stream_sha256": "fd456f99005ea8d6e09c747053e866ca376f9d7a197d8f0abbe15940703afdd1"
+    },
+    {
+      "phase": "verify",
+      "container_name": "ising-proof-de1b57c82b9842a6a7bc04d9742e1382",
+      "terminated_and_removed": true,
+      "wall_seconds": 3.1123594170000004,
+      "stream_sha256": "1171e35eac317686e17c7a85d39e4782b264f84bde3167af7d0f7b242c2dfc4d"
+    }
+  ],
+  "challenge_sha256": "4d819ca25dcf5f7952819f15c32575b5ff4ea8f8c98dc9594e46da7d26e569be",
+  "checker_sources_sha256": {
+    "safe_proof_worker.py": "38babb3af3f0e37b9bf2d97069f949c071a6085c960fbf035531cbb7ee4848b1",
+    "phase_runner.py": "c3481624389b051f5c389aa7536625b7e4ce83b0ba2f5558f4f715d970ec4d5e",
+    "Inspector.lean": "99a604498a1db06a82a48fc048e9424e1fb2e96dd9231b762b4de7a224f2678e"
+  },
+  "trusted_artifacts_sha256": {
+    "Challenge.olean": "7dde8760bc060375886d1d1064c997f283ae3a257464594bb6ac81c27088f164",
+    "Instance.olean": "1decf572e651d1426b14cd693fab689b9a8da741e8e5bcf736630767d1519549"
+  },
+  "submission_source_sha256": {
+    "Solution.lean": "51227c3f98e98bc8ad435dd82c2da7e3852f67d9d146dc9f5bf4b04faca4caf9"
+  },
+  "candidate_controlled_compile_diagnostics": [
+    "trusted_write_denied=true\n"
+  ],
+  "sealed_artifacts_sha256": {
+    "Solution.olean": "c2195274c0415ac149f1e9138e79ac8620821f2c371f3cec716e1e4930b6ddde"
+  },
+  "status": "proof_not_verified",
+  "reason": "Unverified: trusted target/axiom inspector rejected ['rejected: kernel target mismatch\\n']",
+  "wall_seconds": 3.9841059169999973,
+  "control_name": "target-artifact-substitution",
+  "expected_proof_verified": false,
+  "control_passed": true
+}

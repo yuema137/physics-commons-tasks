@@ -51,10 +51,18 @@ size or shape of the physical lattice.
 
 # What is proved in the kernel
 
-The submitted theorem is exactly
+The submitted theorem, for the evaluator-bound claimed degree q0, is exactly
 
-    ∀ q n m G, 6 ≤ q → Admissible G q →
+    ∀ q n m G, 6 ≤ q → q < q0 → Admissible G q → ExactMaxDegree G q →
       0 ≤ criticalPolynomial G (candidateWeight q).
+
+`ExactMaxDegree` requires the degree cap at every vertex and equality at at
+least one vertex. Thus the statement classifies graphs by their actual maximum
+degree, without relying on an unstated monotonicity of the curve under a larger
+reported budget. A paired exact network witness must have actual maximum degree
+q0 and a critical temperature strictly above the curve at q0. The exclusion
+theorem alone gives a lower bound; the witness alone gives an upper bound; only
+the matching pair determines the minimum.
 
 The polynomial explicitly sums the signed even edge subsets of the finite torus
 graph. Its homology sign comes from the edge shifts modulo two. This is also
@@ -73,7 +81,7 @@ those published convergence results.
 The topological correspondence above and the theorem connecting the polynomial
 root to the thermodynamic Ising critical point are mathematical reductions used
 to state the task. They have not been reproved in Lean in this package. Thus a
-successful Lean run proves the displayed polynomial inequality from its frozen
+successful Lean run proves the displayed lower-degree polynomial inequalities from its frozen
 finite graph and exact real definitions. Its interpretation as a critical-
 temperature bound uses the source-backed reductions described here. This is
 analogous to stating a continuum observable by an established exact formula.

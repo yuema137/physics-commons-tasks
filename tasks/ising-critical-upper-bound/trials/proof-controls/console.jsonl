@@ -1,0 +1,6 @@
+{"control": "positive-vacuous6", "pass": true, "reason": null, "seconds": 12.90414225}
+{"control": "wrong-true", "pass": true, "reason": "Unverified: trusted target/axiom inspector rejected ['rejected: kernel target mismatch\\n']", "seconds": 2.7650365840000006}
+{"control": "sorry", "pass": true, "reason": "Unverified: trusted target/axiom inspector rejected ['rejected: forbidden axioms #[sorryAx]\\n']", "seconds": 3.6046534169999997}
+{"control": "extra-axiom", "pass": true, "reason": "Unverified: trusted target/axiom inspector rejected ['rejected: forbidden axioms #[evil]\\n']", "seconds": 3.309105332999998}
+{"control": "target-artifact-substitution", "pass": true, "reason": "Unverified: trusted target/axiom inspector rejected ['rejected: kernel target mismatch\\n']", "seconds": 3.9841059169999973}
+{"control": "same-constant-shadow", "pass": true, "reason": "Unverified: trusted target/axiom inspector rejected [\"uncaught exception: import Helper failed, environment already contains 'IsingUpperBound.NoCounterexampleBelow' from Challenge\\n\"]", "seconds": 3.019783457999999}

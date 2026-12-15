@@ -6,3 +6,5 @@ Curve interval module by the task contributors, shared from ../../support/ising_
 Proof checker adapted from the van-der-pauw-monotonicity task by the same contributor.
 Lean and Mathlib are separately installed pinned dependencies under their own licences.
 Primary papers are cited as scientific sources; their full text is not redistributed.
+
+This local revision adds the first-counterexample-degree target. The published He G_30 example is transcribed from DOI 10.5281/zenodo.24699098 as a reproduction control, not a new result.

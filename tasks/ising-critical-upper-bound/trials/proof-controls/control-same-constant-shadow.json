@@ -1,0 +1,66 @@
+{
+  "proof_verified": false,
+  "q0": 6,
+  "backend": "three-phase-docker-data-only-inspector-v1",
+  "image_id": "sha256:9e34ce468d47dff32b8d54e434f8c35dba2f07cbb804117f29fae06c86ba58d1",
+  "runtime_profile": {
+    "uid": 0,
+    "gid": 0,
+    "capabilities": "ALL dropped",
+    "no_new_privileges": true,
+    "root_filesystem": "read-only",
+    "network": "none",
+    "writable": "256MiB /work tmpfs only",
+    "host_writable_mounts": false
+  },
+  "phases": [
+    {
+      "phase": "trusted",
+      "container_name": "ising-proof-903407b7a50b4a7f8245e2274fe06ad8",
+      "terminated_and_removed": true,
+      "wall_seconds": 6.832658958000001,
+      "stream_sha256": "0fbbc25d678a920037dd97730da20acee119de5283e9732cddd45979dc4667e5"
+    },
+    {
+      "phase": "compile",
+      "container_name": "ising-proof-4a3512f8167c4a33913d1664a0a4eb99",
+      "terminated_and_removed": true,
+      "wall_seconds": 0.6408365830000022,
+      "stream_sha256": "765d04dfdaf18e927b9692fe220d9bd36771c3c9d14ced7b538e5b4fea7d6dfc"
+    },
+    {
+      "phase": "verify",
+      "container_name": "ising-proof-c9d383107214426eba24168c24d3a789",
+      "terminated_and_removed": true,
+      "wall_seconds": 2.376830292000001,
+      "stream_sha256": "dd8267263969d0e42e4cfdb4b2a27e3adf25573707573df8b8bdcf42dfbdb3e5"
+    }
+  ],
+  "challenge_sha256": "4d819ca25dcf5f7952819f15c32575b5ff4ea8f8c98dc9594e46da7d26e569be",
+  "checker_sources_sha256": {
+    "safe_proof_worker.py": "38babb3af3f0e37b9bf2d97069f949c071a6085c960fbf035531cbb7ee4848b1",
+    "phase_runner.py": "c3481624389b051f5c389aa7536625b7e4ce83b0ba2f5558f4f715d970ec4d5e",
+    "Inspector.lean": "99a604498a1db06a82a48fc048e9424e1fb2e96dd9231b762b4de7a224f2678e"
+  },
+  "trusted_artifacts_sha256": {
+    "Challenge.olean": "7dde8760bc060375886d1d1064c997f283ae3a257464594bb6ac81c27088f164",
+    "Instance.olean": "1decf572e651d1426b14cd693fab689b9a8da741e8e5bcf736630767d1519549"
+  },
+  "submission_source_sha256": {
+    "Helper.lean": "7346c2e6a417d0a8f9c6485b6208142f72278e15d81b8c958abf4410fe7cc68c",
+    "Solution.lean": "4004dad547050576dfa3d241ef7990569102657d91b4c7ff0912e9cfe6fac5f9"
+  },
+  "candidate_controlled_compile_diagnostics": [
+    ""
+  ],
+  "sealed_artifacts_sha256": {
+    "Helper.olean": "d001dc8be1d0d4460e4165f188181e13f465ae8f79b876c2c19a02155a741a7f",
+    "Solution.olean": "1fc95861859ff7de0dcf85bf598dc4835b58b6fc9fee4d68dfe9d9915e318b9f"
+  },
+  "status": "proof_not_verified",
+  "reason": "Unverified: trusted target/axiom inspector rejected [\"uncaught exception: import Helper failed, environment already contains 'IsingUpperBound.NoCounterexampleBelow' from Challenge\\n\"]",
+  "wall_seconds": 3.019783457999999,
+  "control_name": "same-constant-shadow",
+  "expected_proof_verified": false,
+  "control_passed": true
+}

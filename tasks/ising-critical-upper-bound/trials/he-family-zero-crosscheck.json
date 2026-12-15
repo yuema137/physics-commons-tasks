@@ -1,0 +1,124 @@
+{
+  "status": "verified",
+  "valid": true,
+  "q_budget": 12,
+  "actual_max_degree": 12,
+  "vertex_orbits": 3,
+  "edge_orbits": 9,
+  "face_orbits": 6,
+  "faces": [
+    {
+      "darts": [
+        0,
+        14,
+        17
+      ],
+      "twice_area": "1/3",
+      "winding": [
+        0,
+        0
+      ]
+    },
+    {
+      "darts": [
+        1,
+        8,
+        7
+      ],
+      "twice_area": "1/3",
+      "winding": [
+        0,
+        0
+      ]
+    },
+    {
+      "darts": [
+        2,
+        6,
+        11
+      ],
+      "twice_area": "1/3",
+      "winding": [
+        0,
+        0
+      ]
+    },
+    {
+      "darts": [
+        3,
+        16,
+        13
+      ],
+      "twice_area": "1/3",
+      "winding": [
+        0,
+        0
+      ]
+    },
+    {
+      "darts": [
+        4,
+        10,
+        9
+      ],
+      "twice_area": "1/3",
+      "winding": [
+        0,
+        0
+      ]
+    },
+    {
+      "darts": [
+        5,
+        12,
+        15
+      ],
+      "twice_area": "1/3",
+      "winding": [
+        0,
+        0
+      ]
+    }
+  ],
+  "polynomial_computation": {
+    "algorithm": "degree-one/two elimination and frontier parity dynamic programming",
+    "virtual_edges": 9,
+    "eliminated_vertices": 0,
+    "state_visits": 78,
+    "peak_states": 27
+  },
+  "critical_polynomial": [
+    1,
+    -3,
+    -9,
+    -5,
+    -9,
+    -21,
+    -15,
+    -3
+  ],
+  "critical_weight_interval": [
+    "238284942287640899130007/1208925819614629174706176",
+    "29785617785955112391251/151115727451828646838272"
+  ],
+  "theta_interval": [
+    "99174836649827405031695068585/19807040628566084398385987584",
+    "396699346599309620126781983793/79228162514264337593543950336"
+  ],
+  "theta_decimal_interval": [
+    "5.00704969054264476969",
+    "5.00704969054264476970"
+  ],
+  "reference": {
+    "name": "triangular-base Apollonian construction",
+    "degree": 12,
+    "iterations": 1,
+    "theta_interval": [
+      "198349673299654810063390749557/39614081257132168796771975168",
+      "99174836649827405031695374783/19807040628566084398385987584"
+    ],
+    "scope": "named attainable baseline, not a claim of best-known performance at every q"
+  },
+  "comparison_with_reference": "not_separated",
+  "work_used": 998
+}

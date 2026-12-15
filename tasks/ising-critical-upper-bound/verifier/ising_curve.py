@@ -27,13 +27,16 @@ class Interval:
 
 
 class Arithmetic:
-    def __init__(self, bits=192):
+    def __init__(self, bits=192, budget=None):
         if not isinstance(bits, int) or isinstance(bits, bool) or not 64 <= bits <= 4096:
             raise ValueError("bits must be an integer between 64 and 4096")
+        self.budget = budget
         self.bits = bits
         self.scale = 1 << bits
 
     def enclose(self, lo, hi=None):
+        if self.budget is not None:
+            self.budget.tick()
         lo = Fraction(lo)
         hi = lo if hi is None else Fraction(hi)
         den = self.scale
@@ -135,7 +138,7 @@ def _validate_q(q):
         raise ValueError("q exceeds the 16384-bit arithmetic resource limit")
 
 
-def reciprocal_curve_interval(q, iterations=4096, bits=192):
+def reciprocal_curve_interval(q, iterations=4096, bits=192, budget=None):
     """Enclose 1/t*(q).  Returns (Interval, method).
 
     Exact Apollonian recurrence is used at q=6*2**k.  Otherwise the
@@ -144,7 +147,7 @@ def reciprocal_curve_interval(q, iterations=4096, bits=192):
     _validate_q(q)
     if not isinstance(iterations, int) or isinstance(iterations, bool) or not 1 <= iterations <= 1000000:
         raise ValueError("iterations must be an integer from 1 through 1000000")
-    a = Arithmetic(bits)
+    a = Arithmetic(bits, budget=budget)
     one, two = a.enclose(1), a.enclose(2)
     y0 = a.add(two, a.sqrt(a.enclose(3)))
 

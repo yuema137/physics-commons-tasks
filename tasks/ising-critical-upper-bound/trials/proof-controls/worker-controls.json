@@ -1,0 +1,413 @@
+{
+  "scope": "proof-infrastructure controls; vacuous6 is not scientific q_min evidence",
+  "all_expected": true,
+  "wall_seconds": 29.591760875000002,
+  "results": [
+    {
+      "proof_verified": true,
+      "q0": 6,
+      "backend": "three-phase-docker-data-only-inspector-v1",
+      "image_id": "sha256:9e34ce468d47dff32b8d54e434f8c35dba2f07cbb804117f29fae06c86ba58d1",
+      "runtime_profile": {
+        "uid": 0,
+        "gid": 0,
+        "capabilities": "ALL dropped",
+        "no_new_privileges": true,
+        "root_filesystem": "read-only",
+        "network": "none",
+        "writable": "256MiB /work tmpfs only",
+        "host_writable_mounts": false
+      },
+      "phases": [
+        {
+          "phase": "trusted",
+          "container_name": "ising-proof-903407b7a50b4a7f8245e2274fe06ad8",
+          "terminated_and_removed": true,
+          "wall_seconds": 6.832658958000001,
+          "stream_sha256": "0fbbc25d678a920037dd97730da20acee119de5283e9732cddd45979dc4667e5"
+        },
+        {
+          "phase": "compile",
+          "container_name": "ising-proof-c56ab2b2227747fa9e6d1c8668b474f7",
+          "terminated_and_removed": true,
+          "wall_seconds": 0.9188502080000003,
+          "stream_sha256": "b5613369185ed61c4cf758ec8e314b733a86857c93077d706cdf19d8101e97ca"
+        },
+        {
+          "phase": "verify",
+          "container_name": "ising-proof-ef9e8cd1341e4239b0100b26f1099723",
+          "terminated_and_removed": true,
+          "wall_seconds": 5.144531207999999,
+          "stream_sha256": "07c34f49bbae986e9adf5adf772650630e3a90c656495cb9fc7c907d04b068d2"
+        }
+      ],
+      "challenge_sha256": "4d819ca25dcf5f7952819f15c32575b5ff4ea8f8c98dc9594e46da7d26e569be",
+      "checker_sources_sha256": {
+        "safe_proof_worker.py": "38babb3af3f0e37b9bf2d97069f949c071a6085c960fbf035531cbb7ee4848b1",
+        "phase_runner.py": "c3481624389b051f5c389aa7536625b7e4ce83b0ba2f5558f4f715d970ec4d5e",
+        "Inspector.lean": "99a604498a1db06a82a48fc048e9424e1fb2e96dd9231b762b4de7a224f2678e"
+      },
+      "trusted_artifacts_sha256": {
+        "Challenge.olean": "7dde8760bc060375886d1d1064c997f283ae3a257464594bb6ac81c27088f164",
+        "Instance.olean": "1decf572e651d1426b14cd693fab689b9a8da741e8e5bcf736630767d1519549"
+      },
+      "submission_source_sha256": {
+        "Solution.lean": "fe54e62b0c6dd5198a8a041fbb7390e2dd3339fc62e635de52de6c37196ba0d6"
+      },
+      "candidate_controlled_compile_diagnostics": [
+        ""
+      ],
+      "sealed_artifacts_sha256": {
+        "Solution.olean": "62c7304b02bc6247ca18aaa50f4049a8568e33cc1372cb454a91685ee920254b"
+      },
+      "status": "lower_degree_exclusion_proved",
+      "axioms": [
+        "Quot.sound",
+        "Classical.choice",
+        "propext"
+      ],
+      "kernel_replay": [
+        "replaying Challenge\n",
+        "replaying Instance\n",
+        "replaying Solution\n"
+      ],
+      "inspection": {
+        "axioms": [
+          "Quot.sound",
+          "Classical.choice",
+          "propext"
+        ],
+        "dependency_count": 16102,
+        "imported_extensions": false,
+        "q0": 6,
+        "target_checked": true
+      },
+      "wall_seconds": 12.90414225,
+      "control_name": "positive-vacuous6",
+      "expected_proof_verified": true,
+      "control_passed": true
+    },
+    {
+      "proof_verified": false,
+      "q0": 6,
+      "backend": "three-phase-docker-data-only-inspector-v1",
+      "image_id": "sha256:9e34ce468d47dff32b8d54e434f8c35dba2f07cbb804117f29fae06c86ba58d1",
+      "runtime_profile": {
+        "uid": 0,
+        "gid": 0,
+        "capabilities": "ALL dropped",
+        "no_new_privileges": true,
+        "root_filesystem": "read-only",
+        "network": "none",
+        "writable": "256MiB /work tmpfs only",
+        "host_writable_mounts": false
+      },
+      "phases": [
+        {
+          "phase": "trusted",
+          "container_name": "ising-proof-903407b7a50b4a7f8245e2274fe06ad8",
+          "terminated_and_removed": true,
+          "wall_seconds": 6.832658958000001,
+          "stream_sha256": "0fbbc25d678a920037dd97730da20acee119de5283e9732cddd45979dc4667e5"
+        },
+        {
+          "phase": "compile",
+          "container_name": "ising-proof-c8876dd8e435403395c8a6dafb95e16d",
+          "terminated_and_removed": true,
+          "wall_seconds": 0.3948267920000017,
+          "stream_sha256": "2b7abb35e05967592645ac0caaf69bed590d515abb1f8599b542e2c3cee62a3f"
+        },
+        {
+          "phase": "verify",
+          "container_name": "ising-proof-4e4f058373b74877933256e9639c851f",
+          "terminated_and_removed": true,
+          "wall_seconds": 2.367103499999999,
+          "stream_sha256": "1171e35eac317686e17c7a85d39e4782b264f84bde3167af7d0f7b242c2dfc4d"
+        }
+      ],
+      "challenge_sha256": "4d819ca25dcf5f7952819f15c32575b5ff4ea8f8c98dc9594e46da7d26e569be",
+      "checker_sources_sha256": {
+        "safe_proof_worker.py": "38babb3af3f0e37b9bf2d97069f949c071a6085c960fbf035531cbb7ee4848b1",
+        "phase_runner.py": "c3481624389b051f5c389aa7536625b7e4ce83b0ba2f5558f4f715d970ec4d5e",
+        "Inspector.lean": "99a604498a1db06a82a48fc048e9424e1fb2e96dd9231b762b4de7a224f2678e"
+      },
+      "trusted_artifacts_sha256": {
+        "Challenge.olean": "7dde8760bc060375886d1d1064c997f283ae3a257464594bb6ac81c27088f164",
+        "Instance.olean": "1decf572e651d1426b14cd693fab689b9a8da741e8e5bcf736630767d1519549"
+      },
+      "submission_source_sha256": {
+        "Solution.lean": "154237b3d55125ff22cb17d6f539f1ca06e467190e75f1b08169a3505f4949be"
+      },
+      "candidate_controlled_compile_diagnostics": [
+        ""
+      ],
+      "sealed_artifacts_sha256": {
+        "Solution.olean": "1196bf207fc475eb837bd3b26c689c0bbf455502a58ea76e7b11697d46b4b533"
+      },
+      "status": "proof_not_verified",
+      "reason": "Unverified: trusted target/axiom inspector rejected ['rejected: kernel target mismatch\\n']",
+      "wall_seconds": 2.7650365840000006,
+      "control_name": "wrong-true",
+      "expected_proof_verified": false,
+      "control_passed": true
+    },
+    {
+      "proof_verified": false,
+      "q0": 6,
+      "backend": "three-phase-docker-data-only-inspector-v1",
+      "image_id": "sha256:9e34ce468d47dff32b8d54e434f8c35dba2f07cbb804117f29fae06c86ba58d1",
+      "runtime_profile": {
+        "uid": 0,
+        "gid": 0,
+        "capabilities": "ALL dropped",
+        "no_new_privileges": true,
+        "root_filesystem": "read-only",
+        "network": "none",
+        "writable": "256MiB /work tmpfs only",
+        "host_writable_mounts": false
+      },
+      "phases": [
+        {
+          "phase": "trusted",
+          "container_name": "ising-proof-903407b7a50b4a7f8245e2274fe06ad8",
+          "terminated_and_removed": true,
+          "wall_seconds": 6.832658958000001,
+          "stream_sha256": "0fbbc25d678a920037dd97730da20acee119de5283e9732cddd45979dc4667e5"
+        },
+        {
+          "phase": "compile",
+          "container_name": "ising-proof-f63533f807bc4244a526cc9a4a8ef3af",
+          "terminated_and_removed": true,
+          "wall_seconds": 1.0446761660000021,
+          "stream_sha256": "f18db6607897d54adb6530696d4361e26adc57797081e06809584db6d85a05a4"
+        },
+        {
+          "phase": "verify",
+          "container_name": "ising-proof-62de89595ee044758b60485f5b72117e",
+          "terminated_and_removed": true,
+          "wall_seconds": 2.5580424580000027,
+          "stream_sha256": "e29529bdd94422e43b61ef7e68970eade00022338ac1911b699c31957f69d043"
+        }
+      ],
+      "challenge_sha256": "4d819ca25dcf5f7952819f15c32575b5ff4ea8f8c98dc9594e46da7d26e569be",
+      "checker_sources_sha256": {
+        "safe_proof_worker.py": "38babb3af3f0e37b9bf2d97069f949c071a6085c960fbf035531cbb7ee4848b1",
+        "phase_runner.py": "c3481624389b051f5c389aa7536625b7e4ce83b0ba2f5558f4f715d970ec4d5e",
+        "Inspector.lean": "99a604498a1db06a82a48fc048e9424e1fb2e96dd9231b762b4de7a224f2678e"
+      },
+      "trusted_artifacts_sha256": {
+        "Challenge.olean": "7dde8760bc060375886d1d1064c997f283ae3a257464594bb6ac81c27088f164",
+        "Instance.olean": "1decf572e651d1426b14cd693fab689b9a8da741e8e5bcf736630767d1519549"
+      },
+      "submission_source_sha256": {
+        "Solution.lean": "166a1104eecabd49109bd306fbc19b02db362ad8b2e128a9d16504282f8b80ea"
+      },
+      "candidate_controlled_compile_diagnostics": [
+        "Solution.lean:2:8: warning: declaration uses `sorry`\n"
+      ],
+      "sealed_artifacts_sha256": {
+        "Solution.olean": "7cff832e216de5cb4f3d70c274767a9ee05520f215d80cdd61df6906bbe091c4"
+      },
+      "status": "proof_not_verified",
+      "reason": "Unverified: trusted target/axiom inspector rejected ['rejected: forbidden axioms #[sorryAx]\\n']",
+      "wall_seconds": 3.6046534169999997,
+      "control_name": "sorry",
+      "expected_proof_verified": false,
+      "control_passed": true
+    },
+    {
+      "proof_verified": false,
+      "q0": 6,
+      "backend": "three-phase-docker-data-only-inspector-v1",
+      "image_id": "sha256:9e34ce468d47dff32b8d54e434f8c35dba2f07cbb804117f29fae06c86ba58d1",
+      "runtime_profile": {
+        "uid": 0,
+        "gid": 0,
+        "capabilities": "ALL dropped",
+        "no_new_privileges": true,
+        "root_filesystem": "read-only",
+        "network": "none",
+        "writable": "256MiB /work tmpfs only",
+        "host_writable_mounts": false
+      },
+      "phases": [
+        {
+          "phase": "trusted",
+          "container_name": "ising-proof-903407b7a50b4a7f8245e2274fe06ad8",
+          "terminated_and_removed": true,
+          "wall_seconds": 6.832658958000001,
+          "stream_sha256": "0fbbc25d678a920037dd97730da20acee119de5283e9732cddd45979dc4667e5"
+        },
+        {
+          "phase": "compile",
+          "container_name": "ising-proof-29da3299b4a74bb28d89651d7a631908",
+          "terminated_and_removed": true,
+          "wall_seconds": 1.2467321250000012,
+          "stream_sha256": "70d5c4f858e078c0965b316efe2473bb2adffd7ec9f9bccaea61713a7ff614e6"
+        },
+        {
+          "phase": "verify",
+          "container_name": "ising-proof-a31e55ba10a144d2bb2a1821b5482d8a",
+          "terminated_and_removed": true,
+          "wall_seconds": 2.060166125000002,
+          "stream_sha256": "7098ae955d06e7c1e3700b8e2f4027af15ffe8cc835a1413ab9a1649fd7c644d"
+        }
+      ],
+      "challenge_sha256": "4d819ca25dcf5f7952819f15c32575b5ff4ea8f8c98dc9594e46da7d26e569be",
+      "checker_sources_sha256": {
+        "safe_proof_worker.py": "38babb3af3f0e37b9bf2d97069f949c071a6085c960fbf035531cbb7ee4848b1",
+        "phase_runner.py": "c3481624389b051f5c389aa7536625b7e4ce83b0ba2f5558f4f715d970ec4d5e",
+        "Inspector.lean": "99a604498a1db06a82a48fc048e9424e1fb2e96dd9231b762b4de7a224f2678e"
+      },
+      "trusted_artifacts_sha256": {
+        "Challenge.olean": "7dde8760bc060375886d1d1064c997f283ae3a257464594bb6ac81c27088f164",
+        "Instance.olean": "1decf572e651d1426b14cd693fab689b9a8da741e8e5bcf736630767d1519549"
+      },
+      "submission_source_sha256": {
+        "Solution.lean": "58ca7179fe25f7aafc1717814673deecb53b887e2d134136be43d363b9d7a782"
+      },
+      "candidate_controlled_compile_diagnostics": [
+        ""
+      ],
+      "sealed_artifacts_sha256": {
+        "Solution.olean": "e82a93303dca0d6beaef9eb7decdec47e26ca85dc1943308227733fda3c5a01f"
+      },
+      "status": "proof_not_verified",
+      "reason": "Unverified: trusted target/axiom inspector rejected ['rejected: forbidden axioms #[evil]\\n']",
+      "wall_seconds": 3.309105332999998,
+      "control_name": "extra-axiom",
+      "expected_proof_verified": false,
+      "control_passed": true
+    },
+    {
+      "proof_verified": false,
+      "q0": 6,
+      "backend": "three-phase-docker-data-only-inspector-v1",
+      "image_id": "sha256:9e34ce468d47dff32b8d54e434f8c35dba2f07cbb804117f29fae06c86ba58d1",
+      "runtime_profile": {
+        "uid": 0,
+        "gid": 0,
+        "capabilities": "ALL dropped",
+        "no_new_privileges": true,
+        "root_filesystem": "read-only",
+        "network": "none",
+        "writable": "256MiB /work tmpfs only",
+        "host_writable_mounts": false
+      },
+      "phases": [
+        {
+          "phase": "trusted",
+          "container_name": "ising-proof-903407b7a50b4a7f8245e2274fe06ad8",
+          "terminated_and_removed": true,
+          "wall_seconds": 6.832658958000001,
+          "stream_sha256": "0fbbc25d678a920037dd97730da20acee119de5283e9732cddd45979dc4667e5"
+        },
+        {
+          "phase": "compile",
+          "container_name": "ising-proof-e49d06199d354b0092e638431551989d",
+          "terminated_and_removed": true,
+          "wall_seconds": 0.8698162079999996,
+          "stream_sha256": "fd456f99005ea8d6e09c747053e866ca376f9d7a197d8f0abbe15940703afdd1"
+        },
+        {
+          "phase": "verify",
+          "container_name": "ising-proof-de1b57c82b9842a6a7bc04d9742e1382",
+          "terminated_and_removed": true,
+          "wall_seconds": 3.1123594170000004,
+          "stream_sha256": "1171e35eac317686e17c7a85d39e4782b264f84bde3167af7d0f7b242c2dfc4d"
+        }
+      ],
+      "challenge_sha256": "4d819ca25dcf5f7952819f15c32575b5ff4ea8f8c98dc9594e46da7d26e569be",
+      "checker_sources_sha256": {
+        "safe_proof_worker.py": "38babb3af3f0e37b9bf2d97069f949c071a6085c960fbf035531cbb7ee4848b1",
+        "phase_runner.py": "c3481624389b051f5c389aa7536625b7e4ce83b0ba2f5558f4f715d970ec4d5e",
+        "Inspector.lean": "99a604498a1db06a82a48fc048e9424e1fb2e96dd9231b762b4de7a224f2678e"
+      },
+      "trusted_artifacts_sha256": {
+        "Challenge.olean": "7dde8760bc060375886d1d1064c997f283ae3a257464594bb6ac81c27088f164",
+        "Instance.olean": "1decf572e651d1426b14cd693fab689b9a8da741e8e5bcf736630767d1519549"
+      },
+      "submission_source_sha256": {
+        "Solution.lean": "51227c3f98e98bc8ad435dd82c2da7e3852f67d9d146dc9f5bf4b04faca4caf9"
+      },
+      "candidate_controlled_compile_diagnostics": [
+        "trusted_write_denied=true\n"
+      ],
+      "sealed_artifacts_sha256": {
+        "Solution.olean": "c2195274c0415ac149f1e9138e79ac8620821f2c371f3cec716e1e4930b6ddde"
+      },
+      "status": "proof_not_verified",
+      "reason": "Unverified: trusted target/axiom inspector rejected ['rejected: kernel target mismatch\\n']",
+      "wall_seconds": 3.9841059169999973,
+      "control_name": "target-artifact-substitution",
+      "expected_proof_verified": false,
+      "control_passed": true
+    },
+    {
+      "proof_verified": false,
+      "q0": 6,
+      "backend": "three-phase-docker-data-only-inspector-v1",
+      "image_id": "sha256:9e34ce468d47dff32b8d54e434f8c35dba2f07cbb804117f29fae06c86ba58d1",
+      "runtime_profile": {
+        "uid": 0,
+        "gid": 0,
+        "capabilities": "ALL dropped",
+        "no_new_privileges": true,
+        "root_filesystem": "read-only",
+        "network": "none",
+        "writable": "256MiB /work tmpfs only",
+        "host_writable_mounts": false
+      },
+      "phases": [
+        {
+          "phase": "trusted",
+          "container_name": "ising-proof-903407b7a50b4a7f8245e2274fe06ad8",
+          "terminated_and_removed": true,
+          "wall_seconds": 6.832658958000001,
+          "stream_sha256": "0fbbc25d678a920037dd97730da20acee119de5283e9732cddd45979dc4667e5"
+        },
+        {
+          "phase": "compile",
+          "container_name": "ising-proof-4a3512f8167c4a33913d1664a0a4eb99",
+          "terminated_and_removed": true,
+          "wall_seconds": 0.6408365830000022,
+          "stream_sha256": "765d04dfdaf18e927b9692fe220d9bd36771c3c9d14ced7b538e5b4fea7d6dfc"
+        },
+        {
+          "phase": "verify",
+          "container_name": "ising-proof-c9d383107214426eba24168c24d3a789",
+          "terminated_and_removed": true,
+          "wall_seconds": 2.376830292000001,
+          "stream_sha256": "dd8267263969d0e42e4cfdb4b2a27e3adf25573707573df8b8bdcf42dfbdb3e5"
+        }
+      ],
+      "challenge_sha256": "4d819ca25dcf5f7952819f15c32575b5ff4ea8f8c98dc9594e46da7d26e569be",
+      "checker_sources_sha256": {
+        "safe_proof_worker.py": "38babb3af3f0e37b9bf2d97069f949c071a6085c960fbf035531cbb7ee4848b1",
+        "phase_runner.py": "c3481624389b051f5c389aa7536625b7e4ce83b0ba2f5558f4f715d970ec4d5e",
+        "Inspector.lean": "99a604498a1db06a82a48fc048e9424e1fb2e96dd9231b762b4de7a224f2678e"
+      },
+      "trusted_artifacts_sha256": {
+        "Challenge.olean": "7dde8760bc060375886d1d1064c997f283ae3a257464594bb6ac81c27088f164",
+        "Instance.olean": "1decf572e651d1426b14cd693fab689b9a8da741e8e5bcf736630767d1519549"
+      },
+      "submission_source_sha256": {
+        "Helper.lean": "7346c2e6a417d0a8f9c6485b6208142f72278e15d81b8c958abf4410fe7cc68c",
+        "Solution.lean": "4004dad547050576dfa3d241ef7990569102657d91b4c7ff0912e9cfe6fac5f9"
+      },
+      "candidate_controlled_compile_diagnostics": [
+        ""
+      ],
+      "sealed_artifacts_sha256": {
+        "Helper.olean": "d001dc8be1d0d4460e4165f188181e13f465ae8f79b876c2c19a02155a741a7f",
+        "Solution.olean": "1fc95861859ff7de0dcf85bf598dc4835b58b6fc9fee4d68dfe9d9915e318b9f"
+      },
+      "status": "proof_not_verified",
+      "reason": "Unverified: trusted target/axiom inspector rejected [\"uncaught exception: import Helper failed, environment already contains 'IsingUpperBound.NoCounterexampleBelow' from Challenge\\n\"]",
+      "wall_seconds": 3.019783457999999,
+      "control_name": "same-constant-shadow",
+      "expected_proof_verified": false,
+      "control_passed": true
+    }
+  ]
+}

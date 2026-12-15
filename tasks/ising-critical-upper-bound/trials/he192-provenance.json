@@ -1,0 +1,18 @@
+{
+  "source": "He, v1.0, DOI 10.5281/zenodo.24699098, \u00a72.1 m=30",
+  "scope": "reproduction of published counterexample; no minimality result",
+  "vertex_orbits": 93,
+  "edge_orbits": 279,
+  "actual_max_degree": 192,
+  "theta_decimal_interval": [
+    "13.52552299641551552729",
+    "13.52552299641551552730"
+  ],
+  "minimum_degree_verified": false,
+  "network_sha256": "b60300c87223dcbff0060fd2867365eb270547cdd81c1351ec09701807a3a974",
+  "generator_sha256": "3771f889dc072b20d5b5b6bb727aa89d5ba2933634c85ea843996f54262ce349",
+  "reused_ising_sha256": "888e4f890f7211ac3f6a5b74d17492d62e353c5656df58d0a907cab3b58a471a",
+  "curve_sha256": "eb0d48d04ec949eedd780f593f9b00d2bf465b16dd808708754a63d00b484dfd",
+  "witness_checker_sha256": "31fbb86cb65f428227f2c4744d1412ddef0b7e57279ad147fe4f4db110d932b7",
+  "actual_final_cli_replay": "final-witness-cli-replays.json"
+}

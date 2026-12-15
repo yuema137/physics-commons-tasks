@@ -117,4 +117,16 @@ def UniversalUpperBound : Prop :=
   ∀ (q n m : ℕ) (G : Network n m),
     6 ≤ q → Admissible G q → 0 ≤ criticalPolynomial G (candidateWeight q)
 
+/- Exact physical maximum degree; quotient loops contribute both darts. -/
+def ExactMaxDegree {n m} (G : Network n m) (q : ℕ) : Prop :=
+  (∀ v : Fin n, (Finset.univ.filter (fun d : Dart m => origin G d = v)).card ≤ q) ∧
+  (∃ v : Fin n, (Finset.univ.filter (fun d : Dart m => origin G d = v)).card = q)
+
+/- Excludes every graph of each smaller actual maximum degree, without a
+   cell-size restriction or an assumed monotonicity of the candidate curve. -/
+def NoCounterexampleBelow (q₀ : ℕ) : Prop :=
+  ∀ (q n m : ℕ) (G : Network n m),
+    6 ≤ q → q < q₀ → Admissible G q → ExactMaxDegree G q →
+      0 ≤ criticalPolynomial G (candidateWeight q)
+
 end IsingUpperBound

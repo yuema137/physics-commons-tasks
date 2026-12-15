@@ -1,215 +1,70 @@
-# Is there a universal temperature limit for planar Ising networks?
+# What is the smallest neighbour budget that can beat the old Ising temperature curve?
 
-**Proposal status:** an author solution was found during preparation and is
-planned as a separate submission. The question and checker below are independent
-of that answer. The proposer does not claim this is still unanswered locally.
+An Ising spin points up or down. Connected spins prefer to align, while heat disrupts their collective order. Every bond in this problem has the same ferromagnetic strength. Can rearranging the connections beat an old proposed temperature limit with fewer neighbours per spin?
 
-Imagine a two-dimensional network of spins, each pointing either up or down.
-Two connected spins prefer to point the same way. Heat disrupts their alignment.
-The critical temperature is the temperature at which spontaneous magnetic order
-disappears in the infinite network.
+Joseph, Walsh and Boettcher proposed an Apollonian upper curve for the critical temperature of planar periodic Ising networks. He (30 November 2026) has already refuted the universal claim with a network of maximum degree 192. The question here is the **smallest maximum degree at which the curve can be exceeded**. Reproducing the existing 192-degree counterexample does not establish that 192 is the minimum.
 
-Can a limit on the number of neighbours impose a sharp limit on this temperature,
-even when we can redesign the whole network?
+## Model and design space
 
-Consider the zero-field, uniform ferromagnetic Ising model
+Use the zero-field uniform ferromagnetic Ising model
 
-\[
-H=-J\sum_{\{i,j\}\in E}s_i s_j,\qquad s_i\in\{-1,+1\},\quad J>0.
-\]
+    H = -J sum_{edges {i,j}} s_i s_j,    J > 0,    s_i in {-1,+1}.
 
-Every bond has the same strength J. Distances in a drawing do not change this
-strength. The network is an infinite connected simple graph embedded in the
-ordinary Euclidean plane, periodic in two independent directions, with finitely
-many vertices and edges per periodic cell. Edges do not cross except at shared
-vertices. The complementary faces are bounded open topological disks. A bridge
-may border the same face twice. A bend in a drawn edge is not an extra spin.
-There are no physical self-loops or repeated bonds. A vertex in one cell may
-connect to its copy in a different cell.
+The infinite graph is simple, connected, embedded in the ordinary Euclidean plane, and periodic under two independent translations, with finitely many vertices and edges per cell. Edges meet only at their common vertices. Faces are bounded topological disks; a dangling bond may border the same face twice. Physical loops and duplicate physical bonds are forbidden. A bond to a translated copy of a vertex is not a physical loop. Bends do not create spins. Bond strength does not depend on drawn length.
 
-For an integer q>=6, each physical spin has at most q different neighbours.
-There is no fixed cell-size bound in the mathematical problem. Define the
-normalised critical temperature theta_c=k_B*T_c/J, where T_c is the infinite
-system's zero-field spontaneous-magnetisation transition.
+Cell size, node types, geometry and topology are free within this class. The graph need not be regular or a triangulation. Let Delta(G) be its actual largest number of distinct physical neighbours. Let theta(G)=kB Tc(G)/J, where Tc is the infinite-volume spontaneous-magnetization transition with plus boundary conditions.
 
-Joseph, Walsh and Boettcher (2026) proposed an explicit upper curve theta*(q).
-**Prove that theta_c(G)<=theta*(q) for every allowed network G and every integer
-q>=6, or refute the claim with one allowed network whose temperature is strictly
-higher.** The claim is a conjecture, not a theorem supplied to the solver.
+Let theta*(q) be the exact Apollonian extension defined in the source paper and in `docs/curve-definition.md` / `proof/Challenge.lean`. Rounded table values do not define the curve.
 
-## The exact proposed curve
+## Completion target
 
-All logarithms below are natural logarithms. Set
+Determine
 
-\[
-t_0=2-\sqrt3,\quad
- g(t)=\frac{2t}{1+t+\sqrt{1+6t-7t^2}},\quad
- h(t)=\frac{t(1+t)}{1-t+2t^2},\quad A=\frac2{\ln2}.
-\]
+    q_min = min { Delta(G) : Delta(G) >= 6 and theta(G) > theta*(Delta(G)) }.
 
-An exponent in square brackets denotes repeated composition. Define
+The degree-six theorem excludes 6; He's counterexample gives the current published range
 
-\[
-\kappa_\triangle=\lim_{n\to\infty}
-  \left(\frac1{g^{[n]}(t_0)}-2n+2\ln n\right),
-\quad K_\triangle=A\ln6-2\ln(\ln2)-\kappa_\triangle,
-\]
+    7 <= q_min <= 192.
 
-\[
-t^*(q)=\lim_{n\to\infty}h^{[n]}
- \left(\frac1{A\ln(2^nq)-2\ln\ln(2^nq)-K_\triangle}\right),
-\qquad \theta^*(q)=\frac1{\operatorname{artanh}(t^*(q))}.
-\]
+A complete answer supplies an integer q0, a network of **actual** maximum degree q0 exceeding theta*(q0), and a proof that every allowed network of each actual maximum degree 6 through q0-1 stays below its corresponding curve. There is no cell-size cutoff in that proof.
 
-These are the paper's exact limits, with the exact triangular constant. The
-limits exist in the parameter range above. The n=0 term in the kappa sequence
-can be assigned any finite value without changing the limit; the frozen Lean
-formula uses Lean's convention log(0)=0. A rounded constant such as K=1.024
-or a table of three-decimal temperatures does not define the conjecture.
+A smaller counterexample is useful progress: it lowers the upper bound on q_min. It does not determine q_min without the exclusion proof. Failure to find examples in a finite search is not a proof of their absence. A lower-degree exclusion proof alone can establish a lower bound on q_min; without a matching counterexample it also does not determine the minimum.
 
-For q=6*2^r the curve passes through the known triangular-base Apollonian
-construction: t*(q)=g^[r](t_0). At q=12 this gives
+## Submission and verification
 
-\[
-\theta^*(12)=1/\operatorname{artanh}(g(2-\sqrt3))
- \approx 5.00704969054264477.
-\]
+Submit `claim.json`, `network.json`, and `Solution.lean`.
 
-A known network attains this value. At other q, a named construction may fall
-below the candidate upper curve. Improving such a construction need not refute
-the universal claim. The separate [construction task](../ising-network-construction/task.md)
-asks for those designs; neither task requires completing the other.
+```json
+{"schema":1,"q0":7}
+```
 
-## Why the question can be checked from a finite description
+`network.json` uses the existing rational periodic-polyline format. Its `q_budget` must equal q0, and the checker independently requires `actual_max_degree == q0`. It verifies the periodic drawing, physical simplicity, infinite-cover connectivity, disk faces and degree. It derives the critical polynomial from the graph and rigorously compares its unique critical root with the exact curve weight.
 
-Periodicity lets us describe the infinite graph by one finite cell and the
-integer translations of its bonds. Identify the cell boundaries to obtain a
-graph on a torus. For an edge subset B having even degree at every vertex,
-let w(B) be the sum of its edge translations, reduced modulo two in each
-direction. Edge orientation does not matter modulo two. Define
-
-\[
-P_G(x)=\sum_{B\text{ even},\,w(B)=0}x^{|B|}
-       -\sum_{B\text{ even},\,w(B)\ne0}x^{|B|}.
-\]
-
-The theorem of Cimasoni and Duminil-Copin (2013), Theorem 1.1, gives a unique
-root x_c in (0,1), with P positive below the root and negative above it, and
-
-\[
-\theta_c=1/\operatorname{artanh}(x_c).
-\]
-
-Consequently the requested upper bound is exactly P_G(t*(q))>=0. The frozen
-Lean statement uses this finite polynomial form. It does not assume the desired
-inequality. The established connection to the infinite Ising model, and the
-finite encoding of a planar periodic graph, are explained in docs/model.md.
-
-## Submit a proof
-
-Put `Solution.lean` in a submission directory. Import `Challenge` and provide
+The proof imports the frozen definitions and an evaluator-generated instance:
 
 ```lean
 import Challenge
+import Instance
 
-theorem submittedProof : IsingUpperBound.UniversalUpperBound := by
-  -- Your proof here.
+theorem submittedProof :
+    IsingUpperBound.NoCounterexampleBelow claimedDegree := by
+  -- Exclude every allowed smaller actual maximum degree.
 ```
 
-The frozen definition quantifies over all finite vertex counts, edge counts,
-allowed periodic graphs and integers q>=6. The graph definition includes physical
-simplicity, connectivity of the *infinite* periodic cover, an orientable cellular
-torus embedding, and the maximum-degree condition. It allows quotient loops and
-multiple quotient edges that represent distinct physical bonds.
+`claimedDegree` is generated from the same `claim.json`. `NoCounterexampleBelow` quantifies over every q with 6<=q<q0 and every allowed network with actual maximum degree exactly q. It requires nonnegativity of that network's critical polynomial at the candidate weight. The published critical-point theorem identifies this with theta(G)<=theta*(q).
 
-Run in the pinned Lean environment:
+Run `python3 verifier/check.py SUBMISSION_DIRECTORY`. A proof-only submission can use `python3 verifier/check_proof.py SUBMISSION_DIRECTORY` to record a lower bound without claiming a verified minimum. The result distinguishes a verified counterexample/upper bound from a verified minimum. It reports `minimum_degree_verified: true` only when the exact graph witness and the universal lower-degree proof are both accepted for the same q0, graph class and curve. Missing proof, overlap of numerical intervals, exhausted resources, invalid graphs or incorrect theorem types never produce that conclusion.
 
-```sh
-python3 verifier/check_proof.py /path/to/submission
-```
+Proof checking uses a pinned Lean/Mathlib environment, standard foundations only, trusted frozen definitions, and independent kernel replay. The proof worker uses separate trusted compilation, untrusted compilation and sealed inspection/replay containers. Trusted definitions and pinned libraries are read-only; the final inspector checks the exact theorem type and axiom dependencies without loading user extensions. Its source identities and control receipts are recorded with the candidate. The numerical witness checker and the formal statement reuse the previous task. The full topology-to-Ising and critical-polynomial analysis remains source-backed mathematical infrastructure, not an asserted complete Lean formalization of statistical mechanics.
 
-The checker compiles the submission, requires the exact theorem type, audits its
-axioms, and replays its compiled proof terms with `leanchecker`. Only the standard
-foundations `propext`, `Classical.choice` and `Quot.sound` are permitted. Local
-helper `.lean` modules and imports from the pinned library are allowed. Submit
-helper source files, not precompiled modules. The checker compiles them in a fresh
-directory and replays all their proof terms. A proof for only one q or only one
-family can be useful research, but it does not answer the universal task.
+## Relation to problem #901
 
-## Submit a counterexample
-
-Put `network.json` in a submission directory. It uses the same rational periodic
-polyline format as the construction task. For example:
-
-```json
-{
-  "schema": 1,
-  "q_budget": 12,
-  "vertices": [["0", "0"]],
-  "edges": [
-    {"u": 0, "v": 0, "shift": [1, 0]},
-    {"u": 0, "v": 0, "shift": [0, 1]}
-  ],
-  "precision_bits": 80,
-  "curve_iterations": 4096
-}
-```
-
-This example is the square lattice, which is below the upper curve. Each edge
-joins vertex u to vertex v in the cell translated by `shift`. An optional `bends`
-array describes intervening rational points in the coordinates of u's cell.
-All vertex coordinates lie in [0,1)^2. Normalising the two periodic translations
-to the coordinate axes loses no graph topologies; an invertible affine map
-preserves crossings and connectivity. All bonds still have strength J.
-
-Run:
-
-```sh
-python3 verifier/check.py /path/to/submission
-```
-
-The checker first verifies the actual periodic geometry, physical neighbours,
-infinite connectivity and disk faces. It then generates P_G itself and encloses
-x_c using exact rational arithmetic. It independently encloses t*(q), including
-a proved bound on the infinite-iteration remainder. It accepts only if the entire
-x_c interval lies strictly below the entire t*(q) interval. Touching or overlapping
-intervals produce `inconclusive`. A graph certified below the proposed curve gives
-`not_a_counterexample`.
-
-`precision_bits` ranges from 32 to 1024. `curve_iterations` ranges from 1 to
-200000. The input file is at most 16 MiB; rational tokens at most 2500 characters;
-integer arithmetic and graph calculations have the limits recorded in task.json.
-The default graph budget is five million work units, a million active frontier
-states, and 120 seconds. `--work-limit` and `--seconds` can raise the total
-work and elapsed-time budgets.
-These bound a computation, not the number of spins per mathematical unit cell.
-Insufficient resources or precision return `inconclusive`, rather than claiming
-that a graph disproves or satisfies the universal theorem. Current exact
-frontier parity dynamic programming is most practical when the active boundary
-has moderate size. Generic degree-one/two elimination improves many large cells.
-
-## Reproduce the checks
-
-```sh
-python3 trials/run_trials.py
-python3 trials/run_trials.py --with-proofs
-```
-
-The trials include square networks below the curve, an invalid physical loop,
-a genuine Lean proof that the square encoding satisfies the graph conditions,
-the exact square critical polynomial from the numerical checker, and rejected
-incomplete or wrong-target proofs.
-The public trial suite uses established controls. The separately prepared
-author solution has its own input and complete verification record.
+#901 asks for a network that improves a known attainable temperature at one of several small degree budgets. This task asks for the first degree at which the old upper curve fails, together with proof that all smaller degrees cannot fail. Improving a known construction need not cross the upper curve.
 
 ## Sources
 
-- D. N. Joseph, C. M. Walsh and I. Boettcher, *Families of planar lattices with
-  arbitrarily high Tc for the ferromagnetic Ising model*, Phys. Rev. E **114**,
-  024133 (2026), https://doi.org/10.1103/y4zd-dffy;
-  author manuscript https://arxiv.org/html/2605.10017v2, especially Sections II,
-  VII–IX and Appendix F. The general optimality curve is conjectured.
-- D. Cimasoni and H. Duminil-Copin, *The critical temperature for the Ising model
-  on planar doubly periodic graphs*, Electron. J. Probab. **18**, no.44 (2013),
-  https://doi.org/10.1214/EJP.v18-2352; author PDF
-  https://www.unige.ch/~cimasoni/temp.pdf, Theorem 1.1.
+- Joseph and Boettcher, *Exact critical-temperature bounds for two-dimensional Ising models* (2026), https://arxiv.org/abs/2601.02502 . The degree-six case is sharp.
+- Joseph, Walsh and Boettcher, *Families of planar lattices with arbitrarily high Tc for the ferromagnetic Ising model* (2026), https://arxiv.org/html/2605.10017v2 . Defines theta*(q).
+- Zixuan He, *Periodic planar triangulations beyond an Apollonian Ising bound*, v1.0, 30 November 2026, https://doi.org/10.5281/zenodo.24699098 . Theorem 1 gives degree 192; section 2.3 explicitly leaves the smallest counterexample degree undetermined.
+- Cimasoni and Duminil-Copin, *The critical temperature for the Ising model on planar doubly periodic graphs* (2013), https://doi.org/10.1214/EJP.v18-2352 . Relates the finite critical polynomial to the infinite-volume transition.
+

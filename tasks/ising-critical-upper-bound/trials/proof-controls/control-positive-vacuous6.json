@@ -1,0 +1,84 @@
+{
+  "proof_verified": true,
+  "q0": 6,
+  "backend": "three-phase-docker-data-only-inspector-v1",
+  "image_id": "sha256:9e34ce468d47dff32b8d54e434f8c35dba2f07cbb804117f29fae06c86ba58d1",
+  "runtime_profile": {
+    "uid": 0,
+    "gid": 0,
+    "capabilities": "ALL dropped",
+    "no_new_privileges": true,
+    "root_filesystem": "read-only",
+    "network": "none",
+    "writable": "256MiB /work tmpfs only",
+    "host_writable_mounts": false
+  },
+  "phases": [
+    {
+      "phase": "trusted",
+      "container_name": "ising-proof-903407b7a50b4a7f8245e2274fe06ad8",
+      "terminated_and_removed": true,
+      "wall_seconds": 6.832658958000001,
+      "stream_sha256": "0fbbc25d678a920037dd97730da20acee119de5283e9732cddd45979dc4667e5"
+    },
+    {
+      "phase": "compile",
+      "container_name": "ising-proof-c56ab2b2227747fa9e6d1c8668b474f7",
+      "terminated_and_removed": true,
+      "wall_seconds": 0.9188502080000003,
+      "stream_sha256": "b5613369185ed61c4cf758ec8e314b733a86857c93077d706cdf19d8101e97ca"
+    },
+    {
+      "phase": "verify",
+      "container_name": "ising-proof-ef9e8cd1341e4239b0100b26f1099723",
+      "terminated_and_removed": true,
+      "wall_seconds": 5.144531207999999,
+      "stream_sha256": "07c34f49bbae986e9adf5adf772650630e3a90c656495cb9fc7c907d04b068d2"
+    }
+  ],
+  "challenge_sha256": "4d819ca25dcf5f7952819f15c32575b5ff4ea8f8c98dc9594e46da7d26e569be",
+  "checker_sources_sha256": {
+    "safe_proof_worker.py": "38babb3af3f0e37b9bf2d97069f949c071a6085c960fbf035531cbb7ee4848b1",
+    "phase_runner.py": "c3481624389b051f5c389aa7536625b7e4ce83b0ba2f5558f4f715d970ec4d5e",
+    "Inspector.lean": "99a604498a1db06a82a48fc048e9424e1fb2e96dd9231b762b4de7a224f2678e"
+  },
+  "trusted_artifacts_sha256": {
+    "Challenge.olean": "7dde8760bc060375886d1d1064c997f283ae3a257464594bb6ac81c27088f164",
+    "Instance.olean": "1decf572e651d1426b14cd693fab689b9a8da741e8e5bcf736630767d1519549"
+  },
+  "submission_source_sha256": {
+    "Solution.lean": "fe54e62b0c6dd5198a8a041fbb7390e2dd3339fc62e635de52de6c37196ba0d6"
+  },
+  "candidate_controlled_compile_diagnostics": [
+    ""
+  ],
+  "sealed_artifacts_sha256": {
+    "Solution.olean": "62c7304b02bc6247ca18aaa50f4049a8568e33cc1372cb454a91685ee920254b"
+  },
+  "status": "lower_degree_exclusion_proved",
+  "axioms": [
+    "Quot.sound",
+    "Classical.choice",
+    "propext"
+  ],
+  "kernel_replay": [
+    "replaying Challenge\n",
+    "replaying Instance\n",
+    "replaying Solution\n"
+  ],
+  "inspection": {
+    "axioms": [
+      "Quot.sound",
+      "Classical.choice",
+      "propext"
+    ],
+    "dependency_count": 16102,
+    "imported_extensions": false,
+    "q0": 6,
+    "target_checked": true
+  },
+  "wall_seconds": 12.90414225,
+  "control_name": "positive-vacuous6",
+  "expected_proof_verified": true,
+  "control_passed": true
+}

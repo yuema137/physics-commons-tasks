@@ -1,24 +1,31 @@
 {
-  "id": "ising-critical-upper-bound",
-  "title": "Is there a universal temperature limit for planar Ising networks?",
+  "id": "ising-first-counterexample-degree",
+  "title": "Smallest neighbour count beating the Apollonian Ising curve",
   "status": "submitted-for-review",
-  "field": "statistical mechanics",
-  "answer_types": [
-    "lean_proof",
-    "certified_counterexample"
-  ],
   "statement": "task.md",
-  "counterexample_checker": "python3 verifier/check.py SUBMISSION_DIRECTORY",
-  "proof_checker": "python3 verifier/check_proof.py SUBMISSION_DIRECTORY",
-  "performance_levels": null,
-  "python": "3.12.8",
-  "lean": "4.34.0-rc1",
-  "mathlib_commit": "de5ce8a9a66a4aa68a9bdbb35b63a06d34d9ca11",
+  "statement_zh": "task.zh.md",
+  "answer_types": [
+    "exact_network_and_lean_minimality_proof"
+  ],
+  "completion_target": "Determine q_min, not merely exhibit a counterexample",
+  "known_published_range": {
+    "lower": 7,
+    "upper": 192
+  },
+  "claim_schema": {
+    "schema": 1,
+    "q0": "integer in [7,192] equal to actual maximum degree"
+  },
+  "witness_checker": "python3 verifier/check_witness.py SUBMISSION_DIRECTORY",
+  "paired_checker": "python3 verifier/check.py SUBMISSION_DIRECTORY",
+  "proof_target": "IsingUpperBound.NoCounterexampleBelow claimedDegree",
+  "partial_result": "counterexample_upper_bound_verified; minimum_degree_verified:false",
+  "acceptance_field": "minimum_degree_verified",
+  "proof_backend_status": "implemented; independent mathematical and security reviews completed; evaluator must provision the pinned runtime",
   "resources": {
-    "file_bytes": 16777216,
-    "rational_token_characters": 2500,
-    "rational_component_bits": 8192,
-    "arithmetic_work_units": 5000000,
+    "network_bytes": 16777216,
+    "claim_bytes": 4096,
+    "work_units": 5000000,
     "seconds": 120,
     "precision_bits": [
       32,
@@ -28,24 +35,35 @@
       1,
       200000
     ],
-    "unit_cell_vertex_cap": null,
-    "resource_exhaustion": "status=inconclusive, valid=null",
-    "frontier_state_cap": 1000000,
-    "budgets_configurable": true
+    "cell_size_mathematical_cap": null,
+    "proof": {
+      "source_entries": 256,
+      "lean_sources": 32,
+      "source_bytes_total": 4194304,
+      "source_file_bytes": 1048576,
+      "container_memory": "5 GiB",
+      "container_work_tmpfs": "256 MiB",
+      "exported_artifact_bytes": 33554432,
+      "network": "disabled",
+      "cpus": 1,
+      "pids_limit": 64
+    }
   },
-  "contributor": {
-    "name": "Yue Ma",
-    "affiliation": "Halıcıoğlu Data Science Institute, University of California San Diego"
-  },
-  "trials": "trials/results.json",
+  "lean": "4.34.0-rc1",
+  "mathlib_commit": "de5ce8a9a66a4aa68a9bdbb35b63a06d34d9ca11",
+  "trusted_foundations": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
   "sources": [
-    "https://doi.org/10.1103/y4zd-dffy",
+    "https://doi.org/10.5281/zenodo.24699098",
+    "https://arxiv.org/abs/2601.02502",
     "https://arxiv.org/html/2605.10017v2",
     "https://doi.org/10.1214/EJP.v18-2352"
   ],
-  "open_problem": false,
-  "companion_task": "ising-network-construction",
-  "scientific_status": "author_solution_available_for_separate_review",
-  "author_solution_available": true,
-  "proposal_url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/902"
+  "online_issue": "https://github.com/OpenRSI-Foundation/physics-commons/issues/902",
+  "proof_checker": "python3 verifier/check_proof.py SUBMISSION_DIRECTORY",
+  "acceptance_exit_code": 0,
+  "partial_result_exit_code": 1
 }
