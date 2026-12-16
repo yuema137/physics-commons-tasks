@@ -1,0 +1,1376 @@
+{
+ "generated": "2026-12-16T18:26:59+00:00",
+ "python": "3.9.6",
+ "results": [
+  {
+   "case": "two-bar",
+   "why": "Published 3-joint form: both pins joined directly to the load.",
+   "command": "python3 verifier/check.py trials/submissions/two-bar",
+   "expected": {
+    "status": "valid",
+    "joints": 3,
+    "volume": "52"
+   },
+   "returncode": 0,
+   "verdict": {
+    "bars": 2,
+    "comparisons": [
+     {
+      "binding_rule": "V < published threshold",
+      "binding_threshold": "published",
+      "binding_threshold_volume_decimal": "51.981862500000",
+      "improves_internal_pilot": null,
+      "improves_published": false,
+      "improves_threshold": false,
+      "internal_pilot_relative_margin": null,
+      "internal_pilot_required_volume_decimal": null,
+      "internal_pilot_volume_decimal": null,
+      "joint_limit": 3,
+      "published_percent_above_VT": "319/10",
+      "published_threshold_volume_decimal": "51.981862500000",
+      "scored": false
+     },
+     {
+      "binding_rule": "V < published threshold",
+      "binding_threshold": "published",
+      "binding_threshold_volume_decimal": "46.028687500000",
+      "improves_internal_pilot": null,
+      "improves_published": false,
+      "improves_threshold": false,
+      "internal_pilot_relative_margin": null,
+      "internal_pilot_required_volume_decimal": null,
+      "internal_pilot_volume_decimal": null,
+      "joint_limit": 4,
+      "published_percent_above_VT": "84/5",
+      "published_threshold_volume_decimal": "46.028687500000",
+      "scored": true
+     },
+     {
+      "binding_rule": "V < published threshold",
+      "binding_threshold": "published",
+      "binding_threshold_volume_decimal": "43.544912500000",
+      "improves_internal_pilot": null,
+      "improves_published": false,
+      "improves_threshold": false,
+      "internal_pilot_relative_margin": null,
+      "internal_pilot_required_volume_decimal": null,
+      "internal_pilot_volume_decimal": null,
+      "joint_limit": 5,
+      "published_percent_above_VT": "21/2",
+      "published_threshold_volume_decimal": "43.544912500000",
+      "scored": true
+     },
+     {
+      "binding_rule": "V < published threshold",
+      "binding_threshold": "published",
+      "binding_threshold_volume_decimal": "41.100562500000",
+      "improves_internal_pilot": null,
+      "improves_published": false,
+      "improves_threshold": false,
+      "internal_pilot_relative_margin": null,
+      "internal_pilot_required_volume_decimal": null,
+      "internal_pilot_volume_decimal": null,
+      "joint_limit": 6,
+      "published_percent_above_VT": "43/10",
+      "published_threshold_volume_decimal": "41.100562500000",
+      "scored": true
+     },
+     {
+      "binding_rule": "V < published threshold",
+      "binding_threshold": "published",
+      "binding_threshold_volume_decimal": "40.942862500000",
+      "improves_internal_pilot": null,
+      "improves_published": false,
+      "improves_threshold": false,
+      "internal_pilot_relative_margin": null,
+      "internal_pilot_required_volume_decimal": null,
+      "internal_pilot_volume_decimal": null,
+      "joint_limit": 7,
+      "published_percent_above_VT": "39/10",
+      "published_threshold_volume_decimal": "40.942862500000",
+      "scored": true
+     },
+     {
+      "binding_rule": "V < published threshold",
+      "binding_threshold": "published",
+      "binding_threshold_volume_decimal": "40.548612500000",
+      "improves_internal_pilot": null,
+      "improves_published": false,
+      "improves_threshold": false,
+      "internal_pilot_relative_margin": null,
+      "internal_pilot_required_volume_decimal": null,
+      "internal_pilot_volume_decimal": null,
+      "joint_limit": 8,
+      "published_percent_above_VT": "29/10",
+      "published_threshold_volume_decimal": "40.548612500000",
+      "scored": true
+     },
+     {
+      "binding_rule": "V <= V_internal_pilot * (1 - margin)",
+      "binding_threshold": "internal_pilot",
+      "binding_threshold_volume_decimal": "40.488214085362",
+      "improves_internal_pilot": false,
+      "improves_published": false,
+      "improves_threshold": false,
+      "internal_pilot_relative_margin": "1/1000000",
+      "internal_pilot_required_volume_decimal": "40.488214085362",
+      "internal_pilot_volume_decimal": "40.488254573617",
+      "joint_limit": 9,
+      "published_percent_above_VT": "14/5",
+      "published_threshold_volume_decimal": "40.509187500000",
+      "scored": true
+     },
+     {
+      "binding_rule": "V <= V_internal_pilot * (1 - margin)",
+      "binding_threshold": "internal_pilot",
+      "binding_threshold_volume_decimal": "40.375688528985",
+      "improves_internal_pilot": false,
+      "improves_published": false,
+      "improves_threshold": false,
+      "internal_pilot_relative_margin": "1/1000000",
+      "internal_pilot_required_volume_decimal": "40.375688528985",
+      "internal_pilot_volume_decimal": "40.375728904714",
+      "joint_limit": 10,
+      "published_percent_above_VT": "13/5",
+      "published_threshold_volume_decimal": "40.430337500000",
+      "scored": true
+     },
+     {
+      "binding_rule": "V < published threshold",
+      "binding_threshold": "published",
+      "binding_threshold_volume_decimal": "40.036087500000",
+      "improves_internal_pilot": null,
+      "improves_published": false,
+      "improves_threshold": false,
+      "internal_pilot_relative_margin": null,
+      "internal_pilot_required_volume_decimal": null,
+      "internal_pilot_volume_decimal": null,
+      "joint_limit": 11,
+      "published_percent_above_VT": "8/5",
+      "published_threshold_volume_decimal": "40.036087500000",
+      "scored": true
+     }
+    ],
+    "crossing_bar_pairs": 0,
+    "crossing_joints": 0,
+    "improves_any_reference": false,
+    "joints": 3,
+    "nodes": 3,
+    "percent_above_VT_39_43_interval": [
+     "31.862558",
+     "31.896006"
+    ],
+    "segment_tests": 7,
+    "status": "valid",
+    "support_reactions": [
+     [
+      "5",
+      "1"
+     ],
+     [
+      "-5",
+      "1"
+     ]
+    ],
+    "valid": true,
+    "volume": "52",
+    "volume_interval": [
+     "52.000000000000",
+     "52.000000000000"
+    ]
+   },
+   "matched_expectation": true,
+   "seconds": 0.039
+  },
+  {
+   "case": "grid-four-joint",
+   "why": "Hand-made 4-joint truss with a top node at (5/2,7/2).",
+   "command": "python3 verifier/check.py trials/submissions/grid-four-joint",
+   "expected": {
+    "status": "valid",
+    "joints": 4
+   },
+   "returncode": 0,
+   "verdict": {
+    "bars": 4,
+    "comparisons": [
+     {
+      "binding_rule": "V < published threshold",
+      "binding_threshold": "published",
+      "binding_threshold_volume_decimal": "46.028687500000",
+      "improves_internal_pilot": null,
+      "improves_published": false,
+      "improves_threshold": false,
+      "internal_pilot_relative_margin": null,
+      "internal_pilot_required_volume_decimal": null,
+      "internal_pilot_volume_decimal": null,
+      "joint_limit": 4,
+      "published_percent_above_VT": "84/5",
+      "published_threshold_volume_decimal": "46.028687500000",
+      "scored": true
+     },
+     {
+      "binding_rule": "V < published threshold",
+      "binding_threshold": "published",
+      "binding_threshold_volume_decimal": "43.544912500000",
+      "improves_internal_pilot": null,
+      "improves_published": false,
+      "improves_threshold": false,
+      "internal_pilot_relative_margin": null,
+      "internal_pilot_required_volume_decimal": null,
+      "internal_pilot_volume_decimal": null,
+      "joint_limit": 5,
+      "published_percent_above_VT": "21/2",
+      "published_threshold_volume_decimal": "43.544912500000",
+      "scored": true
+     },
+     {
+      "binding_rule": "V < published threshold",
+      "binding_threshold": "published",
+      "binding_threshold_volume_decimal": "41.100562500000",
+      "improves_internal_pilot": null,
+      "improves_published": false,
+      "improves_threshold": false,
+      "internal_pilot_relative_margin": null,
+      "internal_pilot_required_volume_decimal": null,
+      "internal_pilot_volume_decimal": null,
+      "joint_limit": 6,
+      "published_percent_above_VT": "43/10",
+      "published_threshold_volume_decimal": "41.100562500000",
+      "scored": true
+     },
+     {
+      "binding_rule": "V < published threshold",
+      "binding_threshold": "published",
+      "binding_threshold_volume_decimal": "40.942862500000",
+      "improves_internal_pilot": null,
+      "improves_published": false,
+      "improves_threshold": false,
+      "internal_pilot_relative_margin": null,
+      "internal_pilot_required_volume_decimal": null,
+      "internal_pilot_volume_decimal": null,
+      "joint_limit": 7,
+      "published_percent_above_VT": "39/10",
+      "published_threshold_volume_decimal": "40.942862500000",
+      "scored": true
+     },
+     {
+      "binding_rule": "V < published threshold",
+      "binding_threshold": "published",
+      "binding_threshold_volume_decimal": "40.548612500000",
+      "improves_internal_pilot": null,
+      "improves_published": false,
+      "improves_threshold": false,
+      "internal_pilot_relative_margin": null,
+      "internal_pilot_required_volume_decimal": null,
+      "internal_pilot_volume_decimal": null,
+      "joint_limit": 8,
+      "published_percent_above_VT": "29/10",
+      "published_threshold_volume_decimal": "40.548612500000",
+      "scored": true
+     },
+     {
+      "binding_rule": "V <= V_internal_pilot * (1 - margin)",
+      "binding_threshold": "internal_pilot",
+      "binding_threshold_volume_decimal": "40.488214085362",
+      "improves_internal_pilot": false,
+      "improves_published": false,
+      "improves_threshold": false,
+      "internal_pilot_relative_margin": "1/1000000",
+      "internal_pilot_required_volume_decimal": "40.488214085362",
+      "internal_pilot_volume_decimal": "40.488254573617",
+      "joint_limit": 9,
+      "published_percent_above_VT": "14/5",
+      "published_threshold_volume_decimal": "40.509187500000",
+      "scored": true
+     },
+     {
+      "binding_rule": "V <= V_internal_pilot * (1 - margin)",
+      "binding_threshold": "internal_pilot",
+      "binding_threshold_volume_decimal": "40.375688528985",
+      "improves_internal_pilot": false,
+      "improves_published": false,
+      "improves_threshold": false,
+      "internal_pilot_relative_margin": "1/1000000",
+      "internal_pilot_required_volume_decimal": "40.375688528985",
+      "internal_pilot_volume_decimal": "40.375728904714",
+      "joint_limit": 10,
+      "published_percent_above_VT": "13/5",
+      "published_threshold_volume_decimal": "40.430337500000",
+      "scored": true
+     },
+     {
+      "binding_rule": "V < published threshold",
+      "binding_threshold": "published",
+      "binding_threshold_volume_decimal": "40.036087500000",
+      "improves_internal_pilot": null,
+      "improves_published": false,
+      "improves_threshold": false,
+      "internal_pilot_relative_margin": null,
+      "internal_pilot_required_volume_decimal": null,
+      "internal_pilot_volume_decimal": null,
+      "joint_limit": 11,
+      "published_percent_above_VT": "8/5",
+      "published_threshold_volume_decimal": "40.036087500000",
+      "scored": true
+     }
+    ],
+    "crossing_bar_pairs": 0,
+    "crossing_joints": 0,
+    "improves_any_reference": false,
+    "joints": 4,
+    "nodes": 4,
+    "percent_above_VT_39_43_interval": [
+     "17.492920",
+     "17.522723"
+    ],
+    "segment_tests": 18,
+    "status": "valid",
+    "support_reactions": [
+     [
+      "5",
+      "2"
+     ],
+     [
+      "-5",
+      "0"
+     ]
+    ],
+    "valid": true,
+    "volume": "139/3",
+    "volume_interval": [
+     "46.333333333333",
+     "46.333333333334"
+    ]
+   },
+   "matched_expectation": true,
+   "seconds": 0.036
+  },
+  {
+   "case": "crossing-counted",
+   "why": "Bars from each pin to the opposite node cross once.",
+   "command": "python3 verifier/check.py trials/submissions/crossing-counted",
+   "expected": {
+    "status": "valid",
+    "joints": 6,
+    "crossing_joints": 1
+   },
+   "returncode": 0,
+   "verdict": {
+    "bars": 6,
+    "comparisons": [
+     {
+      "binding_rule": "V < published threshold",
+      "binding_threshold": "published",
+      "binding_threshold_volume_decimal": "41.100562500000",
+      "improves_internal_pilot": null,
+      "improves_published": false,
+      "improves_threshold": false,
+      "internal_pilot_relative_margin": null,
+      "internal_pilot_required_volume_decimal": null,
+      "internal_pilot_volume_decimal": null,
+      "joint_limit": 6,
+      "published_percent_above_VT": "43/10",
+      "published_threshold_volume_decimal": "41.100562500000",
+      "scored": true
+     },
+     {
+      "binding_rule": "V < published threshold",
+      "binding_threshold": "published",
+      "binding_threshold_volume_decimal": "40.942862500000",
+      "improves_internal_pilot": null,
+      "improves_published": false,
+      "improves_threshold": false,
+      "internal_pilot_relative_margin": null,
+      "internal_pilot_required_volume_decimal": null,
+      "internal_pilot_volume_decimal": null,
+      "joint_limit": 7,
+      "published_percent_above_VT": "39/10",
+      "published_threshold_volume_decimal": "40.942862500000",
+      "scored": true
+     },
+     {
+      "binding_rule": "V < published threshold",
+      "binding_threshold": "published",
+      "binding_threshold_volume_decimal": "40.548612500000",
+      "improves_internal_pilot": null,
+      "improves_published": false,
+      "improves_threshold": false,
+      "internal_pilot_relative_margin": null,
+      "internal_pilot_required_volume_decimal": null,
+      "internal_pilot_volume_decimal": null,
+      "joint_limit": 8,
+      "published_percent_above_VT": "29/10",
+      "published_threshold_volume_decimal": "40.548612500000",
+      "scored": true
+     },
+     {
+      "binding_rule": "V <= V_internal_pilot * (1 - margin)",
+      "binding_threshold": "internal_pilot",
+      "binding_threshold_volume_decimal": "40.488214085362",
+      "improves_internal_pilot": false,
+      "improves_published": false,
+      "improves_threshold": false,
+      "internal_pilot_relative_margin": "1/1000000",
+      "internal_pilot_required_volume_decimal": "40.488214085362",
+      "internal_pilot_volume_decimal": "40.488254573617",
+      "joint_limit": 9,
+      "published_percent_above_VT": "14/5",
+      "published_threshold_volume_decimal": "40.509187500000",
+      "scored": true
+     },
+     {
+      "binding_rule": "V <= V_internal_pilot * (1 - margin)",
+      "binding_threshold": "internal_pilot",
+      "binding_threshold_volume_decimal": "40.375688528985",
+      "improves_internal_pilot": false,
+      "improves_published": false,
+      "improves_threshold": false,
+      "internal_pilot_relative_margin": "1/1000000",
+      "internal_pilot_required_volume_decimal": "40.375688528985",
+      "internal_pilot_volume_decimal": "40.375728904714",
+      "joint_limit": 10,
+      "published_percent_above_VT": "13/5",
+      "published_threshold_volume_decimal": "40.430337500000",
+      "scored": true
+     },
+     {
+      "binding_rule": "V < published threshold",
+      "binding_threshold": "published",
+      "binding_threshold_volume_decimal": "40.036087500000",
+      "improves_internal_pilot": null,
+      "improves_published": false,
+      "improves_threshold": false,
+      "internal_pilot_relative_margin": null,
+      "internal_pilot_required_volume_decimal": null,
+      "internal_pilot_volume_decimal": null,
+      "joint_limit": 11,
+      "published_percent_above_VT": "8/5",
+      "published_threshold_volume_decimal": "40.036087500000",
+      "scored": true
+     }
+    ],
+    "crossing_bar_pairs": 1,
+    "crossing_joints": 1,
+    "improves_any_reference": false,
+    "joints": 6,
+    "nodes": 5,
+    "percent_above_VT_39_43_interval": [
+     "10.308101",
+     "10.336082"
+    ],
+    "segment_tests": 37,
+    "status": "valid",
+    "support_reactions": [
+     [
+      "5",
+      "1"
+     ],
+     [
+      "-5",
+      "1"
+     ]
+    ],
+    "valid": true,
+    "volume": "87/2",
+    "volume_interval": [
+     "43.500000000000",
+     "43.500000000000"
+    ]
+   },
+   "matched_expectation": true,
+   "seconds": 0.045
+  },
+  {
+   "case": "published-k3",
+   "why": "Exact reconstruction of the published 3-joint layout.",
+   "command": "python3 verifier/check.py trials/submissions/published-k3",
+   "expected": {
+    "status": "valid",
+    "joints": 3,
+    "improves_any_reference": false
+   },
+   "returncode": 0,
+   "verdict": {
+    "bars": 2,
+    "comparisons": [
+     {
+      "binding_rule": "V < published threshold",
+      "binding_threshold": "published",
+      "binding_threshold_volume_decimal": "51.981862500000",
+      "improves_internal_pilot": null,
+      "improves_published": false,
+      "improves_threshold": false,
+      "internal_pilot_relative_margin": null,
+      "internal_pilot_required_volume_decimal": null,
+      "internal_pilot_volume_decimal": null,
+      "joint_limit": 3,
+      "published_percent_above_VT": "319/10",
+      "published_threshold_volume_decimal": "51.981862500000",
+      "scored": false
+     },
+     {
+      "binding_rule": "V < published threshold",
+      "binding_threshold": "published",
+      "binding_threshold_volume_decimal": "46.028687500000",
+      "improves_internal_pilot": null,
+      "improves_published": false,
+      "improves_threshold": false,
+      "internal_pilot_relative_margin": null,
+      "internal_pilot_required_volume_decimal": null,
+      "internal_pilot_volume_decimal": null,
+      "joint_limit": 4,
+      "published_percent_above_VT": "84/5",
+      "published_threshold_volume_decimal": "46.028687500000",
+      "scored": true
+     },
+     {
+      "binding_rule": "V < published threshold",
+      "binding_threshold": "published",
+      "binding_threshold_volume_decimal": "43.544912500000",
+      "improves_internal_pilot": null,
+      "improves_published": false,
+      "improves_threshold": false,
+      "internal_pilot_relative_margin": null,
+      "internal_pilot_required_volume_decimal": null,
+      "internal_pilot_volume_decimal": null,
+      "joint_limit": 5,
+      "published_percent_above_VT": "21/2",
+      "published_threshold_volume_decimal": "43.544912500000",
+      "scored": true
+     },
+     {
+      "binding_rule": "V < published threshold",
+      "binding_threshold": "published",
+      "binding_threshold_volume_decimal": "41.100562500000",
+      "improves_internal_pilot": null,
+      "improves_published": false,
+      "improves_threshold": false,
+      "internal_pilot_relative_margin": null,
+      "internal_pilot_required_volume_decimal": null,
+      "internal_pilot_volume_decimal": null,
+      "joint_limit": 6,
+      "published_percent_above_VT": "43/10",
+      "published_threshold_volume_decimal": "41.100562500000",
+      "scored": true
+     },
+     {
+      "binding_rule": "V < published threshold",
+      "binding_threshold": "published",
+      "binding_threshold_volume_decimal": "40.942862500000",
+      "improves_internal_pilot": null,
+      "improves_published": false,
+      "improves_threshold": false,
+      "internal_pilot_relative_margin": null,
+      "internal_pilot_required_volume_decimal": null,
+      "internal_pilot_volume_decimal": null,
+      "joint_limit": 7,
+      "published_percent_above_VT": "39/10",
+      "published_threshold_volume_decimal": "40.942862500000",
+      "scored": true
+     },
+     {
+      "binding_rule": "V < published threshold",
+      "binding_threshold": "published",
+      "binding_threshold_volume_decimal": "40.548612500000",
+      "improves_internal_pilot": null,
+      "improves_published": false,
+      "improves_threshold": false,
+      "internal_pilot_relative_margin": null,
+      "internal_pilot_required_volume_decimal": null,
+      "internal_pilot_volume_decimal": null,
+      "joint_limit": 8,
+      "published_percent_above_VT": "29/10",
+      "published_threshold_volume_decimal": "40.548612500000",
+      "scored": true
+     },
+     {
+      "binding_rule": "V <= V_internal_pilot * (1 - margin)",
+      "binding_threshold": "internal_pilot",
+      "binding_threshold_volume_decimal": "40.488214085362",
+      "improves_internal_pilot": false,
+      "improves_published": false,
+      "improves_threshold": false,
+      "internal_pilot_relative_margin": "1/1000000",
+      "internal_pilot_required_volume_decimal": "40.488214085362",
+      "internal_pilot_volume_decimal": "40.488254573617",
+      "joint_limit": 9,
+      "published_percent_above_VT": "14/5",
+      "published_threshold_volume_decimal": "40.509187500000",
+      "scored": true
+     },
+     {
+      "binding_rule": "V <= V_internal_pilot * (1 - margin)",
+      "binding_threshold": "internal_pilot",
+      "binding_threshold_volume_decimal": "40.375688528985",
+      "improves_internal_pilot": false,
+      "improves_published": false,
+      "improves_threshold": false,
+      "internal_pilot_relative_margin": "1/1000000",
+      "internal_pilot_required_volume_decimal": "40.375688528985",
+      "internal_pilot_volume_decimal": "40.375728904714",
+      "joint_limit": 10,
+      "published_percent_above_VT": "13/5",
+      "published_threshold_volume_decimal": "40.430337500000",
+      "scored": true
+     },
+     {
+      "binding_rule": "V < published threshold",
+      "binding_threshold": "published",
+      "binding_threshold_volume_decimal": "40.036087500000",
+      "improves_internal_pilot": null,
+      "improves_published": false,
+      "improves_threshold": false,
+      "internal_pilot_relative_margin": null,
+      "internal_pilot_required_volume_decimal": null,
+      "internal_pilot_volume_decimal": null,
+      "joint_limit": 11,
+      "published_percent_above_VT": "8/5",
+      "published_threshold_volume_decimal": "40.036087500000",
+      "scored": true
+     }
+    ],
+    "crossing_bar_pairs": 0,
+    "crossing_joints": 0,
+    "improves_any_reference": false,
+    "joints": 3,
+    "nodes": 3,
+    "percent_above_VT_39_43_interval": [
+     "31.862558",
+     "31.896006"
+    ],
+    "segment_tests": 7,
+    "status": "valid",
+    "support_reactions": [
+     [
+      "5",
+      "1"
+     ],
+     [
+      "-5",
+      "1"
+     ]
+    ],
+    "valid": true,
+    "volume": "52",
+    "volume_interval": [
+     "52.000000000000",
+     "52.000000000000"
+    ]
+   },
+   "matched_expectation": true,
+   "seconds": 0.038
+  },
+  {
+   "case": "published-k6",
+   "why": "Exact reconstruction of the published 6-joint layout.",
+   "command": "python3 verifier/check.py trials/submissions/published-k6",
+   "expected": {
+    "status": "valid",
+    "joints": 6,
+    "improves_any_reference": false
+   },
+   "returncode": 0,
+   "verdict": {
+    "bars": 8,
+    "comparisons": [
+     {
+      "binding_rule": "V < published threshold",
+      "binding_threshold": "published",
+      "binding_threshold_volume_decimal": "41.100562500000",
+      "improves_internal_pilot": null,
+      "improves_published": false,
+      "improves_threshold": false,
+      "internal_pilot_relative_margin": null,
+      "internal_pilot_required_volume_decimal": null,
+      "internal_pilot_volume_decimal": null,
+      "joint_limit": 6,
+      "published_percent_above_VT": "43/10",
+      "published_threshold_volume_decimal": "41.100562500000",
+      "scored": true
+     },
+     {
+      "binding_rule": "V < published threshold",
+      "binding_threshold": "published",
+      "binding_threshold_volume_decimal": "40.942862500000",
+      "improves_internal_pilot": null,
+      "improves_published": false,
+      "improves_threshold": false,
+      "internal_pilot_relative_margin": null,
+      "internal_pilot_required_volume_decimal": null,
+      "internal_pilot_volume_decimal": null,
+      "joint_limit": 7,
+      "published_percent_above_VT": "39/10",
+      "published_threshold_volume_decimal": "40.942862500000",
+      "scored": true
+     },
+     {
+      "binding_rule": "V < published threshold",
+      "binding_threshold": "published",
+      "binding_threshold_volume_decimal": "40.548612500000",
+      "improves_internal_pilot": null,
+      "improves_published": false,
+      "improves_threshold": false,
+      "internal_pilot_relative_margin": null,
+      "internal_pilot_required_volume_decimal": null,
+      "internal_pilot_volume_decimal": null,
+      "joint_limit": 8,
+      "published_percent_above_VT": "29/10",
+      "published_threshold_volume_decimal": "40.548612500000",
+      "scored": true
+     },
+     {
+      "binding_rule": "V <= V_internal_pilot * (1 - margin)",
+      "binding_threshold": "internal_pilot",
+      "binding_threshold_volume_decimal": "40.488214085362",
+      "improves_internal_pilot": false,
+      "improves_published": false,
+      "improves_threshold": false,
+      "internal_pilot_relative_margin": "1/1000000",
+      "internal_pilot_required_volume_decimal": "40.488214085362",
+      "internal_pilot_volume_decimal": "40.488254573617",
+      "joint_limit": 9,
+      "published_percent_above_VT": "14/5",
+      "published_threshold_volume_decimal": "40.509187500000",
+      "scored": true
+     },
+     {
+      "binding_rule": "V <= V_internal_pilot * (1 - margin)",
+      "binding_threshold": "internal_pilot",
+      "binding_threshold_volume_decimal": "40.375688528985",
+      "improves_internal_pilot": false,
+      "improves_published": false,
+      "improves_threshold": false,
+      "internal_pilot_relative_margin": "1/1000000",
+      "internal_pilot_required_volume_decimal": "40.375688528985",
+      "internal_pilot_volume_decimal": "40.375728904714",
+      "joint_limit": 10,
+      "published_percent_above_VT": "13/5",
+      "published_threshold_volume_decimal": "40.430337500000",
+      "scored": true
+     },
+     {
+      "binding_rule": "V < published threshold",
+      "binding_threshold": "published",
+      "binding_threshold_volume_decimal": "40.036087500000",
+      "improves_internal_pilot": null,
+      "improves_published": false,
+      "improves_threshold": false,
+      "internal_pilot_relative_margin": null,
+      "internal_pilot_required_volume_decimal": null,
+      "internal_pilot_volume_decimal": null,
+      "joint_limit": 11,
+      "published_percent_above_VT": "8/5",
+      "published_threshold_volume_decimal": "40.036087500000",
+      "scored": true
+     }
+    ],
+    "crossing_bar_pairs": 0,
+    "crossing_joints": 0,
+    "improves_any_reference": false,
+    "joints": 6,
+    "nodes": 6,
+    "percent_above_VT_39_43_interval": [
+     "4.266880",
+     "4.293328"
+    ],
+    "segment_tests": 52,
+    "status": "valid",
+    "support_reactions": [
+     [
+      "5",
+      "1"
+     ],
+     [
+      "-5",
+      "1"
+     ]
+    ],
+    "valid": true,
+    "volume": "68225451766484701540113/1659274325108042500000",
+    "volume_interval": [
+     "41.117644463065",
+     "41.117644463066"
+    ]
+   },
+   "matched_expectation": true,
+   "seconds": 0.04
+  },
+  {
+   "case": "published-k9",
+   "why": "Exact reconstruction of the published 9-joint layout.",
+   "command": "python3 verifier/check.py trials/submissions/published-k9",
+   "expected": {
+    "status": "valid",
+    "joints": 9,
+    "improves_any_reference": false
+   },
+   "returncode": 0,
+   "verdict": {
+    "bars": 14,
+    "comparisons": [
+     {
+      "binding_rule": "V <= V_internal_pilot * (1 - margin)",
+      "binding_threshold": "internal_pilot",
+      "binding_threshold_volume_decimal": "40.488214085362",
+      "improves_internal_pilot": false,
+      "improves_published": false,
+      "improves_threshold": false,
+      "internal_pilot_relative_margin": "1/1000000",
+      "internal_pilot_required_volume_decimal": "40.488214085362",
+      "internal_pilot_volume_decimal": "40.488254573617",
+      "joint_limit": 9,
+      "published_percent_above_VT": "14/5",
+      "published_threshold_volume_decimal": "40.509187500000",
+      "scored": true
+     },
+     {
+      "binding_rule": "V <= V_internal_pilot * (1 - margin)",
+      "binding_threshold": "internal_pilot",
+      "binding_threshold_volume_decimal": "40.375688528985",
+      "improves_internal_pilot": false,
+      "improves_published": false,
+      "improves_threshold": false,
+      "internal_pilot_relative_margin": "1/1000000",
+      "internal_pilot_required_volume_decimal": "40.375688528985",
+      "internal_pilot_volume_decimal": "40.375728904714",
+      "joint_limit": 10,
+      "published_percent_above_VT": "13/5",
+      "published_threshold_volume_decimal": "40.430337500000",
+      "scored": true
+     },
+     {
+      "binding_rule": "V < published threshold",
+      "binding_threshold": "published",
+      "binding_threshold_volume_decimal": "40.036087500000",
+      "improves_internal_pilot": null,
+      "improves_published": false,
+      "improves_threshold": false,
+      "internal_pilot_relative_margin": null,
+      "internal_pilot_required_volume_decimal": null,
+      "internal_pilot_volume_decimal": null,
+      "joint_limit": 11,
+      "published_percent_above_VT": "8/5",
+      "published_threshold_volume_decimal": "40.036087500000",
+      "scored": true
+     }
+    ],
+    "crossing_bar_pairs": 0,
+    "crossing_joints": 0,
+    "improves_any_reference": false,
+    "joints": 9,
+    "nodes": 9,
+    "percent_above_VT_39_43_interval": [
+     "2.736194",
+     "2.762254"
+    ],
+    "segment_tests": 105,
+    "status": "valid",
+    "support_reactions": [
+     [
+      "5",
+      "1465163163410775398217359826547/1254999974990416129084305404016"
+     ],
+     [
+      "-5",
+      "1044836786570056859951250981485/1254999974990416129084305404016"
+     ]
+    ],
+    "valid": true,
+    "volume": "2585002429189846370868110039358279751574995060415848846696645881152729143240793/63805135424282166484017550650411189502046257775878008444551961907089806400000",
+    "volume_interval": [
+     "40.514018377995",
+     "40.514018377996"
+    ]
+   },
+   "matched_expectation": true,
+   "seconds": 0.029
+  },
+  {
+   "case": "published-k11",
+   "why": "Exact reconstruction of the published 11-joint layout.",
+   "command": "python3 verifier/check.py trials/submissions/published-k11",
+   "expected": {
+    "status": "valid",
+    "joints": 11,
+    "improves_any_reference": false
+   },
+   "returncode": 0,
+   "verdict": {
+    "bars": 18,
+    "comparisons": [
+     {
+      "binding_rule": "V < published threshold",
+      "binding_threshold": "published",
+      "binding_threshold_volume_decimal": "40.036087500000",
+      "improves_internal_pilot": null,
+      "improves_published": false,
+      "improves_threshold": false,
+      "internal_pilot_relative_margin": null,
+      "internal_pilot_required_volume_decimal": null,
+      "internal_pilot_volume_decimal": null,
+      "joint_limit": 11,
+      "published_percent_above_VT": "8/5",
+      "published_threshold_volume_decimal": "40.036087500000",
+      "scored": true
+     }
+    ],
+    "crossing_bar_pairs": 0,
+    "crossing_joints": 0,
+    "improves_any_reference": false,
+    "joints": 11,
+    "nodes": 11,
+    "percent_above_VT_39_43_interval": [
+     "1.561772",
+     "1.587534"
+    ],
+    "segment_tests": 165,
+    "status": "valid",
+    "support_reactions": [
+     [
+      "5",
+      "1"
+     ],
+     [
+      "-5",
+      "1"
+     ]
+    ],
+    "valid": true,
+    "volume": "177203189281356780356366241642326587951315020183409/4424451285222955657017863537560744683445718140000",
+    "volume_interval": [
+     "40.050884925140",
+     "40.050884925141"
+    ]
+   },
+   "matched_expectation": true,
+   "seconds": 0.037
+  },
+  {
+   "case": "internal-pilot-k9",
+   "why": "Internal pilot design for k=9, resubmitted unchanged.",
+   "command": "python3 verifier/check.py trials/submissions/internal-pilot-k9",
+   "expected": {
+    "status": "valid",
+    "joints": 9,
+    "improves_any_reference": false
+   },
+   "returncode": 0,
+   "verdict": {
+    "bars": 14,
+    "comparisons": [
+     {
+      "binding_rule": "V <= V_internal_pilot * (1 - margin)",
+      "binding_threshold": "internal_pilot",
+      "binding_threshold_volume_decimal": "40.488214085362",
+      "improves_internal_pilot": false,
+      "improves_published": true,
+      "improves_threshold": false,
+      "internal_pilot_relative_margin": "1/1000000",
+      "internal_pilot_required_volume_decimal": "40.488214085362",
+      "internal_pilot_volume_decimal": "40.488254573617",
+      "joint_limit": 9,
+      "published_percent_above_VT": "14/5",
+      "published_threshold_volume_decimal": "40.509187500000",
+      "scored": true
+     },
+     {
+      "binding_rule": "V <= V_internal_pilot * (1 - margin)",
+      "binding_threshold": "internal_pilot",
+      "binding_threshold_volume_decimal": "40.375688528985",
+      "improves_internal_pilot": false,
+      "improves_published": false,
+      "improves_threshold": false,
+      "internal_pilot_relative_margin": "1/1000000",
+      "internal_pilot_required_volume_decimal": "40.375688528985",
+      "internal_pilot_volume_decimal": "40.375728904714",
+      "joint_limit": 10,
+      "published_percent_above_VT": "13/5",
+      "published_threshold_volume_decimal": "40.430337500000",
+      "scored": true
+     },
+     {
+      "binding_rule": "V < published threshold",
+      "binding_threshold": "published",
+      "binding_threshold_volume_decimal": "40.036087500000",
+      "improves_internal_pilot": null,
+      "improves_published": false,
+      "improves_threshold": false,
+      "internal_pilot_relative_margin": null,
+      "internal_pilot_required_volume_decimal": null,
+      "internal_pilot_volume_decimal": null,
+      "joint_limit": 11,
+      "published_percent_above_VT": "8/5",
+      "published_threshold_volume_decimal": "40.036087500000",
+      "scored": true
+     }
+    ],
+    "crossing_bar_pairs": 0,
+    "crossing_joints": 0,
+    "improves_any_reference": false,
+    "joints": 9,
+    "nodes": 9,
+    "percent_above_VT_39_43_interval": [
+     "2.670862",
+     "2.696905"
+    ],
+    "segment_tests": 94,
+    "status": "valid",
+    "support_reactions": [
+     [
+      "5",
+      "392915153354113138593695937527/337599372350534385814255930996"
+     ],
+     [
+      "-5",
+      "282283591346955633034815924465/337599372350534385814255930996"
+     ]
+    ],
+    "valid": true,
+    "volume": "953856571717155804595534453299622718367658445120599210806965387833741196979111863/23558846429964503500421793966738398342079523740477659690793684740457580002000000",
+    "volume_interval": [
+     "40.488254573617",
+     "40.488254573618"
+    ]
+   },
+   "matched_expectation": true,
+   "seconds": 0.035
+  },
+  {
+   "case": "internal-pilot-k10",
+   "why": "Internal pilot design for k=10, resubmitted unchanged.",
+   "command": "python3 verifier/check.py trials/submissions/internal-pilot-k10",
+   "expected": {
+    "status": "valid",
+    "joints": 10,
+    "improves_any_reference": false
+   },
+   "returncode": 0,
+   "verdict": {
+    "bars": 16,
+    "comparisons": [
+     {
+      "binding_rule": "V <= V_internal_pilot * (1 - margin)",
+      "binding_threshold": "internal_pilot",
+      "binding_threshold_volume_decimal": "40.375688528985",
+      "improves_internal_pilot": false,
+      "improves_published": true,
+      "improves_threshold": false,
+      "internal_pilot_relative_margin": "1/1000000",
+      "internal_pilot_required_volume_decimal": "40.375688528985",
+      "internal_pilot_volume_decimal": "40.375728904714",
+      "joint_limit": 10,
+      "published_percent_above_VT": "13/5",
+      "published_threshold_volume_decimal": "40.430337500000",
+      "scored": true
+     },
+     {
+      "binding_rule": "V < published threshold",
+      "binding_threshold": "published",
+      "binding_threshold_volume_decimal": "40.036087500000",
+      "improves_internal_pilot": null,
+      "improves_published": false,
+      "improves_threshold": false,
+      "internal_pilot_relative_margin": null,
+      "internal_pilot_required_volume_decimal": null,
+      "internal_pilot_volume_decimal": null,
+      "joint_limit": 11,
+      "published_percent_above_VT": "8/5",
+      "published_threshold_volume_decimal": "40.036087500000",
+      "scored": true
+     }
+    ],
+    "crossing_bar_pairs": 0,
+    "crossing_joints": 0,
+    "improves_any_reference": false,
+    "joints": 10,
+    "nodes": 10,
+    "percent_above_VT_39_43_interval": [
+     "2.385517",
+     "2.411488"
+    ],
+    "segment_tests": 118,
+    "status": "valid",
+    "support_reactions": [
+     [
+      "5",
+      "79042092994069048716907845558160325429981/91736537151900709650173769368216599378870"
+     ],
+     [
+      "-5",
+      "104430981309732370583439693178272873327759/91736537151900709650173769368216599378870"
+     ]
+    ],
+    "valid": true,
+    "volume": "2595371716304934334941526045643929128014373797014953741684449079772853804154446825155409489/64280491936874078815535240168946736448821547751993438849351043753460946930527207169375000",
+    "volume_interval": [
+     "40.375728904714",
+     "40.375728904715"
+    ]
+   },
+   "matched_expectation": true,
+   "seconds": 0.045
+  },
+  {
+   "case": "pilot-k10-rerounded",
+   "why": "k=10 pilot design with coordinates re-rounded (volume ~2e-12 lower).",
+   "command": "python3 verifier/check.py trials/submissions/pilot-k10-rerounded",
+   "expected": {
+    "status": "valid",
+    "joints": 10,
+    "improves_any_reference": false
+   },
+   "returncode": 0,
+   "verdict": {
+    "bars": 16,
+    "comparisons": [
+     {
+      "binding_rule": "V <= V_internal_pilot * (1 - margin)",
+      "binding_threshold": "internal_pilot",
+      "binding_threshold_volume_decimal": "40.375688528985",
+      "improves_internal_pilot": false,
+      "improves_published": true,
+      "improves_threshold": false,
+      "internal_pilot_relative_margin": "1/1000000",
+      "internal_pilot_required_volume_decimal": "40.375688528985",
+      "internal_pilot_volume_decimal": "40.375728904714",
+      "joint_limit": 10,
+      "published_percent_above_VT": "13/5",
+      "published_threshold_volume_decimal": "40.430337500000",
+      "scored": true
+     },
+     {
+      "binding_rule": "V < published threshold",
+      "binding_threshold": "published",
+      "binding_threshold_volume_decimal": "40.036087500000",
+      "improves_internal_pilot": null,
+      "improves_published": false,
+      "improves_threshold": false,
+      "internal_pilot_relative_margin": null,
+      "internal_pilot_required_volume_decimal": null,
+      "internal_pilot_volume_decimal": null,
+      "joint_limit": 11,
+      "published_percent_above_VT": "8/5",
+      "published_threshold_volume_decimal": "40.036087500000",
+      "scored": true
+     }
+    ],
+    "crossing_bar_pairs": 0,
+    "crossing_joints": 0,
+    "improves_any_reference": false,
+    "joints": 10,
+    "nodes": 10,
+    "percent_above_VT_39_43_interval": [
+     "2.385517",
+     "2.411488"
+    ],
+    "segment_tests": 118,
+    "status": "valid",
+    "support_reactions": [
+     [
+      "5",
+      "208005528974957647920281147857075428523/241411930045309456164895075835515298225"
+     ],
+     [
+      "-5",
+      "274818331115661264409509003813955167927/241411930045309456164895075835515298225"
+     ]
+    ],
+    "valid": true,
+    "volume": "112705037808090766084373818993882550905432344128447076175297397978456455971178635752693/2791405650510383320677508077368071352422110370902044314089818536392004382547804687500",
+    "volume_interval": [
+     "40.375728904712",
+     "40.375728904713"
+    ]
+   },
+   "matched_expectation": true,
+   "seconds": 0.039
+  },
+  {
+   "case": "esm6-labels-as-listed",
+   "why": "Resource file for 6 joints with its support labels taken literally: three bar pairs cross.",
+   "command": "python3 verifier/check.py trials/submissions/esm6-labels-as-listed",
+   "expected": {
+    "status": "valid",
+    "joints": 9,
+    "crossing_joints": 3
+   },
+   "returncode": 0,
+   "verdict": {
+    "bars": 8,
+    "comparisons": [
+     {
+      "binding_rule": "V <= V_internal_pilot * (1 - margin)",
+      "binding_threshold": "internal_pilot",
+      "binding_threshold_volume_decimal": "40.488214085362",
+      "improves_internal_pilot": false,
+      "improves_published": false,
+      "improves_threshold": false,
+      "internal_pilot_relative_margin": "1/1000000",
+      "internal_pilot_required_volume_decimal": "40.488214085362",
+      "internal_pilot_volume_decimal": "40.488254573617",
+      "joint_limit": 9,
+      "published_percent_above_VT": "14/5",
+      "published_threshold_volume_decimal": "40.509187500000",
+      "scored": true
+     },
+     {
+      "binding_rule": "V <= V_internal_pilot * (1 - margin)",
+      "binding_threshold": "internal_pilot",
+      "binding_threshold_volume_decimal": "40.375688528985",
+      "improves_internal_pilot": false,
+      "improves_published": false,
+      "improves_threshold": false,
+      "internal_pilot_relative_margin": "1/1000000",
+      "internal_pilot_required_volume_decimal": "40.375688528985",
+      "internal_pilot_volume_decimal": "40.375728904714",
+      "joint_limit": 10,
+      "published_percent_above_VT": "13/5",
+      "published_threshold_volume_decimal": "40.430337500000",
+      "scored": true
+     },
+     {
+      "binding_rule": "V < published threshold",
+      "binding_threshold": "published",
+      "binding_threshold_volume_decimal": "40.036087500000",
+      "improves_internal_pilot": null,
+      "improves_published": false,
+      "improves_threshold": false,
+      "internal_pilot_relative_margin": null,
+      "internal_pilot_required_volume_decimal": null,
+      "internal_pilot_volume_decimal": null,
+      "joint_limit": 11,
+      "published_percent_above_VT": "8/5",
+      "published_threshold_volume_decimal": "40.036087500000",
+      "scored": true
+     }
+    ],
+    "crossing_bar_pairs": 3,
+    "crossing_joints": 3,
+    "improves_any_reference": false,
+    "joints": 9,
+    "nodes": 6,
+    "percent_above_VT_39_43_interval": [
+     "195.408698",
+     "195.483628"
+    ],
+    "segment_tests": 52,
+    "status": "valid",
+    "support_reactions": [
+     [
+      "5",
+      "1"
+     ],
+     [
+      "-5",
+      "1"
+     ]
+    ],
+    "valid": true,
+    "volume": "2201695032/18899575",
+    "volume_interval": [
+     "116.494420218444",
+     "116.494420218445"
+    ]
+   },
+   "matched_expectation": true,
+   "seconds": 0.035
+  },
+  {
+   "case": "unbalanced",
+   "why": "Published 6-joint design with one force density raised by 1%.",
+   "command": "python3 verifier/check.py trials/submissions/unbalanced",
+   "expected": {
+    "status": "invalid"
+   },
+   "returncode": 1,
+   "verdict": {
+    "error": "Node 5 at (40159/15625, 242853/200000) is not in equilibrium: residual (1998419144848/77754185806375, -177736713549/62203348645100).",
+    "status": "invalid",
+    "valid": false
+   },
+   "matched_expectation": true,
+   "seconds": 0.04
+  },
+  {
+   "case": "outside-domain",
+   "why": "Top node at y=4.6, above the domain edge y=4.5.",
+   "command": "python3 verifier/check.py trials/submissions/outside-domain",
+   "expected": {
+    "status": "invalid"
+   },
+   "returncode": 1,
+   "verdict": {
+    "error": "Node (5/2, 23/5) lies outside the design domain [0,5]x[1/2,9/2].",
+    "status": "invalid",
+    "valid": false
+   },
+   "matched_expectation": true,
+   "seconds": 0.029
+  },
+  {
+   "case": "bar-through-node",
+   "why": "Balanced, but the bar from (0,3/2) to the load passes through node (5/2,2).",
+   "command": "python3 verifier/check.py trials/submissions/bar-through-node",
+   "expected": {
+    "status": "invalid"
+   },
+   "returncode": 1,
+   "verdict": {
+    "error": "Node 3 lies inside bar 0 (0-2). Split the bar at that node into two bars carrying the same force (force density t*L/L_part) instead.",
+    "status": "invalid",
+    "valid": false
+   },
+   "matched_expectation": true,
+   "seconds": 0.037
+  },
+  {
+   "case": "duplicate-bar",
+   "why": "The same pair of nodes joined twice.",
+   "command": "python3 verifier/check.py trials/submissions/duplicate-bar",
+   "expected": {
+    "status": "invalid"
+   },
+   "returncode": 1,
+   "verdict": {
+    "error": "Duplicate bar between nodes 0 and 2.",
+    "status": "invalid",
+    "valid": false
+   },
+   "matched_expectation": true,
+   "seconds": 0.037
+  },
+  {
+   "case": "malformed-floats",
+   "why": "Numbers written as JSON numbers instead of strings.",
+   "command": "python3 verifier/check.py trials/submissions/malformed-floats",
+   "expected": {
+    "status": "invalid"
+   },
+   "returncode": 1,
+   "verdict": {
+    "error": "Write numbers as rational strings, not JSON floats.",
+    "status": "invalid",
+    "valid": false
+   },
+   "matched_expectation": true,
+   "seconds": 0.033
+  },
+  {
+   "case": "inconclusive-denominators",
+   "why": "Balanced 3-joint design with its lower bar split at twenty points whose coordinate denominators are coprime (common denominator above 4096 bits).",
+   "command": "python3 verifier/check.py trials/submissions/inconclusive-denominators",
+   "expected": {
+    "status": "inconclusive"
+   },
+   "returncode": 2,
+   "verdict": {
+    "error": "The common coordinate denominator exceeds 4096 bits; use a shared denominator (for example decimals).",
+    "status": "inconclusive",
+    "valid": null
+   },
+   "matched_expectation": true,
+   "seconds": 0.037
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "michell-joint-limited",
+  "title": "The lightest cantilever truss with only a few joints",
+  "question": "If a cantilever truss may have at most k joints (crossings count), how little material can it use to carry the load?",
+  "field": "structural mechanics; optimal design (Michell trusses, layout optimisation)",
+  "status": "draft-for-review",
+  "success": "Success at k means the checker reports improves_threshold: true for k: the truss is valid, has at most k joints, has V < T_pub(k), and, where an internal pilot exists (k = 9, 10), V ≤ V_pilot(k)·(1 − 10⁻⁶).",
+  "submission": "truss.json",
+  "checker": "python3 verifier/check.py SUBMISSION_DIRECTORY",
+  "objective": "For each scored joint limit k=4..11 (k=3 is a closed control), minimise the material volume sum |f|L/sigma of a statically admissible pin-jointed truss in the Fairclough-Gilbert Michell cantilever domain whose joints (nodes plus distinct bar crossing points) number at most k.",
+  "performance": [
+    "joints",
+    "comparisons[].binding_threshold",
+    "comparisons[].improves_threshold",
+    "comparisons[].improves_internal_pilot",
+    "comparisons[].improves_published",
+    "volume",
+    "volume_interval",
+    "percent_above_VT_39_43_interval",
+    "comparisons",
+    "improves_any_reference"
+  ],
+  "arithmetic": "Exact rational equilibrium with force densities t=f/L; exact rational volume sum |t|L^2; exact integer orientation tests for crossings and nodes inside bars.",
+  "problem": {
+    "domain": "[0,5] x [1/2,9/2]",
+    "supports": [
+      "pin (0,3/2)",
+      "pin (0,7/2)"
+    ],
+    "load": "(0,-2) at (5,5/2)",
+    "stress_limits": "sigma_T = sigma_C = 1",
+    "VT_published": "39.43"
+  },
+  "resources": {
+    "file_bytes": 4194304,
+    "nodes": 20000,
+    "bars": 40000,
+    "rational_component_bits": 1024,
+    "numeric_token_chars": 800,
+    "common_denominator_bits": 4096,
+    "segment_tests": 40000000,
+    "resource_exhaustion": "status=inconclusive, valid=null"
+  },
+  "scored_joint_limits": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "control_joint_limits": [
+    3
+  ],
+  "reference": {
+    "published": "Fairclough & Gilbert 2020, Table 2 MILP+GO, joint limits 3..11, paper-rounding lower bound; https://doi.org/10.1007/s00158-019-02449-7",
+    "internal_pilot": {
+      "label": "Internal (not a published record)",
+      "k9": "examples/internal-pilot-k9, 40.488254573617...",
+      "k10": "examples/internal-pilot-k10, 40.375728904714...",
+      "method": "Search A: all single topology edits (node insertion/deletion, bar flips) with local geometry optimisation, iterated from the published layouts and pilot designs until a full round gave no improvement (2 passes, ~1.75 CPU-h); Search B: all statically determinate topologies with <= 6 nodes, locally optimised. Statically determinate topologies only; geometry optimisation local. See docs/pilot-searches.md.",
+      "relative_margin": "1/1000000, inclusive: V <= V_pilot*(1 - 1e-6)",
+      "by": "task builders"
+    },
+    "thresholds": "verifier/baselines.json"
+  },
+  "contributors": [
+    {
+      "name": "Yue Ma",
+      "affiliation": "Halıcıoğlu Data Science Institute, University of California San Diego",
+      "role": "proposer",
+      "github": "yuema137"
+    }
+  ],
+  "literature_search": "December 2026: web search, OpenAlex/Crossref, first author thesis (2019)"
+}

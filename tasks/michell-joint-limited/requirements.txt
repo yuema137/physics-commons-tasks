@@ -1,0 +1,2 @@
+# The checker, tests and trials use only the Python standard library (3.9+).
+# No third-party packages are needed.

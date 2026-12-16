@@ -1,0 +1,215 @@
+{
+ "note": "Thresholds from the published values and the shipped internal pilot designs; see docs/verification.md.",
+ "VT_published": "39.43",
+ "baselines": {
+  "3": {
+   "scored": false,
+   "published_threshold_volume": "4158549/80000",
+   "internal_pilot": null,
+   "binding": "published",
+   "note": "Closed control: the only 3-joint topology is the 2-bar truss, V = 52 exactly.",
+   "published_percent_above_VT": "319/10",
+   "published_volume_interval": [
+    "4158549/80000",
+    "20813793/400000"
+   ],
+   "published_volume_interval_decimal": [
+    "51.981862",
+    "52.034483"
+   ],
+   "reconstructed_volume": "52",
+   "reconstructed_volume_decimal": "52.000000",
+   "reconstructed_status": "inside published rounding interval",
+   "threshold_volume": "4158549/80000",
+   "source": "Fairclough & Gilbert 2020, Table 2 (MILP+GO) and Online Resource 1"
+  },
+  "4": {
+   "scored": true,
+   "published_threshold_volume": "736459/16000",
+   "internal_pilot": null,
+   "binding": "published",
+   "note": "Scored record.",
+   "published_percent_above_VT": "84/5",
+   "published_volume_interval": [
+    "736459/16000",
+    "18431919/400000"
+   ],
+   "published_volume_interval_decimal": [
+    "46.028687",
+    "46.079797"
+   ],
+   "reconstructed_volume": "32296199598552721239/701459819985700000",
+   "reconstructed_volume_decimal": "46.041411",
+   "reconstructed_status": "inside published rounding interval",
+   "threshold_volume": "736459/16000",
+   "source": "Fairclough & Gilbert 2020, Table 2 (MILP+GO) and Online Resource 1"
+  },
+  "5": {
+   "scored": true,
+   "published_threshold_volume": "3483593/80000",
+   "internal_pilot": null,
+   "binding": "published",
+   "note": "Scored record.",
+   "published_percent_above_VT": "21/2",
+   "published_volume_interval": [
+    "3483593/80000",
+    "17438157/400000"
+   ],
+   "published_volume_interval_decimal": [
+    "43.544913",
+    "43.595393"
+   ],
+   "reconstructed_volume": "146928204679071737935750916129851277/3371528688738937774851891305000000",
+   "reconstructed_volume_decimal": "43.579106",
+   "reconstructed_status": "inside published rounding interval",
+   "threshold_volume": "3483593/80000",
+   "source": "Fairclough & Gilbert 2020, Table 2 (MILP+GO) and Online Resource 1"
+  },
+  "6": {
+   "scored": true,
+   "published_threshold_volume": "657609/16000",
+   "internal_pilot": null,
+   "binding": "published",
+   "note": "Scored record.",
+   "published_percent_above_VT": "43/10",
+   "published_volume_interval": [
+    "657609/16000",
+    "16460169/400000"
+   ],
+   "published_volume_interval_decimal": [
+    "41.100563",
+    "41.150422"
+   ],
+   "reconstructed_volume": "68225451766484701540113/1659274325108042500000",
+   "reconstructed_volume_decimal": "41.117644",
+   "reconstructed_status": "inside published rounding interval",
+   "threshold_volume": "657609/16000",
+   "source": "Fairclough & Gilbert 2020, Table 2 (MILP+GO) and Online Resource 1"
+  },
+  "7": {
+   "scored": true,
+   "published_threshold_volume": "3275429/80000",
+   "internal_pilot": null,
+   "binding": "published",
+   "note": "Scored record.",
+   "published_percent_above_VT": "39/10",
+   "published_volume_interval": [
+    "3275429/80000",
+    "16397073/400000"
+   ],
+   "published_volume_interval_decimal": [
+    "40.942862",
+    "40.992683"
+   ],
+   "reconstructed_volume": "889068222174340264423604675271698934485273756905686012397/21703973193663327966539811045316283225649290531536000000",
+   "reconstructed_volume_decimal": "40.963386",
+   "reconstructed_status": "inside published rounding interval",
+   "threshold_volume": "3275429/80000",
+   "source": "Fairclough & Gilbert 2020, Table 2 (MILP+GO) and Online Resource 1"
+  },
+  "8": {
+   "scored": true,
+   "published_threshold_volume": "3243889/80000",
+   "internal_pilot": null,
+   "binding": "published",
+   "note": "Scored record.",
+   "published_percent_above_VT": "29/10",
+   "published_volume_interval": [
+    "3243889/80000",
+    "16239333/400000"
+   ],
+   "published_volume_interval_decimal": [
+    "40.548612",
+    "40.598332"
+   ],
+   "reconstructed_volume": "1271079326683854647460362808026177594162153443945469038984896773030951/31324595974204960824092290444154224298566854284998221228928021250000",
+   "reconstructed_volume_decimal": "40.577677",
+   "reconstructed_status": "inside published rounding interval",
+   "threshold_volume": "3243889/80000",
+   "source": "Fairclough & Gilbert 2020, Table 2 (MILP+GO) and Online Resource 1"
+  },
+  "9": {
+   "scored": true,
+   "published_threshold_volume": "648147/16000",
+   "internal_pilot": {
+    "type": "internal_pilot",
+    "label": "Internal (not a published record)",
+    "relative_margin": "1/1000000",
+    "required_volume": "35327985846688299534804809546858126620182965831931632970657577069198272712515366069931/872549867776463092608214591360681420077019397795468877436803138535465926000000000000",
+    "volume": "953856571717155804595534453299622718367658445120599210806965387833741196979111863/23558846429964503500421793966738398342079523740477659690793684740457580002000000",
+    "volume_decimal": "40.488254574",
+    "joints": 9,
+    "example": "examples/internal-pilot-k9",
+    "method": "Node inserted into the published 8-joint layout, then local geometry optimisation (pilot search by the task builders, 2026-12-15; see docs/pilot-searches.md)."
+   },
+   "binding": "internal_pilot",
+   "note": "Scored record.",
+   "published_percent_above_VT": "14/5",
+   "published_volume_interval": [
+    "648147/16000",
+    "16223559/400000"
+   ],
+   "published_volume_interval_decimal": [
+    "40.509188",
+    "40.558898"
+   ],
+   "reconstructed_volume": "2585002429189846370868110039358279751574995060415848846696645881152729143240793/63805135424282166484017550650411189502046257775878008444551961907089806400000",
+   "reconstructed_volume_decimal": "40.514018",
+   "reconstructed_status": "inside published rounding interval",
+   "threshold_volume": "953856571717155804595534453299622718367658445120599210806965387833741196979111863/23558846429964503500421793966738398342079523740477659690793684740457580002000000",
+   "source": "Fairclough & Gilbert 2020, Table 2 (MILP+GO) and Online Resource 1"
+  },
+  "10": {
+   "scored": true,
+   "published_threshold_volume": "3234427/80000",
+   "internal_pilot": {
+    "type": "internal_pilot",
+    "label": "Internal (not a published record)",
+    "relative_margin": "1/1000000",
+    "required_volume": "66547926177774821282235669336355986771416558529260428890530958854455744392324171043809854707449/1648217741971130226039365132537095806380039685948549714085924198806690946936595055625000000000",
+    "volume": "2595371716304934334941526045643929128014373797014953741684449079772853804154446825155409489/64280491936874078815535240168946736448821547751993438849351043753460946930527207169375000",
+    "volume_decimal": "40.375728905",
+    "joints": 10,
+    "example": "examples/internal-pilot-k10",
+    "method": "Fan node deleted from the published 11-joint layout, two bars re-added, then local geometry optimisation (pilot search by the task builders, 2026-12-15; see docs/pilot-searches.md)."
+   },
+   "binding": "internal_pilot",
+   "note": "Scored record.",
+   "published_percent_above_VT": "13/5",
+   "published_volume_interval": [
+    "3234427/80000",
+    "16192011/400000"
+   ],
+   "published_volume_interval_decimal": [
+    "40.430338",
+    "40.480027"
+   ],
+   "reconstructed_volume": "15743472746263135537529777189618777085649590504192532255825314199634181983214080257384038/389182785089598502563266206783657969723740115474673295790775871989802893813189905765625",
+   "reconstructed_volume_decimal": "40.452644",
+   "reconstructed_status": "inside published rounding interval",
+   "threshold_volume": "2595371716304934334941526045643929128014373797014953741684449079772853804154446825155409489/64280491936874078815535240168946736448821547751993438849351043753460946930527207169375000",
+   "source": "Fairclough & Gilbert 2020, Table 2 (MILP+GO) and Online Resource 1"
+  },
+  "11": {
+   "scored": true,
+   "published_threshold_volume": "3202887/80000",
+   "internal_pilot": null,
+   "binding": "published",
+   "note": "Scored record.",
+   "published_percent_above_VT": "8/5",
+   "published_volume_interval": [
+    "3202887/80000",
+    "16034271/400000"
+   ],
+   "published_volume_interval_decimal": [
+    "40.036088",
+    "40.085678"
+   ],
+   "reconstructed_volume": "177203189281356780356366241642326587951315020183409/4424451285222955657017863537560744683445718140000",
+   "reconstructed_volume_decimal": "40.050885",
+   "reconstructed_status": "inside published rounding interval",
+   "threshold_volume": "3202887/80000",
+   "source": "Fairclough & Gilbert 2020, Table 2 (MILP+GO) and Online Resource 1"
+  }
+ }
+}

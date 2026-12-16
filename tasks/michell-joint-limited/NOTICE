@@ -1,0 +1,34 @@
+Joint-limited Michell cantilever task, prepared December 2026.
+
+Original source code is licensed under the Apache License 2.0
+(LICENSES/Apache-2.0.txt, https://www.apache.org/licenses/LICENSE-2.0).
+Original task text, documentation and data are licensed under CC BY 4.0
+(LICENSES/CC-BY-4.0.txt, https://creativecommons.org/licenses/by/4.0/).
+
+Third-party material (CC BY 4.0)
+--------------------------------
+This package uses material from
+
+  H. Fairclough and M. Gilbert, "Layout optimization of simplified trusses
+  using mixed integer linear programming with runtime generation of
+  constraints", Structural and Multidisciplinary Optimization 61 (2020)
+  1977-1999, https://doi.org/10.1007/s00158-019-02449-7,
+  and its Online Resources 1 and 2,
+
+licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+
+* trials/source-data/fg2020-esm1-6joints.txt is the file 6joints.txt from
+  Online Resource 1, copied without changes.
+* examples/published-k3 ... published-k11 are adapted from the node and
+  member lists of Online Resource 1. Changes: in the 6- and 11-joint files
+  the two support labels are exchanged (see docs/verification.md), and the
+  free node positions are locally re-optimised, rounded to multiples of
+  1e-6 and given exact rational force densities.
+* The published thresholds in verifier/baselines.json are computed from
+  Table 2 ("MILP+GO") of the article and its value V_T = 39.43 Qd.
+* The problem geometry (domain, supports, load) follows Fig. 9 of the article.
+* examples/internal-pilot-k9 and internal-pilot-k10 were found by the task
+  builders, starting from the published layouts above. They are internal
+  results, not published records.
+
+No third-party source code is distributed.
