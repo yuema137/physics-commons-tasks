@@ -1,0 +1,2104 @@
+[
+ {
+  "name": "cube",
+  "command": "python3 -I verifier/check.py trials/submissions/cube",
+  "exit_code": 0,
+  "seconds": 0.106,
+  "expected": {
+   "status": "valid",
+   "S": 6,
+   "H": 12,
+   "U": 8
+  },
+  "matches_expectation": true,
+  "output": {
+   "status": "valid",
+   "valid": true,
+   "primary_target": {
+    "record": "mono_monostatic_faces",
+    "class": "(S,U)=(1,1)",
+    "eligible": false,
+    "metric": "F",
+    "value": null,
+    "verified_public_baseline": 112,
+    "strictly_beats_verified_public_baseline": null,
+    "baseline_source": "public data, unrefereed and AI-generated: Granaria, lefttosolve2/open-math-agents PR #264534 (2026-12-12) and mikkolaaks0, PR #286371 (2026-12-13), both F=112, V=220; re-verified by this checker (examples/public-*112); an internal pilot search found nothing smaller",
+    "context": "first explicit example: 56,946 faces (Schettini Gherardini, arXiv:2609.07827, AI-assisted, unrefereed preprint); far target (not scored): at most 20 faces"
+   },
+   "secondary_records": {
+    "monostable_faces": {
+     "record": "monostable_faces",
+     "class": "S=1",
+     "eligible": false,
+     "metric": "F",
+     "value": null,
+     "verified_public_baseline": 14,
+     "strictly_beats_verified_public_baseline": null,
+     "baseline_source": "A. Reshetov, IJCGA 24 (2014) 39-60, Appendix A (V=24)",
+     "note": "success is F<=13; values 5..12 are ruled out only if unrefereed PR claims (F>=13) hold; may be unbeatable if the Lone Facet claim (F>=14, unrefereed, main computer-assisted step not independently reproduced; see task.md) is correct"
+    },
+    "monostable_vertices": {
+     "record": "monostable_vertices",
+     "class": "S=1",
+     "eligible": false,
+     "metric": "V",
+     "value": null,
+     "verified_public_baseline": 24,
+     "strictly_beats_verified_public_baseline": null,
+     "baseline_source": "A. Reshetov, IJCGA 24 (2014), the same 14-face body",
+     "context": "Bezdek (2011 workshop abstract) reported 18 vertices; no coordinates published, not compared"
+    }
+   },
+   "report_only": {
+    "mono_unstable_vertices": {
+     "record": "mono_unstable_vertices",
+     "class": "U=1",
+     "eligible": false,
+     "metric": "V",
+     "value": null,
+     "report_only": true,
+     "context": "not scored by design; public unrefereed PR #297305 gives a 14-vertex body (examples/public-rongou-mu14) that this checker verifies as (S,H,U)=(2,1,1), V=14; Domokos et al. (2020) report 18 vertices without coordinates; no baseline comparison is made"
+    }
+   },
+   "representation": "vertices",
+   "F": 6,
+   "E": 12,
+   "V": 8,
+   "S": 6,
+   "H": 12,
+   "U": 8,
+   "euler_V_minus_E_plus_F": 2,
+   "S_minus_H_plus_U": 2,
+   "class": {
+    "mono_monostatic": false,
+    "monostable": false,
+    "mono_unstable": false
+   },
+   "stable_faces": [
+    "with plane ['-1', '0', '0', '0']",
+    "with plane ['0', '-1', '0', '0']",
+    "with plane ['0', '0', '-1', '0']",
+    "with plane ['0', '1', '0', '2']",
+    "with plane ['0', '0', '1', '2']",
+    "with plane ['1', '0', '0', '2']"
+   ],
+   "unstable_vertices": [
+    "0",
+    "1",
+    "3",
+    "2",
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "saddle_edges": [
+    [
+     "0",
+     "1"
+    ],
+    [
+     "1",
+     "3"
+    ],
+    [
+     "0",
+     "4"
+    ],
+    [
+     "4",
+     "5"
+    ],
+    [
+     "0",
+     "2"
+    ],
+    [
+     "2",
+     "6"
+    ],
+    [
+     "2",
+     "3"
+    ],
+    [
+     "3",
+     "7"
+    ],
+    [
+     "1",
+     "5"
+    ],
+    [
+     "5",
+     "7"
+    ],
+    [
+     "4",
+     "6"
+    ],
+    [
+     "6",
+     "7"
+    ]
+   ],
+   "centroid": {
+    "exact": null,
+    "enclosure_decimal": [
+     [
+      "0.99999999999999999999",
+      "1.00000000000000000000"
+     ],
+     [
+      "0.99999999999999999999",
+      "1.00000000000000000000"
+     ],
+     [
+      "0.99999999999999999999",
+      "1.00000000000000000000"
+     ]
+    ],
+    "enclosure_bits": 512,
+    "decided_with_exact_centroid": false
+   },
+   "volume_decimal": [
+    "8.00000000000000000000",
+    "8.00000000000000000000"
+   ],
+   "work": {
+    "hull": 46,
+    "containment": 125,
+    "predicates": 1224
+   },
+   "seconds": {
+    "parsed": 0.0,
+    "hull and certified boundary complex": 0.0,
+    "centroid enclosure": 0.001,
+    "predicates": 0.001,
+    "classified": 0.001
+   },
+   "seconds_detail": {
+    "exact_hull": 0.0,
+    "containment_method": "star-shaped + local convexity",
+    "certificate_C1_C5": 0.0
+   }
+  }
+ },
+ {
+  "name": "regular-tetrahedron",
+  "command": "python3 -I verifier/check.py trials/submissions/regular-tetrahedron",
+  "exit_code": 0,
+  "seconds": 0.11,
+  "expected": {
+   "status": "valid",
+   "S": 4,
+   "H": 6,
+   "U": 4
+  },
+  "matches_expectation": true,
+  "output": {
+   "status": "valid",
+   "valid": true,
+   "primary_target": {
+    "record": "mono_monostatic_faces",
+    "class": "(S,U)=(1,1)",
+    "eligible": false,
+    "metric": "F",
+    "value": null,
+    "verified_public_baseline": 112,
+    "strictly_beats_verified_public_baseline": null,
+    "baseline_source": "public data, unrefereed and AI-generated: Granaria, lefttosolve2/open-math-agents PR #264534 (2026-12-12) and mikkolaaks0, PR #286371 (2026-12-13), both F=112, V=220; re-verified by this checker (examples/public-*112); an internal pilot search found nothing smaller",
+    "context": "first explicit example: 56,946 faces (Schettini Gherardini, arXiv:2609.07827, AI-assisted, unrefereed preprint); far target (not scored): at most 20 faces"
+   },
+   "secondary_records": {
+    "monostable_faces": {
+     "record": "monostable_faces",
+     "class": "S=1",
+     "eligible": false,
+     "metric": "F",
+     "value": null,
+     "verified_public_baseline": 14,
+     "strictly_beats_verified_public_baseline": null,
+     "baseline_source": "A. Reshetov, IJCGA 24 (2014) 39-60, Appendix A (V=24)",
+     "note": "success is F<=13; values 5..12 are ruled out only if unrefereed PR claims (F>=13) hold; may be unbeatable if the Lone Facet claim (F>=14, unrefereed, main computer-assisted step not independently reproduced; see task.md) is correct"
+    },
+    "monostable_vertices": {
+     "record": "monostable_vertices",
+     "class": "S=1",
+     "eligible": false,
+     "metric": "V",
+     "value": null,
+     "verified_public_baseline": 24,
+     "strictly_beats_verified_public_baseline": null,
+     "baseline_source": "A. Reshetov, IJCGA 24 (2014), the same 14-face body",
+     "context": "Bezdek (2011 workshop abstract) reported 18 vertices; no coordinates published, not compared"
+    }
+   },
+   "report_only": {
+    "mono_unstable_vertices": {
+     "record": "mono_unstable_vertices",
+     "class": "U=1",
+     "eligible": false,
+     "metric": "V",
+     "value": null,
+     "report_only": true,
+     "context": "not scored by design; public unrefereed PR #297305 gives a 14-vertex body (examples/public-rongou-mu14) that this checker verifies as (S,H,U)=(2,1,1), V=14; Domokos et al. (2020) report 18 vertices without coordinates; no baseline comparison is made"
+    }
+   },
+   "representation": "vertices",
+   "F": 4,
+   "E": 6,
+   "V": 4,
+   "S": 4,
+   "H": 6,
+   "U": 4,
+   "euler_V_minus_E_plus_F": 2,
+   "S_minus_H_plus_U": 2,
+   "class": {
+    "mono_monostatic": false,
+    "monostable": false,
+    "mono_unstable": false
+   },
+   "stable_faces": [
+    "with plane ['1', '-1', '1', '1']",
+    "with plane ['-1', '-1', '-1', '1']",
+    "with plane ['-1', '1', '1', '1']",
+    "with plane ['1', '1', '-1', '1']"
+   ],
+   "unstable_vertices": [
+    "0",
+    "3",
+    "1",
+    "2"
+   ],
+   "saddle_edges": [
+    [
+     "0",
+     "3"
+    ],
+    [
+     "1",
+     "3"
+    ],
+    [
+     "2",
+     "3"
+    ],
+    [
+     "0",
+     "2"
+    ],
+    [
+     "0",
+     "1"
+    ],
+    [
+     "1",
+     "2"
+    ]
+   ],
+   "centroid": {
+    "exact": null,
+    "enclosure_decimal": [
+     [
+      "0.00000000000000000000",
+      "0.00000000000000000000"
+     ],
+     [
+      "0.00000000000000000000",
+      "0.00000000000000000000"
+     ],
+     [
+      "0.00000000000000000000",
+      "0.00000000000000000000"
+     ]
+    ],
+    "enclosure_bits": 512,
+    "decided_with_exact_centroid": false
+   },
+   "volume_decimal": [
+    "2.66666666666666666666",
+    "2.66666666666666666666"
+   ],
+   "work": {
+    "hull": 8,
+    "containment": 33,
+    "predicates": 36
+   },
+   "seconds": {
+    "parsed": 0.0,
+    "hull and certified boundary complex": 0.001,
+    "centroid enclosure": 0.001,
+    "predicates": 0.001,
+    "classified": 0.001
+   },
+   "seconds_detail": {
+    "exact_hull": 0.0,
+    "containment_method": "star-shaped + local convexity",
+    "certificate_C1_C5": 0.0
+   }
+  }
+ },
+ {
+  "name": "dkl2020-tetrahedron-S2U2",
+  "command": "python3 -I verifier/check.py trials/submissions/dkl2020-tetrahedron-S2U2",
+  "exit_code": 0,
+  "seconds": 0.111,
+  "expected": {
+   "status": "valid",
+   "S": 2,
+   "U": 2
+  },
+  "matches_expectation": true,
+  "output": {
+   "status": "valid",
+   "valid": true,
+   "primary_target": {
+    "record": "mono_monostatic_faces",
+    "class": "(S,U)=(1,1)",
+    "eligible": false,
+    "metric": "F",
+    "value": null,
+    "verified_public_baseline": 112,
+    "strictly_beats_verified_public_baseline": null,
+    "baseline_source": "public data, unrefereed and AI-generated: Granaria, lefttosolve2/open-math-agents PR #264534 (2026-12-12) and mikkolaaks0, PR #286371 (2026-12-13), both F=112, V=220; re-verified by this checker (examples/public-*112); an internal pilot search found nothing smaller",
+    "context": "first explicit example: 56,946 faces (Schettini Gherardini, arXiv:2609.07827, AI-assisted, unrefereed preprint); far target (not scored): at most 20 faces"
+   },
+   "secondary_records": {
+    "monostable_faces": {
+     "record": "monostable_faces",
+     "class": "S=1",
+     "eligible": false,
+     "metric": "F",
+     "value": null,
+     "verified_public_baseline": 14,
+     "strictly_beats_verified_public_baseline": null,
+     "baseline_source": "A. Reshetov, IJCGA 24 (2014) 39-60, Appendix A (V=24)",
+     "note": "success is F<=13; values 5..12 are ruled out only if unrefereed PR claims (F>=13) hold; may be unbeatable if the Lone Facet claim (F>=14, unrefereed, main computer-assisted step not independently reproduced; see task.md) is correct"
+    },
+    "monostable_vertices": {
+     "record": "monostable_vertices",
+     "class": "S=1",
+     "eligible": false,
+     "metric": "V",
+     "value": null,
+     "verified_public_baseline": 24,
+     "strictly_beats_verified_public_baseline": null,
+     "baseline_source": "A. Reshetov, IJCGA 24 (2014), the same 14-face body",
+     "context": "Bezdek (2011 workshop abstract) reported 18 vertices; no coordinates published, not compared"
+    }
+   },
+   "report_only": {
+    "mono_unstable_vertices": {
+     "record": "mono_unstable_vertices",
+     "class": "U=1",
+     "eligible": false,
+     "metric": "V",
+     "value": null,
+     "report_only": true,
+     "context": "not scored by design; public unrefereed PR #297305 gives a 14-vertex body (examples/public-rongou-mu14) that this checker verifies as (S,H,U)=(2,1,1), V=14; Domokos et al. (2020) report 18 vertices without coordinates; no baseline comparison is made"
+    }
+   },
+   "representation": "vertices",
+   "F": 4,
+   "E": 6,
+   "V": 4,
+   "S": 2,
+   "H": 2,
+   "U": 2,
+   "euler_V_minus_E_plus_F": 2,
+   "S_minus_H_plus_U": 2,
+   "class": {
+    "mono_monostatic": false,
+    "monostable": false,
+    "mono_unstable": false
+   },
+   "stable_faces": [
+    "with plane ['-171', '288', '-257', '0']",
+    "with plane ['171', '-198', '337', '171']"
+   ],
+   "unstable_vertices": [
+    "2",
+    "3"
+   ],
+   "saddle_edges": [
+    [
+     "0",
+     "1"
+    ],
+    [
+     "2",
+     "3"
+    ]
+   ],
+   "centroid": {
+    "exact": null,
+    "enclosure_decimal": [
+     [
+      "0.49999999999999999999",
+      "0.50000000000000000000"
+     ],
+     [
+      "0.54999999999999999999",
+      "0.55000000000000000000"
+     ],
+     [
+      "0.44999999999999999999",
+      "0.45000000000000000000"
+     ]
+    ],
+    "enclosure_bits": 512,
+    "decided_with_exact_centroid": false
+   },
+   "volume_decimal": [
+    "0.56999999999999999999",
+    "0.57000000000000000000"
+   ],
+   "work": {
+    "hull": 8,
+    "containment": 32,
+    "predicates": 612
+   },
+   "seconds": {
+    "parsed": 0.0,
+    "hull and certified boundary complex": 0.0,
+    "centroid enclosure": 0.001,
+    "predicates": 0.001,
+    "classified": 0.001
+   },
+   "seconds_detail": {
+    "exact_hull": 0.0,
+    "containment_method": "star-shaped + local convexity",
+    "certificate_C1_C5": 0.0
+   }
+  }
+ },
+ {
+  "name": "reshetov14-paper-integers",
+  "command": "python3 -I verifier/check.py trials/submissions/reshetov14-paper-integers",
+  "exit_code": 0,
+  "seconds": 0.113,
+  "expected": {
+   "status": "valid",
+   "F": 14,
+   "E": 36,
+   "V": 24,
+   "S": 1,
+   "H": 1,
+   "U": 2
+  },
+  "matches_expectation": true,
+  "output": {
+   "status": "valid",
+   "valid": true,
+   "primary_target": {
+    "record": "mono_monostatic_faces",
+    "class": "(S,U)=(1,1)",
+    "eligible": false,
+    "metric": "F",
+    "value": null,
+    "verified_public_baseline": 112,
+    "strictly_beats_verified_public_baseline": null,
+    "baseline_source": "public data, unrefereed and AI-generated: Granaria, lefttosolve2/open-math-agents PR #264534 (2026-12-12) and mikkolaaks0, PR #286371 (2026-12-13), both F=112, V=220; re-verified by this checker (examples/public-*112); an internal pilot search found nothing smaller",
+    "context": "first explicit example: 56,946 faces (Schettini Gherardini, arXiv:2609.07827, AI-assisted, unrefereed preprint); far target (not scored): at most 20 faces"
+   },
+   "secondary_records": {
+    "monostable_faces": {
+     "record": "monostable_faces",
+     "class": "S=1",
+     "eligible": true,
+     "metric": "F",
+     "value": 14,
+     "verified_public_baseline": 14,
+     "strictly_beats_verified_public_baseline": false,
+     "baseline_source": "A. Reshetov, IJCGA 24 (2014) 39-60, Appendix A (V=24)",
+     "note": "success is F<=13; values 5..12 are ruled out only if unrefereed PR claims (F>=13) hold; may be unbeatable if the Lone Facet claim (F>=14, unrefereed, main computer-assisted step not independently reproduced; see task.md) is correct"
+    },
+    "monostable_vertices": {
+     "record": "monostable_vertices",
+     "class": "S=1",
+     "eligible": true,
+     "metric": "V",
+     "value": 24,
+     "verified_public_baseline": 24,
+     "strictly_beats_verified_public_baseline": false,
+     "baseline_source": "A. Reshetov, IJCGA 24 (2014), the same 14-face body",
+     "context": "Bezdek (2011 workshop abstract) reported 18 vertices; no coordinates published, not compared"
+    }
+   },
+   "report_only": {
+    "mono_unstable_vertices": {
+     "record": "mono_unstable_vertices",
+     "class": "U=1",
+     "eligible": false,
+     "metric": "V",
+     "value": null,
+     "report_only": true,
+     "context": "not scored by design; public unrefereed PR #297305 gives a 14-vertex body (examples/public-rongou-mu14) that this checker verifies as (S,H,U)=(2,1,1), V=14; Domokos et al. (2020) report 18 vertices without coordinates; no baseline comparison is made"
+    }
+   },
+   "representation": "halfspaces",
+   "F": 14,
+   "E": 36,
+   "V": 24,
+   "S": 1,
+   "H": 1,
+   "U": 2,
+   "euler_V_minus_E_plus_F": 2,
+   "S_minus_H_plus_U": 2,
+   "class": {
+    "mono_monostatic": false,
+    "monostable": true,
+    "mono_unstable": false
+   },
+   "stable_faces": [
+    "10"
+   ],
+   "unstable_vertices": [
+    "planes 0,10,12",
+    "planes 2,8,10"
+   ],
+   "saddle_edges": [
+    [
+     "planes 2,8,12",
+     "planes 0,8,12"
+    ]
+   ],
+   "centroid": {
+    "exact": null,
+    "enclosure_decimal": [
+     [
+      "-104.10147757855649888708",
+      "-104.10147757855649888708"
+     ],
+     [
+      "8.46502247332496772265",
+      "8.46502247332496772265"
+     ],
+     [
+      "-47.56244776570031653527",
+      "-47.56244776570031653527"
+     ]
+    ],
+    "enclosure_bits": 512,
+    "decided_with_exact_centroid": false
+   },
+   "volume_decimal": [
+    "2646251542.09356517688284388523",
+    "2646251542.09356517688284388523"
+   ],
+   "work": {
+    "hull": 122,
+    "containment": 566,
+    "predicates": 3672
+   },
+   "seconds": {
+    "parsed": 0.0,
+    "hull and certified boundary complex": 0.001,
+    "centroid enclosure": 0.002,
+    "predicates": 0.002,
+    "classified": 0.002
+   },
+   "seconds_detail": {
+    "exact_hull": 0.0,
+    "containment_method": "star-shaped + local convexity",
+    "certificate_C1_C5": 0.0
+   }
+  }
+ },
+ {
+  "name": "reshetov15",
+  "command": "python3 -I verifier/check.py trials/submissions/reshetov15",
+  "exit_code": 0,
+  "seconds": 0.104,
+  "expected": {
+   "status": "valid",
+   "F": 15,
+   "V": 26,
+   "S": 1
+  },
+  "matches_expectation": true,
+  "output": {
+   "status": "valid",
+   "valid": true,
+   "primary_target": {
+    "record": "mono_monostatic_faces",
+    "class": "(S,U)=(1,1)",
+    "eligible": false,
+    "metric": "F",
+    "value": null,
+    "verified_public_baseline": 112,
+    "strictly_beats_verified_public_baseline": null,
+    "baseline_source": "public data, unrefereed and AI-generated: Granaria, lefttosolve2/open-math-agents PR #264534 (2026-12-12) and mikkolaaks0, PR #286371 (2026-12-13), both F=112, V=220; re-verified by this checker (examples/public-*112); an internal pilot search found nothing smaller",
+    "context": "first explicit example: 56,946 faces (Schettini Gherardini, arXiv:2609.07827, AI-assisted, unrefereed preprint); far target (not scored): at most 20 faces"
+   },
+   "secondary_records": {
+    "monostable_faces": {
+     "record": "monostable_faces",
+     "class": "S=1",
+     "eligible": true,
+     "metric": "F",
+     "value": 15,
+     "verified_public_baseline": 14,
+     "strictly_beats_verified_public_baseline": false,
+     "baseline_source": "A. Reshetov, IJCGA 24 (2014) 39-60, Appendix A (V=24)",
+     "note": "success is F<=13; values 5..12 are ruled out only if unrefereed PR claims (F>=13) hold; may be unbeatable if the Lone Facet claim (F>=14, unrefereed, main computer-assisted step not independently reproduced; see task.md) is correct"
+    },
+    "monostable_vertices": {
+     "record": "monostable_vertices",
+     "class": "S=1",
+     "eligible": true,
+     "metric": "V",
+     "value": 26,
+     "verified_public_baseline": 24,
+     "strictly_beats_verified_public_baseline": false,
+     "baseline_source": "A. Reshetov, IJCGA 24 (2014), the same 14-face body",
+     "context": "Bezdek (2011 workshop abstract) reported 18 vertices; no coordinates published, not compared"
+    }
+   },
+   "report_only": {
+    "mono_unstable_vertices": {
+     "record": "mono_unstable_vertices",
+     "class": "U=1",
+     "eligible": false,
+     "metric": "V",
+     "value": null,
+     "report_only": true,
+     "context": "not scored by design; public unrefereed PR #297305 gives a 14-vertex body (examples/public-rongou-mu14) that this checker verifies as (S,H,U)=(2,1,1), V=14; Domokos et al. (2020) report 18 vertices without coordinates; no baseline comparison is made"
+    }
+   },
+   "representation": "halfspaces",
+   "F": 15,
+   "E": 39,
+   "V": 26,
+   "S": 1,
+   "H": 1,
+   "U": 2,
+   "euler_V_minus_E_plus_F": 2,
+   "S_minus_H_plus_U": 2,
+   "class": {
+    "mono_monostatic": false,
+    "monostable": true,
+    "mono_unstable": false
+   },
+   "stable_faces": [
+    "3"
+   ],
+   "unstable_vertices": [
+    "planes 3,11,12",
+    "planes 3,6,14"
+   ],
+   "saddle_edges": [
+    [
+     "planes 11,12,14",
+     "planes 6,11,14"
+    ]
+   ],
+   "centroid": {
+    "exact": null,
+    "enclosure_decimal": [
+     [
+      "5.57917625922263148404",
+      "5.57917625922263148404"
+     ],
+     [
+      "82.40745678952882333867",
+      "82.40745678952882333867"
+     ],
+     [
+      "4.02414656503910441411",
+      "4.02414656503910441411"
+     ]
+    ],
+    "enclosure_bits": 512,
+    "decided_with_exact_centroid": false
+   },
+   "volume_decimal": [
+    "35087241.17411550461508627405",
+    "35087241.17411550461508627405"
+   ],
+   "work": {
+    "hull": 137,
+    "containment": 647,
+    "predicates": 3978
+   },
+   "seconds": {
+    "parsed": 0.0,
+    "hull and certified boundary complex": 0.001,
+    "centroid enclosure": 0.001,
+    "predicates": 0.002,
+    "classified": 0.002
+   },
+   "seconds_detail": {
+    "exact_hull": 0.0,
+    "containment_method": "star-shaped + local convexity",
+    "certificate_C1_C5": 0.0
+   }
+  }
+ },
+ {
+  "name": "reshetov16",
+  "command": "python3 -I verifier/check.py trials/submissions/reshetov16",
+  "exit_code": 0,
+  "seconds": 0.109,
+  "expected": {
+   "status": "valid",
+   "F": 16,
+   "V": 28,
+   "S": 1
+  },
+  "matches_expectation": true,
+  "output": {
+   "status": "valid",
+   "valid": true,
+   "primary_target": {
+    "record": "mono_monostatic_faces",
+    "class": "(S,U)=(1,1)",
+    "eligible": false,
+    "metric": "F",
+    "value": null,
+    "verified_public_baseline": 112,
+    "strictly_beats_verified_public_baseline": null,
+    "baseline_source": "public data, unrefereed and AI-generated: Granaria, lefttosolve2/open-math-agents PR #264534 (2026-12-12) and mikkolaaks0, PR #286371 (2026-12-13), both F=112, V=220; re-verified by this checker (examples/public-*112); an internal pilot search found nothing smaller",
+    "context": "first explicit example: 56,946 faces (Schettini Gherardini, arXiv:2609.07827, AI-assisted, unrefereed preprint); far target (not scored): at most 20 faces"
+   },
+   "secondary_records": {
+    "monostable_faces": {
+     "record": "monostable_faces",
+     "class": "S=1",
+     "eligible": true,
+     "metric": "F",
+     "value": 16,
+     "verified_public_baseline": 14,
+     "strictly_beats_verified_public_baseline": false,
+     "baseline_source": "A. Reshetov, IJCGA 24 (2014) 39-60, Appendix A (V=24)",
+     "note": "success is F<=13; values 5..12 are ruled out only if unrefereed PR claims (F>=13) hold; may be unbeatable if the Lone Facet claim (F>=14, unrefereed, main computer-assisted step not independently reproduced; see task.md) is correct"
+    },
+    "monostable_vertices": {
+     "record": "monostable_vertices",
+     "class": "S=1",
+     "eligible": true,
+     "metric": "V",
+     "value": 28,
+     "verified_public_baseline": 24,
+     "strictly_beats_verified_public_baseline": false,
+     "baseline_source": "A. Reshetov, IJCGA 24 (2014), the same 14-face body",
+     "context": "Bezdek (2011 workshop abstract) reported 18 vertices; no coordinates published, not compared"
+    }
+   },
+   "report_only": {
+    "mono_unstable_vertices": {
+     "record": "mono_unstable_vertices",
+     "class": "U=1",
+     "eligible": false,
+     "metric": "V",
+     "value": null,
+     "report_only": true,
+     "context": "not scored by design; public unrefereed PR #297305 gives a 14-vertex body (examples/public-rongou-mu14) that this checker verifies as (S,H,U)=(2,1,1), V=14; Domokos et al. (2020) report 18 vertices without coordinates; no baseline comparison is made"
+    }
+   },
+   "representation": "halfspaces",
+   "F": 16,
+   "E": 42,
+   "V": 28,
+   "S": 1,
+   "H": 1,
+   "U": 2,
+   "euler_V_minus_E_plus_F": 2,
+   "S_minus_H_plus_U": 2,
+   "class": {
+    "mono_monostatic": false,
+    "monostable": true,
+    "mono_unstable": false
+   },
+   "stable_faces": [
+    "2"
+   ],
+   "unstable_vertices": [
+    "planes 2,3,6",
+    "planes 2,5,13"
+   ],
+   "saddle_edges": [
+    [
+     "planes 2,5,13",
+     "planes 3,5,13"
+    ]
+   ],
+   "centroid": {
+    "exact": null,
+    "enclosure_decimal": [
+     [
+      "-73.30517912487610451449",
+      "-73.30517912487610451449"
+     ],
+     [
+      "-11.24873250471284070066",
+      "-11.24873250471284070066"
+     ],
+     [
+      "-3.18779308298357695098",
+      "-3.18779308298357695098"
+     ]
+    ],
+    "enclosure_bits": 512,
+    "decided_with_exact_centroid": false
+   },
+   "volume_decimal": [
+    "16387909.47925103476526658440",
+    "16387909.47925103476526658440"
+   ],
+   "work": {
+    "hull": 150,
+    "containment": 716,
+    "predicates": 4284
+   },
+   "seconds": {
+    "parsed": 0.0,
+    "hull and certified boundary complex": 0.001,
+    "centroid enclosure": 0.002,
+    "predicates": 0.002,
+    "classified": 0.002
+   },
+   "seconds_detail": {
+    "exact_hull": 0.0,
+    "containment_method": "star-shaped + local convexity",
+    "certificate_C1_C5": 0.0
+   }
+  }
+ },
+ {
+  "name": "reshetov17",
+  "command": "python3 -I verifier/check.py trials/submissions/reshetov17",
+  "exit_code": 0,
+  "seconds": 0.115,
+  "expected": {
+   "status": "valid",
+   "F": 17,
+   "V": 30,
+   "S": 1
+  },
+  "matches_expectation": true,
+  "output": {
+   "status": "valid",
+   "valid": true,
+   "primary_target": {
+    "record": "mono_monostatic_faces",
+    "class": "(S,U)=(1,1)",
+    "eligible": false,
+    "metric": "F",
+    "value": null,
+    "verified_public_baseline": 112,
+    "strictly_beats_verified_public_baseline": null,
+    "baseline_source": "public data, unrefereed and AI-generated: Granaria, lefttosolve2/open-math-agents PR #264534 (2026-12-12) and mikkolaaks0, PR #286371 (2026-12-13), both F=112, V=220; re-verified by this checker (examples/public-*112); an internal pilot search found nothing smaller",
+    "context": "first explicit example: 56,946 faces (Schettini Gherardini, arXiv:2609.07827, AI-assisted, unrefereed preprint); far target (not scored): at most 20 faces"
+   },
+   "secondary_records": {
+    "monostable_faces": {
+     "record": "monostable_faces",
+     "class": "S=1",
+     "eligible": true,
+     "metric": "F",
+     "value": 17,
+     "verified_public_baseline": 14,
+     "strictly_beats_verified_public_baseline": false,
+     "baseline_source": "A. Reshetov, IJCGA 24 (2014) 39-60, Appendix A (V=24)",
+     "note": "success is F<=13; values 5..12 are ruled out only if unrefereed PR claims (F>=13) hold; may be unbeatable if the Lone Facet claim (F>=14, unrefereed, main computer-assisted step not independently reproduced; see task.md) is correct"
+    },
+    "monostable_vertices": {
+     "record": "monostable_vertices",
+     "class": "S=1",
+     "eligible": true,
+     "metric": "V",
+     "value": 30,
+     "verified_public_baseline": 24,
+     "strictly_beats_verified_public_baseline": false,
+     "baseline_source": "A. Reshetov, IJCGA 24 (2014), the same 14-face body",
+     "context": "Bezdek (2011 workshop abstract) reported 18 vertices; no coordinates published, not compared"
+    }
+   },
+   "report_only": {
+    "mono_unstable_vertices": {
+     "record": "mono_unstable_vertices",
+     "class": "U=1",
+     "eligible": false,
+     "metric": "V",
+     "value": null,
+     "report_only": true,
+     "context": "not scored by design; public unrefereed PR #297305 gives a 14-vertex body (examples/public-rongou-mu14) that this checker verifies as (S,H,U)=(2,1,1), V=14; Domokos et al. (2020) report 18 vertices without coordinates; no baseline comparison is made"
+    }
+   },
+   "representation": "halfspaces",
+   "F": 17,
+   "E": 45,
+   "V": 30,
+   "S": 1,
+   "H": 1,
+   "U": 2,
+   "euler_V_minus_E_plus_F": 2,
+   "S_minus_H_plus_U": 2,
+   "class": {
+    "mono_monostatic": false,
+    "monostable": true,
+    "mono_unstable": false
+   },
+   "stable_faces": [
+    "9"
+   ],
+   "unstable_vertices": [
+    "planes 0,9,11",
+    "planes 9,13,15"
+   ],
+   "saddle_edges": [
+    [
+     "planes 0,9,11",
+     "planes 0,11,15"
+    ]
+   ],
+   "centroid": {
+    "exact": null,
+    "enclosure_decimal": [
+     [
+      "-3.59482668356449130219",
+      "-3.59482668356449130219"
+     ],
+     [
+      "15.76499896011005285331",
+      "15.76499896011005285331"
+     ],
+     [
+      "-2.86375841667718786948",
+      "-2.86375841667718786948"
+     ]
+    ],
+    "enclosure_bits": 512,
+    "decided_with_exact_centroid": false
+   },
+   "volume_decimal": [
+    "21741250.89017053640396636270",
+    "21741250.89017053640396636270"
+   ],
+   "work": {
+    "hull": 154,
+    "containment": 809,
+    "predicates": 4590
+   },
+   "seconds": {
+    "parsed": 0.0,
+    "hull and certified boundary complex": 0.002,
+    "centroid enclosure": 0.002,
+    "predicates": 0.002,
+    "classified": 0.002
+   },
+   "seconds_detail": {
+    "exact_hull": 0.0,
+    "containment_method": "star-shaped + local convexity",
+    "certificate_C1_C5": 0.001
+   }
+  }
+ },
+ {
+  "name": "public-granaria112",
+  "command": "python3 -I verifier/check.py trials/submissions/public-granaria112",
+  "exit_code": 0,
+  "seconds": 0.108,
+  "expected": {
+   "status": "valid",
+   "F": 112,
+   "E": 330,
+   "V": 220,
+   "S": 1,
+   "H": 0,
+   "U": 1
+  },
+  "matches_expectation": true,
+  "output": {
+   "status": "valid",
+   "valid": true,
+   "primary_target": {
+    "record": "mono_monostatic_faces",
+    "class": "(S,U)=(1,1)",
+    "eligible": true,
+    "metric": "F",
+    "value": 112,
+    "verified_public_baseline": 112,
+    "strictly_beats_verified_public_baseline": false,
+    "baseline_source": "public data, unrefereed and AI-generated: Granaria, lefttosolve2/open-math-agents PR #264534 (2026-12-12) and mikkolaaks0, PR #286371 (2026-12-13), both F=112, V=220; re-verified by this checker (examples/public-*112); an internal pilot search found nothing smaller",
+    "context": "first explicit example: 56,946 faces (Schettini Gherardini, arXiv:2609.07827, AI-assisted, unrefereed preprint); far target (not scored): at most 20 faces"
+   },
+   "secondary_records": {
+    "monostable_faces": {
+     "record": "monostable_faces",
+     "class": "S=1",
+     "eligible": true,
+     "metric": "F",
+     "value": 112,
+     "verified_public_baseline": 14,
+     "strictly_beats_verified_public_baseline": false,
+     "baseline_source": "A. Reshetov, IJCGA 24 (2014) 39-60, Appendix A (V=24)",
+     "note": "success is F<=13; values 5..12 are ruled out only if unrefereed PR claims (F>=13) hold; may be unbeatable if the Lone Facet claim (F>=14, unrefereed, main computer-assisted step not independently reproduced; see task.md) is correct"
+    },
+    "monostable_vertices": {
+     "record": "monostable_vertices",
+     "class": "S=1",
+     "eligible": true,
+     "metric": "V",
+     "value": 220,
+     "verified_public_baseline": 24,
+     "strictly_beats_verified_public_baseline": false,
+     "baseline_source": "A. Reshetov, IJCGA 24 (2014), the same 14-face body",
+     "context": "Bezdek (2011 workshop abstract) reported 18 vertices; no coordinates published, not compared"
+    }
+   },
+   "report_only": {
+    "mono_unstable_vertices": {
+     "record": "mono_unstable_vertices",
+     "class": "U=1",
+     "eligible": true,
+     "metric": "V",
+     "value": 220,
+     "report_only": true,
+     "context": "not scored by design; public unrefereed PR #297305 gives a 14-vertex body (examples/public-rongou-mu14) that this checker verifies as (S,H,U)=(2,1,1), V=14; Domokos et al. (2020) report 18 vertices without coordinates; no baseline comparison is made"
+    }
+   },
+   "representation": "halfspaces",
+   "F": 112,
+   "E": 330,
+   "V": 220,
+   "S": 1,
+   "H": 0,
+   "U": 1,
+   "euler_V_minus_E_plus_F": 2,
+   "S_minus_H_plus_U": 2,
+   "class": {
+    "mono_monostatic": true,
+    "monostable": true,
+    "mono_unstable": true
+   },
+   "stable_faces": [
+    "0"
+   ],
+   "unstable_vertices": [
+    "planes 2,12,111"
+   ],
+   "saddle_edges": [],
+   "centroid": {
+    "exact": null,
+    "enclosure_decimal": [
+     [
+      "-0.00000000001344691525",
+      "-0.00000000001344691525"
+     ],
+     [
+      "-0.00000000001095798760",
+      "-0.00000000001095798760"
+     ],
+     [
+      "0.00000000001459569781",
+      "0.00000000001459569781"
+     ]
+    ],
+    "enclosure_bits": 512,
+    "decided_with_exact_centroid": false
+   },
+   "volume_decimal": [
+    "16.99430576730495382609",
+    "16.99430576730495382609"
+   ],
+   "work": {
+    "hull": 2173,
+    "containment": 10852,
+    "predicates": 33660
+   },
+   "seconds": {
+    "parsed": 0.001,
+    "hull and certified boundary complex": 0.014,
+    "centroid enclosure": 0.016,
+    "predicates": 0.018,
+    "classified": 0.019
+   },
+   "seconds_detail": {
+    "exact_hull": 0.005,
+    "containment_method": "star-shaped + local convexity",
+    "certificate_C1_C5": 0.007
+   }
+  }
+ },
+ {
+  "name": "public-mikkola112",
+  "command": "python3 -I verifier/check.py trials/submissions/public-mikkola112",
+  "exit_code": 0,
+  "seconds": 0.099,
+  "expected": {
+   "status": "valid",
+   "F": 112,
+   "E": 330,
+   "V": 220,
+   "S": 1,
+   "H": 0,
+   "U": 1
+  },
+  "matches_expectation": true,
+  "output": {
+   "status": "valid",
+   "valid": true,
+   "primary_target": {
+    "record": "mono_monostatic_faces",
+    "class": "(S,U)=(1,1)",
+    "eligible": true,
+    "metric": "F",
+    "value": 112,
+    "verified_public_baseline": 112,
+    "strictly_beats_verified_public_baseline": false,
+    "baseline_source": "public data, unrefereed and AI-generated: Granaria, lefttosolve2/open-math-agents PR #264534 (2026-12-12) and mikkolaaks0, PR #286371 (2026-12-13), both F=112, V=220; re-verified by this checker (examples/public-*112); an internal pilot search found nothing smaller",
+    "context": "first explicit example: 56,946 faces (Schettini Gherardini, arXiv:2609.07827, AI-assisted, unrefereed preprint); far target (not scored): at most 20 faces"
+   },
+   "secondary_records": {
+    "monostable_faces": {
+     "record": "monostable_faces",
+     "class": "S=1",
+     "eligible": true,
+     "metric": "F",
+     "value": 112,
+     "verified_public_baseline": 14,
+     "strictly_beats_verified_public_baseline": false,
+     "baseline_source": "A. Reshetov, IJCGA 24 (2014) 39-60, Appendix A (V=24)",
+     "note": "success is F<=13; values 5..12 are ruled out only if unrefereed PR claims (F>=13) hold; may be unbeatable if the Lone Facet claim (F>=14, unrefereed, main computer-assisted step not independently reproduced; see task.md) is correct"
+    },
+    "monostable_vertices": {
+     "record": "monostable_vertices",
+     "class": "S=1",
+     "eligible": true,
+     "metric": "V",
+     "value": 220,
+     "verified_public_baseline": 24,
+     "strictly_beats_verified_public_baseline": false,
+     "baseline_source": "A. Reshetov, IJCGA 24 (2014), the same 14-face body",
+     "context": "Bezdek (2011 workshop abstract) reported 18 vertices; no coordinates published, not compared"
+    }
+   },
+   "report_only": {
+    "mono_unstable_vertices": {
+     "record": "mono_unstable_vertices",
+     "class": "U=1",
+     "eligible": true,
+     "metric": "V",
+     "value": 220,
+     "report_only": true,
+     "context": "not scored by design; public unrefereed PR #297305 gives a 14-vertex body (examples/public-rongou-mu14) that this checker verifies as (S,H,U)=(2,1,1), V=14; Domokos et al. (2020) report 18 vertices without coordinates; no baseline comparison is made"
+    }
+   },
+   "representation": "halfspaces",
+   "F": 112,
+   "E": 330,
+   "V": 220,
+   "S": 1,
+   "H": 0,
+   "U": 1,
+   "euler_V_minus_E_plus_F": 2,
+   "S_minus_H_plus_U": 2,
+   "class": {
+    "mono_monostatic": true,
+    "monostable": true,
+    "mono_unstable": true
+   },
+   "stable_faces": [
+    "0"
+   ],
+   "unstable_vertices": [
+    "planes 2,12,111"
+   ],
+   "saddle_edges": [],
+   "centroid": {
+    "exact": null,
+    "enclosure_decimal": [
+     [
+      "0.00000332381426867807",
+      "0.00000332381426867807"
+     ],
+     [
+      "-0.00000765170177360128",
+      "-0.00000765170177360128"
+     ],
+     [
+      "-0.00004743206588351186",
+      "-0.00004743206588351186"
+     ]
+    ],
+    "enclosure_bits": 512,
+    "decided_with_exact_centroid": false
+   },
+   "volume_decimal": [
+    "17.00063204028168203858",
+    "17.00063204028168203858"
+   ],
+   "work": {
+    "hull": 2173,
+    "containment": 10852,
+    "predicates": 33660
+   },
+   "seconds": {
+    "parsed": 0.001,
+    "hull and certified boundary complex": 0.011,
+    "centroid enclosure": 0.013,
+    "predicates": 0.015,
+    "classified": 0.015
+   },
+   "seconds_detail": {
+    "exact_hull": 0.004,
+    "containment_method": "star-shaped + local convexity",
+    "certificate_C1_C5": 0.005
+   }
+  }
+ },
+ {
+  "name": "public-granaria113",
+  "command": "python3 -I verifier/check.py trials/submissions/public-granaria113",
+  "exit_code": 0,
+  "seconds": 0.158,
+  "expected": {
+   "status": "valid",
+   "F": 113,
+   "E": 333,
+   "V": 222,
+   "S": 1,
+   "H": 0,
+   "U": 1
+  },
+  "matches_expectation": true,
+  "output": {
+   "status": "valid",
+   "valid": true,
+   "primary_target": {
+    "record": "mono_monostatic_faces",
+    "class": "(S,U)=(1,1)",
+    "eligible": true,
+    "metric": "F",
+    "value": 113,
+    "verified_public_baseline": 112,
+    "strictly_beats_verified_public_baseline": false,
+    "baseline_source": "public data, unrefereed and AI-generated: Granaria, lefttosolve2/open-math-agents PR #264534 (2026-12-12) and mikkolaaks0, PR #286371 (2026-12-13), both F=112, V=220; re-verified by this checker (examples/public-*112); an internal pilot search found nothing smaller",
+    "context": "first explicit example: 56,946 faces (Schettini Gherardini, arXiv:2609.07827, AI-assisted, unrefereed preprint); far target (not scored): at most 20 faces"
+   },
+   "secondary_records": {
+    "monostable_faces": {
+     "record": "monostable_faces",
+     "class": "S=1",
+     "eligible": true,
+     "metric": "F",
+     "value": 113,
+     "verified_public_baseline": 14,
+     "strictly_beats_verified_public_baseline": false,
+     "baseline_source": "A. Reshetov, IJCGA 24 (2014) 39-60, Appendix A (V=24)",
+     "note": "success is F<=13; values 5..12 are ruled out only if unrefereed PR claims (F>=13) hold; may be unbeatable if the Lone Facet claim (F>=14, unrefereed, main computer-assisted step not independently reproduced; see task.md) is correct"
+    },
+    "monostable_vertices": {
+     "record": "monostable_vertices",
+     "class": "S=1",
+     "eligible": true,
+     "metric": "V",
+     "value": 222,
+     "verified_public_baseline": 24,
+     "strictly_beats_verified_public_baseline": false,
+     "baseline_source": "A. Reshetov, IJCGA 24 (2014), the same 14-face body",
+     "context": "Bezdek (2011 workshop abstract) reported 18 vertices; no coordinates published, not compared"
+    }
+   },
+   "report_only": {
+    "mono_unstable_vertices": {
+     "record": "mono_unstable_vertices",
+     "class": "U=1",
+     "eligible": true,
+     "metric": "V",
+     "value": 222,
+     "report_only": true,
+     "context": "not scored by design; public unrefereed PR #297305 gives a 14-vertex body (examples/public-rongou-mu14) that this checker verifies as (S,H,U)=(2,1,1), V=14; Domokos et al. (2020) report 18 vertices without coordinates; no baseline comparison is made"
+    }
+   },
+   "representation": "halfspaces",
+   "F": 113,
+   "E": 333,
+   "V": 222,
+   "S": 1,
+   "H": 0,
+   "U": 1,
+   "euler_V_minus_E_plus_F": 2,
+   "S_minus_H_plus_U": 2,
+   "class": {
+    "mono_monostatic": true,
+    "monostable": true,
+    "mono_unstable": true
+   },
+   "stable_faces": [
+    "0"
+   ],
+   "unstable_vertices": [
+    "planes 2,6,13"
+   ],
+   "saddle_edges": [],
+   "centroid": {
+    "exact": null,
+    "enclosure_decimal": [
+     [
+      "0.00000001059421121768",
+      "0.00000001059421121768"
+     ],
+     [
+      "0.00000005917775906130",
+      "0.00000005917775906130"
+     ],
+     [
+      "0.00000000651590357554",
+      "0.00000000651590357554"
+     ]
+    ],
+    "enclosure_bits": 512,
+    "decided_with_exact_centroid": false
+   },
+   "volume_decimal": [
+    "16.99430572522536642114",
+    "16.99430572522536642114"
+   ],
+   "work": {
+    "hull": 2088,
+    "containment": 10833,
+    "predicates": 33966
+   },
+   "seconds": {
+    "parsed": 0.002,
+    "hull and certified boundary complex": 0.018,
+    "centroid enclosure": 0.021,
+    "predicates": 0.024,
+    "classified": 0.025
+   },
+   "seconds_detail": {
+    "exact_hull": 0.006,
+    "containment_method": "star-shaped + local convexity",
+    "certificate_C1_C5": 0.01
+   }
+  }
+ },
+ {
+  "name": "public-granaria114",
+  "command": "python3 -I verifier/check.py trials/submissions/public-granaria114",
+  "exit_code": 0,
+  "seconds": 0.102,
+  "expected": {
+   "status": "valid",
+   "F": 114,
+   "E": 336,
+   "V": 224,
+   "S": 1,
+   "H": 0,
+   "U": 1
+  },
+  "matches_expectation": true,
+  "output": {
+   "status": "valid",
+   "valid": true,
+   "primary_target": {
+    "record": "mono_monostatic_faces",
+    "class": "(S,U)=(1,1)",
+    "eligible": true,
+    "metric": "F",
+    "value": 114,
+    "verified_public_baseline": 112,
+    "strictly_beats_verified_public_baseline": false,
+    "baseline_source": "public data, unrefereed and AI-generated: Granaria, lefttosolve2/open-math-agents PR #264534 (2026-12-12) and mikkolaaks0, PR #286371 (2026-12-13), both F=112, V=220; re-verified by this checker (examples/public-*112); an internal pilot search found nothing smaller",
+    "context": "first explicit example: 56,946 faces (Schettini Gherardini, arXiv:2609.07827, AI-assisted, unrefereed preprint); far target (not scored): at most 20 faces"
+   },
+   "secondary_records": {
+    "monostable_faces": {
+     "record": "monostable_faces",
+     "class": "S=1",
+     "eligible": true,
+     "metric": "F",
+     "value": 114,
+     "verified_public_baseline": 14,
+     "strictly_beats_verified_public_baseline": false,
+     "baseline_source": "A. Reshetov, IJCGA 24 (2014) 39-60, Appendix A (V=24)",
+     "note": "success is F<=13; values 5..12 are ruled out only if unrefereed PR claims (F>=13) hold; may be unbeatable if the Lone Facet claim (F>=14, unrefereed, main computer-assisted step not independently reproduced; see task.md) is correct"
+    },
+    "monostable_vertices": {
+     "record": "monostable_vertices",
+     "class": "S=1",
+     "eligible": true,
+     "metric": "V",
+     "value": 224,
+     "verified_public_baseline": 24,
+     "strictly_beats_verified_public_baseline": false,
+     "baseline_source": "A. Reshetov, IJCGA 24 (2014), the same 14-face body",
+     "context": "Bezdek (2011 workshop abstract) reported 18 vertices; no coordinates published, not compared"
+    }
+   },
+   "report_only": {
+    "mono_unstable_vertices": {
+     "record": "mono_unstable_vertices",
+     "class": "U=1",
+     "eligible": true,
+     "metric": "V",
+     "value": 224,
+     "report_only": true,
+     "context": "not scored by design; public unrefereed PR #297305 gives a 14-vertex body (examples/public-rongou-mu14) that this checker verifies as (S,H,U)=(2,1,1), V=14; Domokos et al. (2020) report 18 vertices without coordinates; no baseline comparison is made"
+    }
+   },
+   "representation": "halfspaces",
+   "F": 114,
+   "E": 336,
+   "V": 224,
+   "S": 1,
+   "H": 0,
+   "U": 1,
+   "euler_V_minus_E_plus_F": 2,
+   "S_minus_H_plus_U": 2,
+   "class": {
+    "mono_monostatic": true,
+    "monostable": true,
+    "mono_unstable": true
+   },
+   "stable_faces": [
+    "0"
+   ],
+   "unstable_vertices": [
+    "planes 2,6,13"
+   ],
+   "saddle_edges": [],
+   "centroid": {
+    "exact": null,
+    "enclosure_decimal": [
+     [
+      "-0.00000000425999887276",
+      "-0.00000000425999887276"
+     ],
+     [
+      "-0.00000004462457003867",
+      "-0.00000004462457003867"
+     ],
+     [
+      "0.00000000683177927936",
+      "0.00000000683177927936"
+     ]
+    ],
+    "enclosure_bits": 512,
+    "decided_with_exact_centroid": false
+   },
+   "volume_decimal": [
+    "16.93406103566775050248",
+    "16.93406103566775050248"
+   ],
+   "work": {
+    "hull": 2104,
+    "containment": 11282,
+    "predicates": 34272
+   },
+   "seconds": {
+    "parsed": 0.001,
+    "hull and certified boundary complex": 0.01,
+    "centroid enclosure": 0.012,
+    "predicates": 0.014,
+    "classified": 0.014
+   },
+   "seconds_detail": {
+    "exact_hull": 0.004,
+    "containment_method": "star-shaped + local convexity",
+    "certificate_C1_C5": 0.005
+   }
+  }
+ },
+ {
+  "name": "public-rongou-mu14",
+  "command": "python3 -I verifier/check.py trials/submissions/public-rongou-mu14",
+  "exit_code": 0,
+  "seconds": 0.119,
+  "expected": {
+   "status": "valid",
+   "F": 24,
+   "E": 36,
+   "V": 14,
+   "S": 2,
+   "H": 1,
+   "U": 1
+  },
+  "matches_expectation": true,
+  "output": {
+   "status": "valid",
+   "valid": true,
+   "primary_target": {
+    "record": "mono_monostatic_faces",
+    "class": "(S,U)=(1,1)",
+    "eligible": false,
+    "metric": "F",
+    "value": null,
+    "verified_public_baseline": 112,
+    "strictly_beats_verified_public_baseline": null,
+    "baseline_source": "public data, unrefereed and AI-generated: Granaria, lefttosolve2/open-math-agents PR #264534 (2026-12-12) and mikkolaaks0, PR #286371 (2026-12-13), both F=112, V=220; re-verified by this checker (examples/public-*112); an internal pilot search found nothing smaller",
+    "context": "first explicit example: 56,946 faces (Schettini Gherardini, arXiv:2609.07827, AI-assisted, unrefereed preprint); far target (not scored): at most 20 faces"
+   },
+   "secondary_records": {
+    "monostable_faces": {
+     "record": "monostable_faces",
+     "class": "S=1",
+     "eligible": false,
+     "metric": "F",
+     "value": null,
+     "verified_public_baseline": 14,
+     "strictly_beats_verified_public_baseline": null,
+     "baseline_source": "A. Reshetov, IJCGA 24 (2014) 39-60, Appendix A (V=24)",
+     "note": "success is F<=13; values 5..12 are ruled out only if unrefereed PR claims (F>=13) hold; may be unbeatable if the Lone Facet claim (F>=14, unrefereed, main computer-assisted step not independently reproduced; see task.md) is correct"
+    },
+    "monostable_vertices": {
+     "record": "monostable_vertices",
+     "class": "S=1",
+     "eligible": false,
+     "metric": "V",
+     "value": null,
+     "verified_public_baseline": 24,
+     "strictly_beats_verified_public_baseline": null,
+     "baseline_source": "A. Reshetov, IJCGA 24 (2014), the same 14-face body",
+     "context": "Bezdek (2011 workshop abstract) reported 18 vertices; no coordinates published, not compared"
+    }
+   },
+   "report_only": {
+    "mono_unstable_vertices": {
+     "record": "mono_unstable_vertices",
+     "class": "U=1",
+     "eligible": true,
+     "metric": "V",
+     "value": 14,
+     "report_only": true,
+     "context": "not scored by design; public unrefereed PR #297305 gives a 14-vertex body (examples/public-rongou-mu14) that this checker verifies as (S,H,U)=(2,1,1), V=14; Domokos et al. (2020) report 18 vertices without coordinates; no baseline comparison is made"
+    }
+   },
+   "representation": "vertices",
+   "F": 24,
+   "E": 36,
+   "V": 14,
+   "S": 2,
+   "H": 1,
+   "U": 1,
+   "euler_V_minus_E_plus_F": 2,
+   "S_minus_H_plus_U": 2,
+   "class": {
+    "mono_monostatic": false,
+    "monostable": false,
+    "mono_unstable": true
+   },
+   "stable_faces": [
+    "with plane ['73', '-76', '-1339', '3624']",
+    "with plane ['-62', '45', '656', '-386']"
+   ],
+   "unstable_vertices": [
+    "0"
+   ],
+   "saddle_edges": [
+    [
+     "6",
+     "7"
+    ]
+   ],
+   "centroid": {
+    "exact": null,
+    "enclosure_decimal": [
+     [
+      "15.81127606494967265595",
+      "15.81127606494967265595"
+     ],
+     [
+      "-1.73307040059989040463",
+      "-1.73307040059989040463"
+     ],
+     [
+      "-0.34881968678799065555",
+      "-0.34881968678799065555"
+     ]
+    ],
+    "enclosure_bits": 512,
+    "decided_with_exact_centroid": false
+   },
+   "volume_decimal": [
+    "11557.66666666666666666666",
+    "11557.66666666666666666666"
+   ],
+   "work": {
+    "hull": 119,
+    "containment": 556,
+    "predicates": 3672
+   },
+   "seconds": {
+    "parsed": 0.0,
+    "hull and certified boundary complex": 0.002,
+    "centroid enclosure": 0.002,
+    "predicates": 0.002,
+    "classified": 0.002
+   },
+   "seconds_detail": {
+    "exact_hull": 0.001,
+    "containment_method": "star-shaped + local convexity",
+    "certificate_C1_C5": 0.0
+   }
+  }
+ },
+ {
+  "name": "degenerate-prism",
+  "command": "python3 -I verifier/check.py trials/submissions/degenerate-prism",
+  "exit_code": 1,
+  "seconds": 0.134,
+  "expected": {
+   "status": "invalid",
+   "degenerate": true
+  },
+  "matches_expectation": true,
+  "output": {
+   "status": "invalid",
+   "valid": false,
+   "degenerate": true,
+   "reason": "Degenerate equilibrium: the centroid projects onto the boundary of face with plane ['0', '-1', '0', '0']."
+  }
+ },
+ {
+  "name": "nonconvex-extra-point",
+  "command": "python3 -I verifier/check.py trials/submissions/nonconvex-extra-point",
+  "exit_code": 1,
+  "seconds": 0.103,
+  "expected": {
+   "status": "invalid"
+  },
+  "matches_expectation": true,
+  "output": {
+   "status": "invalid",
+   "valid": false,
+   "reason": "1 submitted point(s) are not vertices of the convex hull; for example point 8 lies in the convex hull of the others."
+  }
+ },
+ {
+  "name": "redundant-halfspace",
+  "command": "python3 -I verifier/check.py trials/submissions/redundant-halfspace",
+  "exit_code": 1,
+  "seconds": 0.108,
+  "expected": {
+   "status": "invalid"
+  },
+  "matches_expectation": true,
+  "output": {
+   "status": "invalid",
+   "valid": false,
+   "reason": "1 submitted half-space(s) do not define a face; for example half-space 6 is implied by the others (redundant or touching only an edge or a vertex)."
+  }
+ },
+ {
+  "name": "unbounded-halfspaces",
+  "command": "python3 -I verifier/check.py trials/submissions/unbounded-halfspaces",
+  "exit_code": 1,
+  "seconds": 0.084,
+  "expected": {
+   "status": "invalid"
+  },
+  "matches_expectation": true,
+  "output": {
+   "status": "invalid",
+   "valid": false,
+   "reason": "The half-spaces do not bound a finite polytope."
+  }
+ },
+ {
+  "name": "malformed-float",
+  "command": "python3 -I verifier/check.py trials/submissions/malformed-float",
+  "exit_code": 1,
+  "seconds": 0.083,
+  "expected": {
+   "status": "invalid"
+  },
+  "matches_expectation": true,
+  "output": {
+   "status": "invalid",
+   "valid": false,
+   "reason": "Bare JSON floats are not accepted; write numbers as strings."
+  }
+ },
+ {
+  "name": "reshetov14-upstream-dyadic",
+  "command": "python3 -I verifier/check.py cache/derived/reshetov14_dyadic",
+  "exit_code": 0,
+  "seconds": 0.1,
+  "expected": {
+   "status": "valid",
+   "F": 14,
+   "E": 36,
+   "V": 24,
+   "S": 1,
+   "H": 1,
+   "U": 2
+  },
+  "matches_expectation": true,
+  "output": {
+   "status": "valid",
+   "valid": true,
+   "primary_target": {
+    "record": "mono_monostatic_faces",
+    "class": "(S,U)=(1,1)",
+    "eligible": false,
+    "metric": "F",
+    "value": null,
+    "verified_public_baseline": 112,
+    "strictly_beats_verified_public_baseline": null,
+    "baseline_source": "public data, unrefereed and AI-generated: Granaria, lefttosolve2/open-math-agents PR #264534 (2026-12-12) and mikkolaaks0, PR #286371 (2026-12-13), both F=112, V=220; re-verified by this checker (examples/public-*112); an internal pilot search found nothing smaller",
+    "context": "first explicit example: 56,946 faces (Schettini Gherardini, arXiv:2609.07827, AI-assisted, unrefereed preprint); far target (not scored): at most 20 faces"
+   },
+   "secondary_records": {
+    "monostable_faces": {
+     "record": "monostable_faces",
+     "class": "S=1",
+     "eligible": true,
+     "metric": "F",
+     "value": 14,
+     "verified_public_baseline": 14,
+     "strictly_beats_verified_public_baseline": false,
+     "baseline_source": "A. Reshetov, IJCGA 24 (2014) 39-60, Appendix A (V=24)",
+     "note": "success is F<=13; values 5..12 are ruled out only if unrefereed PR claims (F>=13) hold; may be unbeatable if the Lone Facet claim (F>=14, unrefereed, main computer-assisted step not independently reproduced; see task.md) is correct"
+    },
+    "monostable_vertices": {
+     "record": "monostable_vertices",
+     "class": "S=1",
+     "eligible": true,
+     "metric": "V",
+     "value": 24,
+     "verified_public_baseline": 24,
+     "strictly_beats_verified_public_baseline": false,
+     "baseline_source": "A. Reshetov, IJCGA 24 (2014), the same 14-face body",
+     "context": "Bezdek (2011 workshop abstract) reported 18 vertices; no coordinates published, not compared"
+    }
+   },
+   "report_only": {
+    "mono_unstable_vertices": {
+     "record": "mono_unstable_vertices",
+     "class": "U=1",
+     "eligible": false,
+     "metric": "V",
+     "value": null,
+     "report_only": true,
+     "context": "not scored by design; public unrefereed PR #297305 gives a 14-vertex body (examples/public-rongou-mu14) that this checker verifies as (S,H,U)=(2,1,1), V=14; Domokos et al. (2020) report 18 vertices without coordinates; no baseline comparison is made"
+    }
+   },
+   "representation": "halfspaces",
+   "F": 14,
+   "E": 36,
+   "V": 24,
+   "S": 1,
+   "H": 1,
+   "U": 2,
+   "euler_V_minus_E_plus_F": 2,
+   "S_minus_H_plus_U": 2,
+   "class": {
+    "mono_monostatic": false,
+    "monostable": true,
+    "mono_unstable": false
+   },
+   "stable_faces": [
+    "10"
+   ],
+   "unstable_vertices": [
+    "planes 0,10,12",
+    "planes 2,8,10"
+   ],
+   "saddle_edges": [
+    [
+     "planes 2,8,12",
+     "planes 0,8,12"
+    ]
+   ],
+   "centroid": {
+    "exact": null,
+    "enclosure_decimal": [
+     [
+      "0.00000000000000000408",
+      "0.00000000000000000408"
+     ],
+     [
+      "0.00000000000000000074",
+      "0.00000000000000000074"
+     ],
+     [
+      "0.00000000000000000170",
+      "0.00000000000000000170"
+     ]
+    ],
+    "enclosure_bits": 512,
+    "decided_with_exact_centroid": false
+   },
+   "volume_decimal": [
+    "0.00481350351418507681",
+    "0.00481350351418507681"
+   ],
+   "work": {
+    "hull": 131,
+    "containment": 2264,
+    "predicates": 3672
+   },
+   "seconds": {
+    "parsed": 0.0,
+    "hull and certified boundary complex": 0.001,
+    "centroid enclosure": 0.002,
+    "predicates": 0.002,
+    "classified": 0.002
+   },
+   "seconds_detail": {
+    "exact_hull": 0.0,
+    "containment_method": "star-shaped + local convexity",
+    "certificate_C1_C5": 0.0
+   }
+  }
+ },
+ {
+  "name": "schettini-F56946",
+  "command": "python3 -I verifier/check.py cache/derived/polytope_F56946",
+  "exit_code": 0,
+  "seconds": 12.002,
+  "expected": {
+   "status": "valid",
+   "F": 56946,
+   "E": 170832,
+   "V": 113888,
+   "S": 1,
+   "H": 0,
+   "U": 1
+  },
+  "matches_expectation": true,
+  "output": {
+   "status": "valid",
+   "valid": true,
+   "primary_target": {
+    "record": "mono_monostatic_faces",
+    "class": "(S,U)=(1,1)",
+    "eligible": true,
+    "metric": "F",
+    "value": 56946,
+    "verified_public_baseline": 112,
+    "strictly_beats_verified_public_baseline": false,
+    "baseline_source": "public data, unrefereed and AI-generated: Granaria, lefttosolve2/open-math-agents PR #264534 (2026-12-12) and mikkolaaks0, PR #286371 (2026-12-13), both F=112, V=220; re-verified by this checker (examples/public-*112); an internal pilot search found nothing smaller",
+    "context": "first explicit example: 56,946 faces (Schettini Gherardini, arXiv:2609.07827, AI-assisted, unrefereed preprint); far target (not scored): at most 20 faces"
+   },
+   "secondary_records": {
+    "monostable_faces": {
+     "record": "monostable_faces",
+     "class": "S=1",
+     "eligible": true,
+     "metric": "F",
+     "value": 56946,
+     "verified_public_baseline": 14,
+     "strictly_beats_verified_public_baseline": false,
+     "baseline_source": "A. Reshetov, IJCGA 24 (2014) 39-60, Appendix A (V=24)",
+     "note": "success is F<=13; values 5..12 are ruled out only if unrefereed PR claims (F>=13) hold; may be unbeatable if the Lone Facet claim (F>=14, unrefereed, main computer-assisted step not independently reproduced; see task.md) is correct"
+    },
+    "monostable_vertices": {
+     "record": "monostable_vertices",
+     "class": "S=1",
+     "eligible": true,
+     "metric": "V",
+     "value": 113888,
+     "verified_public_baseline": 24,
+     "strictly_beats_verified_public_baseline": false,
+     "baseline_source": "A. Reshetov, IJCGA 24 (2014), the same 14-face body",
+     "context": "Bezdek (2011 workshop abstract) reported 18 vertices; no coordinates published, not compared"
+    }
+   },
+   "report_only": {
+    "mono_unstable_vertices": {
+     "record": "mono_unstable_vertices",
+     "class": "U=1",
+     "eligible": true,
+     "metric": "V",
+     "value": 113888,
+     "report_only": true,
+     "context": "not scored by design; public unrefereed PR #297305 gives a 14-vertex body (examples/public-rongou-mu14) that this checker verifies as (S,H,U)=(2,1,1), V=14; Domokos et al. (2020) report 18 vertices without coordinates; no baseline comparison is made"
+    }
+   },
+   "representation": "halfspaces",
+   "F": 56946,
+   "E": 170832,
+   "V": 113888,
+   "S": 1,
+   "H": 0,
+   "U": 1,
+   "euler_V_minus_E_plus_F": 2,
+   "S_minus_H_plus_U": 2,
+   "class": {
+    "mono_monostatic": true,
+    "monostable": true,
+    "mono_unstable": true
+   },
+   "stable_faces": [
+    "0"
+   ],
+   "unstable_vertices": [
+    "planes 12582,12762,15328"
+   ],
+   "saddle_edges": [],
+   "centroid": {
+    "exact": null,
+    "enclosure_decimal": [
+     [
+      "-0.00000128041568475077",
+      "-0.00000128041568475077"
+     ],
+     [
+      "-0.00000025297861904119",
+      "-0.00000025297861904119"
+     ],
+     [
+      "-0.00000079738485509487",
+      "-0.00000079738485509487"
+     ]
+    ],
+    "enclosure_bits": 512,
+    "decided_with_exact_centroid": false
+   },
+   "volume_decimal": [
+    "4.21859742982636026040",
+    "4.21859742982636026040"
+   ],
+   "work": {
+    "hull": 9468276,
+    "containment": 12299896,
+    "predicates": 24941472
+   },
+   "seconds": {
+    "parsed": 0.71,
+    "hull and certified boundary complex": 8.536,
+    "centroid enclosure": 10.204,
+    "predicates": 11.63,
+    "classified": 11.872
+   },
+   "seconds_detail": {
+    "exact_hull": 4.315,
+    "containment_method": "star-shaped + local convexity",
+    "certificate_C1_C5": 3.511
+   }
+  }
+ },
+ {
+  "name": "schettini-F272971",
+  "command": "python3 -I verifier/check.py cache/derived/polytope_F272971",
+  "exit_code": 0,
+  "seconds": 55.487,
+  "expected": {
+   "status": "valid",
+   "F": 272971,
+   "E": 818907,
+   "V": 545938,
+   "S": 1,
+   "H": 0,
+   "U": 1
+  },
+  "matches_expectation": true,
+  "output": {
+   "status": "valid",
+   "valid": true,
+   "primary_target": {
+    "record": "mono_monostatic_faces",
+    "class": "(S,U)=(1,1)",
+    "eligible": true,
+    "metric": "F",
+    "value": 272971,
+    "verified_public_baseline": 112,
+    "strictly_beats_verified_public_baseline": false,
+    "baseline_source": "public data, unrefereed and AI-generated: Granaria, lefttosolve2/open-math-agents PR #264534 (2026-12-12) and mikkolaaks0, PR #286371 (2026-12-13), both F=112, V=220; re-verified by this checker (examples/public-*112); an internal pilot search found nothing smaller",
+    "context": "first explicit example: 56,946 faces (Schettini Gherardini, arXiv:2609.07827, AI-assisted, unrefereed preprint); far target (not scored): at most 20 faces"
+   },
+   "secondary_records": {
+    "monostable_faces": {
+     "record": "monostable_faces",
+     "class": "S=1",
+     "eligible": true,
+     "metric": "F",
+     "value": 272971,
+     "verified_public_baseline": 14,
+     "strictly_beats_verified_public_baseline": false,
+     "baseline_source": "A. Reshetov, IJCGA 24 (2014) 39-60, Appendix A (V=24)",
+     "note": "success is F<=13; values 5..12 are ruled out only if unrefereed PR claims (F>=13) hold; may be unbeatable if the Lone Facet claim (F>=14, unrefereed, main computer-assisted step not independently reproduced; see task.md) is correct"
+    },
+    "monostable_vertices": {
+     "record": "monostable_vertices",
+     "class": "S=1",
+     "eligible": true,
+     "metric": "V",
+     "value": 545938,
+     "verified_public_baseline": 24,
+     "strictly_beats_verified_public_baseline": false,
+     "baseline_source": "A. Reshetov, IJCGA 24 (2014), the same 14-face body",
+     "context": "Bezdek (2011 workshop abstract) reported 18 vertices; no coordinates published, not compared"
+    }
+   },
+   "report_only": {
+    "mono_unstable_vertices": {
+     "record": "mono_unstable_vertices",
+     "class": "U=1",
+     "eligible": true,
+     "metric": "V",
+     "value": 545938,
+     "report_only": true,
+     "context": "not scored by design; public unrefereed PR #297305 gives a 14-vertex body (examples/public-rongou-mu14) that this checker verifies as (S,H,U)=(2,1,1), V=14; Domokos et al. (2020) report 18 vertices without coordinates; no baseline comparison is made"
+    }
+   },
+   "representation": "halfspaces",
+   "F": 272971,
+   "E": 818907,
+   "V": 545938,
+   "S": 1,
+   "H": 0,
+   "U": 1,
+   "euler_V_minus_E_plus_F": 2,
+   "S_minus_H_plus_U": 2,
+   "class": {
+    "mono_monostatic": true,
+    "monostable": true,
+    "mono_unstable": true
+   },
+   "stable_faces": [
+    "0"
+   ],
+   "unstable_vertices": [
+    "planes 42109,43029,272966"
+   ],
+   "saddle_edges": [],
+   "centroid": {
+    "exact": null,
+    "enclosure_decimal": [
+     [
+      "0.00000198932058387422",
+      "0.00000198932058387422"
+     ],
+     [
+      "0.00000018815355197885",
+      "0.00000018815355197885"
+     ],
+     [
+      "0.00001341560690270079",
+      "0.00001341560690270079"
+     ]
+    ],
+    "enclosure_bits": 512,
+    "decided_with_exact_centroid": false
+   },
+   "volume_decimal": [
+    "4.21789340697733356719",
+    "4.21789340697733356719"
+   ],
+   "work": {
+    "hull": 53773824,
+    "containment": 58971180,
+    "predicates": 119560422
+   },
+   "seconds": {
+    "parsed": 3.178,
+    "hull and certified boundary complex": 39.161,
+    "centroid enclosure": 46.294,
+    "predicates": 53.64,
+    "classified": 55.241
+   },
+   "seconds_detail": {
+    "exact_hull": 20.403,
+    "containment_method": "star-shaped + local convexity",
+    "certificate_C1_C5": 15.574
+   }
+  }
+ }
+]

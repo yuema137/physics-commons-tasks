@@ -1,0 +1,5 @@
+cache
+trials/submissions
+**/__pycache__
+.git
+publication

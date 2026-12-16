@@ -1,0 +1,48 @@
+Monostatic polyhedra task (Physics Commons proposal), prepared 2026-12-15/16.
+Copyright 2026 the contributors listed in task.json.
+
+Original source code (verifier/, tools/, tests/, trials/*.py) is licensed
+under the Apache License 2.0; see LICENSES/Apache-2.0.txt.
+Original text, documentation and data are licensed under CC BY 4.0; see
+LICENSES/CC-BY-4.0.txt.
+
+Third-party data shipped in this package
+----------------------------------------
+
+1. Public bodies from lefttosolve2/open-math-agents
+   (https://github.com/lefttosolve2/open-math-agents), Apache License 2.0
+   (see LICENSES/Apache-2.0.txt). The integer half-space or vertex data
+   below were extracted statically, without running the original code,
+   and re-encoded in this task's JSON format. Credit goes to the PR
+   authors:
+     examples/public-granaria112   Granaria, PR #264534 (as re-encoded in
+                                   PR #286371 by mikkolaaks0)
+     examples/public-mikkola112    mikkolaaks0, PR #286371
+     examples/public-granaria113   Granaria, PR #247861
+     examples/public-rongou-mu14   rongou, PR #297305
+   The data are unrefereed and AI-generated. They are reproduced as
+   baselines and examples only.
+
+2. examples/public-granaria114: Dr. Jo (F.R. Granaria AC), "A Homogeneous
+   Mono-Monostatic Convex Polyhedron with 114 Faces and Exact Integer
+   Certification", Zenodo, doi:10.5281/zenodo.25061767 (2026-12-10),
+   licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+   The half-space data were extracted from the record's run.py and
+   re-encoded; no other changes were made.
+
+3. data/reshetov2014_appendix.json and examples/reshetov14 to
+   examples/reshetov17: integer face normals from Appendix A of
+   A. Reshetov, "A unistable polyhedron with 14 faces", Int. J. Comput.
+   Geom. Appl. 24 (2014) 39-60, doi:10.1142/S0218195914500022. They are
+   reproduced as factual data with attribution; the paper is not
+   redistributed.
+
+4. examples/dkl2020-*: one-decimal vertex coordinates printed in
+   Tables 1-2 of G. Domokos, F. Kovacs, Z. Langi, K. Regos, P. T. Varga,
+   "Balancing polyhedra", Ars Math. Contemp. 19 (2020) 95-124,
+   doi:10.26493/1855-3974.2120.085 (CC BY 4.0).
+
+Data that are not shipped: the 56,946- and 272,971-face polytopes of
+T. Schettini Gherardini (MIT License; certified_gomboc@72aabdb) are
+downloaded on demand by tools/fetch_published.py. Their licence notice
+is reproduced in data/SOURCES.md.
