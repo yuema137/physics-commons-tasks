@@ -173,3 +173,24 @@ For readability, the certified interval at \(q=9\) is approximately
 endpoints used for comparison; the JSON contains exact fractions. At \(q=12\),
 the exact-recurrence path encloses a temperature approximately
 \(5.007049690542645\).
+
+## Numerical value of \(K_\triangle\) (revision 3)
+
+The exact constant of Eqs. (76) and (84) of arXiv:2605.10017v2 is
+
+\[
+\kappa(t_\triangle)=4.879312689440603\ldots,\qquad
+K_\triangle=\frac{2\log6}{\log2}+2\log\frac1{\log2}-\kappa(t_\triangle)=1.0236381531650381\ldots
+\]
+
+computed from \(Y_n=F^n(2+\sqrt3)\) with the corrected estimator
+\((Y_n-2n+2\log n-2\log n/n)/(1-1/n)\), which follows from
+\(Y_n=2n-2\log n+\kappa+(2\log n-\kappa)/n+O(\log^2n/n^2)\); estimates at
+\(n=10^3,\dots,4\cdot10^5\) agree to ten digits. Two other values are in circulation and are **not**
+the curve: the rounded \(K_\triangle=1.024\) of Eq. (93) gives
+\(\theta^*(6)\approx3.640723<4/\log3=3.640957\) and \(\theta^*(12)\approx5.006791<\theta_{\rm Laves\text{-}Star}=5.007050\),
+so the triangular and Laves-Star lattices would themselves exceed it; the value
+\(K_\triangle\approx1.0233\) quoted in some 2026 preprints gives \(\theta^*(6)\approx3.641175>4/\log3\).
+The evaluator never uses a decimal \(K_\triangle\): the reciprocal representation above is
+algebraically equivalent to the exact constant, and `trials/test_exact_curve.py` checks
+\(\theta^*(6)=4/\log3\), \(\theta^*(12)=\theta_{\rm Laves\text{-}Star}\) and separation from both rounded curves.

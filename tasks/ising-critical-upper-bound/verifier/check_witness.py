@@ -8,6 +8,8 @@ from pathlib import Path
 from ising import verify, Budget, Invalid, Exhausted
 from ising_curve import reciprocal_curve_interval
 
+PUBLISHED_UPPER_BOUND=8
+
 def unique(pairs):
     d={}
     for k,v in pairs:
@@ -35,7 +37,9 @@ def parse_claim(data):
     if not isinstance(data,dict) or set(data)!={'schema','q0'} or type(data['schema']) is not int or data['schema']!=1:
         raise Invalid('claim must contain schema:1 and q0 only')
     q=data['q0']
-    if type(q) is not int or not 7<=q<=192: raise Invalid('q0 must be an integer in [7,192]')
+    # Revision 3: Gowda (Zenodo 10.5281/zenodo.25194727, 14 Dec 2026) gives an exact
+    # degree-8 counterexample, so the open range is 7 <= q_min <= 8.
+    if type(q) is not int or q not in (7,PUBLISHED_UPPER_BOUND): raise Invalid('q0 must be 7 or 8')
     return q
 
 def witness(data,q0,budget=None):
@@ -57,7 +61,7 @@ def witness(data,q0,budget=None):
     else: status='inconclusive';is_witness=None
     result.update(status=status,network_valid=result.get('valid'),valid=is_witness,witness_verified=is_witness,q0=q0,
       minimum_degree_verified=False,minimum_degree_upper_bound=q0 if is_witness else None,
-      improves_published_upper_bound=bool(is_witness and q0<192),
+      improves_published_upper_bound=bool(is_witness and q0<PUBLISHED_UPPER_BOUND),
       curve_weight_interval=list(map(str,(lower,upper))),curve_method=method,
       total_work_used=budget.used if budget is not None else None,
       scope='one exact counterexample establishes only an upper bound, not minimality')

@@ -1,20 +1,21 @@
 {
   "id": "ising-first-counterexample-degree",
   "title": "Smallest neighbour count beating the Apollonian Ising curve",
-  "status": "submitted-for-review",
+  "status": "revision-3-local-draft-not-published",
   "statement": "task.md",
   "statement_zh": "task.zh.md",
   "answer_types": [
     "exact_network_and_lean_minimality_proof"
   ],
-  "completion_target": "Determine q_min, not merely exhibit a counterexample",
+  "completion_target": "Decide whether q_min = 7 or q_min = 8",
   "known_published_range": {
     "lower": 7,
-    "upper": 192
+    "upper": 8,
+    "upper_source": "Gowda, Zenodo 10.5281/zenodo.25194727 (14 Dec 2026), 16-vertex degree-8 lattice"
   },
   "claim_schema": {
     "schema": 1,
-    "q0": "integer in [7,192] equal to actual maximum degree"
+    "q0": "7 or 8, equal to the actual maximum degree"
   },
   "witness_checker": "python3 verifier/check_witness.py SUBMISSION_DIRECTORY",
   "paired_checker": "python3 verifier/check.py SUBMISSION_DIRECTORY",
@@ -60,10 +61,19 @@
     "https://doi.org/10.5281/zenodo.24699098",
     "https://arxiv.org/abs/2601.02502",
     "https://arxiv.org/html/2605.10017v2",
-    "https://doi.org/10.1214/EJP.v18-2352"
+    "https://doi.org/10.1214/EJP.v18-2352",
+    "https://doi.org/10.5281/zenodo.25194727",
+    "https://doi.org/10.5281/zenodo.25177556",
+    "https://doi.org/10.5281/zenodo.25183412"
   ],
   "online_issue": "https://github.com/OpenRSI-Foundation/physics-commons/issues/902",
   "proof_checker": "python3 verifier/check_proof.py SUBMISSION_DIRECTORY",
   "acceptance_exit_code": 0,
-  "partial_result_exit_code": 1
+  "partial_result_exit_code": 1,
+  "curve_constant": {
+    "K_Delta_exact": "1.0236381531650381...",
+    "definition": "arXiv:2605.10017v2 Eqs. (76),(84)",
+    "rounded_1.024_not_used": true
+  },
+  "online_modified": false
 }

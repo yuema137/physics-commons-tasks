@@ -1,0 +1,3 @@
+Best published degree-7 lattice: degree-3 star in one of the six faces of the
+sqrt3 x sqrt3 triangular supercell ((7,7,7,3), 4 vertices per cell), theta ~ 3.910668
+(Gowda 2026, Remark 1.5; also found by the #901 maintainer review). Stays below theta*(7).

@@ -1,0 +1,7 @@
+Degree-8 lattice Lambda_8 of N. O. Gowda, "Refuting Apollonian Ising Optimality for
+Every Coordination Number q_max >= 8", Zenodo 10.5281/zenodo.25194727 (v1.1; v1.0
+10.5281/zenodo.25177556), 14 Dec 2026, Section 5 and Table 1: sqrt3 x sqrt3 triangular
+supercell, one upward face carrying the mid-triangle cavity with core K_8.
+Re-drawn from the paper text by Yue Ma's independent script;
+no code from the preprint was used. 16 vertex orbits, 48 edge orbits, actual max degree 8.
+This is a published construction reproduced as a control, not an original result.

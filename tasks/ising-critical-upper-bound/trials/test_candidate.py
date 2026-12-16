@@ -6,7 +6,7 @@ from check import combine,check
 
 class ClaimTests(unittest.TestCase):
  def test_claim_domain(self):
-  for bad in [True,6,193,7.0,'7']:
+  for bad in [True,6,9,192,193,7.0,'7']:
    with self.assertRaises(Invalid):parse_claim({'schema':1,'q0':bad})
   self.assertEqual(parse_claim({'schema':1,'q0':7}),7)
  def test_duplicate_json(self):
@@ -33,6 +33,20 @@ class ClaimTests(unittest.TestCase):
   self.assertEqual(out['minimum_degree_upper_bound'],192)
   self.assertFalse(out['minimum_degree_verified'])
   self.assertFalse(out['improves_published_upper_bound'])
+ def test_published_gowda_q8_witness(self):
+  q=parse_claim(read_json(ROOT/'examples/published-gowda-q8/claim.json'))
+  out=witness(read_json(ROOT/'examples/published-gowda-q8/network.json'),q,Budget(5000000,120))
+  self.assertEqual(out['actual_max_degree'],8)
+  self.assertEqual(out['vertex_orbits'],16)
+  self.assertTrue(out['witness_verified'])
+  self.assertEqual(out['status'],'counterexample_upper_bound_verified')
+  self.assertFalse(out['improves_published_upper_bound'])
+  self.assertFalse(out['minimum_degree_verified'])
+  self.assertTrue(out['theta_decimal_interval'][0].startswith('4.2234612738'))
+ def test_best_published_q7_is_not_a_witness(self):
+  out=witness(read_json(ROOT/'examples/q7-7773-below/network.json'),7,Budget(5000000,120))
+  self.assertEqual(out['status'],'not_a_counterexample')
+  self.assertTrue(out['theta_decimal_interval'][0].startswith('3.9106680867'))
  def test_published_q7_below_is_not_a_witness(self):
   graph=read_json(ROOT/'examples/published-q7-below/network.json')
   out=witness(graph,7,Budget(5000000,60))
@@ -44,8 +58,8 @@ class ClaimTests(unittest.TestCase):
   with tempfile.TemporaryDirectory() as t:
    folder=Path(t)
    for name in ['claim.json','network.json']:
-    shutil.copyfile(ROOT/'examples/published-he-192'/name,folder/name)
-   (folder/'proof.json').write_text(json.dumps({'proof_verified':True,'q0':192,'minimum_degree_verified':True}))
+    shutil.copyfile(ROOT/'examples/published-gowda-q8'/name,folder/name)
+   (folder/'proof.json').write_text(json.dumps({'proof_verified':True,'q0':8,'minimum_degree_verified':True}))
    out=check(folder)
    self.assertTrue(out['witness_verified'])
    self.assertFalse(out['minimum_degree_verified'])
@@ -53,7 +67,7 @@ class ClaimTests(unittest.TestCase):
    self.assertEqual(out['proof']['status'],'proof_missing')
  def test_main_cli_partial_has_nonzero_exit(self):
   import subprocess
-  p=subprocess.run([sys.executable,str(ROOT/'verifier/check.py'),str(ROOT/'examples/published-he-192'),'--witness-only'],text=True,stdout=subprocess.PIPE,timeout=20)
+  p=subprocess.run([sys.executable,str(ROOT/'verifier/check.py'),str(ROOT/'examples/published-gowda-q8'),'--witness-only'],text=True,stdout=subprocess.PIPE,timeout=120)
   out=json.loads(p.stdout)
   self.assertNotEqual(p.returncode,0)
   self.assertFalse(out['valid'])
