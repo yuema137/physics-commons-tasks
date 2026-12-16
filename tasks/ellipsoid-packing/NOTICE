@@ -1,0 +1,27 @@
+Ellipsoid packing task (Physics Commons proposal), prepared 2026-12-15/16.
+
+Licensing
+- Original source code (all *.py files and the Dockerfile): Apache License
+  2.0, LICENSES/Apache-2.0.txt,
+  https://www.apache.org/licenses/LICENSE-2.0
+- Original text and data (all other files: task.md, README.md, docs/,
+  data/, examples/, JSON and log records): Creative Commons Attribution 4.0 International,
+  LICENSES/CC-BY-4.0.txt, https://creativecommons.org/licenses/by/4.0/
+
+Attribution
+- data/sqtr-jin2017-coordinates.json is our verbatim transcription of the
+  numerical configuration printed in the Supplementary Data of W. Jin,
+  Y. Jiao, L. Liu, Y. Yuan, S. Li, "Novel dense crystalline packings of
+  ellipsoids", arXiv:1608.07697v1, published as "Dense crystalline packings
+  of ellipsoids", Phys. Rev. E 95, 033003 (2017), doi:10.1103/PhysRevE.95.033003.
+  Please cite that work when using it. examples/sqtr-published-93-64 and
+  examples/sqtr-compressed-93-64 are rational reconstructions derived from
+  it. examples/sqtr-continued-3-2 (internal pilot of the task builders) is
+  derived from it by shape continuation and relaxation.
+- examples/sm2-* follow the construction of A. Donev, F. H. Stillinger,
+  P. M. Chaikin, S. Torquato, Phys. Rev. Lett. 92, 255506 (2004),
+  doi:10.1103/PhysRevLett.92.255506.
+- The SM2 and SQ-TR examples reproduce prior work and are not new packings.
+
+No third-party documents, figures or source code are redistributed.
+data/SOURCES.md gives URLs and SHA-256 checksums of the sources consulted.

@@ -1,0 +1,1 @@
+python3 verifier/check.py trials/submissions/sm2-self-dual-93-64

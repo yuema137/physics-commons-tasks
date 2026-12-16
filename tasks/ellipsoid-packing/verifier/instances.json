@@ -1,0 +1,121 @@
+{
+ "self-dual-93-64": {
+  "semi_axes_squared": [
+   "93/64",
+   "1",
+   "64/93"
+  ],
+  "alpha": "93/64",
+  "significance_margin": "0.000001",
+  "beta": "1/2",
+  "why": "Headline shape of Jin et al. (2017): self-dual ellipsoid at the SQ-TR density peak. Semi-axes sqrt(93/64) : 1 : sqrt(64/93) are exactly the published ones (scaled b=1).",
+  "baselines": [
+   {
+    "name": "SM2 (Donev et al. 2004), exact",
+    "status": "verified",
+    "threshold_interval": [
+     "0.7508547588144612741361004168193991557710",
+     "0.7508547588144612741361004168193991557711"
+    ],
+    "reduced_threshold_interval": [
+     "0.23900449281878876367151518083171216412819384378203",
+     "0.23900449281878876367151518083171216412819384378204"
+    ],
+    "kind": "published",
+    "label": "Published (Donev et al. 2004)",
+    "source": "published paper (Donev et al., PRL 92, 255506 (2004)); exact SM2 density derived in docs/verification.md",
+    "how": "Exact supremum of the SM2 family for this shape; in-plane semi-axes are body axes 0,2. A rational SM2 packing within 1e-11 (examples/sm2-self-dual-93-64) passes the checker."
+   },
+   {
+    "name": "SQ-TR (Jin et al. 2017), reconstructed from published Supplementary Data",
+    "status": "verified",
+    "threshold_interval": [
+     "0.7580600091357316579551317176602840055639",
+     "0.7580600091357316579551317176602840055640"
+    ],
+    "reduced_threshold_interval": [
+     "1953125000000000000000000000000000000000000000000000000000000000000000000000000000000000000/8094244621264435645138644036309309559681218887707074056855074609222822791660649884389899041",
+     "1953125000000000000000000000000000000000000000000000000000000000000000000000000000000000000/8094244621264435645138644036309309559681218887707074056855074609222822791660649884389899041"
+    ],
+    "kind": "published",
+    "label": "Published (Jin et al. 2017, printed data)",
+    "source": "public data (Jin et al., arXiv:1608.07697v1 Supplementary Data), reproduced and verified",
+    "how": "The larger of two densities: Jin et al.'s printed data, and that packing (as an exactly verified rational reconstruction) compressed uniformly until just before its first exact overlap. The second is the larger (examples/sqtr-compressed-93-64)."
+   }
+  ]
+ },
+ "alpha-3-2-beta-0.35": {
+  "semi_axes_squared": [
+   "9/4",
+   "4/3",
+   "1"
+  ],
+  "alpha": "3/2",
+  "significance_margin": "0.000001",
+  "beta": "ln(4/3)/(2 ln(3/2)) = 0.3547...",
+  "why": "alpha inside (1.365,1.5625) with beta<1/2, an unexplored skewness.",
+  "baselines": [
+   {
+    "name": "SM2 (Donev et al. 2004), exact",
+    "status": "verified",
+    "threshold_interval": [
+     "0.7534074635549316311715195740199621012686",
+     "0.7534074635549316311715195740199621012687"
+    ],
+    "reduced_threshold_interval": [
+     "0.13845843489475816872810202637481441980452294302947",
+     "0.13845843489475816872810202637481441980452294302948"
+    ],
+    "kind": "published",
+    "label": "Published (Donev et al. 2004)",
+    "source": "published paper (Donev et al., PRL 92, 255506 (2004)); exact SM2 density derived in docs/verification.md",
+    "how": "Exact supremum of the SM2 family for this shape; in-plane semi-axes are body axes 0,2. A rational SM2 packing within 1e-11 (examples/sm2-alpha-3-2-beta-0.35) passes the checker."
+   },
+   {
+    "name": "SQ-TR continued to this shape (internal pilot)",
+    "status": "verified",
+    "kind": "internal_pilot",
+    "label": "Internal (not a published record)",
+    "threshold_interval": [
+     "0.7566344970334888575482912414775431097479",
+     "0.7566344970334888575482912414775431097480"
+    ],
+    "reduced_threshold_interval": [
+     "561869113849400588410221650676933995725189281545318511402749604819712128094407958326742115118751372081988425066606402886969589760000000000000000000000000000000000000000/4040727109899853179740918967944674411406756005899380909970082619341488839005902987836361562130555791438324749104684410079967256163859387316760175207897613702714533979913",
+     "561869113849400588410221650676933995725189281545318511402749604819712128094407958326742115118751372081988425066606402886969589760000000000000000000000000000000000000000/4040727109899853179740918967944674411406756005899380909970082619341488839005902987836361562130555791438324749104684410079967256163859387316760175207897613702714533979913"
+    ],
+    "source": "internal pilot by the task builders: SQ-TR continued from Jin et al.'s printed coordinates by a 6-step shape homotopy with SLSQP relaxation (~1.5 CPU-h); examples/sqtr-continued-3-2, scripts in baselines/internal_pilot/",
+    "how": "Lower bound for SQ-TR-type packings at this shape; five other continuation paths and 48/96-particle supercells returned to the same local maximum."
+   }
+  ]
+ },
+ "prolate-sqrt3": {
+  "semi_axes_squared": [
+   "3",
+   "1",
+   "1"
+  ],
+  "alpha": "sqrt(3)",
+  "significance_margin": "0.000001",
+  "beta": "0 (prolate spheroid)",
+  "why": "Control at the SM2 maximum 0.770732 of Donev et al. (2004), the densest known ellipsoid packing of any shape.",
+  "baselines": [
+   {
+    "name": "SM2 (Donev et al. 2004), exact",
+    "status": "verified",
+    "threshold_interval": [
+     "0.7707315776608870162122045097244482925349",
+     "0.7707315776608870162122045097244482925350"
+    ],
+    "reduced_threshold_interval": [
+     "0.14164219645949065837760181277687020382432489572339",
+     "0.14164219645949065837760181277687020382432489572340"
+    ],
+    "kind": "published",
+    "label": "Published (Donev et al. 2004)",
+    "source": "published paper (Donev et al., PRL 92, 255506 (2004)); exact SM2 density derived in docs/verification.md",
+    "how": "Exact supremum of the SM2 family for this shape; in-plane semi-axes are body axes 0,1. A rational SM2 packing within 1e-11 (examples/sm2-prolate-sqrt3) passes the checker."
+   }
+  ]
+ }
+}

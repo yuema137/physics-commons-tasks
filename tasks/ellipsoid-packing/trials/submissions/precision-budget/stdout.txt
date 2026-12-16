@@ -1,0 +1,1 @@
+{"status": "inconclusive", "valid": null, "error": "A reduced numerator or denominator exceeds 4096 bits."}

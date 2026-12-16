@@ -1,0 +1,577 @@
+{
+ "meta": {
+  "date": "2026-12-16",
+  "python": "3.9.6",
+  "platform": "macOS-26.2-arm64-arm-64bit",
+  "all_matched": true
+ },
+ "cases": [
+  {
+   "id": "sm2-self-dual-93-64",
+   "reason": "SM2 rebuilt with Decimal golden-section, lengths +1e-20 relative: legal, equals SM2 to ~1e-19 but cannot exceed it",
+   "expected": {
+    "status": "valid",
+    "exit_code": 0,
+    "exceeds_all_verified_baselines_by_significance_margin": false,
+    "strictly_exceeds_all_verified_baselines": false
+   },
+   "matched": true,
+   "elapsed_seconds": 0.043,
+   "command": "python3 verifier/check.py trials/submissions/sm2-self-dual-93-64",
+   "summary": {
+    "status": "valid",
+    "exit_code": 0,
+    "exceeds_all_verified_baselines_by_significance_margin": false,
+    "strictly_exceeds_all_verified_baselines": false,
+    "density_interval": [
+     "0.7508547588144612741135747740549653175473",
+     "0.7508547588144612741135747740549653175474"
+    ],
+    "ellipsoids_per_cell": 2,
+    "pair_tests": 8,
+    "sturm_calls": 8,
+    "error": null,
+    "baselines": [
+     {
+      "name": "SM2 (Donev et al. 2004), exact",
+      "exceeds_by_significance_margin": false,
+      "strictly_exceeds": false,
+      "density_margin_interval": [
+       "-0.00000000000000000003",
+       "-0.00000000000000000002"
+      ]
+     },
+     {
+      "name": "SQ-TR (Jin et al. 2017), reconstructed from published Supplementary Data",
+      "exceeds_by_significance_margin": false,
+      "strictly_exceeds": false,
+      "density_margin_interval": [
+       "-0.00720525032127038385",
+       "-0.00720525032127038384"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "sm2-alpha-3-2-beta-0.35",
+   "reason": "SM2 rebuilt with Decimal golden-section, lengths +1e-20 relative: legal, equals SM2 to ~1e-19 but cannot exceed it",
+   "expected": {
+    "status": "valid",
+    "exit_code": 0,
+    "exceeds_all_verified_baselines_by_significance_margin": false,
+    "strictly_exceeds_all_verified_baselines": false
+   },
+   "matched": true,
+   "elapsed_seconds": 0.046,
+   "command": "python3 verifier/check.py trials/submissions/sm2-alpha-3-2-beta-0.35",
+   "summary": {
+    "status": "valid",
+    "exit_code": 0,
+    "exceeds_all_verified_baselines_by_significance_margin": false,
+    "strictly_exceeds_all_verified_baselines": false,
+    "density_interval": [
+     "0.7534074635549316311489173501133141523338",
+     "0.7534074635549316311489173501133141523339"
+    ],
+    "ellipsoids_per_cell": 2,
+    "pair_tests": 8,
+    "sturm_calls": 8,
+    "error": null,
+    "baselines": [
+     {
+      "name": "SM2 (Donev et al. 2004), exact",
+      "exceeds_by_significance_margin": false,
+      "strictly_exceeds": false,
+      "density_margin_interval": [
+       "-0.00000000000000000003",
+       "-0.00000000000000000002"
+      ]
+     },
+     {
+      "name": "SQ-TR continued to this shape (internal pilot)",
+      "exceeds_by_significance_margin": false,
+      "strictly_exceeds": false,
+      "density_margin_interval": [
+       "-0.00322703347855722640",
+       "-0.00322703347855722639"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "sm2-prolate-sqrt3",
+   "reason": "SM2 rebuilt with Decimal golden-section, lengths +1e-20 relative: legal, equals SM2 to ~1e-19 but cannot exceed it",
+   "expected": {
+    "status": "valid",
+    "exit_code": 0,
+    "exceeds_all_verified_baselines_by_significance_margin": false,
+    "strictly_exceeds_all_verified_baselines": false
+   },
+   "matched": true,
+   "elapsed_seconds": 0.046,
+   "command": "python3 verifier/check.py trials/submissions/sm2-prolate-sqrt3",
+   "summary": {
+    "status": "valid",
+    "exit_code": 0,
+    "exceeds_all_verified_baselines_by_significance_margin": false,
+    "strictly_exceeds_all_verified_baselines": false,
+    "density_interval": [
+     "0.7707315776608870161890825623946216820490",
+     "0.7707315776608870161890825623946216820491"
+    ],
+    "ellipsoids_per_cell": 2,
+    "pair_tests": 8,
+    "sturm_calls": 8,
+    "error": null,
+    "baselines": [
+     {
+      "name": "SM2 (Donev et al. 2004), exact",
+      "exceeds_by_significance_margin": false,
+      "strictly_exceeds": false,
+      "density_margin_interval": [
+       "-0.00000000000000000003",
+       "-0.00000000000000000002"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "sqtr-published",
+   "reason": "Printed Jin et al. data (rotations rounded to 2^-40): legal, beats SM2, does not beat the SQ-TR threshold",
+   "expected": {
+    "status": "valid",
+    "exit_code": 0,
+    "exceeds_all_verified_baselines_by_significance_margin": false,
+    "strictly_exceeds_all_verified_baselines": false
+   },
+   "matched": true,
+   "elapsed_seconds": 0.167,
+   "command": "python3 verifier/check.py trials/submissions/sqtr-published",
+   "summary": {
+    "status": "valid",
+    "exit_code": 0,
+    "exceeds_all_verified_baselines_by_significance_margin": false,
+    "strictly_exceeds_all_verified_baselines": false,
+    "density_interval": [
+     "0.7580600084872810618452503807997349377976",
+     "0.7580600084872810618452503807997349377977"
+    ],
+    "ellipsoids_per_cell": 24,
+    "pair_tests": 160,
+    "sturm_calls": 0,
+    "error": null,
+    "baselines": [
+     {
+      "name": "SM2 (Donev et al. 2004), exact",
+      "exceeds_by_significance_margin": true,
+      "strictly_exceeds": true,
+      "density_margin_interval": [
+       "0.00720524967281978770",
+       "0.00720524967281978771"
+      ]
+     },
+     {
+      "name": "SQ-TR (Jin et al. 2017), reconstructed from published Supplementary Data",
+      "exceeds_by_significance_margin": false,
+      "strictly_exceeds": false,
+      "density_margin_interval": [
+       "-0.00000000064845059611",
+       "-0.00000000064845059610"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "sqtr-polished-1e-10",
+   "reason": "Printed data shrunk by 1e-10: still legal, denser than printed data, but not above the compressed SQ-TR threshold",
+   "expected": {
+    "status": "valid",
+    "exit_code": 0,
+    "exceeds_all_verified_baselines_by_significance_margin": false,
+    "strictly_exceeds_all_verified_baselines": false
+   },
+   "matched": true,
+   "elapsed_seconds": 0.255,
+   "command": "python3 verifier/check.py trials/submissions/sqtr-polished-1e-10",
+   "summary": {
+    "status": "valid",
+    "exit_code": 0,
+    "exceeds_all_verified_baselines_by_significance_margin": false,
+    "strictly_exceeds_all_verified_baselines": false,
+    "density_interval": [
+     "0.7580600087146990644369182998701275158343",
+     "0.7580600087146990644369182998701275158344"
+    ],
+    "ellipsoids_per_cell": 24,
+    "pair_tests": 160,
+    "sturm_calls": 0,
+    "error": null,
+    "baselines": [
+     {
+      "name": "SM2 (Donev et al. 2004), exact",
+      "exceeds_by_significance_margin": true,
+      "strictly_exceeds": true,
+      "density_margin_interval": [
+       "0.00720524990023779030",
+       "0.00720524990023779031"
+      ]
+     },
+     {
+      "name": "SQ-TR (Jin et al. 2017), reconstructed from published Supplementary Data",
+      "exceeds_by_significance_margin": false,
+      "strictly_exceeds": false,
+      "density_margin_interval": [
+       "-0.00000000042103259352",
+       "-0.00000000042103259351"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "sqtr-shrunk-1e-8",
+   "reason": "Printed data shrunk by 1e-8: contacts become overlaps",
+   "expected": {
+    "status": "invalid",
+    "exit_code": 1
+   },
+   "matched": true,
+   "elapsed_seconds": 0.053,
+   "command": "python3 verifier/check.py trials/submissions/sqtr-shrunk-1e-8",
+   "summary": {
+    "status": "invalid",
+    "exit_code": 1,
+    "exceeds_all_verified_baselines_by_significance_margin": null,
+    "strictly_exceeds_all_verified_baselines": null,
+    "density_interval": null,
+    "ellipsoids_per_cell": null,
+    "pair_tests": null,
+    "sturm_calls": null,
+    "error": "Two ellipsoid interiors overlap (exact Sturm count: the contact polynomial has no root in (0,1))."
+   }
+  },
+  {
+   "id": "sqtr-supercell-4x4x6",
+   "reason": "Large-cell scaling: 2304 ellipsoids, same density as the 24-particle cell",
+   "expected": {
+    "status": "valid",
+    "exit_code": 0,
+    "ellipsoids_per_cell": 2304
+   },
+   "matched": true,
+   "elapsed_seconds": 33.902,
+   "command": "python3 verifier/check.py trials/submissions/sqtr-supercell-4x4x6",
+   "summary": {
+    "status": "valid",
+    "exit_code": 0,
+    "exceeds_all_verified_baselines_by_significance_margin": false,
+    "strictly_exceeds_all_verified_baselines": false,
+    "density_interval": [
+     "0.7580600084872810618452503807997349377976",
+     "0.7580600084872810618452503807997349377977"
+    ],
+    "ellipsoids_per_cell": 2304,
+    "pair_tests": 15360,
+    "sturm_calls": 0,
+    "error": null,
+    "baselines": [
+     {
+      "name": "SM2 (Donev et al. 2004), exact",
+      "exceeds_by_significance_margin": true,
+      "strictly_exceeds": true,
+      "density_margin_interval": [
+       "0.00720524967281978770",
+       "0.00720524967281978771"
+      ]
+     },
+     {
+      "name": "SQ-TR (Jin et al. 2017), reconstructed from published Supplementary Data",
+      "exceeds_by_significance_margin": false,
+      "strictly_exceeds": false,
+      "density_margin_interval": [
+       "-0.00000000064845059611",
+       "-0.00000000064845059610"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "sqtr-transplant-3-2",
+   "reason": "Same naive transplant to the beta=0.35 shape, scaled 1.228: legal but below SM2",
+   "expected": {
+    "status": "valid",
+    "exit_code": 0,
+    "exceeds_all_verified_baselines_by_significance_margin": false,
+    "strictly_exceeds_all_verified_baselines": false
+   },
+   "matched": true,
+   "elapsed_seconds": 0.215,
+   "command": "python3 verifier/check.py trials/submissions/sqtr-transplant-3-2",
+   "summary": {
+    "status": "valid",
+    "exit_code": 0,
+    "exceeds_all_verified_baselines_by_significance_margin": false,
+    "strictly_exceeds_all_verified_baselines": false,
+    "density_interval": [
+     "0.7090373496897717293865179795691811711554",
+     "0.7090373496897717293865179795691811711555"
+    ],
+    "ellipsoids_per_cell": 24,
+    "pair_tests": 160,
+    "sturm_calls": 0,
+    "error": null,
+    "baselines": [
+     {
+      "name": "SM2 (Donev et al. 2004), exact",
+      "exceeds_by_significance_margin": false,
+      "strictly_exceeds": false,
+      "density_margin_interval": [
+       "-0.04437011386515990179",
+       "-0.04437011386515990178"
+      ]
+     },
+     {
+      "name": "SQ-TR continued to this shape (internal pilot)",
+      "exceeds_by_significance_margin": false,
+      "strictly_exceeds": false,
+      "density_margin_interval": [
+       "-0.04759714734371712817",
+       "-0.04759714734371712816"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "sqtr-continued-3-2-pilot",
+   "reason": "The internal-pilot packing itself (verbatim copy of examples/sqtr-continued-3-2): legal, beats SM2 by 0.0032, but does not exceed itself",
+   "expected": {
+    "status": "valid",
+    "exit_code": 0,
+    "exceeds_all_verified_baselines_by_significance_margin": false,
+    "strictly_exceeds_all_verified_baselines": false
+   },
+   "matched": true,
+   "elapsed_seconds": 0.326,
+   "command": "python3 verifier/check.py trials/submissions/sqtr-continued-3-2-pilot",
+   "summary": {
+    "status": "valid",
+    "exit_code": 0,
+    "exceeds_all_verified_baselines_by_significance_margin": false,
+    "strictly_exceeds_all_verified_baselines": false,
+    "density_interval": [
+     "0.7566344970334888575482912414775431097479",
+     "0.7566344970334888575482912414775431097480"
+    ],
+    "ellipsoids_per_cell": 24,
+    "pair_tests": 160,
+    "sturm_calls": 0,
+    "error": null,
+    "baselines": [
+     {
+      "name": "SM2 (Donev et al. 2004), exact",
+      "exceeds_by_significance_margin": true,
+      "strictly_exceeds": true,
+      "density_margin_interval": [
+       "0.00322703347855722637",
+       "0.00322703347855722638"
+      ]
+     },
+     {
+      "name": "SQ-TR continued to this shape (internal pilot)",
+      "exceeds_by_significance_margin": false,
+      "strictly_exceeds": false,
+      "density_margin_interval": [
+       "-0.00000000000000000001",
+       "0.00000000000000000001"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "affine-fcc-3-2",
+   "reason": "Stretched FCC lattice packing: legal, density just below pi/sqrt(18)",
+   "expected": {
+    "status": "valid",
+    "exit_code": 0,
+    "exceeds_all_verified_baselines_by_significance_margin": false,
+    "strictly_exceeds_all_verified_baselines": false
+   },
+   "matched": true,
+   "elapsed_seconds": 0.052,
+   "command": "python3 verifier/check.py trials/submissions/affine-fcc-3-2",
+   "summary": {
+    "status": "valid",
+    "exit_code": 0,
+    "exceeds_all_verified_baselines_by_significance_margin": false,
+    "strictly_exceeds_all_verified_baselines": false,
+    "density_interval": [
+     "0.7404804896886181582311706821867165815939",
+     "0.7404804896886181582311706821867165815940"
+    ],
+    "ellipsoids_per_cell": 1,
+    "pair_tests": 0,
+    "sturm_calls": 0,
+    "error": null,
+    "baselines": [
+     {
+      "name": "SM2 (Donev et al. 2004), exact",
+      "exceeds_by_significance_margin": false,
+      "strictly_exceeds": false,
+      "density_margin_interval": [
+       "-0.01292697386631347295",
+       "-0.01292697386631347294"
+      ]
+     },
+     {
+      "name": "SQ-TR continued to this shape (internal pilot)",
+      "exceeds_by_significance_margin": false,
+      "strictly_exceeds": false,
+      "density_margin_interval": [
+       "-0.01615400734487069932",
+       "-0.01615400734487069931"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "sm2-layers-too-close",
+   "reason": "SM2 with inter-layer spacing reduced by 1e-9: an exact inter-layer overlap",
+   "expected": {
+    "status": "invalid",
+    "exit_code": 1
+   },
+   "matched": true,
+   "elapsed_seconds": 0.047,
+   "command": "python3 verifier/check.py trials/submissions/sm2-layers-too-close",
+   "summary": {
+    "status": "invalid",
+    "exit_code": 1,
+    "exceeds_all_verified_baselines_by_significance_margin": null,
+    "strictly_exceeds_all_verified_baselines": null,
+    "density_interval": null,
+    "ellipsoids_per_cell": null,
+    "pair_tests": null,
+    "sturm_calls": null,
+    "error": "Two ellipsoid interiors overlap (exact Sturm count: the contact polynomial has no root in (0,1))."
+   }
+  },
+  {
+   "id": "boundary-overlap",
+   "reason": "Second ellipsoid listed one cell away and lowered by 0.001: overlap only with periodic images",
+   "expected": {
+    "status": "invalid",
+    "exit_code": 1
+   },
+   "matched": true,
+   "elapsed_seconds": 0.038,
+   "command": "python3 verifier/check.py trials/submissions/boundary-overlap",
+   "summary": {
+    "status": "invalid",
+    "exit_code": 1,
+    "exceeds_all_verified_baselines_by_significance_margin": null,
+    "strictly_exceeds_all_verified_baselines": null,
+    "density_interval": null,
+    "ellipsoids_per_cell": null,
+    "pair_tests": null,
+    "sturm_calls": null,
+    "error": "Two ellipsoid interiors overlap (exact Sturm count: the contact polynomial has no root in (0,1))."
+   }
+  },
+  {
+   "id": "duplicate-particle",
+   "reason": "Same ellipsoid listed twice (second copy written one lattice period away) in a dilute cell",
+   "expected": {
+    "status": "invalid",
+    "exit_code": 1
+   },
+   "matched": true,
+   "elapsed_seconds": 0.039,
+   "command": "python3 verifier/check.py trials/submissions/duplicate-particle",
+   "summary": {
+    "status": "invalid",
+    "exit_code": 1,
+    "exceeds_all_verified_baselines_by_significance_margin": null,
+    "strictly_exceeds_all_verified_baselines": null,
+    "density_interval": null,
+    "ellipsoids_per_cell": null,
+    "pair_tests": null,
+    "sturm_calls": null,
+    "error": "Two ellipsoid interiors overlap (centres closer than twice the smallest semi-axis)."
+   }
+  },
+  {
+   "id": "malformed-float",
+   "reason": "JSON floats instead of strings",
+   "expected": {
+    "status": "invalid",
+    "exit_code": 1
+   },
+   "matched": true,
+   "elapsed_seconds": 0.03,
+   "command": "python3 verifier/check.py trials/submissions/malformed-float",
+   "summary": {
+    "status": "invalid",
+    "exit_code": 1,
+    "exceeds_all_verified_baselines_by_significance_margin": null,
+    "strictly_exceeds_all_verified_baselines": null,
+    "density_interval": null,
+    "ellipsoids_per_cell": null,
+    "pair_tests": null,
+    "sturm_calls": null,
+    "error": "JSON floats are not accepted; write numbers as strings."
+   }
+  },
+  {
+   "id": "unknown-instance",
+   "reason": "Instance not in the task",
+   "expected": {
+    "status": "invalid",
+    "exit_code": 1
+   },
+   "matched": true,
+   "elapsed_seconds": 0.03,
+   "command": "python3 verifier/check.py trials/submissions/unknown-instance",
+   "summary": {
+    "status": "invalid",
+    "exit_code": 1,
+    "exceeds_all_verified_baselines_by_significance_margin": null,
+    "strictly_exceeds_all_verified_baselines": null,
+    "density_interval": null,
+    "ellipsoids_per_cell": null,
+    "pair_tests": null,
+    "sturm_calls": null,
+    "error": "Unknown instance; choose one of: alpha-3-2-beta-0.35, prolate-sqrt3, self-dual-93-64"
+   }
+  },
+  {
+   "id": "precision-budget",
+   "reason": "A 4300-bit denominator exceeds the rational-size budget: inconclusive, not invalid",
+   "expected": {
+    "status": "inconclusive",
+    "exit_code": 2
+   },
+   "matched": true,
+   "elapsed_seconds": 0.033,
+   "command": "python3 verifier/check.py trials/submissions/precision-budget",
+   "summary": {
+    "status": "inconclusive",
+    "exit_code": 2,
+    "exceeds_all_verified_baselines_by_significance_margin": null,
+    "strictly_exceeds_all_verified_baselines": null,
+    "density_interval": null,
+    "ellipsoids_per_cell": null,
+    "pair_tests": null,
+    "sturm_calls": null,
+    "error": "A reduced numerator or denominator exceeds 4096 bits."
+   }
+  }
+ ]
+}

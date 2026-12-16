@@ -1,0 +1,60 @@
+{
+ "steps": [
+  {
+   "round": 0,
+   "axis": "x",
+   "scale": "10995116277507473391/10995116277760000000",
+   "one_minus_scale": 2.2967161294218384e-11
+  },
+  {
+   "round": 0,
+   "axis": "y",
+   "scale": "5497558138879845247/5497558138880000000",
+   "one_minus_scale": 2.8149406716693194e-14
+  },
+  {
+   "round": 0,
+   "axis": "z",
+   "scale": "10995116277759999999/10995116277760000000",
+   "one_minus_scale": 9.094947017729282e-20
+  },
+  {
+   "round": 1,
+   "axis": "x",
+   "scale": "1374389534719999961/1374389534720000000",
+   "one_minus_scale": 2.837623469531536e-17
+  },
+  {
+   "round": 1,
+   "axis": "y",
+   "scale": "1",
+   "one_minus_scale": 0.0
+  },
+  {
+   "round": 1,
+   "axis": "z",
+   "scale": "10995116277759999999/10995116277760000000",
+   "one_minus_scale": 9.094947017729282e-20
+  }
+ ],
+ "density_interval": [
+  "0.7580600091531635050443409568394020972217",
+  "0.7580600091531635050443409568394020972218"
+ ],
+ "exceeds_all_verified_baselines_by_significance_margin (primary)": false,
+ "significance_margin": "0.000001",
+ "strictly_exceeds_all_verified_baselines (secondary)": true,
+ "sqtr_comparison": {
+  "name": "SQ-TR (Jin et al. 2017), reconstructed from published Supplementary Data",
+  "exceeds_by_significance_margin": false,
+  "strictly_exceeds": true,
+  "density_margin_interval": [
+   "0.00000000001743184708",
+   "0.00000000001743184709"
+  ],
+  "threshold_density_interval": [
+   "0.7580600091357316579551317176602840055639",
+   "0.7580600091357316579551317176602840055640"
+  ]
+ }
+}

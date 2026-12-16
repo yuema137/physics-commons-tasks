@@ -1,0 +1,289 @@
+{
+ "instances": {
+  "self-dual-93-64": {
+   "sm2_all_inplane_choices": [
+    {
+     "inplane_axes": [
+      0,
+      2
+     ],
+     "density_interval": [
+      "0.75085475881446127413",
+      "0.75085475881446127414"
+     ],
+     "g_min_interval": [
+      "2.229662881398191996613950396123",
+      "2.229662881398191996613950396124"
+     ]
+    },
+    {
+     "inplane_axes": [
+      0,
+      1
+     ],
+     "density_interval": [
+      "0.74236253097251777340",
+      "0.74236253097251777341"
+     ],
+     "g_min_interval": [
+      "2.060162792700691853425982630973",
+      "2.060162792700691853425982630974"
+     ]
+    },
+    {
+     "inplane_axes": [
+      1,
+      2
+     ],
+     "density_interval": [
+      "0.74236253097251777340",
+      "0.74236253097251777341"
+     ],
+     "g_min_interval": [
+      "2.060162792700691853425982630973",
+      "2.060162792700691853425982630974"
+     ]
+    }
+   ],
+   "rational_sm2_density_interval": [
+    "0.7508547588122087098596602929761581853990",
+    "0.7508547588122087098596602929761581853991"
+   ],
+   "rational_sm2_checker": {
+    "pair_tests": 8,
+    "sturm_calls": 0,
+    "exact_contacts": 0,
+    "near_pairs_separated": 8,
+    "candidate_visits": 4,
+    "centre_distance_tests": 24,
+    "arithmetic_work_units": 3004,
+    "spatial_bins": [
+     1,
+     1,
+     1
+    ],
+    "short_lattice_vectors": 4
+   }
+  },
+  "alpha-3-2-beta-0.35": {
+   "sm2_all_inplane_choices": [
+    {
+     "inplane_axes": [
+      0,
+      2
+     ],
+     "density_interval": [
+      "0.75340746355493163117",
+      "0.75340746355493163118"
+     ],
+     "g_min_interval": [
+      "2.267365906860316747022833967489",
+      "2.267365906860316747022833967490"
+     ]
+    },
+    {
+     "inplane_axes": [
+      0,
+      1
+     ],
+     "density_interval": [
+      "0.74464230499746306378",
+      "0.74464230499746306379"
+     ],
+     "g_min_interval": [
+      "2.116191653172501629709385010751",
+      "2.116191653172501629709385010752"
+     ]
+    },
+    {
+     "inplane_axes": [
+      1,
+      2
+     ],
+     "density_interval": [
+      "0.74153264998301412641",
+      "0.74153264998301412642"
+     ],
+     "g_min_interval": [
+      "2.035876937569598734682777981504",
+      "2.035876937569598734682777981505"
+     ]
+    }
+   ],
+   "rational_sm2_density_interval": [
+    "0.7534074635526714087808588656170070833749",
+    "0.7534074635526714087808588656170070833750"
+   ],
+   "rational_sm2_checker": {
+    "pair_tests": 8,
+    "sturm_calls": 0,
+    "exact_contacts": 0,
+    "near_pairs_separated": 8,
+    "candidate_visits": 4,
+    "centre_distance_tests": 24,
+    "arithmetic_work_units": 1404,
+    "spatial_bins": [
+     1,
+     1,
+     1
+    ],
+    "short_lattice_vectors": 4
+   }
+  },
+  "prolate-sqrt3": {
+   "sm2_all_inplane_choices": [
+    {
+     "inplane_axes": [
+      0,
+      1
+     ],
+     "density_interval": [
+      "0.77073157766088701621",
+      "0.77073157766088701622"
+     ],
+     "g_min_interval": [
+      "2.461442340704284637980236581504",
+      "2.461442340704284637980236581505"
+     ]
+    },
+    {
+     "inplane_axes": [
+      0,
+      2
+     ],
+     "density_interval": [
+      "0.77073157766088701621",
+      "0.77073157766088701622"
+     ],
+     "g_min_interval": [
+      "2.461442340704284637980236581504",
+      "2.461442340704284637980236581505"
+     ]
+    },
+    {
+     "inplane_axes": [
+      1,
+      2
+     ],
+     "density_interval": [
+      "0.74048048969306104116",
+      "0.74048048969306104117"
+     ],
+     "g_min_interval": [
+      "1.999999999999999999999999999999",
+      "2.000000000000000000000000000000"
+     ]
+    },
+    {
+     "inplane_axes": [
+      2,
+      1
+     ],
+     "density_interval": [
+      "0.74048048969306104116",
+      "0.74048048969306104117"
+     ],
+     "g_min_interval": [
+      "1.999999999999999999999999999999",
+      "2.000000000000000000000000000000"
+     ]
+    }
+   ],
+   "rational_sm2_density_interval": [
+    "0.7707315776585748214792253661611974342292",
+    "0.7707315776585748214792253661611974342293"
+   ],
+   "rational_sm2_checker": {
+    "pair_tests": 8,
+    "sturm_calls": 0,
+    "exact_contacts": 0,
+    "near_pairs_separated": 8,
+    "candidate_visits": 4,
+    "centre_distance_tests": 46,
+    "arithmetic_work_units": 1426,
+    "spatial_bins": [
+     1,
+     1,
+     1
+    ],
+    "short_lattice_vectors": 6
+   }
+  }
+ },
+ "sqtr": {
+  "source": "Jin et al., arXiv:1608.07697v1 Supplementary Data (alpha=93/64, beta=1/2, 24 particles)",
+  "printed_density_interval": [
+   "0.7580600084872810644770132516802653310216",
+   "0.7580600084872810644770132516802653310217"
+  ],
+  "rational_reconstruction_scale_1": {
+   "density_interval": [
+    "0.7580600084872810618452503807997349377976",
+    "0.7580600084872810618452503807997349377977"
+   ],
+   "checker": {
+    "pair_tests": 160,
+    "sturm_calls": 0,
+    "exact_contacts": 0,
+    "near_pairs_separated": 160,
+    "candidate_visits": 576,
+    "centre_distance_tests": 200,
+    "arithmetic_work_units": 1769530,
+    "spatial_bins": [
+     1,
+     2,
+     2
+    ],
+    "short_lattice_vectors": 0
+   }
+  },
+  "uniformly_compressed": {
+   "scale": "62499999982179/62500000000000",
+   "first_invalid_scale_tested": "499999999857427/500000000000000",
+   "density_interval": [
+    "0.7580600091357316579551317176602840055639",
+    "0.7580600091357316579551317176602840055640"
+   ],
+   "checker": {
+    "pair_tests": 160,
+    "sturm_calls": 0,
+    "exact_contacts": 0,
+    "near_pairs_separated": 160,
+    "candidate_visits": 576,
+    "centre_distance_tests": 200,
+    "arithmetic_work_units": 2067050,
+    "spatial_bins": [
+     1,
+     2,
+     2
+    ],
+    "short_lattice_vectors": 0
+   }
+  },
+  "quaternion_rounding_bits": 40,
+  "tau_printed": "29304029304029304131039057436480000000000000000/121443318670547060309501497599375151383035879203",
+  "tau_compressed": "1953125000000000000000000000000000000000000000000000000000000000000000000000000000000000000/8094244621264435645138644036309309559681218887707074056855074609222822791660649884389899041"
+ },
+ "internal_pilot_alpha_3_2": {
+  "density_interval": [
+   "0.7566344970334888575482912414775431097479",
+   "0.7566344970334888575482912414775431097480"
+  ],
+  "checker": {
+   "pair_tests": 160,
+   "sturm_calls": 0,
+   "exact_contacts": 0,
+   "near_pairs_separated": 160,
+   "candidate_visits": 576,
+   "centre_distance_tests": 232,
+   "arithmetic_work_units": 4154042,
+   "spatial_bins": [
+    1,
+    2,
+    2
+   ],
+   "short_lattice_vectors": 0
+  },
+  "particles": 24
+ }
+}

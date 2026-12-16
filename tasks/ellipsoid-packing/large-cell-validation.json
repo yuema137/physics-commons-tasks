@@ -1,0 +1,65 @@
+{
+ "command": "python3 verifier/check.py <16x10x10 supercell of trials sqtr-published, built by trials/run_trials.py supercell()>",
+ "wall_seconds": 129.73,
+ "max_rss_bytes": 300105728,
+ "host": "macOS laptop, CPython 3.9",
+ "result": {
+  "arithmetic_work_units": 2868652900,
+  "baselines": [
+   {
+    "density_margin_interval": [
+     "0.00720524967281978770",
+     "0.00720524967281978771"
+    ],
+    "name": "SM2 (Donev et al. 2004), exact",
+    "status": "verified",
+    "strictly_exceeds": true,
+    "threshold_density_interval": [
+     "0.7508547588144612741361004168193991557710",
+     "0.7508547588144612741361004168193991557711"
+    ]
+   },
+   {
+    "density_margin_interval": [
+     "-0.00000000064845059611",
+     "-0.00000000064845059610"
+    ],
+    "name": "SQ-TR (Jin et al. 2017), reconstructed from published Supplementary Data",
+    "status": "verified",
+    "strictly_exceeds": false,
+    "threshold_density_interval": [
+     "0.7580600091357316579551317176602840055639",
+     "0.7580600091357316579551317176602840055640"
+    ]
+   }
+  ],
+  "candidate_visits": 2737400,
+  "centre_distance_tests": 320000,
+  "density_interval": [
+   "0.7580600084872810618452503807997349377976",
+   "0.7580600084872810618452503807997349377977"
+  ],
+  "ellipsoids_per_cell": 38400,
+  "exact_contacts": 0,
+  "exceeds_all_quoted_references": null,
+  "instance": "self-dual-93-64",
+  "near_pairs_separated": 256000,
+  "pair_tests": 256000,
+  "semi_axes_squared": [
+   "93/64",
+   "1",
+   "64/93"
+  ],
+  "short_lattice_vectors": 0,
+  "spatial_bins": [
+   25,
+   25,
+   23
+  ],
+  "status": "valid",
+  "strictly_exceeds_all_verified_baselines": false,
+  "sturm_calls": 0,
+  "valid": true
+ },
+ "note": "Recorded 2026-12-15 with the pre-revision output schema (before the significance-margin flag became primary and quoted references were removed). Validity, density and work counts are unaffected by that change."
+}

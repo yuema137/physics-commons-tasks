@@ -1,0 +1,2 @@
+# Checker, tests and trials use only the Python standard library (3.9+).
+# Optional, provenance only: Pillow (baselines/digitize_jin_fig.py).

@@ -1,0 +1,17 @@
+Internal pilot baseline for instance alpha-3-2-beta-0.35.
+Label: Internal (not a published record).
+
+Produced on 2026-12-15 by the task builders. Method: starting from the
+SQ-TR coordinates printed by Jin, Jiao, Liu, Yuan & Li (arXiv:1608.07697v1;
+Phys. Rev. E 95, 033003 (2017)), the shape was interpolated in 6 steps from
+(93/64, 1, 64/93) to (9/4, 4/3, 1). At each step the cell was expanded to
+remove overlaps and all variables (cell, centres, orientations) were relaxed
+with SLSQP; about 1.5 CPU-hours. Scripts and log: baselines/internal_pilot/
+(numpy/scipy; not needed by the checker). Five other continuation paths and
+48- and 96-particle supercells returned to the same local maximum.
+
+Exact checker result: valid, 24 ellipsoids,
+density 0.75663449703348885754... (0.003227 above SM2).
+packing.json sha256 97a861bb2165cd63262a032cc12f836a59d51102954017797ce2f312665fac55.
+It is a lower bound for SQ-TR-type packings at this shape, not a published
+value. Derived from Jin et al.'s data; please cite them.

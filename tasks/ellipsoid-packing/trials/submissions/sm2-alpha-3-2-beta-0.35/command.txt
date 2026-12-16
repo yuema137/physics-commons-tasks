@@ -1,0 +1,1 @@
+python3 verifier/check.py trials/submissions/sm2-alpha-3-2-beta-0.35

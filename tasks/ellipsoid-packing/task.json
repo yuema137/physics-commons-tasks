@@ -1,0 +1,130 @@
+{
+  "id": "ellipsoid-packing",
+  "title": "Densest packings of identical ellipsoids with a fixed shape",
+  "field": "statistical mechanics of hard particles; discrete geometry",
+  "status": "draft-for-review",
+  "submission": "packing.json",
+  "checker": "python3 verifier/check.py SUBMISSION_DIRECTORY",
+  "objective": "For each fixed instance shape, construct a valid periodic packing of congruent ellipsoids whose density phi satisfies phi > T + 1e-6 for the instance's binding threshold T (the stronger of the published baseline and the task builders' internal pilot).",
+  "instances": [
+    "self-dual-93-64",
+    "alpha-3-2-beta-0.35",
+    "prolate-sqrt3"
+  ],
+  "performance": [
+    "exceeds_all_verified_baselines_by_significance_margin",
+    "binding_threshold (name, kind published/internal_pilot, label, density needed)",
+    "density_interval",
+    "baselines[].exceeds_by_significance_margin",
+    "strictly_exceeds_all_verified_baselines (secondary)",
+    "baselines[].strictly_exceeds (secondary)"
+  ],
+  "arithmetic": "Exact rational/integer overlap decisions (Perram-Wertheim quartic with exact Sturm counts; quadratic self-image test); outward-rounded density intervals; exact rational reduced-density comparisons.",
+  "resources": {
+    "file_bytes": 16777216,
+    "max_ellipsoids": 200000,
+    "rational_component_bits": 4096,
+    "token_chars": 2000,
+    "candidate_visits": 50000000,
+    "centre_distance_tests": 50000000,
+    "pair_tests": 2000000,
+    "arithmetic_work_units": 10000000000,
+    "resource_exhaustion": "status=inconclusive, valid=null, exit 2"
+  },
+  "baselines_file": "verifier/instances.json",
+  "sources": [
+    "doi:10.1103/PhysRevLett.92.255506",
+    "arXiv:cond-mat/0403286v1",
+    "doi:10.1103/PhysRevE.95.033003",
+    "arXiv:1608.07697",
+    "doi:10.1063/1.3251054",
+    "doi:10.1063/1.473665",
+    "doi:10.1080/00268978500101971",
+    "doi:10.4007/annals.2005.162.1065",
+    "doi:10.1090/dimacs/004/05",
+    "doi:10.1112/S0025579300006653",
+    "https://mathworld.wolfram.com/EllipsoidPacking.html",
+    "doi:10.1016/0021-9991(85)90171-8",
+    "doi:10.1016/S0167-8396(01)00049-8"
+  ],
+  "contributors": [
+    {
+      "name": "Yue Ma",
+      "affiliation": "Halıcıoğlu Data Science Institute, University of California San Diego",
+      "role": "proposer"
+    }
+  ],
+  "success_criterion": {
+    "field": "exceeds_all_verified_baselines_by_significance_margin",
+    "significance_margin": "0.000001",
+    "secondary_information": "strictly_exceeds_all_verified_baselines",
+    "needed_density": {
+      "prolate-sqrt3": "phi > 0.7707325777 (displayed rounded up; SM2 0.7707315776608870162... + 1e-6)",
+      "self-dual-93-64": "phi > 0.7580610092 (displayed rounded up; SQ-TR 0.7580600091357316579... + 1e-6)",
+      "alpha-3-2-beta-0.35": "phi > 0.7566354971 (displayed rounded up; internal pilot 0.7566344970334888575... + 1e-6)"
+    },
+    "rule": "valid packing with density phi > T + 1e-6 (absolute) for the binding threshold T; decided on rigorous enclosures (density lower bound > threshold upper bound + 1e-6); equality phi = T + 1e-6 does not count; undecidable -> null",
+    "governing_values": "verifier/instances.json"
+  },
+  "data": "data/sqtr-jin2017-coordinates.json (derived transcription of published coordinates, attributed); original PDFs not redistributed, see data/SOURCES.md",
+  "baseline_principle": "Per instance, the binding threshold is the stronger of (a) the best published baseline (published paper or public data), reproduced and verified by the checker, and (b) the task builders' disclosed internal pilot, labelled 'Internal (not a published record)'. Success = exceed the binding threshold by the 1e-6 margin. Published values shown only in figures are context.",
+  "outcome_combination": {
+    "rule": "Each instance is checked and reported separately; there is no aggregate success flag or combined score across instances.",
+    "significance_by_instance": {
+      "prolate-sqrt3": "Most significant: beating it improves on the densest known ellipsoid packing (SM2, 0.7707; per the PRL abstract attained for all maximal aspect ratios >= sqrt(3)), unbeaten since 2004.",
+      "self-dual-93-64": "Significant: new best at the SQ-TR peak shape (must beat SM2 and the reproduced SQ-TR packing).",
+      "alpha-3-2-beta-0.35": "Least significant: unstudied skewness; only SM2 is published, and the binding threshold is the task builders' internal pilot (continued SQ-TR, 0.7566344970, a robust local maximum of routine relaxation)."
+    }
+  },
+  "baselines": {
+    "self-dual-93-64": [
+      {
+        "name": "SM2",
+        "kind": "published"
+      },
+      {
+        "name": "SQ-TR (Jin et al. 2017 printed data, compressed to first overlap)",
+        "kind": "published",
+        "binding": true
+      }
+    ],
+    "alpha-3-2-beta-0.35": [
+      {
+        "name": "SM2",
+        "kind": "published"
+      },
+      {
+        "name": "SQ-TR continued by shape homotopy + SLSQP (~1.5 CPU-h); examples/sqtr-continued-3-2",
+        "kind": "internal_pilot",
+        "label": "Internal (not a published record)",
+        "binding": true
+      }
+    ],
+    "prolate-sqrt3": [
+      {
+        "name": "SM2",
+        "kind": "published",
+        "binding": true
+      }
+    ]
+  },
+  "solver_visible_files": [
+    "task.md",
+    "README.md",
+    "verifier/",
+    "examples/",
+    "baselines/",
+    "data/",
+    "docs/verification.md",
+    "docs/literature.md",
+    "docs/pilot-searches.md"
+  ],
+  "what_has_been_tried": "Internal pilot (~3 CPU-h, SLSQP/SLP local relaxation, exact certification): alpha-3-2 continued SQ-TR 0.75663449703 (5 paths and 48/96-particle supercells return to it); self-dual SQ-TR polish +1.64e-8 (below margin); prolate SM2 relaxations (2-24 particles) return to SM2, SQ-TR continued to sqrt(3) gives 0.733-0.734.",
+  "literature_search_date": "2026-12",
+  "checker_statuses": [
+    "valid (exit 0)",
+    "invalid (exit 1)",
+    "inconclusive (exit 2)",
+    "error (no final JSON line)"
+  ]
+}
