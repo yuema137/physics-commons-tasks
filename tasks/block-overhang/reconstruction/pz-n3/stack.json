@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "n": 3,
+ "comment": "Exact rational reconstruction of the Paterson-Zwick (2009) Fig. 06-0595Fig3-2.pdf stack, printed overhang 1. Block order as in the figure source; forces from the exact simplex.",
+ "blocks": [
+  [
+   "-1",
+   1
+  ],
+  [
+   "0",
+   1
+  ],
+  [
+   "-1/2",
+   0
+  ]
+ ],
+ "forces": [
+  [
+   0,
+   2,
+   "1",
+   "0"
+  ],
+  [
+   1,
+   2,
+   "0",
+   "1"
+  ],
+  [
+   2,
+   "table",
+   "0",
+   "3"
+  ]
+ ]
+}

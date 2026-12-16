@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "n": 4,
+ "comment": "Zha-Zhuang-Chang (arXiv:2611.37113) single-root witness N=4, their exact overhang 1651401/1414000",
+ "blocks": [
+  [
+   "-957/2000",
+   0
+  ],
+  [
+   "237401/1414000",
+   1
+  ],
+  [
+   "-1",
+   1
+  ],
+  [
+   "-487401/707000",
+   2
+  ]
+ ]
+}

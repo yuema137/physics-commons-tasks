@@ -1,0 +1,950 @@
+[
+ {
+  "name": "published-pz-n20",
+  "command": "python3 verifier/check.py trials/submissions/published-pz-n20 --expect-n 20",
+  "expected": "valid",
+  "status": "valid",
+  "returncode": 0,
+  "matches_expectation": true,
+  "seconds": 0.03,
+  "output": {
+   "balance_method": "submitted force certificate, checked exactly",
+   "balanced": true,
+   "baseline_note": null,
+   "beats_best_verified_baseline": null,
+   "best_internal_baseline": null,
+   "best_published_baseline": {
+    "beaten": null,
+    "comparison_interval": [
+     "464027/200000",
+     "464029/200000"
+    ],
+    "id": "pz2009-n20",
+    "margin_over_value": "0",
+    "n": 20,
+    "published_value": "2.32014",
+    "reached_by_submission": true,
+    "reconstructed_exact": "1160067800219/500000000000",
+    "rule": "overhang > upper end of comparison_interval",
+    "source": "Paterson & Zwick, Amer. Math. Monthly 116 (2009) 19-44, Fig5-1 (arXiv:0710.2357 figure source); numerically optimal, no proof",
+    "type": "published"
+   },
+   "best_verified_baseline": {
+    "beaten": null,
+    "comparison_interval": [
+     "464027/200000",
+     "464029/200000"
+    ],
+    "id": "pz2009-n20",
+    "margin_over_value": "0",
+    "n": 20,
+    "published_value": "2.32014",
+    "reached_by_submission": true,
+    "reconstructed_exact": "1160067800219/500000000000",
+    "rule": "overhang > upper end of comparison_interval",
+    "source": "Paterson & Zwick, Amer. Math. Monthly 116 (2009) 19-44, Fig5-1 (arXiv:0710.2357 figure source); numerically optimal, no proof",
+    "type": "published"
+   },
+   "contacts": 28,
+   "levels": 10,
+   "n": 20,
+   "overhang": "1160067800219/500000000000",
+   "overhang_decimal_interval": [
+    "2.320135600438",
+    "2.320135600438"
+   ],
+   "principal_block": 0,
+   "scored_n": true,
+   "single_root": true,
+   "status": "valid",
+   "table_contacts": 1,
+   "valid": true
+  }
+ },
+ {
+  "name": "published-pz-n30",
+  "command": "python3 verifier/check.py trials/submissions/published-pz-n30 --expect-n 30",
+  "expected": "valid",
+  "status": "valid",
+  "returncode": 0,
+  "matches_expectation": true,
+  "seconds": 0.03,
+  "output": {
+   "balance_method": "submitted force certificate, checked exactly",
+   "balanced": true,
+   "baseline_note": null,
+   "beats_best_verified_baseline": null,
+   "best_internal_baseline": null,
+   "best_published_baseline": {
+    "beaten": null,
+    "comparison_interval": [
+     "541817/200000",
+     "541819/200000"
+    ],
+    "id": "pz2009-n30",
+    "margin_over_value": "0",
+    "n": 30,
+    "published_value": "2.70909",
+    "reached_by_submission": true,
+    "reconstructed_exact": "2709088411927/1000000000000",
+    "rule": "overhang > upper end of comparison_interval",
+    "source": "Paterson & Zwick, Amer. Math. Monthly 116 (2009) 19-44, Fig5-2 (arXiv:0710.2357 figure source); numerically optimal, no proof",
+    "type": "published"
+   },
+   "best_verified_baseline": {
+    "beaten": null,
+    "comparison_interval": [
+     "541817/200000",
+     "541819/200000"
+    ],
+    "id": "pz2009-n30",
+    "margin_over_value": "0",
+    "n": 30,
+    "published_value": "2.70909",
+    "reached_by_submission": true,
+    "reconstructed_exact": "2709088411927/1000000000000",
+    "rule": "overhang > upper end of comparison_interval",
+    "source": "Paterson & Zwick, Amer. Math. Monthly 116 (2009) 19-44, Fig5-2 (arXiv:0710.2357 figure source); numerically optimal, no proof",
+    "type": "published"
+   },
+   "contacts": 40,
+   "levels": 17,
+   "n": 30,
+   "overhang": "2709088411927/1000000000000",
+   "overhang_decimal_interval": [
+    "2.709088411927",
+    "2.709088411927"
+   ],
+   "principal_block": 0,
+   "scored_n": true,
+   "single_root": true,
+   "status": "valid",
+   "table_contacts": 1,
+   "valid": true
+  }
+ },
+ {
+  "name": "published-vase95-n100",
+  "command": "python3 verifier/check.py trials/submissions/published-vase95-n100 --expect-n 100",
+  "expected": "valid",
+  "status": "valid",
+  "returncode": 0,
+  "matches_expectation": true,
+  "seconds": 0.03,
+  "output": {
+   "balance_method": "submitted force certificate, checked exactly",
+   "balanced": true,
+   "baseline_note": null,
+   "beats_best_verified_baseline": false,
+   "best_internal_baseline": {
+    "beaten": false,
+    "comparison_interval": [
+     "2068661857493/500000000000",
+     "2068661857493/500000000000"
+    ],
+    "id": "internal-pilot-n100",
+    "label": "Internal (not a published record)",
+    "margin_over_value": "-68661857493/500000000000",
+    "n": 100,
+    "published_value": null,
+    "reached_by_submission": false,
+    "reconstructed_exact": "2068661857493/500000000000",
+    "required_margin": "1/1000000",
+    "rule": "overhang - value >= 1/1000000 (exact)",
+    "source": "Internal pilot, task builders (not a published record). Method: the 5 spare blocks placed at random positions on the Paterson-Zwick 95-block vase and polished by sequential LP; the best stack was then re-polished (tools/slp_polish.py) by sparse sequential LP with a fixed contact structure and every endpoint force >= tau (tau = 1e-8, then a second round with tau = 1e-9), rounded to denominator 10^12, and given an exact force certificate.",
+    "type": "internal_pilot"
+   },
+   "best_published_baseline": {
+    "beaten": false,
+    "comparison_interval": [
+     "4",
+     "4"
+    ],
+    "id": "pz2009-vase95",
+    "margin_over_value": "0",
+    "n": 95,
+    "published_value": "4",
+    "reached_by_submission": true,
+    "reconstructed_exact": "4",
+    "rule": "overhang > upper end of comparison_interval",
+    "source": "Paterson & Zwick 2009, Fig. 20 (95-block symmetric brick-wall stack)",
+    "type": "published"
+   },
+   "best_verified_baseline": {
+    "beaten": false,
+    "comparison_interval": [
+     "2068661857493/500000000000",
+     "2068661857493/500000000000"
+    ],
+    "id": "internal-pilot-n100",
+    "label": "Internal (not a published record)",
+    "margin_over_value": "-68661857493/500000000000",
+    "n": 100,
+    "published_value": null,
+    "reached_by_submission": false,
+    "reconstructed_exact": "2068661857493/500000000000",
+    "required_margin": "1/1000000",
+    "rule": "overhang - value >= 1/1000000 (exact)",
+    "source": "Internal pilot, task builders (not a published record). Method: the 5 spare blocks placed at random positions on the Paterson-Zwick 95-block vase and polished by sequential LP; the best stack was then re-polished (tools/slp_polish.py) by sparse sequential LP with a fixed contact structure and every endpoint force >= tau (tau = 1e-8, then a second round with tau = 1e-9), rounded to denominator 10^12, and given an exact force certificate.",
+    "type": "internal_pilot"
+   },
+   "contacts": 172,
+   "levels": 21,
+   "n": 100,
+   "overhang": "4",
+   "overhang_decimal_interval": [
+    "4.000000000000",
+    "4.000000000000"
+   ],
+   "principal_block": 69,
+   "scored_n": true,
+   "single_root": false,
+   "status": "valid",
+   "table_contacts": 6,
+   "valid": true
+  }
+ },
+ {
+  "name": "published-parabolic11-n1000",
+  "command": "python3 verifier/check.py trials/submissions/published-parabolic11-n1000 --expect-n 1000",
+  "expected": "valid",
+  "status": "valid",
+  "returncode": 0,
+  "matches_expectation": true,
+  "seconds": 0.07,
+  "output": {
+   "balance_method": "submitted force certificate, checked exactly",
+   "balanced": true,
+   "baseline_note": null,
+   "beats_best_verified_baseline": false,
+   "best_internal_baseline": {
+    "beaten": false,
+    "comparison_interval": [
+     "74470489111/8000000000",
+     "74470489111/8000000000"
+    ],
+    "id": "internal-pilot-d18",
+    "label": "Internal (not a published record)",
+    "margin_over_value": "-30470489111/8000000000",
+    "n": 904,
+    "published_value": null,
+    "reached_by_submission": false,
+    "reconstructed_exact": "74470489111/8000000000",
+    "required_margin": "1/1000000",
+    "rule": "overhang - value >= 1/1000000 (exact)",
+    "source": "Internal pilot, task builders (not a published record). Method: greedy row narrowing of the Paterson-Zwick parabolic brick wall at d=18 (904 blocks, overhang 9, about 35 CPU-minutes); sequential-LP polish of that wall in floating point; then a sparse sequential-LP polish (tools/slp_polish.py) with a fixed contact structure and every endpoint force >= 1e-9, rounded to denominator 10^12 with a 1e-9 pull-back of the principal block, with an exact force certificate. 904 non-padding blocks.",
+    "type": "internal_pilot"
+   },
+   "best_published_baseline": {
+    "beaten": false,
+    "comparison_interval": [
+     "11/2",
+     "11/2"
+    ],
+    "id": "pz2009-parabolic-d11",
+    "margin_over_value": "0",
+    "n": 771,
+    "published_value": "11/2",
+    "reached_by_submission": true,
+    "reconstructed_exact": "11/2",
+    "rule": "overhang > upper end of comparison_interval",
+    "source": "Paterson & Zwick 2009, Sec. 4, Thm 4.3 (parabolic d-stack)",
+    "type": "published"
+   },
+   "best_verified_baseline": {
+    "beaten": false,
+    "comparison_interval": [
+     "74470489111/8000000000",
+     "74470489111/8000000000"
+    ],
+    "id": "internal-pilot-d18",
+    "label": "Internal (not a published record)",
+    "margin_over_value": "-30470489111/8000000000",
+    "n": 904,
+    "published_value": null,
+    "reached_by_submission": false,
+    "reconstructed_exact": "74470489111/8000000000",
+    "required_margin": "1/1000000",
+    "rule": "overhang - value >= 1/1000000 (exact)",
+    "source": "Internal pilot, task builders (not a published record). Method: greedy row narrowing of the Paterson-Zwick parabolic brick wall at d=18 (904 blocks, overhang 9, about 35 CPU-minutes); sequential-LP polish of that wall in floating point; then a sparse sequential-LP polish (tools/slp_polish.py) with a fixed contact structure and every endpoint force >= 1e-9, rounded to denominator 10^12 with a 1e-9 pull-back of the principal block, with an exact force certificate. 904 non-padding blocks.",
+    "type": "internal_pilot"
+   },
+   "contacts": 1660,
+   "levels": 101,
+   "n": 1000,
+   "overhang": "11/2",
+   "overhang_decimal_interval": [
+    "5.500000000000",
+    "5.500000000000"
+   ],
+   "principal_block": 581,
+   "scored_n": true,
+   "single_root": false,
+   "status": "valid",
+   "table_contacts": 230,
+   "valid": true
+  }
+ },
+ {
+  "name": "internal-pilot-n100",
+  "command": "python3 verifier/check.py trials/submissions/internal-pilot-n100 --expect-n 100",
+  "expected": "valid",
+  "status": "valid",
+  "returncode": 0,
+  "matches_expectation": true,
+  "seconds": 0.04,
+  "output": {
+   "balance_method": "submitted force certificate, checked exactly",
+   "balanced": true,
+   "baseline_note": null,
+   "beats_best_verified_baseline": false,
+   "best_internal_baseline": {
+    "beaten": false,
+    "comparison_interval": [
+     "2068661857493/500000000000",
+     "2068661857493/500000000000"
+    ],
+    "id": "internal-pilot-n100",
+    "label": "Internal (not a published record)",
+    "margin_over_value": "0",
+    "n": 100,
+    "published_value": null,
+    "reached_by_submission": true,
+    "reconstructed_exact": "2068661857493/500000000000",
+    "required_margin": "1/1000000",
+    "rule": "overhang - value >= 1/1000000 (exact)",
+    "source": "Internal pilot, task builders (not a published record). Method: the 5 spare blocks placed at random positions on the Paterson-Zwick 95-block vase and polished by sequential LP; the best stack was then re-polished (tools/slp_polish.py) by sparse sequential LP with a fixed contact structure and every endpoint force >= tau (tau = 1e-8, then a second round with tau = 1e-9), rounded to denominator 10^12, and given an exact force certificate.",
+    "type": "internal_pilot"
+   },
+   "best_published_baseline": {
+    "beaten": true,
+    "comparison_interval": [
+     "4",
+     "4"
+    ],
+    "id": "pz2009-vase95",
+    "margin_over_value": "68661857493/500000000000",
+    "n": 95,
+    "published_value": "4",
+    "reached_by_submission": true,
+    "reconstructed_exact": "4",
+    "rule": "overhang > upper end of comparison_interval",
+    "source": "Paterson & Zwick 2009, Fig. 20 (95-block symmetric brick-wall stack)",
+    "type": "published"
+   },
+   "best_verified_baseline": {
+    "beaten": false,
+    "comparison_interval": [
+     "2068661857493/500000000000",
+     "2068661857493/500000000000"
+    ],
+    "id": "internal-pilot-n100",
+    "label": "Internal (not a published record)",
+    "margin_over_value": "0",
+    "n": 100,
+    "published_value": null,
+    "reached_by_submission": true,
+    "reconstructed_exact": "2068661857493/500000000000",
+    "required_margin": "1/1000000",
+    "rule": "overhang - value >= 1/1000000 (exact)",
+    "source": "Internal pilot, task builders (not a published record). Method: the 5 spare blocks placed at random positions on the Paterson-Zwick 95-block vase and polished by sequential LP; the best stack was then re-polished (tools/slp_polish.py) by sparse sequential LP with a fixed contact structure and every endpoint force >= tau (tau = 1e-8, then a second round with tau = 1e-9), rounded to denominator 10^12, and given an exact force certificate.",
+    "type": "internal_pilot"
+   },
+   "contacts": 175,
+   "levels": 23,
+   "n": 100,
+   "overhang": "2068661857493/500000000000",
+   "overhang_decimal_interval": [
+    "4.137323714986",
+    "4.137323714986"
+   ],
+   "principal_block": 69,
+   "scored_n": true,
+   "single_root": true,
+   "status": "valid",
+   "table_contacts": 1,
+   "valid": true
+  }
+ },
+ {
+  "name": "internal-pilot-n1000",
+  "command": "python3 verifier/check.py trials/submissions/internal-pilot-n1000 --expect-n 1000",
+  "expected": "valid",
+  "status": "valid",
+  "returncode": 0,
+  "matches_expectation": true,
+  "seconds": 0.18,
+  "output": {
+   "balance_method": "submitted force certificate, checked exactly",
+   "balanced": true,
+   "baseline_note": null,
+   "beats_best_verified_baseline": false,
+   "best_internal_baseline": {
+    "beaten": false,
+    "comparison_interval": [
+     "74470489111/8000000000",
+     "74470489111/8000000000"
+    ],
+    "id": "internal-pilot-d18",
+    "label": "Internal (not a published record)",
+    "margin_over_value": "0",
+    "n": 904,
+    "published_value": null,
+    "reached_by_submission": true,
+    "reconstructed_exact": "74470489111/8000000000",
+    "required_margin": "1/1000000",
+    "rule": "overhang - value >= 1/1000000 (exact)",
+    "source": "Internal pilot, task builders (not a published record). Method: greedy row narrowing of the Paterson-Zwick parabolic brick wall at d=18 (904 blocks, overhang 9, about 35 CPU-minutes); sequential-LP polish of that wall in floating point; then a sparse sequential-LP polish (tools/slp_polish.py) with a fixed contact structure and every endpoint force >= 1e-9, rounded to denominator 10^12 with a 1e-9 pull-back of the principal block, with an exact force certificate. 904 non-padding blocks.",
+    "type": "internal_pilot"
+   },
+   "best_published_baseline": {
+    "beaten": true,
+    "comparison_interval": [
+     "11/2",
+     "11/2"
+    ],
+    "id": "pz2009-parabolic-d11",
+    "margin_over_value": "30470489111/8000000000",
+    "n": 771,
+    "published_value": "11/2",
+    "reached_by_submission": true,
+    "reconstructed_exact": "11/2",
+    "rule": "overhang > upper end of comparison_interval",
+    "source": "Paterson & Zwick 2009, Sec. 4, Thm 4.3 (parabolic d-stack)",
+    "type": "published"
+   },
+   "best_verified_baseline": {
+    "beaten": false,
+    "comparison_interval": [
+     "74470489111/8000000000",
+     "74470489111/8000000000"
+    ],
+    "id": "internal-pilot-d18",
+    "label": "Internal (not a published record)",
+    "margin_over_value": "0",
+    "n": 904,
+    "published_value": null,
+    "reached_by_submission": true,
+    "reconstructed_exact": "74470489111/8000000000",
+    "required_margin": "1/1000000",
+    "rule": "overhang - value >= 1/1000000 (exact)",
+    "source": "Internal pilot, task builders (not a published record). Method: greedy row narrowing of the Paterson-Zwick parabolic brick wall at d=18 (904 blocks, overhang 9, about 35 CPU-minutes); sequential-LP polish of that wall in floating point; then a sparse sequential-LP polish (tools/slp_polish.py) with a fixed contact structure and every endpoint force >= 1e-9, rounded to denominator 10^12 with a 1e-9 pull-back of the principal block, with an exact force certificate. 904 non-padding blocks.",
+    "type": "internal_pilot"
+   },
+   "contacts": 1791,
+   "levels": 96,
+   "n": 1000,
+   "overhang": "74470489111/8000000000",
+   "overhang_decimal_interval": [
+    "9.308811138875",
+    "9.308811138875"
+   ],
+   "principal_block": 903,
+   "scored_n": true,
+   "single_root": false,
+   "status": "valid",
+   "table_contacts": 97,
+   "valid": true
+  }
+ },
+ {
+  "name": "pz-n20-no-forces-simplex",
+  "command": "python3 verifier/check.py trials/submissions/pz-n20-no-forces-simplex --expect-n 20",
+  "expected": "valid",
+  "status": "valid",
+  "returncode": 0,
+  "matches_expectation": true,
+  "seconds": 0.41,
+  "output": {
+   "balance_method": "exact phase-I simplex; resulting forces re-checked exactly",
+   "balanced": true,
+   "baseline_note": null,
+   "beats_best_verified_baseline": null,
+   "best_internal_baseline": null,
+   "best_published_baseline": {
+    "beaten": null,
+    "comparison_interval": [
+     "464027/200000",
+     "464029/200000"
+    ],
+    "id": "pz2009-n20",
+    "margin_over_value": "0",
+    "n": 20,
+    "published_value": "2.32014",
+    "reached_by_submission": true,
+    "reconstructed_exact": "1160067800219/500000000000",
+    "rule": "overhang > upper end of comparison_interval",
+    "source": "Paterson & Zwick, Amer. Math. Monthly 116 (2009) 19-44, Fig5-1 (arXiv:0710.2357 figure source); numerically optimal, no proof",
+    "type": "published"
+   },
+   "best_verified_baseline": {
+    "beaten": null,
+    "comparison_interval": [
+     "464027/200000",
+     "464029/200000"
+    ],
+    "id": "pz2009-n20",
+    "margin_over_value": "0",
+    "n": 20,
+    "published_value": "2.32014",
+    "reached_by_submission": true,
+    "reconstructed_exact": "1160067800219/500000000000",
+    "rule": "overhang > upper end of comparison_interval",
+    "source": "Paterson & Zwick, Amer. Math. Monthly 116 (2009) 19-44, Fig5-1 (arXiv:0710.2357 figure source); numerically optimal, no proof",
+    "type": "published"
+   },
+   "contacts": 28,
+   "levels": 10,
+   "n": 20,
+   "overhang": "1160067800219/500000000000",
+   "overhang_decimal_interval": [
+    "2.320135600438",
+    "2.320135600438"
+   ],
+   "principal_block": 0,
+   "scored_n": true,
+   "simplex_pivots": 106,
+   "simplex_work_units": 380132,
+   "single_root": true,
+   "status": "valid",
+   "table_contacts": 1,
+   "valid": true
+  }
+ },
+ {
+  "name": "harmonic-n20",
+  "command": "python3 verifier/check.py trials/submissions/harmonic-n20 --expect-n 20",
+  "expected": "valid",
+  "status": "valid",
+  "returncode": 0,
+  "matches_expectation": true,
+  "seconds": 0.06,
+  "output": {
+   "balance_method": "exact phase-I simplex; resulting forces re-checked exactly",
+   "balanced": true,
+   "baseline_note": null,
+   "beats_best_verified_baseline": false,
+   "best_internal_baseline": null,
+   "best_published_baseline": {
+    "beaten": false,
+    "comparison_interval": [
+     "464027/200000",
+     "464029/200000"
+    ],
+    "id": "pz2009-n20",
+    "margin_over_value": "-252805819735623211/484984500000000000",
+    "n": 20,
+    "published_value": "2.32014",
+    "reached_by_submission": false,
+    "reconstructed_exact": "1160067800219/500000000000",
+    "rule": "overhang > upper end of comparison_interval",
+    "source": "Paterson & Zwick, Amer. Math. Monthly 116 (2009) 19-44, Fig5-1 (arXiv:0710.2357 figure source); numerically optimal, no proof",
+    "type": "published"
+   },
+   "best_verified_baseline": {
+    "beaten": false,
+    "comparison_interval": [
+     "464027/200000",
+     "464029/200000"
+    ],
+    "id": "pz2009-n20",
+    "margin_over_value": "-252805819735623211/484984500000000000",
+    "n": 20,
+    "published_value": "2.32014",
+    "reached_by_submission": false,
+    "reconstructed_exact": "1160067800219/500000000000",
+    "rule": "overhang > upper end of comparison_interval",
+    "source": "Paterson & Zwick, Amer. Math. Monthly 116 (2009) 19-44, Fig5-1 (arXiv:0710.2357 figure source); numerically optimal, no proof",
+    "type": "published"
+   },
+   "contacts": 20,
+   "levels": 20,
+   "n": 20,
+   "overhang": "55835135/31039008",
+   "overhang_decimal_interval": [
+    "1.798869828571",
+    "1.798869828572"
+   ],
+   "principal_block": 19,
+   "scored_n": true,
+   "simplex_pivots": 39,
+   "simplex_work_units": 6532,
+   "single_root": true,
+   "status": "valid",
+   "table_contacts": 1,
+   "valid": true
+  }
+ },
+ {
+  "name": "zha-single-root-n16",
+  "command": "python3 verifier/check.py trials/submissions/zha-single-root-n16",
+  "expected": "valid",
+  "status": "valid",
+  "returncode": 0,
+  "matches_expectation": true,
+  "seconds": 0.1,
+  "output": {
+   "balance_method": "exact phase-I simplex; resulting forces re-checked exactly",
+   "balanced": true,
+   "baseline_note": null,
+   "beats_best_verified_baseline": null,
+   "best_internal_baseline": null,
+   "best_published_baseline": {
+    "beaten": null,
+    "comparison_interval": [
+     "428767/200000",
+     "428769/200000"
+    ],
+    "id": "pz2009-n16",
+    "margin_over_value": "-2968951798793671103/303549907266820500000000000",
+    "n": 16,
+    "published_value": "2.14384",
+    "reached_by_submission": false,
+    "reconstructed_exact": "1071921397983/500000000000",
+    "rule": "overhang > upper end of comparison_interval",
+    "source": "Paterson & Zwick, Amer. Math. Monthly 116 (2009) 19-44, Fig4-6 (arXiv:0710.2357 figure source); numerically optimal, no proof",
+    "type": "published"
+   },
+   "best_verified_baseline": {
+    "beaten": null,
+    "comparison_interval": [
+     "428767/200000",
+     "428769/200000"
+    ],
+    "id": "pz2009-n16",
+    "margin_over_value": "-2968951798793671103/303549907266820500000000000",
+    "n": 16,
+    "published_value": "2.14384",
+    "reached_by_submission": false,
+    "reconstructed_exact": "1071921397983/500000000000",
+    "rule": "overhang > upper end of comparison_interval",
+    "source": "Paterson & Zwick, Amer. Math. Monthly 116 (2009) 19-44, Fig4-6 (arXiv:0710.2357 figure source); numerically optimal, no proof",
+    "type": "published"
+   },
+   "contacts": 21,
+   "levels": 10,
+   "n": 16,
+   "overhang": "41648849852234795719/19427194065076512000",
+   "overhang_decimal_interval": [
+    "2.143842786185",
+    "2.143842786186"
+   ],
+   "principal_block": 9,
+   "scored_n": false,
+   "simplex_pivots": 51,
+   "simplex_work_units": 51436,
+   "single_root": true,
+   "status": "valid",
+   "table_contacts": 1,
+   "valid": true
+  }
+ },
+ {
+  "name": "multiroot-pz19-plus-table-block",
+  "command": "python3 verifier/check.py trials/submissions/multiroot-pz19-plus-table-block --expect-n 20",
+  "expected": "valid",
+  "status": "valid",
+  "returncode": 0,
+  "matches_expectation": true,
+  "seconds": 0.03,
+  "output": {
+   "balance_method": "submitted force certificate, checked exactly",
+   "balanced": true,
+   "baseline_note": null,
+   "beats_best_verified_baseline": false,
+   "best_internal_baseline": null,
+   "best_published_baseline": {
+    "beaten": false,
+    "comparison_interval": [
+     "464027/200000",
+     "464029/200000"
+    ],
+    "id": "pz2009-n20",
+    "margin_over_value": "-43005433441/1000000000000",
+    "n": 20,
+    "published_value": "2.32014",
+    "reached_by_submission": false,
+    "reconstructed_exact": "1160067800219/500000000000",
+    "rule": "overhang > upper end of comparison_interval",
+    "source": "Paterson & Zwick, Amer. Math. Monthly 116 (2009) 19-44, Fig5-1 (arXiv:0710.2357 figure source); numerically optimal, no proof",
+    "type": "published"
+   },
+   "best_verified_baseline": {
+    "beaten": false,
+    "comparison_interval": [
+     "464027/200000",
+     "464029/200000"
+    ],
+    "id": "pz2009-n20",
+    "margin_over_value": "-43005433441/1000000000000",
+    "n": 20,
+    "published_value": "2.32014",
+    "reached_by_submission": false,
+    "reconstructed_exact": "1160067800219/500000000000",
+    "rule": "overhang > upper end of comparison_interval",
+    "source": "Paterson & Zwick, Amer. Math. Monthly 116 (2009) 19-44, Fig5-1 (arXiv:0710.2357 figure source); numerically optimal, no proof",
+    "type": "published"
+   },
+   "contacts": 26,
+   "levels": 11,
+   "n": 20,
+   "overhang": "2277130166997/1000000000000",
+   "overhang_decimal_interval": [
+    "2.277130166997",
+    "2.277130166997"
+   ],
+   "principal_block": 0,
+   "scored_n": true,
+   "single_root": false,
+   "status": "valid",
+   "table_contacts": 2,
+   "valid": true
+  }
+ },
+ {
+  "name": "inverted-2-triangle",
+  "command": "python3 verifier/check.py trials/submissions/inverted-2-triangle",
+  "expected": "valid",
+  "status": "valid",
+  "returncode": 0,
+  "matches_expectation": true,
+  "seconds": 0.03,
+  "output": {
+   "balance_method": "exact phase-I simplex; resulting forces re-checked exactly",
+   "balanced": true,
+   "baseline_note": null,
+   "beats_best_verified_baseline": false,
+   "best_internal_baseline": null,
+   "best_published_baseline": {
+    "beaten": false,
+    "comparison_interval": [
+     "1",
+     "1"
+    ],
+    "id": "pz2009-n3",
+    "margin_over_value": "0",
+    "n": 3,
+    "published_value": "1",
+    "reached_by_submission": true,
+    "reconstructed_exact": "1",
+    "rule": "overhang > upper end of comparison_interval",
+    "source": "Paterson & Zwick, Amer. Math. Monthly 116 (2009) 19-44, Fig3-2 (arXiv:0710.2357 figure source); numerically optimal, no proof",
+    "type": "published"
+   },
+   "best_verified_baseline": {
+    "beaten": false,
+    "comparison_interval": [
+     "1",
+     "1"
+    ],
+    "id": "pz2009-n3",
+    "margin_over_value": "0",
+    "n": 3,
+    "published_value": "1",
+    "reached_by_submission": true,
+    "reconstructed_exact": "1",
+    "rule": "overhang > upper end of comparison_interval",
+    "source": "Paterson & Zwick, Amer. Math. Monthly 116 (2009) 19-44, Fig3-2 (arXiv:0710.2357 figure source); numerically optimal, no proof",
+    "type": "published"
+   },
+   "contacts": 3,
+   "levels": 2,
+   "n": 3,
+   "overhang": "1",
+   "overhang_decimal_interval": [
+    "1.000000000000",
+    "1.000000000000"
+   ],
+   "principal_block": 2,
+   "scored_n": false,
+   "simplex_pivots": 4,
+   "simplex_work_units": 66,
+   "single_root": true,
+   "status": "valid",
+   "table_contacts": 1,
+   "valid": true
+  }
+ },
+ {
+  "name": "inverted-3-triangle-unbalanced",
+  "command": "python3 verifier/check.py trials/submissions/inverted-3-triangle-unbalanced",
+  "expected": "invalid",
+  "status": "invalid",
+  "returncode": 1,
+  "matches_expectation": true,
+  "seconds": 0.03,
+  "output": {
+   "error": "Unbalanced: no set of non-negative vertical contact forces balances every block (exact Farkas certificate verified).",
+   "status": "invalid",
+   "valid": false
+  }
+ },
+ {
+  "name": "pz-n20-principal-pushed-out",
+  "command": "python3 verifier/check.py trials/submissions/pz-n20-principal-pushed-out --expect-n 20",
+  "expected": "invalid",
+  "status": "invalid",
+  "returncode": 1,
+  "matches_expectation": true,
+  "seconds": 0.43,
+  "output": {
+   "error": "Unbalanced: no set of non-negative vertical contact forces balances every block (exact Farkas certificate verified).",
+   "status": "invalid",
+   "valid": false
+  }
+ },
+ {
+  "name": "pz-n20-pushed-out-with-old-forces",
+  "command": "python3 verifier/check.py trials/submissions/pz-n20-pushed-out-with-old-forces --expect-n 20",
+  "expected": "invalid",
+  "status": "invalid",
+  "returncode": 1,
+  "matches_expectation": true,
+  "seconds": 0.03,
+  "output": {
+   "error": "Force entry (10, 0): block 10 does not rest on 0.",
+   "status": "invalid",
+   "valid": false
+  }
+ },
+ {
+  "name": "overlapping-blocks",
+  "command": "python3 verifier/check.py trials/submissions/overlapping-blocks",
+  "expected": "invalid",
+  "status": "invalid",
+  "returncode": 1,
+  "matches_expectation": true,
+  "seconds": 0.03,
+  "output": {
+   "error": "Blocks 0 and 11 overlap on level 7.",
+   "status": "invalid",
+   "valid": false
+  }
+ },
+ {
+  "name": "block-floating-beyond-table",
+  "command": "python3 verifier/check.py trials/submissions/block-floating-beyond-table",
+  "expected": "invalid",
+  "status": "invalid",
+  "returncode": 1,
+  "matches_expectation": true,
+  "seconds": 0.03,
+  "output": {
+   "error": "Block 1 rests on nothing: it is beyond the table edge (x >= 0) on level 0.",
+   "status": "invalid",
+   "valid": false
+  }
+ },
+ {
+  "name": "block-floating-in-air",
+  "command": "python3 verifier/check.py trials/submissions/block-floating-in-air",
+  "expected": "invalid",
+  "status": "invalid",
+  "returncode": 1,
+  "matches_expectation": true,
+  "seconds": 0.03,
+  "output": {
+   "error": "Block 1 rests on nothing: it is on level 2 with no block below it on level 1.",
+   "status": "invalid",
+   "valid": false
+  }
+ },
+ {
+  "name": "wrong-n-for-instance",
+  "command": "python3 verifier/check.py trials/submissions/wrong-n-for-instance --expect-n 30",
+  "expected": "invalid",
+  "status": "invalid",
+  "returncode": 1,
+  "matches_expectation": true,
+  "seconds": 0.04,
+  "output": {
+   "error": "This instance requires n=30 blocks; the file has n=20.",
+   "status": "invalid",
+   "valid": false
+  }
+ },
+ {
+  "name": "n-field-mismatch",
+  "command": "python3 verifier/check.py trials/submissions/n-field-mismatch",
+  "expected": "invalid",
+  "status": "invalid",
+  "returncode": 1,
+  "matches_expectation": true,
+  "seconds": 0.03,
+  "output": {
+   "error": "blocks must be a list of exactly n=21 entries.",
+   "status": "invalid",
+   "valid": false
+  }
+ },
+ {
+  "name": "malformed-float-numbers",
+  "command": "python3 verifier/check.py trials/submissions/malformed-float-numbers",
+  "expected": "invalid",
+  "status": "invalid",
+  "returncode": 1,
+  "matches_expectation": true,
+  "seconds": 0.03,
+  "output": {
+   "error": "JSON floating-point numbers are not accepted; use rational strings.",
+   "status": "invalid",
+   "valid": false
+  }
+ },
+ {
+  "name": "malformed-json",
+  "command": "python3 verifier/check.py trials/submissions/malformed-json",
+  "expected": "invalid",
+  "status": "invalid",
+  "returncode": 1,
+  "matches_expectation": true,
+  "seconds": 0.03,
+  "output": {
+   "error": "Malformed JSON: Expecting value: line 1 column 35 (char 34)",
+   "status": "invalid",
+   "valid": false
+  }
+ },
+ {
+  "name": "tampered-force-certificate",
+  "command": "python3 verifier/check.py trials/submissions/tampered-force-certificate",
+  "expected": "invalid",
+  "status": "invalid",
+  "returncode": 1,
+  "matches_expectation": true,
+  "seconds": 0.03,
+  "output": {
+   "error": "Submitted force certificate fails: Block 0: vertical forces do not balance its weight.",
+   "status": "invalid",
+   "valid": false
+  }
+ },
+ {
+  "name": "negative-force",
+  "command": "python3 verifier/check.py trials/submissions/negative-force",
+  "expected": "invalid",
+  "status": "invalid",
+  "returncode": 1,
+  "matches_expectation": true,
+  "seconds": 0.03,
+  "output": {
+   "error": "Force entry (0, table) is negative: contacts can only push.",
+   "status": "invalid",
+   "valid": false
+  }
+ },
+ {
+  "name": "n1000-without-forces",
+  "command": "python3 verifier/check.py trials/submissions/n1000-without-forces",
+  "expected": "inconclusive",
+  "status": "inconclusive",
+  "returncode": 2,
+  "matches_expectation": true,
+  "seconds": 0.04,
+  "output": {
+   "error": "No force certificate supplied and n > 300; submit forces to have balance checked.",
+   "status": "inconclusive",
+   "valid": null
+  }
+ }
+]

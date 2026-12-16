@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "n": 3,
+ "comment": "Paterson-Zwick (2009) Sec. 5 parabolic 2-stack (3 blocks, overhang 1)",
+ "blocks": [
+  [
+   "-1/2",
+   0
+  ],
+  [
+   "-1",
+   1
+  ],
+  [
+   "0",
+   1
+  ]
+ ],
+ "forces": [
+  [
+   0,
+   "table",
+   "0",
+   "3"
+  ],
+  [
+   1,
+   0,
+   "1",
+   "0"
+  ],
+  [
+   2,
+   0,
+   "0",
+   "1"
+  ]
+ ]
+}

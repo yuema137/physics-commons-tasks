@@ -1,0 +1,435 @@
+{
+ "coverage_max_n": 1000,
+ "coverage_note": "Published unloaded stacks with at most 1000 blocks (reconstructed) and internal pilot stacks (Internal, not a published record), all verified. A stack with n blocks is compared with every entry having at most n blocks (spare blocks can lie on the table). The next parabolic stack (d=12) needs 1013 blocks, so comparisons are not made for n > 1000.",
+ "baselines": [
+  {
+   "id": "pz2009-n2",
+   "n": 2,
+   "published_value": "0.75",
+   "comparison_interval": [
+    "3/4",
+    "3/4"
+   ],
+   "reconstructed_exact": "3/4",
+   "reconstruction": "reconstruction/pz-n2/stack.json",
+   "source": "Paterson & Zwick, Amer. Math. Monthly 116 (2009) 19-44, Fig3-1 (arXiv:0710.2357 figure source); numerically optimal, no proof",
+   "type": "published"
+  },
+  {
+   "id": "pz2009-n3",
+   "n": 3,
+   "published_value": "1",
+   "comparison_interval": [
+    "1",
+    "1"
+   ],
+   "reconstructed_exact": "1",
+   "reconstruction": "reconstruction/pz-n3/stack.json",
+   "source": "Paterson & Zwick, Amer. Math. Monthly 116 (2009) 19-44, Fig3-2 (arXiv:0710.2357 figure source); numerically optimal, no proof",
+   "type": "published"
+  },
+  {
+   "id": "pz2009-parabolic-d2",
+   "n": 3,
+   "published_value": "1",
+   "comparison_interval": [
+    "1",
+    "1"
+   ],
+   "reconstructed_exact": "1",
+   "reconstruction": "reconstruction/parabolic-d2/stack.json",
+   "source": "Paterson & Zwick 2009, Sec. 4, Thm 4.3 (parabolic d-stack)",
+   "type": "published"
+  },
+  {
+   "id": "pz2009-n4",
+   "n": 4,
+   "published_value": "1.16789",
+   "comparison_interval": [
+    "233577/200000",
+    "233579/200000"
+   ],
+   "reconstructed_exact": "1167893218377/1000000000000",
+   "reconstruction": "reconstruction/pz-n4/stack.json",
+   "source": "Paterson & Zwick, Amer. Math. Monthly 116 (2009) 19-44, Fig3-3 (arXiv:0710.2357 figure source); numerically optimal, no proof",
+   "type": "published"
+  },
+  {
+   "id": "pz2009-n5",
+   "n": 5,
+   "published_value": "1.30455",
+   "comparison_interval": [
+    "260909/200000",
+    "260911/200000"
+   ],
+   "reconstructed_exact": "1304554884201/1000000000000",
+   "reconstruction": "reconstruction/pz-n5/stack.json",
+   "source": "Paterson & Zwick, Amer. Math. Monthly 116 (2009) 19-44, Fig3-4 (arXiv:0710.2357 figure source); numerically optimal, no proof",
+   "type": "published"
+  },
+  {
+   "id": "pz2009-n6",
+   "n": 6,
+   "published_value": "1.4367",
+   "comparison_interval": [
+    "287339/200000",
+    "287341/200000"
+   ],
+   "reconstructed_exact": "1436700213719/1000000000000",
+   "reconstruction": "reconstruction/pz-n6/stack.json",
+   "source": "Paterson & Zwick, Amer. Math. Monthly 116 (2009) 19-44, Fig3-5 (arXiv:0710.2357 figure source); numerically optimal, no proof",
+   "type": "published"
+  },
+  {
+   "id": "pz2009-n7",
+   "n": 7,
+   "published_value": "1.53005",
+   "comparison_interval": [
+    "306009/200000",
+    "306011/200000"
+   ],
+   "reconstructed_exact": "382511309101/250000000000",
+   "reconstruction": "reconstruction/pz-n7/stack.json",
+   "source": "Paterson & Zwick, Amer. Math. Monthly 116 (2009) 19-44, Fig3-6 (arXiv:0710.2357 figure source); numerically optimal, no proof",
+   "type": "published"
+  },
+  {
+   "id": "pz2009-n8",
+   "n": 8,
+   "published_value": "1.63151",
+   "comparison_interval": [
+    "326301/200000",
+    "326303/200000"
+   ],
+   "reconstructed_exact": "25492294063/15625000000",
+   "reconstruction": "reconstruction/pz-n8/stack.json",
+   "source": "Paterson & Zwick, Amer. Math. Monthly 116 (2009) 19-44, Fig3-7 (arXiv:0710.2357 figure source); numerically optimal, no proof",
+   "type": "published"
+  },
+  {
+   "id": "pz2009-n9",
+   "n": 9,
+   "published_value": "1.71527",
+   "comparison_interval": [
+    "343053/200000",
+    "68611/40000"
+   ],
+   "reconstructed_exact": "1715272814889/1000000000000",
+   "reconstruction": "reconstruction/pz-n9/stack.json",
+   "source": "Paterson & Zwick, Amer. Math. Monthly 116 (2009) 19-44, Fig3-8 (arXiv:0710.2357 figure source); numerically optimal, no proof",
+   "type": "published"
+  },
+  {
+   "id": "pz2009-n10",
+   "n": 10,
+   "published_value": "1.78713",
+   "comparison_interval": [
+    "14297/8000",
+    "357427/200000"
+   ],
+   "reconstructed_exact": "223390732667/125000000000",
+   "reconstruction": "reconstruction/pz-n10/stack.json",
+   "source": "Paterson & Zwick, Amer. Math. Monthly 116 (2009) 19-44, Fig3-9 (arXiv:0710.2357 figure source); numerically optimal, no proof",
+   "type": "published"
+  },
+  {
+   "id": "pz2009-n11",
+   "n": 11,
+   "published_value": "1.85878",
+   "comparison_interval": [
+    "74351/40000",
+    "371757/200000"
+   ],
+   "reconstructed_exact": "1858779549667/1000000000000",
+   "reconstruction": "reconstruction/pz-n11/stack.json",
+   "source": "Paterson & Zwick, Amer. Math. Monthly 116 (2009) 19-44, Fig4-1 (arXiv:0710.2357 figure source); numerically optimal, no proof",
+   "type": "published"
+  },
+  {
+   "id": "pz2009-parabolic-d3",
+   "n": 11,
+   "published_value": "3/2",
+   "comparison_interval": [
+    "3/2",
+    "3/2"
+   ],
+   "reconstructed_exact": "3/2",
+   "reconstruction": "reconstruction/parabolic-d3/stack.json",
+   "source": "Paterson & Zwick 2009, Sec. 4, Thm 4.3 (parabolic d-stack)",
+   "type": "published"
+  },
+  {
+   "id": "pz2009-n12",
+   "n": 12,
+   "published_value": "1.92509",
+   "comparison_interval": [
+    "385017/200000",
+    "385019/200000"
+   ],
+   "reconstructed_exact": "962545687329/500000000000",
+   "reconstruction": "reconstruction/pz-n12/stack.json",
+   "source": "Paterson & Zwick, Amer. Math. Monthly 116 (2009) 19-44, Fig4-2 (arXiv:0710.2357 figure source); numerically optimal, no proof",
+   "type": "published"
+  },
+  {
+   "id": "pz2009-n13",
+   "n": 13,
+   "published_value": "1.98451",
+   "comparison_interval": [
+    "396901/200000",
+    "396903/200000"
+   ],
+   "reconstructed_exact": "1984508902693/1000000000000",
+   "reconstruction": "reconstruction/pz-n13/stack.json",
+   "source": "Paterson & Zwick, Amer. Math. Monthly 116 (2009) 19-44, Fig4-3 (arXiv:0710.2357 figure source); numerically optimal, no proof",
+   "type": "published"
+  },
+  {
+   "id": "pz2009-n14",
+   "n": 14,
+   "published_value": "2.03822",
+   "comparison_interval": [
+    "407643/200000",
+    "81529/40000"
+   ],
+   "reconstructed_exact": "407643388809/200000000000",
+   "reconstruction": "reconstruction/pz-n14/stack.json",
+   "source": "Paterson & Zwick, Amer. Math. Monthly 116 (2009) 19-44, Fig4-4 (arXiv:0710.2357 figure source); numerically optimal, no proof",
+   "type": "published"
+  },
+  {
+   "id": "pz2009-n15",
+   "n": 15,
+   "published_value": "2.0929",
+   "comparison_interval": [
+    "418579/200000",
+    "418581/200000"
+   ],
+   "reconstructed_exact": "418579260533/200000000000",
+   "reconstruction": "reconstruction/pz-n15/stack.json",
+   "source": "Paterson & Zwick, Amer. Math. Monthly 116 (2009) 19-44, Fig4-5 (arXiv:0710.2357 figure source); numerically optimal, no proof",
+   "type": "published"
+  },
+  {
+   "id": "pz2009-n16",
+   "n": 16,
+   "published_value": "2.14384",
+   "comparison_interval": [
+    "428767/200000",
+    "428769/200000"
+   ],
+   "reconstructed_exact": "1071921397983/500000000000",
+   "reconstruction": "reconstruction/pz-n16/stack.json",
+   "source": "Paterson & Zwick, Amer. Math. Monthly 116 (2009) 19-44, Fig4-6 (arXiv:0710.2357 figure source); numerically optimal, no proof",
+   "type": "published"
+  },
+  {
+   "id": "pz2009-n17",
+   "n": 17,
+   "published_value": "2.1909",
+   "comparison_interval": [
+    "438179/200000",
+    "438181/200000"
+   ],
+   "reconstructed_exact": "1095449229479/500000000000",
+   "reconstruction": "reconstruction/pz-n17/stack.json",
+   "source": "Paterson & Zwick, Amer. Math. Monthly 116 (2009) 19-44, Fig4-7 (arXiv:0710.2357 figure source); numerically optimal, no proof",
+   "type": "published"
+  },
+  {
+   "id": "pz2009-n18",
+   "n": 18,
+   "published_value": "2.23457",
+   "comparison_interval": [
+    "446913/200000",
+    "89383/40000"
+   ],
+   "reconstructed_exact": "1117285411487/500000000000",
+   "reconstruction": "reconstruction/pz-n18/stack.json",
+   "source": "Paterson & Zwick, Amer. Math. Monthly 116 (2009) 19-44, Fig4-8 (arXiv:0710.2357 figure source); numerically optimal, no proof",
+   "type": "published"
+  },
+  {
+   "id": "pz2009-n19",
+   "n": 19,
+   "published_value": "2.27713",
+   "comparison_interval": [
+    "18217/8000",
+    "455427/200000"
+   ],
+   "reconstructed_exact": "2277130166997/1000000000000",
+   "reconstruction": "reconstruction/pz-n19/stack.json",
+   "source": "Paterson & Zwick, Amer. Math. Monthly 116 (2009) 19-44, Fig4-9 (arXiv:0710.2357 figure source); numerically optimal, no proof",
+   "type": "published"
+  },
+  {
+   "id": "pz2009-n20",
+   "n": 20,
+   "published_value": "2.32014",
+   "comparison_interval": [
+    "464027/200000",
+    "464029/200000"
+   ],
+   "reconstructed_exact": "1160067800219/500000000000",
+   "reconstruction": "reconstruction/pz-n20/stack.json",
+   "source": "Paterson & Zwick, Amer. Math. Monthly 116 (2009) 19-44, Fig5-1 (arXiv:0710.2357 figure source); numerically optimal, no proof",
+   "type": "published"
+  },
+  {
+   "id": "pz2009-parabolic-d4",
+   "n": 29,
+   "published_value": "2",
+   "comparison_interval": [
+    "2",
+    "2"
+   ],
+   "reconstructed_exact": "2",
+   "reconstruction": "reconstruction/parabolic-d4/stack.json",
+   "source": "Paterson & Zwick 2009, Sec. 4, Thm 4.3 (parabolic d-stack)",
+   "type": "published"
+  },
+  {
+   "id": "pz2009-n30",
+   "n": 30,
+   "published_value": "2.70909",
+   "comparison_interval": [
+    "541817/200000",
+    "541819/200000"
+   ],
+   "reconstructed_exact": "2709088411927/1000000000000",
+   "reconstruction": "reconstruction/pz-n30/stack.json",
+   "source": "Paterson & Zwick, Amer. Math. Monthly 116 (2009) 19-44, Fig5-2 (arXiv:0710.2357 figure source); numerically optimal, no proof",
+   "type": "published"
+  },
+  {
+   "id": "pz2009-parabolic-d5",
+   "n": 61,
+   "published_value": "5/2",
+   "comparison_interval": [
+    "5/2",
+    "5/2"
+   ],
+   "reconstructed_exact": "5/2",
+   "reconstruction": "reconstruction/parabolic-d5/stack.json",
+   "source": "Paterson & Zwick 2009, Sec. 4, Thm 4.3 (parabolic d-stack)",
+   "type": "published"
+  },
+  {
+   "id": "pz2009-vase95",
+   "n": 95,
+   "published_value": "4",
+   "comparison_interval": [
+    "4",
+    "4"
+   ],
+   "reconstructed_exact": "4",
+   "reconstruction": "reconstruction/vase95/stack.json",
+   "source": "Paterson & Zwick 2009, Fig. 20 (95-block symmetric brick-wall stack)",
+   "type": "published"
+  },
+  {
+   "id": "internal-pilot-n100",
+   "type": "internal_pilot",
+   "n": 100,
+   "published_value": null,
+   "comparison_interval": [
+    "2068661857493/500000000000",
+    "2068661857493/500000000000"
+   ],
+   "reconstructed_exact": "2068661857493/500000000000",
+   "reconstruction": "reconstruction/internal-pilot-n100/stack.json",
+   "source": "Internal pilot, task builders (not a published record). Method: the 5 spare blocks placed at random positions on the Paterson-Zwick 95-block vase and polished by sequential LP; the best stack was then re-polished (tools/slp_polish.py) by sparse sequential LP with a fixed contact structure and every endpoint force >= tau (tau = 1e-8, then a second round with tau = 1e-9), rounded to denominator 10^12, and given an exact force certificate."
+  },
+  {
+   "id": "pz2009-parabolic-d6",
+   "n": 111,
+   "published_value": "3",
+   "comparison_interval": [
+    "3",
+    "3"
+   ],
+   "reconstructed_exact": "3",
+   "reconstruction": "reconstruction/parabolic-d6/stack.json",
+   "source": "Paterson & Zwick 2009, Sec. 4, Thm 4.3 (parabolic d-stack)",
+   "type": "published"
+  },
+  {
+   "id": "pz2009-parabolic-d7",
+   "n": 183,
+   "published_value": "7/2",
+   "comparison_interval": [
+    "7/2",
+    "7/2"
+   ],
+   "reconstructed_exact": "7/2",
+   "reconstruction": "reconstruction/parabolic-d7/stack.json",
+   "source": "Paterson & Zwick 2009, Sec. 4, Thm 4.3 (parabolic d-stack)",
+   "type": "published"
+  },
+  {
+   "id": "pz2009-parabolic-d8",
+   "n": 281,
+   "published_value": "4",
+   "comparison_interval": [
+    "4",
+    "4"
+   ],
+   "reconstructed_exact": "4",
+   "reconstruction": "reconstruction/parabolic-d8/stack.json",
+   "source": "Paterson & Zwick 2009, Sec. 4, Thm 4.3 (parabolic d-stack)",
+   "type": "published"
+  },
+  {
+   "id": "pz2009-parabolic-d9",
+   "n": 409,
+   "published_value": "9/2",
+   "comparison_interval": [
+    "9/2",
+    "9/2"
+   ],
+   "reconstructed_exact": "9/2",
+   "reconstruction": "reconstruction/parabolic-d9/stack.json",
+   "source": "Paterson & Zwick 2009, Sec. 4, Thm 4.3 (parabolic d-stack)",
+   "type": "published"
+  },
+  {
+   "id": "pz2009-parabolic-d10",
+   "n": 571,
+   "published_value": "5",
+   "comparison_interval": [
+    "5",
+    "5"
+   ],
+   "reconstructed_exact": "5",
+   "reconstruction": "reconstruction/parabolic-d10/stack.json",
+   "source": "Paterson & Zwick 2009, Sec. 4, Thm 4.3 (parabolic d-stack)",
+   "type": "published"
+  },
+  {
+   "id": "pz2009-parabolic-d11",
+   "n": 771,
+   "published_value": "11/2",
+   "comparison_interval": [
+    "11/2",
+    "11/2"
+   ],
+   "reconstructed_exact": "11/2",
+   "reconstruction": "reconstruction/parabolic-d11/stack.json",
+   "source": "Paterson & Zwick 2009, Sec. 4, Thm 4.3 (parabolic d-stack)",
+   "type": "published"
+  },
+  {
+   "id": "internal-pilot-d18",
+   "type": "internal_pilot",
+   "n": 904,
+   "published_value": null,
+   "comparison_interval": [
+    "74470489111/8000000000",
+    "74470489111/8000000000"
+   ],
+   "reconstructed_exact": "74470489111/8000000000",
+   "reconstruction": "reconstruction/internal-pilot-d18/stack.json",
+   "source": "Internal pilot, task builders (not a published record). Method: greedy row narrowing of the Paterson-Zwick parabolic brick wall at d=18 (904 blocks, overhang 9, about 35 CPU-minutes); sequential-LP polish of that wall in floating point; then a sparse sequential-LP polish (tools/slp_polish.py) with a fixed contact structure and every endpoint force >= 1e-9, rounded to denominator 10^12 with a 1e-9 pull-back of the principal block, with an exact force certificate. 904 non-padding blocks."
+  }
+ ]
+}

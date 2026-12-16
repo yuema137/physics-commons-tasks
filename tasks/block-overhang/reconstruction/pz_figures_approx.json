@@ -1,0 +1,1377 @@
+{
+ "2": {
+  "n": 2,
+  "printed_overhang": "0.75",
+  "unit_pt": 85.9460105,
+  "blocks": [
+   {
+    "x": -0.25000567769227633,
+    "level": 1,
+    "role": "support"
+   },
+   {
+    "x": -0.7499940977481439,
+    "level": 0,
+    "role": "support"
+   }
+  ],
+  "figure_overhang_estimate": 0.7499943223077237,
+  "figure_file": "06-0595Fig3-1.pdf"
+ },
+ "3": {
+  "n": 3,
+  "printed_overhang": "1",
+  "unit_pt": 85.945002,
+  "blocks": [
+   {
+    "x": -1.0000116190584298,
+    "level": 1,
+    "role": "balancing"
+   },
+   {
+    "x": -6.981208666453969e-09,
+    "level": 1,
+    "role": "support"
+   },
+   {
+    "x": -0.49998246087654985,
+    "level": 0,
+    "role": "support"
+   }
+  ],
+  "figure_overhang_estimate": 0.9999999930187914,
+  "figure_file": "06-0595Fig3-2.pdf"
+ },
+ "4": {
+  "n": 4,
+  "printed_overhang": "1.16789",
+  "unit_pt": 85.946003,
+  "blocks": [
+   {
+    "x": 0.16790774319080307,
+    "level": 1,
+    "role": "support"
+   },
+   {
+    "x": -0.47854463458876617,
+    "level": 0,
+    "role": "support"
+   },
+   {
+    "x": -0.5260744656153469,
+    "level": 2,
+    "role": "balancing"
+   },
+   {
+    "x": -1.1632419788038308,
+    "level": 1,
+    "role": "balancing"
+   }
+  ],
+  "figure_overhang_estimate": 1.1679077431908031,
+  "figure_file": "06-0595Fig3-3.pdf"
+ },
+ "5": {
+  "n": 5,
+  "printed_overhang": "1.30455",
+  "unit_pt": 85.94600520000002,
+  "blocks": [
+   {
+    "x": 0.30455166984305615,
+    "level": 2,
+    "role": "support"
+   },
+   {
+    "x": -0.195436664693288,
+    "level": 1,
+    "role": "support"
+   },
+   {
+    "x": -0.6477089943908177,
+    "level": 0,
+    "role": "support"
+   },
+   {
+    "x": -0.765934419485968,
+    "level": 2,
+    "role": "balancing"
+   },
+   {
+    "x": -1.1954365809197607,
+    "level": 1,
+    "role": "balancing"
+   }
+  ],
+  "figure_overhang_estimate": 1.3045516698430561,
+  "figure_file": "06-0595Fig3-4.pdf"
+ },
+ "6": {
+  "n": 6,
+  "printed_overhang": "1.4367",
+  "unit_pt": 85.94500833333332,
+  "blocks": [
+   {
+    "x": 0.43670947420739287,
+    "level": 2,
+    "role": "support"
+   },
+   {
+    "x": -0.1720169779105845,
+    "level": 1,
+    "role": "support"
+   },
+   {
+    "x": -0.6276920631710142,
+    "level": 0,
+    "role": "support"
+   },
+   {
+    "x": -0.34468544682786983,
+    "level": 3,
+    "role": "balancing"
+   },
+   {
+    "x": -0.9529697906636231,
+    "level": 2,
+    "role": "balancing"
+   },
+   {
+    "x": -1.3392982539901241,
+    "level": 1,
+    "role": "balancing"
+   }
+  ],
+  "figure_overhang_estimate": 1.436709474207393,
+  "figure_file": "06-0595Fig3-5.pdf"
+ },
+ "7": {
+  "n": 7,
+  "printed_overhang": "1.53005",
+  "unit_pt": 85.94514671428571,
+  "blocks": [
+   {
+    "x": 0.5300359722630862,
+    "level": 2,
+    "role": "support"
+   },
+   {
+    "x": -0.09667806639067472,
+    "level": 1,
+    "role": "support"
+   },
+   {
+    "x": -0.584035312277344,
+    "level": 0,
+    "role": "support"
+   },
+   {
+    "x": -0.17918394683990022,
+    "level": 3,
+    "role": "balancing"
+   },
+   {
+    "x": -0.7867110847430931,
+    "level": 2,
+    "role": "balancing"
+   },
+   {
+    "x": -1.096652960676528,
+    "level": 1,
+    "role": "balancing"
+   },
+   {
+    "x": -1.286739342800121,
+    "level": 3,
+    "role": "balancing"
+   }
+  ],
+  "figure_overhang_estimate": 1.5300359722630863,
+  "figure_file": "06-0595Fig3-6.pdf"
+ },
+ "8": {
+  "n": 8,
+  "printed_overhang": "1.63151",
+  "unit_pt": 85.944880375,
+  "blocks": [
+   {
+    "x": 0.6315095112493491,
+    "level": 3,
+    "role": "support"
+   },
+   {
+    "x": 0.037419324873893225,
+    "level": 2,
+    "role": "support"
+   },
+   {
+    "x": -0.3919139738519882,
+    "level": 1,
+    "role": "support"
+   },
+   {
+    "x": -0.7271869403657891,
+    "level": 0,
+    "role": "support"
+   },
+   {
+    "x": -0.1946712884699853,
+    "level": 4,
+    "role": "balancing"
+   },
+   {
+    "x": -0.7931129615002388,
+    "level": 3,
+    "role": "balancing"
+   },
+   {
+    "x": -1.1701220382319952,
+    "level": 2,
+    "role": "balancing"
+   },
+   {
+    "x": -1.3918921043119783,
+    "level": 1,
+    "role": "balancing"
+   }
+  ],
+  "figure_overhang_estimate": 1.631509511249349,
+  "figure_file": "06-0595Fig3-7.pdf"
+ },
+ "9": {
+  "n": 9,
+  "printed_overhang": "1.71527",
+  "unit_pt": 85.945672,
+  "blocks": [
+   {
+    "x": 0.7152891817519329,
+    "level": 3,
+    "role": "support"
+   },
+   {
+    "x": 0.11145423820759721,
+    "level": 2,
+    "role": "support"
+   },
+   {
+    "x": -0.3354328371532193,
+    "level": 1,
+    "role": "support"
+   },
+   {
+    "x": -0.6954858134101272,
+    "level": 0,
+    "role": "support"
+   },
+   {
+    "x": -0.11289690771165295,
+    "level": 4,
+    "role": "balancing"
+   },
+   {
+    "x": -0.7294608342814516,
+    "level": 3,
+    "role": "balancing"
+   },
+   {
+    "x": -0.888549659603569,
+    "level": 2,
+    "role": "balancing"
+   },
+   {
+    "x": -1.3354366418823278,
+    "level": 1,
+    "role": "balancing"
+   },
+   {
+    "x": -1.2294394486786953,
+    "level": 4,
+    "role": "balancing"
+   }
+  ],
+  "figure_overhang_estimate": 1.715289181751933,
+  "figure_file": "06-0595Fig3-8.pdf"
+ },
+ "10": {
+  "n": 10,
+  "printed_overhang": "1.78713",
+  "unit_pt": 85.9451056,
+  "blocks": [
+   {
+    "x": 0.7871186954478534,
+    "level": 3,
+    "role": "support"
+   },
+   {
+    "x": 0.17473955375534508,
+    "level": 2,
+    "role": "support"
+   },
+   {
+    "x": -0.28735773174732115,
+    "level": 1,
+    "role": "support"
+   },
+   {
+    "x": -0.6686941996147829,
+    "level": 0,
+    "role": "support"
+   },
+   {
+    "x": -0.007935188341894434,
+    "level": 4,
+    "role": "balancing"
+   },
+   {
+    "x": -0.6283894495558103,
+    "level": 3,
+    "role": "balancing"
+   },
+   {
+    "x": -0.8252360166976161,
+    "level": 2,
+    "role": "balancing"
+   },
+   {
+    "x": -1.2873682547432928,
+    "level": 1,
+    "role": "balancing"
+   },
+   {
+    "x": -1.1284179468155775,
+    "level": 5,
+    "role": "balancing"
+   },
+   {
+    "x": -1.1284179468155775,
+    "level": 4,
+    "role": "balancing"
+   }
+  ],
+  "figure_overhang_estimate": 1.7871186954478535,
+  "figure_file": "06-0595Fig3-9.pdf"
+ },
+ "11": {
+  "n": 11,
+  "printed_overhang": "1.85878",
+  "unit_pt": 72.72736727272728,
+  "blocks": [
+   {
+    "x": 0.8588101335468262,
+    "level": 4,
+    "role": "support"
+   },
+   {
+    "x": 0.26472854335289364,
+    "level": 3,
+    "role": "support"
+   },
+   {
+    "x": -0.1646146485009568,
+    "level": 2,
+    "role": "support"
+   },
+   {
+    "x": -0.4998668089231483,
+    "level": 1,
+    "role": "support"
+   },
+   {
+    "x": -0.7726664955335558,
+    "level": 0,
+    "role": "support"
+   },
+   {
+    "x": -0.019401224778407805,
+    "level": 5,
+    "role": "balancing"
+   },
+   {
+    "x": -0.6335166489283564,
+    "level": 4,
+    "role": "balancing"
+   },
+   {
+    "x": -0.7352940166177784,
+    "level": 3,
+    "role": "balancing"
+   },
+   {
+    "x": -1.1645959585252539,
+    "level": 2,
+    "role": "balancing"
+   },
+   {
+    "x": -1.4998892863939275,
+    "level": 1,
+    "role": "balancing"
+   },
+   {
+    "x": -1.1335072351905942,
+    "level": 5,
+    "role": "balancing"
+   }
+  ],
+  "figure_overhang_estimate": 1.8588101335468261,
+  "figure_file": "06-0595Fig4-1.pdf"
+ },
+ "12": {
+  "n": 12,
+  "printed_overhang": "1.92509",
+  "unit_pt": 72.72750233333333,
+  "blocks": [
+   {
+    "x": 0.9250972168909947,
+    "level": 4,
+    "role": "support"
+   },
+   {
+    "x": 0.32579147144917536,
+    "level": 3,
+    "role": "support"
+   },
+   {
+    "x": -0.11298339330201204,
+    "level": 2,
+    "role": "support"
+   },
+   {
+    "x": -0.46165475126747896,
+    "level": 1,
+    "role": "support"
+   },
+   {
+    "x": -0.7516412945057964,
+    "level": 0,
+    "role": "support"
+   },
+   {
+    "x": 0.04905998261354657,
+    "level": 5,
+    "role": "balancing"
+   },
+   {
+    "x": -0.5748719075814818,
+    "level": 4,
+    "role": "balancing"
+   },
+   {
+    "x": -0.6742290664026515,
+    "level": 3,
+    "role": "balancing"
+   },
+   {
+    "x": -1.112990236197075,
+    "level": 2,
+    "role": "balancing"
+   },
+   {
+    "x": -1.4616753716190456,
+    "level": 1,
+    "role": "balancing"
+   },
+   {
+    "x": -1.0748615653224665,
+    "level": 6,
+    "role": "balancing"
+   },
+   {
+    "x": -1.0748615653224665,
+    "level": 5,
+    "role": "balancing"
+   }
+  ],
+  "figure_overhang_estimate": 1.9250972168909946,
+  "figure_file": "06-0595Fig4-2.pdf"
+ },
+ "13": {
+  "n": 13,
+  "printed_overhang": "1.98451",
+  "unit_pt": 72.72761953846154,
+  "blocks": [
+   {
+    "x": 0.9845366925853142,
+    "level": 4,
+    "role": "support"
+   },
+   {
+    "x": 0.3803920735418756,
+    "level": 3,
+    "role": "support"
+   },
+   {
+    "x": -0.06696218068053941,
+    "level": 2,
+    "role": "support"
+   },
+   {
+    "x": -0.4276779193020451,
+    "level": 1,
+    "role": "support"
+   },
+   {
+    "x": -0.7330639492717789,
+    "level": 0,
+    "role": "support"
+   },
+   {
+    "x": 0.10403214140672865,
+    "level": 5,
+    "role": "balancing"
+   },
+   {
+    "x": -0.531709936959364,
+    "level": 4,
+    "role": "balancing"
+   },
+   {
+    "x": -0.6195720179755134,
+    "level": 3,
+    "role": "balancing"
+   },
+   {
+    "x": -1.066939870883081,
+    "level": 2,
+    "role": "balancing"
+   },
+   {
+    "x": -1.4276969280575529,
+    "level": 1,
+    "role": "balancing"
+   },
+   {
+    "x": -1.0317262750545304,
+    "level": 7,
+    "role": "balancing"
+   },
+   {
+    "x": -1.0317262750545304,
+    "level": 6,
+    "role": "balancing"
+   },
+   {
+    "x": -1.0317262750545304,
+    "level": 5,
+    "role": "balancing"
+   }
+  ],
+  "figure_overhang_estimate": 1.9845366925853143,
+  "figure_file": "06-0595Fig4-3.pdf"
+ },
+ "14": {
+  "n": 14,
+  "printed_overhang": "2.03822",
+  "unit_pt": 72.72771728571429,
+  "blocks": [
+   {
+    "x": 1.038228791141116,
+    "level": 4,
+    "role": "support"
+   },
+   {
+    "x": 0.42974001063744577,
+    "level": 3,
+    "role": "support"
+   },
+   {
+    "x": -0.02550609408944527,
+    "level": 2,
+    "role": "support"
+   },
+   {
+    "x": -0.39717998966638807,
+    "level": 1,
+    "role": "support"
+   },
+   {
+    "x": -0.7164393156367476,
+    "level": 0,
+    "role": "support"
+   },
+   {
+    "x": 0.1510703265556522,
+    "level": 5,
+    "role": "balancing"
+   },
+   {
+    "x": -0.4973756684524094,
+    "level": 4,
+    "role": "balancing"
+   },
+   {
+    "x": -0.5702777503254157,
+    "level": 3,
+    "role": "balancing"
+   },
+   {
+    "x": -1.0254687041394264,
+    "level": 2,
+    "role": "balancing"
+   },
+   {
+    "x": -1.3971976818796699,
+    "level": 1,
+    "role": "balancing"
+   },
+   {
+    "x": -0.9973639034350394,
+    "level": 8,
+    "role": "balancing"
+   },
+   {
+    "x": -0.9973639034350394,
+    "level": 7,
+    "role": "balancing"
+   },
+   {
+    "x": -0.9973639034350394,
+    "level": 6,
+    "role": "balancing"
+   },
+   {
+    "x": -0.9973639034350394,
+    "level": 5,
+    "role": "balancing"
+   }
+  ],
+  "figure_overhang_estimate": 2.0382287911411163,
+  "figure_file": "06-0595Fig4-4.pdf"
+ },
+ "15": {
+  "n": 15,
+  "printed_overhang": "2.0929",
+  "unit_pt": 72.72780366666667,
+  "blocks": [
+   {
+    "x": 1.0929110462939824,
+    "level": 5,
+    "role": "support"
+   },
+   {
+    "x": 0.49642637588061167,
+    "level": 4,
+    "role": "support"
+   },
+   {
+    "x": 0.06280967896317288,
+    "level": 3,
+    "role": "support"
+   },
+   {
+    "x": -0.2786278284007576,
+    "level": 2,
+    "role": "support"
+   },
+   {
+    "x": -0.5593045980933902,
+    "level": 1,
+    "role": "support"
+   },
+   {
+    "x": -0.7963116040934936,
+    "level": 0,
+    "role": "support"
+   },
+   {
+    "x": 0.16081882595556282,
+    "level": 6,
+    "role": "balancing"
+   },
+   {
+    "x": -0.4749627825737859,
+    "level": 5,
+    "role": "balancing"
+   },
+   {
+    "x": -0.5035487413843759,
+    "level": 4,
+    "role": "balancing"
+   },
+   {
+    "x": -0.9372069079990687,
+    "level": 3,
+    "role": "balancing"
+   },
+   {
+    "x": -1.2786306517134796,
+    "level": 2,
+    "role": "balancing"
+   },
+   {
+    "x": -1.559321108056194,
+    "level": 1,
+    "role": "balancing"
+   },
+   {
+    "x": -0.9749366188064591,
+    "level": 8,
+    "role": "balancing"
+   },
+   {
+    "x": -0.9749366188064591,
+    "level": 7,
+    "role": "balancing"
+   },
+   {
+    "x": -0.9749366188064591,
+    "level": 6,
+    "role": "balancing"
+   }
+  ],
+  "figure_overhang_estimate": 2.0929110462939824,
+  "figure_file": "06-0595Fig4-5.pdf"
+ },
+ "16": {
+  "n": 16,
+  "printed_overhang": "2.14384",
+  "unit_pt": 72.72731593750001,
+  "blocks": [
+   {
+    "x": 1.1438480703933924,
+    "level": 5,
+    "role": "support"
+   },
+   {
+    "x": 0.5444173140395568,
+    "level": 4,
+    "role": "support"
+   },
+   {
+    "x": 0.10546257484039992,
+    "level": 3,
+    "role": "support"
+   },
+   {
+    "x": -0.2434572178521764,
+    "level": 2,
+    "role": "support"
+   },
+   {
+    "x": -0.5337608366210027,
+    "level": 1,
+    "role": "support"
+   },
+   {
+    "x": -0.7824982438360042,
+    "level": 0,
+    "role": "support"
+   },
+   {
+    "x": 0.2034998790924546,
+    "level": 6,
+    "role": "balancing"
+   },
+   {
+    "x": -0.044274836194521085,
+    "level": 5,
+    "role": "balancing"
+   },
+   {
+    "x": -0.5442658303795593,
+    "level": 4,
+    "role": "balancing"
+   },
+   {
+    "x": -0.8945194135296763,
+    "level": 3,
+    "role": "balancing"
+   },
+   {
+    "x": -1.243480483697728,
+    "level": 2,
+    "role": "balancing"
+   },
+   {
+    "x": -1.5337840887165628,
+    "level": 1,
+    "role": "balancing"
+   },
+   {
+    "x": -1.0442430745727669,
+    "level": 8,
+    "role": "balancing"
+   },
+   {
+    "x": -1.0442430745727669,
+    "level": 7,
+    "role": "balancing"
+   },
+   {
+    "x": -1.0442430745727669,
+    "level": 6,
+    "role": "balancing"
+   },
+   {
+    "x": -1.0442430745727669,
+    "level": 5,
+    "role": "balancing"
+   }
+  ],
+  "figure_overhang_estimate": 2.1438480703933926,
+  "figure_file": "06-0595Fig4-6.pdf"
+ },
+ "17": {
+  "n": 17,
+  "printed_overhang": "2.1909",
+  "unit_pt": 72.72688764705883,
+  "blocks": [
+   {
+    "x": 1.1908940806090254,
+    "level": 5,
+    "role": "support"
+   },
+   {
+    "x": 0.5887368672751331,
+    "level": 4,
+    "role": "support"
+   },
+   {
+    "x": 0.1448159042789167,
+    "level": 3,
+    "role": "support"
+   },
+   {
+    "x": -0.2111048677692299,
+    "level": 2,
+    "role": "support"
+   },
+   {
+    "x": -0.5103614110386182,
+    "level": 1,
+    "role": "support"
+   },
+   {
+    "x": -0.7698665488301603,
+    "level": 0,
+    "role": "support"
+   },
+   {
+    "x": 0.26022012782730913,
+    "level": 6,
+    "role": "balancing"
+   },
+   {
+    "x": -0.016623700520049592,
+    "level": 5,
+    "role": "balancing"
+   },
+   {
+    "x": -0.5166177216648629,
+    "level": 4,
+    "role": "balancing"
+   },
+   {
+    "x": -0.8551994731554455,
+    "level": 3,
+    "role": "balancing"
+   },
+   {
+    "x": -1.2111338715257416,
+    "level": 2,
+    "role": "balancing"
+   },
+   {
+    "x": -1.510349247077153,
+    "level": 1,
+    "role": "balancing"
+   },
+   {
+    "x": -1.0166116053089485,
+    "level": 9,
+    "role": "balancing"
+   },
+   {
+    "x": -1.0166116053089485,
+    "level": 8,
+    "role": "balancing"
+   },
+   {
+    "x": -1.0166116053089485,
+    "level": 7,
+    "role": "balancing"
+   },
+   {
+    "x": -1.0166116053089485,
+    "level": 6,
+    "role": "balancing"
+   },
+   {
+    "x": -1.0166116053089485,
+    "level": 5,
+    "role": "balancing"
+   }
+  ],
+  "figure_overhang_estimate": 2.1908940806090254,
+  "figure_file": "06-0595Fig4-7.pdf"
+ },
+ "18": {
+  "n": 18,
+  "printed_overhang": "2.23457",
+  "unit_pt": 72.7271713888889,
+  "blocks": [
+   {
+    "x": 1.234573245257789,
+    "level": 5,
+    "role": "support"
+   },
+   {
+    "x": 0.6298058775732593,
+    "level": 4,
+    "role": "support"
+   },
+   {
+    "x": 0.18121150250061113,
+    "level": 3,
+    "role": "support"
+   },
+   {
+    "x": -0.1812113650004193,
+    "level": 2,
+    "role": "support"
+   },
+   {
+    "x": -0.4887444035178093,
+    "level": 1,
+    "role": "support"
+   },
+   {
+    "x": -0.7582585015595021,
+    "level": 0,
+    "role": "support"
+   },
+   {
+    "x": 0.3148205761718653,
+    "level": 6,
+    "role": "balancing"
+   },
+   {
+    "x": 0.0070951473863981925,
+    "level": 5,
+    "role": "balancing"
+   },
+   {
+    "x": -0.49289684055382665,
+    "level": 4,
+    "role": "balancing"
+   },
+   {
+    "x": -0.8187723496296662,
+    "level": 3,
+    "role": "balancing"
+   },
+   {
+    "x": -1.1812228684192256,
+    "level": 2,
+    "role": "balancing"
+   },
+   {
+    "x": -1.4887558106864818,
+    "level": 1,
+    "role": "balancing"
+   },
+   {
+    "x": -0.9928888697441088,
+    "level": 10,
+    "role": "balancing"
+   },
+   {
+    "x": -0.9928888697441088,
+    "level": 9,
+    "role": "balancing"
+   },
+   {
+    "x": -0.9928888697441088,
+    "level": 8,
+    "role": "balancing"
+   },
+   {
+    "x": -0.9928888697441088,
+    "level": 7,
+    "role": "balancing"
+   },
+   {
+    "x": -0.9928888697441088,
+    "level": 6,
+    "role": "balancing"
+   },
+   {
+    "x": -0.9928888697441088,
+    "level": 5,
+    "role": "balancing"
+   }
+  ],
+  "figure_overhang_estimate": 2.2345732452577893,
+  "figure_file": "06-0595Fig4-8.pdf"
+ },
+ "19": {
+  "n": 19,
+  "printed_overhang": "2.27713",
+  "unit_pt": 72.72805794736843,
+  "blocks": [
+   {
+    "x": 1.2771275986389907,
+    "level": 6,
+    "role": "support"
+   },
+   {
+    "x": 0.6803564043440874,
+    "level": 5,
+    "role": "support"
+   },
+   {
+    "x": 0.2461499798737272,
+    "level": 4,
+    "role": "support"
+   },
+   {
+    "x": -0.09607007525288673,
+    "level": 3,
+    "role": "support"
+   },
+   {
+    "x": -0.37777715747453344,
+    "level": 2,
+    "role": "support"
+   },
+   {
+    "x": -0.6160071403586965,
+    "level": 1,
+    "role": "support"
+   },
+   {
+    "x": -0.8211685927763861,
+    "level": 0,
+    "role": "support"
+   },
+   {
+    "x": 0.33485027219651176,
+    "level": 7,
+    "role": "balancing"
+   },
+   {
+    "x": 0.030923416126793286,
+    "level": 6,
+    "role": "balancing"
+   },
+   {
+    "x": -0.4690486720364068,
+    "level": 5,
+    "role": "balancing"
+   },
+   {
+    "x": -0.7538493196075203,
+    "level": 4,
+    "role": "balancing"
+   },
+   {
+    "x": -1.0960693747341343,
+    "level": 3,
+    "role": "balancing"
+   },
+   {
+    "x": -1.3777488747535798,
+    "level": 2,
+    "role": "balancing"
+   },
+   {
+    "x": -1.6160200521929746,
+    "level": 1,
+    "role": "balancing"
+   },
+   {
+    "x": -0.9690757458559388,
+    "level": 10,
+    "role": "balancing"
+   },
+   {
+    "x": -0.9690757458559388,
+    "level": 9,
+    "role": "balancing"
+   },
+   {
+    "x": -0.9690757458559388,
+    "level": 8,
+    "role": "balancing"
+   },
+   {
+    "x": -0.9690757458559388,
+    "level": 7,
+    "role": "balancing"
+   },
+   {
+    "x": -0.9690757458559388,
+    "level": 6,
+    "role": "balancing"
+   }
+  ],
+  "figure_overhang_estimate": 2.277127598638991,
+  "figure_file": "06-0595Fig4-9.pdf"
+ },
+ "20": {
+  "n": 20,
+  "printed_overhang": "2.32014",
+  "unit_pt": 60.61880115,
+  "blocks": [
+   {
+    "x": 1.3201680086343972,
+    "level": 7,
+    "role": "support"
+   },
+   {
+    "x": 0.7249401368275,
+    "level": 6,
+    "role": "support"
+   },
+   {
+    "x": 0.2937371188839488,
+    "level": 5,
+    "role": "support"
+   },
+   {
+    "x": -0.04409536231813092,
+    "level": 4,
+    "role": "support"
+   },
+   {
+    "x": -0.3203462891314536,
+    "level": 3,
+    "role": "support"
+   },
+   {
+    "x": -0.9502992620631856,
+    "level": 2,
+    "role": "support"
+   },
+   {
+    "x": 0.049720580790470134,
+    "level": 2,
+    "role": "support"
+   },
+   {
+    "x": -1.3759428826975406,
+    "level": 1,
+    "role": "support"
+   },
+   {
+    "x": -0.36894507274497607,
+    "level": 1,
+    "role": "support"
+   },
+   {
+    "x": -0.7081466506369533,
+    "level": 0,
+    "role": "support"
+   },
+   {
+    "x": 0.3811359109994541,
+    "level": 8,
+    "role": "balancing"
+   },
+   {
+    "x": -0.09591080472893819,
+    "level": 7,
+    "role": "balancing"
+   },
+   {
+    "x": -0.5959538181991906,
+    "level": 6,
+    "role": "balancing"
+   },
+   {
+    "x": -0.7062497144089426,
+    "level": 5,
+    "role": "balancing"
+   },
+   {
+    "x": -1.0453028400084086,
+    "level": 4,
+    "role": "balancing"
+   },
+   {
+    "x": -1.3203330234451525,
+    "level": 3,
+    "role": "balancing"
+   },
+   {
+    "x": -1.9502696433645978,
+    "level": 2,
+    "role": "balancing"
+   },
+   {
+    "x": -1.09593069707219,
+    "level": 9,
+    "role": "balancing"
+   },
+   {
+    "x": -1.09593069707219,
+    "level": 8,
+    "role": "balancing"
+   },
+   {
+    "x": -1.09593069707219,
+    "level": 7,
+    "role": "balancing"
+   }
+  ],
+  "figure_overhang_estimate": 2.320168008634397,
+  "figure_file": "06-0595Fig5-1.pdf"
+ },
+ "30": {
+  "n": 30,
+  "printed_overhang": "2.70909",
+  "unit_pt": 60.6191021,
+  "blocks": [
+   {
+    "x": 1.709098261288829,
+    "level": 8,
+    "role": "support"
+   },
+   {
+    "x": 1.105839573298464,
+    "level": 7,
+    "role": "support"
+   },
+   {
+    "x": 0.6601546478531561,
+    "level": 6,
+    "role": "support"
+   },
+   {
+    "x": 0.30180242475086094,
+    "level": 5,
+    "role": "support"
+   },
+   {
+    "x": -0.0003463924616592372,
+    "level": 4,
+    "role": "support"
+   },
+   {
+    "x": -0.5771778991757779,
+    "level": 3,
+    "role": "support"
+   },
+   {
+    "x": 0.4228370449584736,
+    "level": 3,
+    "role": "support"
+   },
+   {
+    "x": -1.019266252048296,
+    "level": 2,
+    "role": "support"
+   },
+   {
+    "x": -0.019251324410494566,
+    "level": 2,
+    "role": "support"
+   },
+   {
+    "x": -1.3941315702859938,
+    "level": 1,
+    "role": "support"
+   },
+   {
+    "x": -0.3870891713521435,
+    "level": 1,
+    "role": "support"
+   },
+   {
+    "x": -0.7086216474988003,
+    "level": 0,
+    "role": "support"
+   },
+   {
+    "x": 0.8549945512967274,
+    "level": 9,
+    "role": "balancing"
+   },
+   {
+    "x": 0.23037296027517418,
+    "level": 8,
+    "role": "balancing"
+   },
+   {
+    "x": -0.0029033422453149924,
+    "level": 7,
+    "role": "balancing"
+   },
+   {
+    "x": -0.6305768920321897,
+    "level": 6,
+    "role": "balancing"
+   },
+   {
+    "x": -0.8409560886583964,
+    "level": 5,
+    "role": "balancing"
+   },
+   {
+    "x": -1.0788844066365673,
+    "level": 4,
+    "role": "balancing"
+   },
+   {
+    "x": -1.5771927113384279,
+    "level": 3,
+    "role": "balancing"
+   },
+   {
+    "x": -2.0192316227,
+    "level": 2,
+    "role": "balancing"
+   },
+   {
+    "x": -1.0029182533866663,
+    "level": 16,
+    "role": "balancing"
+   },
+   {
+    "x": -1.0029182533866663,
+    "level": 15,
+    "role": "balancing"
+   },
+   {
+    "x": -1.0029182533866663,
+    "level": 14,
+    "role": "balancing"
+   },
+   {
+    "x": -1.0029182533866663,
+    "level": 13,
+    "role": "balancing"
+   },
+   {
+    "x": -1.0029182533866663,
+    "level": 12,
+    "role": "balancing"
+   },
+   {
+    "x": -1.0029182533866663,
+    "level": 11,
+    "role": "balancing"
+   },
+   {
+    "x": -1.0029182533866663,
+    "level": 10,
+    "role": "balancing"
+   },
+   {
+    "x": -1.0029182533866663,
+    "level": 9,
+    "role": "balancing"
+   },
+   {
+    "x": -1.0029182533866663,
+    "level": 8,
+    "role": "balancing"
+   },
+   {
+    "x": -1.0029182533866663,
+    "level": 7,
+    "role": "balancing"
+   }
+  ],
+  "figure_overhang_estimate": 2.709098261288829,
+  "figure_file": "06-0595Fig5-2.pdf"
+ }
+}

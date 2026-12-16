@@ -1,0 +1,46 @@
+Block-overhang task, prepared December 2026.
+
+Original source code is licensed under the Apache License 2.0
+(LICENSES/Apache-2.0.txt, https://www.apache.org/licenses/LICENSE-2.0).
+Original task text, documentation and data are licensed under CC BY 4.0
+(LICENSES/CC-BY-4.0.txt, https://creativecommons.org/licenses/by/4.0/).
+
+Constructions rebuilt from published work
+-----------------------------------------
+The stacks in reconstruction/pz-n2 ... pz-n30, reconstruction/vase95,
+reconstruction/parabolic-d2 ... parabolic-d11 and the corresponding
+examples/published-* are exact rational reconstructions of constructions by
+
+  M. Paterson and U. Zwick, "Overhang", American Mathematical Monthly 116
+  (2009) 19-44, https://doi.org/10.1080/00029890.2009.11920907,
+  arXiv:0710.2357 (Figs. 3-5 and 20, Section 4).
+
+Block positions were read from the vector figures of the arXiv source and
+locally re-optimised (n = 2..20, 30), or built from the paper's definitions
+(vase, parabolic stacks). The published overhang values in
+verifier/baselines.json are the values printed in that paper. No part of the
+paper's text or figures is redistributed. The credit for these constructions
+belongs to Paterson and Zwick.
+
+Third-party data (CC BY 4.0)
+----------------------------
+reconstruction/zha/zha-n4 ... zha-n16 are adapted from data/rational_stacks.json
+of the repository accompanying
+
+  A. Zha, Q. Zhuang and Q. Chang, "Exact Spinal Optima and Numerical Bounds for
+  the Single-Root Maximum Overhang Problem", arXiv:2611.37113 (2026),
+  https://github.com/CyouRyuu/Max_Overhang, Zenodo doi:10.5281/zenodo.24576588,
+
+whose data are licensed under CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/). Changes: block centres X were
+converted to left ends x = X - 1/2, layers to levels (layer - 1), and the
+contact forces were dropped (balance is re-decided by our checker).
+
+Internal pilot stacks
+---------------------
+examples/internal-pilot-n100, examples/internal-pilot-n1000 and
+reconstruction/internal-pilot-n100, internal-pilot-d18 were found by the task
+builders, starting from the Paterson-Zwick vase and parabolic wall. They are
+internal results, not published records.
+
+No third-party source code is distributed.
