@@ -2,8 +2,9 @@
 """Write the small example submissions under examples/.  Standard library only.
 
 Published data used here (no fitting, no search):
-  * Reshetov (2014), Appendix A: integer normals of the 14-, 15-, 16- and
-    17-face unistable bodies (data/reshetov2014_appendix.json).
+  * Reshetov (2014), Appendix A: integer normals of the 14- and 15-face
+    unistable bodies (data/reshetov2014_appendix.json), used as checker
+    controls (S = 1 but not mono-monostatic).
   * Domokos, Kovacs, Langi, Regos, Varga (2020), Tables 1 and 2: one-decimal
     vertex coordinates of tetrahedra and pentahedra in classes (S,U).
 """
@@ -67,6 +68,8 @@ def main():
                'note': 'Published one-decimal coordinates; the checker reports what they give.'})
     app = json.load(open(ROOT / 'data' / 'reshetov2014_appendix.json'))
     for name, body in app['bodies'].items():
+        if name not in ('reshetov14', 'reshetov15'):
+            continue                      # controls only; 16/17 are not shipped
         rows = [(a, b, c, a * a + b * b + c * c) for a, b, c in body['normals']]
         nf = len(rows)
         exp = {'status': 'valid', 'F': nf, 'S': 1}

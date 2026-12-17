@@ -2,9 +2,8 @@
 
 The task builders ran these searches before setting the thresholds, using
 this package's exact checker. None found a mono-monostatic body with
-fewer than 112 faces, so the primary threshold stays at the verified
-public baseline of 112. No pilot targeted the secondary records
-(monostable F ≤ 13 or V ≤ 23).
+fewer than 112 faces, so the threshold stays at the verified public
+baseline of 112.
 
 ## 1. Face deletion (shipped: `tools/deletion_search.py`)
 
@@ -36,7 +35,7 @@ Reproduce one run (about 7 minutes):
 python3 tools/deletion_search.py examples/public-granaria112/polyhedron.json --pairs --out /path/to/out
 ```
 
-## 2. Local optimisation (not shipped)
+## 2. Round 1: local optimisation (not shipped)
 
 * **Compute.** About 5 CPU-hours, starting from the two 112-face bodies.
   The scripts are not part of this package. They used floating-point
@@ -52,9 +51,56 @@ python3 tools/deletion_search.py examples/public-granaria112/polyhedron.json --p
   with S = 1: ten are (1,1,2), two are (1,2,3) and two are (1,3,4). None
   is (1,0,1).
 
+## 3. Round 2: sequential linear programming (shipped: `tools/pilot_slp.py`)
+
+This round, run on 2026-12-16, used a method different from round 1's hill
+climbing. All 4F plane parameters are re-optimised jointly, and every
+equilibrium condition is a linearised constraint.
+
+* **Constraints.** For a designated stable face and apex vertex, the
+  conditions are:
+  - every edge test of the stable face is positive;
+  - each other face has at least one negative edge test;
+  - every neighbour test of the apex is positive;
+  - each other vertex has a non-positive neighbour test;
+  - no edge is a saddle.
+
+  For each "at least one" condition, the currently most violated term is
+  used as the witness. The quantities are normalised by the diameter.
+* **Iteration.** An LP (HiGHS) minimises the sum of the violations
+  below a target of 10⁻⁶, inside an ∞-norm trust region, using a
+  central-difference Jacobian of all smooth terms. A step is accepted if
+  the true total violation decreases. The face lattice is rebuilt after
+  every step, and the apex is tracked by its three planes.
+* **Starts** (19 runs):
+  - the 111-face bodies obtained by deleting a promising face from each
+    112-face body (faces 38, 61, 90 and 104 of Granaria 112; face 61 of
+    mikkolaaks0 112);
+  - the 113-face body minus two faces, and the 114-face body minus three
+    faces;
+  - six 111-face near misses from round 1;
+  - four continuations of the best runs.
+* **Compute.** About 3.2 process-hours of wall time on a shared, heavily
+  loaded 10-core machine, roughly 1.3 CPU-hours. The search was
+  time-capped.
+* **Outcome.** No run reached (1,0,1).
+  - From deletion starts, the total violation fell slowly, at best from
+    0.0168 to 0.0120, always in class (2,1,1): a surplus stable face
+    with a saddle.
+  - From the round-1 near misses, the LP stalled at once. In those bodies
+    the surplus unstable vertex has margin of about 10⁻⁸, but the
+    surplus *saddle* edge has a normalised margin of about 0.02. The
+    tiny vertex margin therefore does not mean that the surplus pair is
+    close to cancelling: removing the vertex alone would violate
+    S − H + U = 2.
+  - A final state certified with the exact checker is valid with
+    (S,H,U) = (2,1,1) and F = 111.
+
+  Per-run results are in `trials/pilot-slp/summary.json`.
+
 ## Why this does not settle the question
 
-Both searches were local around two closely related 112-face designs. A
+All searches were local around the public 112–114-face designs. A
 margin tending to zero is consistent with a 111-face solution just out of
 reach. It is equally consistent with an obstruction that always leaves
 one surplus saddle–maximum pair. Neither was proved, and a different

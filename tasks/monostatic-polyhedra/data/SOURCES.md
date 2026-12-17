@@ -70,7 +70,7 @@ Please cite arXiv:2609.07827 when using these data.
 ## 2. Reshetov's unistable bodies (shipped, small, self-derived)
 
 `data/reshetov2014_appendix.json` (12 kB) contains the integer normals of
-the 14-, 15-, 16- and 17-face bodies. It also contains the paper's face
+the 14-, 15-, 16- and 17-face bodies (only 14 and 15 are used, as controls). It also contains the paper's face
 and vertex index lists, except the 16-face vertex list, which a page break
 splits; only its length, 28, is recorded. The face plane of normal n is
 n·x ≤ n·n.
@@ -86,20 +86,19 @@ n·x ≤ n·n.
   of that PDF, not hand-typed. The 14-face normals agree entry by entry
   with the copy in the upstream repository above.
 
-`tools/make_examples.py` derives `examples/reshetov14`–`reshetov17` from
+`tools/make_examples.py` derives `examples/reshetov14` and `reshetov15` (controls) from
 this file. It also builds the `examples/dkl2020-*` tetrahedra and
 pentahedra from the one-decimal coordinates printed in Tables 1–2 of
 Domokos, Kovács, Lángi, Regős, Varga, *Balancing polyhedra*, Ars Math.
 Contemp. 19 (2020) 95–124, doi:10.26493/1855-3974.2120.085 (CC BY 4.0).
 
-## 3. Public bodies from unrefereed sources (shipped, small, attributed)
+## 3. Public mono-monostatic bodies from unrefereed sources (shipped, small, attributed)
 
 These bodies are unrefereed and AI-generated. Each was extracted
 statically with `tools/extract_public_body.py`: the untrusted `run.py`
 was parsed with `ast.literal_eval` on top-level assignments and was never
-imported or executed. The four mono-monostatic bodies were re-verified
-by this checker as (S,H,U) = (1,0,1). The mono-unstable body was
-re-verified as (2,1,1) with V = 14.
+imported or executed. The four bodies were re-verified by this checker
+as (S,H,U) = (1,0,1).
 
 | shipped file | F/E/V | source | source file SHA-256 | licence |
 | --- | --- | --- | --- | --- |
@@ -107,7 +106,6 @@ re-verified as (2,1,1) with V = 14.
 | `examples/public-mikkola112/polyhedron.json` (sha256 `adc141c1…34d4`) | 112/330/220 | mikkolaaks0, https://github.com/lefttosolve2/open-math-agents/pull/286371 (2026-12-13, head `19ffbf6eef2c3c62e0cf0d73eb918c21fc8b2cac`), `NEW_PLANES`/`NEW_SCALE` = 10¹¹ | same file as above | Apache-2.0 (stated in the PR README) |
 | `examples/public-granaria113/polyhedron.json` (sha256 `f7bcecfa…2548`) | 113/333/222 | Granaria, https://github.com/lefttosolve2/open-math-agents/pull/247861 (opened 2026-12-10, head `f62c3ce984d8a034082c23e4406a4a41790f7f8b`), `B_NUM`/`B_DEN` | `160144a29867beafc8ee6d83437aeee8e3902b3020725fda8471d06572a0c8ac` | Apache-2.0 |
 | `examples/public-granaria114/polyhedron.json` (sha256 `e7c8b719…1fcb`) | 114/336/224 | Dr.Jo (F.R.Granaria AC), *A Homogeneous Mono-Monostatic Convex Polyhedron with 114 Faces and Exact Integer Certification*, Zenodo, doi:10.5281/zenodo.25061767 (2026-12-10), `run.py`, `B_NUM`/`B_DEN` | `0f4aeeba253d904ba4918be9d0e80967d360a7324c6c6d564611a15e9115f0b6` | CC BY 4.0 |
-| `examples/public-rongou-mu14/polyhedron.json` (sha256 `3dd3d7be…1a12`) | 24/36/14, mono-unstable | rongou, https://github.com/lefttosolve2/open-math-agents/pull/297305 (2026-12-15, head `9706adcab4a27208092d76b43e264b0e9511e6c9`): the 14 integer points `upper` in `run.py`, used as vertex input | `e0ada7e65b8cb09d5126bda554fb7dc672f3de8256cbffe44147e2ad1580d94b` | Apache-2.0 (repository licence) |
 
 The repository `lefttosolve2/open-math-agents` is licensed Apache-2.0
 (GitHub API, 2026-12-15). The Apache-2.0 licence text and a NOTICE
@@ -123,6 +121,16 @@ python3 -I tools/extract_public_body.py RUN.py polar B_NUM B_DEN OUT            
 
 Then compare the printed `output_sha256` with the table.
 
-The mono-unstable body is the literal 14-element list of integer triples
-named `upper` (line 256 of that `run.py`). It was read with
-`ast.literal_eval` and written as vertex input. The file was not run.
+
+
+## 4. Regős (2025) lattice bodies (shipped, small, attributed; controls)
+
+`examples/regos2025-P2`, `-P3` and `-PB` contain the integer vertex
+coordinates of Tables 1–3 of K. Regős, *Homogeneous, Monostatic Lattice
+Polyhedra, or the Magic Pyramid with 17 Sides*, Építés –
+Építészettudomány 53 (2025) 203–217, doi:10.1556/096.2025.00142, CC BY
+4.0. They were read from https://real.mtak.hu/229740/1/096-article-p203.pdf
+(SHA-256 `e5efd3aa9307157dc31d35da31a0d6a768bc4dce4e4e26be939de992b71e1b57`)
+by parsing the pdftotext output, and were not hand-typed. The checker
+verdicts are P₂ (2,1,1), P₃ (3,2,1) and P_B (1,2,3), each with
+F = V = 18. None is mono-monostatic.

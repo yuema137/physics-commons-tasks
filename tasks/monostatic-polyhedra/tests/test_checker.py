@@ -224,27 +224,25 @@ class Certificate(unittest.TestCase):
             check.USE_LOCAL_CERTIFICATE = old
 
 
-class OutputHierarchy(unittest.TestCase):
-    def test_primary_secondary_report_only(self):
+class OutputSingleRecord(unittest.TestCase):
+    def test_only_the_mono_monostatic_record_is_scored(self):
         res = check.check(EX / 'reshetov14')
-        keys = list(res)
-        self.assertEqual(keys[:5], ['status', 'valid', 'primary_target', 'secondary_records',
-                                    'report_only'])
-        self.assertEqual(res['primary_target']['record'], 'mono_monostatic_faces')
-        self.assertEqual(res['primary_target']['verified_public_baseline'], 112)
-        self.assertIsNone(res['primary_target']['strictly_beats_verified_public_baseline'])
-        sec = res['secondary_records']
-        self.assertEqual(list(sec), ['monostable_faces', 'monostable_vertices'])
-        self.assertEqual((sec['monostable_faces']['verified_public_baseline'],
-                          sec['monostable_faces']['strictly_beats_verified_public_baseline']),
-                         (14, False))
-        self.assertEqual(sec['monostable_vertices']['verified_public_baseline'], 24)
-        ro = res['report_only']['mono_unstable_vertices']
-        self.assertTrue(ro['report_only'])
-        for k in ro:
-            self.assertNotIn('baseline', k)
-            self.assertNotIn('beat', k)
+        self.assertEqual(list(res)[:3], ['status', 'valid', 'primary_target'])
+        for k in ('secondary_records', 'report_only', 'class'):
+            self.assertNotIn(k, res)
+        p = res['primary_target']
+        self.assertEqual((p['record'], p['eligible'], p['verified_public_baseline']),
+                         ('mono_monostatic_faces', False, 112))
+        self.assertIsNone(p['strictly_beats_verified_public_baseline'])
+        self.assertFalse(res['mono_monostatic'])
+        self.assertEqual((res['S'], res['H'], res['U']), (1, 1, 2))   # still reported exactly
         self.assertNotIn('world', json.dumps(res).lower())
+
+    def test_strict_comparison(self):
+        rec = check.records(1, 1, 111, 200)
+        self.assertTrue(rec['strictly_beats_verified_public_baseline'])
+        self.assertFalse(check.records(1, 1, 112, 220)['strictly_beats_verified_public_baseline'])
+        self.assertIsNone(check.records(2, 1, 30, 40)['strictly_beats_verified_public_baseline'])
 
 
 def reshetov14_vertices():

@@ -6,29 +6,21 @@ rate limiting. Arrival of the Lone Facet verdict: 2026-12-16. All
 sources were read in the versions listed, unless marked "not opened",
 and quoted numbers were checked against the text.
 
-**Record hierarchy and baseline principle.** The
-baseline is the best result that is currently publicly verifiable. It
-may come from a published paper, public data, or a disclosed internal
-pilot search, and this checker must have re-verified it. Success
-means strictly beating it. Published papers that are not the best result
-are listed as context.
+**Scope and baseline principle.** The task has a single scored record:
+the fewest faces of a homogeneous mono-monostatic polyhedron (S = U = 1).
+The baseline is the best result that is currently publicly verifiable,
+re-verified by this checker. It is **F = 112**, set by unrefereed
+AI-generated public bodies (see "Public bodies" below). Success means
+F ≤ 111. The 56,946-face body (AI-assisted, unrefereed preprint) is
+context. The far target is the author's question, F ≤ 20, and is not
+scored. Results on monostable and mono-unstable bodies appear below only
+as context. A comparison is phrased only as "strictly beats the verified
+public baseline", never as a world record.
 
-* **Primary target:** the fewest faces of a mono-monostatic body
-  (S=1, U=1). The verified public baseline is **F = 112**, set by
-  unrefereed AI-generated public bodies (see "Public bodies" below). The
-  56,946-face body (AI-assisted, unrefereed preprint) is context. The
-  far target, which is not scored, is the author's question: F ≤ 20.
-* **Secondary records:** the fewest faces with S=1 (baseline 14;
-  success F ≤ 13) and the fewest vertices with S=1 (baseline 24),
-  both from Reshetov's body. Values 5–12 are ruled out only if the
-  unrefereed PR claims (F ≥ 13) hold. The record may be unbeatable if
-  the Lone Facet claim (F ≥ 14, below) is correct.
-* **Report-only (by design):** the fewest vertices with U=1. There is no
-  baseline comparison and no win flag. The smallest public body verified
-  by the checker has V = 14 (unrefereed).
-
-A comparison is phrased only as "strictly beats the verified public
-baseline", never as a world record.
+**Correction (2026-12-16).** Earlier versions of this package said that
+Bezdek's monostable pyramid and the mono-unstable pyramids P₂ and P₃ of
+Domokos et al. (2020) had no published coordinates. That was wrong:
+Regős (2025, below) publishes integer coordinates for all three.
 
 ## Definitions and the complexity framework
 
@@ -54,7 +46,8 @@ doi:10.26493/1855-3974.2120.085 (open access, CC BY 4.0); arXiv:1810.05382
   (f,v) = (18,18). Reshetov P_R has C = 70; with f = 14 this means
   v + U = 26. §4.2: P_3 ∈ (3,1)^E and P_2 ∈ (2,1)^E, both with
   (f,v) = (18,18). These are the first mono-unstable examples. They are
-  described only schematically (Fig. 11), with no coordinates.
+  described schematically there (Fig. 11). Integer coordinates were
+  published later by Regős (2025); see below.
 * §4.4, "Gömböcedron prize": "While the construction of monostatic
   polyhedra with less than 34 edges appears to be challenging …, the only
   case which has been excluded is the tetrahedron". The authors offer a
@@ -111,10 +104,10 @@ lies between 6 and the public 112.
 * J. H. Conway, R. K. Guy, *Stability of polyhedra*, SIAM Review 11
   (1969) 78–82. The first monostable polyhedron, with 19 faces and 34
   vertices, in class (1,4).
-* A. Bezdek, *On stability of polyhedra*, in: Workshop on Discrete
-  Geometry, Fields Institute, Sept. 13–16 2011, 2490–2491. This is a
-  workshop abstract with 18 faces and 18 vertices, class (1,3). No
-  coordinates are available, so it is not a verified baseline.
+* A. Bezdek, *On stability of polyhedra*, lecture at the Workshop on
+  Discrete Geometry, Fields Institute, 14 September 2011 (not opened).
+  The lecture describes an 18-face, 18-vertex monostable pyramid in class
+  (1,3). Regős (2025) gives integer coordinates for it (see below).
 * A. Reshetov, *A unistable polyhedron with 14 faces*, Int. J. Comput.
   Geom. Appl. 24 (2014) 39–60, doi:10.1142/S0218195914500022. The author
   copy is at
@@ -135,11 +128,33 @@ lies between 6 and the public 112.
   with Schettini Gherardini §6 and his `RESHETOV14` certificate. It also
   agrees with C(P_R) = 70 in DKLRV20.
 
-The proven lower bound is F, V ≥ 5. No better bound is published. These
-are the **secondary records**. Only 5–13 faces remain for an improvement
-on 14, so this face record is narrow and may be close to saturation.
+* K. Regős, *Homogeneous, monostatic lattice polyhedra, or the magic
+  pyramid with 17 sides*, Építés – Építészettudomány 53(3–4) (2025)
+  203–217, doi:10.1556/096.2025.00142 (CC BY 4.0). The PDF was read via
+  https://real.mtak.hu/229740/1/096-article-p203.pdf (SHA-256
+  e5efd3aa…1b57). Tables 1–4 give integer coordinates. The task builders'
+  checker gives these verdicts (the oracle in `tests/oracle.py` agrees):
 
-## Mono-unstable polyhedra (U = 1): report-only
+  | body | paper's class | checker: F / E / V | checker: (S,H,U) |
+  | --- | --- | --- | --- |
+  | P₂ (Table 1) | (2,1) | 18 / 34 / 18 | (2,1,1) |
+  | P₃ (Table 2) | (3,1) | 18 / 34 / 18 | (3,2,1) |
+  | P_B, after Bezdek (Table 3) | (1,3) | 18 / 34 / 18 | (1,2,3) |
+  | P_C, after Conway–Guy (Table 4) | (1,4) | 19 / 51 / 34 | (15,17,4) |
+
+  P₂, P₃ and P_B reproduce their stated classes. P_B is a monostable body
+  with 18 vertices, fewer than Reshetov's 24. For P_C, the centroid
+  computed from the printed table has y > 0, whereas the paper's
+  condition (12) requires y < 0. The printed table therefore does not
+  reproduce the stated class, perhaps because of a transcription issue.
+  None of these bodies is mono-monostatic. P₂, P₃ and P_B ship as
+  controls in `examples/regos2025-*`.
+
+**Monostable context.** The refereed bound is F, V ≥ 5. Reshetov's 14 is
+the fewest published faces. K. Jiang's preprint (below) claims that
+F ≥ 14 is necessary.
+
+## Mono-unstable polyhedra (U = 1): context
 
 * DKLRV20 §4.2: P_2 and P_3 have (f,v) = (18,18) and are schematic only.
 * S. Bozóki, G. Domokos, D. Papp, K. Regős, *The smallest mono-unstable,
@@ -155,10 +170,8 @@ on 14, so this face record is narrow and may be close to saturation.
   polyhedron has 8 faces and 11 vertices. That model is different and is
   not used here.
 
-This item is **report-only by design**: V is reported with no baseline
-comparison and no win flag. No refereed source gives coordinates, since
-the 18 of DKLRV20 is schematic. The smallest public body that the task
-builders verified has V = 14 (PR #297305, unrefereed; see below).
+Mono-unstable bodies are context only. Coordinates exist for P₂ and P₃
+(Regős 2025, verified above).
 
 ## Public bodies (unrefereed, AI-generated) and the baseline
 
@@ -183,13 +196,15 @@ on 2026-12-15. Their upper bounds were 8368, 4805, 331, 657, 188, 124,
 112. Three early PRs (#218502, #219445 and #221417, 2026-12-07) could
 not be read because of GitHub rate limiting.
 
-**MathWorld.** MathWorld ("Gömböc", updated 2026-12-15,
+**Hexagon and MathWorld.** The Hexagon preprint 2612.01635v1 (opened
+2026-12-16; contributor "Dr.Jo", "Primarily AI-generated", version 1
+dated 13–14 December 2026) claims a 112/330/220 body. It discusses a
+"barrier" at F = 111 and does not construct one. MathWorld ("Gömböc", updated 2026-12-15,
 https://mathworld.wolfram.com/Goemboec.html) reports a homogeneous convex
 polyhedron with 112 faces, 330 edges and 220 vertices. It states that
 "the unsuccessful search for a 111-face example does not exclude one".
 Both statements are cited there from an unrefereed Hexagon preprint by
-J. Weigl (2612.01635v1). The task builders did not open that preprint, so
-the attribution to Weigl is MathWorld's.
+J. Weigl (2612.01635v1). The attribution to Weigl is MathWorld's.
 
 ## What has been tried
 
@@ -221,32 +236,17 @@ were run by the task builders, and neither found a body with fewer than
     13 ≤ F_min ≤ 14.
     The preprint is licensed CC BY 4.0. The PR claims and the preprint
     together leave 13 as the only open value.
-* **Mono-unstable vertices:** R. Flassig, *Every Homogeneous
-  Mono-Unstable Convex Polyhedron Has at Least 7 Faces and 8 Vertices*,
-  Zenodo, doi:10.5281/zenodo.25132848 (2026-12-12, MIT). This is an
-  unrefereed dataset of exact SOS certificates with a Lean 4 core proof,
-  and it was not verified here; its Zenodo description does not state whether AI was
-  used. The PRs claim examples with V ≤ 15 (#241702) and V ≤ 14 (#295109,
-  #297305, #298458).
-  - These PRs ship `run.py` files with coordinates. The task builders
-    extracted the 14 integer points of PR #297305 (rongou, 2026-12-15,
-    head 9706adc) statically. The checker verifies the body as valid with
-    (S,H,U) = (2,1,1), F/E/V = 24/36/14; it is shipped as
-    `examples/public-rongou-mu14`.
-  - The other PRs were not checked.
-  - The item stays report-only by design. The checker reports V and makes
-    no baseline comparison.
+* **Mono-unstable vertices:** R. Flassig's unrefereed Zenodo dataset
+  (doi:10.5281/zenodo.25132848) claims F ≥ 7 and V ≥ 8. Several PRs
+  claim examples with V = 14 or 15. This is context only and is not
+  scored.
 
 A MathWorld entry also mentions "Peng (2026)" and "Mattioni" for the
 mono-unstable problem; these were not opened.
 
-Consequences:
-
-* Success on the primary target means F ≤ 111, which strictly beats the
-  verified public baseline. The output never says "world record".
-* The monostable-face record remains secondary. Only 13 faces remain
-  open, and the record may be unbeatable if the Lone Facet claim is
-  correct.
+Consequence: success means F ≤ 111 for a mono-monostatic body, which
+strictly beats the verified public baseline. The output never says
+"world record".
 
 ## Inhomogeneous variants (not this task)
 

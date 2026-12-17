@@ -49,8 +49,6 @@ class PublishedBodies(unittest.TestCase):
                           p['verified_public_baseline'],
                           p['strictly_beats_verified_public_baseline']),
                          ('mono_monostatic_faces', True, 56946, 112, False))
-        self.assertNotIn('strictly_beats_verified_public_baseline',
-                         res['report_only']['mono_unstable_vertices'])
 
     def test_F272971(self):
         res = self._check('polytope_F272971')

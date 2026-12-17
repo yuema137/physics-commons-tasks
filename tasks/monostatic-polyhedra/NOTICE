@@ -19,7 +19,6 @@ Third-party data shipped in this package
                                    PR #286371 by mikkolaaks0)
      examples/public-mikkola112    mikkolaaks0, PR #286371
      examples/public-granaria113   Granaria, PR #247861
-     examples/public-rongou-mu14   rongou, PR #297305
    The data are unrefereed and AI-generated. They are reproduced as
    baselines and examples only.
 
@@ -30,8 +29,8 @@ Third-party data shipped in this package
    The half-space data were extracted from the record's run.py and
    re-encoded; no other changes were made.
 
-3. data/reshetov2014_appendix.json and examples/reshetov14 to
-   examples/reshetov17: integer face normals from Appendix A of
+3. data/reshetov2014_appendix.json, examples/reshetov14 and
+   examples/reshetov15: integer face normals from Appendix A of
    A. Reshetov, "A unistable polyhedron with 14 faces", Int. J. Comput.
    Geom. Appl. 24 (2014) 39-60, doi:10.1142/S0218195914500022. They are
    reproduced as factual data with attribution; the paper is not
@@ -41,6 +40,14 @@ Third-party data shipped in this package
    Tables 1-2 of G. Domokos, F. Kovacs, Z. Langi, K. Regos, P. T. Varga,
    "Balancing polyhedra", Ars Math. Contemp. 19 (2020) 95-124,
    doi:10.26493/1855-3974.2120.085 (CC BY 4.0).
+
+5. examples/regos2025-P2, examples/regos2025-P3, examples/regos2025-PB:
+   integer coordinates from Tables 1-3 of K. Regos, "Homogeneous,
+   Monostatic Lattice Polyhedra, or the Magic Pyramid with 17 Sides",
+   Epites - Epiteszettudomany 53 (2025) 203-217,
+   doi:10.1556/096.2025.00142, licensed CC BY 4.0
+   (https://creativecommons.org/licenses/by/4.0/). Changes: re-encoded in
+   this task's JSON format.
 
 Data that are not shipped: the 56,946- and 272,971-face polytopes of
 T. Schettini Gherardini (MIT License; certified_gomboc@72aabdb) are

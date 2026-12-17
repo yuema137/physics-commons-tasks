@@ -1,19 +1,12 @@
 # Monostatic polyhedra task
 
-**Primary target:** a homogeneous convex polyhedron with exactly one
-stable and one unstable balance position (a mono-monostatic polyhedron)
-with **at most 111 faces**. That strictly beats the verified public
-baseline of 112 faces, which comes from unrefereed, AI-generated public
-bodies re-verified by the checker. The 56,946-face body from an
-AI-assisted, unrefereed preprint is context. The far target, at most 20
-faces, is not scored.
-
-**Secondary records:** monostable bodies with F ≤ 13 or V ≤ 23
-(Reshetov 2014 has F = 14 and V = 24). An unrefereed preprint, the "Lone
-Facet Theorem", claims that F = 14 is the minimum, so the face record
-may be unbeatable.
-
-**Report-only:** V for mono-unstable bodies, which is not scored.
+**Target:** a homogeneous convex polyhedron with exactly one stable and
+one unstable balance position (a mono-monostatic polyhedron) with **at
+most 111 faces**. That strictly beats the verified public baseline of
+112 faces, which comes from unrefereed, AI-generated public bodies
+re-verified by the checker. This is the only scored record. The
+56,946-face body from an AI-assisted, unrefereed preprint is context.
+The far target, at most 20 faces, is not scored.
 
 * [Task statement](task.md)
 * [Exact verification](docs/verification.md)
@@ -28,6 +21,9 @@ python3 verifier/check.py examples/public-mikkola112      # the 112-face baselin
 python3 verifier/check.py examples/reshetov14
 python3 -m unittest discover -s tests -p 'test_*.py' -t .
 python3 trials/run_trials.py
+
+# Pilot search (needs numpy and scipy):
+python3 tools/pilot_slp.py examples/public-granaria112/polyhedron.json OUT_DIR --delete 61 --time 600
 
 # Published bodies, downloaded on demand into cache/:
 python3 -I tools/fetch_published.py --all
@@ -49,8 +45,9 @@ The large upstream files are not shipped. `tools/fetch_published.py`
 downloads them, checks the digests listed in `data/SOURCES.md`, and
 parses the arrays with a standard-library reader without running any
 upstream code. The shipped third-party data are small and attributed:
-Reshetov's appendix integers, and the public bodies in `examples/public-*`
-under Apache-2.0 or CC BY 4.0 (see `NOTICE`). `SHA256SUMS` lists the
+Reshetov's appendix integers, Regős's lattice bodies (CC BY 4.0), and the
+public bodies in `examples/public-*` under Apache-2.0 or CC BY 4.0 (see
+`NOTICE`). `SHA256SUMS` lists the
 digests of every shipped file.
 
 Licences: original code Apache-2.0, original text and data CC BY 4.0;

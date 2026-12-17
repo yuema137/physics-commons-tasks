@@ -59,17 +59,16 @@ A zero in a test whose other signs already rule out an equilibrium is
 ignored. One example is a zero product at a vertex that also has a
 positive product.
 
-**Classes.** P is *monostable* if S = 1, *mono-unstable* if U = 1 and
-*mono-monostatic* if S = U = 1 (then H = 0).
+**Mono-monostatic.** P is *mono-monostatic* if S = U = 1 (then H = 0). For
+context, P is *monostable* if S = 1 and *mono-unstable* if U = 1.
 
 **Free variables.** The whole shape: any number of faces, any proportions
 and any symmetry, given by rational vertex coordinates or by rational
 half-spaces.
 
-**Records.** The primary target is F for a mono-monostatic P, smaller
-being better. The secondary records are F and V for a monostable P. The
-report-only item, which is not scored, is V for a mono-unstable P. The
-far target, also not scored, is a mono-monostatic P with F ≤ 20.
+**Optimised quantity.** The face count F of a mono-monostatic P, where
+smaller is better. This is the only scored quantity. The far target, a
+mono-monostatic P with F ≤ 20, is not scored.
 
 ## Why it matters
 
@@ -84,21 +83,30 @@ Definitions 2–3).
 
 ## What is known
 
-* **1969.** Conway and Guy build the first monostable homogeneous
-  polyhedron, with 19 faces and 34 vertices.
-* **2011.** Bezdek reports a monostable polyhedron with 18 faces and 18
-  vertices in a workshop abstract, without coordinates.
-* **2014.** Reshetov gives monostable polyhedra with 14, 15, 16 and 17
-  faces as integer face normals. The 14-face body has V = 24 and
-  (S, H, U) = (1, 1, 2).
+* **1969–2014 (monostable bodies, context).** Conway and Guy build the
+  first homogeneous polyhedron with S = 1 (19 faces, 34 vertices). Bezdek
+  (2011, workshop lecture) describes an 18-face, 18-vertex one, and
+  Reshetov (2014) gives one with 14 faces and 24 vertices, whose
+  (S, H, U) is (1, 1, 2).
 * **2020.** Domokos et al. prove that every homogeneous tetrahedron has
-  S ≥ 2 and U ≥ 2. They also describe mono-unstable polyhedra with 18
-  vertices, schematically only.
+  S ≥ 2 and U ≥ 2. They also construct mono-unstable 17-sided pyramids
+  P₂ and P₃.
 * **2022.** Lángi proves that mono-monostatic polyhedra exist, without an
   explicit example.
-* **2024.** Bozóki, Domokos, Papp and Regős (arXiv:2401.17906; not
-  refereed, with no journal reference as of 2026-12-16) prove V ≥ 7 for
-  mono-unstable polyhedra.
+* **2024.** Bozóki, Domokos, Papp and Regős (arXiv:2401.17906, not
+  refereed) prove V ≥ 7 for mono-unstable polyhedra.
+* **2025.** Regős (Építés – Építészettudomány 53, 2025) publishes integer
+  coordinates for P₂, P₃, Bezdek's pyramid P_B and a Conway–Guy-type
+  polyhedron P_C. The task builders' checker confirms the following
+  from the printed tables:
+  - P₂: (S, H, U) = (2, 1, 1), with F = V = 18;
+  - P₃: (3, 2, 1), with F = V = 18;
+  - P_B: (1, 2, 3), with F = V = 18, a monostable body with fewer
+    vertices than Reshetov's.
+
+  None of the four is mono-monostatic. The printed P_C table gives
+  (15, 17, 4), not the stated (1, 4), which may be a transcription
+  issue in the table.
 * **September 2026.** Schettini Gherardini, in an AI-assisted,
   unrefereed preprint, gives the first explicit mono-monostatic
   polyhedra, with 56,946 and 272,971 faces, certified in exact
@@ -108,89 +116,75 @@ Definitions 2–3).
 * **December 2026.** Public, unrefereed, AI-generated bodies with 114,
   113 and then 112 faces appear in pull requests (PRs) to the
   `lefttosolve2/open-math-agents` repository and on Zenodo. They answer
-  the "fewer than 10³" question.
-  - MathWorld ("Gömböc", updated 2026-12-15) also reports a 112/330/220
-    body, citing an unrefereed Hexagon preprint by J. Weigl, which the
-    task builders did not open.
-  - Unrefereed PRs claim mono-monostatic lower bounds from F ≥ 10 to
-    F ≥ 13 and monostable lower bounds from F ≥ 8 to F ≥ 13.
-  - K. Jiang's *The Lone Facet Theorem* (Zenodo, 2026-12-14) is an
-    unrefereed preprint produced with AI and computer assistance. It
-    claims that no strictly monostable homogeneous convex polyhedron has
-    13 or fewer faces, which would make Reshetov's 14 optimal. The task
-    builders' independent partial check found no errors. They exactly
-    re-checked the hand-proved depth-four certificates, the case
-    accounting over rooted trees, the 14-face example and a small sample
-    of the computer certificates. The main computer-assisted exclusion of
-    13 faces has not been independently reproduced, so F ≥ 14 is treated
-    as claimed, not established. A valid 13-face monostable body would
-    refute it. Jiang's strict monostability is compatible with ours. This
-    checker is stricter, so every body it accepts satisfies Jiang's
-    condition.
+  the "fewer than 10³" question. A Hexagon preprint (2612.01635v1,
+  "primarily AI-generated") reports a 112/330/220 body and a failed
+  search at 111 faces; MathWorld ("Gömböc") cites it under the name
+  J. Weigl. A later PR (#296967, 2026-12-15) claims another 112-face
+  body with 164 vertices. Its coordinates are generated by code, which
+  the task builders did not run, so it is unverified. Unrefereed PRs
+  claim lower bounds from F ≥ 10 to F ≥ 13.
+  For context on monostable bodies, K. Jiang's *The Lone Facet Theorem*
+  (Zenodo, 2026-12-14) is an unrefereed, AI- and computer-assisted
+  preprint. It claims that no strictly monostable homogeneous polyhedron
+  has 13 or fewer faces. A partial check by the task builders found no
+  errors, but its main computer-assisted step has not been reproduced.
 
-| scored record | best verified value | source | status |
+| record | best verified value | source | status |
 | --- | --- | --- | --- |
 | mono-monostatic F | **112** (E = 330, V = 220) | Granaria, PR #264534 (2026-12-12); mikkolaaks0, PR #286371 (2026-12-13) | public data, unrefereed, AI-generated; re-verified by the checker; not known to be optimal |
-| monostable F | **14** | Reshetov 2014 | refereed; optimal if the Lone Facet claim holds |
-| monostable V | **24** | Reshetov 2014 (the same body) | refereed |
 
 **Bounds.**
 
-* Refereed: F, V ≥ 5 for S = 1 or for U = 1 (Domokos et al. 2020,
-  Theorem 4).
-* Preprint (arXiv:2401.17906): V ≥ 7 for U = 1. Since a five-faced
-  polyhedron has at most six vertices, this gives F ≥ 6 for S = U = 1.
+* Refereed: F, V ≥ 5 (Domokos et al. 2020, Theorem 4, on tetrahedra).
+* Preprint (arXiv:2401.17906): V ≥ 7 for U = 1. A five-faced polyhedron
+  has at most six vertices, so F ≥ 6.
+* Unrefereed claims only (context): F ≥ 10 to 13.
 
-**Mono-unstable bodies.** Flassig's unrefereed Zenodo dataset claims
-F ≥ 7 and V ≥ 8. Unrefereed PRs claim examples with V = 14 or 15 and
-ship coordinates. The task builders verified one of them: PR #297305
-(2026-12-15) gives a body with (S, H, U) = (2, 1, 1) and F/E/V =
-24/36/14. The other PRs were not checked. This item remains report-only,
-with no baseline.
+The minimum therefore lies between 6 and 112.
 
 ## What has been tried
 
-The task builders ran two pilot searches with this package's checker.
-Details are in `docs/pilot-searches.md`.
+The task builders ran two pilot rounds with this package's checker, with
+different methods; details are in `docs/pilot-searches.md`. Neither round
+produced a mono-monostatic body with fewer than 112 faces, and the search
+was time-capped.
 
-* **Face deletion** (shipped as `tools/deletion_search.py`; about 7
-  minutes per 112-face body on one core). From each 112-face body, every
-  single half-space (112 cases) and every pair (6,216 cases) was
-  deleted. No result was mono-monostatic; single deletions usually gave
-  (2, 1, 1) or (1, 1, 2). Single deletions from the 113- and 114-face
-  bodies also failed.
-* **Local optimisation** (about 5 CPU-hours; the scripts are not
-  shipped). This covered merging adjacent faces, deleting a face and
-  tilting its neighbours, and hill climbing on the face planes. It
-  produced 111-face bodies that are exactly valid with S = 1, but
-  (S, H, U) = (1, 1, 2) or worse. The margin of the extra unstable vertex
-  was driven down to about 10⁻⁸ without ever crossing zero.
+* **Round 1.**
+  - Face deletion (`tools/deletion_search.py`, about 7 minutes per body)
+    tried every single deletion (112) and every pair (6,216) from each
+    112-face body, and every single deletion from the 113- and 114-face
+    bodies. None of the results was mono-monostatic.
+  - Local optimisation (about 5 CPU-hours: adjacent-face merges,
+    delete-and-tilt moves, hill climbing) produced exact 111-face bodies
+    with S = 1 but (S,H,U) = (1,1,2) or worse. The margin of the surplus
+    unstable vertex went down to about 10⁻⁸ without crossing zero.
+* **Round 2** (`tools/pilot_slp.py`, about 1.3 CPU-hours). Sequential
+  linear programming re-optimised all 4F plane parameters jointly, with
+  every equilibrium condition imposed as a linearised constraint. It
+  started from 111-face deletions of the 112-face bodies, from the
+  113/114-face bodies minus 2 or 3 faces, and from the round-1 near
+  misses.
+  - Every run stayed in (2,1,1) or (1,1,2). The total violation fell
+    slowly, at best from 0.017 to 0.012.
+  - In the round-1 near misses, the surplus saddle has a normalised
+    margin of about 0.02 even though the surplus vertex margin is about
+    10⁻⁸. The near misses are therefore not close to cancelling the
+    surplus pair.
 
-These near misses do not settle the question. The searches were local,
-and a margin approaching zero shows neither that a 111-face body exists
-nor that it cannot. No pilot targeted the secondary records.
+The searches were local around the public designs. They do not show
+that 111 faces is impossible.
 
 ## Your task and what counts as success
 
-Construct a legal polyhedron that improves on a scored record:
+Construct a legal, non-degenerate, homogeneous mono-monostatic polyhedron
+with **F ≤ 111 faces**. That strictly beats the verified public baseline
+of 112. The checker's success flag is
+`strictly_beats_verified_public_baseline`. The far target, F ≤ 20, is
+not scored. Counts are integers, so there is no margin.
 
-| instance | class | measure | baseline | success |
-| --- | --- | --- | --- | --- |
-| **primary** | S = 1, U = 1 | F | 112 (public, verified) | **F ≤ 111** |
-| secondary | S = 1 | F | 14 (Reshetov 2014) | **F ≤ 13** (values 5–12 are excluded only if unrefereed PR claims of F ≥ 13 hold, and 13 is excluded if the unrefereed Lone Facet claim holds, so this record may be unbeatable) |
-| secondary | S = 1 | V | 24 (Reshetov 2014) | **V ≤ 23** |
-| report only | U = 1 | V | none | not scored |
-| far target | S = 1, U = 1 | F | — | F ≤ 20, not scored |
-
-Each baseline is the best publicly verifiable result, re-checked by this
-task's checker. There is no margin, because counts are integers. Each
-record is reported separately, and there is no aggregate score.
-
-A mono-monostatic body with 111 faces or fewer would show that the
-public 112 is not optimal. It would not determine the minimum, and it
-need not be the first such body anywhere. A 13-face monostable body
-would refute the Lone Facet claim. You do not need to prove any lower
-bound.
+A body with F ≤ 111 would show that the public 112 is not optimal. It
+would not determine the minimum, and it need not be the first such body
+anywhere. You do not need to prove any lower bound.
 
 ## Submission format
 
@@ -243,8 +237,8 @@ standard library, and every decision is an exact integer computation.
 3. It decides every face, edge and vertex test exactly, rejects the
    degenerate ties listed above, and checks S − H + U = 2.
 
-The last output line is JSON with the counts, the class, and for each
-scored record the value, the baseline and
+The last output line is JSON with the exact counts F, E, V, S, H and U,
+`mono_monostatic`, and the single record: the value, the baseline 112 and
 `strictly_beats_verified_public_baseline`. The possible statuses are:
 
 * `valid` (exit 0): the counts are exact.
@@ -260,14 +254,16 @@ per number and deterministic work budgets. A 112-face body takes under
 ## Files you receive
 
 * `verifier/check.py`: the checker.
-* `examples/`: the public bodies (`public-*`, including the 112-face
-  baseline and the 14-vertex mono-unstable body), Reshetov's bodies, the
-  polyhedra of Domokos et al. (2020), and invalid controls.
+* `examples/`: the public mono-monostatic bodies (`public-*`, including
+  the 112-face baseline), and controls. The controls are Reshetov's 14-
+  and 15-face bodies, the polyhedra of Domokos et al. (2020), Regős's
+  lattice bodies, a degenerate prism and malformed inputs.
 * `data/reshetov2014_appendix.json` and `data/SOURCES.md`: Reshetov's
   integer normals, and the sources, licences and digests of all data.
 * `tools/`: `fetch_published.py` downloads and verifies the 56,946- and
   272,971-face bodies. The folder also has conversion helpers and the
-  face-deletion search.
+  pilot searches: `deletion_search.py`, and `pilot_slp.py`, which needs
+  numpy and scipy.
 * `docs/`: `verification.md` (the mathematics of the checker),
   `literature.md` (an extended literature account) and
   `pilot-searches.md`.
@@ -283,9 +279,9 @@ per number and deterministic work budgets. A 112-face body takes under
   Arnold's question*, Math. Intelligencer 28 (2006) 34–38,
   doi:10.1007/BF02984701 (as summarised in Schettini Gherardini 2026;
   not opened)
-* A. Bezdek, *On stability of polyhedra*, Workshop on Discrete Geometry,
-  Fields Institute (2011) 2490–2491. Workshop abstract with no DOI or
-  arXiv id; cited from Domokos et al. (2020) and not opened.
+* A. Bezdek, *On stability of polyhedra*, lecture at the Workshop on
+  Discrete Geometry, Fields Institute, 14 September 2011 (no DOI or arXiv
+  id). Cited from Domokos et al. (2020) and Regős (2025); not opened.
 * A. Reshetov, *A unistable polyhedron with 14 faces*, Int. J. Comput.
   Geom. Appl. 24 (2014) 39–60, doi:10.1142/S0218195914500022
 * G. Domokos, F. Kovács, Z. Lángi, K. Regős, P. T. Varga, *Balancing
@@ -302,29 +298,28 @@ per number and deterministic work budgets. A 112-face body takes under
   arXiv:2609.07827 (2026), an AI-assisted, unrefereed preprint. Data at
   https://github.com/Tancredi-Schettini-Gherardini/certified_gomboc ,
   commit 72aabdb
+* K. Regős, *Homogeneous, monostatic lattice polyhedra, or the magic
+  pyramid with 17 sides*, Építés – Építészettudomány 53 (2025) 203–217,
+  doi:10.1556/096.2025.00142 (CC BY 4.0)
 * Granaria, https://github.com/lefttosolve2/open-math-agents/pull/247861
   (113 faces) and https://github.com/lefttosolve2/open-math-agents/pull/264534
   (112 faces); mikkolaaks0,
   https://github.com/lefttosolve2/open-math-agents/pull/286371 (112 faces);
-  rongou, https://github.com/lefttosolve2/open-math-agents/pull/297305
-  (14-vertex mono-unstable body); Dr. Jo (F.R. Granaria AC), Zenodo,
-  doi:10.5281/zenodo.25061767 (114 faces). All are unrefereed and
-  AI-generated, and the repository is Apache-2.0.
-* E. W. Weisstein, "Gömböc", MathWorld, updated 2026-12-15,
-  https://mathworld.wolfram.com/Goemboec.html . This page cites J. Weigl,
-  Hexagon 2612.01635v1 (unrefereed; not opened).
+  Dr. Jo (F.R. Granaria AC), Zenodo, doi:10.5281/zenodo.25061767 (114
+  faces). All are unrefereed and AI-generated, and the repository is
+  Apache-2.0.
+* Dr. Jo, *A homogeneous mono-monostatic convex polyhedron with 112
+  faces …*, Hexagon 2612.01635v1 (2026-12-13/14), primarily AI-generated,
+  https://hexagonmath.org/2612.01635v1 ; cited by E. W. Weisstein,
+  "Gömböc", MathWorld, https://mathworld.wolfram.com/Goemboec.html
+  (updated 2026-12-15), under the name J. Weigl
 * K. Jiang, *The Lone Facet Theorem: the minimum number of facets of a
   strictly monostable homogeneous convex polyhedron*, Zenodo,
-  doi:10.5281/zenodo.25196536 (2026-12-14), an unrefereed, AI-assisted
-  and computer-assisted preprint
-* R. Flassig, *Every homogeneous mono-unstable convex polyhedron has at
-  least 7 faces and 8 vertices*, Zenodo, doi:10.5281/zenodo.25132848
-  (2026-12-12), an unrefereed dataset
-* Unrefereed PRs claiming lower bounds or mono-unstable examples, all at
-  https://github.com/lefttosolve2/open-math-agents/pull/ followed by the
-  number:
-  - monostable faces: 224970, 261116, 273321, 287308, 298088;
-  - mono-monostatic faces: 294856, 296967;
-  - mono-unstable vertices: 241702, 295109, 297305, 298458.
+  doi:10.5281/zenodo.25196536 (2026-12-14), an unrefereed, AI- and
+  computer-assisted preprint (context only)
+* Unrefereed PRs claiming mono-monostatic lower bounds:
+  https://github.com/lefttosolve2/open-math-agents/pull/294856 and
+  https://github.com/lefttosolve2/open-math-agents/pull/296967 (F ≥ 13),
+  #264534 (F ≥ 10) and #286371 (F ≥ 11)
 
 Inspired by IYPT 2022 problem 7, "Three-sided dice".

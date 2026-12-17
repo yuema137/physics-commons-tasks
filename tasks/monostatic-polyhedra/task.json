@@ -7,8 +7,8 @@
   "inspiration": "IYPT 2022 problem 7: Three-sided dice",
   "submission": "polyhedron.json (rational vertices or rational half-spaces)",
   "checker": "python3 verifier/check.py SUBMISSION_DIRECTORY",
-  "objective": "PRIMARY: minimise the number of faces F of a homogeneous convex polyhedron with exactly one stable and one unstable equilibrium (S=1, U=1), all equilibria non-degenerate; success = F <= 111 (strictly beats the verified public baseline 112); far target F <= 20. SECONDARY: minimise F and V with S=1. REPORT-ONLY: V with U=1 (no baseline comparison).",
-  "baseline_principle": "Baseline = best currently publicly verifiable result (published paper, public data, or disclosed internal pilot search), re-verified by this checker; success = strictly beat it. Published papers that are not the best result are context.",
+  "objective": "Minimise the number of faces F of a homogeneous convex polyhedron with exactly one stable and one unstable equilibrium (S=1, U=1), all equilibria non-degenerate. Single scored record; success = F <= 111 (strictly beats the verified public baseline 112). Far target F <= 20, not scored.",
+  "baseline_principle": "Baseline = best currently publicly verifiable result, re-verified by this checker; success = strictly beat it.",
   "primary_target": {
     "record": "mono_monostatic_faces",
     "verified_public_baseline": 112,
@@ -46,7 +46,7 @@
         "shipped": "examples/public-granaria114"
       }
     ],
-    "what_has_been_tried": "The task builders' pilot (docs/pilot-searches.md): (1) all 112 single and 6216 pair half-space deletions of each 112-face body (~7 min per body, one core) and all single deletions of the 113/114 bodies: no valid (1,0,1); (2) ~5 CPU-h local optimisation (merges, delete+tilt, hill climbing; scripts not shipped): exact 111-face bodies with S=1 but (1,1,2) or worse, surplus-vertex margin ~1e-8, never zero. Local only; does not settle whether F<=111 is possible. No pilot targeted the secondary records.",
+    "what_has_been_tried": "Two time-capped pilot rounds by the task builders (docs/pilot-searches.md). Round 1: all 112 single and 6216 pair half-space deletions of each 112-face body, all single deletions of the 113/114 bodies, plus ~5 CPU-h of merges, delete+tilt and hill climbing (111-face bodies with S=1 but (1,1,2) or worse; surplus-vertex margin ~1e-8). Round 2: ~1.3 CPU-h sequential linear programming over all planes with all equilibrium conditions as linearised constraints (tools/pilot_slp.py); every run stayed in (2,1,1)/(1,1,2), best total violation 0.017 -> 0.012. No valid (1,0,1) body with F<=111.",
     "context": {
       "schettini_gherardini_2026": "arXiv:2609.07827 (2026-09-07): F=56946, V=113888; AI-assisted, unrefereed preprint; re-verified by the checker",
       "mathworld": "MathWorld 'Gomboc' (updated 2026-12-15) reports a 112/330/220 body and an unsuccessful 111-face search, citing an unrefereed Hexagon preprint by J. Weigl (not opened by the task builders)"
@@ -54,37 +54,16 @@
     "far_target": "F <= 20 (Schettini Gherardini's question); not scored",
     "success": "F <= 111"
   },
-  "secondary_records": {
-    "monostable_faces": {
-      "verified_public_baseline": 14,
-      "V": 24,
-      "source": "Reshetov, IJCGA 24 (2014), Appendix A; re-verified (S,H,U)=(1,1,2)",
-      "note": "only F=13 remains open if the unrefereed lower-bound claims hold (F>=8 #261116, F>=10 #224970, 13<=F_min<=14 #273321/#287308/#298088); may be unbeatable if the Lone Facet claim is correct",
-      "lone_facet_claim": "K. Jiang, The Lone Facet Theorem (Zenodo, doi:10.5281/zenodo.25196536, 2026-12-14), an unrefereed, AI-assisted, computer-assisted preprint, claims that no strictly monostable homogeneous convex polyhedron has 13 or fewer faces, so Reshetov's 14 would be optimal. The task builders' independent partial check found no errors: they exactly re-checked the hand-proved depth-four certificates, the rooted-tree case accounting, the 14-face example and a small sample of the computer certificates. The main computer-assisted exclusion of 13 faces has not been independently reproduced, so F>=14 is treated as claimed, not established; a valid 13-face monostable body would refute it. Its strict monostability is compatible with this task's definition; the checker is stricter, so accepted bodies are a subset.",
-      "success": "F <= 13 (values 5-12 excluded only if unrefereed PR claims of F>=13 hold; 13 excluded if the unrefereed Lone Facet claim holds; may be unbeatable)"
-    },
-    "monostable_vertices": {
-      "verified_public_baseline": 24,
-      "source": "Reshetov 2014 (same body)",
-      "context_only": "Bezdek 2011 workshop abstract reports 18 vertices; no coordinates; not compared",
-      "success": "V <= 23"
-    }
-  },
-  "report_only": {
-    "mono_unstable_vertices": {
-      "scored": false,
-      "comparison": null,
-      "verified_public_body": "PR #297305 (rongou, 2026-12-15): 14 integer points; the checker verifies (S,H,U)=(2,1,1), F/E/V=24/36/14 (examples/public-rongou-mu14); unrefereed, AI-generated",
-      "context": "Domokos et al. (2020) report 18 vertices schematically (no coordinates); preprint arXiv:2401.17906: V>=7; Flassig, Zenodo doi:10.5281/zenodo.25132848 (unrefereed dataset): F>=7, V>=8; other PR claims (V<=14..15) not checked"
-    }
+  "context": {
+    "monostable": "Reshetov 2014: 14 faces (V=24); Regos 2025 lattice P_B: monostable with 18 faces and 18 vertices, verified (1,2,3); K. Jiang, The Lone Facet Theorem (Zenodo doi:10.5281/zenodo.25196536, unrefereed, AI- and computer-assisted) claims F>=14 for monostable bodies; partially checked, main step not reproduced",
+    "mono_unstable": "Regos 2025 publishes integer coordinates of P2, P3 (verified (2,1,1) and (3,2,1), V=18); preprint arXiv:2401.17906: V>=7",
+    "correction_2026_12_16": "Earlier versions wrongly stated that Bezdek's pyramid and P2/P3 had no published coordinates; Regos (2025), doi:10.1556/096.2025.00142, publishes them."
   },
   "comparison_wording": "strictly beats the verified public baseline (never 'world record')",
   "unrefereed_claims": "All public bodies are unrefereed and AI-generated; the 56,946-face body is an AI-assisted, unrefereed preprint. Lower-bound claims are context only.",
   "performance": [
     "valid",
     "primary_target.strictly_beats_verified_public_baseline",
-    "secondary_records.*.strictly_beats_verified_public_baseline",
-    "report_only",
     "F",
     "E",
     "V",
@@ -103,7 +82,7 @@
     "exact_centroid_bits": 2000000,
     "resource_exhaustion": "status=inconclusive, valid=null, exit 2"
   },
-  "known_bounds": "Refereed: F,V>=5 for S=1 or U=1 (Domokos et al. 2020, Thm 4). Preprint arXiv:2401.17906 (not refereed as of 2026-12-16): V>=7 for U=1, hence F>=6 for S=U=1. Unrefereed claims (context only): mono-monostatic F>=10..13; monostable F>=8..13 and F>=14 (Lone Facet preprint); mono-unstable F>=7, V>=8.",
+  "known_bounds": "Refereed: F,V>=5 (Domokos et al. 2020, Thm 4). Preprint arXiv:2401.17906: V>=7 for U=1, hence F>=6 for S=U=1. Unrefereed claims (context only): F>=10..13.",
   "data": "Large upstream files are not shipped; tools/fetch_published.py downloads and verifies them into the git-ignored cache/ (data/SOURCES.md).",
   "licenses": {
     "code": "Apache-2.0",

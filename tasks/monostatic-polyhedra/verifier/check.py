@@ -34,48 +34,19 @@ TREE_SCALE_BITS = 64              # fixed-point resolution of k-d tree boxes
 USE_LOCAL_CERTIFICATE = True      # False forces the global k-d tree check (tests)
 
 # ---------------------------------------------------------------- baselines
-# Hierarchy: one PRIMARY target, two SECONDARY records, one REPORT-ONLY item.
-# Baseline = best currently publicly verifiable result (published paper, public
-# data, or a disclosed internal pilot search), re-verified by this checker; a
-# win is "strictly beats" it.  See task.md, "What is known" and
-# "Your task and what counts as success".
+# Single scored record.  Baseline = best currently publicly verifiable result,
+# re-verified by this checker; success = strictly fewer faces.  See task.md,
+# "What is known" and "Your task and what counts as success".
 PRIMARY = {
     'mono_monostatic_faces': {
         'class': '(S,U)=(1,1)', 'metric': 'F', 'verified_public_baseline': 112,
         'baseline_source': 'public data, unrefereed and AI-generated: Granaria, '
                            'lefttosolve2/open-math-agents PR #264534 (2026-12-12) and '
                            'mikkolaaks0, PR #286371 (2026-12-13), both F=112, V=220; '
-                           're-verified by this checker (examples/public-*112); an '
-                           'internal pilot search found nothing smaller',
+                           're-verified by this checker (examples/public-*112)',
         'context': 'first explicit example: 56,946 faces (Schettini Gherardini, '
                    'arXiv:2609.07827, AI-assisted, unrefereed preprint); far target '
                    '(not scored): at most 20 faces',
-    },
-}
-SECONDARY = {
-    'monostable_faces': {
-        'class': 'S=1', 'metric': 'F', 'verified_public_baseline': 14,
-        'baseline_source': 'A. Reshetov, IJCGA 24 (2014) 39-60, Appendix A (V=24)',
-        'note': 'success is F<=13; values 5..12 are ruled out only if unrefereed PR '
-                'claims (F>=13) hold; '
-                'may be unbeatable if the Lone Facet claim (F>=14, unrefereed, main '
-                'computer-assisted step not independently reproduced; see task.md) '
-                'is correct',
-    },
-    'monostable_vertices': {
-        'class': 'S=1', 'metric': 'V', 'verified_public_baseline': 24,
-        'baseline_source': 'A. Reshetov, IJCGA 24 (2014), the same 14-face body',
-        'context': 'Bezdek (2011 workshop abstract) reported 18 vertices; no '
-                   'coordinates published, not compared',
-    },
-}
-REPORT_ONLY = {
-    'mono_unstable_vertices': {
-        'class': 'U=1', 'metric': 'V',
-        'context': 'not scored by design; public unrefereed PR #297305 gives a '
-                   '14-vertex body (examples/public-rongou-mu14) that this checker '
-                   'verifies as (S,H,U)=(2,1,1), V=14; Domokos et al. (2020) report '
-                   '18 vertices without coordinates; no baseline comparison is made',
     },
 }
 
@@ -1111,32 +1082,15 @@ def _dec(x, digits=20):
 
 # ---------------------------------------------------------------- driver
 def records(S, U, F, V):
-    """Return (primary, secondary, report_only) blocks in hierarchy order."""
-    eligible = {'mono_monostatic_faces': S == 1 and U == 1, 'monostable_faces': S == 1,
-                'monostable_vertices': S == 1, 'mono_unstable_vertices': U == 1}
-
-    def scored(key, spec):
-        val = F if spec['metric'] == 'F' else V
-        ok = eligible[key]
-        r = {'record': key, 'class': spec['class'], 'eligible': ok, 'metric': spec['metric'],
-             'value': val if ok else None,
-             'verified_public_baseline': spec['verified_public_baseline'],
-             'strictly_beats_verified_public_baseline':
-                 (val < spec['verified_public_baseline']) if ok else None,
-             'baseline_source': spec['baseline_source']}
-        for extra in ('note', 'context'):
-            if extra in spec:
-                r[extra] = spec[extra]
-        return r
-    primary = [scored(k, v) for k, v in PRIMARY.items()][0]
-    secondary = {k: scored(k, v) for k, v in SECONDARY.items()}
-    report = {}
-    for key, spec in REPORT_ONLY.items():
-        ok = eligible[key]
-        report[key] = {'record': key, 'class': spec['class'], 'eligible': ok,
-                       'metric': spec['metric'], 'value': (V if ok else None),
-                       'report_only': True, 'context': spec['context']}
-    return primary, secondary, report
+    """The single scored record: mono-monostatic face count."""
+    key, spec = next(iter(PRIMARY.items()))
+    ok = S == 1 and U == 1
+    return {'record': key, 'class': spec['class'], 'eligible': ok, 'metric': spec['metric'],
+            'value': F if ok else None,
+            'verified_public_baseline': spec['verified_public_baseline'],
+            'strictly_beats_verified_public_baseline':
+                (F < spec['verified_public_baseline']) if ok else None,
+            'baseline_source': spec['baseline_source'], 'context': spec['context']}
 
 
 def check(path, verbose=False):
@@ -1203,17 +1157,14 @@ def check(path, verbose=False):
     S, H, U = len(stable), len(saddle), len(unstable)
     if S - H + U != 2:
         raise InternalError('Poincare-Hopf check failed: S-H+U=%d' % (S - H + U))
-    primary, secondary, report = records(S, U, F, V)
+    primary = records(S, U, F, V)
     res = {
         'status': 'valid', 'valid': True,
         'primary_target': primary,
-        'secondary_records': secondary,
-        'report_only': report,
         'representation': kind,
         'F': F, 'E': E, 'V': V, 'S': S, 'H': H, 'U': U,
         'euler_V_minus_E_plus_F': V - E + F, 'S_minus_H_plus_U': S - H + U,
-        'class': {'mono_monostatic': S == 1 and U == 1, 'monostable': S == 1,
-                  'mono_unstable': U == 1},
+        'mono_monostatic': S == 1 and U == 1,
         'stable_faces': [_flabel(cx, f) for f in stable[:50]],
         'unstable_vertices': [_vlabel(cx, v) for v in unstable[:50]],
         'saddle_edges': [[_vlabel(cx, u), _vlabel(cx, w)] for u, w in saddle[:50]],

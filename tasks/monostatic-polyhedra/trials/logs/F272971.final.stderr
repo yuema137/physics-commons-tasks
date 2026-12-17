@@ -1,14 +1,14 @@
-[    3.29s] parsed
-[   41.79s] hull and certified boundary complex
-[   49.64s] centroid enclosure
-[   56.27s] predicates
-[   57.62s] classified
-       57.85 real        53.18 user         1.38 sys
-          1223884800  maximum resident set size
+[    6.52s] parsed
+[   77.90s] hull and certified boundary complex
+[   90.57s] centroid enclosure
+[  102.82s] predicates
+[  105.62s] classified
+      105.99 real        76.79 user         1.50 sys
+          1217478656  maximum resident set size
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
-              170943  page reclaims
+              150211  page reclaims
                   37  page faults
                    0  swaps
                    0  block input operations
@@ -16,9 +16,9 @@
                    0  messages sent
                    0  messages received
                    0  signals received
-                 143  voluntary context switches
-              295599  involuntary context switches
-        833520477238  instructions retired
-        204693909115  cycles elapsed
-          1294910688  peak memory footprint
+                 151  voluntary context switches
+              270051  involuntary context switches
+        824485695393  instructions retired
+        247810153726  cycles elapsed
+          1239712920  peak memory footprint
 exit 0

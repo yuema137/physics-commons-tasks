@@ -1,0 +1,268 @@
+[
+ {
+  "run": "cont-g112-104",
+  "start": "continuation of run del-g112-104 (final state)",
+  "delete": "",
+  "F": 111,
+  "final_float_class": [
+   2,
+   1,
+   1
+  ],
+  "final_violation": 0.012147142036254163,
+  "found_101": false,
+  "wall_seconds": 601.2
+ },
+ {
+  "run": "cont-g112-61",
+  "start": "continuation of run t61 (final state)",
+  "delete": "",
+  "F": 111,
+  "final_float_class": [
+   2,
+   1,
+   1
+  ],
+  "final_violation": 0.011974025965300332,
+  "found_101": false,
+  "wall_seconds": 600.1
+ },
+ {
+  "run": "cont-g112-90",
+  "start": "continuation of run del-g112-90 (final state)",
+  "delete": "",
+  "F": 111,
+  "final_float_class": [
+   2,
+   1,
+   1
+  ],
+  "final_violation": 0.01213739296783664,
+  "found_101": false,
+  "wall_seconds": 600.6
+ },
+ {
+  "run": "cont-m112-61",
+  "start": "continuation of run del-m112-61 (final state)",
+  "delete": "",
+  "F": 111,
+  "final_float_class": [
+   2,
+   1,
+   1
+  ],
+  "final_violation": 0.012120816227886565,
+  "found_101": false,
+  "wall_seconds": 600.5
+ },
+ {
+  "run": "del-g112-104",
+  "start": "examples/public-granaria112/polyhedron.json",
+  "delete": "104",
+  "F": 111,
+  "final_float_class": [
+   2,
+   1,
+   1
+  ],
+  "final_violation": 0.013455198616381475,
+  "found_101": false,
+  "wall_seconds": 1084.7
+ },
+ {
+  "run": "del-g112-38",
+  "start": "examples/public-granaria112/polyhedron.json",
+  "delete": "38",
+  "F": 111,
+  "final_float_class": [
+   2,
+   1,
+   1
+  ],
+  "final_violation": 0.014398531608553375,
+  "found_101": false,
+  "wall_seconds": 1087.4
+ },
+ {
+  "run": "del-g112-90",
+  "start": "examples/public-granaria112/polyhedron.json",
+  "delete": "90",
+  "F": 111,
+  "final_float_class": [
+   2,
+   1,
+   1
+  ],
+  "final_violation": 0.013455754467929966,
+  "found_101": false,
+  "wall_seconds": 1086.6
+ },
+ {
+  "run": "del-g113-110-65",
+  "start": "examples/public-granaria113/polyhedron.json",
+  "delete": "110,65",
+  "F": 111,
+  "final_float_class": [
+   2,
+   1,
+   1
+  ],
+  "final_violation": 0.028020560724905948,
+  "found_101": false,
+  "wall_seconds": 1072.0
+ },
+ {
+  "run": "del-g113-97-110",
+  "start": "examples/public-granaria113/polyhedron.json",
+  "delete": "97,110",
+  "F": 111,
+  "final_float_class": [
+   2,
+   1,
+   1
+  ],
+  "final_violation": 0.027997386257752076,
+  "found_101": false,
+  "wall_seconds": 1078.5
+ },
+ {
+  "run": "del-g114-104-82-71",
+  "start": "examples/public-granaria114/polyhedron.json",
+  "delete": "104,82,71",
+  "F": 111,
+  "final_float_class": [
+   2,
+   1,
+   1
+  ],
+  "final_violation": 0.025412238248842988,
+  "found_101": false,
+  "wall_seconds": 901.3
+ },
+ {
+  "run": "del-g114-67-75-104",
+  "start": "examples/public-granaria114/polyhedron.json",
+  "delete": "67,75,104",
+  "F": 111,
+  "final_float_class": [
+   2,
+   1,
+   1
+  ],
+  "final_violation": 0.02665639210170152,
+  "found_101": false,
+  "wall_seconds": 900.7
+ },
+ {
+  "run": "del-m112-61",
+  "start": "examples/public-mikkola112/polyhedron.json",
+  "delete": "61",
+  "F": 111,
+  "final_float_class": [
+   2,
+   1,
+   1
+  ],
+  "final_violation": 0.013448634463034594,
+  "found_101": false,
+  "wall_seconds": 1079.2
+ },
+ {
+  "run": "nm-g112-m14-31",
+  "start": "111-face near miss from round 1 (public-granaria112-merge14-31-w0.1-s1.006-s3)",
+  "delete": "",
+  "F": 111,
+  "final_float_class": [
+   1,
+   1,
+   2
+  ],
+  "final_violation": 0.02994069555921324,
+  "found_101": false,
+  "wall_seconds": 45.8
+ },
+ {
+  "run": "nm-g112-m37-98",
+  "start": "111-face near miss from round 1 (public-granaria112-merge37-98-w0.1-s1.006-s3)",
+  "delete": "",
+  "F": 111,
+  "final_float_class": [
+   1,
+   1,
+   2
+  ],
+  "final_violation": 0.026122267695839287,
+  "found_101": false,
+  "wall_seconds": 30.0
+ },
+ {
+  "run": "nm-g112-s1-cont8",
+  "start": "111-face near miss from round 1 (public-granaria112-merge11-89-w0.3-s1.003-s1-cont1e-8)",
+  "delete": "",
+  "F": 111,
+  "final_float_class": [
+   1,
+   1,
+   2
+  ],
+  "final_violation": 0.019882190536450205,
+  "found_101": false,
+  "wall_seconds": 30.8
+ },
+ {
+  "run": "nm-g112-s2-cont8",
+  "start": "111-face near miss from round 1 (public-granaria112-merge11-89-w0.3-s1.003-s2-cont1e-8)",
+  "delete": "",
+  "F": 111,
+  "final_float_class": [
+   1,
+   1,
+   2
+  ],
+  "final_violation": 0.02021829860188009,
+  "found_101": false,
+  "wall_seconds": 33.1
+ },
+ {
+  "run": "nm-m112-s1-cont9",
+  "start": "111-face near miss from round 1 (public-mikkola112-merge11-89-w0.3-s1.003-s1-cont1e-9)",
+  "delete": "",
+  "F": 111,
+  "final_float_class": [
+   1,
+   1,
+   2
+  ],
+  "final_violation": 0.019629952742476964,
+  "found_101": false,
+  "wall_seconds": 37.9
+ },
+ {
+  "run": "nm-m112-s2",
+  "start": "111-face near miss from round 1 (public-mikkola112-merge11-89-w0.3-s1.003-s2)",
+  "delete": "",
+  "F": 111,
+  "final_float_class": [
+   1,
+   1,
+   2
+  ],
+  "final_violation": 0.020389690897097107,
+  "found_101": false,
+  "wall_seconds": 36.4
+ },
+ {
+  "run": "t61",
+  "start": "examples/public-granaria112/polyhedron.json",
+  "delete": "61",
+  "F": 111,
+  "final_float_class": [
+   2,
+   1,
+   1
+  ],
+  "final_violation": 0.012713358862148087,
+  "found_101": false,
+  "wall_seconds": 500.8
+ }
+]
