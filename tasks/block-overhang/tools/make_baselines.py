@@ -54,6 +54,10 @@ for d in range(2, 12):
 for e in entries:
     e['type'] = 'published'
 INTERNAL = ['internal-pilot-n100', 'internal-pilot-d18']
+# Success thresholds (exact). n=100: 1% above the certified pilot value.
+# n=1000: 48/5 = 9.6, about 3.1% above the pilot. The pilot leaves 96 of 1000 blocks idle, and
+# routine search already found balanced reach-9.5 walls with 1006-1028 blocks (docs/pilot-searches.md).
+TARGET = {'internal-pilot-n100': lambda v: v * Q(101, 100), 'internal-pilot-d18': lambda v: Q(48, 5)}
 for name in INTERNAL:
     path = ROOT / f'reconstruction/{name}/stack.json'
     n, ov = verified_overhang(path)
@@ -62,6 +66,7 @@ for name in INTERNAL:
                     'comparison_interval': [str(ov), str(ov)],
                     'reconstructed_exact': str(ov),
                     'reconstruction': f'reconstruction/{name}/stack.json',
+                    'success_threshold': str(TARGET[name](ov)),
                     'source': json.loads(path.read_text())['comment']})
 entries.sort(key=lambda e: (e['n'], e['id']))
 doc = {'coverage_max_n': 1000,

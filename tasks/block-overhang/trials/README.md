@@ -7,12 +7,13 @@ outputs are saved in `results.json`.
 
 Expected outcomes:
 
-* valid: the four reconstructed published baselines (n = 20, 30, 100, 1000).
-  They report `beats_best_verified_baseline: null` at n = 20 and 30, because
-  they lie inside the printed rounding band, and `false` at n = 100 and 1000,
+* valid: the four reconstructed published baselines (n = 20 and 30 are
+  unscored controls; 100 and 1000 are scored). They report
+  `beats_best_verified_baseline: null` at n = 20 and 30, because they lie
+  inside the printed rounding band, and `false` at n = 100 and 1000,
   because they are below the internal thresholds. The two internal pilot
-  stacks (n = 100, 1000) report `false`, because a threshold never beats
-  itself. Also valid:
+  stacks (n = 100, 1000) report `false`, because they lie below the success
+  thresholds (1.01 × I_100 and 48/5). Also valid:
   the n=20 stack without forces (exact simplex path); the harmonic 20-stack;
   a Zha et al. single-root witness (n=16); a two-root stack (P-Z 19-stack plus
   a block on the table); and the inverted 2-triangle.

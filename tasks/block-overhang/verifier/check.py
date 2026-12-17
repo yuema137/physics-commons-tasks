@@ -30,7 +30,7 @@ MAX_RATIONAL_BITS = 4096
 MAX_SIMPLEX_BLOCKS = 300
 MAX_PIVOTS = 200000
 MAX_WORK = 15 * 10**7         # deterministic arithmetic work units
-SCORED_N = (20, 30, 100, 1000)
+SCORED_N = (100, 1000)
 
 
 class Invalid(ValueError):
@@ -393,7 +393,14 @@ def _summary(e, overhang):
     return out
 
 
-INTERNAL_MARGIN = Q(1, 10**6)   # minimum absolute margin over an internal_pilot threshold
+INTERNAL_RELATIVE_MARGIN = Q(1, 100)   # success needs overhang >= value * (1 + 1/100)
+
+
+def internal_target(e):
+    """Success threshold of an internal entry: its stated exact value (baselines.json), else value * 101/100."""
+    if e.get('success_threshold'):
+        return Q(e['success_threshold'])
+    return Q(e['reconstructed_exact']) * (1 + INTERNAL_RELATIVE_MARGIN)
 
 
 def entry_verdict(e, overhang):
@@ -401,11 +408,11 @@ def entry_verdict(e, overhang):
 
     published: True if overhang > upper end of the printed rounding interval,
     False if overhang <= its lower end, None in between.
-    internal_pilot: True iff overhang >= value + INTERNAL_MARGIN (exact), else False.
+    internal_pilot: True iff overhang >= its success threshold (exact; see internal_target).
     """
     lo, hi = Q(e['comparison_interval'][0]), Q(e['comparison_interval'][1])
     if e.get('type', 'published') == 'internal_pilot':
-        return overhang - Q(e['reconstructed_exact']) >= INTERNAL_MARGIN
+        return overhang >= internal_target(e)
     if overhang > hi:
         return True
     if overhang <= lo:
@@ -434,7 +441,7 @@ def compare(n, overhang):
 
     def need(e):     # smallest overhang that could count as beating e
         if e.get('type', 'published') == 'internal_pilot':
-            return Q(e['reconstructed_exact']) + INTERNAL_MARGIN
+            return internal_target(e)
         return Q(e['comparison_interval'][1])
 
     def best_of(kind):
@@ -445,8 +452,9 @@ def compare(n, overhang):
         out = _summary(e, overhang)
         out['margin_over_value'] = str(overhang - Q(e['reconstructed_exact']))
         if out['type'] == 'internal_pilot':
-            out['required_margin'] = str(INTERNAL_MARGIN)
-            out['rule'] = 'overhang - value >= 1/1000000 (exact)'
+            out['success_threshold'] = str(internal_target(e))
+            out['success_threshold_decimal_upper'] = decimal_bound(internal_target(e), True)
+            out['rule'] = 'overhang >= success_threshold (exact)'
         else:
             out['rule'] = 'overhang > upper end of comparison_interval'
         out['beaten'] = entry_verdict(e, overhang)

@@ -86,13 +86,13 @@ The verdict `beats_best_verified_baseline` is decided per applicable entry:
 * For published entries the result is true if the overhang is above the upper
   end of the rounding interval, false if it is at most the lower end, and
   null otherwise.
-* For `internal_pilot` entries the result is true iff
-  overhang − value ≥ 10^-6 (exact rational, `INTERNAL_MARGIN`), and false
+* For `internal_pilot` entries the result is true iff overhang ≥ the entry's
+  exact `success_threshold` (1.01 × value at n = 100; 48/5 at n = 1000), and false
   otherwise.
 
 The overall verdict is false if any entry gives false, null if any gives
 null, and true otherwise. Each baseline object reports `margin_over_value`
-(exact), `rule` and, for internal entries, `required_margin`. The d18 pilot wall is entered with n = 904, its actual block count,
+(exact), `rule` and, for internal entries, `success_threshold`. The d18 pilot wall is entered with n = 904, its actual block count,
 so comparisons stay monotone in n.
 
 overhang = 1 + max x_i, exact. The principal block (lowest among the

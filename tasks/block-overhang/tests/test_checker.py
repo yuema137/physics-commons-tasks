@@ -189,18 +189,22 @@ class Data(unittest.TestCase):
                     if e.get('type') == 'internal_pilot'}
         I100 = Q(internal['internal-pilot-n100']['reconstructed_exact'])
         I1000 = Q(internal['internal-pilot-d18']['reconstructed_exact'])
-        self.assertEqual(internal['internal-pilot-d18']['n'], 904)
+        nd = internal['internal-pilot-d18']['n']
         self.assertIs(check.compare(1000, Q(11, 2) + Q(1, 10**30))[0], False)
-        self.assertIs(check.compare(903, Q(6))[0], True)        # d18 entry needs 904 blocks
-        self.assertIs(check.compare(904, Q(6))[0], False)
-        for n, I in ((100, I100), (1000, I1000)):
-            self.assertIs(check.compare(n, I)[0], False)                   # the pilot itself
-            self.assertIs(check.compare(n, I + Q(5, 10**7))[0], False)     # below the margin
-            self.assertIs(check.compare(n, I + Q(1, 10**6))[0], True)      # margin is inclusive
-            self.assertIs(check.compare(n, I + Q(2, 10**6))[0], True)
-        v, best, pub, intl, _ = check.compare(100, I100 + Q(5, 10**7))
-        self.assertEqual(intl['margin_over_value'], '1/2000000')
-        self.assertEqual(intl['required_margin'], '1/1000000')
+        self.assertIs(check.compare(nd - 1, Q(6))[0], True)     # the n=1000 pilot entry needs nd blocks
+        self.assertIs(check.compare(nd, Q(6))[0], False)
+        T100 = I100 * Q(101, 100)
+        self.assertEqual(Q(internal['internal-pilot-n100']['success_threshold']), T100)
+        T1000 = Q(48, 5)
+        self.assertEqual(Q(internal['internal-pilot-d18']['success_threshold']), T1000)
+        for n, I, T in ((100, I100, T100), (1000, I1000, T1000)):
+            self.assertIs(check.compare(n, I)[0], False)                     # the pilot itself
+            self.assertIs(check.compare(n, I + Q(1, 10**6))[0], False)       # a trivial gain
+            self.assertIs(check.compare(n, T - Q(1, 10**12))[0], False)      # just below the threshold
+            self.assertIs(check.compare(n, T)[0], True)                      # threshold exactly (inclusive)
+        v, best, pub, intl, _ = check.compare(100, I100 + Q(1, 10**6))
+        self.assertEqual(intl['margin_over_value'], '1/1000000')
+        self.assertEqual(Q(intl['success_threshold']), I100 * Q(101, 100))
         self.assertEqual(intl['label'], 'Internal (not a published record)')
         self.assertEqual((best['id'], pub['id'], intl['id']),
                          ('internal-pilot-n100', 'pz2009-vase95', 'internal-pilot-n100'))

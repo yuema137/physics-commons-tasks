@@ -7,9 +7,10 @@ Literature search: 2026-12-15/16.
 ## The question
 
 How far beyond the edge of a table can a stack of n identical blocks reach
-without falling over, if blocks may sit side by side as counterweights? Build
-balanced stacks of 20, 30, 100 and 1000 blocks that reach farther than the
-best published ones.
+without falling over, if blocks may sit side by side as counterweights? The
+task asks for constructive lower bounds on this maximum overhang at large n:
+build balanced stacks of 100 and of 1000 blocks that reach clearly farther
+than the best known ones.
 
 ## Setting
 
@@ -100,14 +101,14 @@ problems "Falling Tower" (2020) and "Ruler Trick" (2024).
 * **Zha, Zhuang and Chang (2026, preprint, not refereed).** They treat only
   single-root stacks. They prove the spinal optima for n = 4–19 and give
   solver-based single-root optimality for n = 5–16. Their public exact stacks
-  match Paterson-Zwick. No public data beats a published value at a scored n.
+  match Paterson-Zwick. No public data beats a published value at n = 100 or 1000.
 
-Best existing results for the scored instances (all unloaded):
+Best published unloaded results:
 
 | n | overhang | stack | proven optimal? |
 | --- | --- | --- | --- |
-| 20 | 2.32014 (printed, 5 decimals) | Paterson-Zwick, Fig. 5 | no (numerical) |
-| 30 | 2.70909 (printed, 5 decimals) | Paterson-Zwick, Fig. 5 | no (numerical) |
+| 20 (control, not scored) | 2.32014 (printed, 5 decimals) | Paterson-Zwick, Fig. 5 | no (numerical) |
+| 30 (control, not scored) | 2.70909 (printed, 5 decimals) | Paterson-Zwick, Fig. 5 | no (numerical) |
 | 100 | 4 | Paterson-Zwick 95-block vase (Fig. 20) + 5 spare blocks | no |
 | 1000 | 11/2 | Paterson-Zwick parabolic 11-stack (771 blocks) + 229 spare blocks | no |
 
@@ -125,56 +126,85 @@ and "oil-lamp" shapes, and whether D(n) − D*(n) → 0 (D* = loaded maximum).
 
 ## What has been tried
 
-The task builders ran short pilot searches in December 2026. The details are
-in `docs/pilot-searches.md`.
+The task builders ran pilot searches in December 2026, about 12 CPU-hours in
+total. The search was stopped by a time cap, not by convergence at every stage.
+Details are in `docs/pilot-searches.md`. Every value below marked
+"certified" passed the exact checker.
 
-* **n = 20, 30.** There were 720 random perturbations of the Paterson-Zwick
-  stacks, including multi-root variants, each re-optimised with fixed
-  contacts. The best certified results, 2.317579 and 2.643611, are below the
-  published values.
-* **n = 100.** Random placement of the 5 spare blocks on the vase was
-  followed by sequential-LP polishing, about 1 CPU-hour. A further polish
-  with a force margin then reached the certified 4.137323714986.
-* **n = 1000.** Greedy row narrowing of the d = 18 parabolic wall gave 904
-  blocks with overhang 9 in 35 CPU-minutes. Sequential-LP polishing with
-  every contact force ≥ 10^-9 then gave a certified 9.308811138875. That is
-  within 10^-9 of the floating-point optimum for this contact structure.
-  Further polishing rounds did not converge to balanced states.
+| n | stage | method | best result | compute |
+| --- | --- | --- | --- | --- |
+| 100 | 1 | 5 spare blocks at random on the vase, then sequential-LP (SLP) polish with fixed contacts | 4.132190441183 | 1 CPU-h |
+| 100 | 2 | re-polish with every contact force ≥ τ, τ scanned over 10^-9 to 10^-6, 5 rounds | 4.137323714986 | 0.1 CPU-h |
+| 100 | 3 | basin hopping from stage 2: Gaussian jitter (σ = 0.03) of all positions, so contacts change, then re-polish | **4.138758154280**, found in trial 25; trials 26–183 gave no gain | 1 CPU-h |
+| 100 | 4 | basin hopping from the vase with random spare placements (σ = 0, 0.05, 0.15) | 4.122021151227 | 2 CPU-h |
+| 100 | 5 | brick-grid local search (asymmetric walls with gaps, any number of table contacts) | the vase is minimal for reach 4 (95 blocks); reach 4.5 needs about 140 blocks | 0.2 CPU-h |
+| 1000 | 1 | greedy row narrowing of the parabolic d = 18 wall | 9 (904 blocks) | 0.6 CPU-h |
+| 1000 | 2 | SLP polish with fixed contacts, τ = 10^-9 | **9.308811138875** (904 blocks + 96 idle on the table) | 0.2 CPU-h |
+| 1000 | 3 | further SLP rounds (τ = 10^-8, 10^-7) | no balanced improvement (non-balanced states near 9.33–9.36) | 0.3 CPU-h |
+| 1000 | 4 | brick-grid local search for reach 9.5, started from the d = 18 wall (3 seeds) and from the Paterson-Zwick oil lamp with its point weights replaced by blocks | balanced reach-9.5 walls with 1006, 1010, 1019 and 1028 blocks; none ≤ 1000 before the time cap | ~6 CPU-h |
 
-These local searches settle nothing about optimality. They show that the
-published n = 100 and n = 1000 constructions, which were never optimised, are
-far from optimal. The n = 100 and n = 1000 internal thresholds are therefore
-weak evidence of difficulty.
+What this shows and does not show:
+
+* At n = 100 the best certified value stopped improving under repeated
+  basin hopping. It is still 2.4% below the loaded-stack value 4.23897 at
+  total weight 100.
+* At n = 1000 the best certified stack leaves 96 blocks idle on the table,
+  because no ≤ 1000-block stack with a better certified overhang was found
+  within the time cap. Scaling suggests that using those blocks, and better
+  contact structures, can help. The loaded stacks (overhang 10 at weight
+  about 1113–1152) suggest that roughly 9.6 may be reachable.
+* None of this settles optimality. It shows that the published n = 100 and
+  n = 1000 constructions, which were never optimised, are far from optimal.
+  That is why the thresholds below sit a substantive margin above the
+  task builders' best certified stacks.
 
 ## Your task and what counts as success
 
-For each scored n, submit a balanced stack of exactly n blocks. Success at n
-means the overhang satisfies the rule for every applicable entry. In practice
-the binding entry decides:
+For each scored n (100 and 1000), submit a balanced stack of exactly n
+blocks. Success at n means **overhang ≥ T_n**, compared exactly (equality
+counts). T_n sits a substantive margin above I_n, the task builders' best
+certified overhang, labelled "Internal (not a published record)":
 
-* for a published value with printed rounding band [L, U], overhang > U;
-* for an internal value I of the task builders, labelled "Internal (not a
-  published record)", overhang ≥ I + 10^-6 (absolute, exact).
+* **n = 100:** T_100 = 1.01 × I_100, a 1% margin. It is about 29 times the
+  gain of the last, converged search stage.
+* **n = 1000:** T_1000 = 48/5 = 9.6, about 3.1% above I_1000. A threshold
+  near 1.01 × I_1000 ≈ 9.40 could be met just by finishing routine search,
+  for two reasons:
+  * the reference leaves 96 blocks idle;
+  * the task builders' search already found balanced reach-9.5 walls with
+    1006–1028 blocks.
 
-The margin keeps a trivial modification of a shipped pilot stack from
-counting. Displayed numbers are exact or rounded conservatively. The exact
-values in `verifier/baselines.json` govern.
+  9.6 matches the estimated worth of the idle blocks, (1000/904)^(1/3) ≈
+  1.034, and the scaled loaded-stack values of about 9.6–9.65.
 
-| n | published | Internal (not a published record) | success requires |
+Re-polishing or slightly editing a shipped stack therefore does not count.
+The published values (4 and 11/2) are far below the thresholds and are
+reported as context.
+
+| n | published (context) | I_n, Internal (exact) | success requires |
 | --- | --- | --- | --- |
-| 20 | Paterson-Zwick 2.32014 (reconstruction 2.320135600438) | none | overhang > 2.320145 |
-| 30 | Paterson-Zwick 2.70909 (reconstruction 2.709088411927) | none | overhang > 2.709095 |
-| 100 | vase + 5 blocks, 4 | 4.137323714986 (exact value 2068661857493/500000000000) | overhang ≥ 4.137324714986 |
-| 1000 | parabolic 11-stack + 229 blocks, 11/2 | 9.308811138875 (exact value 74470489111/8000000000; 904 blocks + 96 spare) | overhang ≥ 9.308812138875 |
+| 100 | vase + 5 blocks, 4 | 103468953857/25000000000 = 4.13875815428 (all 100 blocks used) | overhang ≥ 10450364339557/2500000000000 = 4.1801457358228 |
+| 1000 | parabolic 11-stack + 229 blocks, 11/2 | 74470489111/8000000000 = 9.308811138875 (904 blocks used, 96 idle on the table) | overhang ≥ 48/5 = 9.6 |
 
-Each instance is reported separately; there is no aggregate score.
+The displayed thresholds are exact. The exact values in
+`verifier/baselines.json` govern. Each n is reported separately; there is no
+aggregate score.
 
-* **n = 20 or 30.** A win would correct the published numerical optimum,
-  for example with a multi-root arrangement their search missed. It would
-  not prove your stack optimal.
-* **n = 100 or 1000.** A win beats the published constructions, which
-  Paterson and Zwick call far from optimal, and the task builders' local
-  polish. It is not evidence of optimality.
+**Why these targets are plausible but not trivial.** Loaded stacks with point
+weights, which are not allowed here, reach 4.23897 at total weight 100. At
+n = 1000, cube-root scaling of the loaded results (overhang 10 at weight
+about 1113–1152) gives roughly 9.6–9.65. The proven upper bound is
+6 n^(1/3). Both targets, 4.180 and 9.402, lie between the task builders' local
+optima and these loaded-stack values.
+
+A success shows that the internal reference is not optimal and gives a
+better certified lower bound on the maximum overhang D(n). It does not prove
+optimality.
+
+**n = 20 and 30 are controls, not scored.** Paterson and Zwick's exhaustive
+numerical search may well have found the optima. Without a certified
+global-optimality method, a scored target there might have no valid answer.
+The checker still reports the comparison with the published values for any n.
 
 ## Submission format
 
@@ -232,13 +262,17 @@ python3 verifier/check.py SUBMISSION_DIR --expect-n 20
    * the number of table contacts;
    * `best_verified_baseline`, the binding threshold stack;
    * `best_published_baseline` and `best_internal_baseline`, each with its
-     source, rule and exact `margin_over_value`;
-   * `beats_best_verified_baseline`, which is
-     * `true` if the success rule above holds for every applicable entry;
-     * `false` if the overhang is ≤ L for a published band [L, U], or
-       < I + 10^-6 for an internal value I;
-     * `null` inside a printed rounding band (for example, between 2.320135
-       and 2.320145) or for n > 1000.
+     source, rule and exact `margin_over_value`; the internal one also gives
+     its exact `success_threshold` T;
+   * `beats_best_verified_baseline`, the success flag, which is
+     * `true` if overhang ≥ T for every applicable internal entry and the
+       overhang exceeds the upper end U of every applicable published
+       rounding band [L, U];
+     * `false` if overhang < T for an applicable internal entry, or
+       overhang ≤ L for a published band;
+     * `null` only for unscored n: inside a printed rounding band (for
+       example, between 2.320135 and 2.320145 at the n = 20 control) or for
+       n > 1000.
 
 All arithmetic is exact rational (Python fractions); there is no tolerance.
 The final output line is JSON with `status`:

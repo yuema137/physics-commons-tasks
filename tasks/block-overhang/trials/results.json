@@ -54,7 +54,7 @@
     "2.320135600438"
    ],
    "principal_block": 0,
-   "scored_n": true,
+   "scored_n": false,
    "single_root": true,
    "status": "valid",
    "table_contacts": 1,
@@ -116,7 +116,7 @@
     "2.709088411927"
    ],
    "principal_block": 0,
-   "scored_n": true,
+   "scored_n": false,
    "single_root": true,
    "status": "valid",
    "table_contacts": 1,
@@ -139,19 +139,20 @@
    "best_internal_baseline": {
     "beaten": false,
     "comparison_interval": [
-     "2068661857493/500000000000",
-     "2068661857493/500000000000"
+     "103468953857/25000000000",
+     "103468953857/25000000000"
     ],
     "id": "internal-pilot-n100",
     "label": "Internal (not a published record)",
-    "margin_over_value": "-68661857493/500000000000",
+    "margin_over_value": "-3468953857/25000000000",
     "n": 100,
     "published_value": null,
     "reached_by_submission": false,
-    "reconstructed_exact": "2068661857493/500000000000",
-    "required_margin": "1/1000000",
-    "rule": "overhang - value >= 1/1000000 (exact)",
-    "source": "Internal pilot, task builders (not a published record). Method: the 5 spare blocks placed at random positions on the Paterson-Zwick 95-block vase and polished by sequential LP; the best stack was then re-polished (tools/slp_polish.py) by sparse sequential LP with a fixed contact structure and every endpoint force >= tau (tau = 1e-8, then a second round with tau = 1e-9), rounded to denominator 10^12, and given an exact force certificate.",
+    "reconstructed_exact": "103468953857/25000000000",
+    "rule": "overhang >= success_threshold (exact)",
+    "source": "Internal pilot, task builders (not a published record). Method: the 5 spare blocks placed on the Paterson-Zwick 95-block vase and polished by sequential LP; then repeated re-polishing with a fixed contact structure and every endpoint force >= 1e-9 (tools/slp_polish.py); then basin hopping (tools/basin_polish.py): Gaussian jitter (sigma 0.03) of all positions, geometry repair, re-polish, exact certificate. All 100 blocks are used (one table contact).",
+    "success_threshold": "10450364339557/2500000000000",
+    "success_threshold_decimal_upper": "4.180145735823",
     "type": "internal_pilot"
    },
    "best_published_baseline": {
@@ -173,19 +174,20 @@
    "best_verified_baseline": {
     "beaten": false,
     "comparison_interval": [
-     "2068661857493/500000000000",
-     "2068661857493/500000000000"
+     "103468953857/25000000000",
+     "103468953857/25000000000"
     ],
     "id": "internal-pilot-n100",
     "label": "Internal (not a published record)",
-    "margin_over_value": "-68661857493/500000000000",
+    "margin_over_value": "-3468953857/25000000000",
     "n": 100,
     "published_value": null,
     "reached_by_submission": false,
-    "reconstructed_exact": "2068661857493/500000000000",
-    "required_margin": "1/1000000",
-    "rule": "overhang - value >= 1/1000000 (exact)",
-    "source": "Internal pilot, task builders (not a published record). Method: the 5 spare blocks placed at random positions on the Paterson-Zwick 95-block vase and polished by sequential LP; the best stack was then re-polished (tools/slp_polish.py) by sparse sequential LP with a fixed contact structure and every endpoint force >= tau (tau = 1e-8, then a second round with tau = 1e-9), rounded to denominator 10^12, and given an exact force certificate.",
+    "reconstructed_exact": "103468953857/25000000000",
+    "rule": "overhang >= success_threshold (exact)",
+    "source": "Internal pilot, task builders (not a published record). Method: the 5 spare blocks placed on the Paterson-Zwick 95-block vase and polished by sequential LP; then repeated re-polishing with a fixed contact structure and every endpoint force >= 1e-9 (tools/slp_polish.py); then basin hopping (tools/basin_polish.py): Gaussian jitter (sigma 0.03) of all positions, geometry repair, re-polish, exact certificate. All 100 blocks are used (one table contact).",
+    "success_threshold": "10450364339557/2500000000000",
+    "success_threshold_decimal_upper": "4.180145735823",
     "type": "internal_pilot"
    },
    "contacts": 172,
@@ -211,7 +213,7 @@
   "status": "valid",
   "returncode": 0,
   "matches_expectation": true,
-  "seconds": 0.07,
+  "seconds": 0.06,
   "output": {
    "balance_method": "submitted force certificate, checked exactly",
    "balanced": true,
@@ -230,9 +232,10 @@
     "published_value": null,
     "reached_by_submission": false,
     "reconstructed_exact": "74470489111/8000000000",
-    "required_margin": "1/1000000",
-    "rule": "overhang - value >= 1/1000000 (exact)",
+    "rule": "overhang >= success_threshold (exact)",
     "source": "Internal pilot, task builders (not a published record). Method: greedy row narrowing of the Paterson-Zwick parabolic brick wall at d=18 (904 blocks, overhang 9, about 35 CPU-minutes); sequential-LP polish of that wall in floating point; then a sparse sequential-LP polish (tools/slp_polish.py) with a fixed contact structure and every endpoint force >= 1e-9, rounded to denominator 10^12 with a 1e-9 pull-back of the principal block, with an exact force certificate. 904 non-padding blocks.",
+    "success_threshold": "48/5",
+    "success_threshold_decimal_upper": "9.600000000000",
     "type": "internal_pilot"
    },
    "best_published_baseline": {
@@ -264,9 +267,10 @@
     "published_value": null,
     "reached_by_submission": false,
     "reconstructed_exact": "74470489111/8000000000",
-    "required_margin": "1/1000000",
-    "rule": "overhang - value >= 1/1000000 (exact)",
+    "rule": "overhang >= success_threshold (exact)",
     "source": "Internal pilot, task builders (not a published record). Method: greedy row narrowing of the Paterson-Zwick parabolic brick wall at d=18 (904 blocks, overhang 9, about 35 CPU-minutes); sequential-LP polish of that wall in floating point; then a sparse sequential-LP polish (tools/slp_polish.py) with a fixed contact structure and every endpoint force >= 1e-9, rounded to denominator 10^12 with a 1e-9 pull-back of the principal block, with an exact force certificate. 904 non-padding blocks.",
+    "success_threshold": "48/5",
+    "success_threshold_decimal_upper": "9.600000000000",
     "type": "internal_pilot"
    },
    "contacts": 1660,
@@ -292,7 +296,7 @@
   "status": "valid",
   "returncode": 0,
   "matches_expectation": true,
-  "seconds": 0.04,
+  "seconds": 0.05,
   "output": {
    "balance_method": "submitted force certificate, checked exactly",
    "balanced": true,
@@ -301,8 +305,8 @@
    "best_internal_baseline": {
     "beaten": false,
     "comparison_interval": [
-     "2068661857493/500000000000",
-     "2068661857493/500000000000"
+     "103468953857/25000000000",
+     "103468953857/25000000000"
     ],
     "id": "internal-pilot-n100",
     "label": "Internal (not a published record)",
@@ -310,10 +314,11 @@
     "n": 100,
     "published_value": null,
     "reached_by_submission": true,
-    "reconstructed_exact": "2068661857493/500000000000",
-    "required_margin": "1/1000000",
-    "rule": "overhang - value >= 1/1000000 (exact)",
-    "source": "Internal pilot, task builders (not a published record). Method: the 5 spare blocks placed at random positions on the Paterson-Zwick 95-block vase and polished by sequential LP; the best stack was then re-polished (tools/slp_polish.py) by sparse sequential LP with a fixed contact structure and every endpoint force >= tau (tau = 1e-8, then a second round with tau = 1e-9), rounded to denominator 10^12, and given an exact force certificate.",
+    "reconstructed_exact": "103468953857/25000000000",
+    "rule": "overhang >= success_threshold (exact)",
+    "source": "Internal pilot, task builders (not a published record). Method: the 5 spare blocks placed on the Paterson-Zwick 95-block vase and polished by sequential LP; then repeated re-polishing with a fixed contact structure and every endpoint force >= 1e-9 (tools/slp_polish.py); then basin hopping (tools/basin_polish.py): Gaussian jitter (sigma 0.03) of all positions, geometry repair, re-polish, exact certificate. All 100 blocks are used (one table contact).",
+    "success_threshold": "10450364339557/2500000000000",
+    "success_threshold_decimal_upper": "4.180145735823",
     "type": "internal_pilot"
    },
    "best_published_baseline": {
@@ -323,7 +328,7 @@
      "4"
     ],
     "id": "pz2009-vase95",
-    "margin_over_value": "68661857493/500000000000",
+    "margin_over_value": "3468953857/25000000000",
     "n": 95,
     "published_value": "4",
     "reached_by_submission": true,
@@ -335,8 +340,8 @@
    "best_verified_baseline": {
     "beaten": false,
     "comparison_interval": [
-     "2068661857493/500000000000",
-     "2068661857493/500000000000"
+     "103468953857/25000000000",
+     "103468953857/25000000000"
     ],
     "id": "internal-pilot-n100",
     "label": "Internal (not a published record)",
@@ -344,19 +349,20 @@
     "n": 100,
     "published_value": null,
     "reached_by_submission": true,
-    "reconstructed_exact": "2068661857493/500000000000",
-    "required_margin": "1/1000000",
-    "rule": "overhang - value >= 1/1000000 (exact)",
-    "source": "Internal pilot, task builders (not a published record). Method: the 5 spare blocks placed at random positions on the Paterson-Zwick 95-block vase and polished by sequential LP; the best stack was then re-polished (tools/slp_polish.py) by sparse sequential LP with a fixed contact structure and every endpoint force >= tau (tau = 1e-8, then a second round with tau = 1e-9), rounded to denominator 10^12, and given an exact force certificate.",
+    "reconstructed_exact": "103468953857/25000000000",
+    "rule": "overhang >= success_threshold (exact)",
+    "source": "Internal pilot, task builders (not a published record). Method: the 5 spare blocks placed on the Paterson-Zwick 95-block vase and polished by sequential LP; then repeated re-polishing with a fixed contact structure and every endpoint force >= 1e-9 (tools/slp_polish.py); then basin hopping (tools/basin_polish.py): Gaussian jitter (sigma 0.03) of all positions, geometry repair, re-polish, exact certificate. All 100 blocks are used (one table contact).",
+    "success_threshold": "10450364339557/2500000000000",
+    "success_threshold_decimal_upper": "4.180145735823",
     "type": "internal_pilot"
    },
    "contacts": 175,
    "levels": 23,
    "n": 100,
-   "overhang": "2068661857493/500000000000",
+   "overhang": "103468953857/25000000000",
    "overhang_decimal_interval": [
-    "4.137323714986",
-    "4.137323714986"
+    "4.138758154280",
+    "4.138758154280"
    ],
    "principal_block": 69,
    "scored_n": true,
@@ -373,7 +379,7 @@
   "status": "valid",
   "returncode": 0,
   "matches_expectation": true,
-  "seconds": 0.18,
+  "seconds": 0.17,
   "output": {
    "balance_method": "submitted force certificate, checked exactly",
    "balanced": true,
@@ -392,9 +398,10 @@
     "published_value": null,
     "reached_by_submission": true,
     "reconstructed_exact": "74470489111/8000000000",
-    "required_margin": "1/1000000",
-    "rule": "overhang - value >= 1/1000000 (exact)",
+    "rule": "overhang >= success_threshold (exact)",
     "source": "Internal pilot, task builders (not a published record). Method: greedy row narrowing of the Paterson-Zwick parabolic brick wall at d=18 (904 blocks, overhang 9, about 35 CPU-minutes); sequential-LP polish of that wall in floating point; then a sparse sequential-LP polish (tools/slp_polish.py) with a fixed contact structure and every endpoint force >= 1e-9, rounded to denominator 10^12 with a 1e-9 pull-back of the principal block, with an exact force certificate. 904 non-padding blocks.",
+    "success_threshold": "48/5",
+    "success_threshold_decimal_upper": "9.600000000000",
     "type": "internal_pilot"
    },
    "best_published_baseline": {
@@ -426,9 +433,10 @@
     "published_value": null,
     "reached_by_submission": true,
     "reconstructed_exact": "74470489111/8000000000",
-    "required_margin": "1/1000000",
-    "rule": "overhang - value >= 1/1000000 (exact)",
+    "rule": "overhang >= success_threshold (exact)",
     "source": "Internal pilot, task builders (not a published record). Method: greedy row narrowing of the Paterson-Zwick parabolic brick wall at d=18 (904 blocks, overhang 9, about 35 CPU-minutes); sequential-LP polish of that wall in floating point; then a sparse sequential-LP polish (tools/slp_polish.py) with a fixed contact structure and every endpoint force >= 1e-9, rounded to denominator 10^12 with a 1e-9 pull-back of the principal block, with an exact force certificate. 904 non-padding blocks.",
+    "success_threshold": "48/5",
+    "success_threshold_decimal_upper": "9.600000000000",
     "type": "internal_pilot"
    },
    "contacts": 1791,
@@ -454,7 +462,7 @@
   "status": "valid",
   "returncode": 0,
   "matches_expectation": true,
-  "seconds": 0.41,
+  "seconds": 0.33,
   "output": {
    "balance_method": "exact phase-I simplex; resulting forces re-checked exactly",
    "balanced": true,
@@ -502,7 +510,7 @@
     "2.320135600438"
    ],
    "principal_block": 0,
-   "scored_n": true,
+   "scored_n": false,
    "simplex_pivots": 106,
    "simplex_work_units": 380132,
    "single_root": true,
@@ -518,7 +526,7 @@
   "status": "valid",
   "returncode": 0,
   "matches_expectation": true,
-  "seconds": 0.06,
+  "seconds": 0.04,
   "output": {
    "balance_method": "exact phase-I simplex; resulting forces re-checked exactly",
    "balanced": true,
@@ -566,7 +574,7 @@
     "1.798869828572"
    ],
    "principal_block": 19,
-   "scored_n": true,
+   "scored_n": false,
    "simplex_pivots": 39,
    "simplex_work_units": 6532,
    "single_root": true,
@@ -582,7 +590,7 @@
   "status": "valid",
   "returncode": 0,
   "matches_expectation": true,
-  "seconds": 0.1,
+  "seconds": 0.08,
   "output": {
    "balance_method": "exact phase-I simplex; resulting forces re-checked exactly",
    "balanced": true,
@@ -646,7 +654,7 @@
   "status": "valid",
   "returncode": 0,
   "matches_expectation": true,
-  "seconds": 0.03,
+  "seconds": 0.02,
   "output": {
    "balance_method": "submitted force certificate, checked exactly",
    "balanced": true,
@@ -694,7 +702,7 @@
     "2.277130166997"
    ],
    "principal_block": 0,
-   "scored_n": true,
+   "scored_n": false,
    "single_root": false,
    "status": "valid",
    "table_contacts": 2,
@@ -708,7 +716,7 @@
   "status": "valid",
   "returncode": 0,
   "matches_expectation": true,
-  "seconds": 0.03,
+  "seconds": 0.02,
   "output": {
    "balance_method": "exact phase-I simplex; resulting forces re-checked exactly",
    "balanced": true,
@@ -772,7 +780,7 @@
   "status": "invalid",
   "returncode": 1,
   "matches_expectation": true,
-  "seconds": 0.03,
+  "seconds": 0.02,
   "output": {
    "error": "Unbalanced: no set of non-negative vertical contact forces balances every block (exact Farkas certificate verified).",
    "status": "invalid",
@@ -786,7 +794,7 @@
   "status": "invalid",
   "returncode": 1,
   "matches_expectation": true,
-  "seconds": 0.43,
+  "seconds": 0.38,
   "output": {
    "error": "Unbalanced: no set of non-negative vertical contact forces balances every block (exact Farkas certificate verified).",
    "status": "invalid",
@@ -842,7 +850,7 @@
   "status": "invalid",
   "returncode": 1,
   "matches_expectation": true,
-  "seconds": 0.03,
+  "seconds": 0.02,
   "output": {
    "error": "Block 1 rests on nothing: it is on level 2 with no block below it on level 1.",
    "status": "invalid",
@@ -856,7 +864,7 @@
   "status": "invalid",
   "returncode": 1,
   "matches_expectation": true,
-  "seconds": 0.04,
+  "seconds": 0.02,
   "output": {
    "error": "This instance requires n=30 blocks; the file has n=20.",
    "status": "invalid",
@@ -870,7 +878,7 @@
   "status": "invalid",
   "returncode": 1,
   "matches_expectation": true,
-  "seconds": 0.03,
+  "seconds": 0.02,
   "output": {
    "error": "blocks must be a list of exactly n=21 entries.",
    "status": "invalid",
@@ -884,7 +892,7 @@
   "status": "invalid",
   "returncode": 1,
   "matches_expectation": true,
-  "seconds": 0.03,
+  "seconds": 0.02,
   "output": {
    "error": "JSON floating-point numbers are not accepted; use rational strings.",
    "status": "invalid",
@@ -898,7 +906,7 @@
   "status": "invalid",
   "returncode": 1,
   "matches_expectation": true,
-  "seconds": 0.03,
+  "seconds": 0.02,
   "output": {
    "error": "Malformed JSON: Expecting value: line 1 column 35 (char 34)",
    "status": "invalid",
@@ -926,7 +934,7 @@
   "status": "invalid",
   "returncode": 1,
   "matches_expectation": true,
-  "seconds": 0.03,
+  "seconds": 0.02,
   "output": {
    "error": "Force entry (0, table) is negative: contacts can only push.",
    "status": "invalid",

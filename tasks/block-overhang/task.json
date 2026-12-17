@@ -7,10 +7,8 @@
   "model": "Paterson & Zwick, Amer. Math. Monthly 116 (2009) 19-44, Sec. 2: 2D, frictionless, unit blocks of weight 1, vertical non-negative contact forces, table x <= 0, multi-root allowed, no point weights",
   "submission": "stack.json",
   "checker": "python3 verifier/check.py SUBMISSION_DIRECTORY --expect-n N",
-  "objective": "Maximize the overhang 1 + max x_i of a balanced stack of exactly n blocks. Success at n: overhang > U (U = upper end of the printed rounding band of a published value) and overhang >= I + 10^-6 (I = exact internal pilot value, by the task builders), for every applicable entry; exact values in verifier/baselines.json govern.",
+  "objective": "Constructive lower bounds on the maximum overhang at large n: maximize the overhang 1 + max x_i of a balanced stack of exactly n blocks, n = 100 and 1000. Success at n: overhang >= T_n (exact), T_100 = 1.01 x I_100 and T_1000 = 48/5, where I_n is the task builders' certified internal value (Internal, not a published record); exact values in verifier/baselines.json govern.",
   "scored_n": [
-    20,
-    30,
     100,
     1000
   ],
@@ -23,26 +21,20 @@
     "beats_best_verified_baseline (true / false / null)"
   ],
   "baselines": {
-    "20": {
-      "id": "pz2009-n20",
-      "published": "2.32014",
-      "reconstructed_exact": "1160067800219/500000000000"
-    },
-    "30": {
-      "id": "pz2009-n30",
-      "published": "2.70909",
-      "reconstructed_exact": "2709088411927/1000000000000"
-    },
     "100": {
-      "binding": "internal-pilot-n100",
-      "internal_exact": "2068661857493/500000000000",
-      "published": "pz2009-vase95 (+5 spare blocks): 4"
+      "internal_exact": "103468953857/25000000000",
+      "success_threshold": "10450364339557/2500000000000",
+      "published_context": "pz2009-vase95 (+5 spare blocks): 4"
     },
     "1000": {
-      "binding": "internal-pilot-d18 (n=904, padded)",
       "internal_exact": "74470489111/8000000000",
-      "published": "pz2009-parabolic-d11 (+229 spare blocks): 11/2",
-      "note": "within about 1e-9 of the floating-point optimum of its contact structure"
+      "internal_note": "904-block stack + 96 idle blocks on the table",
+      "success_threshold": "48/5",
+      "published_context": "pz2009-parabolic-d11 (+229 spare blocks): 11/2"
+    },
+    "controls": {
+      "20": "pz2009-n20, printed 2.32014",
+      "30": "pz2009-n30, printed 2.70909"
     }
   },
   "arithmetic": "Exact rational geometry, contact detection and balance (certificate check, or exact phase-I simplex with re-verified primal certificate / Farkas vector).",
@@ -67,10 +59,8 @@
     }
   ],
   "success_threshold": {
-    "20": "overhang > 2.320145 (published band upper end)",
-    "30": "overhang > 2.709095 (published band upper end)",
-    "100": "overhang >= 2068661857493/500000000000 + 10^-6 = 4.137324714986 (Internal, not a published record; published 4)",
-    "1000": "overhang >= 74470489111/8000000000 + 10^-6 = 9.308812138875 (Internal, not a published record; published 11/2)",
+    "100": "overhang >= 10450364339557/2500000000000 = 4.1801457358228",
+    "1000": "overhang >= 48/5 = 9.6 (about 3.1% above the internal value; see docs/pilot-searches.md)",
     "note": "exact values in verifier/baselines.json govern"
   },
   "reporting": "Each scored n is reported separately; no aggregate score.",
@@ -92,7 +82,10 @@
     "Paterson, Peres, Thorup, Winkler & Zwick, Maximum overhang, Amer. Math. Monthly 116(9) (2009) 763-787, doi:10.4169/000298909X474855, arXiv:0707.0093",
     "Zha, Zhuang & Chang, arXiv:2611.37113 (2026), not refereed; context only"
   ],
-  "internal_margin": "Beating an internal_pilot threshold requires overhang - value >= 1/1000000 (exact). Published thresholds use the printed rounding band.",
   "form": "newly posed problem built on an open question",
-  "literature_search_date": "2026-12-15/16"
+  "literature_search_date": "2026-12-15/16",
+  "controls": [
+    20,
+    30
+  ]
 }

@@ -123,29 +123,19 @@ reconstructed as an exact rational stack and verified (see `verification.md`):
 * P-Z parabolic d-stacks for d = 2..11 (n <= 771).
 
 Internal pilot entries (type `internal_pilot`, labelled "Internal (not a
-published record)", policy of 2026-12-16):
+published record)"):
 
-* n = 100: 2068661857493/500000000000 = 4.137323714986, from random
-  spare-block placement on the vase, followed by sequential-LP polishing with
-  a force margin.
-* d18 wall, entered with n = 904: 74470489111/8000000000 = 9.308811138875,
-  from greedy row narrowing of the P-Z parabolic wall at d = 18, followed by
-  sequential-LP polishing with every contact force >= 10^-9.
+* n = 100: I_100 = 103468953857/25000000000 = 4.13875815428, with success
+  threshold 1.01 × I_100 = 4.1801457358228.
+* d18 wall, entered with n = 904: I_1000 = 74470489111/8000000000 =
+  9.308811138875, with success threshold 48/5 = 9.6.
 
-Details are in `pilot-searches.md`.
+Details and the convergence history are in `pilot-searches.md`.
 
-The binding threshold at each scored n is the stronger of published and
-internal:
-
-| n | binding threshold |
-| --- | --- |
-| 20 | pz2009-n20 (> 2.320145) |
-| 30 | pz2009-n30 (> 2.709095) |
-| 100 | internal-pilot-n100 (overhang ≥ I + 10^-6 = 4.137324714986) |
-| 1000 | internal-pilot-d18 (overhang ≥ I + 10^-6 = 9.308812138875) |
-
-The published vase (4) and parabolic-11 (11/2) are reported alongside. Pilot
-details are in `pilot-searches.md`.
+Scored n are 100 and 1000. n = 20 and 30 are controls: the checker still
+compares them with the published values (win only above 2.320145 and
+2.709095), but they are not scored, because the published numerical optima
+may already be optimal.
 
 Context from existing work for n = 100 and 1000:
 
@@ -156,8 +146,6 @@ Context from existing work for n = 100 and 1000:
   (P-Z: 1128.84 asymmetric, 1151.76 symmetric; PPTWZ oil lamp: 1112.84).
 * The upper bound is 6 n^(1/3), about 60 at n = 1000.
 
-These baselines are therefore far from what is believed achievable.
-
-At n = 20 and 30 a win must strictly exceed the upper end of the printed
-rounding interval: 2.320145 and 2.709095. Reproducing the printed value gives
-`null`.
+The published n = 100 and 1000 baselines are therefore far from what is believed
+achievable. That is why the thresholds come from the internal pilots plus a
+substantive margin.

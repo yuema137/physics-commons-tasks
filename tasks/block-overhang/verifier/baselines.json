@@ -333,12 +333,13 @@
    "n": 100,
    "published_value": null,
    "comparison_interval": [
-    "2068661857493/500000000000",
-    "2068661857493/500000000000"
+    "103468953857/25000000000",
+    "103468953857/25000000000"
    ],
-   "reconstructed_exact": "2068661857493/500000000000",
+   "reconstructed_exact": "103468953857/25000000000",
    "reconstruction": "reconstruction/internal-pilot-n100/stack.json",
-   "source": "Internal pilot, task builders (not a published record). Method: the 5 spare blocks placed at random positions on the Paterson-Zwick 95-block vase and polished by sequential LP; the best stack was then re-polished (tools/slp_polish.py) by sparse sequential LP with a fixed contact structure and every endpoint force >= tau (tau = 1e-8, then a second round with tau = 1e-9), rounded to denominator 10^12, and given an exact force certificate."
+   "success_threshold": "10450364339557/2500000000000",
+   "source": "Internal pilot, task builders (not a published record). Method: the 5 spare blocks placed on the Paterson-Zwick 95-block vase and polished by sequential LP; then repeated re-polishing with a fixed contact structure and every endpoint force >= 1e-9 (tools/slp_polish.py); then basin hopping (tools/basin_polish.py): Gaussian jitter (sigma 0.03) of all positions, geometry repair, re-polish, exact certificate. All 100 blocks are used (one table contact)."
   },
   {
    "id": "pz2009-parabolic-d6",
@@ -429,6 +430,7 @@
    ],
    "reconstructed_exact": "74470489111/8000000000",
    "reconstruction": "reconstruction/internal-pilot-d18/stack.json",
+   "success_threshold": "48/5",
    "source": "Internal pilot, task builders (not a published record). Method: greedy row narrowing of the Paterson-Zwick parabolic brick wall at d=18 (904 blocks, overhang 9, about 35 CPU-minutes); sequential-LP polish of that wall in floating point; then a sparse sequential-LP polish (tools/slp_polish.py) with a fixed contact structure and every endpoint force >= 1e-9, rounded to denominator 10^12 with a 1e-9 pull-back of the principal block, with an exact force certificate. 904 non-padding blocks."
   }
  ]
