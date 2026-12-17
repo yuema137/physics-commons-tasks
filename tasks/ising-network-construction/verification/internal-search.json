@@ -1,0 +1,248 @@
+{
+ "label": "Internal (not a published record)",
+ "date": "2026-12-16",
+ "method": "Simulated annealing over combinatorial periodic planar maps (edge flip, face stellation, degree-3 vertex removal, chord insertion, edge deletion), max degree <= q, min degree >= 3. Objective: critical root of the verifier's exact even-subgraph polynomial (float root for search). Stage 1: 24 jobs x 10 min, starts from triangular-lattice cells up to 5x5, the sqrt3 cell and the published references, cells up to 9/12/16/20 vertices. Stage 2: 13 jobs x 15 min seeded from the best public lattices (Gowda, Newton) and from stage 1, cells up to seed+12 vertices. Greedy single-move polish (all flips, stellations, chords) to a local optimum, uncapped for q=7..10 and q=12. Stage 3: convergence round, 12 jobs x 15 min for q=7..10 from the polished designs and the public lattices. Winners are embedded by a periodic Tutte embedding with dyadic coordinates and certified by verifier/check.py; theta was cross-checked by an independent Kac-Ward determinant computation.",
+ "compute": "about 12 CPU-hours on a 10-core laptop, time-capped by the proposer on 2026-12-16",
+ "minimum_margin_theta": {
+  "7": "1/100",
+  "8": "1/100",
+  "9": "1/50",
+  "10": "1/20",
+  "11": "1/10"
+ },
+ "budgets": {
+  "7": {
+   "threshold_theta_decimal_interval": [
+    "3.95076901889197701164",
+    "3.95076901889197701166"
+   ],
+   "vertex_orbits": 38,
+   "edge_orbits": 114,
+   "best_public": {
+    "id": "q7_7773",
+    "theta_decimal_interval": [
+     "3.91066808675716378165",
+     "3.91066808675716378166"
+    ]
+   },
+   "apollonian_theta_star_interval": [
+    "3.9321338939560664",
+    "3.9323560881315336"
+   ],
+   "vs_theta_star": "above",
+   "convergence": "converged at search resolution: last round (2 x 15 min from the threshold design) gained +8.5e-7; restart from the published 5-vertex lattice gained nothing",
+   "last_round": [
+    {
+     "seed": "final-q7",
+     "seed_theta": 3.950768165687819,
+     "best_theta": 3.950769018891977,
+     "n": 38,
+     "minutes": 15.0,
+     "evals": 6899
+    },
+    {
+     "seed": "final-q7",
+     "seed_theta": 3.950768165687819,
+     "best_theta": 3.9507686297430076,
+     "n": 37,
+     "minutes": 15.0,
+     "evals": 6829
+    },
+    {
+     "seed": "published:q7-spotted-triangular",
+     "seed_theta": 3.8448345364525323,
+     "best_theta": 3.8448345364525323,
+     "n": 5,
+     "minutes": 15.0,
+     "evals": 823171
+    }
+   ]
+  },
+  "8": {
+   "threshold_theta_decimal_interval": [
+    "4.22543026211544347089",
+    "4.22543026211544347090"
+   ],
+   "vertex_orbits": 50,
+   "edge_orbits": 150,
+   "best_public": {
+    "id": "gowda-q08",
+    "theta_decimal_interval": [
+     "4.22346127388640353230",
+     "4.22346127388640353231"
+    ]
+   },
+   "apollonian_theta_star_interval": [
+    "4.190528089675865",
+    "4.190941694123201"
+   ],
+   "vs_theta_star": "above",
+   "convergence": "essentially converged: last round gained +2.6e-5; restart from Gowda Lambda_8 reached 4.224921, below the threshold",
+   "last_round": [
+    {
+     "seed": "gowda-q08",
+     "seed_theta": 4.223461273886404,
+     "best_theta": 4.2249207403019025,
+     "n": 28,
+     "minutes": 15.0,
+     "evals": 29134
+    },
+    {
+     "seed": "final-q8",
+     "seed_theta": 4.2254039579199585,
+     "best_theta": 4.225404514583024,
+     "n": 45,
+     "minutes": 15.0,
+     "evals": 2958
+    },
+    {
+     "seed": "final-q8",
+     "seed_theta": 4.2254039579199585,
+     "best_theta": 4.225430262115443,
+     "n": 50,
+     "minutes": 15.0,
+     "evals": 2023
+    }
+   ]
+  },
+  "9": {
+   "threshold_theta_decimal_interval": [
+    "4.46496399181188140172",
+    "4.46496399181188140173"
+   ],
+   "vertex_orbits": 52,
+   "edge_orbits": 156,
+   "best_public": {
+    "id": "gowda-q09",
+    "theta_decimal_interval": [
+     "4.43375362548730762202",
+     "4.43375362548730762203"
+    ]
+   },
+   "apollonian_theta_star_interval": [
+    "4.422885615938264",
+    "4.423467431492138"
+   ],
+   "vs_theta_star": "above",
+   "convergence": "still gaining slowly: last round found 4.466158 (+0.0012) with a 59-vertex cell, but that design failed exact embedding in the time cap and is not used; restart from Gowda Lambda_9 reached 4.457053",
+   "last_round": [
+    {
+     "seed": "gowda-q09",
+     "seed_theta": 4.433753625487308,
+     "best_theta": 4.457053282242716,
+     "n": 29,
+     "minutes": 15.0,
+     "evals": 4598
+    },
+    {
+     "seed": "final-q9",
+     "seed_theta": 4.4649639918118815,
+     "best_theta": 4.4649639918118815,
+     "n": 52,
+     "minutes": 15.0,
+     "evals": 981
+    },
+    {
+     "seed": "final-q9",
+     "seed_theta": 4.4649639918118815,
+     "best_theta": 4.466158491875538,
+     "n": 59,
+     "minutes": 15.0,
+     "evals": 259
+    }
+   ]
+  },
+  "10": {
+   "threshold_theta_decimal_interval": [
+    "4.80772443878796617047",
+    "4.80772443878796617048"
+   ],
+   "vertex_orbits": 55,
+   "edge_orbits": 165,
+   "best_public": {
+    "id": "gowda-q10",
+    "theta_decimal_interval": [
+     "4.69426935751028662643",
+     "4.69426935751028662644"
+    ]
+   },
+   "apollonian_theta_star_interval": [
+    "4.6340572378728995",
+    "4.634789130659494"
+   ],
+   "vs_theta_star": "above",
+   "convergence": "not tested to convergence: last round made no gain but completed only 64-124 evaluations at 55 vertices; the preceding greedy polish gained +0.043 while the cell grew from 24 to 55 vertices, so the value was still climbing with cell size; restart from Gowda Lambda_10 reached 4.749196",
+   "last_round": [
+    {
+     "seed": "final-q10",
+     "seed_theta": 4.807724438787966,
+     "best_theta": 4.807724438787966,
+     "n": 55,
+     "minutes": 15.0,
+     "evals": 124
+    },
+    {
+     "seed": "gowda-q10",
+     "seed_theta": 4.694269357510286,
+     "best_theta": 4.7491955064059965,
+     "n": 41,
+     "minutes": 15.0,
+     "evals": 1319
+    },
+    {
+     "seed": "final-q10",
+     "seed_theta": 4.807724438787966,
+     "best_theta": 4.807724438787966,
+     "n": 55,
+     "minutes": 15.0,
+     "evals": 64
+    }
+   ]
+  },
+  "11": {
+   "threshold_theta_decimal_interval": [
+    "4.94619712939164526076",
+    "4.94619712939164526077"
+   ],
+   "vertex_orbits": 42,
+   "edge_orbits": 126,
+   "best_public": {
+    "id": "gowda-q11",
+    "theta_decimal_interval": [
+     "4.86586224449239524443",
+     "4.86586224449239524444"
+    ]
+   },
+   "apollonian_theta_star_interval": [
+    "4.827647617124964",
+    "4.828515011177874"
+   ],
+   "vs_theta_star": "above",
+   "convergence": "still climbing, no final convergence round: designs with theta about 5.0115 and 4.9900 (float) were found but failed exact embedding in the time cap; the threshold is the best certified design, 4.946197 (seeded from Gowda Lambda_11)",
+   "last_round": []
+  },
+  "12": {
+   "threshold_theta_decimal_interval": [
+    "5.27506119402804906133",
+    "5.27506119402804906134"
+   ],
+   "vertex_orbits": 51,
+   "edge_orbits": 153,
+   "best_public": {
+    "id": "C12_3_primitive",
+    "theta_decimal_interval": [
+     "5.20706743038241490939",
+     "5.20706743038241490940"
+    ]
+   },
+   "apollonian_theta_star_interval": [
+    "5.007049690542645",
+    "5.007049690542645"
+   ],
+   "vs_theta_star": "above",
+   "convergence": "q=12 is not a task budget; greedy polish capped at 20 min, no convergence round",
+   "last_round": []
+  }
+ },
+ "margin_reason": "time-capped search: converged at q=7,8; still climbing at q=9-11; uncertified q=11 designs near 5.01"
+}

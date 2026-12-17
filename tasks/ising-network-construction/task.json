@@ -1,12 +1,12 @@
 {
   "id": "ising-network-construction",
-  "title": "Improve published planar Ising constructions with seven to twelve neighbours per spin",
+  "title": "Improve planar Ising constructions with seven to eleven neighbours per spin",
   "status": "proposal-revision",
   "statement": "task.md",
   "statement_zh": "task.zh.md",
   "submission": "network.json",
   "checker": "python3 verifier/check.py SUBMISSION_DIRECTORY",
-  "objective": "Choose q in {7,8,9,10,11,12}; construct a uniform-coupling simple connected planar doubly periodic network of maximum degree at most q whose certified critical temperature strictly exceeds the frozen strongest reviewed pre-submission attainable benchmark at that q. One budget suffices.",
+  "objective": "Choose q in {7,8,9,10,11}; construct a uniform-coupling simple connected planar doubly periodic network of maximum degree at most q whose certified critical temperature exceeds both frozen references at that q (best public construction and the disclosed internal search threshold, 'Internal (not a published record)') by at least the per-budget margin (0.01, 0.01, 0.02, 0.05, 0.10 J/kB for q=7..11). One budget suffices.",
   "benchmark": "benchmarks/benchmark.json",
   "benchmark_owner": "evaluator",
   "research_completion_requires": "status target_met; graph/temperature verification alone is not completion",
@@ -14,7 +14,7 @@
   "public_issue": "https://github.com/OpenRSI-Foundation/physics-commons/issues/901",
   "python": ">=3.9",
   "dependencies": [],
-  "benchmark_id": "small-degree-published-construction-improvement-2026-12-v1",
+  "benchmark_id": "small-degree-construction-two-layer-2026-12-v2",
   "top_level_valid": "true only when research_target_met is true; graph legality is admissible",
   "contributor": {
     "name": "Yue Ma",

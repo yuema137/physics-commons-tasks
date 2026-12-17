@@ -1,28 +1,15 @@
-# Planar Ising construction: small-degree published benchmarks
+# Planar Ising construction: higher critical temperature at fixed neighbour budget
 
-Choose a neighbour budget from 7 through 12 and strictly improve its frozen
-published attainable reference. One budget suffices; global optimality is not
-required.
+Choose a neighbour budget q from 7 through 11 and construct a periodic planar ferromagnetic Ising network of maximum degree q whose exact critical temperature exceeds both frozen references for that budget by the stated margin.
 
-- [English statement and technical model](task.md)
-- [Chinese problem statement](task.zh.md)
-- [Chinese submission and verification guide](submission-and-verification.zh.md)
-- [Frozen evaluator benchmark](benchmarks/benchmark.json)
+- [Statement](task.md) ([Chinese](task.zh.md))
+- [Frozen two-layer benchmark](benchmarks/benchmark.json): for each q, the strongest public construction and an internal certified design, labelled "Internal (not a published record)"
+- [Reference networks](benchmarks/references/)
+- [Internal search record](verification/internal-search.json)
 
-Python >=3.9, standard library only:
+Run the checker on a submission directory:
 
-    python3 verifier/check.py examples/laves-star
-    python3 -m unittest discover -s tests -v
+    python3 verifier/check.py examples/square
+    python3 -m unittest discover -s tests
 
-The included Laves-Star network is a known reference, so the first command should
-return exit 1, status target_not_met, valid false, and admissible true.
-
-Only target_met/valid true completes the research target. A valid graph and an
-accurately computed temperature alone do not complete it.
-
-Original task text is CC BY 4.0 and original code Apache-2.0, as declared in the
-associated Physics Commons proposal. Cited articles retain their own rights.
-No third-party article PDF or unpublished author answer is included.
-
-Contributor: Yue Ma, Halicioglu Data Science Institute,
-University of California San Diego.
+Only `target_met` with `valid: true` completes the research target. A reference network, a supercell of one, or a design inside the margin returns `target_not_met`.

@@ -12,10 +12,17 @@ import sys
 from fractions import Fraction
 from pathlib import Path
 
-from ising_core import Budget, Exhausted, Invalid, verify as verify_temperature
+from ising_core import Budget, Exhausted, Invalid, compare_critical_roots, verify as verify_temperature
 
 ROOT = Path(__file__).resolve().parents[1]
 BENCHMARK = ROOT / "benchmarks" / "benchmark.json"
+
+
+SCHEMAS = ("ising-construction-benchmark-v2", "ising-construction-benchmark-v3")
+# v3 references carry a provenance layer: "published" (a public construction,
+# reported as the best known result) or "internal" (a disclosed internal search
+# result, not a published record). The target requires beating every reference.
+PROVENANCE = ("published", "internal")
 
 
 class BenchmarkUnavailable(Exhausted):
@@ -88,7 +95,7 @@ def evaluate(data, benchmark_path=BENCHMARK, budget=None):
     benchmark = trusted_json(benchmark_path)
     if trusted_sha256(benchmark_path) != benchmark_sha256:
         raise BenchmarkUnavailable("evaluator benchmark changed while reading")
-    if not isinstance(benchmark, dict) or benchmark.get("schema") != "ising-construction-benchmark-v2":
+    if not isinstance(benchmark, dict) or benchmark.get("schema") not in SCHEMAS:
         raise BenchmarkUnavailable("unsupported evaluator benchmark schema")
     budgets = benchmark.get("q_budgets")
     if not isinstance(budgets, list) or not budgets or any(type(x) is not int for x in budgets):
@@ -144,11 +151,18 @@ def evaluate(data, benchmark_path=BENCHMARK, budget=None):
             raise BenchmarkUnavailable("evaluator reference cannot be verified: " + str(exc)) from exc
         if trusted_sha256(path) != before:
             raise BenchmarkUnavailable("reference network changed during checking")
-        equal_polynomial = result["critical_polynomial"] == checked["critical_polynomial"]
-        comparison = ("equal" if equal_polynomial else
-                      compare_weights(result["critical_weight_interval"], checked["critical_weight_interval"]))
+        # Exact algebraic comparison of the two critical roots. Equal roots can
+        # come from different polynomials (for example any supercell of a
+        # reference), so equality is decided by a common factor with a root in
+        # both isolating intervals, not by identical coefficient lists.
+        comparison = compare_critical_roots(
+            result["critical_polynomial"], result["critical_weight_interval"],
+            checked["critical_polynomial"], checked["critical_weight_interval"], budget)
+        provenance = ref.get("provenance", "published")
+        if provenance not in PROVENANCE:
+            raise BenchmarkUnavailable("unknown reference provenance")
         result["reference_comparisons"].append({
-            "id": ref["id"], "source": ref["source"],
+            "id": ref["id"], "source": ref["source"], "provenance": provenance,
             "actual_max_degree": checked["actual_max_degree"],
             "critical_weight_interval": checked["critical_weight_interval"],
             "theta_interval": checked["theta_interval"],
@@ -168,15 +182,41 @@ def evaluate(data, benchmark_path=BENCHMARK, budget=None):
         return result
     result["benchmark_status"] = "frozen"
     comparisons = [x["comparison"] for x in result["reference_comparisons"]]
-    if all(c == "strictly_above" for c in comparisons):
+    for layer in PROVENANCE:
+        layer_comparisons = [x["comparison"] for x in result["reference_comparisons"]
+                             if x["provenance"] == layer]
+        if layer_comparisons:
+            result["exceeds_all_" + layer + "_references"] = all(
+                c == "strictly_above" for c in layer_comparisons)
+    # Optional evaluator-owned margin (v3): the certified candidate temperature
+    # must exceed the strongest reference's certified upper bound by at least
+    # this many units of kB*T/J, so that re-rounding a reference or one-step
+    # edits of it do not complete the task.
+    margin = entry.get("minimum_margin_theta", "0")
+    if type(margin) is not str:
+        raise BenchmarkUnavailable("malformed evaluator margin")
+    try:
+        margin = Fraction(margin)
+    except (ValueError, ZeroDivisionError) as exc:
+        raise BenchmarkUnavailable("malformed evaluator margin") from exc
+    if margin < 0:
+        raise BenchmarkUnavailable("negative evaluator margin")
+    strongest = max(Fraction(x["theta_interval"][1]) for x in result["reference_comparisons"])
+    required = strongest + margin
+    result["minimum_margin_theta"] = str(margin)
+    result["required_theta_lower_bound"] = str(required)
+    margin_met = Fraction(result["theta_interval"][0]) > required
+    margin_failed = Fraction(result["theta_interval"][1]) <= required
+    if all(c == "strictly_above" for c in comparisons) and margin_met:
         result["status"] = "target_met"
         result["research_target_met"] = True
         result["valid"] = True
-    elif any(c in ("equal", "strictly_below") for c in comparisons):
+    elif any(c in ("equal", "strictly_below") for c in comparisons) or margin_failed:
         result["status"] = "target_not_met"
         result["research_target_met"] = False
         result["valid"] = False
-        result["reason"] = "no strict improvement over all published reference constructions at this budget"
+        result["reason"] = ("no improvement over every evaluator reference construction by the required margin "
+                            "at this budget")
     else:
         result["reason"] = "critical-temperature intervals overlap; increase precision or improve the construction"
     result["work_used"] = budget.used

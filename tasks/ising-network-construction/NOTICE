@@ -2,4 +2,5 @@ Original task text and documentation: CC BY 4.0.
 Original verifier code and tests: Apache License 2.0.
 Contributor: Yue Ma, Halıcıoğlu Data Science Institute, University of California San Diego.
 The cited research articles retain their own copyrights and licenses.
-Lean and Mathlib retain their upstream licenses.
+Published-layer reference networks transcribe graph constructions from the cited Zenodo preprints of N. O. Gowda (10.5281/zenodo.25194727); they are re-encoded data, not copies of the authors' files.
+Internal-layer reference networks are original results of the contributor's disclosed search (Internal, not a published record).

@@ -245,31 +245,64 @@ def reduce_series(vertices,edges,budget):
     return list(active.values()),eliminated
 
 
+def elimination_order(n,virtual):
+    """Greedy small-frontier vertex order. Any order yields the same polynomial;
+    the order only controls the size of the dynamic-programming frontier."""
+    nbr=[set() for _ in range(n)]
+    for u,v,h,l in virtual:
+        if u!=v: nbr[u].add(v); nbr[v].add(u)
+    present=sorted(set(z for e in virtual for z in e[:2]))
+    placed=set(); open_=set(); order=[]
+    remaining=set(present)
+    while remaining:
+        best=None
+        pool=[v for v in remaining if nbr[v]&placed] or [min(remaining)]
+        for v in sorted(pool):
+            after=set(z for z in open_ if (nbr[z]-placed-{v}))
+            if nbr[v]-placed-{v}: after.add(v)
+            key=(len(after),-len(nbr[v]&placed),v)
+            if best is None or key<best[0]: best=(key,v,after)
+        _,v,after=best
+        placed.add(v); remaining.discard(v); order.append(v); open_=after
+    return {v:i for i,v in enumerate(order)}
+
+
 def critical_polynomial(vertices,edges,adj,tree,budget):
     virtual,eliminated=reduce_series(vertices,edges,budget)
-    # Frontier dynamic programming. A state records current vertex parities,
-    # winding parity, and selected original-bond count. Forget a vertex exactly
-    # when its final incident edge has been processed, requiring even parity.
-    # This is generic graph algebra, not a detector for any lattice family.
-    order=sorted(virtual,key=lambda e:(min(e[0],e[1]),max(e[0],e[1]),e[2],e[3]))
+    # Frontier dynamic programming. A state records current vertex parities and
+    # winding parity; its value is the generating polynomial in the number of
+    # selected original bonds. Forget a vertex exactly when its final incident
+    # edge has been processed, requiring even parity. The edge order is a
+    # performance choice only. This is generic graph algebra, not a detector for
+    # any lattice family.
+    pos=elimination_order(len(vertices),virtual)
+    order=sorted(virtual,key=lambda e:(max(pos[e[0]],pos[e[1]]),min(pos[e[0]],pos[e[1]]),e[2],e[3]))
     last={}
     for i,(u,v,h,l) in enumerate(order):last[u]=i;last[v]=i
     ending={}
     for v,i in last.items():ending[i]=ending.get(i,0)|(1<<v)
-    states={(0,0,0):1};peak=1;visits=0
+    states={(0,0):[1]};peak=1;visits=0
     for i,(u,v,h,l) in enumerate(order):
         toggle=(1<<u)^(1<<v);finished=ending[i] if i in ending else 0;following={}
-        for (parity,winding,length),count in states.items():
-            budget.tick();visits+=1
-            for pp,hh,ll in ((parity,winding,length),(parity^toggle,winding^h,length+l)):
+        for (parity,winding),poly in states.items():
+            budget.tick(1+len(poly)//64);visits+=1
+            for pp,hh,shift in ((parity,winding,0),(parity^toggle,winding^h,l)):
                 if pp&finished:continue
-                key=(pp,hh,ll);following[key]=following.get(key,0)+count
-                if len(following)>1000000:raise Exhausted("frontier state memory budget exhausted")
+                key=(pp,hh);target=following.get(key)
+                if target is None:
+                    following[key]=[0]*shift+poly
+                    if len(following)>1000000:raise Exhausted("frontier state memory budget exhausted")
+                else:
+                    need=len(poly)+shift
+                    if len(target)<need:target.extend([0]*(need-len(target)))
+                    for k,c in enumerate(poly):
+                        if c:target[k+shift]+=c
         states=following;peak=max(peak,len(states))
     coeff=[0]*(len(edges)+1)
-    for (parity,h,l),count in states.items():
+    for (parity,h),poly in states.items():
         if parity:raise Invalid("unfinished even-subgraph parity constraint")
-        coeff[l]+=count if h==0 else -count
+        for l,count in enumerate(poly):
+            coeff[l]+=count if h==0 else -count
     while coeff[-1]==0:coeff.pop()
     return coeff,{"algorithm":"degree-one/two elimination and frontier parity dynamic programming",
                   "virtual_edges":len(virtual),"eliminated_vertices":eliminated,
@@ -296,6 +329,106 @@ def root_interval(coeff,bits,budget):
         else: b=mid
     if not(0<a<=b<1): raise Exhausted("precision insufficient to separate root from endpoint")
     return a,b
+
+
+def refine_interval(coeff,a,b,bits,budget):
+    """Continue exact bisection of a sign-changing bracket [a,b] (P(a)>0>P(b))."""
+    if a==b: return a,b
+    for _ in range(bits):
+        mid=(a+b)/2; sign=poly_sign(coeff,mid,budget)
+        if sign==0: return mid,mid
+        if sign>0: a=mid
+        else: b=mid
+    return a,b
+
+
+def _trim(p):
+    while p and p[-1]==0: p.pop()
+    return p
+
+
+def _divmod_rational(a,b,budget):
+    a=[Q(x) for x in a]; quotient=[Q(0)]*max(len(a)-len(b)+1,1)
+    while len(a)>=len(b) and a:
+        budget.tick(len(b))
+        c=a[-1]/b[-1]; k=len(a)-len(b); quotient[k]=c
+        for i,x in enumerate(b): a[i+k]-=c*x
+        _trim(a)
+    return _trim(quotient),a
+
+
+def _primitive(p,keep_sign=False):
+    """Scale a rational polynomial to a primitive integer polynomial. Unless
+    keep_sign, the leading coefficient is made positive; with keep_sign only a
+    positive factor is used, as required inside a Sturm sequence."""
+    den=1
+    for c in p: den=den*Q(c).denominator//gcd(den,Q(c).denominator)
+    ints=[int(Q(c)*den) for c in p]; g=0
+    for c in ints: g=gcd(g,abs(c))
+    if g==0: return []
+    if ints[-1]<0 and not keep_sign: g=-g
+    return [c//g for c in ints]
+
+
+def poly_gcd(a,b,budget):
+    """Greatest common divisor over Q, returned as a primitive integer polynomial."""
+    a,b=_primitive(_trim(list(a))),_primitive(_trim(list(b)))
+    while b:
+        _,r=_divmod_rational(a,b,budget)
+        a,b=b,_primitive(r)
+        if max(abs(c).bit_length() for c in a)>2000000:
+            raise Exhausted("polynomial gcd arithmetic budget exhausted")
+    return a
+
+
+def _derivative(p): return [k*c for k,c in enumerate(p)][1:]
+
+
+def has_root_in_closed_interval(p,lo,hi,budget):
+    """Whether p has a real root in [lo,hi], decided by an exact Sturm sequence."""
+    p=_primitive(_trim(list(p)))
+    if len(p)<=1: return False
+    if poly_sign(p,lo,budget)==0 or poly_sign(p,hi,budget)==0: return True
+    if lo==hi: return False
+    seq=[p,_primitive(_derivative(p),True)]
+    while len(seq[-1])>1:
+        _,r=_divmod_rational(seq[-2],seq[-1],budget)
+        if not r: break
+        seq.append([-c for c in _primitive(r,True)])
+    def changes(x):
+        signs=[s for s in (poly_sign(f,x,budget) for f in seq) if s]
+        return sum(1 for s,t in zip(signs,signs[1:]) if s!=t)
+    # Neither endpoint is a root: Sturm's theorem counts distinct roots in (lo,hi).
+    return changes(lo)-changes(hi)>0
+
+
+def compare_critical_roots(pc,ic,pr,ir,budget,max_bits=8192):
+    """Exact order of the critical roots of two critical polynomials.
+
+    pc, pr: integer critical polynomials; ic, ir: isolating intervals [a,b] of
+    their critical roots in (0,1), with P(a)>0>P(b) or a==b a root.
+    By Cimasoni and Duminil-Copin each critical polynomial has exactly one root
+    in (0,1). Different polynomials can share it, e.g. any supercell of the same
+    network; its polynomial is a multiple of the primitive cell polynomial.
+    Returns 'equal', 'strictly_above' (candidate root smaller, temperature
+    higher) or 'strictly_below'.
+    """
+    a,b=map(Q,ic); c,d=map(Q,ir)
+    if not(0<a<=b<1 and 0<c<=d<1): raise Invalid("critical-weight interval outside (0,1)")
+    if list(pc)==list(pr): return "equal"
+    common=None; bits=0
+    while True:
+        if b<c: return "strictly_above"
+        if a>d: return "strictly_below"
+        if common is None: common=poly_gcd(pc,pr,budget)
+        lo,hi=max(a,c),min(b,d)
+        # A common root inside both isolating intervals is the unique critical
+        # root of each polynomial, so the two critical points coincide.
+        if len(common)>1 and has_root_in_closed_interval(common,lo,hi,budget):
+            return "equal"
+        if bits>=max_bits:
+            raise Exhausted("critical roots not separated within the precision budget")
+        a,b=refine_interval(pc,a,b,64,budget); c,d=refine_interval(pr,c,d,64,budget); bits+=64
 
 
 def atanh_interval(x,bits,budget):
