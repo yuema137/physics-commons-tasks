@@ -1,0 +1,17 @@
+{
+ "method": "cwola",
+ "nsig": 0,
+ "kw": {},
+ "draws": [
+  {
+   "draw": 0,
+   "max_sic": 1.062864503593625,
+   "rej_at_0p2": 6.930430705884751,
+   "sic_at_eb_1e3": 0.00632455532033676,
+   "seconds": 3.3,
+   "peak_rss_gb": 0.35
+  }
+ ],
+ "mean_max_sic": 1.062864503593625,
+ "se": null
+}

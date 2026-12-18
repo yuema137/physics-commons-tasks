@@ -25,6 +25,7 @@ notes under `tasks/`.
 | A narrower Z→μμ peak from per-muon momentum corrections in CMS 2016 open data | [Package](tasks/cms-dimuon-resolution/) · [Statement](tasks/cms-dimuon-resolution/task.md) | [#3276](https://github.com/OpenRSI-Foundation/physics-commons/issues/3276) |
 | Level-1 trigger anomaly detection on the ADC2021 benchmark | [Package](tasks/l1-trigger-anomaly/) · [Statement](tasks/l1-trigger-anomaly/task.md) | [#3277](https://github.com/OpenRSI-Foundation/physics-commons/issues/3277) |
 | Top quark tagging on the reference dataset | [Package](tasks/top-tagging/) · [Statement](tasks/top-tagging/task.md) | [#3278](https://github.com/OpenRSI-Foundation/physics-commons/issues/3278) |
+| Weakly supervised resonance search on the LHC Olympics 2020 R&D dataset | [Package](tasks/lhco-weak-supervision/) · [Statement](tasks/lhco-weak-supervision/task.md) | pending |
 
 The Lean proof tasks share the pinned environment in `container/`; build it as
 explained in [container/README.md](container/README.md), then follow each task README.

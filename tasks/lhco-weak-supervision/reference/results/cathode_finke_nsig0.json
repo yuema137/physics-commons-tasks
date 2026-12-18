@@ -1,0 +1,17 @@
+{
+ "method": "cathode",
+ "nsig": 0,
+ "kw": {},
+ "draws": [
+  {
+   "draw": 0,
+   "max_sic": 1.0000500100017502,
+   "rej_at_0p2": 5.01467529977434,
+   "sic_at_eb_1e3": 0.004743416490252569,
+   "seconds": 388.5,
+   "peak_rss_gb": 0.73
+  }
+ ],
+ "mean_max_sic": 1.0000500100017502,
+ "se": null
+}

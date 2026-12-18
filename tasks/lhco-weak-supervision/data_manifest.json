@@ -1,0 +1,38 @@
+{
+ "sources": [
+  {
+   "record": "https://zenodo.org/records/6466204",
+   "doi": "10.5281/zenodo.6466204",
+   "concept_doi": "10.5281/zenodo.2629072",
+   "version": "v5",
+   "title": "R&D Dataset for LHC Olympics 2020 Anomaly Detection Challenge",
+   "license": "CC-BY-4.0"
+  },
+  {
+   "record": "https://zenodo.org/records/8370758",
+   "doi": "10.5281/zenodo.8370758",
+   "version": "v2",
+   "title": "Additional QCD Background Events for LHCO2020 R&D (signal region only)",
+   "license": "CC-BY-4.0"
+  }
+ ],
+ "files": [
+  {
+   "name": "events_anomalydetection_v2.features.h5",
+   "source": "10.5281/zenodo.6466204 (v5; byte-identical file also in 4536377 v4)",
+   "url": "https://zenodo.org/records/6466204/files/events_anomalydetection_v2.features.h5",
+   "bytes": 74315238,
+   "md5_zenodo": "271cf5e71fc756b2a8d2b32730689bdb",
+   "sha256": "933b1f11d7b66e6dae0ee2878723f8f5d7ab0f38399806f2d067c5cfd9a502b1"
+  },
+  {
+   "name": "events_anomalydetection_qcd_extra_inneronly_features.h5",
+   "source": "10.5281/zenodo.8370758 (v2; same file md5 in v1 5759087)",
+   "url": "https://zenodo.org/records/8370758/files/events_anomalydetection_qcd_extra_inneronly_features.h5",
+   "bytes": 38554784,
+   "md5_zenodo": "c3e2d0cbecaccf21dbc774dae0dcae68",
+   "sha256": "538002d75c76bc4aa66d3af0b6df571109fb5e46041b063b3444cacd7e2ec684"
+  }
+ ],
+ "total_bytes": 112870022
+}

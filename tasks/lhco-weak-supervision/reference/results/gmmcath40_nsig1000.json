@@ -1,0 +1,19 @@
+{
+ "method": "gmmcath",
+ "nsig": 1000,
+ "kw": {
+  "ncomp": 40
+ },
+ "draws": [
+  {
+   "draw": 0,
+   "max_sic": 9.79445221698331,
+   "rej_at_0p2": 588.2352941176471,
+   "sic_at_eb_1e3": 5.782224701617882,
+   "seconds": 17.9,
+   "peak_rss_gb": 1.63
+  }
+ ],
+ "mean_max_sic": 9.79445221698331,
+ "se": null
+}
