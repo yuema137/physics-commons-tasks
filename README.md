@@ -22,9 +22,9 @@ notes under `tasks/`.
 | Task | Materials | Physics Commons proposal |
 |---|---|---|
 | Lower electronic-recoil leakage in released XENON1T-like simulated events | [Package](tasks/xenon1t-er-nr/) · [Statement](tasks/xenon1t-er-nr/task.md) | [#2820](https://github.com/OpenRSI-Foundation/physics-commons/issues/2820) |
-| A narrower Z→μμ peak from per-muon momentum corrections in CMS 2016 open data | [Package](tasks/cms-dimuon-resolution/) · [Statement](tasks/cms-dimuon-resolution/task.md) | pending |
-| Level-1 trigger anomaly detection on the ADC2021 benchmark | [Package](tasks/l1-trigger-anomaly/) · [Statement](tasks/l1-trigger-anomaly/task.md) | pending |
-| Top quark tagging on the reference dataset | [Package](tasks/top-tagging/) · [Statement](tasks/top-tagging/task.md) | pending |
+| A narrower Z→μμ peak from per-muon momentum corrections in CMS 2016 open data | [Package](tasks/cms-dimuon-resolution/) · [Statement](tasks/cms-dimuon-resolution/task.md) | [#3276](https://github.com/OpenRSI-Foundation/physics-commons/issues/3276) |
+| Level-1 trigger anomaly detection on the ADC2021 benchmark | [Package](tasks/l1-trigger-anomaly/) · [Statement](tasks/l1-trigger-anomaly/task.md) | [#3277](https://github.com/OpenRSI-Foundation/physics-commons/issues/3277) |
+| Top quark tagging on the reference dataset | [Package](tasks/top-tagging/) · [Statement](tasks/top-tagging/task.md) | [#3278](https://github.com/OpenRSI-Foundation/physics-commons/issues/3278) |
 
 The Lean proof tasks share the pinned environment in `container/`; build it as
 explained in [container/README.md](container/README.md), then follow each task README.
