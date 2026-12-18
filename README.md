@@ -21,7 +21,7 @@ notes under `tasks/`.
 
 | Task | Materials | Physics Commons proposal |
 |---|---|---|
-| Lower electronic-recoil leakage in released XENON1T-like simulated events | [Package](tasks/xenon1t-er-nr/) · [Statement](tasks/xenon1t-er-nr/task.md) | pending |
+| Lower electronic-recoil leakage in released XENON1T-like simulated events | [Package](tasks/xenon1t-er-nr/) · [Statement](tasks/xenon1t-er-nr/task.md) | [#2820](https://github.com/OpenRSI-Foundation/physics-commons/issues/2820) |
 
 The Lean proof tasks share the pinned environment in `container/`; build it as
 explained in [container/README.md](container/README.md), then follow each task README.
