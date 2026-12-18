@@ -1,0 +1,108 @@
+{
+ "source": "Zenodo, ADC2021 'Unsupervised New Physics detection at 40 MHz' records (Aarrestad, Govorkova, Ngadiuba, Puljak, Pierini, Wozniak)",
+ "version": "v2 of each record (published 2022-10-06, note 'Several bug fixes in dataset definition')",
+ "license": "CC-BY-4.0 (all records)",
+ "verified": "2026-12-17 via https://zenodo.org/api/records/<id>; md5 equals the Zenodo-listed checksum for every file; sha256 computed locally",
+ "files": [
+  {
+   "record": "5046428",
+   "doi": "10.5281/zenodo.5046428",
+   "record_version": "v2",
+   "concept_record": "5046388",
+   "content": "Training Dataset (SM background)",
+   "name": "background_for_training.h5",
+   "bytes": 646391984,
+   "md5": "08cb4801229f9d480567f8d3f5cac134",
+   "sha256": "5f460bd3af441d98a7962a83f3964d9b5fea7f2163e35532066adc9a9696cfe5",
+   "events": 13451915,
+   "dataset": "Particles float64[N,19,4]",
+   "url": "https://zenodo.org/records/5046428/files/background_for_training.h5?download=1"
+  },
+  {
+   "record": "7152590",
+   "doi": "10.5281/zenodo.7152590",
+   "record_version": "v2",
+   "concept_record": "5046445",
+   "content": "A -> 4 leptons signal",
+   "name": "Ato4l_lepFilter_13TeV_filtered.h5",
+   "bytes": 5421265,
+   "md5": "8735ed96a96c39dd13fde7d5f7c85967",
+   "sha256": "a73701afedaf11a74b3755ddb8ce2a5e963f5784a1c2b49f738dd310ad18f75c",
+   "events": 55969,
+   "dataset": "Particles float64[N,19,4]",
+   "url": "https://zenodo.org/records/7152590/files/Ato4l_lepFilter_13TeV_filtered.h5?download=1"
+  },
+  {
+   "record": "7152599",
+   "doi": "10.5281/zenodo.7152599",
+   "record_version": "v2",
+   "concept_record": "5055453",
+   "content": "LQ -> b tau signal",
+   "name": "leptoquark_LOWMASS_lepFilter_13TeV_filtered.h5",
+   "bytes": 28613508,
+   "md5": "ecd9750e5c51aef54918689eec1e7415",
+   "sha256": "7a636fc1e6801406aee17223c28ebdbf42ebd7c491f3f27f4861fcc30cd66884",
+   "events": 340544,
+   "dataset": "Particles float64[N,19,4]",
+   "url": "https://zenodo.org/records/7152599/files/leptoquark_LOWMASS_lepFilter_13TeV_filtered.h5?download=1"
+  },
+  {
+   "record": "7152614",
+   "doi": "10.5281/zenodo.7152614",
+   "record_version": "v2",
+   "concept_record": "5061632",
+   "content": "h0 -> tau tau signal",
+   "name": "hToTauTau_13TeV_PU20_filtered.h5",
+   "bytes": 50207299,
+   "md5": "b66e930ca0e5d5841ae9de43dea7f839",
+   "sha256": "0a1533ab03c41916fa3a1f511d3c0037f4ef51ad2ae87759233c35e4ff3ed55b",
+   "events": 691283,
+   "dataset": "Particles float64[N,19,4]",
+   "url": "https://zenodo.org/records/7152614/files/hToTauTau_13TeV_PU20_filtered.h5?download=1"
+  },
+  {
+   "record": "7152617",
+   "doi": "10.5281/zenodo.7152617",
+   "record_version": "v2",
+   "concept_record": "5061687",
+   "content": "h+ -> tau nu signal",
+   "name": "hChToTauNu_13TeV_PU20_filtered.h5",
+   "bytes": 65894349,
+   "md5": "5e01840e4669632769951f51c483e344",
+   "sha256": "d1a6eb984020236065c7277a5442f0e6b2db65cceb9557859b072179fda39391",
+   "events": 760272,
+   "dataset": "Particles float64[N,19,4]",
+   "url": "https://zenodo.org/records/7152617/files/hChToTauNu_13TeV_PU20_filtered.h5?download=1"
+  }
+ ],
+ "not_used": [
+  {
+   "record": "5046389",
+   "note": "v1 of the background record (144068244 bytes), superseded"
+  },
+  {
+   "record": "5046446",
+   "note": "v1 A->4l (Ato4l_lepFilter_13TeV.h5), superseded"
+  },
+  {
+   "record": "5055454",
+   "note": "v1 LQ (leptoquark_LOWMASS_lepFilter_13TeV.h5), superseded"
+  },
+  {
+   "record": "5061633",
+   "note": "v1 h0->tautau (hToTauTau_13TeV_PU20.h5), superseded"
+  },
+  {
+   "record": "5061688",
+   "note": "v1 h+->taunu (hChToTauNu_13TeV_PU20.h5), superseded"
+  },
+  {
+   "record": "5070455 / 5072068",
+   "note": "Black Box v1 (BlackBox_13TeV_PU20.h5) / v2 (BlackBox_background_mix.h5, 1,001,000 events, md5 bf394d1e42cd5f3080a4bc7345c3882e, datasets EvtId, Particles). No truth labels in the record; not used"
+  },
+  {
+   "record": "5046445, 5055453, 5061632, 5061687, 5046388, 5070454",
+   "note": "concept ids (resolve to the latest version); cited by some papers"
+  }
+ ]
+}

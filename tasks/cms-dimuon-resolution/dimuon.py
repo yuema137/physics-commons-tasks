@@ -1,0 +1,296 @@
+"""Shared library: correction tables, dimuon mass, peak fits. Used by check.py and reference/."""
+import json
+import math
+
+import numpy as np
+from scipy.signal import fftconvolve
+from iminuit import Minuit
+
+MMU = 0.1056583755
+GAMMA_Z = 2.4955            # PDG 2026 edition, fixed in the Z line shape
+M_Z_PDG = 91.1879           # PDG 2026 edition (used only for reporting)
+M_JPSI_PDG = 3.096900
+M_UPS1_PDG = 9.46040
+# Scale target for the fitted BW mass parameter of the declared Z model (fit_z). The declared model
+# (non-relativistic BW x Crystal Ball, no gamma*/Z interference, no parton-luminosity factor) returns a
+# value below the pole mass even for a perfectly calibrated detector. The offset was measured once on
+# TRAIN runs with the public Rochester UL2016 corrections applied (inclusive fit: 91.079 GeV), giving
+# M_Z_TARGET = 91.08 GeV, i.e. an offset of -0.108 GeV from 91.1879 (PDG 2026). See task.md section 6.
+M_Z_TARGET = 91.08
+
+# --------------------------------------------------------------------------------------------
+# Correction tables
+# --------------------------------------------------------------------------------------------
+TABLE_FORMAT = "cms-dimuon-resolution/correction-table/v1"
+ALLOWED_FEATURES = ("eta", "phi", "charge", "pt", "relPtErr", "nTrackerLayers", "nStations",
+                    "dxy", "dxyErr", "dxybs", "dz", "dzErr", "tunepRelPt")
+MAX_TABLES = 4
+MAX_TOTAL_BINS = 20000
+MAX_FEATURES_PER_TABLE = 4
+MAX_LINEAR_PER_TABLE = 4
+A_RANGE = (0.9, 1.1)        # multiplicative curvature factor
+B_RANGE = (-0.01, 0.01)     # additive curvature term, 1/GeV
+C_RANGE = (-10.0, 10.0)     # linear coefficients, 1/GeV per unit of the feature
+
+
+def muon_features(d, i):
+    """Allowed per-muon features of muon i (1 or 2) of a skim dict (lengths in cm, momenta in GeV)."""
+    p = f"mu{i}_"
+    f = {k: d[p + k].astype(np.float64) for k in
+         ("eta", "phi", "charge", "pt", "nTrackerLayers", "nStations", "dxy", "dxyErr", "dxybs",
+          "dz", "dzErr", "tunepRelPt")}
+    f["relPtErr"] = (d[p + "ptErr"] / d[p + "pt"]).astype(np.float64)
+    return f
+
+
+def validate_table_doc(doc):
+    """Raise ValueError with a reason if the correction document is not well formed."""
+    if not isinstance(doc, dict) or doc.get("format") != TABLE_FORMAT:
+        raise ValueError(f"'format' must be '{TABLE_FORMAT}'")
+    tables = doc.get("tables")
+    if not isinstance(tables, list) or not (1 <= len(tables) <= MAX_TABLES):
+        raise ValueError(f"'tables' must be a list of 1..{MAX_TABLES} tables")
+    total = 0
+    for k, t in enumerate(tables):
+        if not isinstance(t, dict):
+            raise ValueError(f"table {k} is not an object")
+        unknown = set(t) - {"features", "a", "b", "linear", "comment"}
+        if unknown:
+            raise ValueError(f"table {k}: unknown keys {sorted(unknown)}")
+        feats = t.get("features")
+        if not isinstance(feats, list) or not (1 <= len(feats) <= MAX_FEATURES_PER_TABLE):
+            raise ValueError(f"table {k}: 'features' must list 1..{MAX_FEATURES_PER_TABLE} features")
+        nb = 1
+        names = []
+        for f in feats:
+            if not isinstance(f, dict):
+                raise ValueError(f"table {k}: feature entries must be objects")
+            name, edges = f.get("name"), f.get("edges")
+            if name not in ALLOWED_FEATURES:
+                raise ValueError(f"table {k}: feature '{name}' is not an allowed input")
+            names.append(name)
+            if not isinstance(edges, list) or len(edges) < 2:
+                raise ValueError(f"table {k}: feature '{name}' needs >= 2 edges")
+            e = np.asarray(edges, dtype=float)
+            if not np.all(np.isfinite(e)) or np.any(np.diff(e) <= 0):
+                raise ValueError(f"table {k}: edges of '{name}' must be finite and strictly increasing")
+            nb *= len(edges) - 1
+        if len(set(names)) != len(names):
+            raise ValueError(f"table {k}: repeated feature")
+        total += nb
+        checks = [("a", t.get("a"), A_RANGE), ("b", t.get("b"), B_RANGE)]
+        lin = t.get("linear", {})
+        if not isinstance(lin, dict) or len(lin) > MAX_LINEAR_PER_TABLE:
+            raise ValueError(f"table {k}: 'linear' must map at most {MAX_LINEAR_PER_TABLE} features to coefficient lists")
+        for name, v in lin.items():
+            if name not in ALLOWED_FEATURES or name == "charge":
+                raise ValueError(f"table {k}: linear feature '{name}' is not allowed")
+            checks.append((f"linear[{name}]", v, C_RANGE))
+        for key, v, (lo, hi) in checks:
+            if not isinstance(v, list) or len(v) != nb:
+                raise ValueError(f"table {k}: '{key}' must be a flat list of {nb} numbers (C order over bins)")
+            try:
+                v = np.asarray(v, dtype=float)
+            except (TypeError, ValueError):
+                raise ValueError(f"table {k}: '{key}' must contain numbers only")
+            if not np.all(np.isfinite(v)):
+                raise ValueError(f"table {k}: '{key}' contains NaN or infinite values")
+            if np.any(v < lo) or np.any(v > hi):
+                raise ValueError(f"table {k}: '{key}' outside the allowed range [{lo}, {hi}]")
+    if total > MAX_TOTAL_BINS:
+        raise ValueError(f"total number of bins {total} exceeds {MAX_TOTAL_BINS}")
+
+
+def apply_tables(doc, feats):
+    """Return corrected pt for one muon collection. Tables are applied in order; each maps
+    q/pt -> a * q/pt + b + sum_f c_f * x_f, with (a, b, c_f) looked up in the bin of the features
+    (values outside the edges use the first/last bin, as in RoccoR). Binning on 'pt' uses the pt
+    corrected by the previous tables; every other feature is the reconstructed NanoAOD value."""
+    pt = feats["pt"].copy()
+    q = feats["charge"]
+    for t in doc["tables"]:
+        cur = dict(feats)
+        cur["pt"] = pt
+        idx = np.zeros(len(pt), dtype=np.int64)
+        for f in t["features"]:
+            e = np.asarray(f["edges"], dtype=float)
+            nb = len(e) - 1
+            i = np.searchsorted(e, cur[f["name"]], side="right") - 1
+            i = np.clip(i, 0, nb - 1)
+            idx = idx * nb + i
+        k = np.asarray(t["a"], dtype=float)[idx] * q / pt + np.asarray(t["b"], dtype=float)[idx]
+        for name, c in t.get("linear", {}).items():
+            k = k + np.asarray(c, dtype=float)[idx] * cur[name]
+        if np.any(k * q <= 0):
+            raise ValueError("correction flips the sign of the curvature for some muons")
+        pt = q / k
+    return pt
+
+
+def identity_doc():
+    return {"format": TABLE_FORMAT, "tables": [
+        {"features": [{"name": "eta", "edges": [-2.4, 2.4]}], "a": [1.0], "b": [0.0]}]}
+
+
+def pair_mass(pt1, eta1, phi1, pt2, eta2, phi2):
+    def p4(pt, eta, phi):
+        px, py, pz = pt * np.cos(phi), pt * np.sin(phi), pt * np.sinh(eta)
+        return np.sqrt(px**2 + py**2 + pz**2 + MMU**2), px, py, pz
+    e1, x1, y1, z1 = p4(pt1, eta1, phi1)
+    e2, x2, y2, z2 = p4(pt2, eta2, phi2)
+    return np.sqrt(np.maximum((e1 + e2) ** 2 - (x1 + x2) ** 2 - (y1 + y2) ** 2 - (z1 + z2) ** 2, 0))
+
+
+def corrected_mass(d, doc):
+    f1, f2 = muon_features(d, 1), muon_features(d, 2)
+    p1 = apply_tables(doc, f1) if doc is not None else f1["pt"]
+    p2 = apply_tables(doc, f2) if doc is not None else f2["pt"]
+    return pair_mass(p1, f1["eta"], f1["phi"], p2, f2["eta"], f2["phi"]), p1, p2
+
+
+# --------------------------------------------------------------------------------------------
+# Fits (binned Poisson likelihood)
+# --------------------------------------------------------------------------------------------
+def _cb_bw_shape(x, M, sigma, alpha, n, gamma, grid):
+    """Breit-Wigner (non-relativistic, width gamma) convolved with a Crystal Ball resolution
+    (Gaussian core sigma, low-side power-law tail alpha, n). Evaluated numerically on grid."""
+    # Crystal Ball in t = (x - mu) / sigma
+    dx = grid[1] - grid[0]
+    u = np.arange(-25, 25 + 1e-9, dx)  # resolution kernel support in GeV, centred at 0
+    t = u / sigma
+    A = (n / alpha) ** n * np.exp(-alpha**2 / 2)
+    B = n / alpha - alpha
+    with np.errstate(over="ignore", invalid="ignore", divide="ignore"):
+        cb = np.where(t > -alpha, np.exp(-t**2 / 2), A * np.power(np.maximum(B - t, 1e-300), -n))
+    cb /= cb.sum()
+    bw = (gamma / 2 / np.pi) / ((grid - M) ** 2 + gamma**2 / 4)
+    conv = fftconvolve(bw, cb, mode="same")
+    return np.interp(x, grid, conv)
+
+
+class PeakFit:
+    """Fit of a dimuon mass peak.
+
+    shape 'z'  : BW(Gamma_Z fixed) x Crystal Ball + exponential background, window [75, 105] GeV.
+                 Free: M, sigma, alpha, n, signal fraction, slope.
+    shape 'onia': Gaussian + Crystal-Ball-free core is not needed for scale checks; a Gaussian
+                 signal plus linear background, used only for the peak position.
+    """
+
+    def __init__(self, m, lo, hi, nbins, shape, start, weights=None, counts=None):
+        self.lo, self.hi = lo, hi
+        if counts is not None:
+            self.counts = np.asarray(counts, dtype=float)
+            edges = np.linspace(lo, hi, nbins + 1)
+            self.n_events = int(round(self.counts.sum()))
+        else:
+            sel = (m > lo) & (m < hi)
+            self.n_events = int(sel.sum())
+            w = None if weights is None else weights[sel]
+            self.counts, edges = np.histogram(m[sel], bins=nbins, range=(lo, hi), weights=w)
+        self.centres = 0.5 * (edges[1:] + edges[:-1])
+        self.width = edges[1] - edges[0]
+        self.shape = shape
+        self.start = start
+        if shape == "z":
+            self.grid = np.arange(lo - 30, hi + 30, 0.02)
+
+    def expected(self, p):
+        N = self.counts.sum()
+        x = self.centres
+        if self.shape == "z":
+            M, s, al, n, fs, sl = p
+            sig = _cb_bw_shape(x, M, s, al, n, GAMMA_Z, self.grid)
+            sig = sig / (sig.sum() * self.width)
+            bkg = np.exp(sl * (x - self.lo))
+            bkg = bkg / (bkg.sum() * self.width)
+            return N * self.width * (fs * sig + (1 - fs) * bkg)
+        M, s, fs, sl = p
+        sig = np.exp(-0.5 * ((x - M) / s) ** 2)
+        sig = sig / (sig.sum() * self.width)
+        bkg = 1 + sl * (x - 0.5 * (self.lo + self.hi))
+        bkg = np.maximum(bkg, 1e-9)
+        bkg = bkg / (bkg.sum() * self.width)
+        return N * self.width * (fs * sig + (1 - fs) * bkg)
+
+    def nll(self, *p):
+        mu = np.maximum(self.expected(p), 1e-12)
+        c = self.counts
+        return 2 * np.sum(mu - c + np.where(c > 0, c * np.log(np.where(c > 0, c, 1) / mu), 0))
+
+    def fit(self):
+        if self.shape == "z":
+            names = ("M", "sigma", "alpha", "n", "fsig", "slope")
+            m = Minuit(self.nll, *self.start, name=names)
+            m.limits["M"] = (self.lo + 5, self.hi - 5)
+            m.limits["sigma"] = (0.2, 6)
+            m.limits["alpha"] = (0.3, 5)
+            m.limits["n"] = (1.01, 50)
+            m.limits["fsig"] = (0.5, 1.0)
+            m.limits["slope"] = (-0.5, 0.2)
+        else:
+            names = ("M", "sigma", "fsig", "slope")
+            m = Minuit(self.nll, *self.start, name=names)
+            m.limits["M"] = (self.lo, self.hi)
+            m.limits["sigma"] = (0.002, 1.0)
+            m.limits["fsig"] = (0.0, 1.0)
+            m.limits["slope"] = (-2 / (self.hi - self.lo), 2 / (self.hi - self.lo))
+        m.errordef = Minuit.LIKELIHOOD * 2  # nll is -2 log L
+        m.strategy = 1
+        m.migrad()
+        if not m.valid:
+            m.migrad()
+        self.minuit = m
+        self.values = dict(zip(names, m.values))
+        self.errors = dict(zip(names, m.errors))
+        self.chi2 = float(self.nll(*m.values))
+        self.ndf = len(self.counts) - len(names)
+        self.valid = bool(m.valid)
+        return self
+
+
+def fit_z(m, lo=75.0, hi=105.0, nbins=120, start=None, weights=None, counts=None):
+    start = start or (91.0, 1.5, 1.5, 3.0, 0.98, -0.05)
+    return PeakFit(m, lo, hi, nbins, "z", start, weights, counts).fit()
+
+
+Z_HIST = (75.0, 105.0, 120)
+
+
+def z_hist_by_unit(m, unit_index, n_units):
+    """Histogram of m in the Z fit window for every unit (row) -> array [n_units, nbins]."""
+    lo, hi, nb = Z_HIST
+    sel = (m > lo) & (m < hi)
+    ib = np.clip(((m[sel] - lo) / (hi - lo) * nb).astype(np.int64), 0, nb - 1)
+    H = np.zeros((n_units, nb))
+    np.add.at(H, (unit_index[sel], ib), 1.0)
+    return H
+
+
+def fit_onia(m, lo, hi, M0, s0, nbins=80, weights=None):
+    return PeakFit(m, lo, hi, nbins, "onia", (M0, s0, 0.6, 0.0), weights).fit()
+
+
+def skim_digest(d):
+    """Content hash of a skim dict (independent of the npz container)."""
+    import hashlib
+    h = hashlib.sha256()
+    for k in sorted(d):
+        h.update(k.encode())
+        h.update(str(d[k].dtype).encode())
+        h.update(np.ascontiguousarray(d[k]).tobytes())
+    return h.hexdigest()
+
+
+def load_skim(path):
+    with np.load(path) as z:
+        return {k: z[k] for k in z.files}
+
+
+def subset(d, mask):
+    return {k: v[mask] for k, v in d.items()}
+
+
+def load_json(path):
+    with open(path) as f:
+        return json.load(f)

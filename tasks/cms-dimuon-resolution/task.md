@@ -1,0 +1,360 @@
+# cms-dimuon-resolution: a narrower Z -> mu mu peak from per-muon momentum corrections (CMS 2016 open data)
+
+## 1. Summary
+
+| Field | Value |
+|---|---|
+| Task id | `cms-dimuon-resolution` |
+| Title | Per-muon momentum corrections that narrow the reconstructed Z -> mu mu peak in CMS 2016 open data while keeping the J/psi, Upsilon and Z mass scale |
+| Field | collider detector calibration (muon momentum scale and resolution) |
+| Kind | `reconstruction` (calibration) |
+| Data origin | `experimental` (real CMS detector data; no simulation is used) |
+| Proposer(s) | Yue Ma &#124; Halıcıoğlu Data Science Institute, University of California San Diego &#124; &#124; yuema137 &#124; proposer |
+| Version | 1.0, 2026-12-18 |
+
+## 2. Statement
+
+The Z boson has a known natural width (Gamma_Z = 2.4955 GeV). When the dimuon mass peak of Z -> mu mu is fitted
+with that width held fixed, what remains of the peak width is the detector's momentum resolution. The task is to
+supply a correction of each muon's transverse momentum, computed only from that muon's own reconstructed
+quantities, that makes the fitted Gaussian resolution of the Z peak as small as possible on later, held-out runs.
+The corrected momenta must still put the J/psi, the Upsilon(1S) and the Z at their correct masses, including in
+bins of muon pseudorapidity and charge.
+
+**Why it matters.** The dimuon mass resolution sets the sensitivity of every narrow-resonance measurement and search
+in dimuon final states (H -> mu mu, Z and W mass measurements, high-mass Z' searches). It is mostly set by the
+tracker, but part of it comes from things a calibration can fix: local biases from alignment, magnetic field
+and material, and information that the standard track fit does not use. A better per-muon estimator gives a
+narrower peak without new detectors. The physics truth is the resonance line shape, so no labels are needed.
+
+## 3. Data
+
+| Field | Value |
+|---|---|
+| Source | CERN Open Data Portal |
+| Record and version | record 30522, `/DoubleMuon/Run2016G-UL2016_MiniAODv2_NanoAODv9-v2/NANOAOD`, DOI 10.7483/OPENDATA.CMS.ZQS3.LGLP (published 2024; 29 files, 45,235,604 events, 42.2 GB). Validated runs: record 14220, `Cert_271036-284044_13TeV_Legacy2016_Collisions16_JSON.txt` (full validation, 2023) |
+| Files used | 9 of the 29 files (9.48 GB), listed with adler32 (as published by the record) and SHA-256 in `data_manifest.json`; all adler32 values matched after download |
+| Size to download | 9.48 GB (measured) |
+| License | CC0-1.0 (record metadata: `"license": {"attribution": "CC0-1.0"}`) |
+| Required citations | the dataset DOI: CMS Collaboration (2024). DoubleMuon primary dataset in NANOAOD format from RunG of 2016 (/DoubleMuon/Run2016G-UL2016_MiniAODv2_NanoAODv9-v2/NANOAOD). CERN Open Data Portal. DOI:10.7483/OPENDATA.CMS.ZQS3.LGLP. Also the validated-runs record 14220 |
+| How results may be described | see below |
+| Download command | `reference/download.sh` (HTTPS from `eospublic.cern.ch` with the CERN Grid CA bundle `reference/cern_ca_bundle.pem`); equivalently `cernopendata-client download-files --recid 30522` restricted to the 9 file names |
+| Reference reader | `skim.py` (uproot) writes `work/skim.npz`; its content digest is pinned in `check.py` |
+
+**How results may be described (verified 2026-12-17/18).** The record page states: "These open data are released under
+the Creative Commons Zero v1.0 Universal license", "Neither the experiment(s) ( CMS ) nor CERN endorse any works,
+scientific or otherwise, produced using these data", and "This release has a unique DOI that you are requested to
+cite in any applications or publications." The CERN Open Data Policy for the LHC experiments (2020-12-11) asks that
+"appropriate acknowledgements of the experiment(s) should be included in publications released using such data",
+that "the publications made clearly distinguishable from those released by the collaboration", and states that
+"Any scientific claims in such publications are the responsibility of their authors and not of the experiments."
+The CMS data policy v1.3 (approved by the CMS Collaboration Board on 25 September 2020, record 415) expects third
+parties to cite the data through its persistent identifiers. **No page we read prescribes an exact phrase such as
+"using CMS open data"**; the portal's terms of use (https://opendata.cern.ch/terms-of-use) only state the CC0 waiver.
+This task therefore describes every result as "obtained using CMS open data (DOI 10.7483/OPENDATA.CMS.ZQS3.LGLP)",
+never as a CMS result or a CMS calibration, and the task page cites the DOI and acknowledges the CMS Collaboration.
+
+## 4. Inputs and outputs
+
+A submission is **not** a list of corrected momenta. It is a correction function in a declarative table format
+that `check.py` applies itself to every test muon. This is what makes "per-muon" enforceable: the checker never
+gives the function the partner muon, the pair mass or any event-level quantity.
+
+### Allowed inputs
+
+Per muon, from the NanoAOD `Muon_*` branches of the selected muon itself:
+
+| Field | Units | Notes |
+|---|---|---|
+| `pt`, `eta`, `phi`, `charge` | GeV, -, rad, +-1 | `pt` is the quantity being corrected |
+| `relPtErr` = `ptErr / pt` | - | |
+| `nTrackerLayers`, `nStations` | - | track and muon-station counts |
+| `dxy`, `dxyErr`, `dxybs`, `dz`, `dzErr` | cm | impact parameters w.r.t. the primary vertex (`dxy`, `dz`) and the beam spot (`dxybs`) |
+| `tunepRelPt` | - | TuneP / tracker pt ratio |
+
+Participants may use anything they like to *derive* the table (training-run data, the validation runs, public
+CMS simulation, published corrections), as long as the training manifest lists every run used.
+
+### Forbidden inputs
+
+| Field | Why forbidden |
+|---|---|
+| any property of the other muon, the pair, or the event (pair mass, partner pt, `PV_*`, number of vertices, trigger bits) | per-event information can pull each pair to the Z mass and shrink the peak without improving any muon measurement |
+| `run`, `luminosityBlock`, `event` | the split is by run; a table indexed by test runs could only have been fitted on test data |
+| isolation (`pfRelIso*`, `tkRelIso`, `miniPFRelIso*`), `FsrPhoton_*`, `Muon_fsrPhotonIdx`, jets, any non-muon collection | photon and hadronic activity can recover final-state radiation, which changes the line shape rather than the momentum measurement; kept out so the task stays a tracking calibration |
+| any field not listed under allowed inputs | closed list |
+
+### Output (`corrections.json`)
+
+```json
+{"format": "cms-dimuon-resolution/correction-table/v1",
+ "tables": [
+   {"features": [{"name": "eta", "edges": [...]}, {"name": "charge", "edges": [-2, 0, 2]}],
+    "a": [...], "b": [...],
+    "linear": {"dxybs": [...]}}
+ ]}
+```
+
+Each table maps the signed curvature q/pt -> a * q/pt + b + sum_f c_f * x_f, with (a, b, c_f) taken from the bin
+of the muon's features (C order over bins; values outside the edges use the first or last bin, as in RoccoR).
+Tables are applied in order; binning on `pt` uses the pt from the previous tables. Limits: at most 4 tables, 4
+binning features and 4 linear features per table, 20,000 bins in total, a in [0.9, 1.1], b in [-0.01, 0.01] /GeV,
+c in [-10, 10]. The public Rochester correction is exactly one such table (a = M, b = A in RoccoR's notation).
+A correction that changes the sign of any muon's curvature is refused.
+
+A second file, `training_manifest.json`, lists `train_runs` and `selection_runs` (every run used to fit or
+select the table).
+
+## 5. Split
+
+| Field | Value |
+|---|---|
+| Official split exists | no (defined here) |
+| Unit of independence | CMS run |
+| Why this unit | events of one run share the detector conditions that a calibration absorbs (alignment, magnetic field, beam-spot position); a time-ordered split by run is how calibrations are used in practice (derived on earlier data, applied to later data) |
+| Train | 35 runs (278820-279841), 906,116 selected pairs |
+| Validation | 11 runs (279844-280018), 228,939 pairs; participants may also use it for training if they list it |
+| Test | 13 runs (280024-280385), 357,016 pairs, of which about 290,000 are in the Z window |
+| Test labels public | yes. There are no labels, but the test data are public, so a participant can fit on them. See section 13 |
+
+The boundaries were fixed once from the cumulative count of Z candidates (about 61 / 15 / 24 %), before any
+correction was evaluated on the test runs. `split_check.py` checks the expected sizes, run-level disjointness, the
+time order and consistency with the skim, and fails when a test run is copied into train. Membership refers to the
+skim produced by `skim.py` from the 9 pinned files; runs are only partly contained in these files.
+
+## 6. Ground truth
+
+- **Source:** physics-defined: the resonance line shapes and their PDG masses (PDG 2026 edition: m_Z = 91.1879 ±
+  0.0020 GeV, Gamma_Z = 2.4955 ± 0.0023 GeV; m_J/psi = 3096.900 ± 0.006 MeV; m_Upsilon(1S) = 9460.40 ± 0.10 MeV).
+- **Selection (`skim.py`):** lumisections in the validated-runs list; one of `HLT_Mu17_TrkIsoVVL_(Tk)Mu8_TrkIsoVVL(_DZ)`
+  fired; muons with `tightId`, |eta| < 2.4, pt > 5 GeV, |dxy| < 0.2 cm, |dz| < 0.5 cm; the two highest-pt such
+  muons, of opposite charge, with pt > 20 and > 10 GeV; uncorrected mass in [2.5, 4.5], [8, 12] or [60, 120] GeV.
+- **Resolution truth:** Z candidates with corrected mass in [75, 105] GeV, in three categories of the larger |eta| of
+  the two muons ([0, 0.9), [0.9, 1.6), [1.6, 2.4]). Each is fitted with a non-relativistic Breit-Wigner of fixed width
+  Gamma_Z convolved with a Crystal Ball resolution function (Gaussian core sigma, low-side power-law tail for final
+  state radiation, alpha and n free), plus an exponential background, by a binned Poisson likelihood (120 bins).
+- **Scale truth (guards that refuse a submission):**
+  - J/psi and Upsilon(1S) peak positions (Gaussian plus linear background in [2.9, 3.3] and [9.0, 9.9] GeV) on
+    prompt-enriched pairs (both muons |dxybs| < 0.01 cm) within 8e-4 and 1.1e-3 of the PDG masses. Non-prompt J/psi from
+    b-hadron decays are excluded because any beam-spot-type correction (section 10) legitimately mis-measures them.
+  - Z fitted mass parameter in each eta category within ±0.08 GeV of M_Z_TARGET = 91.08 GeV, and in 12 bins
+    (mu+ eta and mu- eta, 6 bins each) within ±0.18 GeV.
+  - **How the tolerances were set (train and validation runs only; frozen 2026-12-18, before the test
+    rerun).** `reference/derive_tolerances.py` evaluates the reference corrections where they are out of sample
+    or public: Rochester on train and on validation, and the pilot on validation (it was fitted on train). For
+    each guard family: tolerance = (largest |shift| over references, parts and bins) + 3 x (largest fit error,
+    scaled to the test size by sqrt(n_part / n_test)), rounded up. Inputs, from
+    `reference/derive_tolerances_output.txt`:
+
+    | Guard | max \|shift\| | 3 sigma at test size | tolerance |
+    |---|---|---|---|
+    | J/psi (relative) | 4.1e-4 | 3.8e-4 | 8e-4 |
+    | Upsilon(1S) (relative) | 2.5e-4 | 8.1e-4 | 1.1e-3 |
+    | Z per category | 0.032 GeV | 0.043 GeV | 0.08 GeV |
+    | Z per eta x charge bin | 0.087 GeV | 0.089 GeV | 0.18 GeV |
+
+    An earlier draft had tolerances chosen after looking at test values (7e-4, 1e-3, 0.08, 0.15 GeV). They were
+    replaced by these values. M_Z_TARGET itself was always a train-only quantity.
+  - The declared Z model gives a mass parameter below the pole mass even for a perfectly calibrated detector
+    (missing gamma*/Z interference, parton luminosity, the effect of FSR on the core). We measured this offset once,
+    on **train** runs with the public Rochester correction applied (91.079 GeV), and fixed M_Z_TARGET = 91.08 GeV,
+    an offset of -0.108 GeV. This makes the published CMS calibration the reference for the absolute Z scale; the
+    J/psi and Upsilon guards are pure PDG checks. A simulation-based offset from released CMS Drell-Yan open-data
+    simulation would remove this dependence and is listed as open in REPORT.md.
+- **Known impurity:** the Z window holds a few percent of non-resonant Drell-Yan and other background (fitted
+  background fraction 1-5 % per category). The J/psi and Upsilon windows hold continuum and, for the J/psi,
+  non-prompt decays, reduced but not removed by the prompt cut. The Upsilon(2S, 3S) peaks are outside the fit window.
+- **Nuisance variables:** run and time (handled by the run split and by forbidding `run`), pileup (forbidden;
+  per-muon only), and the muon's kinematics, which carry real calibration information and are allowed. The Z mass
+  parameter depends strongly on the leading-muon pt through selection kinematics (about ±0.2 GeV for Rochester
+  as well), so no pt-differential Z guard is used. The momentum lever arm comes instead from the J/psi and Upsilon
+  guards (muon pt about 10-25 GeV) against the Z (about 30-60 GeV).
+- **Can a correction reach the truth without the physics?** The function sees one muon at a time, so it cannot
+  use the pair mass. A global compression of all momenta by a factor s narrows the peak by s but moves every
+  peak by s; the guards allow |s - 1| of about 8e-4 at most, below the 0.5 % improvement threshold. A pt-local
+  squeeze around the Z muon momentum moves the J/psi and Z peaks and is refused (test
+  `reject_local_squeeze_pt_toward_45`). A correction built from a nuisance-like quantity (the longitudinal impact
+  parameter `dz` in place of `dxybs`) does not improve on the simple reference (section 13).
+
+## 7. Metric
+
+| Field | Value |
+|---|---|
+| Name | `S`, event-weighted Gaussian resolution of the Z peak |
+| Direction | lower is better |
+| Definition | S = sum_k w_k sigma_k over the three eta categories; sigma_k is the Crystal Ball core width of the fit in section 6 with Gamma_Z fixed; w_k = fraction of uncorrected test Z candidates in category k (0.1948, 0.3681, 0.4372) |
+| Computed on | all test pairs (13 runs) |
+| Statistical uncertainty | bootstrap with Poisson(1) weights per luminosity section (2,369 test lumisections), 100 resamples, seed 20261218; the improvement test uses the paired difference to the scoring line on the same resamples |
+| Reported precision | 4 decimals in GeV |
+
+Secondary quantities, printed and never scored: sigma_k with fit errors, the J/psi and Upsilon peak shifts, the
+12 Z peak shifts in eta and charge bins, and chi2/ndf of every fit.
+
+Lumisections, not runs, are the bootstrap blocks. The test set has only 13 runs and one of them holds about 40 %
+of the Z candidates, so a run-level bootstrap would mostly measure run-to-run detector variation, which is not the
+statistical uncertainty of S. A lumisection (23 s of data) keeps any short-time correlations together.
+
+## 8. Validity checks
+
+`check.py` refuses a submission, with a stated reason and no score, when:
+
+- [x] `corrections.json` or `training_manifest.json` is missing, unreadable, or not in the format of section 4;
+- [x] a binning or linear feature is not an allowed input, or a parameter is out of range, NaN or infinite;
+- [x] the table has more than 20,000 bins (memorisation cap);
+- [x] the correction flips the sign of any muon's curvature;
+- [x] the training manifest lists any test run;
+- [x] any scale guard of section 6 fails, or any peak fit fails to converge;
+- [x] the skim does not match the pinned content digest.
+
+There is no per-event output, so "missing, duplicated or unknown event_id" and "constant scores" cannot occur. The
+closest analogue of a constant output, the identity table (uncorrected momenta), is refused by the scale guards.
+
+### Output of `check.py`
+
+```json
+{"valid": true, "level": "B", "verification": 0, "milestone": null, "score": 1.2107, "improves_record": false, "message": "S = 1.2107 +- 0.0097 GeV ...; scoring line 1.2107; line - S = +0.0000 +- 0.0000 GeV (paired); ..."}
+```
+
+`level` is the evidence grade (B: experimental data with a physics-defined truth). `verification` is the
+verification level of section 12: 0 for a plain run, and 2 only when the evaluator passes `--reproduced <dir>`
+with a table from its own retraining that reproduces S. `score` is S in GeV (lower is better). **`milestone` and
+`improves_record` are non-null/true only at verification 2** (section 12). At verification 0, a would-be improvement
+is written into `message` as a CANDIDATE. At level 2, `milestone` is `beats-scoring-line` when the improvement
+threshold is met, and `beats-public-best` when S is at least 0.5 % below the Rochester value.
+
+## 9. Scoring
+
+| Field | Value |
+|---|---|
+| Points | the metric S itself (GeV, lower is better); ranking by S |
+| Improvement threshold | an improvement counts only if (S_line - S) > 3 x sigma_paired, where sigma_paired is the paired bootstrap uncertainty of the difference, **and** (S_line - S) >= 0.5 % of S_line |
+| Ties | differences below the threshold are ties; the earlier submission is listed first |
+
+The 0.5 % floor is above everything a submission can gain by moving the scale within the guard tolerances (at
+most about 0.08 % from a global factor) and above the difference between the two fit variants we tried.
+
+## 10. Baselines
+
+All values on the test runs, computed by `check.py` (100 bootstrap resamples).
+
+| Baseline | S (GeV) ± stat | Source |
+|---|---|---|
+| Simple reference: uncorrected NanoAOD pt | 1.2799 (refused by the scale guards: prompt J/psi -12.7e-4, Upsilon -16.7e-4, Z categories -0.085 to -0.26 GeV) | `tests/cases/reject_uncorrected_identity` |
+| Best public result: Rochester UL2016 (RoccoR2016bUL.txt, data scale) | 1.2870 ± 0.0105 (sigma_k = 0.826, 1.181, 1.582) | public file (two byte-identical public copies, first committed 2021-12-07); converted by `reference/rochester_table.py`, rerun through `check.py` |
+| Internal pilot (scoring line) | **1.2107 ± 0.0097** (sigma_k = 0.761, 1.110, 1.496); Rochester - pilot = 0.0763 ± 0.0041 GeV (paired), 5.9 % | `reference/pilot.py`: Rochester + a linear beam-spot-constraint proxy in `dxybs` per (eta, charge, pt) bin + global scale, fitted on train runs |
+| Strong target | about 1.15 (5 % below the pilot) | a 5 % narrower Z peak is about what a full beam-spot-constrained track refit would give, and would be a substantial gain for H -> mu mu-type analyses |
+
+**Is the line easy to beat?** The pilot was built in about one hour. Two easy variants did not beat it: 6
+iterations instead of 3 gave S = 1.2097 (-0.08 %, far below the 0.5 % threshold), and finer pt bins made the
+linearised fit diverge. Fitting the same model on the test runs gained 0.0009 ± 0.0014 GeV. Real gains probably
+need new physics content: using `dxyErr` and the beam-spot width for the optimal constraint weight, phi
+dependence, non-prompt protection, and possibly the primary-vertex and beam-spot impact parameters together. We
+have not shown that such gains are hard to get, only that the obvious tweaks give nothing.
+
+| Field | Value |
+|---|---|
+| Freeze date | 2026-12-18 |
+| Scoring line | the internal pilot (better than the best public result) |
+| Cost to retrain the reference model | pilot fit: about 3 min on one CPU core (Apple M5), < 2 GB RAM; skim: 64 s wall on 6 processes, 0.9 GB peak RSS; checker: about 75 s CPU with 100 bootstrap resamples. Resource class CPU-small |
+
+**What is public, and why the scoring line is our pilot.** The muon momentum scale corrections that CMS provides for
+UL2016 data are the "Rochester" corrections (method: Bodek et al., Eur. Phys. J. C 72 (2012) 2194, arXiv:1208.3710;
+UL files described in the muon POG presentation https://indico.cern.ch/event/981770/, which needs a CERN login, so
+its date is unverified). The official repository (gitlab.cern.ch/akhukhun/roccor) needs a CERN login. The file
+`RoccoR2016bUL.txt` (Run2016F-H, "postVFP") is publicly mirrored, byte-identical (SHA-256 53b6e1a2...), in
+`latinos/LatinoAnalysis` (first committed 2021-12-07) and `cms-btv-pog/BTVNanoCommissioning`. Its data correction
+is a scale correction: on the test runs it moves the Z, J/psi and Upsilon peaks to their targets but leaves S
+unchanged within statistics (1.2870 vs 1.2799 uncorrected). We found no public, dated dimuon-resolution result
+on UL2016 NanoAOD open data with this metric. The CMS performance papers (JINST 13 (2018) P06015, 2015-2016
+data; JINST 15 (2020) P02027, arXiv:1912.03516, high-pt muons) use other selections, reconstructions and fit
+models and are context only. The CMS W-mass analysis (arXiv:2412.13872, Nature 2026) recalibrated 2016 muons with
+a custom continuous-variable-helix refit and J/psi constraints. That calibration is not available for NanoAOD
+and is not comparable.
+
+## 11. Submission
+
+| Item | Requirement |
+|---|---|
+| Predictions | `corrections.json` (section 4); the checker computes everything else |
+| Code | repository or archive with commit hash that writes `corrections.json` from the pinned data |
+| Model | the table is the model |
+| Training seed(s) | every seed used (the pilot is deterministic) |
+| Training manifest | `training_manifest.json`: `train_runs`, `selection_runs` |
+| Environment | lock file (`uv pip freeze`) or container digest |
+| Declared resources | as in the table below |
+| Key figure | corrected vs uncorrected Z peak in the three eta categories |
+| Attempt log | every table evaluated on the test runs, not only the best |
+
+| | Inference (full test set) | Training (final model) |
+|---|---|---|
+| Hardware | `<CPU model and cores>` | `<same>` |
+| Peak memory | `<GB>` | `<GB>` |
+| Disk | `<GB beyond the pinned data>` | `<same>` |
+| Wall time | `<h>` | `<h>` |
+| Network needed | no (required) | `<no / what for>` |
+
+## 12. Verification
+
+| Level | What we do | Applies to | Label on the website |
+|---|---|---|---|
+| 0 | run `check.py` on the submitted table | every submission | Self-reported (score shown; no milestone, no record) |
+| 1 | apply the table to the drawn test units and compare S with level 0 to 1e-4 GeV | every submission | Inference-verified (still no milestone, no record) |
+| 2 | retrain from the submitted code on the declared training runs in the sandbox, audit the code for any use of test runs or forbidden inputs, and run `check.py --reproduced <retrained dir>`. The retrained table must give S within max(1 x sigma_paired, 0.002 GeV) of the submitted value | every claim of a milestone or record | Reproduced |
+
+**Which level the task needs, and why: level 2 for every milestone and record, enforced by `check.py`.**
+The submission cannot hold per-event truth: it is a per-muon table of at most 20,000 bins, applied by the checker,
+and it never sees the partner muon or the pair mass. But the test runs are public, so the table can be *fitted on
+them*. That is the form in which this task's scored truth, the test Z line shape, can be stored in a submission,
+and nothing at level 0 or 1 can detect it. We measured the effect for the pilot's model class (0.0009 ± 0.0014 GeV,
+negligible), but a table with thousands of bins fitted on the 290k test Z candidates could absorb test-run
+fluctuations and run-specific conditions. Following the rule adopted after the review of the sibling task #2820,
+`check.py` therefore sets `improves_record = false` and `milestone = null` unless `--reproduced` is given and the
+reproduction agrees. Only the evaluator's retraining (level 2) produces that table. Tests
+`level2_pilot_reproduced` and `level2_reproduction_mismatch` cover both outcomes.
+
+**Drawing the level 1 subset.** Inference is the checker's own table lookup, with no participant code, so the level 1
+subset is **all 13 test runs (fraction 1)**. Level 1 adds nothing over level 0 here, and no HMAC secret is needed.
+
+**Running submitted code.** Only level 2 runs participant code: evaluator sandbox, no network, 4 CPU cores, 16 GB,
+3 h, pinned data cached. **Resource classes:** the pilot is CPU-small (about 3 min single-core training, about 75 s
+CPU checking).
+
+## 13. Pre-publication checklist (for the proposer)
+
+- [x] Data downloaded from the public entry and checksums match `data_manifest.json` (adler32 vs the record; SHA-256 recorded).
+- [x] `split_check.py` passes, and fails on the planted leak.
+- [x] Best public result found (Rochester UL2016), rerun through `check.py`, entered in section 10 with the freeze date.
+- [x] Internal pilot done and entered.
+- [x] Cost to retrain the reference measured.
+- [x] Level 1 secret: not needed; level 1 uses all test runs (section 12).
+- [x] `tests/` contains, and `check.py` handles correctly (see `tests/run_tests_output.txt`):
+  - [x] the reference submission (pilot, accepted; Rochester, accepted);
+  - [x] a malformed file, a missing file, a NaN value, an over-size table (refused). There are no event ids, so missing or duplicated events do not apply;
+  - [x] the analogue of constant scores: the identity table (refused by the scale guards);
+  - [x] forbidden fields (`run`, `event`, `pfRelIso04_all`, a partner-muon field) (refused);
+  - [x] a model trained on a test unit, honestly declared (refused by the manifest check).
+- [x] Nuisance-only test: the same fit with `dz` instead of `dxybs` gives S = 1.2834 ± 0.0104 GeV, no better than the simple reference (1.2799) and 0.0727 ± 0.0040 GeV worse than the pilot.
+- [x] Fit closure (`reference/closure_toy.py`): toy Breit-Wigner x Gaussian samples (400k events) with sigma = 0.80
+  and 1.30 GeV are refitted with sigma = 0.8061 ± 0.0057 and 1.2990 ± 0.0016 GeV, M = 91.188 and 91.201 GeV (true
+  91.19). A pure-background sample drives the signal fraction to its lower limit.
+- [x] Scale-guard tolerances derived from train and validation only, frozen, then the test results and all 21
+  cases rerun (21/21 as expected). On test, Rochester passes with J/psi +3.7e-4, Upsilon -0.1e-4, Z categories
+  +0.034/-0.012/-0.036 GeV and eta bins within ±0.055 GeV. The pilot passes with +0.5e-4, -3.4e-4,
+  +0.030/-0.025/-0.048 GeV and ±0.065 GeV.
+- [x] Shortcut review: see REPORT.md. **Not blocked at level 0:** fitting the table on the public test runs and
+  declaring only train runs. For the pilot's model class this gains only 0.0009 ± 0.0014 GeV (S = 1.2098), but a higher-capacity table could gain more. Only level 2 reproduction catches it.
+- [x] Required citation and wording follow the release's terms (section 3).
+- [x] Download size and compute measured.
+
+## 14. Sources
+
+- CMS Collaboration (2024). DoubleMuon primary dataset in NANOAOD format from RunG of 2016. CERN Open Data Portal, record 30522, DOI:10.7483/OPENDATA.CMS.ZQS3.LGLP.
+- CMS list of validated runs Cert_271036-284044_13TeV_Legacy2016_Collisions16_JSON.txt, CERN Open Data Portal record 14220.
+- CMS data preservation, re-use and open access policy v1.3 (2020), CERN Open Data Portal record 415; CERN Open Data Policy for the LHC Experiments (2020-12-11), https://opendata.cern.ch/docs/cern-open-data-policy-for-lhc-experiments; https://opendata.cern.ch/terms-of-use.
+- A. Bodek, A. van Dyne, J. Y. Han, W. Sakumoto, A. Strelnikov, Extracting muon momentum scale corrections for hadron collider experiments, Eur. Phys. J. C 72 (2012) 2194, arXiv:1208.3710.
+- RoccoR2016bUL.txt and RoccoR.cc: https://github.com/latinos/LatinoAnalysis/tree/UL_production/NanoGardener/python/data (commit 68e1f27cb9, 2021-12-07), identical copy in https://github.com/cms-btv-pog/BTVNanoCommissioning/tree/master/src/BTVNanoCommissioning/data/MUO/roccor.
+- Redistribution: the task package contains only `reference/rochester_2016bUL.json`, the Rochester data constants converted by `reference/rochester_table.py` from `RoccoR2016bUL.txt` as distributed in cms-btv-pog/BTVNanoCommissioning (MIT license). The original Rochester files are not included; fetch them from the links above.
+- CMS Collaboration, Performance of the CMS muon detector and muon reconstruction with proton-proton collisions at sqrt(s) = 13 TeV, JINST 13 (2018) P06015, arXiv:1804.04528 (context).
+- CMS Collaboration, Performance of the reconstruction and identification of high-momentum muons in proton-proton collisions at sqrt(s) = 13 TeV, arXiv:1912.03516 (context; journal reference not verified here).
+- CMS Collaboration, High-precision measurement of the W boson mass with the CMS experiment, arXiv:2412.13872, Nature (2026), doi:10.1038/s41586-026-10168-5 (context).
+- Particle Data Group, Review of Particle Physics, 2026 edition, Int. J. Mod. Phys. A 41 (2026) 2630011 (pdglive: Z, J/psi(1S), Upsilon(1S)).

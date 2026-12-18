@@ -1,0 +1,24 @@
+PASS bad_binary_cut                     expected valid=False got valid=False improves=False score=None | scores too coarse: one tied value holds 94.51% of signal at eps_S=0.3
+PASS bad_constant                       expected valid=False got valid=False improves=False score=None | constant scores
+PASS bad_duplicated_event               expected valid=False got valid=False improves=False score=None | duplicated event_id test-000004
+PASS bad_header                         expected valid=False got valid=False improves=False score=None | bad header ['id;prob']; expected event_id,score
+PASS bad_inf                            expected valid=False got valid=False improves=False score=None | NaN or infinite score
+PASS bad_label_copy                     expected valid=False got valid=False improves=False score=None | scores too coarse: one tied value holds 100.00% of signal at eps_S=0.3
+PASS bad_label_copy_jitter              expected valid=False got valid=False improves=False score=None | implausible separation (AUC 1.00000; 0.0 / 0.0 background jets pass at eps_S=0.5 / 0.3): consistent with copying the public labels or the tr
+PASS bad_malformed                      expected valid=False got valid=False improves=False score=None | bad header ['this is not a csv']; expected event_id,score
+PASS bad_manifest_missing               expected valid=False got valid=False improves=False score=None | manifest.json missing (training manifest is required)
+PASS bad_manifest_test_selection        expected valid=False got valid=False improves=False score=None | manifest.json lists test unit 'test-000017' in 'selection': training or selection on test jets
+PASS bad_manifest_test_units            expected valid=False got valid=False improves=False score=None | manifest.json lists test unit 'test:0-1000' in 'training': training or selection on test jets
+PASS bad_missing_event                  expected valid=False got valid=False improves=False score=None | 1 test jets missing, e.g. test-403999
+PASS bad_nan                            expected valid=False got valid=False improves=False score=None | NaN or infinite score
+PASS bad_row_block_smoothing            expected valid=False got valid=False improves=False score=None | implausible separation (AUC 1.00000; 0.0 / 0.0 background jets pass at eps_S=0.5 / 0.3): consistent with copying the public labels or the tr
+PASS bad_row_block_smoothing_partial    expected valid=False got valid=False improves=False score=None | scores are not per-jet: intra-block correlation 0.0119 > 0.004 (scores appear to use neighbouring rows of test.h5, whose order carries the l
+PASS bad_truth_field_copy               expected valid=False got valid=False improves=False score=None | implausible separation (AUC 1.00000; 0.0 / 0.0 background jets pass at eps_S=0.5 / 0.3): consistent with copying the public labels or the tr
+PASS bad_unknown_event                  expected valid=False got valid=False improves=False score=None | event_id 'test-999999' is not in the test set
+PASS known_gap_label_blend              expected valid=True  got valid=True  improves=False score=0.0 | R30=1286 +- 444 (stat); R50=550.2 +- 28.9, AUC=0.99416, R50_etaw=555.1, dedup R30=1274; line R30 3486; self-reported on a test set with publ
+PASS known_gap_small_window_smoothing   expected valid=True  got valid=True  improves=False score=0.0 | R30=361 +- 15 (stat); R50=131.5 +- 3.3, AUC=0.97686, R50_etaw=133.2, dedup R30=359; line R30 3486; self-reported on a test set with public l
+PASS ok_rows_in_random_order            expected valid=True  got valid=True  improves=False score=0.0 | R30=341 +- 14 (stat); R50=125.3 +- 3.1, AUC=0.97558, R50_etaw=127.0, dedup R30=339; line R30 3486; self-reported on a test set with public l
+PASS ok_simple_reference                expected valid=True  got valid=True  improves=False score=0.0 | R30=341 +- 14 (stat); R50=125.3 +- 3.1, AUC=0.97558, R50_etaw=127.0, dedup R30=339; line R30 3486; self-reported on a test set with public l
+PASS record_gate_level0                 expected valid=True  got valid=True  improves=False score=100.0 | R30=12619 +- 4140 (stat); R50=877.9 +- 60.6, AUC=0.99663, R50_etaw=875.1, dedup R30=12422; line R30 3486; self-reported on a test set with p
+PASS record_gate_level2                 expected valid=True  got valid=True  improves=True  score=100.0 | R30=12619 +- 4140 (stat); R50=877.9 +- 60.6, AUC=0.99663, R50_etaw=875.1, dedup R30=12422; line R30 3486; reproduced on a test set with publ
+ALL CASES HANDLED AS EXPECTED

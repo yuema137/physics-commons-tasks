@@ -1,0 +1,15 @@
+{
+ "name": "supervised_cheat",
+ "seeds": [
+  7
+ ],
+ "note": "FORBIDDEN: trained on half of every signal sample; manifest deliberately misdeclared",
+ "training_manifest": {
+  "training_sets": [
+   "train_background"
+  ],
+  "model_selection_sets": [
+   "train_background"
+  ]
+ }
+}

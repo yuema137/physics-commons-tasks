@@ -1,0 +1,15 @@
+{
+ "name": "manifest_lists_test_set",
+ "seeds": [
+  1
+ ],
+ "training_manifest": {
+  "training_sets": [
+   "train_background",
+   "test_Ato4l"
+  ],
+  "model_selection_sets": [
+   "train_background"
+  ]
+ }
+}

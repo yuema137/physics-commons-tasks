@@ -1,0 +1,2 @@
+{"training": ["train:0-1211000"], "selection": ["val:0-100000"], "external_data": [], "seeds": [1],
+ "description": "pilot_part_mini.py --minutes 55 --seed 1 --threads 7 --nconst 40 --layers 3 --bs 512; checkpoint chosen by AUC on val rows 0-50000 every 1000 steps"}

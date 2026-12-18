@@ -1,0 +1,14 @@
+{
+ "name": "train_keys_with_signal_event",
+ "seeds": [
+  1
+ ],
+ "training_manifest": {
+  "training_sets": [
+   "train_background"
+  ],
+  "model_selection_sets": [
+   "train_background"
+  ]
+ }
+}

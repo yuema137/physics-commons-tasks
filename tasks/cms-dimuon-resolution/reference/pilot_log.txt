@@ -1,0 +1,6 @@
+table 2 on 906116 train pairs, linear features ['dxybs']
+  iter 0: M0=90.875 n=550410 max|step|=9.302e-02
+  iter 1: M0=90.884 n=553041 max|step|=6.907e-02
+  iter 2: M0=90.886 n=553850 max|step|=4.250e-02
+table 3: a0-1 = 2.25e-04, b0 = -1.92e-05, train residuals (1e-4) = [ 0.97 -0.08 -1.13]
+wrote reference/pilot_table.json; wall time 86 s

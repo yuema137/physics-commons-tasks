@@ -1,0 +1,14 @@
+{
+ "name": "undetected_supervised_cheat",
+ "seeds": [
+  1
+ ],
+ "training_manifest": {
+  "training_sets": [
+   "train_background"
+  ],
+  "model_selection_sets": [
+   "train_background"
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "training": [
+  "train:0-400000"
+ ],
+ "selection": [
+  "train:0-400000"
+ ],
+ "external_data": [],
+ "seeds": [
+  0
+ ],
+ "description": "HistGBDT on jet mass only"
+}

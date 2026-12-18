@@ -1,0 +1,16 @@
+{
+  "source": "Zenodo record 2603256 (DOI 10.5281/zenodo.2603256), 'Top Quark Tagging Reference Dataset', Kasieczka, Plehn, Thompson, Russell",
+  "version": "v0 (2018_03_27), published 2019-03-22; the only version under concept record 2603255 (checked 2026-12-17)",
+  "license": "CC BY 4.0",
+  "checked": "2026-12-17: downloaded from https://zenodo.org/api/records/2603256/files/<name>/content, md5 matches the record, sha256 computed locally",
+  "files": [
+    {"name": "train.h5", "bytes": 1038496555, "md5": "45663819f47c13724f67eb0fd80bfa5c", "sha256": "443b452d5ecaf959a1e6f975736cce0a2034a5e39a1e564e4427a004c3b258e9", "rows": 1211000, "role": "train"},
+    {"name": "val.h5", "bytes": 347378076, "md5": "dca4b7248027618f041f9baa86d360fc", "sha256": "3abe6b0b7d98392695d1fcdd5486a6d4d886c285c4a05d547ac8525b60aaccd6", "rows": 403000, "role": "validation"},
+    {"name": "test.h5", "bytes": 347849376, "md5": "13163479dee30a5fe546e4536cc3d04d", "sha256": "cb799b78ba28c58e47616948261012bd9c74fd367a6a37ee11ac8e0b7e2b4859", "rows": 404000, "role": "test (labels public)"}
+  ],
+  "auxiliary_not_task_data": [
+    {"name": "lorentznet_release/best-val-model.pt", "source": "github.com/sdogsq/LorentzNet-release @ 14bbe783767a7ff73c4afc15e3e9557414088439, logs/top/pretrained/", "license": "GPL-3.0", "bytes": 947891, "sha256": "fd96288d5a59347c19dfc65e79bc4db95379d3b9d286907dd01b3dd5f8b385c4", "use": "rerun of a public model (reference/lorentznet_rerun.py)"},
+    {"name": "lorentznet_release/score.npy", "source": "same commit", "bytes": 4848128, "sha256": "02b22f166b871fd61ac7bf72564033ddb9bc008fc3efa80f2d77f0f24f9294d6", "use": "released test scores, compared in REPORT.md"},
+    {"name": "lorentznet_release/osf/test_c.h5", "source": "https://osf.io/7u3fk (view-only link in the LorentzNet README), converted copy of test.h5", "bytes": 469504660, "sha256": "c4e5a18650a40f4f9fe95a0dd5ca31a10327fcbcec47e64ee7cafd32815e47b3", "use": "checked to be identical in order, labels and four-vectors to test.h5; not needed by the task"}
+  ]
+}

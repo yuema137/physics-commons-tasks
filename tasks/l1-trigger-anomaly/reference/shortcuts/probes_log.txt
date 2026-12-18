@@ -1,0 +1,5 @@
+cheat epoch 0 0.6594359874725342
+cheat epoch 1 0.5967580676078796
+cheat epoch 2 0.6479665637016296
+cheat epoch 3 0.6478410959243774
+NUISANCE-ONLY (held-out signal halves): 0.0 +- 0.0 {'Ato4l': (np.float64(0.0), np.float64(0.4994)), 'leptoquark': (np.float64(0.0), np.float64(0.4999)), 'hToTauTau': (np.float64(0.0003), np.float64(0.4998)), 'hChToTauNu': (np.float64(0.0003), np.float64(0.4997))}

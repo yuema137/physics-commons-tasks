@@ -1,0 +1,56 @@
+== reference/runs/simple/hl_bdt
+R30 = 341.1 +- 13.9 (primary; all 404000 test jets; bootstrap over test jets, 1000 resamples; 592 QCD jets pass the cut)
+R50 = 125.3 +- 3.1   AUC = 0.97558   (secondary; public best R50 693, AUC 0.988)
+R50 with QCD reweighted to the top |eta| distribution = 127.0 (secondary; R50/R50_etaw = 0.987)
+deduplicated set (397704 jets not identical to a train/val jet): R30 = 339.2, R50 = 125.2 (secondary)
+intra-block score correlation (file-order test) = 0.00121 (refused above 0.004)
+scoring line R30 = 3486 +- 157; record threshold = 2.0 x sqrt(14^2 + 157^2) = 315
+{"valid": true, "level": null, "verification": 0, "milestone": null, "score": 0.0, "improves_record": false, "message": "R30=341 +- 14 (stat); R50=125.3 +- 3.1, AUC=0.97558, R50_etaw=127.0, dedup R30=339; line R30 3486; self-reported on a test set with public labels"}
+== reference/runs/pilot
+R30 = 547.2 +- 29.5 (primary; all 404000 test jets; bootstrap over test jets, 1000 resamples; 369 QCD jets pass the cut)
+R50 = 171.7 +- 5.2   AUC = 0.97894   (secondary; public best R50 693, AUC 0.988)
+R50 with QCD reweighted to the top |eta| distribution = 166.0 (secondary; R50/R50_etaw = 1.034)
+deduplicated set (397704 jets not identical to a train/val jet): R30 = 546.0, R50 = 171.0 (secondary)
+intra-block score correlation (file-order test) = 0.00112 (refused above 0.004)
+scoring line R30 = 3486 +- 157; record threshold = 2.0 x sqrt(30^2 + 157^2) = 320
+{"valid": true, "level": null, "verification": 0, "milestone": null, "score": 0.0, "improves_record": false, "message": "R30=547 +- 30 (stat); R50=171.7 +- 5.2, AUC=0.97894, R50_etaw=166.0, dedup R30=546; line R30 3486; self-reported on a test set with public labels"}
+== reference/runs/lorentznet
+R30 = 2039.5 +- 208.8 (primary; all 404000 test jets; bootstrap over test jets, 1000 resamples; 99 QCD jets pass the cut)
+R50 = 497.3 +- 25.5   AUC = 0.98642   (secondary; public best R50 693, AUC 0.988)
+R50 with QCD reweighted to the top |eta| distribution = 472.9 (secondary; R50/R50_etaw = 1.052)
+deduplicated set (397704 jets not identical to a train/val jet): R30 = 2028.2, R50 = 494.4 (secondary)
+intra-block score correlation (file-order test) = 0.00137 (refused above 0.004)
+scoring line R30 = 3486 +- 157; record threshold = 2.0 x sqrt(209^2 + 157^2) = 522
+{"valid": true, "level": null, "verification": 0, "milestone": null, "score": 0.0, "improves_record": false, "message": "R30=2039 +- 209 (stat); R50=497.3 +- 25.5, AUC=0.98642, R50_etaw=472.9, dedup R30=2028; line R30 3486; self-reported on a test set with public labels"}
+== reference/runs/simple/nuisance_only
+R30 = 4.2 +- 0.0 (primary; all 404000 test jets; bootstrap over test jets, 1000 resamples; 47986 QCD jets pass the cut)
+R50 = 2.4 +- 0.0   AUC = 0.56009   (secondary; public best R50 693, AUC 0.988)
+R50 with QCD reweighted to the top |eta| distribution = 2.1 (secondary; R50/R50_etaw = 1.131)
+deduplicated set (397704 jets not identical to a train/val jet): R30 = 4.2, R50 = 2.4 (secondary)
+intra-block score correlation (file-order test) = 0.00074 (refused above 0.004)
+scoring line R30 = 3486 +- 157; record threshold = 2.0 x sqrt(0^2 + 157^2) = 314
+{"valid": true, "level": null, "verification": 0, "milestone": null, "score": 0.0, "improves_record": false, "message": "R30=4 +- 0 (stat); R50=2.4 +- 0.0, AUC=0.56009, R50_etaw=2.1, dedup R30=4; line R30 3486; self-reported on a test set with public labels"}
+== reference/runs/simple/mass_window
+R30 = 44.4 +- 0.7 (primary; all 404000 test jets; bootstrap over test jets, 1000 resamples; 4544 QCD jets pass the cut)
+R50 = 23.9 +- 0.3   AUC = 0.93052   (secondary; public best R50 693, AUC 0.988)
+R50 with QCD reweighted to the top |eta| distribution = 23.6 (secondary; R50/R50_etaw = 1.015)
+deduplicated set (397704 jets not identical to a train/val jet): R30 = 44.4, R50 = 23.9 (secondary)
+intra-block score correlation (file-order test) = 0.00041 (refused above 0.004)
+scoring line R30 = 3486 +- 157; record threshold = 2.0 x sqrt(1^2 + 157^2) = 314
+{"valid": true, "level": null, "verification": 0, "milestone": null, "score": 0.0, "improves_record": false, "message": "R30=44 +- 1 (stat); R50=23.9 +- 0.3, AUC=0.93052, R50_etaw=23.6, dedup R30=44; line R30 3486; self-reported on a test set with public labels"}
+== reference/runs/simple/hl_bdt_seed1
+R30 = 299.1 +- 12.1 (primary; all 404000 test jets; bootstrap over test jets, 1000 resamples; 675 QCD jets pass the cut)
+R50 = 121.2 +- 3.0   AUC = 0.97515   (secondary; public best R50 693, AUC 0.988)
+R50 with QCD reweighted to the top |eta| distribution = 121.9 (secondary; R50/R50_etaw = 0.994)
+deduplicated set (397704 jets not identical to a train/val jet): R30 = 299.8, R50 = 121.3 (secondary)
+intra-block score correlation (file-order test) = 0.00110 (refused above 0.004)
+scoring line R30 = 3486 +- 157; record threshold = 2.0 x sqrt(12^2 + 157^2) = 315
+{"valid": true, "level": null, "verification": 0, "milestone": null, "score": 0.0, "improves_record": false, "message": "R30=299 +- 12 (stat); R50=121.2 +- 3.0, AUC=0.97515, R50_etaw=121.9, dedup R30=300; line R30 3486; self-reported on a test set with public labels"}
+== reference/runs/simple/hl_plus_abseta
+R30 = 428.7 +- 19.0 (primary; all 404000 test jets; bootstrap over test jets, 1000 resamples; 471 QCD jets pass the cut)
+R50 = 140.6 +- 3.7   AUC = 0.97644   (secondary; public best R50 693, AUC 0.988)
+R50 with QCD reweighted to the top |eta| distribution = 137.3 (secondary; R50/R50_etaw = 1.024)
+deduplicated set (397704 jets not identical to a train/val jet): R30 = 429.3, R50 = 140.6 (secondary)
+intra-block score correlation (file-order test) = 0.00131 (refused above 0.004)
+scoring line R30 = 3486 +- 157; record threshold = 2.0 x sqrt(19^2 + 157^2) = 316
+{"valid": true, "level": null, "verification": 0, "milestone": null, "score": 0.0, "improves_record": false, "message": "R30=428 +- 19 (stat); R50=140.6 +- 3.7, AUC=0.97644, R50_etaw=137.3, dedup R30=429; line R30 3486; self-reported on a test set with public labels"}

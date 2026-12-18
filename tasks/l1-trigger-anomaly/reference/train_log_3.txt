@@ -1,0 +1,8 @@
+  epoch 0 val 0.57061 (12s)
+  epoch 1 val 0.52455 (4s)
+  epoch 2 val 0.50290 (5s)
+  epoch 3 val 0.48140 (5s)
+  epoch 4 val 0.46943 (9s)
+  epoch 5 val 0.46351 (8s)
+  epoch 6 val 0.45801 (9s)
+  epoch 7 val 0.45670 (9s)

@@ -1,0 +1,9 @@
+{
+ "simple_reference": "st (scalar pT sum), reference/submissions/st",
+ "simple_reference_tpr_percent": {
+  "Ato4l": 0.026800550304632922,
+  "leptoquark": 0.004111069347866943,
+  "hToTauTau": 0.022711393163147367,
+  "hChToTauNu": 0.12363996043521265
+ }
+}

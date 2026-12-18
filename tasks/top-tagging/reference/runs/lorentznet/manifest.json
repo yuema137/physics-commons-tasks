@@ -1,0 +1,13 @@
+{
+ "training": [
+  "train:0-1211000"
+ ],
+ "selection": [
+  "val:0-403000"
+ ],
+ "external_data": [],
+ "seeds": [
+  99
+ ],
+ "description": "LorentzNet released weights (sdogsq/LorentzNet-release@14bbe78, logs/top/pretrained), trained by its authors on train.h5 with best-val selection; inference re-implemented here"
+}

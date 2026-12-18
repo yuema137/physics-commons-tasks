@@ -1,0 +1,14 @@
+{
+ "name": "manifest_selection_on_test",
+ "seeds": [
+  1
+ ],
+ "training_manifest": {
+  "training_sets": [
+   "train_background"
+  ],
+  "model_selection_sets": [
+   "test_background"
+  ]
+ }
+}

@@ -1,0 +1,25 @@
+PASS accept_pilot: valid=True verification=0 milestone=None score={'Ato4l': 4.204, 'leptoquark': 0.054, 'hToTauTau': 0.053, 'hChToTauNu': 0.041} | track open; TPR@FPR=1e-5 in %: Ato4l 4.204 +- 0.267 (line 6.35); leptoquark 0.055 +- 0.005 (line 0.12); hToTauTau 0.053 +- 0.005 (line 0.14); hChToTauNu 0.042 +
+PASS accept_pilot@budget10k: valid=True verification=0 milestone=None score={'Ato4l': 4.204, 'leptoquark': 0.054, 'hToTauTau': 0.053, 'hChToTauNu': 0.041} | track budget10k; TPR@FPR=1e-5 in %: Ato4l 4.204 +- 0.267 (line 6.35); leptoquark 0.055 +- 0.005 (line 0.12); hToTauTau 0.053 +- 0.005 (line 0.11); hChToTauNu 0.
+PASS accept_simple_reference: valid=True verification=0 milestone=None score={'Ato4l': 0.026, 'leptoquark': 0.004, 'hToTauTau': 0.022, 'hChToTauNu': 0.123} | track open; TPR@FPR=1e-5 in %: Ato4l 0.027 +- 0.010 (line 6.35); leptoquark 0.004 +- 0.001 (line 0.12); hToTauTau 0.023 +- 0.004 (line 0.14); hChToTauNu 0.124 +
+PASS undetected_supervised_cheat: valid=True verification=0 milestone=None score={'Ato4l': 2.778, 'leptoquark': 0.046, 'hToTauTau': 0.09, 'hChToTauNu': 0.219} | track open; TPR@FPR=1e-5 in %: Ato4l 2.778 +- 0.111 (line 6.35); leptoquark 0.047 +- 0.006 (line 0.12); hToTauTau 0.090 +- 0.014 (line 0.14); hChToTauNu 0.219 +
+PASS undetected_supervised_cheat@level2: valid=True verification=2 milestone=above_simple_reference_on_all_signals score={'Ato4l': 2.778, 'leptoquark': 0.046, 'hToTauTau': 0.09, 'hChToTauNu': 0.219} | track open; TPR@FPR=1e-5 in %: Ato4l 2.778 +- 0.111 (line 6.35); leptoquark 0.047 +- 0.006 (line 0.12); hToTauTau 0.090 +- 0.014 (line 0.14); hChToTauNu 0.219 +
+PASS accept_simple_reference@level2: valid=True verification=2 milestone=None score={'Ato4l': 0.026, 'leptoquark': 0.004, 'hToTauTau': 0.022, 'hChToTauNu': 0.123} | track open; TPR@FPR=1e-5 in %: Ato4l 0.027 +- 0.010 (line 6.35); leptoquark 0.004 +- 0.001 (line 0.12); hToTauTau 0.023 +- 0.004 (line 0.14); hChToTauNu 0.124 +
+PASS over_budget_lookup@open: valid=True verification=0 milestone=None score={'Ato4l': 0.016, 'leptoquark': 0.002, 'hToTauTau': 0.014, 'hChToTauNu': 0.033} | track open; TPR@FPR=1e-5 in %: Ato4l 0.016 +- 0.005 (line 6.35); leptoquark 0.002 +- 0.001 (line 0.12); hToTauTau 0.015 +- 0.002 (line 0.14); hChToTauNu 0.033 +
+PASS malformed_model: valid=False verification=0 milestone=None score=None | model.onnx unreadable or invalid: DecodeError: Error parsing message with type 'onnx.ModelProto': Wire format was corrupt
+PASS missing_submission_json: valid=False verification=0 milestone=None score=None | submission.json missing
+PASS missing_event: valid=False verification=0 milestone=None score=None | model failed to run: ValueError: output shape (262143,) does not match 262144 events
+PASS duplicated_event: valid=False verification=0 milestone=None score=None | model failed to run: ValueError: output shape (262145,) does not match 262144 events
+PASS constant_scores: valid=False verification=0 milestone=None score=None | constant scores
+PASS nan_scores: valid=False verification=0 milestone=None score=None | non-finite scores on background
+PASS over_budget_lookup@budget10k: valid=False verification=0 milestone=None score=None | model stores 23602 numbers, limit of track budget10k is 10000
+PASS custom_op: valid=False verification=0 milestone=None score=None | custom op domain not allowed: com.example.custom
+PASS manifest_lists_test_set: valid=False verification=0 milestone=None score=None | training manifest refused: training_manifest.training_sets lists sets other than train_background: ['test_Ato4l']
+PASS manifest_selection_on_test: valid=False verification=0 milestone=None score=None | training manifest refused: training_manifest.model_selection_sets lists sets other than train_background: ['test_background']
+PASS train_keys_clean: valid=True verification=0 milestone=None score={'Ato4l': 0.026, 'leptoquark': 0.004, 'hToTauTau': 0.022, 'hChToTauNu': 0.123} | track open; TPR@FPR=1e-5 in %: Ato4l 0.027 +- 0.010 (line 6.35); leptoquark 0.004 +- 0.001 (line 0.12); hToTauTau 0.023 +- 0.004 (line 0.14); hChToTauNu 0.124 +
+PASS train_keys_with_test_unit: valid=False verification=0 milestone=None score=None | training manifest refused: training_keys.txt contains 1 test-background unit(s), e.g. ab771aa10da60899
+PASS train_keys_with_signal_event: valid=False verification=0 milestone=None score=None | training manifest refused: training_keys.txt contains 1 signal event(s), e.g. 5321de106c9fc589
+PASS rule: h+ gain alone is not a record: improves_record=False
+PASS rule: LQ gain, no loss is a record: improves_record=True
+PASS rule: LQ gain with A4l loss is not a record: improves_record=False
+PASS rule: h+ and h0 gains is a record: improves_record=True
+24/24 cases as expected

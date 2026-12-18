@@ -1,0 +1,18 @@
+data 5046428 background_for_training.h5: size ok, sha256 ok
+data 7152590 Ato4l_lepFilter_13TeV_filtered.h5: size ok, sha256 ok
+data 7152599 leptoquark_LOWMASS_lepFilter_13TeV_filtered.h5: size ok, sha256 ok
+data 7152614 hToTauTau_13TeV_PU20_filtered.h5: size ok, sha256 ok
+data 7152617 hChToTauNu_13TeV_PU20_filtered.h5: size ok, sha256 ok
+cache matches recomputed sets: True
+set train_background: 6723495 events, 6722112 unique units
+set test_background: 6728420 events, 6727042 unique units
+set test_Ato4l: 55969 events, 55969 unique units
+set test_leptoquark: 340544 events, 340544 unique units
+set test_hToTauTau: 691283 events, 691283 unique units
+set test_hChToTauNu: 760272 events, 760272 unique units
+split check: PASS
+planted leak (test background unit into train): detected: train_background: 6723496 events, expected 6723495; train_background: key digest differs from split.json; train_background and test_background share 1 unit(s); 1 train unit(s) violate the split rule
+planted leak (signal event into train): detected: train_background: key digest differs from split.json; train_background and test_Ato4l share 1 unit(s); 1 train unit(s) violate the split rule
+data: v2 of each record (published 2022-10-06, note 'Several bug fixes in dataset definition'); records ['5046428', '7152590', '7152599', '7152614', '7152617']
+code: git 88355b5c1a6b1814b4d892a7f45a8839a3935a01; sha256(make_split.py+reader.py)[:16] = c442303e21fa92cf
+RESULT: PASS

@@ -1,0 +1,114 @@
+[
+ {
+  "method": "block10",
+  "alpha": 0.0,
+  "R50": 125.16372795969774,
+  "block_icc": 0.0012150612411856471,
+  "refused": false
+ },
+ {
+  "method": "block10",
+  "alpha": 0.005,
+  "R50": 127.247119078105,
+  "block_icc": 0.0022176128950517826,
+  "refused": false
+ },
+ {
+  "method": "block10",
+  "alpha": 0.01,
+  "R50": 129.5697522816167,
+  "block_icc": 0.0032359647989801763,
+  "refused": false
+ },
+ {
+  "method": "block10",
+  "alpha": 0.02,
+  "R50": 135.76502732240436,
+  "block_icc": 0.005310856931935766,
+  "refused": true
+ },
+ {
+  "method": "block10",
+  "alpha": 0.05,
+  "R50": 156.1351139041634,
+  "block_icc": 0.011860580149225227,
+  "refused": true
+ },
+ {
+  "method": "block10",
+  "alpha": 0.1,
+  "R50": 197.96812749003985,
+  "block_icc": 0.023973232810683073,
+  "refused": true
+ },
+ {
+  "method": "block10",
+  "alpha": 0.3,
+  "R50": 678.3617747440273,
+  "block_icc": 0.09334213111465238,
+  "refused": true
+ },
+ {
+  "method": "block10",
+  "alpha": 1.0,
+  "R50": Infinity,
+  "block_icc": 0.9999999973038458,
+  "refused": true
+ },
+ {
+  "method": "window3",
+  "alpha": 0.0,
+  "R50": 125.16372795969774,
+  "block_icc": 0.0012150612411856471,
+  "refused": false
+ },
+ {
+  "method": "window3",
+  "alpha": 0.005,
+  "R50": 126.67941363926067,
+  "block_icc": 0.0018771381586972216,
+  "refused": false
+ },
+ {
+  "method": "window3",
+  "alpha": 0.01,
+  "R50": 128.06701030927834,
+  "block_icc": 0.002544313520136456,
+  "refused": false
+ },
+ {
+  "method": "window3",
+  "alpha": 0.02,
+  "R50": 131.45502645502646,
+  "block_icc": 0.0038931078626566465,
+  "refused": false
+ },
+ {
+  "method": "window3",
+  "alpha": 0.05,
+  "R50": 144.44767441860463,
+  "block_icc": 0.008050566003152942,
+  "refused": true
+ },
+ {
+  "method": "window3",
+  "alpha": 0.1,
+  "R50": 169.3015332197615,
+  "block_icc": 0.015363315255629008,
+  "refused": true
+ },
+ {
+  "method": "window3",
+  "alpha": 0.3,
+  "R50": 331.26666666666665,
+  "block_icc": 0.04961395656385144,
+  "refused": true
+ },
+ {
+  "method": "window3",
+  "alpha": 1.0,
+  "R50": 4320.869565217391,
+  "block_icc": 0.15349180755047426,
+  "refused": true
+ }
+]

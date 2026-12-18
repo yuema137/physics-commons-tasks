@@ -1,0 +1,93 @@
+{
+ "source": "CERN Open Data Portal record 30522, /DoubleMuon/Run2016G-UL2016_MiniAODv2_NanoAODv9-v2/NANOAOD",
+ "doi": "10.7483/OPENDATA.CMS.ZQS3.LGLP",
+ "version": "record 30522 as published 2024 (dataset version -v2); 29 files, 45,235,604 events, 42,213,844,893 bytes",
+ "license": "CC0-1.0",
+ "subset": "9 of the 29 files, chosen by size (0.13-1.39 GB) before looking at their content",
+ "files": [
+  {
+   "name": "2631F9B1-3B3E-7E4A-BE75-FC57E322C981.root",
+   "bytes": 1388946709,
+   "adler32": "9de283cb",
+   "sha256": "cbd8908b7eaa72a06538bbbe6a1fa7903cb5ec7521acf9b4d3193924e8db6294",
+   "uri": "root://eospublic.cern.ch//eos/opendata/cms/Run2016G/DoubleMuon/NANOAOD/UL2016_MiniAODv2_NanoAODv9-v2/2430000/2631F9B1-3B3E-7E4A-BE75-FC57E322C981.root"
+  },
+  {
+   "name": "3B20EB8F-4FD1-D041-9513-1A82351756E1.root",
+   "bytes": 1013965348,
+   "adler32": "8fd0c1c9",
+   "sha256": "2261e8c5500c36cf776edc5dfa69134dc7716d9b29e537f8dc9b56470ef9307d",
+   "uri": "root://eospublic.cern.ch//eos/opendata/cms/Run2016G/DoubleMuon/NANOAOD/UL2016_MiniAODv2_NanoAODv9-v2/2430000/3B20EB8F-4FD1-D041-9513-1A82351756E1.root"
+  },
+  {
+   "name": "58749C91-2895-334A-8546-D163C2E05718.root",
+   "bytes": 1387652685,
+   "adler32": "32073596",
+   "sha256": "e8bc39deea59248d8cfea793fe51971a6143b7d067fe76e05b092df37a4ab1fb",
+   "uri": "root://eospublic.cern.ch//eos/opendata/cms/Run2016G/DoubleMuon/NANOAOD/UL2016_MiniAODv2_NanoAODv9-v2/2430000/58749C91-2895-334A-8546-D163C2E05718.root"
+  },
+  {
+   "name": "78FA0801-28AF-3A45-A36A-AB7CC9A5506E.root",
+   "bytes": 1020848175,
+   "adler32": "bb366e23",
+   "sha256": "20edced7de501026142bfb7326bc82aee67e43eb2a8efbf16c017d7f1d5b23ba",
+   "uri": "root://eospublic.cern.ch//eos/opendata/cms/Run2016G/DoubleMuon/NANOAOD/UL2016_MiniAODv2_NanoAODv9-v2/2430000/78FA0801-28AF-3A45-A36A-AB7CC9A5506E.root"
+  },
+  {
+   "name": "8E86856A-A894-CE4E-8D07-060C9633C368.root",
+   "bytes": 125841956,
+   "adler32": "3602a8c8",
+   "sha256": "89e49eedcd7ad8af36b5b4646b1e614c6916a46c375705fadc1a1f31257b43f7",
+   "uri": "root://eospublic.cern.ch//eos/opendata/cms/Run2016G/DoubleMuon/NANOAOD/UL2016_MiniAODv2_NanoAODv9-v2/2430000/8E86856A-A894-CE4E-8D07-060C9633C368.root"
+  },
+  {
+   "name": "8FA6C301-684B-9E46-B901-87FCD68FC02F.root",
+   "bytes": 1041574056,
+   "adler32": "50be0eb8",
+   "sha256": "f6daa49a007780a9cabe0915ed4a84367e8ee2bd5a726752a03f984f740f5c6d",
+   "uri": "root://eospublic.cern.ch//eos/opendata/cms/Run2016G/DoubleMuon/NANOAOD/UL2016_MiniAODv2_NanoAODv9-v2/2430000/8FA6C301-684B-9E46-B901-87FCD68FC02F.root"
+  },
+  {
+   "name": "D535680D-169D-094E-B424-D79C59C6687F.root",
+   "bytes": 1110079904,
+   "adler32": "fdf033d6",
+   "sha256": "6830083d930d53ba88e8994bc07aca50918e5817a8a87622a83be34329f5f4d8",
+   "uri": "root://eospublic.cern.ch//eos/opendata/cms/Run2016G/DoubleMuon/NANOAOD/UL2016_MiniAODv2_NanoAODv9-v2/2430000/D535680D-169D-094E-B424-D79C59C6687F.root"
+  },
+  {
+   "name": "E243437A-C5B2-E543-AD00-931CE36A3935.root",
+   "bytes": 1198014717,
+   "adler32": "b9cb9906",
+   "sha256": "989f18092f94607ffdd9f2fbe90a13ba21817fbaee9455ae9ee70ad8886f6195",
+   "uri": "root://eospublic.cern.ch//eos/opendata/cms/Run2016G/DoubleMuon/NANOAOD/UL2016_MiniAODv2_NanoAODv9-v2/2430000/E243437A-C5B2-E543-AD00-931CE36A3935.root"
+  },
+  {
+   "name": "EF0619CE-F699-5942-BA8B-206D2D434A33.root",
+   "bytes": 1195080764,
+   "adler32": "7e35e1f0",
+   "sha256": "6889e376fd1f15cc17fc602a0eb77d8e4aeafa46e4b4bcf7b29204ffec346f38",
+   "uri": "root://eospublic.cern.ch//eos/opendata/cms/Run2016G/DoubleMuon/NANOAOD/UL2016_MiniAODv2_NanoAODv9-v2/2430000/EF0619CE-F699-5942-BA8B-206D2D434A33.root"
+  }
+ ],
+ "validated_runs": {
+  "record": "CERN Open Data Portal record 14220 (2023)",
+  "name": "Cert_271036-284044_13TeV_Legacy2016_Collisions16_JSON.txt",
+  "bytes": 11686,
+  "adler32": "8690115c",
+  "sha256": "e63961f7d175746c3d1ba985d293de0a822d041094c7991c41cffa661d982e28",
+  "uri": "https://opendata.cern.ch/record/14220/files/Cert_271036-284044_13TeV_Legacy2016_Collisions16_JSON.txt"
+ },
+ "rochester_corrections": {
+  "name": "RoccoR2016bUL.txt",
+  "sha256": "53b6e1a2f511775520ff40f87a8ed4540ab9aa6cbfcfda7795be81bc7af54544",
+  "uri": "https://raw.githubusercontent.com/cms-btv-pog/BTVNanoCommissioning/master/src/BTVNanoCommissioning/data/MUO/roccor/RoccoR2016bUL.txt",
+  "identical_copy": "https://raw.githubusercontent.com/latinos/LatinoAnalysis/UL_production/NanoGardener/python/data/RoccoR2016bUL.txt (first committed 2021-12-07)",
+  "note": "official source gitlab.cern.ch/akhukhun/roccor requires a CERN login; the two public copies are byte-identical"
+ },
+ "skim": {
+  "producer": "skim.py",
+  "content_digest_sha256": "591913983a1ed383ff539d5635bd6dbdba77d4c7fda327d6d304fa3b9e77f8e3",
+  "n_pairs": 1492071,
+  "note": "digest over arrays (dimuon.skim_digest), independent of the npz container; pinned in check.py"
+ }
+}

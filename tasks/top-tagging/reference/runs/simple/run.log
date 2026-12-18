@@ -1,0 +1,4 @@
+features 191s
+mass_only {'fit_s': 30.67752718925476, 'iters': 96}
+hl_bdt {'fit_s': 14.311525821685791, 'iters': 99}
+nuisance_only {'fit_s': 9.03642201423645, 'iters': 88}

@@ -1,0 +1,17 @@
+{
+ "name": "pilot_ae_plus_st",
+ "seeds": [
+  1
+ ],
+ "n_train_events": 1800000,
+ "n_val_events": 200000,
+ "hardware": "Apple M5, 10 cores, CPU only",
+ "training_manifest": {
+  "training_sets": [
+   "train_background"
+  ],
+  "model_selection_sets": [
+   "train_background"
+  ]
+ }
+}

@@ -1,0 +1,9 @@
+  epoch 0 val 0.50071 (13s)
+  epoch 1 val 0.43966 (5s)
+  epoch 2 val 0.42909 (7s)
+  epoch 3 val 0.40595 (8s)
+  epoch 4 val 0.39837 (19s)
+  epoch 5 val 0.38879 (14s)
+  epoch 6 val 0.38684 (6s)
+  epoch 7 val 0.38482 (6s)
+pilot_ae: params+buffers 4517, train wall 79s

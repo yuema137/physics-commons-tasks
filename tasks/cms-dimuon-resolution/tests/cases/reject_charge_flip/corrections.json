@@ -1,0 +1,1 @@
+{"format": "cms-dimuon-resolution/correction-table/v1", "tables": [{"features": [{"name": "eta", "edges": [-2.4, 2.4]}], "a": [1.0], "b": [0.0099]}]}

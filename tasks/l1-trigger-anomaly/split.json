@@ -1,0 +1,39 @@
+{
+  "rule": {
+    "unit": "event content key = sha256(57 float32 values (pT, eta, phi) per event)[:16]",
+    "background_test_if": "int(key[:8], 16) % 100 < 50",
+    "signals": "all signal events are test-only"
+  },
+  "sets": {
+    "train_background": {
+      "events": 6723495,
+      "unique_units": 6722112,
+      "keys_sha256": "97eb2aaaf5de102bb35939d11f62f88e5dc890f02c199e0552f17504225d82f7"
+    },
+    "test_background": {
+      "events": 6728420,
+      "unique_units": 6727042,
+      "keys_sha256": "6861d35fa8abc5681c46a69c5c0c38868fa807b3855a74f09751303127cd9b87"
+    },
+    "test_Ato4l": {
+      "events": 55969,
+      "unique_units": 55969,
+      "keys_sha256": "f9d0c8fa9d005feabb9b14e185d3df88f349e2cea0aa7ce78bcab704fc3453f8"
+    },
+    "test_leptoquark": {
+      "events": 340544,
+      "unique_units": 340544,
+      "keys_sha256": "35aab302f74405c9529811639beb4855550c9cb04ffc72fe27b5468d95487132"
+    },
+    "test_hToTauTau": {
+      "events": 691283,
+      "unique_units": 691283,
+      "keys_sha256": "647ff07e43d0ae0afb6f6b8fe9f8937ccf0062fe3a994a52b6555e67e9cab1e4"
+    },
+    "test_hChToTauNu": {
+      "events": 760272,
+      "unique_units": 760272,
+      "keys_sha256": "379a50377cb52816f222c1fab0c33bdff369b55d1a8f490b8332251ab8251044"
+    }
+  }
+}
