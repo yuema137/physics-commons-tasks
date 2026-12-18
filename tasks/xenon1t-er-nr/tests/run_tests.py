@@ -13,8 +13,8 @@ for name in sorted(os.listdir(T)):
     good = v["valid"] == exp and (name != "accept_with_warning_noisy_labels" or "WARNING" in v["message"])
     ok &= good
     print(f"{'PASS' if good else 'FAIL'} {name:36s} valid={v['valid']!s:5s} score={v['score']} | {v['message'][:150]}")
-# verification-level gating: the same reference at verification 0 and 1
-for lvl, exp_m in [(0, None), (1, "below-simple-reference")]:
+# verification-level gating: the same reference at verification 0, 1 and 2
+for lvl, exp_m in [(0, None), (1, None), (2, "below-simple-reference")]:
     d = f"{T}/accept_reference_pilot"
     out = subprocess.run([sys.executable, "-I", f"{R}/check.py", f"{d}/predictions.csv", f"{d}/training_manifest.txt",
                           "--verification", str(lvl)], capture_output=True, text=True).stdout.strip().splitlines()[-1]

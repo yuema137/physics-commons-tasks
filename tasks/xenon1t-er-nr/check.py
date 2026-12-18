@@ -161,17 +161,18 @@ def main():
 
     if L < cfg["plausibility_floor"]:
         msg += (f"; WARNING: leakage below the plausibility floor {cfg['plausibility_floor']}: test labels are public, "
-                "so this result is listed only after level-1 verification; improves_record withheld")
+                "so this result is listed only after level-2 verification; improves_record withheld")
         improves = False
     milestone = None
     for name, thr in cfg["milestones"]:
         if L < thr and L >= cfg["plausibility_floor"]:
             milestone = name
-    if VERIFICATION < 1:
+    if VERIFICATION < 2:
         if milestone is not None or improves:
-            msg += (f"; would reach milestone {milestone} / improves_record {improves} once verified at level >= 1")
+            msg += (f"; would reach milestone {milestone} / improves_record {improves} once verified at level 2")
         milestone, improves = None, False
-        msg += "; verification 0: local result only, not listed (test labels are public)"
+        msg += (f"; verification {VERIFICATION}: milestone and record are given only at level 2 "
+                "(retraining plus inference-code audit), because test labels are public")
     verdict(True, score=round(math.ceil(L * 1e5) / 1e5, 5), improves=improves, message=msg, milestone=milestone)
 
 

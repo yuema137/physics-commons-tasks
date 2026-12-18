@@ -110,7 +110,7 @@ training or model selection) is required.
 | Validation | 6,757 (ER 3,555, NR 3,202); participants may re-split train+validation freely |
 | Test | 27,026 (ER 14,220, NR 12,806); scored after selection: ER 10,142, NR 11,524 |
 | Test aux | all 2,610 radiogenic-neutron events (secondary only; never trained on) |
-| Test labels public | **yes**. The event_id names the source file, and the released files are public. Therefore a verification-level-0 result is never shown as a score or milestone: a result is listed only from verification level 1 onward (section 12). |
+| Test labels public | **yes**. The event_id names the source file, and the released files are public. Every test event is also uniquely identified by its feature content, so a model could store a feature-to-label table built from the public files. Therefore milestones and records are given only at verification level 2 (section 12). |
 
 `split_check.py` checks sizes, id-disjointness, content-disjointness (`--data data/derived`), and fails on a planted
 leak (a train id replaced by a test id, sizes unchanged).
@@ -159,11 +159,11 @@ Secondary (never scored): acceptance of the radiogenic-neutron events at the sam
 - [x] the training manifest is missing or lists any test / test_aux event.
 
 Verification gating: `check.py --verification N` takes the level already passed (set by the evaluator, default 0).
-At N = 0 it computes the leakage locally but always returns `milestone: null` and `improves_record: false`, and says
-in `message` what the result would reach once verified. Milestones and records are given only at N ≥ 1.
+At N < 2 it computes the leakage but always returns `milestone: null` and `improves_record: false`, and says in
+`message` what the result would reach once verified. Milestones and records are given only at N = 2.
 
 Recorded but not refusing: leakage below the plausibility floor 0.001 gives a WARNING, withholds `milestone` and
-`improves_record`, and requires level-1 verification.
+`improves_record`, and requires level-2 verification.
 
 Output: last line `{"valid", "level", "verification", "milestone", "score", "improves_record", "message"}`. `level`
 (evidence grade) is `null` (this checker does not grade); `verification` echoes `--verification` (0 for a local check).
@@ -203,12 +203,14 @@ key figure (score distributions of ER and NR in each S1 bin), complete attempt l
 |---|---|---|
 | 0 | `check.py` on submitted predictions | **not listed**: number computed locally only, never shown as a score or milestone |
 | 1 | rerun inference on **10 % of test + test_aux events (2,964 events)**, drawn by HMAC-SHA256(secret, commit hash); inputs are passed as arrays with shuffled opaque ids so that code cannot look up the source file; scores must agree within 1e-4 absolute for ≥ 99.9 % of events | Inference-verified |
-| 2 | retrain from code and seeds; leakage must agree within 1 σ of the bootstrap | Reproduced |
+| 2 | retrain from the submitted code, seeds and training manifest; leakage must agree within 1 σ of the bootstrap; plus an audit of the inference code: no stored per-event table or lookup keyed on event content, and no test or test_aux event read during training | Reproduced |
 
 SHA-256 of the level-1 secret: `e62a606a83239fc0a7e11082b093db44e5ff6c5507142347ef713f532ee5f58f` (secret held
-outside the task folder). Because test labels are public (the event id reveals the class), a level-0 result is never shown as a score or
-milestone: results are listed only from verification level 1 onward, records need level ≥ 1, and only level 2 is
-announced. `check.py` enforces this (milestone and improves_record only with `--verification` ≥ 1). Sandbox: no network, 4 cores, 16 GB, 3 h.
+outside the task folder). Test labels are public (the event id reveals the class) and every test event is uniquely identified by its feature
+content, so a model could carry a feature-to-label table built from the public files; a level 1 inference rerun cannot
+exclude this. Therefore milestones and records are given only at verification level 2 (retraining plus the
+inference-code audit above). Levels 0 and 1 are checks of a submission, not listed results. `check.py` enforces this
+(milestone and improves_record only with `--verification 2`). Sandbox: no network, 4 cores, 16 GB, 3 h.
 
 ## 13. Pre-publication checklist
 
@@ -219,7 +221,7 @@ announced. `check.py` enforces this (milestone and improves_record only with `--
 - [x] Retrain cost measured (CPU-small).
 - [x] SHA-256 of level-1 secret above.
 - [x] `tests/` (run `python -I tests/run_tests.py`; also checks that the reference gets no milestone at
-  verification 0 and gets `below-simple-reference` at verification 1): reference accepted with expected score; malformed, bad header,
+  verification 0 and 1 and gets `below-simple-reference` at verification 2): reference accepted with expected score; malformed, bad header,
   missing, duplicated, unknown, NaN refused; constant refused; copied labels (exact, and with 1e-6 noise) refused;
   manifest with a test unit refused; missing manifest refused; copied labels with large noise accepted **with
   warning**, milestone and record withheld (not blockable at level 0).
