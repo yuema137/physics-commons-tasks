@@ -17,6 +17,12 @@ notes under `tasks/`.
 
 | Passive fluidic-diode shape design on its primary steady branch | [Package](tasks/tesla-valve/) · [Statement](tasks/tesla-valve/task.md) | [#894](https://github.com/OpenRSI-Foundation/physics-commons/issues/894) |
 
+**Data analysis track**
+
+| Task | Materials | Physics Commons proposal |
+|---|---|---|
+| Lower electronic-recoil leakage in released XENON1T-like simulated events | [Package](tasks/xenon1t-er-nr/) · [Statement](tasks/xenon1t-er-nr/task.md) | pending |
+
 The Lean proof tasks share the pinned environment in `container/`; build it as
 explained in [container/README.md](container/README.md), then follow each task README.
 

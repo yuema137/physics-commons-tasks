@@ -1,0 +1,39 @@
+{
+ "s1_window_pe": [
+  3.0,
+  70.0
+ ],
+ "s1_bin_edges": [
+  3.0,
+  6.99,
+  10.204,
+  13.512,
+  17.067,
+  21.165,
+  25.975,
+  32.168,
+  39.787,
+  50.836,
+  70.0
+ ],
+ "selection": "3 <= pA_S1 < 70 PE and dt = pT0_S2 - pT0_S1 > 0",
+ "metric": "ER leakage at 50% NR acceptance, per S1 bin thresholds; lower is better",
+ "bootstrap_resamples": 1000,
+ "improvement_k": 2.0,
+ "record": {
+  "name": "internal pilot C (XGBoost, C2 features + lifetime-corrected log10(S2/S1) + normalized hit patterns, NR reweighted to ER S1 spectrum), 2026-12-18",
+  "value": 0.00365,
+  "predictions": "reference/record_predictions.csv"
+ },
+ "milestones": [
+  [
+   "below-simple-reference",
+   0.00503
+  ],
+  [
+   "strong-target",
+   0.0025
+  ]
+ ],
+ "plausibility_floor": 0.001
+}

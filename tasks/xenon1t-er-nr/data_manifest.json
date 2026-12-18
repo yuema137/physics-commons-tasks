@@ -1,0 +1,143 @@
+{
+ "source": "Zenodo record 12103135, DOI 10.5281/zenodo.12103135 (concept DOI 10.5281/zenodo.12103134)",
+ "version": "only version (record 12103135 is the latest and only version of concept 12103134; published 2024-06-18, files unchanged since 2024-06-19)",
+ "license": "CC-BY-4.0",
+ "files": [
+  {
+   "name": "ER.tar.xz",
+   "bytes": 618126500,
+   "md5_zenodo": "eb8a8d87f3caae45aef699416105cd4e",
+   "sha256": "bd7e69c4c300723537ef577b2a32f28bdf5c1ac565eddf9dfa5f003f0a40cc1f",
+   "url": "https://zenodo.org/api/records/12103135/files/ER.tar.xz/content",
+   "used_for": "task data"
+  },
+  {
+   "name": "mDM500GeV.tar.xz",
+   "bytes": 479969012,
+   "md5_zenodo": "3469d8d8d549187daf21af7308012fa8",
+   "sha256": "0bc59bf34602a73bfb716ab59da5a556e1de5b594153cd0d11a0142ff5b764e0",
+   "url": "https://zenodo.org/api/records/12103135/files/mDM500GeV.tar.xz/content",
+   "used_for": "task data"
+  },
+  {
+   "name": "RN.tar.xz",
+   "bytes": 42764308,
+   "md5_zenodo": "798fd515d8ac40df7e1b61fa4afb2723",
+   "sha256": "76a034523a0fdfc7161b29eba3938f1eb3dfc0b027df821a3de9db7f15642f1a",
+   "url": "https://zenodo.org/api/records/12103135/files/RN.tar.xz/content",
+   "used_for": "task data"
+  },
+  {
+   "name": "cs1cs2.tar.xz",
+   "bytes": 2913328,
+   "md5_zenodo": "2780631573107aa4348b41384311e77c",
+   "sha256": "60d485456f8bfbfb5c69b64827820007fc3b3c7c40ea9208d11ba7822c4b17a8",
+   "url": "https://zenodo.org/api/records/12103135/files/cs1cs2.tar.xz/content",
+   "used_for": "context only (cS1/cS2 lists are not event-aligned with the event-level files)"
+  }
+ ],
+ "extracted_members": [
+  {
+   "name": "ER/ER_all.hdf5",
+   "bytes": 9750098624,
+   "sha256": "9412a0bf40dd9db2a7bd2ed3f8a0325f9a84da9dda88582a4f1b276b86d5aab7"
+  },
+  {
+   "name": "ER/pbot.txt",
+   "bytes": 352696,
+   "sha256": "882627c64df367b191278430454624200084ad1044348d8a4124f40c2b081948"
+  },
+  {
+   "name": "ER/ppeakS1.txt",
+   "bytes": 2078176,
+   "sha256": "20f17644e3caa5baafae16e7a13b1d587be2deaa1948e5d7114d8889e996796b"
+  },
+  {
+   "name": "ER/ppeakS2.txt",
+   "bytes": 2197236,
+   "sha256": "27e24090a828f1e27704c66873b478ac4f69d2244326738e6855b1604030ed8e"
+  },
+  {
+   "name": "ER/ptop.txt",
+   "bytes": 422520,
+   "sha256": "1f2543ccd35c06ab29c512875947547561740b1319967917d3e8c804a5b2d006"
+  },
+  {
+   "name": "RN/RN_all.hdf5",
+   "bytes": 714939476,
+   "sha256": "03c99d38d7e3ee428fd5f9cccaab00452aff2eca3eec4b1de7145d62bb8c997e"
+  },
+  {
+   "name": "RN/pbot.txt",
+   "bytes": 25891,
+   "sha256": "c1423cbab4387ad1ebce032d22ac0ab45b0f7ad9961d6dd794752ceb5359c84d"
+  },
+  {
+   "name": "RN/ppeakS1.txt",
+   "bytes": 152933,
+   "sha256": "22593d18ade0582e42f6550fbc1c2ad03b9dfd9b35585e9f375bc78b6d16567a"
+  },
+  {
+   "name": "RN/ppeakS2.txt",
+   "bytes": 159179,
+   "sha256": "5e549b0c22f7d34f181a28082331838d07c926fd83579372e800574aaeb95836"
+  },
+  {
+   "name": "RN/ptop.txt",
+   "bytes": 29971,
+   "sha256": "5cee70dd84fcaa86aa50140ec5983ebd11d62cc4c299310d55104cb95235c3c7"
+  },
+  {
+   "name": "cs1cs2/ER_cs1.txt",
+   "bytes": 674171,
+   "sha256": "ce2dc61a7e6739552c7973e8df60f487f1dccf423fe0c213aaf6b8859eaf1189"
+  },
+  {
+   "name": "cs1cs2/ER_cs2.txt",
+   "bytes": 804831,
+   "sha256": "2083891959052ff661507c88768fb046de81cdd0a347be90136de2096031adc6"
+  },
+  {
+   "name": "cs1cs2/WIMP_500GeV_cs1.txt",
+   "bytes": 349312,
+   "sha256": "60ff0e6d089fdb8ecdc9831f6bb32dc7b281f5c7d8695f4411c7db0a7767a0b3"
+  },
+  {
+   "name": "cs1cs2/WIMP_500GeV_cs2.txt",
+   "bytes": 406034,
+   "sha256": "87a73797f27d11bc7d48cd2c899803d8f3df7a45c95a373830fbb3ff785093c7"
+  },
+  {
+   "name": "mDM500GeV/WP_mDM500GeV_sig1045.hdf5",
+   "bytes": 8766849612,
+   "sha256": "445bedb75e2374f7395c67f9a502ddb4f50dbcdaeed60ef8d8d86b6e33698c16"
+  },
+  {
+   "name": "mDM500GeV/pbot.txt",
+   "bytes": 311682,
+   "sha256": "b0aa3c9dbd8f7fce8019e6e786e9d23ba99e3b921bee5b5763c852f2b3c1d652"
+  },
+  {
+   "name": "mDM500GeV/ppeakS1.txt",
+   "bytes": 1864227,
+   "sha256": "80c063c0e4ede8c7018e6b75e03519b8ca650c3d32cca18db876d219e0394180"
+  },
+  {
+   "name": "mDM500GeV/ppeakS2.txt",
+   "bytes": 1942307,
+   "sha256": "9eb954177367a0c8325ee138e92fcd698856cb22d1b509bc52ed389a72b5c25d"
+  },
+  {
+   "name": "mDM500GeV/ptop.txt",
+   "bytes": 361507,
+   "sha256": "ce3f1d6a15a30a5d0ac964e145aa8ef0d7cbe7c08e60ce92ef165475bfb02b76"
+  }
+ ],
+ "not_downloaded": [
+  "00-images.tar.xz (8.86 GB, images duplicated inside each source folder)",
+  "AC.tar.xz",
+  "WALL.tar.xz",
+  "CNNS.tar.xz (downloaded for inspection only, not used)",
+  "mDM10/20/35/50/100/200GeV.tar.xz"
+ ]
+}

@@ -1,0 +1,19 @@
+Internal pilot attempt log (2026-12-17/18, Apple M5, CPU). Model selection used only train+validation.
+
+5-fold CV on train+validation (out-of-fold leakage, task S1 bins, dt>0 selection):
+  band (lifetime-corrected log10 S2/S1, no training)       0.00534
+  A  XGBoost, C2 features (17), lr 0.03, 600 trees         0.00514
+  B  A + NR reweighted to ER S1 spectrum                    0.00487
+  C  B + corrected log10(S2/S1) + normalized hit patterns   0.00441   <- selected
+  D  C averaged over 5 seeds                                not run (time budget)
+CV wall time A+B+C: 333 s.
+
+Configurations evaluated on the test set (all of them, including references):
+  s2s1_plain        0.04654 +- 0.00278
+  s2s1_dt           0.00503 +- 0.00075   (simple reference)
+  nuisance_all      0.41949 +- 0.00764
+  nuisance_s1       0.46726 +- 0.01042
+  public_xgb_c2     0.00463 +- 0.00069   (published recipe; AUC 0.9812)
+  public_xgb_s1s2dt 0.00454 +- 0.00069   (same recipe on S1, S2, dt only; AUC 0.9817)
+  pilot_C           0.00365 +- 0.00063   (one evaluation, after CV selection)
+Final pilot training: train+validation, 81 s wall, 0.39 GB peak RSS.
