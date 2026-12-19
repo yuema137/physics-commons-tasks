@@ -2,8 +2,8 @@
 
 Usage:
   python -I make_samples.py test  [--data data] [--out samples]
-  python -I make_samples.py train --nsig 1000 --draw 0 [--data data] [--out samples]
-  python -I make_samples.py train --nsig 1000 --seed-hex <hex>   (evaluator, private seed; level 2)
+  python -I make_samples.py train --nsig 500 --draw 0 [--data data] [--out samples]
+  python -I make_samples.py train --nsig 500 --seed-hex <hex>   (evaluator, private seed; level 2)
 
 The training sample = all 1,000,000 R&D background events + nsig signal events drawn without replacement
 from the injection pool of split.json, shuffled, columns mjj, mj1, dmj, tau21_j1, tau21_j2 (TeV), without
@@ -27,7 +27,7 @@ def main():
     ap.add_argument("--data", default="data")
     ap.add_argument("--out", default="samples")
     ap.add_argument("--split", default="split.json")
-    ap.add_argument("--nsig", type=int, default=1000)
+    ap.add_argument("--nsig", type=int, default=500)
     ap.add_argument("--draw", type=int, default=0)
     ap.add_argument("--seed-hex", default=None)
     a = ap.parse_args()

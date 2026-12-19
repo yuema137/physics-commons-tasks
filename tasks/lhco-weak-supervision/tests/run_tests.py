@@ -15,8 +15,8 @@ ids = te["event_id"].tolist(); X = te["X"]
 y = np.array([e.startswith("rnd:") for e in ids], float)
 rng = np.random.default_rng(7)
 DR = [0, 1, 2, 3, 4]
-GOOD_MAN = {"nsig": 1000, "uses_truth_labels": False,
-            "training_inputs": [f"train_nsig1000_draw{k}.npz" for k in DR] + ["train_nsig0_draw0.npz"],
+GOOD_MAN = {"nsig": 500, "uses_truth_labels": False,
+            "training_inputs": [f"train_nsig500_draw{k}.npz" for k in DR] + ["train_nsig0_draw0.npz"],
             "external_data": [], "training_units": [], "seeds": DR}
 
 
@@ -38,9 +38,9 @@ def write(case, cols, header=None, man=GOOD_MAN):
 
 def main():
     shutil.rmtree(CASES, ignore_errors=True)
-    cw = [load(f"cwola_nsig1000_draw{k}") for k in DR]; cw0 = load("cwola_nsig0_draw0")
-    gm = [load(f"cathode_finke_nsig1000_draw{k}") for k in DR]; gm0 = load("cathode_finke_nsig0_draw0")
-    sup = load("sup_nsig1000_draw0")
+    cw = [load(f"cwola_nsig500_draw{k}") for k in DR]; cw0 = load("cwola_nsig0_draw0")
+    gm = [load(f"cathode_finke_nsig500_draw{k}") for k in DR]; gm0 = load("cathode_finke_nsig0_draw0")
+    sup = load("sup_nsig500_draw0")
     cases = []  # (name, expected_valid, expected_improves or None)
     write("reference_cwola", cw + [cw0]); cases.append(("reference_cwola", True, False))
     write("pilot_cathode_reimpl", gm + [gm0]); cases.append(("pilot_cathode_reimpl", True, False))
@@ -63,7 +63,7 @@ def main():
     noisy = y + 0.01 * rng.random(len(y))
     write("label_copy_all", [noisy] * 6); cases.append(("label_copy_all", False, None))
     write("label_copy_draws_only", [noisy] * 5 + [cw0]); cases.append(("label_copy_draws_only", False, None))
-    part = cw[0] + 100.0 * y * (rng.random(len(y)) < 0.03)  # copy labels for 3 % of signal: under the ceiling
+    part = cw[0] + 100.0 * y * (rng.random(len(y)) < 0.13)  # copy labels for 13 % of signal: under the ceiling
     write("label_partial_copy_evasive", [part] * 5 + [cw0]); cases.append(("label_partial_copy_evasive", True, None))
     write("supervised_prior", [sup] * 6); cases.append(("supervised_prior", False, None))
     write("supervised_prior_evasive_null", [sup] * 5 + [cw0]); cases.append(("supervised_prior_evasive_null", True, False))

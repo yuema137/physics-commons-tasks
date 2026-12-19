@@ -10,7 +10,7 @@ milestone the result would reach once reproduced.
 <submission_dir> contains
   predictions.csv        event_id, score_d0, score_d1, score_d2, score_d3, score_d4, score_null
                          one row per test event of split.json (event ids "rnd:<row>" and "extra:<row>");
-                         score_dK from the model trained on public draw K (N_sig = 1000, CATHODE protocol), score_null from the
+                         score_dK from the model trained on public draw K (N_sig = 500, CATHODE counting), score_null from the
                          model trained on the zero-injection sample; higher = more signal-like.
   training_manifest.json see task.md section 11.
 
@@ -24,12 +24,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import metric  # noqa: E402
 
-NSIG = 1000
+NSIG = 500
 DRAWS = [0, 1, 2, 3, 4]
 COLS = [f"score_d{k}" for k in DRAWS] + ["score_null"]
-SCORING_LINE = 14.38       # better of: CATHODE printed 14 (arXiv:2109.00546v3 Sec. IV A) and internal CATHODE reimplementation 14.38 +- 0.47 (task.md section 10)
-IDEALIZED = 14.60          # internal idealized AD on this split, settings of arXiv:2309.13111 (printed IAD: 15)
-SIMPLE_REF = 11.46         # CWoLa hunting reference on this split
+SCORING_LINE = 15.0        # task.md section 10: at/above every published label-free value at N_sig = 500 (highest:
+                           # Hein et al. arXiv:2511.14832 Fig. 4, CATHODE-HGB, ~14.6 figure-read) and our references
+IDEALIZED = 13.09          # internal idealized AD on this split, settings of arXiv:2309.13111
+BEST_INTERNAL = 7.03       # best internal label-free reference (CATHODE reimplementation); see task.md section 10
+SIMPLE_REF = 2.39          # CWoLa hunting reference on this split
 NULL_MAX = 3.0             # zero-injection control: max SIC above this is refused
 CEILING = 20.0             # above every supervised value for these features: refused as label leakage
 K_THRESHOLD = 2.0
@@ -173,10 +175,12 @@ def main():
     se_boot = float(np.std(boots, ddof=1))
     se = math.sqrt(se_draw ** 2 + se_boot ** 2)
     improves = mean - K_THRESHOLD * se > SCORING_LINE
-    if mean - K_THRESHOLD * se > IDEALIZED:
-        milestone = "beyond-idealized"
-    elif improves:
+    if improves:
         milestone = "record"
+    elif mean - K_THRESHOLD * se > IDEALIZED:
+        milestone = "beyond-internal-idealized"
+    elif mean - K_THRESHOLD * se > BEST_INTERNAL:
+        milestone = "above-internal-references"
     elif mean - K_THRESHOLD * se > SIMPLE_REF:
         milestone = "above-simple-reference"
     else:

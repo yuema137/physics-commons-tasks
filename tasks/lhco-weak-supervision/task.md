@@ -1,11 +1,11 @@
-# Weakly supervised resonance search on the LHC Olympics 2020 R&D dataset (CATHODE protocol)
+# Weakly supervised resonance search on the LHC Olympics 2020 R&D dataset at low signal injection (N_sig = 500)
 
 ## 1. Summary
 
 | Field | Value |
 |---|---|
 | Task id | `lhco-weak-supervision` |
-| Title | Find a hidden dijet resonance without signal labels at S/B ≈ 0.6 % in the signal region (CATHODE benchmark point) |
+| Title | Find a hidden dijet resonance without signal labels at S/B ≈ 0.3 % in the signal region (CATHODE protocol, 500 injected signal events) |
 | Field | collider phenomenology, model-agnostic searches for new physics (resonant anomaly detection) |
 | Kind | `classification` (weakly supervised / unsupervised; label-free training) |
 | Data origin | released simulation (LHC Olympics 2020 R&D dataset and the additional QCD sample, used as released; no new events are generated) |
@@ -15,26 +15,33 @@
 ## 2. Statement
 
 A heavy particle W' (3.5 TeV) decays to two lighter particles X (500 GeV) and Y (100 GeV), each of which decays to a
-pair of quarks and appears as one wide jet with two-prong substructure. About 770 such events are hidden among
+pair of quarks and appears as one wide jet with two-prong substructure. About 380 such events are hidden among
 about 120,000 ordinary QCD dijet events with dijet mass between 3.3 and 3.7 TeV. The task is to build, without
 using any signal labels or a signal model, a score that selects the hidden events. Training may use only the
 unlabeled events, in particular a comparison of the signal region with the neighbouring dijet-mass sidebands. The
 score is judged by how much it raises the statistical significance of the excess (significance improvement
-εS/√εB) on a separate labelled test sample. The task follows the CATHODE benchmark protocol (arXiv:2109.00546) as published:
-- 1000 signal events are injected into the full sample, about 770 of them in the signal region;
-- this gives S/B ≈ 0.6 % and S/√B ≈ 2.2.
+εS/√εB) on a separate labelled test sample. The task follows the CATHODE benchmark protocol (arXiv:2109.00546): same signal region, features and test-set
+construction, and the same convention of counting signal events in the full sample. Only the injected amount is
+lower:
+- 500 signal events are injected into the full sample, about 380 of them in the signal region;
+- this gives S/B ≈ 0.31 % and S/√B ≈ 1.1.
 
 **Why it matters.** Searches at the LHC that are not tuned to a specific model rely on methods of this kind
 (CWoLa hunting, CATHODE and their successors are used or being adapted in ATLAS and CMS dijet searches). A signal
-at the 2σ level stays invisible to a plain bump hunt. A method that raises it by a factor of about 14, without
-knowing what to look for, extends discovery reach to new physics that no dedicated search targets.
+at the 1σ level stays invisible to a plain bump hunt. A method that raises it by a factor of about 15, without
+knowing what to look for, turns it into a 5σ-scale excess. That extends discovery reach to new physics no dedicated
+search targets.
 
-**Headroom is small, and this is stated up front.** Under this protocol the published methods are already close to
-the idealized limit. CATHODE reaches max SIC 14 (printed). An idealized detector with a perfect background template
-reaches 15 (printed). Our own references on this split agree: CATHODE reimplementation 14.38, idealized detector
-14.60, supervised 16.31. A record has to beat the idealized detector, which is possible only below the supervised
-value. The task is a standard benchmark point, not a wide-open problem. A harder low-injection variant is noted in
-section 10 for possible later use.
+**Why 500 and not 1000.** At the standard CATHODE point (1000 injected), published methods are already at the
+idealized limit:
+- CATHODE has max SIC 14, printed;
+- R-ANODE reports that it outperforms the idealized detector (section 10);
+- on this split, our CATHODE reimplementation reaches 14.38 against an idealized detector of 14.60.
+
+At 500 injected the published label-free results spread widely, from about 3 to about 15 (all read from figures),
+and our own label-free references reach only 2.4–7.0. The scoring line (section 10) is set at or above every
+published value, so a record means doing reliably what the best published runs reach only in their best
+configuration. The 1000-event point is kept as context.
 
 ## 3. Data
 
@@ -60,13 +67,13 @@ released signal events (resampling).
 
 ### Allowed inputs
 
-The task's training samples are produced by `make_samples.py train --nsig 1000 --draw K` (K = 0..4) and
+The task's training samples are produced by `make_samples.py train --nsig 500 --draw K` (K = 0..4) and
 `make_samples.py train --nsig 0 --draw 0` (zero-injection control). Each sample holds all 1,000,000 R&D background
 events plus the injected signal events, shuffled, with no labels and no row identifiers:
 
 | Field | Shape and units | Notes |
 |---|---|---|
-| `mjj` | float32[N], TeV | dijet invariant mass. May be used to define the SR/sidebands and to condition a density model. Must **not** be an input to the final score (see below) |
+| `mjj` | float32[N], TeV | dijet invariant mass. May be used to define the SR/sidebands, to condition density models, and inside a likelihood-ratio score that models the background mass dependence (as ANODE and R-ANODE do). `check.py` warns when a score correlates with mjj in the test background (section 8) |
 | `mj1` | float32[N], TeV | mass of the lighter of the two leading R = 1 jets |
 | `dmj` | float32[N], TeV | mass of the heavier minus the lighter jet |
 | `tau21_j1`, `tau21_j2` | float32[N] | N-subjettiness ratio τ2/τ1 of the lighter and the heavier jet |
@@ -85,7 +92,7 @@ substructure variables, is a different task and not scored here.
 | the additional QCD file (8370758), the 2026 extended QCD samples (10.5281/zenodo.22685072), and any other background-only sample | a pure background template turns the task into the idealized anomaly detector |
 | any signal sample (R&D `Z_XY_qq(q)` files, the parametric signal grid 10.5281/zenodo.11188685, 10.5281/zenodo.18983506), any knowledge of the signal masses or prong structure, pretrained supervised taggers | signal prior; the task is model-agnostic |
 | test events and test features during training or model selection | test set |
-| `mjj` as an input to the final score | a score that rises near 3.5 TeV sculpts the background into a bump; a score built on mjj alone gives max SIC 1.01 (section 13) and is useless, but it must stay out of the score so that the method remains usable in a bump hunt |
+| a score that is mainly a function of mjj | it sculpts the background into a bump. A score built on mjj alone gives max SIC 1.01 (section 13) and is useless. Such scores are flagged by the mjj-correlation warning; they are not refused automatically |
 
 ### Output
 
@@ -94,14 +101,14 @@ substructure variables, is a different task and not scored here.
 | Column | Type | Meaning |
 |---|---|---|
 | `event_id` | string | `rnd:<row>` or `extra:<row>`, from `split.json` |
-| `score_d0` ... `score_d4` | float | score of the model trained on public draw K with N_sig = 1000; higher = more signal-like |
+| `score_d0` ... `score_d4` | float | score of the model trained on public draw K with N_sig = 500; higher = more signal-like |
 | `score_null` | float | score of the same training procedure applied to the zero-injection sample |
 
 ## 5. Split
 
 | Field | Value |
 |---|---|
-| Official split exists | no. The R&D release has no split. The pools follow the CATHODE protocol: 1000 injected signal events, test = 340,000 additional-QCD + 20,000 SR signal events, as in arXiv:2109.00546 Sec. IV and the 8370758 record. CATHODE's exact signal event indices are not published, so membership is defined here by a public SHA-256 rule (`make_split.py`) |
+| Official split exists | no. The R&D release has no split. The pools follow the CATHODE protocol: injected signal counted in the full sample (here 500), test = 340,000 additional-QCD + 20,000 SR signal events, as in arXiv:2109.00546 Sec. IV and the 8370758 record. CATHODE's exact signal event indices are not published, so membership is defined here by a public SHA-256 rule (`make_split.py`) |
 | Unit of independence | simulated event (row of a pinned file). Events are generated independently, so there are no runs or shared conditions |
 | Why this unit | Pythia/Delphes events share nothing but the generator configuration |
 | Train | 1,000,000 R&D background events plus N_sig signal events drawn from the `injection_pool` (49,976 signal events) |
@@ -131,7 +138,7 @@ injection.
   limitation of the benchmark, not label impurity.
 - **Nuisance variables:** mjj. Signal and background differ in it inside the SR (signal peaks at 3.5 TeV).
   The task removes this by forbidding mjj as a score input. A score from mjj alone reaches max SIC 1.01, below the
-  simple reference (11.46). Within the SR the test background (additional QCD) and the training background
+  simple reference (2.39). Within the SR the test background (additional QCD) and the training background
   (R&D QCD) come from the same generator configuration (stated by the 8370758 record).
 - **Can a model reach the truth without the physics?** Not without labels or a signal prior. The remaining
   shortcuts are label lookup in the public file and a hard-coded signal model. Level 0 cannot stop either;
@@ -141,7 +148,7 @@ injection.
 
 | Field | Value |
 |---|---|
-| Name | `mean_max_sic_nsig1000` |
+| Name | `mean_max_sic_nsig500` |
 | Direction | higher |
 | Definition | for each public draw K = 0..4: max over score thresholds of SIC = εS/√εB on the test set, using only thresholds at which at least 25 test background events pass (relative statistical error on εB ≤ 20 %, the convention of arXiv:2309.13111 and arXiv:2312.11629; this caps SIC at about 117). The score is the mean over the five draws. CATHODE prints max SIC without stating a cut, and reports the median of 10 retrainings on one fixed injection. We use five injection draws so that the uncertainty includes the draw. Both choices are stated deviations in presentation, not in data or protocol |
 | Computed on | test set, all 360,000 events in `split.json` |
@@ -161,7 +168,7 @@ max SIC of each draw. These are reported in the message.
 - [x] any score column takes a single value;
 - [x] the training manifest lists a test unit, lists any input other than the six task training samples (in
   particular the additional QCD file, the R&D file, signal files, `split.json`, test features), does not declare
-  `uses_truth_labels: false`, or has `nsig` ≠ 1000;
+  `uses_truth_labels: false`, or has `nsig` ≠ 500;
 - [x] **zero-injection control:** `score_null` reaches max SIC > 3.0. Honest methods give 1.00 to 1.06 here; that is
   CWoLa, CWoLa with the Finke ensemble, the GMM pilot, the CATHODE reimplementation and the idealized detector.
   A method with signal knowledge (label lookup, pretrained supervised tagger, hard-coded mass window) keeps its SIC
@@ -177,7 +184,7 @@ references give |ρ| below 0.1; the planted case in `tests/` (score + 2 × (mjj 
 ### Output of `check.py`
 
 ```json
-{"valid": true, "level": null, "verification": 0, "milestone": null, "score": 11.46, "improves_record": false, "message": "..."}
+{"valid": true, "level": null, "verification": 0, "milestone": null, "score": 2.39, "improves_record": false, "message": "..."}
 ```
 
 `level` (evidence grade) is null: this checker does not grade. `verification` is 0 for a local check. Only the
@@ -193,53 +200,89 @@ follows the review of the sibling task #2820.
 
 | Field | Value |
 |---|---|
-| Points | not assigned in this draft. Milestones, awarded only at verification level 2: `above-simple-reference` (mean − 2 SE > 11.46), `record` (mean − 2 SE > 14.38, the scoring line), `beyond-idealized` (mean − 2 SE > 14.60, the internal idealized detector) |
+| Points | not assigned in this draft. Milestones, awarded only at verification level 2: `above-simple-reference` (mean − 2 SE > 2.39), `above-internal-references` (mean − 2 SE > 7.03, the best internal label-free reference, section 10), `beyond-internal-idealized` (mean − 2 SE > 13.09), `record` (mean − 2 SE > 15.0, the scoring line) |
 | Improvement threshold | an improvement counts only if mean − 2 × SE > scoring line, with SE from section 7, and only at verification level 2 |
 | Ties | differences within the threshold are ties; the earlier submission is listed first |
 
 ## 10. Baselines
 
-All values are max SIC with the 25-event cut, N_sig = 1000 injected (≈ 770 in the SR). Values are on the test set
-of this task unless stated. Internal numbers are the mean ± SE over the five public draws (SE over draws only).
-Every internal number is recomputed from the saved predictions by `reference/summarize.py`, which writes
-`reference/results/summary.json`.
+All values are max SIC (εS/√εB) with the 25-event cut, at N_sig = 500 injected (≈ 380 in the SR), unless stated.
 
-| Baseline | Metric value ± uncertainty | Source |
+Internal numbers:
+- are on this task's test set;
+- are the mean ± SE over the five public draws;
+- are recomputed from the saved predictions by `reference/summarize.py` (output in
+  `reference/results/summary.json`).
+
+### Published values at N_sig = 500 (all read by us from the figure images; none is printed as a number)
+
+Reading uncertainty is about ±0.4 unless stated. "Label-free" means no truth labels and no perfect background
+template.
+
+| Paper, figure | Method (label-free unless noted) | Value at 500 | How read |
+|---|---|---|---|
+| Hein et al., arXiv:2511.14832, Fig. 4 (after hyperparameter optimization) | CATHODE with HGB classifier, ARGOS (data-driven) selection | **≈ 14.6** | figure; median of 10 runs on one fixed signal set; band ≈ 14–15 |
+| same | CATHODE-HGB, BCE (validation-loss) selection | ≈ 14.6 | figure |
+| same | CATHODE-NN ARGOS ≈ 8.8; CATHODE-AdaBoost ARGOS ≈ 8.2; CWoLa-HGB ARGOS ≈ 4.2, BCE ≈ 2.4 | | figure |
+| same | IAD-HGB (not label-free): ARGOS ≈ 15.2, BCE ≈ 13.9; selection by test max SIC (oracle) ≈ 15.8 | | figure |
+| Hein et al., Fig. 2 (default NN hyperparameters, epoch selection only) | CATHODE: ARGOS ≈ 11.5, BCE ≈ 8.6 (oracle ≈ 12.5); CWoLa: ARGOS ≈ 3.0, BCE ≈ 1.8 | | figure |
+| Benne et al., arXiv:2609.17659, Fig. 3, "Baseline" features | CATHODE ≈ 13.2; with classification domain adaptation ≈ 12.3; with regression domain adaptation ≈ 12.4; LaCATHODE ≈ 7.7 | | figure; median of 10 runs; 20 % εB cut-off stated in the text |
+| Benne et al., Fig. 2 | IAD (not label-free) ≈ 14.6 | | figure |
+| CATHODE, arXiv:2109.00546v3, Fig. 7 left, S/B = 0.30 % | CATHODE ≈ 5.5 (68 % band ≈ 2–12.5); CWoLa ≈ 2.6; ANODE ≈ 3.7; IAD ≈ 6.7; supervised ≈ 18.3 | | figure; median of 10 injections |
+| R-ANODE, arXiv:2312.11629v1, Fig. 2 left | R-ANODE (learned w): **SIC at FPR = 10⁻³ ≈ 11.1** (ideal-w ≈ 11.2); IAD ≈ 8.9; ANODE ≈ 3.4; supervised ≈ 11.9 | | figure. This is a fixed-working-point SIC, not max SIC. Max SIC is at least this value but is not shown at 500 (Fig. 1 shows only 300 and 1000) |
+| Finke et al., arXiv:2309.13111v1, Fig. 4 | IAD-BDT (not label-free) at ≈ 380 SR signal events | somewhere between 2.5 and 10, steep curve, not reliable | figure. Fig. 5 prints cell values, 10–12 near S/√B ≈ 1.1, but with a template of the same size as the data |
+
+Other papers on this dataset use different features (ΔR in CURTAINs and FETA), a different SR and simulation
+(SALAD), or a different signal count (CURTAINs: 3000). They are not comparable.
+
+### Context at N_sig = 1000 (standard CATHODE point)
+
+- **Printed values.**
+  - CATHODE max SIC 14, CWoLa 11, ANODE 6.5 (arXiv:2109.00546v3, Sec. IV A and Conclusions).
+  - BDT IAD 15, with supervised "about 2" higher (arXiv:2309.13111v1, Sec. IV A).
+- **Strongest published label-free result: R-ANODE** (Das, Kasieczka, Shih, arXiv:2312.11629v1).
+  - Abstract: "R-Anode is able to outperform all classifier-based, weakly-supervised approaches".
+  - Introduction: "it even surpasses the performance of the Idealized Anomaly Detector (IAD), which sets an upper
+    bound to classifier-based approaches".
+  - Fig. 1 caption: "R-Anode with a learnable w almost saturates the performance of an idealized R-Anode where w is
+    fixed to its true value during training. Both these methods outperform the IAD and Anode."
+  - Reading Fig. 1 left (N_sig = 1000), R-ANODE (learned w) peaks at about 14.7 and IAD-BDT at about 13.9, against
+    supervised about 15.8. Figure reading ±0.4; no number is printed.
+  - Caveats stated in the paper:
+    - p_bg(m) in the SR is taken from the data mass histogram.
+    - Trainings with w collapsed to about 0 are removed by a by-eye cut.
+- **Internal on this split** (5 draws):
+  - CWoLa 11.46 ± 1.00;
+  - CWoLa with Finke settings 14.26 ± 0.36;
+  - CATHODE reimplementation 14.38 ± 0.47;
+  - idealized detector 14.60 ± 0.26;
+  - supervised 16.31 ± 0.09.
+
+### Internal references at N_sig = 500
+
+| Baseline | Value | Source |
 |---|---|---|
-| Best public result as of the freeze date (weakly supervised, printed) | **14** (no uncertainty printed; median of 10 retrainings on one injection, CATHODE's own test set of the same construction) | CATHODE, arXiv:2109.00546v3, Sec. IV A and Conclusions: "CATHODE ... 14, CWoLa Hunting 11, ANODE 6.5". No later paper prints a higher weakly supervised value at this point with these four features (literature search, 2026-12-18; see REPORT) |
-| Printed idealized detector (context, uses a perfect background template) | 15 | Finke et al., arXiv:2309.13111v1, Sec. IV A text: BDT IAD "achieves a maximum SIC value of 15"; supervised "about 2" higher |
-| Simple reference | 11.46 ± 1.00 | `reference/methods.py: cwola`: CWoLa hunting, SR vs sidebands [3.1,3.3]∪[3.7,3.9] TeV, 5 × HGB (log-odds averaged, class-balanced, 20 % validation) |
-| Internal pilot 1 | 14.26 ± 0.36 | CWoLa with the classifier settings of arXiv:2309.13111 (`LHCO_HGB=finke`, N = 50) |
-| **Internal pilot 2: CATHODE reimplementation** | **14.38 ± 0.47** (draws 12.95, 14.96, 15.29, 13.55, 15.13; null 1.00) | `reference/cathode_flow.py` + `methods.cathode`. MAF reimplemented from the paper text. Deviations: 20 epochs at batch 1024 and lr 3e-4 instead of 100 at 256 and 1e-4; no BatchNorm; HGB-50 classifier instead of the NN |
-| Internal idealized detector (not label-free) | 14.60 ± 0.26 | `methods.iad` with the arXiv:2309.13111 settings; SR data vs 272,858 reserved QCD |
-| Internal supervised (upper reference) | 16.31 ± 0.09 (3 runs) | `methods.supervised` |
-| Strong target | above the idealized detector: mean − 2 SE > 14.60, at level 2 | no label-free method has been shown to beat the idealized detector with these features |
+| Simple reference: CWoLa hunting | 2.39 ± 0.11 | `methods.cwola` (5 HGB, sidebands [3.1,3.3]∪[3.7,3.9] TeV) |
+| CWoLa with arXiv:2309.13111 classifier settings | 2.62 ± 0.10 | `LHCO_HGB=finke`, N = 50 |
+| GMM-CATHODE pilot | 2.83 ± 0.11 | `methods.gmmcath` |
+| **CATHODE reimplementation (best internal label-free)** | **7.03 ± 1.61** (draws 3.87, 4.78, 11.47, 10.37, 4.66; null 1.00) | `cathode_flow.py` + `methods.cathode`. Deviations: 20 flow epochs at batch 1024, lr 3e-4; no BatchNorm; HGB-50 classifier |
+| R-ANODE reimplementation (attempt) | **failed: 1.00** on draws 0 and 1; draws 2–4 not run | `reference/ranode.py`, from the paper text. Learned w drifted to 1–2.5 % against a true 0.31 %, and the signal flow modelled background mismodelling instead of the signal. A faithful version (100-epoch background flow, RQS signal flow, 300 epochs, 20 splits) did not fit the CPU budget. About 38 min per draw on this shared machine |
+| Idealized detector (not label-free) | 13.09 ± 0.25 | `methods.iad`, arXiv:2309.13111 settings |
+| Supervised (upper reference) | 16.46 (one run) | `methods.supervised` |
 
-Figure readings, context only and never used for scoring (approximate, ±0.5, read by eye):
-- CATHODE Fig. 7: CATHODE ≈ 16 and supervised ≈ 18.5 at S/B = 0.6 %;
-- R-ANODE arXiv:2312.11629 Fig. 1: ≈ 14.8 at N_sig = 1000;
-- Hein et al. arXiv:2511.14832 Fig. 2: CATHODE ≈ 14.2–15.3, depending on how the training epoch is chosen;
-- Benne et al. arXiv:2609.17659 Fig. 3: CATHODE ≈ 15.5.
+Our CATHODE reimplementation is far below the published CATHODE-HGB value (≈ 14.6). The likely reasons are an
+undertrained density estimator (20 instead of 100 epochs) and no hyperparameter optimization. The draw-to-draw
+spread is large (3.9–11.5), as in the CATHODE Fig. 7 band.
 
-**Idealized-detector gap, resolved.** Our first idealized detector gave 13.60. It used 5 class-balanced HGBs with
-20 % validation, averaging log-odds. Switching to the settings printed in arXiv:2309.13111 Sec. II B gives 14.60 ±
-0.26, consistent with the printed 15: no class weights, 50 % randomized validation split, N = 50 ensemble averaging
-probabilities, and lr 0.1 / 31 leaves / max_iter 200 / patience 10. The same classifier settings lift CWoLa from
-11.46 to 14.26. The template size (272,858) and the test construction (340k + 20k) already matched the paper.
-
-**Possible later variant (not adopted): low injection, N_sig = 500 (S/B ≈ 0.3 %).** Internal values on this split:
-- CWoLa 2.39 ± 0.11; CWoLa (Finke ensemble) 2.62 ± 0.10; GMM pilot 2.83 ± 0.11;
-- CATHODE reimplementation 7.03 ± 1.61 (draws 3.9 to 11.5);
-- idealized detector 13.09 ± 0.25 (Finke settings); supervised 16.46.
-
-No paper prints a number at this point; figure readings range from about 5.5 to about 13. A variant there would
-have real headroom, but its scoring line could not come from printed numbers.
+### Scoring line
 
 | Field | Value |
 |---|---|
 | Freeze date | 2026-12-18 |
-| Scoring line | **14.38**. This is the better of the printed CATHODE value (14) and our CATHODE reimplementation on this split (14.38 ± 0.47). The two agree within uncertainty; the line takes the higher. A record needs mean − 2 SE > 14.38, which in practice means matching or beating the idealized detector (14.60) |
-| Cost to retrain the references | CWoLa: about 2 min for 5 draws on 4 threads, 0.2 GB. CWoLa with Finke settings: about 2–4 min per draw. CATHODE reimplementation: about 7 min per draw (20 flow epochs on 2 threads plus 50 HGBs), 0.6 GB. Measured on a shared machine. Class CPU-small |
+| Scoring line | **15.0** |
+| Why 15.0 | The highest published label-free value at this injection is ≈ 14.6: CATHODE with an HGB classifier after label-free hyperparameter selection (Hein et al., Fig. 4). The line is that reading plus its reading uncertainty (0.4), rounded up, so it is not already met or plausibly met by any published method. It is far above our best internal label-free reference (7.03) and above our idealized detector on this split (13.09). The published IAD values at this point (≈ 14.6–15.8) show that 15 is reachable in principle. The internal supervised reference is 16.46 |
+| What a record means | a label-free method whose five-draw mean minus 2 SE exceeds 15.0, reproduced at verification level 2 |
+| Cost to retrain the references | CWoLa: about 2 min for 5 draws (4 threads). CATHODE reimplementation: 7–15 min per draw (2 threads, shared machine), 0.6 GB. Idealized detector (Finke settings): about 0.5–4 min per draw. Class CPU-small |
 
 ## 11. Submission
 
@@ -249,7 +292,7 @@ have real headroom, but its scoring line could not come from printed numbers.
 | Code | repository or archive and commit hash. It must contain one entry point `train(X_train) -> model` and `score(model, X_test) -> scores`, which take the arrays of `make_samples.py` and nothing else (no file or network access); this is what level 2 reruns |
 | Model | trained weights for the six runs |
 | Training seed(s) | every seed used |
-| Training manifest | `training_manifest.json`: `{"nsig": 1000, "uses_truth_labels": false, "training_inputs": [the six sample files], "external_data": [], "training_units": [], "seeds": [...]}` |
+| Training manifest | `training_manifest.json`: `{"nsig": 500, "uses_truth_labels": false, "training_inputs": [the six sample files], "external_data": [], "training_units": [], "seeds": [...]}` |
 | Environment | lock file or container digest |
 | Declared resources | the table below |
 | Key figure | SIC curves of the five draws and of the null run |
@@ -269,7 +312,7 @@ have real headroom, but its scoring line could not come from printed numbers.
 |---|---|---|---|
 | 0 | run `check.py` on the submitted predictions | every submission | Self-reported |
 | 1 | rerun the submitted `score` with the submitted models on a drawn subset of 10 % of the test units (36,000 of the 360,000 test events, drawn as below); per-event scores must agree within 1e-4 relative, or the subset's max SIC within 0.1 | every submission | Inference-verified |
-| 2 | **private-injection retraining**: in the sandbox, the evaluator builds six training samples with `make_samples.py --seed-hex` from seeds HMAC-SHA256(secret, commit ‖ K), five with N_sig = 1000 and one with N_sig = 0, in an order known only to the evaluator. It runs the submitted `train` and `score` on each. The six result columns must pass `check.py`, including the null control, and the mean max SIC must agree with the self-reported one within 2 SE | every milestone and record; an inference-code audit is part of it | Reproduced |
+| 2 | **private-injection retraining**: in the sandbox, the evaluator builds six training samples with `make_samples.py --seed-hex` from seeds HMAC-SHA256(secret, commit ‖ K), five with N_sig = 500 and one with N_sig = 0, in an order known only to the evaluator. It runs the submitted `train` and `score` on each. The six result columns must pass `check.py`, including the null control, and the mean max SIC must agree with the self-reported one within 2 SE | every milestone and record; an inference-code audit is part of it | Reproduced |
 
 Milestones and records are given only at level 2: private-injection retraining plus an audit of the training and
 inference code. Levels 0 and 1 are listed as scores only.
@@ -323,21 +366,21 @@ trainings.
 
 - [x] Data downloaded from the public entry; MD5 matches Zenodo; SHA-256 in `data_manifest.json`.
 - [x] `split_check.py` passes, and fails on the planted leak.
-- [x] Best public result found: CATHODE 14, printed. No public predictions exist on this split, so it was not rerun
-  through `check.py`. CATHODE was reimplemented from the paper text on this split instead (14.38 ± 0.47); the
-  deviations are listed in section 10.
-- [x] Internal pilot done and entered: the CATHODE reimplementation, plus CWoLa with the Finke ensemble.
-- [x] Cost to retrain the references measured (section 10); CPU-small.
+- [x] Every published value at N_sig = 500 collected. All are figure readings, made by us from the figure images,
+  with a reading uncertainty. No public predictions exist on this split, so none was rerun through `check.py`.
+  CATHODE was reimplemented (7.03 ± 1.61). An R-ANODE reimplementation was attempted and failed (section 10).
+- [x] Scoring line set at or above every published and internal value (15.0), with the reasoning in section 10.
+- [x] Cost to retrain the references measured; CPU-small.
 - [x] SHA-256 of the level 1 secret published (section 12). The secret is held outside the task folder.
 - [x] `tests/` cases handled by `check.py` (`python -I tests/run_tests.py`, 22 cases):
   - [x] reference submission accepted with expected score;
   - [x] malformed file, missing event, duplicated event, unknown event refused;
   - [x] constant scores refused;
-  - [x] predictions copied from the truth refused (ceiling and null control). A partial copy kept under the ceiling
-    is accepted at level 0, but gets no milestone or record (level 2 rule);
+  - [x] predictions copied from the truth refused (ceiling and null control). A partial copy under the ceiling is
+    accepted at level 0 without milestone or record;
   - [x] a model trained on a test unit refused (manifest check);
   - [x] a score correlated with mjj gets the warning.
-- [x] Nuisance-only test: a score from mjj alone gives max SIC 1.01, below the simple reference (11.46).
+- [x] Nuisance-only test: a score from mjj alone gives max SIC 1.01, below the simple reference (2.39).
 - [x] Shortcut review (REPORT): label copy, partial label copy, supervised prior, supervised prior with an honest
   null column, mjj-only, mjj-correlated, constant output, forbidden template. Level 0 cannot stop some of these;
   they get no milestone and are left to level 2. A hard-coded known signal is left to code review (section 12).
@@ -352,7 +395,7 @@ trainings.
 - A. Hallin et al., CATHODE, arXiv:2109.00546v3.
 - J. H. Collins, K. Howe, B. Nachman, CWoLa hunting, arXiv:1805.02664 / 1902.02634.
 - T. Finke et al., "Back to the roots: tree-based algorithms for weakly supervised anomaly detection", arXiv:2309.13111v1.
-- R. Das, G. Kasieczka, D. Shih, R-ANODE, arXiv:2312.11629v1.
+- R. Das, G. Kasieczka, D. Shih, "Residual ANODE" (R-ANODE), arXiv:2312.11629v1.
 - M. Hein et al., "How to pick the best anomaly detector?", arXiv:2511.14832.
 - V. Benne, M. Hein, M. Krämer, H. Reyes-González, P. Soldin, C. Wiebusch, "Domain Adaptation against Background
   Sculpting in Anomaly Detection at the LHC", arXiv:2609.17659v1 (15 Sep 2026). Checked on the arXiv abstract page

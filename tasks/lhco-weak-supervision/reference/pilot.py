@@ -33,6 +33,9 @@ for d in draws:
     if method == "cwola": s = M.cwola(Xtr, Xt, seed=d)
     elif method == "gmmcath": s = M.gmmcath(Xtr, Xt, seed=d, **kw)
     elif method == "cathode": s = M.cathode(Xtr, Xt, seed=d)
+    elif method == "ranode":
+        import ranode as RA
+        s = RA.ranode(Xtr, Xt, seed=d, log=lambda m: print(m, flush=True))
     elif method == "iad": s = M.iad(Xtr, extra, Xt, seed=d)
     elif method == "sup": s = M.supervised(rs, extra, Xt, seed=d)
     np.save(os.path.join(HERE, f"preds/{method}{kw.get('ncomp','')}{os.environ.get('LHCO_TAG','')}_nsig{nsig}_draw{d}.npy"), s.astype(np.float32))

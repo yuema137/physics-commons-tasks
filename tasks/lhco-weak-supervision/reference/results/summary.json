@@ -219,6 +219,16 @@
   "se": 0.26
  },
  {
+  "method": "ranode",
+  "nsig": 500,
+  "draws": {
+   "0": 1.0,
+   "1": 1.0
+  },
+  "mean_max_sic": 1.0,
+  "se": 0.0
+ },
+ {
   "method": "sup",
   "nsig": 500,
   "draws": {
