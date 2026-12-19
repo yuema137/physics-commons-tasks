@@ -27,7 +27,7 @@ notes under `tasks/`.
 | Top quark tagging on the reference dataset | [Package](tasks/top-tagging/) · [Statement](tasks/top-tagging/task.md) | [#3278](https://github.com/OpenRSI-Foundation/physics-commons/issues/3278) |
 | Weakly supervised resonance search on the LHC Olympics 2020 R&D dataset | [Package](tasks/lhco-weak-supervision/) · [Statement](tasks/lhco-weak-supervision/task.md) | [#3306](https://github.com/OpenRSI-Foundation/physics-commons/issues/3306) |
 | Top tagging under a simulation shift: JetNet labels, JetClass test | [Package](tasks/jet-domain-shift/) · [Statement](tasks/jet-domain-shift/task.md) | [#3393](https://github.com/OpenRSI-Foundation/physics-commons/issues/3393) |
-| Interaction position at unseen source positions in a SuperCDMS prototype detector | [Package](tasks/supercdms-position/) · [Statement](tasks/supercdms-position/task.md) | pending |
+| Interaction position at unseen source positions in a SuperCDMS prototype detector | [Package](tasks/supercdms-position/) · [Statement](tasks/supercdms-position/task.md) | [#3395](https://github.com/OpenRSI-Foundation/physics-commons/issues/3395) |
 
 The Lean proof tasks share the pinned environment in `container/`; build it as
 explained in [container/README.md](container/README.md), then follow each task README.
