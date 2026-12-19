@@ -1,0 +1,19 @@
+{
+ "labelled_training_data": "JetNet Zenodo 6975118 v2, files g.hdf5 q.hdf5 t.hdf5",
+ "jetnet_files": [
+  "g.hdf5",
+  "q.hdf5",
+  "t.hdf5"
+ ],
+ "jetclass_files_used_unlabelled": [],
+ "jetclass_labels_used": false,
+ "model_selection_data": "JetNet validation split only",
+ "info": {
+  "method": "HistGBDT(mass30, tau21, tau32) on JetNet",
+  "seed": 5,
+  "jetnet_val_acc": 0.8396307142313836,
+  "train_seconds": 0.9490270614624023,
+  "inference_seconds_excluding_features": 3.1034367084503174
+ },
+ "threshold_calibration": "none: fixed 0.5 on a model trained on JetNet with positive-class weight 2"
+}

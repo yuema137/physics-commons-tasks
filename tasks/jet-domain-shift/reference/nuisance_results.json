@@ -1,0 +1,154 @@
+{
+ "n_jetclass": 4000000,
+ "n_top": 2000000,
+ "quantiles_pt": {
+  "top": [
+   506.86,
+   537.15,
+   586.69,
+   668.43,
+   841.11
+  ],
+  "qcd": [
+   507.3,
+   540.14,
+   595.17,
+   687.16,
+   870.28
+  ]
+ },
+ "jetnet_quantiles_pt": {
+  "top": [
+   872.73,
+   953.13,
+   991.08,
+   1025.58,
+   1135.19
+  ],
+  "qcd": [
+   881.18,
+   996.07,
+   1036.7,
+   1131.75,
+   1390.04
+  ]
+ },
+ "single_auc_pt": 0.52437116316425,
+ "quantiles_abs_eta": {
+  "top": [
+   0.06,
+   0.31,
+   0.65,
+   1.06,
+   1.62
+  ],
+  "qcd": [
+   0.06,
+   0.32,
+   0.67,
+   1.09,
+   1.65
+  ]
+ },
+ "jetnet_quantiles_abs_eta": {
+  "top": [
+   0.05,
+   0.25,
+   0.52,
+   0.86,
+   1.35
+  ],
+  "qcd": [
+   0.05,
+   0.27,
+   0.57,
+   0.94,
+   1.49
+  ]
+ },
+ "single_auc_abs_eta": 0.5106225475341251,
+ "quantiles_n_constituents": {
+  "top": [
+   33.0,
+   42.0,
+   49.0,
+   58.0,
+   74.0
+  ],
+  "qcd": [
+   13.0,
+   22.0,
+   32.0,
+   45.0,
+   68.0
+  ]
+ },
+ "jetnet_quantiles_n_constituents": {
+  "top": [
+   30.0,
+   30.0,
+   30.0,
+   30.0,
+   30.0
+  ],
+  "qcd": [
+   20.0,
+   30.0,
+   30.0,
+   30.0,
+   30.0
+  ]
+ },
+ "single_auc_n_constituents": 0.7826445152822501,
+ "quantiles_mass30": {
+  "top": [
+   114.1,
+   135.8,
+   149.4,
+   162.3,
+   185.3
+  ],
+  "qcd": [
+   22.7,
+   41.5,
+   61.7,
+   95.5,
+   169.2
+  ]
+ },
+ "jetnet_trained_nuisance(pt,eta,n30)": {
+  "acc_at_0.5": 0.50984075,
+  "auc": 0.693960885157625,
+  "best_threshold_acc": 0.697453
+ },
+ "oracle_nuisance(pt)": {
+  "acc_at_0.5": 0.519159,
+  "auc": 0.5241673911705,
+  "best_threshold_acc": 0.5193715
+ },
+ "oracle_nuisance(pt,eta)": {
+  "acc_at_0.5": 0.523494,
+  "auc": 0.533237498887,
+  "best_threshold_acc": 0.5237225
+ },
+ "oracle_nuisance(n)": {
+  "acc_at_0.5": 0.7429035,
+  "auc": 0.7929978121155,
+  "best_threshold_acc": 0.742877
+ },
+ "oracle_nuisance(pt,eta,n,n30)": {
+  "acc_at_0.5": 0.747105,
+  "auc": 0.8024719554120001,
+  "best_threshold_acc": 0.7470595
+ },
+ "oracle_mass_only (physics, not nuisance)": {
+  "acc_at_0.5": 0.890557,
+  "auc": 0.9393474963829999,
+  "best_threshold_acc": 0.8904835
+ },
+ "oracle_mass_tau (physics, in-domain upper ref)": {
+  "acc_at_0.5": 0.911389,
+  "auc": 0.968715370772,
+  "best_threshold_acc": 0.9113875
+ }
+}

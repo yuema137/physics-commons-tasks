@@ -1,0 +1,21 @@
+{
+ "labelled_training_data": "JetNet Zenodo 6975118 v2, files g.hdf5 q.hdf5 t.hdf5",
+ "jetnet_files": [
+  "g.hdf5",
+  "q.hdf5",
+  "t.hdf5"
+ ],
+ "jetclass_files_used_unlabelled": [],
+ "jetclass_labels_used": false,
+ "model_selection_data": "JetNet validation split only",
+ "info": {
+  "method": "pfn boost=True",
+  "seed": 2,
+  "epochs": 12,
+  "jetnet_val_acc": 0.8698276877403259,
+  "train_seconds": 412.451199054718,
+  "inference_seconds": 194.9470100402832,
+  "n_params": 31649
+ },
+ "threshold_calibration": "none: fixed 0.5 on a model trained on JetNet with positive-class weight 2"
+}

@@ -1,0 +1,21 @@
+{
+ "labelled_training_data": "JetNet Zenodo 6975118 v2, files g.hdf5 q.hdf5 t.hdf5",
+ "jetnet_files": [
+  "g.hdf5",
+  "q.hdf5",
+  "t.hdf5"
+ ],
+ "jetclass_files_used_unlabelled": [
+  "val_5M/ZJetsToNuNu_120.root",
+  "val_5M/ZJetsToNuNu_121.root"
+ ],
+ "jetclass_labels_used": false,
+ "model_selection_data": "JetNet validation split only",
+ "info": {
+  "method": "HistGBDT(mass30,tau21,tau32) + QCD-pool threshold",
+  "seed": 5,
+  "t_star": 0.5792359792114341,
+  "jetnet_qcd_mistag": 0.19267465586113747
+ },
+ "threshold_calibration": "cut set so that the QCD-pool acceptance (val_5M ZJetsToNuNu_120,121) equals the JetNet-validation QCD mistag at 0.5; scores mapped monotonically to put it at 0.5"
+}

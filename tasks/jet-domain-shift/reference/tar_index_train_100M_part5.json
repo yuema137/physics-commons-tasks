@@ -1,0 +1,602 @@
+[
+ {
+  "name": "HToBB_050.root",
+  "type": "0",
+  "data_offset": 512,
+  "bytes": 161234741
+ },
+ {
+  "name": "HToBB_051.root",
+  "type": "0",
+  "data_offset": 161235968,
+  "bytes": 161260346
+ },
+ {
+  "name": "HToBB_052.root",
+  "type": "0",
+  "data_offset": 322497024,
+  "bytes": 161125334
+ },
+ {
+  "name": "HToBB_053.root",
+  "type": "0",
+  "data_offset": 483622912,
+  "bytes": 161422847
+ },
+ {
+  "name": "HToBB_054.root",
+  "type": "0",
+  "data_offset": 645046272,
+  "bytes": 161475965
+ },
+ {
+  "name": "HToBB_055.root",
+  "type": "0",
+  "data_offset": 806522880,
+  "bytes": 160999389
+ },
+ {
+  "name": "HToBB_056.root",
+  "type": "0",
+  "data_offset": 967522816,
+  "bytes": 161269804
+ },
+ {
+  "name": "HToBB_057.root",
+  "type": "0",
+  "data_offset": 1128793600,
+  "bytes": 161210623
+ },
+ {
+  "name": "HToBB_058.root",
+  "type": "0",
+  "data_offset": 1290004992,
+  "bytes": 161248216
+ },
+ {
+  "name": "HToBB_059.root",
+  "type": "0",
+  "data_offset": 1451253760,
+  "bytes": 160898680
+ },
+ {
+  "name": "HToCC_050.root",
+  "type": "0",
+  "data_offset": 1612153344,
+  "bytes": 148460273
+ },
+ {
+  "name": "HToCC_051.root",
+  "type": "0",
+  "data_offset": 1760614400,
+  "bytes": 148708950
+ },
+ {
+  "name": "HToCC_052.root",
+  "type": "0",
+  "data_offset": 1909324288,
+  "bytes": 148879133
+ },
+ {
+  "name": "HToCC_053.root",
+  "type": "0",
+  "data_offset": 2058204160,
+  "bytes": 148685757
+ },
+ {
+  "name": "HToCC_054.root",
+  "type": "0",
+  "data_offset": 2206890496,
+  "bytes": 148498356
+ },
+ {
+  "name": "HToCC_055.root",
+  "type": "0",
+  "data_offset": 2355389440,
+  "bytes": 148524036
+ },
+ {
+  "name": "HToCC_056.root",
+  "type": "0",
+  "data_offset": 2503914496,
+  "bytes": 148679505
+ },
+ {
+  "name": "HToCC_057.root",
+  "type": "0",
+  "data_offset": 2652594688,
+  "bytes": 148402339
+ },
+ {
+  "name": "HToCC_058.root",
+  "type": "0",
+  "data_offset": 2800997888,
+  "bytes": 148767502
+ },
+ {
+  "name": "HToCC_059.root",
+  "type": "0",
+  "data_offset": 2949766144,
+  "bytes": 148672851
+ },
+ {
+  "name": "HToGG_050.root",
+  "type": "0",
+  "data_offset": 3098439680,
+  "bytes": 210511269
+ },
+ {
+  "name": "HToGG_051.root",
+  "type": "0",
+  "data_offset": 3308951552,
+  "bytes": 210173273
+ },
+ {
+  "name": "HToGG_052.root",
+  "type": "0",
+  "data_offset": 3519125504,
+  "bytes": 210250543
+ },
+ {
+  "name": "HToGG_053.root",
+  "type": "0",
+  "data_offset": 3729376768,
+  "bytes": 210255829
+ },
+ {
+  "name": "HToGG_054.root",
+  "type": "0",
+  "data_offset": 3939633152,
+  "bytes": 210249311
+ },
+ {
+  "name": "HToGG_055.root",
+  "type": "0",
+  "data_offset": 4149883392,
+  "bytes": 210463264
+ },
+ {
+  "name": "HToGG_056.root",
+  "type": "0",
+  "data_offset": 4360347648,
+  "bytes": 210313709
+ },
+ {
+  "name": "HToGG_057.root",
+  "type": "0",
+  "data_offset": 4570661888,
+  "bytes": 210387388
+ },
+ {
+  "name": "HToGG_058.root",
+  "type": "0",
+  "data_offset": 4781049856,
+  "bytes": 210485694
+ },
+ {
+  "name": "HToGG_059.root",
+  "type": "0",
+  "data_offset": 4991536128,
+  "bytes": 210325595
+ },
+ {
+  "name": "HToWW2Q1L_050.root",
+  "type": "0",
+  "data_offset": 5201862656,
+  "bytes": 114076208
+ },
+ {
+  "name": "HToWW2Q1L_051.root",
+  "type": "0",
+  "data_offset": 5315939840,
+  "bytes": 114112612
+ },
+ {
+  "name": "HToWW2Q1L_052.root",
+  "type": "0",
+  "data_offset": 5430053376,
+  "bytes": 114062233
+ },
+ {
+  "name": "HToWW2Q1L_053.root",
+  "type": "0",
+  "data_offset": 5544116224,
+  "bytes": 114202135
+ },
+ {
+  "name": "HToWW2Q1L_054.root",
+  "type": "0",
+  "data_offset": 5658319360,
+  "bytes": 113977890
+ },
+ {
+  "name": "HToWW2Q1L_055.root",
+  "type": "0",
+  "data_offset": 5772298240,
+  "bytes": 114058310
+ },
+ {
+  "name": "HToWW2Q1L_056.root",
+  "type": "0",
+  "data_offset": 5886357504,
+  "bytes": 114166738
+ },
+ {
+  "name": "HToWW2Q1L_057.root",
+  "type": "0",
+  "data_offset": 6000524800,
+  "bytes": 114076230
+ },
+ {
+  "name": "HToWW2Q1L_058.root",
+  "type": "0",
+  "data_offset": 6114601984,
+  "bytes": 114174675
+ },
+ {
+  "name": "HToWW2Q1L_059.root",
+  "type": "0",
+  "data_offset": 6228777472,
+  "bytes": 114117533
+ },
+ {
+  "name": "HToWW4Q_050.root",
+  "type": "0",
+  "data_offset": 6342895616,
+  "bytes": 182782489
+ },
+ {
+  "name": "HToWW4Q_051.root",
+  "type": "0",
+  "data_offset": 6525679104,
+  "bytes": 183238759
+ },
+ {
+  "name": "HToWW4Q_052.root",
+  "type": "0",
+  "data_offset": 6708918784,
+  "bytes": 183106722
+ },
+ {
+  "name": "HToWW4Q_053.root",
+  "type": "0",
+  "data_offset": 6892026368,
+  "bytes": 182892263
+ },
+ {
+  "name": "HToWW4Q_054.root",
+  "type": "0",
+  "data_offset": 7074919424,
+  "bytes": 183066850
+ },
+ {
+  "name": "HToWW4Q_055.root",
+  "type": "0",
+  "data_offset": 7257987072,
+  "bytes": 183123006
+ },
+ {
+  "name": "HToWW4Q_056.root",
+  "type": "0",
+  "data_offset": 7441111040,
+  "bytes": 183022626
+ },
+ {
+  "name": "HToWW4Q_057.root",
+  "type": "0",
+  "data_offset": 7624134656,
+  "bytes": 183006571
+ },
+ {
+  "name": "HToWW4Q_058.root",
+  "type": "0",
+  "data_offset": 7807141888,
+  "bytes": 183021793
+ },
+ {
+  "name": "HToWW4Q_059.root",
+  "type": "0",
+  "data_offset": 7990164480,
+  "bytes": 183038572
+ },
+ {
+  "name": "TTBar_050.root",
+  "type": "0",
+  "data_offset": 8173203968,
+  "bytes": 191542357
+ },
+ {
+  "name": "TTBar_051.root",
+  "type": "0",
+  "data_offset": 8364747264,
+  "bytes": 191645362
+ },
+ {
+  "name": "TTBar_052.root",
+  "type": "0",
+  "data_offset": 8556393472,
+  "bytes": 191617423
+ },
+ {
+  "name": "TTBar_053.root",
+  "type": "0",
+  "data_offset": 8748011520,
+  "bytes": 191658284
+ },
+ {
+  "name": "TTBar_054.root",
+  "type": "0",
+  "data_offset": 8939670528,
+  "bytes": 191299054
+ },
+ {
+  "name": "TTBar_055.root",
+  "type": "0",
+  "data_offset": 9130970112,
+  "bytes": 191478996
+ },
+ {
+  "name": "TTBar_056.root",
+  "type": "0",
+  "data_offset": 9322449920,
+  "bytes": 191824619
+ },
+ {
+  "name": "TTBar_057.root",
+  "type": "0",
+  "data_offset": 9514275328,
+  "bytes": 191619559
+ },
+ {
+  "name": "TTBar_058.root",
+  "type": "0",
+  "data_offset": 9705895424,
+  "bytes": 191471918
+ },
+ {
+  "name": "TTBar_059.root",
+  "type": "0",
+  "data_offset": 9897368064,
+  "bytes": 191188315
+ },
+ {
+  "name": "TTBarLep_050.root",
+  "type": "0",
+  "data_offset": 10088557056,
+  "bytes": 111846244
+ },
+ {
+  "name": "TTBarLep_051.root",
+  "type": "0",
+  "data_offset": 10200403968,
+  "bytes": 111982767
+ },
+ {
+  "name": "TTBarLep_052.root",
+  "type": "0",
+  "data_offset": 10312387584,
+  "bytes": 111989078
+ },
+ {
+  "name": "TTBarLep_053.root",
+  "type": "0",
+  "data_offset": 10424377344,
+  "bytes": 111960706
+ },
+ {
+  "name": "TTBarLep_054.root",
+  "type": "0",
+  "data_offset": 10536338944,
+  "bytes": 111913690
+ },
+ {
+  "name": "TTBarLep_055.root",
+  "type": "0",
+  "data_offset": 10648253440,
+  "bytes": 111905666
+ },
+ {
+  "name": "TTBarLep_056.root",
+  "type": "0",
+  "data_offset": 10760159744,
+  "bytes": 111810671
+ },
+ {
+  "name": "TTBarLep_057.root",
+  "type": "0",
+  "data_offset": 10871971328,
+  "bytes": 111939674
+ },
+ {
+  "name": "TTBarLep_058.root",
+  "type": "0",
+  "data_offset": 10983911936,
+  "bytes": 111925965
+ },
+ {
+  "name": "TTBarLep_059.root",
+  "type": "0",
+  "data_offset": 11095838720,
+  "bytes": 111924208
+ },
+ {
+  "name": "WToQQ_050.root",
+  "type": "0",
+  "data_offset": 11207763456,
+  "bytes": 127331255
+ },
+ {
+  "name": "WToQQ_051.root",
+  "type": "0",
+  "data_offset": 11335095296,
+  "bytes": 127190210
+ },
+ {
+  "name": "WToQQ_052.root",
+  "type": "0",
+  "data_offset": 11462286336,
+  "bytes": 127115030
+ },
+ {
+  "name": "WToQQ_053.root",
+  "type": "0",
+  "data_offset": 11589402112,
+  "bytes": 127369148
+ },
+ {
+  "name": "WToQQ_054.root",
+  "type": "0",
+  "data_offset": 11716771840,
+  "bytes": 127296672
+ },
+ {
+  "name": "WToQQ_055.root",
+  "type": "0",
+  "data_offset": 11844069376,
+  "bytes": 127094950
+ },
+ {
+  "name": "WToQQ_056.root",
+  "type": "0",
+  "data_offset": 11971165184,
+  "bytes": 127183407
+ },
+ {
+  "name": "WToQQ_057.root",
+  "type": "0",
+  "data_offset": 12098349568,
+  "bytes": 127322837
+ },
+ {
+  "name": "WToQQ_058.root",
+  "type": "0",
+  "data_offset": 12225673216,
+  "bytes": 127502189
+ },
+ {
+  "name": "WToQQ_059.root",
+  "type": "0",
+  "data_offset": 12353176064,
+  "bytes": 127356510
+ },
+ {
+  "name": "ZJetsToNuNu_050.root",
+  "type": "0",
+  "data_offset": 12480533504,
+  "bytes": 137712698
+ },
+ {
+  "name": "ZJetsToNuNu_051.root",
+  "type": "0",
+  "data_offset": 12618247168,
+  "bytes": 137502453
+ },
+ {
+  "name": "ZJetsToNuNu_052.root",
+  "type": "0",
+  "data_offset": 12755750400,
+  "bytes": 137609210
+ },
+ {
+  "name": "ZJetsToNuNu_053.root",
+  "type": "0",
+  "data_offset": 12893360128,
+  "bytes": 137366418
+ },
+ {
+  "name": "ZJetsToNuNu_054.root",
+  "type": "0",
+  "data_offset": 13030727168,
+  "bytes": 137382885
+ },
+ {
+  "name": "ZJetsToNuNu_055.root",
+  "type": "0",
+  "data_offset": 13168110592,
+  "bytes": 137465314
+ },
+ {
+  "name": "ZJetsToNuNu_056.root",
+  "type": "0",
+  "data_offset": 13305576448,
+  "bytes": 137681085
+ },
+ {
+  "name": "ZJetsToNuNu_057.root",
+  "type": "0",
+  "data_offset": 13443258368,
+  "bytes": 137635779
+ },
+ {
+  "name": "ZJetsToNuNu_058.root",
+  "type": "0",
+  "data_offset": 13580894720,
+  "bytes": 137578587
+ },
+ {
+  "name": "ZJetsToNuNu_059.root",
+  "type": "0",
+  "data_offset": 13718474240,
+  "bytes": 137763264
+ },
+ {
+  "name": "ZToQQ_050.root",
+  "type": "0",
+  "data_offset": 13856238080,
+  "bytes": 133284042
+ },
+ {
+  "name": "ZToQQ_051.root",
+  "type": "0",
+  "data_offset": 13989522944,
+  "bytes": 133154268
+ },
+ {
+  "name": "ZToQQ_052.root",
+  "type": "0",
+  "data_offset": 14122677760,
+  "bytes": 133354096
+ },
+ {
+  "name": "ZToQQ_053.root",
+  "type": "0",
+  "data_offset": 14256032768,
+  "bytes": 133182257
+ },
+ {
+  "name": "ZToQQ_054.root",
+  "type": "0",
+  "data_offset": 14389215744,
+  "bytes": 133102395
+ },
+ {
+  "name": "ZToQQ_055.root",
+  "type": "0",
+  "data_offset": 14522318848,
+  "bytes": 133037518
+ },
+ {
+  "name": "ZToQQ_056.root",
+  "type": "0",
+  "data_offset": 14655356928,
+  "bytes": 133245545
+ },
+ {
+  "name": "ZToQQ_057.root",
+  "type": "0",
+  "data_offset": 14788603392,
+  "bytes": 132983598
+ },
+ {
+  "name": "ZToQQ_058.root",
+  "type": "0",
+  "data_offset": 14921587712,
+  "bytes": 133288144
+ },
+ {
+  "name": "ZToQQ_059.root",
+  "type": "0",
+  "data_offset": 15054876672,
+  "bytes": 133198345
+ }
+]

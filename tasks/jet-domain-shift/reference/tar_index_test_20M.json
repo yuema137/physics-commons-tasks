@@ -1,0 +1,1208 @@
+[
+ {
+  "name": "test_20M/",
+  "type": "5",
+  "data_offset": 512,
+  "bytes": 0
+ },
+ {
+  "name": "test_20M/HToCC_108.root",
+  "type": "0",
+  "data_offset": 1024,
+  "bytes": 148527691
+ },
+ {
+  "name": "test_20M/HToWW2Q1L_104.root",
+  "type": "0",
+  "data_offset": 148529664,
+  "bytes": 114159685
+ },
+ {
+  "name": "test_20M/HToBB_114.root",
+  "type": "0",
+  "data_offset": 262690304,
+  "bytes": 161101799
+ },
+ {
+  "name": "test_20M/ZToQQ_114.root",
+  "type": "0",
+  "data_offset": 423792640,
+  "bytes": 132982968
+ },
+ {
+  "name": "test_20M/TTBarLep_118.root",
+  "type": "0",
+  "data_offset": 556776448,
+  "bytes": 111728303
+ },
+ {
+  "name": "test_20M/HToGG_109.root",
+  "type": "0",
+  "data_offset": 668505600,
+  "bytes": 210400420
+ },
+ {
+  "name": "test_20M/HToWW4Q_110.root",
+  "type": "0",
+  "data_offset": 878906880,
+  "bytes": 182848025
+ },
+ {
+  "name": "test_20M/HToWW2Q1L_114.root",
+  "type": "0",
+  "data_offset": 1061755904,
+  "bytes": 114179552
+ },
+ {
+  "name": "test_20M/HToGG_101.root",
+  "type": "0",
+  "data_offset": 1175936000,
+  "bytes": 210371097
+ },
+ {
+  "name": "test_20M/TTBarLep_111.root",
+  "type": "0",
+  "data_offset": 1386308096,
+  "bytes": 111999886
+ },
+ {
+  "name": "test_20M/TTBar_119.root",
+  "type": "0",
+  "data_offset": 1498308608,
+  "bytes": 191591020
+ },
+ {
+  "name": "test_20M/ZJetsToNuNu_114.root",
+  "type": "0",
+  "data_offset": 1689900544,
+  "bytes": 137488634
+ },
+ {
+  "name": "test_20M/TTBar_109.root",
+  "type": "0",
+  "data_offset": 1827389952,
+  "bytes": 191583864
+ },
+ {
+  "name": "test_20M/HToWW2Q1L_100.root",
+  "type": "0",
+  "data_offset": 2018974720,
+  "bytes": 114261455
+ },
+ {
+  "name": "test_20M/TTBarLep_113.root",
+  "type": "0",
+  "data_offset": 2133236736,
+  "bytes": 111840138
+ },
+ {
+  "name": "test_20M/TTBar_104.root",
+  "type": "0",
+  "data_offset": 2245077504,
+  "bytes": 191262635
+ },
+ {
+  "name": "test_20M/HToCC_109.root",
+  "type": "0",
+  "data_offset": 2436340736,
+  "bytes": 148725302
+ },
+ {
+  "name": "test_20M/TTBarLep_104.root",
+  "type": "0",
+  "data_offset": 2585067008,
+  "bytes": 111905522
+ },
+ {
+  "name": "test_20M/HToWW2Q1L_111.root",
+  "type": "0",
+  "data_offset": 2696973312,
+  "bytes": 114158217
+ },
+ {
+  "name": "test_20M/WToQQ_106.root",
+  "type": "0",
+  "data_offset": 2811132416,
+  "bytes": 127247797
+ },
+ {
+  "name": "test_20M/HToWW2Q1L_105.root",
+  "type": "0",
+  "data_offset": 2938380800,
+  "bytes": 114141922
+ },
+ {
+  "name": "test_20M/TTBar_110.root",
+  "type": "0",
+  "data_offset": 3052523520,
+  "bytes": 191673184
+ },
+ {
+  "name": "test_20M/HToCC_114.root",
+  "type": "0",
+  "data_offset": 3244197376,
+  "bytes": 148494120
+ },
+ {
+  "name": "test_20M/HToBB_111.root",
+  "type": "0",
+  "data_offset": 3392692224,
+  "bytes": 161114745
+ },
+ {
+  "name": "test_20M/ZJetsToNuNu_106.root",
+  "type": "0",
+  "data_offset": 3553807872,
+  "bytes": 137499980
+ },
+ {
+  "name": "test_20M/HToCC_115.root",
+  "type": "0",
+  "data_offset": 3691308544,
+  "bytes": 148541134
+ },
+ {
+  "name": "test_20M/TTBarLep_108.root",
+  "type": "0",
+  "data_offset": 3839850496,
+  "bytes": 112107283
+ },
+ {
+  "name": "test_20M/WToQQ_119.root",
+  "type": "0",
+  "data_offset": 3951958528,
+  "bytes": 127213465
+ },
+ {
+  "name": "test_20M/HToGG_118.root",
+  "type": "0",
+  "data_offset": 4079172608,
+  "bytes": 210213078
+ },
+ {
+  "name": "test_20M/ZToQQ_106.root",
+  "type": "0",
+  "data_offset": 4289386496,
+  "bytes": 133196235
+ },
+ {
+  "name": "test_20M/TTBar_114.root",
+  "type": "0",
+  "data_offset": 4422583296,
+  "bytes": 191542095
+ },
+ {
+  "name": "test_20M/HToWW4Q_111.root",
+  "type": "0",
+  "data_offset": 4614126080,
+  "bytes": 182965780
+ },
+ {
+  "name": "test_20M/HToCC_117.root",
+  "type": "0",
+  "data_offset": 4797092864,
+  "bytes": 148628079
+ },
+ {
+  "name": "test_20M/HToWW4Q_105.root",
+  "type": "0",
+  "data_offset": 4945721856,
+  "bytes": 183050783
+ },
+ {
+  "name": "test_20M/HToCC_118.root",
+  "type": "0",
+  "data_offset": 5128773632,
+  "bytes": 148653369
+ },
+ {
+  "name": "test_20M/HToGG_104.root",
+  "type": "0",
+  "data_offset": 5277427712,
+  "bytes": 210331864
+ },
+ {
+  "name": "test_20M/HToWW2Q1L_118.root",
+  "type": "0",
+  "data_offset": 5487760384,
+  "bytes": 114106131
+ },
+ {
+  "name": "test_20M/ZToQQ_111.root",
+  "type": "0",
+  "data_offset": 5601867264,
+  "bytes": 132913928
+ },
+ {
+  "name": "test_20M/HToWW4Q_103.root",
+  "type": "0",
+  "data_offset": 5734781952,
+  "bytes": 182644223
+ },
+ {
+  "name": "test_20M/ZJetsToNuNu_113.root",
+  "type": "0",
+  "data_offset": 5917426688,
+  "bytes": 137409497
+ },
+ {
+  "name": "test_20M/WToQQ_109.root",
+  "type": "0",
+  "data_offset": 6054836736,
+  "bytes": 127370640
+ },
+ {
+  "name": "test_20M/TTBar_108.root",
+  "type": "0",
+  "data_offset": 6182208000,
+  "bytes": 191473414
+ },
+ {
+  "name": "test_20M/HToBB_118.root",
+  "type": "0",
+  "data_offset": 6373682176,
+  "bytes": 161131963
+ },
+ {
+  "name": "test_20M/HToGG_114.root",
+  "type": "0",
+  "data_offset": 6534814720,
+  "bytes": 210166749
+ },
+ {
+  "name": "test_20M/HToWW4Q_113.root",
+  "type": "0",
+  "data_offset": 6744982016,
+  "bytes": 182979307
+ },
+ {
+  "name": "test_20M/ZToQQ_112.root",
+  "type": "0",
+  "data_offset": 6927962112,
+  "bytes": 133128266
+ },
+ {
+  "name": "test_20M/TTBarLep_115.root",
+  "type": "0",
+  "data_offset": 7061091328,
+  "bytes": 111811188
+ },
+ {
+  "name": "test_20M/ZJetsToNuNu_103.root",
+  "type": "0",
+  "data_offset": 7172903424,
+  "bytes": 137476599
+ },
+ {
+  "name": "test_20M/HToBB_119.root",
+  "type": "0",
+  "data_offset": 7310380544,
+  "bytes": 161181121
+ },
+ {
+  "name": "test_20M/WToQQ_113.root",
+  "type": "0",
+  "data_offset": 7471562240,
+  "bytes": 127211148
+ },
+ {
+  "name": "test_20M/TTBar_115.root",
+  "type": "0",
+  "data_offset": 7598774272,
+  "bytes": 191685013
+ },
+ {
+  "name": "test_20M/HToBB_102.root",
+  "type": "0",
+  "data_offset": 7790459904,
+  "bytes": 161170168
+ },
+ {
+  "name": "test_20M/TTBar_105.root",
+  "type": "0",
+  "data_offset": 7951630848,
+  "bytes": 191567787
+ },
+ {
+  "name": "test_20M/HToWW4Q_118.root",
+  "type": "0",
+  "data_offset": 8143199232,
+  "bytes": 183037282
+ },
+ {
+  "name": "test_20M/HToBB_113.root",
+  "type": "0",
+  "data_offset": 8326237184,
+  "bytes": 161195467
+ },
+ {
+  "name": "test_20M/ZToQQ_103.root",
+  "type": "0",
+  "data_offset": 8487433216,
+  "bytes": 133115152
+ },
+ {
+  "name": "test_20M/ZToQQ_117.root",
+  "type": "0",
+  "data_offset": 8620549120,
+  "bytes": 133117539
+ },
+ {
+  "name": "test_20M/HToWW2Q1L_117.root",
+  "type": "0",
+  "data_offset": 8753667584,
+  "bytes": 114000202
+ },
+ {
+  "name": "test_20M/ZToQQ_109.root",
+  "type": "0",
+  "data_offset": 8867668480,
+  "bytes": 133244974
+ },
+ {
+  "name": "test_20M/HToWW4Q_119.root",
+  "type": "0",
+  "data_offset": 9000914432,
+  "bytes": 183028974
+ },
+ {
+  "name": "test_20M/HToWW2Q1L_107.root",
+  "type": "0",
+  "data_offset": 9183944192,
+  "bytes": 114053980
+ },
+ {
+  "name": "test_20M/ZToQQ_119.root",
+  "type": "0",
+  "data_offset": 9297998848,
+  "bytes": 133447191
+ },
+ {
+  "name": "test_20M/TTBar_101.root",
+  "type": "0",
+  "data_offset": 9431447040,
+  "bytes": 191218100
+ },
+ {
+  "name": "test_20M/HToCC_107.root",
+  "type": "0",
+  "data_offset": 9622665728,
+  "bytes": 148479953
+ },
+ {
+  "name": "test_20M/HToGG_102.root",
+  "type": "0",
+  "data_offset": 9771146240,
+  "bytes": 210510166
+ },
+ {
+  "name": "test_20M/TTBar_111.root",
+  "type": "0",
+  "data_offset": 9981657088,
+  "bytes": 191545414
+ },
+ {
+  "name": "test_20M/HToGG_119.root",
+  "type": "0",
+  "data_offset": 10173203456,
+  "bytes": 210086797
+ },
+ {
+  "name": "test_20M/HToGG_111.root",
+  "type": "0",
+  "data_offset": 10383290880,
+  "bytes": 210263823
+ },
+ {
+  "name": "test_20M/HToCC_103.root",
+  "type": "0",
+  "data_offset": 10593555456,
+  "bytes": 148632132
+ },
+ {
+  "name": "test_20M/WToQQ_111.root",
+  "type": "0",
+  "data_offset": 10742188544,
+  "bytes": 127380847
+ },
+ {
+  "name": "test_20M/ZJetsToNuNu_111.root",
+  "type": "0",
+  "data_offset": 10869570048,
+  "bytes": 137377691
+ },
+ {
+  "name": "test_20M/HToWW2Q1L_103.root",
+  "type": "0",
+  "data_offset": 11006948352,
+  "bytes": 114106181
+ },
+ {
+  "name": "test_20M/HToWW4Q_104.root",
+  "type": "0",
+  "data_offset": 11121055232,
+  "bytes": 182857413
+ },
+ {
+  "name": "test_20M/ZToQQ_116.root",
+  "type": "0",
+  "data_offset": 11303913472,
+  "bytes": 133115399
+ },
+ {
+  "name": "test_20M/TTBarLep_107.root",
+  "type": "0",
+  "data_offset": 11437029888,
+  "bytes": 111973805
+ },
+ {
+  "name": "test_20M/HToCC_101.root",
+  "type": "0",
+  "data_offset": 11549004288,
+  "bytes": 148735526
+ },
+ {
+  "name": "test_20M/TTBar_106.root",
+  "type": "0",
+  "data_offset": 11697740800,
+  "bytes": 191577601
+ },
+ {
+  "name": "test_20M/WToQQ_105.root",
+  "type": "0",
+  "data_offset": 11889319424,
+  "bytes": 127067299
+ },
+ {
+  "name": "test_20M/ZToQQ_115.root",
+  "type": "0",
+  "data_offset": 12016387584,
+  "bytes": 133040136
+ },
+ {
+  "name": "test_20M/HToWW4Q_116.root",
+  "type": "0",
+  "data_offset": 12149428736,
+  "bytes": 182802101
+ },
+ {
+  "name": "test_20M/HToCC_110.root",
+  "type": "0",
+  "data_offset": 12332231680,
+  "bytes": 148520474
+ },
+ {
+  "name": "test_20M/HToWW4Q_100.root",
+  "type": "0",
+  "data_offset": 12480753152,
+  "bytes": 183044751
+ },
+ {
+  "name": "test_20M/HToBB_100.root",
+  "type": "0",
+  "data_offset": 12663798784,
+  "bytes": 161449570
+ },
+ {
+  "name": "test_20M/HToCC_105.root",
+  "type": "0",
+  "data_offset": 12825249280,
+  "bytes": 148582307
+ },
+ {
+  "name": "test_20M/WToQQ_116.root",
+  "type": "0",
+  "data_offset": 12973832192,
+  "bytes": 127309045
+ },
+ {
+  "name": "test_20M/HToBB_116.root",
+  "type": "0",
+  "data_offset": 13101142016,
+  "bytes": 161310951
+ },
+ {
+  "name": "test_20M/TTBarLep_114.root",
+  "type": "0",
+  "data_offset": 13262453760,
+  "bytes": 111897371
+ },
+ {
+  "name": "test_20M/HToBB_107.root",
+  "type": "0",
+  "data_offset": 13374351872,
+  "bytes": 161103824
+ },
+ {
+  "name": "test_20M/HToWW2Q1L_106.root",
+  "type": "0",
+  "data_offset": 13535456256,
+  "bytes": 114111494
+ },
+ {
+  "name": "test_20M/HToGG_100.root",
+  "type": "0",
+  "data_offset": 13649568768,
+  "bytes": 210212812
+ },
+ {
+  "name": "test_20M/HToWW4Q_112.root",
+  "type": "0",
+  "data_offset": 13859782144,
+  "bytes": 183084490
+ },
+ {
+  "name": "test_20M/HToGG_117.root",
+  "type": "0",
+  "data_offset": 14042867200,
+  "bytes": 210222742
+ },
+ {
+  "name": "test_20M/ZJetsToNuNu_119.root",
+  "type": "0",
+  "data_offset": 14253090816,
+  "bytes": 137356947
+ },
+ {
+  "name": "test_20M/HToWW4Q_117.root",
+  "type": "0",
+  "data_offset": 14390448640,
+  "bytes": 182841370
+ },
+ {
+  "name": "test_20M/TTBarLep_119.root",
+  "type": "0",
+  "data_offset": 14573291008,
+  "bytes": 111875113
+ },
+ {
+  "name": "test_20M/TTBarLep_106.root",
+  "type": "0",
+  "data_offset": 14685167104,
+  "bytes": 111995394
+ },
+ {
+  "name": "test_20M/HToBB_115.root",
+  "type": "0",
+  "data_offset": 14797163520,
+  "bytes": 161155272
+ },
+ {
+  "name": "test_20M/HToGG_103.root",
+  "type": "0",
+  "data_offset": 14958319616,
+  "bytes": 210369297
+ },
+ {
+  "name": "test_20M/HToGG_108.root",
+  "type": "0",
+  "data_offset": 15168689664,
+  "bytes": 210351554
+ },
+ {
+  "name": "test_20M/HToGG_112.root",
+  "type": "0",
+  "data_offset": 15379041792,
+  "bytes": 210136875
+ },
+ {
+  "name": "test_20M/ZJetsToNuNu_117.root",
+  "type": "0",
+  "data_offset": 15589179392,
+  "bytes": 137751585
+ },
+ {
+  "name": "test_20M/HToWW2Q1L_101.root",
+  "type": "0",
+  "data_offset": 15726931968,
+  "bytes": 114220010
+ },
+ {
+  "name": "test_20M/ZJetsToNuNu_105.root",
+  "type": "0",
+  "data_offset": 15841152512,
+  "bytes": 137680455
+ },
+ {
+  "name": "test_20M/ZToQQ_113.root",
+  "type": "0",
+  "data_offset": 15978833920,
+  "bytes": 132804827
+ },
+ {
+  "name": "test_20M/HToWW2Q1L_108.root",
+  "type": "0",
+  "data_offset": 16111639552,
+  "bytes": 114149736
+ },
+ {
+  "name": "test_20M/TTBarLep_100.root",
+  "type": "0",
+  "data_offset": 16225789952,
+  "bytes": 112157526
+ },
+ {
+  "name": "test_20M/TTBarLep_101.root",
+  "type": "0",
+  "data_offset": 16337948160,
+  "bytes": 111871114
+ },
+ {
+  "name": "test_20M/HToCC_112.root",
+  "type": "0",
+  "data_offset": 16449820160,
+  "bytes": 148447732
+ },
+ {
+  "name": "test_20M/WToQQ_100.root",
+  "type": "0",
+  "data_offset": 16598268416,
+  "bytes": 127167868
+ },
+ {
+  "name": "test_20M/WToQQ_108.root",
+  "type": "0",
+  "data_offset": 16725436928,
+  "bytes": 127354233
+ },
+ {
+  "name": "test_20M/HToBB_117.root",
+  "type": "0",
+  "data_offset": 16852791808,
+  "bytes": 161301248
+ },
+ {
+  "name": "test_20M/ZJetsToNuNu_109.root",
+  "type": "0",
+  "data_offset": 17014093824,
+  "bytes": 137643776
+ },
+ {
+  "name": "test_20M/HToWW4Q_109.root",
+  "type": "0",
+  "data_offset": 17151738368,
+  "bytes": 183137504
+ },
+ {
+  "name": "test_20M/TTBarLep_105.root",
+  "type": "0",
+  "data_offset": 17334876672,
+  "bytes": 111713103
+ },
+ {
+  "name": "test_20M/TTBarLep_102.root",
+  "type": "0",
+  "data_offset": 17446590464,
+  "bytes": 111974806
+ },
+ {
+  "name": "test_20M/ZJetsToNuNu_100.root",
+  "type": "0",
+  "data_offset": 17558565888,
+  "bytes": 137604550
+ },
+ {
+  "name": "test_20M/HToBB_112.root",
+  "type": "0",
+  "data_offset": 17696171008,
+  "bytes": 161236779
+ },
+ {
+  "name": "test_20M/TTBar_102.root",
+  "type": "0",
+  "data_offset": 17857408512,
+  "bytes": 191370572
+ },
+ {
+  "name": "test_20M/HToWW4Q_101.root",
+  "type": "0",
+  "data_offset": 18048779776,
+  "bytes": 183050340
+ },
+ {
+  "name": "test_20M/HToGG_116.root",
+  "type": "0",
+  "data_offset": 18231831040,
+  "bytes": 210311078
+ },
+ {
+  "name": "test_20M/HToCC_119.root",
+  "type": "0",
+  "data_offset": 18442142720,
+  "bytes": 148724286
+ },
+ {
+  "name": "test_20M/HToCC_104.root",
+  "type": "0",
+  "data_offset": 18590867968,
+  "bytes": 148345703
+ },
+ {
+  "name": "test_20M/WToQQ_107.root",
+  "type": "0",
+  "data_offset": 18739214336,
+  "bytes": 127260592
+ },
+ {
+  "name": "test_20M/ZToQQ_118.root",
+  "type": "0",
+  "data_offset": 18866475520,
+  "bytes": 133115714
+ },
+ {
+  "name": "test_20M/HToBB_110.root",
+  "type": "0",
+  "data_offset": 18999591936,
+  "bytes": 161170342
+ },
+ {
+  "name": "test_20M/HToBB_104.root",
+  "type": "0",
+  "data_offset": 19160762880,
+  "bytes": 161229930
+ },
+ {
+  "name": "test_20M/WToQQ_117.root",
+  "type": "0",
+  "data_offset": 19321993728,
+  "bytes": 127146504
+ },
+ {
+  "name": "test_20M/HToWW2Q1L_113.root",
+  "type": "0",
+  "data_offset": 19449141248,
+  "bytes": 113990062
+ },
+ {
+  "name": "test_20M/HToBB_109.root",
+  "type": "0",
+  "data_offset": 19563131904,
+  "bytes": 161384879
+ },
+ {
+  "name": "test_20M/HToWW4Q_107.root",
+  "type": "0",
+  "data_offset": 19724517376,
+  "bytes": 183263455
+ },
+ {
+  "name": "test_20M/WToQQ_112.root",
+  "type": "0",
+  "data_offset": 19907781632,
+  "bytes": 127318059
+ },
+ {
+  "name": "test_20M/ZToQQ_105.root",
+  "type": "0",
+  "data_offset": 20035100672,
+  "bytes": 133160659
+ },
+ {
+  "name": "test_20M/HToGG_115.root",
+  "type": "0",
+  "data_offset": 20168262144,
+  "bytes": 210249665
+ },
+ {
+  "name": "test_20M/HToWW2Q1L_109.root",
+  "type": "0",
+  "data_offset": 20378512384,
+  "bytes": 114152406
+ },
+ {
+  "name": "test_20M/ZJetsToNuNu_101.root",
+  "type": "0",
+  "data_offset": 20492665344,
+  "bytes": 137591588
+ },
+ {
+  "name": "test_20M/TTBar_118.root",
+  "type": "0",
+  "data_offset": 20630257664,
+  "bytes": 191625661
+ },
+ {
+  "name": "test_20M/ZJetsToNuNu_110.root",
+  "type": "0",
+  "data_offset": 20821883904,
+  "bytes": 137381356
+ },
+ {
+  "name": "test_20M/ZToQQ_100.root",
+  "type": "0",
+  "data_offset": 20959265792,
+  "bytes": 132921359
+ },
+ {
+  "name": "test_20M/ZJetsToNuNu_116.root",
+  "type": "0",
+  "data_offset": 21092188160,
+  "bytes": 137421699
+ },
+ {
+  "name": "test_20M/TTBar_100.root",
+  "type": "0",
+  "data_offset": 21229610496,
+  "bytes": 191701330
+ },
+ {
+  "name": "test_20M/WToQQ_102.root",
+  "type": "0",
+  "data_offset": 21421312512,
+  "bytes": 127334204
+ },
+ {
+  "name": "test_20M/TTBarLep_110.root",
+  "type": "0",
+  "data_offset": 21548647424,
+  "bytes": 111952829
+ },
+ {
+  "name": "test_20M/ZToQQ_101.root",
+  "type": "0",
+  "data_offset": 21660600832,
+  "bytes": 133209741
+ },
+ {
+  "name": "test_20M/HToGG_105.root",
+  "type": "0",
+  "data_offset": 21793811456,
+  "bytes": 210295629
+ },
+ {
+  "name": "test_20M/WToQQ_104.root",
+  "type": "0",
+  "data_offset": 22004107776,
+  "bytes": 127205931
+ },
+ {
+  "name": "test_20M/TTBar_103.root",
+  "type": "0",
+  "data_offset": 22131314688,
+  "bytes": 191691350
+ },
+ {
+  "name": "test_20M/ZJetsToNuNu_108.root",
+  "type": "0",
+  "data_offset": 22323006976,
+  "bytes": 137539158
+ },
+ {
+  "name": "test_20M/TTBar_116.root",
+  "type": "0",
+  "data_offset": 22460547072,
+  "bytes": 191709185
+ },
+ {
+  "name": "test_20M/TTBarLep_109.root",
+  "type": "0",
+  "data_offset": 22652257280,
+  "bytes": 111974374
+ },
+ {
+  "name": "test_20M/ZJetsToNuNu_102.root",
+  "type": "0",
+  "data_offset": 22764232192,
+  "bytes": 137492612
+ },
+ {
+  "name": "test_20M/HToWW2Q1L_102.root",
+  "type": "0",
+  "data_offset": 22901725696,
+  "bytes": 114100118
+ },
+ {
+  "name": "test_20M/HToWW2Q1L_110.root",
+  "type": "0",
+  "data_offset": 23015826432,
+  "bytes": 113944198
+ },
+ {
+  "name": "test_20M/HToWW2Q1L_116.root",
+  "type": "0",
+  "data_offset": 23129771520,
+  "bytes": 114189771
+ },
+ {
+  "name": "test_20M/TTBarLep_103.root",
+  "type": "0",
+  "data_offset": 23243961856,
+  "bytes": 111748392
+ },
+ {
+  "name": "test_20M/WToQQ_103.root",
+  "type": "0",
+  "data_offset": 23355710976,
+  "bytes": 127406525
+ },
+ {
+  "name": "test_20M/TTBar_113.root",
+  "type": "0",
+  "data_offset": 23483118080,
+  "bytes": 191720072
+ },
+ {
+  "name": "test_20M/HToGG_107.root",
+  "type": "0",
+  "data_offset": 23674839040,
+  "bytes": 210154322
+ },
+ {
+  "name": "test_20M/HToCC_100.root",
+  "type": "0",
+  "data_offset": 23884994048,
+  "bytes": 148546192
+ },
+ {
+  "name": "test_20M/TTBarLep_112.root",
+  "type": "0",
+  "data_offset": 24033541120,
+  "bytes": 111974551
+ },
+ {
+  "name": "test_20M/HToWW4Q_115.root",
+  "type": "0",
+  "data_offset": 24145516544,
+  "bytes": 182903056
+ },
+ {
+  "name": "test_20M/WToQQ_110.root",
+  "type": "0",
+  "data_offset": 24328420352,
+  "bytes": 127176959
+ },
+ {
+  "name": "test_20M/ZToQQ_107.root",
+  "type": "0",
+  "data_offset": 24455598080,
+  "bytes": 133113957
+ },
+ {
+  "name": "test_20M/TTBarLep_117.root",
+  "type": "0",
+  "data_offset": 24588712960,
+  "bytes": 111851876
+ },
+ {
+  "name": "test_20M/ZJetsToNuNu_112.root",
+  "type": "0",
+  "data_offset": 24700565504,
+  "bytes": 137245714
+ },
+ {
+  "name": "test_20M/HToWW4Q_114.root",
+  "type": "0",
+  "data_offset": 24837812224,
+  "bytes": 182941592
+ },
+ {
+  "name": "test_20M/HToCC_102.root",
+  "type": "0",
+  "data_offset": 25020754432,
+  "bytes": 148649890
+ },
+ {
+  "name": "test_20M/HToBB_106.root",
+  "type": "0",
+  "data_offset": 25169404928,
+  "bytes": 161064431
+ },
+ {
+  "name": "test_20M/ZToQQ_102.root",
+  "type": "0",
+  "data_offset": 25330469888,
+  "bytes": 133145764
+ },
+ {
+  "name": "test_20M/HToWW2Q1L_115.root",
+  "type": "0",
+  "data_offset": 25463616512,
+  "bytes": 114060523
+ },
+ {
+  "name": "test_20M/HToWW4Q_106.root",
+  "type": "0",
+  "data_offset": 25577677824,
+  "bytes": 183068958
+ },
+ {
+  "name": "test_20M/HToCC_113.root",
+  "type": "0",
+  "data_offset": 25760747520,
+  "bytes": 148539144
+ },
+ {
+  "name": "test_20M/ZToQQ_110.root",
+  "type": "0",
+  "data_offset": 25909287424,
+  "bytes": 133049666
+ },
+ {
+  "name": "test_20M/HToCC_116.root",
+  "type": "0",
+  "data_offset": 26042337792,
+  "bytes": 148625687
+ },
+ {
+  "name": "test_20M/HToGG_113.root",
+  "type": "0",
+  "data_offset": 26190964224,
+  "bytes": 210242009
+ },
+ {
+  "name": "test_20M/WToQQ_115.root",
+  "type": "0",
+  "data_offset": 26401206784,
+  "bytes": 127220903
+ },
+ {
+  "name": "test_20M/HToBB_108.root",
+  "type": "0",
+  "data_offset": 26528428544,
+  "bytes": 161264508
+ },
+ {
+  "name": "test_20M/HToCC_106.root",
+  "type": "0",
+  "data_offset": 26689693696,
+  "bytes": 148520305
+ },
+ {
+  "name": "test_20M/TTBar_117.root",
+  "type": "0",
+  "data_offset": 26838214656,
+  "bytes": 191920261
+ },
+ {
+  "name": "test_20M/HToBB_103.root",
+  "type": "0",
+  "data_offset": 27030135808,
+  "bytes": 161153648
+ },
+ {
+  "name": "test_20M/HToGG_106.root",
+  "type": "0",
+  "data_offset": 27191290368,
+  "bytes": 210178454
+ },
+ {
+  "name": "test_20M/WToQQ_114.root",
+  "type": "0",
+  "data_offset": 27401469440,
+  "bytes": 127275838
+ },
+ {
+  "name": "test_20M/HToGG_110.root",
+  "type": "0",
+  "data_offset": 27528745984,
+  "bytes": 210197864
+ },
+ {
+  "name": "test_20M/ZToQQ_104.root",
+  "type": "0",
+  "data_offset": 27738944512,
+  "bytes": 133145533
+ },
+ {
+  "name": "test_20M/HToBB_101.root",
+  "type": "0",
+  "data_offset": 27872090624,
+  "bytes": 161322669
+ },
+ {
+  "name": "test_20M/ZJetsToNuNu_104.root",
+  "type": "0",
+  "data_offset": 28033414144,
+  "bytes": 137643187
+ },
+ {
+  "name": "test_20M/ZJetsToNuNu_107.root",
+  "type": "0",
+  "data_offset": 28171058176,
+  "bytes": 137748064
+ },
+ {
+  "name": "test_20M/TTBar_112.root",
+  "type": "0",
+  "data_offset": 28308807168,
+  "bytes": 191683103
+ },
+ {
+  "name": "test_20M/HToBB_105.root",
+  "type": "0",
+  "data_offset": 28500491264,
+  "bytes": 161257943
+ },
+ {
+  "name": "test_20M/HToWW4Q_108.root",
+  "type": "0",
+  "data_offset": 28661749760,
+  "bytes": 183003771
+ },
+ {
+  "name": "test_20M/HToWW2Q1L_119.root",
+  "type": "0",
+  "data_offset": 28844754432,
+  "bytes": 114074790
+ },
+ {
+  "name": "test_20M/HToWW2Q1L_112.root",
+  "type": "0",
+  "data_offset": 28958830080,
+  "bytes": 114204035
+ },
+ {
+  "name": "test_20M/WToQQ_101.root",
+  "type": "0",
+  "data_offset": 29073034752,
+  "bytes": 127258042
+ },
+ {
+  "name": "test_20M/TTBar_107.root",
+  "type": "0",
+  "data_offset": 29200293376,
+  "bytes": 191617310
+ },
+ {
+  "name": "test_20M/HToCC_111.root",
+  "type": "0",
+  "data_offset": 29391911424,
+  "bytes": 148679724
+ },
+ {
+  "name": "test_20M/ZJetsToNuNu_115.root",
+  "type": "0",
+  "data_offset": 29540592128,
+  "bytes": 137393032
+ },
+ {
+  "name": "test_20M/ZJetsToNuNu_118.root",
+  "type": "0",
+  "data_offset": 29677985792,
+  "bytes": 137449153
+ },
+ {
+  "name": "test_20M/ZToQQ_108.root",
+  "type": "0",
+  "data_offset": 29815435776,
+  "bytes": 133243208
+ },
+ {
+  "name": "test_20M/WToQQ_118.root",
+  "type": "0",
+  "data_offset": 29948679680,
+  "bytes": 127175109
+ },
+ {
+  "name": "test_20M/TTBarLep_116.root",
+  "type": "0",
+  "data_offset": 30075855360,
+  "bytes": 111864518
+ },
+ {
+  "name": "test_20M/HToWW4Q_102.root",
+  "type": "0",
+  "data_offset": 30187720704,
+  "bytes": 183088622
+ }
+]

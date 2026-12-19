@@ -1,0 +1,341 @@
+{
+ "records": [
+  {
+   "source": "zenodo:6975118",
+   "doi": "10.5281/zenodo.6975118",
+   "title": "JetNet",
+   "version": "2",
+   "published": "2022-08-08",
+   "license": "CC-BY-4.0",
+   "role": "labelled training data",
+   "files": [
+    {
+     "name": "g.hdf5",
+     "bytes": 87919040,
+     "md5_zenodo": "4f537329da897a22a59762c9fd8b74da",
+     "sha256": "5c0329be5c33857b0c124a8ee12f5135eae1bafdacbf9cd3c49f4fd168967cec",
+     "url": "https://zenodo.org/api/records/6975118/files/g.hdf5/content"
+    },
+    {
+     "name": "q.hdf5",
+     "bytes": 84658832,
+     "md5_zenodo": "0ede789774bb74d4795c5d19d7ef66c6",
+     "sha256": "e4fe18cc7e12f57f5b011b4f25dfb31ed1cf2c4614831cd9a44b2e18ef9fcb80",
+     "url": "https://zenodo.org/api/records/6975118/files/q.hdf5/content"
+    },
+    {
+     "name": "t.hdf5",
+     "bytes": 88262768,
+     "md5_zenodo": "6c9d0663b352c85f74fcd2553e6872bf",
+     "sha256": "eac36451309f3089fe4de10cc0efc2fc86c1bc96f47cf40873f5898cb38dc897",
+     "url": "https://zenodo.org/api/records/6975118/files/t.hdf5/content"
+    }
+   ]
+  },
+  {
+   "source": "zenodo:6619768",
+   "doi": "10.5281/zenodo.6619768",
+   "title": "JetClass: A Large-Scale Dataset for Deep Learning in Jet Physics",
+   "version": "1.0.0",
+   "published": "2022-06-16",
+   "license": "CC-BY-4.0",
+   "role": "test set (and unlabelled QCD pool)",
+   "tars": [
+    {
+     "name": "JetClass_Pythia_test_20M.tar",
+     "bytes": 30370816000,
+     "md5_zenodo": "64e5156d26d101adeb43b8388207d767"
+    },
+    {
+     "name": "JetClass_Pythia_val_5M.tar",
+     "bytes": 7593328640,
+     "md5_zenodo": "7235ccb577ed85023ea3ab4d5e6160cf"
+    }
+   ],
+   "train_tars_md5_zenodo": "see https://zenodo.org/api/records/6619768 (JetClass_Pythia_train_100M_part0..9.tar)",
+   "files": [
+    {
+     "name": "test_20M/TTBar_100.root",
+     "tar": "JetClass_Pythia_test_20M.tar",
+     "tar_data_offset": 21229610496,
+     "bytes": 191701330,
+     "sha256": "cb5c9141359a969b9e260c092c44ce6a29e8b336669377ee63bebf5f4fd4ae0b"
+    },
+    {
+     "name": "test_20M/TTBar_101.root",
+     "tar": "JetClass_Pythia_test_20M.tar",
+     "tar_data_offset": 9431447040,
+     "bytes": 191218100,
+     "sha256": "d2f3843550967bdc0c25f5525ffc55a9b48f93584b048fdd20d62ec9610b642d"
+    },
+    {
+     "name": "test_20M/TTBar_102.root",
+     "tar": "JetClass_Pythia_test_20M.tar",
+     "tar_data_offset": 17857408512,
+     "bytes": 191370572,
+     "sha256": "e4442313a475ed734c69aa3b4d2499df4fe9cc0178360765d9ed865e746dd6e3"
+    },
+    {
+     "name": "test_20M/TTBar_103.root",
+     "tar": "JetClass_Pythia_test_20M.tar",
+     "tar_data_offset": 22131314688,
+     "bytes": 191691350,
+     "sha256": "2386d734b1d3e7f7e7d5b4f9a1be6b1edcf256f605ba6b5312bba1331a3ff88a"
+    },
+    {
+     "name": "test_20M/TTBar_104.root",
+     "tar": "JetClass_Pythia_test_20M.tar",
+     "tar_data_offset": 2245077504,
+     "bytes": 191262635,
+     "sha256": "35f806a646788dc001b54692dcbd0b47ddee1cd9c49cbbaab573208c530e6537"
+    },
+    {
+     "name": "test_20M/TTBar_105.root",
+     "tar": "JetClass_Pythia_test_20M.tar",
+     "tar_data_offset": 7951630848,
+     "bytes": 191567787,
+     "sha256": "f9a6dc340119d134460f59b52aac9e2a0a4b90aceb8dd934be3e61f68513dd17"
+    },
+    {
+     "name": "test_20M/TTBar_106.root",
+     "tar": "JetClass_Pythia_test_20M.tar",
+     "tar_data_offset": 11697740800,
+     "bytes": 191577601,
+     "sha256": "14724629b9325b5539381037f41c71de7bf18efb9974f99bc970efa207afdd1a"
+    },
+    {
+     "name": "test_20M/TTBar_107.root",
+     "tar": "JetClass_Pythia_test_20M.tar",
+     "tar_data_offset": 29200293376,
+     "bytes": 191617310,
+     "sha256": "611ce602031e37df978dcfbf99c11742814e5e6b5bd8d9afde834005ff3779ff"
+    },
+    {
+     "name": "test_20M/TTBar_108.root",
+     "tar": "JetClass_Pythia_test_20M.tar",
+     "tar_data_offset": 6182208000,
+     "bytes": 191473414,
+     "sha256": "68dab04f89d48466d853472e485909e4a3adbc157687bbf4379c0be5897c9d9b"
+    },
+    {
+     "name": "test_20M/TTBar_109.root",
+     "tar": "JetClass_Pythia_test_20M.tar",
+     "tar_data_offset": 1827389952,
+     "bytes": 191583864,
+     "sha256": "11382b785e034c0baebcadde87e412dfb6bc00f76a6a859d37ab4f14b3f3cb79"
+    },
+    {
+     "name": "test_20M/TTBar_110.root",
+     "tar": "JetClass_Pythia_test_20M.tar",
+     "tar_data_offset": 3052523520,
+     "bytes": 191673184,
+     "sha256": "612480ebf89ea8119bacdb569c828e1c58c582fb76be72691f9250cf21a0e60f"
+    },
+    {
+     "name": "test_20M/TTBar_111.root",
+     "tar": "JetClass_Pythia_test_20M.tar",
+     "tar_data_offset": 9981657088,
+     "bytes": 191545414,
+     "sha256": "a8a59a123545b1beb9ddd630eedf9753f943eb32ea0912c7da81cff9f4e88385"
+    },
+    {
+     "name": "test_20M/TTBar_112.root",
+     "tar": "JetClass_Pythia_test_20M.tar",
+     "tar_data_offset": 28308807168,
+     "bytes": 191683103,
+     "sha256": "ed6bcdf68414311dcdb2ffc6a593787da596812a821e94f5d1ef7b9ddd827d70"
+    },
+    {
+     "name": "test_20M/TTBar_113.root",
+     "tar": "JetClass_Pythia_test_20M.tar",
+     "tar_data_offset": 23483118080,
+     "bytes": 191720072,
+     "sha256": "7495df313f8b87636b3f37a5a397edd6888efe1c6a1e0145310eb0d713007e83"
+    },
+    {
+     "name": "test_20M/TTBar_114.root",
+     "tar": "JetClass_Pythia_test_20M.tar",
+     "tar_data_offset": 4422583296,
+     "bytes": 191542095,
+     "sha256": "cf2af504bca1635756baa8bf78bf6aff064faf2ccdc20ead9be11975aaa29fab"
+    },
+    {
+     "name": "test_20M/TTBar_115.root",
+     "tar": "JetClass_Pythia_test_20M.tar",
+     "tar_data_offset": 7598774272,
+     "bytes": 191685013,
+     "sha256": "4aa06a65d69acff2b3433bb6f9ecde7fd26d625248e349eaaabbc3fc7a485666"
+    },
+    {
+     "name": "test_20M/TTBar_116.root",
+     "tar": "JetClass_Pythia_test_20M.tar",
+     "tar_data_offset": 22460547072,
+     "bytes": 191709185,
+     "sha256": "3991e01f2cff85e35a1daebb5c05d9661608f9b61e74897abdbce369b1233fb5"
+    },
+    {
+     "name": "test_20M/TTBar_117.root",
+     "tar": "JetClass_Pythia_test_20M.tar",
+     "tar_data_offset": 26838214656,
+     "bytes": 191920261,
+     "sha256": "6d31a20a310cb48591c11409155dab52559e3845423c7b8eefdcac504e65a3b3"
+    },
+    {
+     "name": "test_20M/TTBar_118.root",
+     "tar": "JetClass_Pythia_test_20M.tar",
+     "tar_data_offset": 20630257664,
+     "bytes": 191625661,
+     "sha256": "f9cb6922140adcb909a18dbe4cfadef6986c358bd3465672d34ef6a95b9db0da"
+    },
+    {
+     "name": "test_20M/TTBar_119.root",
+     "tar": "JetClass_Pythia_test_20M.tar",
+     "tar_data_offset": 1498308608,
+     "bytes": 191591020,
+     "sha256": "302fb544b9650475c9a00b64b625a3bd895567799ead2ad0972de19cde3b4ac9"
+    },
+    {
+     "name": "test_20M/ZJetsToNuNu_100.root",
+     "tar": "JetClass_Pythia_test_20M.tar",
+     "tar_data_offset": 17558565888,
+     "bytes": 137604550,
+     "sha256": "2b331675ec714d231a46ac41a82952bad58757afaa5da6fe7b0eac711448cfbd"
+    },
+    {
+     "name": "test_20M/ZJetsToNuNu_101.root",
+     "tar": "JetClass_Pythia_test_20M.tar",
+     "tar_data_offset": 20492665344,
+     "bytes": 137591588,
+     "sha256": "fe57935d587a59aff7a536146da441e38b2d29ecb02b7b3d6b643fbd6d7e69d0"
+    },
+    {
+     "name": "test_20M/ZJetsToNuNu_102.root",
+     "tar": "JetClass_Pythia_test_20M.tar",
+     "tar_data_offset": 22764232192,
+     "bytes": 137492612,
+     "sha256": "c36a0ae23be353e0b86aec61d96b45bd3391f2ede03b4870566acae9a2ff885d"
+    },
+    {
+     "name": "test_20M/ZJetsToNuNu_103.root",
+     "tar": "JetClass_Pythia_test_20M.tar",
+     "tar_data_offset": 7172903424,
+     "bytes": 137476599,
+     "sha256": "c17962cf4ecdd92ec771d9304aa154373448ae7196811d6dc594a9ac1fcad94e"
+    },
+    {
+     "name": "test_20M/ZJetsToNuNu_104.root",
+     "tar": "JetClass_Pythia_test_20M.tar",
+     "tar_data_offset": 28033414144,
+     "bytes": 137643187,
+     "sha256": "549623973f79b9e2f50abc687a71d1ebebe39cd569ccef7a29bc179a3a66c296"
+    },
+    {
+     "name": "test_20M/ZJetsToNuNu_105.root",
+     "tar": "JetClass_Pythia_test_20M.tar",
+     "tar_data_offset": 15841152512,
+     "bytes": 137680455,
+     "sha256": "8e003e2b02724e0e39a29eaa797355b6b370ef6d1e2c016834445c82cab51db7"
+    },
+    {
+     "name": "test_20M/ZJetsToNuNu_106.root",
+     "tar": "JetClass_Pythia_test_20M.tar",
+     "tar_data_offset": 3553807872,
+     "bytes": 137499980,
+     "sha256": "5003c56c5f93fec6cba4b7b31bdb466a88fb35c7db33f09f6d32d967bd871eb9"
+    },
+    {
+     "name": "test_20M/ZJetsToNuNu_107.root",
+     "tar": "JetClass_Pythia_test_20M.tar",
+     "tar_data_offset": 28171058176,
+     "bytes": 137748064,
+     "sha256": "9c3a7ad22b0f8169212850e9338d2e70de7d9fac4af4ce73365cd1d05acd0dbc"
+    },
+    {
+     "name": "test_20M/ZJetsToNuNu_108.root",
+     "tar": "JetClass_Pythia_test_20M.tar",
+     "tar_data_offset": 22323006976,
+     "bytes": 137539158,
+     "sha256": "b4400c4b45544fede6dab69302d05a3d94fe18ae6965cbf21a60f6b6fbcf8e58"
+    },
+    {
+     "name": "test_20M/ZJetsToNuNu_109.root",
+     "tar": "JetClass_Pythia_test_20M.tar",
+     "tar_data_offset": 17014093824,
+     "bytes": 137643776,
+     "sha256": "7fd04213da6245aafd58c39229c1cc38de39e86e2b9bb4fe7ef6fc890c97d0c2"
+    },
+    {
+     "name": "test_20M/ZJetsToNuNu_110.root",
+     "tar": "JetClass_Pythia_test_20M.tar",
+     "tar_data_offset": 20821883904,
+     "bytes": 137381356,
+     "sha256": "e58ea2a03d95c4353d79dcdc2e062ce5812ebeafac56adf3a9949f3bc09a276e"
+    },
+    {
+     "name": "test_20M/ZJetsToNuNu_111.root",
+     "tar": "JetClass_Pythia_test_20M.tar",
+     "tar_data_offset": 10869570048,
+     "bytes": 137377691,
+     "sha256": "8d881b25f35d23cec95298b926b740b48ff087dbbbf6545f97e352b27237f32f"
+    },
+    {
+     "name": "test_20M/ZJetsToNuNu_112.root",
+     "tar": "JetClass_Pythia_test_20M.tar",
+     "tar_data_offset": 24700565504,
+     "bytes": 137245714,
+     "sha256": "036afb464dbaa8918d1ea23ddfd970685795de9583e8229c8e9fcc3310856775"
+    },
+    {
+     "name": "test_20M/ZJetsToNuNu_113.root",
+     "tar": "JetClass_Pythia_test_20M.tar",
+     "tar_data_offset": 5917426688,
+     "bytes": 137409497,
+     "sha256": "25c2d016ed5413625682370d7bfe426b5d899f1284026080b067dc79853c5114"
+    },
+    {
+     "name": "test_20M/ZJetsToNuNu_114.root",
+     "tar": "JetClass_Pythia_test_20M.tar",
+     "tar_data_offset": 1689900544,
+     "bytes": 137488634,
+     "sha256": "9622f2c66931c2a6a487e4721905900d0dc4fa87ea53f6d698f3a0060db9fbe7"
+    },
+    {
+     "name": "test_20M/ZJetsToNuNu_115.root",
+     "tar": "JetClass_Pythia_test_20M.tar",
+     "tar_data_offset": 29540592128,
+     "bytes": 137393032,
+     "sha256": "5b06d3fd675f9a4b4db2e38f24958822fc00e48d73a92225ce2ed9205548b604"
+    },
+    {
+     "name": "test_20M/ZJetsToNuNu_116.root",
+     "tar": "JetClass_Pythia_test_20M.tar",
+     "tar_data_offset": 21092188160,
+     "bytes": 137421699,
+     "sha256": "4ff66135b54b668460be406eaca0fff80c4bd65e6118e49915d675615ca96fee"
+    },
+    {
+     "name": "test_20M/ZJetsToNuNu_117.root",
+     "tar": "JetClass_Pythia_test_20M.tar",
+     "tar_data_offset": 15589179392,
+     "bytes": 137751585,
+     "sha256": "a2837a1d799ef0a8340a1147599bea242d075f5587c74b95a7fc7b711727feac"
+    },
+    {
+     "name": "test_20M/ZJetsToNuNu_118.root",
+     "tar": "JetClass_Pythia_test_20M.tar",
+     "tar_data_offset": 29677985792,
+     "bytes": 137449153,
+     "sha256": "2113c74ce354a2def2fc379106c18bf959005e38fdbb889116c4f79299dd29a4"
+    },
+    {
+     "name": "test_20M/ZJetsToNuNu_119.root",
+     "tar": "JetClass_Pythia_test_20M.tar",
+     "tar_data_offset": 14253090816,
+     "bytes": 137356947,
+     "sha256": "bc8cf59790462713239499fd11285cb1e5ac8c79fc90a6be2cd20f319f8193d8"
+    }
+   ]
+  }
+ ],
+ "fetch": "reference/fetch_members.sh (byte ranges of the tar, offsets in reference/tar_index_*.json)"
+}

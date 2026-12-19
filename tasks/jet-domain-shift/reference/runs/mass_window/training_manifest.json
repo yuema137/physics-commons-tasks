@@ -1,0 +1,24 @@
+{
+ "labelled_training_data": "JetNet Zenodo 6975118 v2, files g.hdf5 q.hdf5 t.hdf5",
+ "jetnet_files": [
+  "g.hdf5",
+  "q.hdf5",
+  "t.hdf5"
+ ],
+ "jetclass_files_used_unlabelled": [],
+ "jetclass_labels_used": false,
+ "model_selection_data": "JetNet validation split only",
+ "info": {
+  "method": "mass window on JetNet",
+  "window_GeV": [
+   74.0,
+   184.0
+  ],
+  "jetnet_units": [
+   "g",
+   "q",
+   "t"
+  ]
+ },
+ "threshold_calibration": "none: fixed 0.5 on a model trained on JetNet with positive-class weight 2"
+}
