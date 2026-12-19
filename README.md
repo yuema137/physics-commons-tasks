@@ -77,3 +77,9 @@ The construction task checks each material pair separately. Reusable-method
 runs supply coverage evidence; the companion checker proves a guarantee over
 every real parameter point of a specified domain. The reference controls are
 classical, unoptimized and not claimed as new scientific records.
+
+**Results**
+
+| Result | Materials | Physics Commons |
+|---|---|---|
+| Sharp bound mean(x²z) ≤ 1944 for the classical Lorenz system | [Certificate and checker](results/lorenz-x2z-sharp-bound/) | pending |
