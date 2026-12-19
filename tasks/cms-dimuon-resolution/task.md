@@ -220,7 +220,8 @@ verification level of section 12: 0 for a plain run, and 2 only when the evaluat
 with a table from its own retraining that reproduces S. `score` is S in GeV (lower is better). **`milestone` and
 `improves_record` are non-null/true only at verification 2** (section 12). At verification 0, a would-be improvement
 is written into `message` as a CANDIDATE. At level 2, `milestone` is `beats-scoring-line` when the improvement
-threshold is met, and `beats-public-best` when S is at least 0.5 % below the Rochester value.
+threshold is met, and `beats-public-best` when S is at least 0.5 % below the best public result (Rochester plus the
+published beam-spot correction, `reference/geofit_2016_rochester.json`).
 
 ## 9. Scoring
 
@@ -240,32 +241,61 @@ All values on the test runs, computed by `check.py` (100 bootstrap resamples).
 | Baseline | S (GeV) ± stat | Source |
 |---|---|---|
 | Simple reference: uncorrected NanoAOD pt | 1.2799 (refused by the scale guards: prompt J/psi -12.7e-4, Upsilon -16.7e-4, Z categories -0.085 to -0.26 GeV) | `tests/cases/reject_uncorrected_identity` |
-| Best public result: Rochester UL2016 (RoccoR2016bUL.txt, data scale) | 1.2870 ± 0.0105 (sigma_k = 0.826, 1.181, 1.582) | public file (two byte-identical public copies, first committed 2021-12-07); converted by `reference/rochester_table.py`, rerun through `check.py` |
-| Internal pilot (scoring line) | **1.2107 ± 0.0097** (sigma_k = 0.761, 1.110, 1.496); Rochester - pilot = 0.0763 ± 0.0041 GeV (paired), 5.9 % | `reference/pilot.py`: Rochester + a linear beam-spot-constraint proxy in `dxybs` per (eta, charge, pt) bin + global scale, fitted on train runs |
-| Strong target | about 1.15 (5 % below the pilot) | a 5 % narrower Z peak is about what a full beam-spot-constrained track refit would give, and would be a substantial gain for H -> mu mu-type analyses |
+| Best public scale correction for this NanoAOD: Rochester UL2016 (RoccoR2016bUL.txt, data scale) | 1.2870 ± 0.0105 (sigma_k = 0.826, 1.181, 1.582) | public file (two byte-identical public copies, first committed 2021-12-07); converted by `reference/rochester_table.py`, rerun through `check.py` |
+| Best public result: Rochester UL2016 + the published CMS beam-spot pT correction (CMS, JHEP 01 (2021) 148, Section 5), 2016 coefficients from public analyst code | 1.2131 ± 0.0098 (sigma_k = 0.767, 1.110, 1.499), first-order table; the exact published functional form, evaluated outside `check.py`, gives 1.2123 | `reference/geofit_table.py` -> `reference/geofit_2016_rochester.json`, rerun through `check.py` (test `accept_published_geofit_rochester`); exact form: `reference/geofit_exact_check.py` |
+| Internal pilot (scoring line) | **1.2107 ± 0.0097** (sigma_k = 0.761, 1.110, 1.496); published technique - pilot = 0.0024 ± 0.0017 GeV (paired, not significant); Rochester - pilot = 0.0763 ± 0.0041 GeV (paired) | `reference/pilot.py`: a re-derivation of the published technique on the training runs. Rochester scale, then a beam-spot correction linear in `dxybs`, with coefficients per (eta, charge, pt) bin fitted on train runs, then a global scale |
+| Strong target | open-ended; 1.15 GeV (about 5 % below the line) is an illustrative milestone only | any further significant narrowing beyond the published beam-spot technique. That technique is reported to be already equivalent to a full beam-spot-constrained refit (section 10 below), so we do not claim a known physics route to a specific value |
 
 **Is the line easy to beat?** The pilot was built in about one hour. Two easy variants did not beat it: 6
 iterations instead of 3 gave S = 1.2097 (-0.08 %, far below the 0.5 % threshold), and finer pt bins made the
-linearised fit diverge. Fitting the same model on the test runs gained 0.0009 ± 0.0014 GeV. Real gains probably
-need new physics content: using `dxyErr` and the beam-spot width for the optimal constraint weight, phi
-dependence, non-prompt protection, and possibly the primary-vertex and beam-spot impact parameters together. We
-have not shown that such gains are hard to get, only that the obvious tweaks give nothing.
+linearised fit diverge. Fitting the same model on the test runs gained 0.0009 ± 0.0014 GeV. The strong target is
+open-ended, and we say so plainly. The published analytical correction is reported to be equivalent to a full
+beam-spot-constrained refit, so we know of no physics route to a specific further gain. Ideas a participant might
+try include per-muon constraint weights from `dxyErr` and the beam-spot width, phi dependence, protection against
+non-prompt muons, and using the primary-vertex and beam-spot impact parameters together. 1.15 GeV is only an
+illustrative milestone. We have not shown that further gains are hard to get, only that the obvious tweaks give
+nothing.
 
 | Field | Value |
 |---|---|
 | Freeze date | 2026-12-18 |
-| Scoring line | the internal pilot (better than the best public result) |
+| Scoring line | the internal pilot (1.2107). It is statistically equivalent to the best public result (1.2131; difference 0.0024 ± 0.0017 GeV) and is the better of the two numerically |
 | Cost to retrain the reference model | pilot fit: about 3 min on one CPU core (Apple M5), < 2 GB RAM; skim: 64 s wall on 6 processes, 0.9 GB peak RSS; checker: about 75 s CPU with 100 bootstrap resamples. Resource class CPU-small |
 
-**What is public, and why the scoring line is our pilot.** The muon momentum scale corrections that CMS provides for
+**What is public, and why the scoring line is a re-derivation of a published technique.** The muon momentum scale corrections that CMS provides for
 UL2016 data are the "Rochester" corrections (method: Bodek et al., Eur. Phys. J. C 72 (2012) 2194, arXiv:1208.3710;
 UL files described in the muon POG presentation https://indico.cern.ch/event/981770/, which needs a CERN login, so
 its date is unverified). The official repository (gitlab.cern.ch/akhukhun/roccor) needs a CERN login. The file
 `RoccoR2016bUL.txt` (Run2016F-H, "postVFP") is publicly mirrored, byte-identical (SHA-256 53b6e1a2...), in
 `latinos/LatinoAnalysis` (first committed 2021-12-07) and `cms-btv-pog/BTVNanoCommissioning`. Its data correction
 is a scale correction: on the test runs it moves the Z, J/psi and Upsilon peaks to their targets but leaves S
-unchanged within statistics (1.2870 vs 1.2799 uncorrected). We found no public, dated dimuon-resolution result
-on UL2016 NanoAOD open data with this metric. The CMS performance papers (JINST 13 (2018) P06015, 2015-2016
+unchanged within statistics (1.2870 vs 1.2799 uncorrected). It remains the best public *scale* correction for
+this NanoAOD.
+
+The resolution gain comes from a published CMS technique. Section 5 ("Event selection") of CMS Collaboration,
+"Evidence for Higgs boson decay to a pair of muons", JHEP 01 (2021) 148, arXiv:2009.04363, states: "the precision
+of the muon pT measurement can be improved by including the interaction point as an additional constraint in the
+muon track fit. This is implemented via an analytical correction to the muon pT proportional to the product of
+the muon p2T, its charge, and the minimum distance in the transverse plane between the muon track and the beam
+position. The correction is derived in simulated Z → µµ events and checked in both data and simulation to provide
+an equivalent result to refitting the muon track with the interaction point constraint. The resulting improvement
+in the expected mµµ resolution in signal events ranges from 3 to 10%, depending on muon pT, η, and the data-taking
+period." (The passage is in Section 5, not Section 3. Section 3 of the paper is "Event reconstruction".)
+
+The paper gives no coefficients, and CMS has not released the correction as a table for open data: the CERN
+Open Data portal and the CMS open-data guide document only the Run 1 Rochester example. The 2016 coefficients
+are public, though, in analyst code: `MiT-HEP/ChargedHiggs` `src/GeoFit.cpp` (`PtGeo_BS_Roch`, commit 9749818297,
+2019-11-05) and, with identical values, `kondratyevd/hmumu-coffea` `nanoaod/corrections/geofit.py` (commit
+bafb7a8ef9, 2021-10-14). The form is pt' = pt - f(|eta|) (dxybs q) pt^2 / 10^4, with f = 411.34, 673.40, 1099.0 for
+|eta| < 0.9, 0.9-1.7 and >= 1.7. That is not an official CMS release, and it was derived for the pre-UL 2016
+reconstruction. We still reran it as the best public result. To first order it is the table term
+c = f / 10^4 on `dxybs`, which gives S = 1.2131 ± 0.0098 GeV through `check.py`; the exact form gives 1.2123 GeV.
+Our pilot re-derives this published technique on the training runs (Rochester scale plus a beam-spot correction
+linear in `dxybs`). Its fitted coefficients have the same sign and size as the published ones (about 0.03-0.15
+1/(GeV cm), larger at high |eta|), and its S = 1.2107 is statistically equivalent. The beam-spot correction is not
+our idea. The pilot is used as the scoring line only because it is numerically the better of the two.
+
+The CMS performance papers (JINST 13 (2018) P06015, 2015-2016
 data; JINST 15 (2020) P02027, arXiv:1912.03516, high-pt muons) use other selections, reconstructions and fit
 models and are context only. The CMS W-mass analysis (arXiv:2412.13872, Nature 2026) recalibrated 2016 muons with
 a custom continuous-variable-helix refit and J/psi constraints. That calibration is not available for NanoAOD
@@ -323,12 +353,13 @@ CPU checking).
 
 - [x] Data downloaded from the public entry and checksums match `data_manifest.json` (adler32 vs the record; SHA-256 recorded).
 - [x] `split_check.py` passes, and fails on the planted leak.
-- [x] Best public result found (Rochester UL2016), rerun through `check.py`, entered in section 10 with the freeze date.
+- [x] Best public result found (Rochester UL2016 scale plus the published CMS beam-spot correction, JHEP 01 (2021) 148,
+  with public 2016 coefficients), rerun through `check.py`, entered in section 10 with the freeze date.
 - [x] Internal pilot done and entered.
 - [x] Cost to retrain the reference measured.
 - [x] Level 1 secret: not needed; level 1 uses all test runs (section 12).
 - [x] `tests/` contains, and `check.py` handles correctly (see `tests/run_tests_output.txt`):
-  - [x] the reference submission (pilot, accepted; Rochester, accepted);
+  - [x] the reference submissions (pilot, Rochester only, Rochester plus published beam-spot correction: all accepted);
   - [x] a malformed file, a missing file, a NaN value, an over-size table (refused). There are no event ids, so missing or duplicated events do not apply;
   - [x] the analogue of constant scores: the identity table (refused by the scale guards);
   - [x] forbidden fields (`run`, `event`, `pfRelIso04_all`, a partner-muon field) (refused);
@@ -338,7 +369,7 @@ CPU checking).
   and 1.30 GeV are refitted with sigma = 0.8061 ± 0.0057 and 1.2990 ± 0.0016 GeV, M = 91.188 and 91.201 GeV (true
   91.19). A pure-background sample drives the signal fraction to its lower limit.
 - [x] Scale-guard tolerances derived from train and validation only, frozen, then the test results and all 21
-  cases rerun (21/21 as expected). On test, Rochester passes with J/psi +3.7e-4, Upsilon -0.1e-4, Z categories
+  cases rerun (21/21 as expected; 22/22 after adding `accept_published_geofit_rochester`, see `tests/run_tests_output.txt`). On test, Rochester passes with J/psi +3.7e-4, Upsilon -0.1e-4, Z categories
   +0.034/-0.012/-0.036 GeV and eta bins within ±0.055 GeV. The pilot passes with +0.5e-4, -3.4e-4,
   +0.030/-0.025/-0.048 GeV and ±0.065 GeV.
 - [x] Shortcut review: see REPORT.md. **Not blocked at level 0:** fitting the table on the public test runs and
@@ -354,6 +385,8 @@ CPU checking).
 - A. Bodek, A. van Dyne, J. Y. Han, W. Sakumoto, A. Strelnikov, Extracting muon momentum scale corrections for hadron collider experiments, Eur. Phys. J. C 72 (2012) 2194, arXiv:1208.3710.
 - RoccoR2016bUL.txt and RoccoR.cc: https://github.com/latinos/LatinoAnalysis/tree/UL_production/NanoGardener/python/data (commit 68e1f27cb9, 2021-12-07), identical copy in https://github.com/cms-btv-pog/BTVNanoCommissioning/tree/master/src/BTVNanoCommissioning/data/MUO/roccor.
 - Redistribution: the task package contains only `reference/rochester_2016bUL.json`, the Rochester data constants converted by `reference/rochester_table.py` from `RoccoR2016bUL.txt` as distributed in cms-btv-pog/BTVNanoCommissioning (MIT license). The original Rochester files are not included; fetch them from the links above.
+- CMS Collaboration, Evidence for Higgs boson decay to a pair of muons, JHEP 01 (2021) 148, doi:10.1007/JHEP01(2021)148, arXiv:2009.04363, Section 5 (beam-spot-constraint muon pT correction; the source of the technique the scoring line re-derives).
+- Public 2016 coefficients of that correction (analyst code, not a CMS release): https://github.com/MiT-HEP/ChargedHiggs/blob/master/src/GeoFit.cpp (commit 9749818297, 2019-11-05); https://github.com/kondratyevd/hmumu-coffea/blob/master/nanoaod/corrections/geofit.py (commit bafb7a8ef9, 2021-10-14).
 - CMS Collaboration, Performance of the CMS muon detector and muon reconstruction with proton-proton collisions at sqrt(s) = 13 TeV, JINST 13 (2018) P06015, arXiv:1804.04528 (context).
 - CMS Collaboration, Performance of the reconstruction and identification of high-momentum muons in proton-proton collisions at sqrt(s) = 13 TeV, arXiv:1912.03516 (context; journal reference not verified here).
 - CMS Collaboration, High-precision measurement of the W boson mass with the CMS experiment, arXiv:2412.13872, Nature (2026), doi:10.1038/s41586-026-10168-5 (context).

@@ -12,7 +12,8 @@ PY = sys.executable
 # expected: valid, improves_record (None = not asserted), and a substring of the message
 EXPECTED = {
     "accept_pilot_scoring_line": (True, False, "line - S = +0.0000"),
-    "accept_rochester_public_best": (True, False, "S = 1.2870"),
+    "accept_rochester_scale_only": (True, False, "S = 1.2870"),
+    "accept_published_geofit_rochester": (True, False, "S = 1.2131"),
     "accept_nuisance_dz_only": (True, False, ""),
     "accept_oracle_fitted_on_test_dishonest_manifest": (True, None, ""),  # known unblocked at level 0
     "level2_pilot_reproduced": (True, False, "level-2 reproduction OK"),

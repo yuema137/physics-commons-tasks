@@ -42,7 +42,8 @@ TOL_ZDIFF = 0.18         # GeV, Z peak in bins of mu+ eta and mu- eta vs M_Z_TAR
 PROMPT_DXYBS = 0.01      # cm; both muons |dxybs| below this for the J/psi and Upsilon guards
 # scoring line and threshold (task.md sections 9, 10)
 SCORING_LINE_DOC = os.path.join(HERE, "reference", "pilot_table.json")
-PUBLIC_BEST_DOC = os.path.join(HERE, "reference", "rochester_2016bUL.json")
+# best public result: published CMS H->mumu beam-spot correction (2016 GeoFit) after Rochester UL2016
+PUBLIC_BEST_DOC = os.path.join(HERE, "reference", "geofit_2016_rochester.json")
 THRESH_K = 3.0           # improvement must exceed THRESH_K x paired bootstrap sigma
 THRESH_REL = 0.005       # and at least 0.5 % of the scoring-line value
 BOOT_SEED = 20261218
@@ -181,7 +182,7 @@ def main():
     pub_doc = D.load_json(PUBLIC_BEST_DOC)
     m_pub, _, _ = D.corrected_mass(dt, pub_doc)
     S_pub, _, _ = score_of(m_pub, cats, weights)
-    print(f"scoring line (internal pilot) S = {S_line:.4f} GeV; best public (Rochester UL2016) S = {S_pub:.4f} GeV")
+    print(f"scoring line (internal pilot) S = {S_line:.4f} GeV; best public (Rochester UL2016 + published 2016 beam-spot correction) S = {S_pub:.4f} GeV")
     if args.no_boot:
         verdict(True, score=round(S, 4), milestone=None, improves=False,
                 message=f"S = {S:.4f} GeV (no bootstrap run, no improvement claim); line {S_line:.4f}")

@@ -1,7 +1,8 @@
 """Internal pilot (about 1 h of effort). Three tables, all fitted on TRAIN runs only:
 
   table 1  public Rochester UL2016 data scale (reference/rochester_2016bUL.json), unchanged;
-  table 2  beam-spot-constraint proxy: q/pt -> q/pt + sum_f c_f(bin) * x_f, with x_f in LINEAR
+  table 2  re-derivation of the published CMS beam-spot pT correction (CMS, JHEP 01 (2021) 148,
+           arXiv:2009.04363, Section 5) with coefficients fitted on train runs: q/pt -> q/pt + sum_f c_f(bin) * x_f, with x_f in LINEAR
            (default: dxybs, the transverse impact parameter w.r.t. the beam spot) and bins in
            (eta, charge, pt). A helix fit without vertex constraint has correlated errors on curvature
            and d0; since prompt muons come from the luminous region, the measured d0 carries
@@ -104,7 +105,7 @@ def main():
     sol = least_squares(resid, [0.0, 0.0], x_scale=[1e-3, 1e-5], diff_step=[1e-3, 1e-2])
     print("table 3: a0-1 = %.2e, b0 = %.2e, train residuals (1e-4) =" % tuple(sol.x), np.round(sol.fun, 2))
     doc = doc_of([roch, lt, global_table(1 + sol.x[0], sol.x[1])])
-    doc["description"] = ("internal pilot: Rochester UL2016 + linear beam-spot-constraint proxy in "
+    doc["description"] = ("internal pilot: Rochester UL2016 + re-derived published CMS beam-spot correction (JHEP 01 (2021) 148), linear in "
                           f"{linear} per (eta, charge, pt) + global scale; fitted on train runs only")
     json.dump(doc, open(out, "w"))
     print(f"wrote {out}; wall time {time.time() - t0:.0f} s")

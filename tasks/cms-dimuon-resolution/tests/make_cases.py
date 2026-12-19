@@ -41,7 +41,8 @@ os.makedirs(CASES)
 
 # accepted
 case("accept_pilot_scoring_line", pilot)
-case("accept_rochester_public_best", roch)
+case("accept_rochester_scale_only", roch)
+case("accept_published_geofit_rochester", json.load(open(os.path.join(TASK, "reference", "geofit_2016_rochester.json"))))
 # refused: format
 case("reject_malformed_json", raw_corrections='{"format": "cms-dimuon-resolution/correction-table/v1", "tables": [')
 case("reject_missing_corrections", None)
