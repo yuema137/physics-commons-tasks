@@ -83,7 +83,7 @@ def peaks(d, doc):
     prompt = np.maximum(np.abs(d["mu1_dxybs"]), np.abs(d["mu2_dxybs"])) < 0.01   # as in check.py
     j = D.fit_onia(m[prompt], 2.9, 3.3, 3.097, 0.035).values["M"]
     u = D.fit_onia(m[prompt], 9.0, 9.9, 9.46, 0.085).values["M"]
-    z = D.fit_z(m).values["M"]
+    z = D.fit_z_window(m).values["M"]
     return np.array([j, u, z])
 
 

@@ -12,9 +12,11 @@ rng = np.random.default_rng(1)
 for s_true in (0.8, 1.3):
     n = 400000
     t = 91.19 + D.GAMMA_Z / 2 * np.tan(np.pi * (rng.random(n) - 0.5)) + rng.normal(0, s_true, n)
+    t = t[(t > D.Z_SET_WINDOW[0]) & (t < D.Z_SET_WINDOW[1])]   # fixed set, as in check.py v1.1
     f = D.fit_z(t)
     print(f"toy sigma_true={s_true}: sigma_fit={f.values['sigma']:.4f} +- {f.errors['sigma']:.4f}, "
           f"M_fit={f.values['M']:.4f} (true 91.19), valid={f.valid}")
-bkg = 75 + rng.exponential(20, 300000)
+bkg = 70 + rng.exponential(20, 300000)
+bkg = bkg[bkg < 110]
 f = D.fit_z(bkg)
 print(f"null (exponential only): fsig={f.values['fsig']:.3f} (lower limit 0.5), valid={f.valid}")

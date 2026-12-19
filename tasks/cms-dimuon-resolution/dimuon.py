@@ -249,22 +249,105 @@ class PeakFit:
         return self
 
 
-def fit_z(m, lo=75.0, hi=105.0, nbins=120, start=None, weights=None, counts=None):
+def fit_z_window(m, lo=75.0, hi=105.0, nbins=120, start=None, weights=None, counts=None):
+    """Version 1.0 Z fit: only masses inside [lo, hi] enter. Kept for reference/pilot.py (reproducibility of
+    the pilot table); NOT used for scoring since v1.1 (a correction could push pairs out of the window)."""
     start = start or (91.0, 1.5, 1.5, 3.0, 0.98, -0.05)
     return PeakFit(m, lo, hi, nbins, "z", start, weights, counts).fit()
 
 
+# ---- v1.1 scoring fit -----------------------------------------------------------------------
+# The scored pair set is fixed independently of the submission (Z_SET_WINDOW on the Rochester-corrected
+# mass, see check.py). ALL pairs of that set enter the fit: masses in [75, 105] GeV in 120 bins, masses below
+# and above in one underflow and one overflow bin, whose expectations are the model integrals outside the
+# window. The model is normalised on the set window [70, 110] GeV (the convolution itself is computed on
+# [45, 135]); pairs whose corrected mass leaves [70, 110] stay in the underflow/overflow counts. Pushing pairs
+# out of the window therefore has to be explained by the line shape instead of disappearing.
 Z_HIST = (75.0, 105.0, 120)
+Z_SET_WINDOW = (70.0, 110.0)
+_ZG_STEP = 0.025
+_ZG = np.arange(Z_HIST[0] - 30 + _ZG_STEP / 2, Z_HIST[1] + 30, _ZG_STEP)          # grid centres, 45..135
+_ZG_BIN = np.floor((_ZG - Z_HIST[0]) / ((Z_HIST[1] - Z_HIST[0]) / Z_HIST[2])).astype(np.int64)
+_ZG_BIN = np.clip(_ZG_BIN, -1, Z_HIST[2]) + 1                                   # 0 = under, nb+1 = over
+_ZG_IN = (_ZG > Z_SET_WINDOW[0]) & (_ZG < Z_SET_WINDOW[1])
+
+
+def z_counts(m, weights=None):
+    lo, hi, nb = Z_HIST
+    ib = np.floor((m - lo) / ((hi - lo) / nb)).astype(np.int64)
+    ib = np.clip(ib, -1, nb) + 1
+    return np.bincount(ib, weights=weights, minlength=nb + 2).astype(float)
+
+
+class ZTailFit:
+    """BW(Gamma_Z fixed) x Crystal Ball + exponential background, binned Poisson likelihood on 120 bins in
+    [75, 105] GeV plus underflow and overflow bins. Free: M, sigma, alpha, n, fsig, slope."""
+
+    def __init__(self, counts, start):
+        self.counts = np.asarray(counts, dtype=float)
+        self.start = start
+        self.n_events = int(round(self.counts.sum()))
+
+    def expected(self, p):
+        M, s, al, n, fs, sl = p
+        sig = _cb_bw_shape(_ZG, M, s, al, n, GAMMA_Z, _ZG)
+        sig = np.maximum(sig, 0)[_ZG_IN]
+        sig = sig / sig.sum()
+        bkg = np.exp(sl * (_ZG[_ZG_IN] - Z_HIST[0]))
+        bkg = bkg / bkg.sum()
+        dens = fs * sig + (1 - fs) * bkg
+        return self.counts.sum() * np.bincount(_ZG_BIN[_ZG_IN], weights=dens, minlength=Z_HIST[2] + 2)
+
+    def nll(self, *p):
+        return PeakFit.nll(self, *p)
+
+    def fit(self):
+        names = ("M", "sigma", "alpha", "n", "fsig", "slope")
+        m = Minuit(self.nll, *self.start, name=names)
+        m.limits["M"] = (80, 100)
+        m.limits["sigma"] = (0.2, 6)
+        m.limits["alpha"] = (0.3, 5)
+        m.limits["n"] = (1.01, 50)
+        m.limits["fsig"] = (0.5, 1.0)
+        m.limits["slope"] = (-0.5, 0.2)
+        m.errordef = Minuit.LIKELIHOOD * 2
+        m.strategy = 1
+        m.migrad()
+        if not m.valid:
+            m.migrad()
+        self.minuit = m
+        self.values = dict(zip(names, m.values))
+        self.errors = dict(zip(names, m.errors))
+        self.chi2 = float(self.nll(*m.values))
+        self.ndf = len(self.counts) - len(names)
+        self.valid = bool(m.valid)
+        return self
+
+
+def fit_z(m, start=None, weights=None, counts=None):
+    """v1.1 scoring fit of the masses m of a FIXED pair set (all of them enter, see ZTailFit)."""
+    start = start or (91.0, 1.5, 1.5, 3.0, 0.97, -0.05)
+    c = counts if counts is not None else z_counts(m, weights)
+    return ZTailFit(c, start).fit()
 
 
 def z_hist_by_unit(m, unit_index, n_units):
-    """Histogram of m in the Z fit window for every unit (row) -> array [n_units, nbins]."""
+    """Underflow + window bins + overflow of m for every unit (row) -> array [n_units, nbins + 2]."""
     lo, hi, nb = Z_HIST
-    sel = (m > lo) & (m < hi)
-    ib = np.clip(((m[sel] - lo) / (hi - lo) * nb).astype(np.int64), 0, nb - 1)
-    H = np.zeros((n_units, nb))
-    np.add.at(H, (unit_index[sel], ib), 1.0)
+    ib = np.clip(np.floor((m - lo) / ((hi - lo) / nb)).astype(np.int64), -1, nb) + 1
+    H = np.zeros((n_units, nb + 2))
+    np.add.at(H, (unit_index, ib), 1.0)
     return H
+
+
+def correction_size(doc, d, i):
+    """Per-muon size of the correction of muon i: |delta(q/pt)| / |q/pt| and the same in units of relPtErr."""
+    f = muon_features(d, i)
+    pc = apply_tables(doc, f) if doc is not None else f["pt"]
+    k0 = f["charge"] / f["pt"]
+    dk = np.abs(f["charge"] / pc - k0)
+    r = dk / np.abs(k0)
+    return r, r / f["relPtErr"]
 
 
 def fit_onia(m, lo, hi, M0, s0, nbins=80, weights=None):

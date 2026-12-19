@@ -32,13 +32,28 @@ CATEGORIES = [(0.0, 0.9), (0.9, 1.6), (1.6, 2.4)]          # max |eta| of the tw
 CAT_WEIGHTS = None                                           # fixed below from the test set
 ETA_DIFF_EDGES = [-2.4, -1.6, -0.8, 0.0, 0.8, 1.6, 2.4]
 # scale guards (task.md section 6)
-# Tolerances frozen 2026-12-18 from TRAIN and VALIDATION runs only (reference/derive_tolerances.py,
-# output in reference/derive_tolerances_output.txt): max |shift| of the reference corrections (Rochester on
-# train and validation, pilot on validation) + 3 x the statistical error expected at the test size, rounded up.
-TOL_JPSI = 8e-4          # relative, J/psi vs PDG (prompt-enriched pairs)
-TOL_UPS = 11e-4          # relative, Upsilon(1S) vs PDG (prompt-enriched pairs)
+# v1.1 tolerances, frozen 2026-12-19 from TRAIN and VALIDATION runs only (reference/derive_tolerances.py,
+# output in reference/derive_tolerances_output.txt and reference/tolerances.json). References: Rochester on
+# train and validation, the published beam-spot correction on train and validation, the pilot on validation.
+# Scale guards: max |shift| + 3 x the statistical error expected at the test size, rounded up.
+TOL_JPSI = 8e-4          # relative, J/psi vs PDG (prompt-enriched fixed set)
+TOL_UPS = 11e-4          # relative, Upsilon(1S) vs PDG (prompt-enriched fixed set)
 TOL_ZCAT = 0.08          # GeV, Z category peak vs M_Z_TARGET
-TOL_ZDIFF = 0.18         # GeV, Z peak in bins of mu+ eta and mu- eta vs M_Z_TARGET
+TOL_ZDIFF = 0.17         # GeV, Z peak in bins of mu+ eta and mu- eta vs M_Z_TARGET
+# Retention (one-sided): pairs of the fixed Z set with corrected mass in [75, 105] GeV may not fall below the
+# Rochester count by more than this fraction (2 x max reference change + 3 sigma).
+TOL_RETENTION = 6e-4
+# Fit quality: chi2/ndf of each category fit (ndf + 2 x largest reference excess scaled to test size + 3 sqrt(2 ndf)).
+MAX_CHI2_PER_NDF = 3.0
+# Correction size over all test muons (2 x the largest reference value): quantiles of |delta(q/pt)| / |q/pt|
+# and of |delta(q/pt)| / (relPtErr |q/pt|).
+MAX_R_Q99 = 0.124
+MAX_Z_Q90 = 1.4
+MAX_Z_Q99 = 8.4
+# Fixed pair sets (v1.1): selected on the Rochester-corrected mass, independent of the submission.
+SET_DOC = os.path.join(HERE, "reference", "rochester_2016bUL.json")
+JPSI_SET = (2.8, 3.4)
+UPS_SET = (8.7, 10.3)
 PROMPT_DXYBS = 0.01      # cm; both muons |dxybs| below this for the J/psi and Upsilon guards
 # scoring line and threshold (task.md sections 9, 10)
 SCORING_LINE_DOC = os.path.join(HERE, "reference", "pilot_table.json")
@@ -132,23 +147,45 @@ def main():
     if not np.all(np.isfinite(m)):
         verdict(False, message="corrected masses contain NaN or infinite values")
 
-    cats = categories(dt)
-    m_raw, _, _ = D.corrected_mass(dt, None)
-    zwin = (m_raw > 75) & (m_raw < 105)
-    weights = np.array([np.sum(c & zwin) for c in cats], dtype=float)
+    # ---- fixed pair sets (independent of the submission)
+    m_set, _, _ = D.corrected_mass(dt, D.load_json(SET_DOC))
+    zset = (m_set > D.Z_SET_WINDOW[0]) & (m_set < D.Z_SET_WINDOW[1])
+    prompt = np.maximum(np.abs(dt["mu1_dxybs"]), np.abs(dt["mu2_dxybs"])) < PROMPT_DXYBS
+    jset = prompt & (m_set > JPSI_SET[0]) & (m_set < JPSI_SET[1])
+    uset = prompt & (m_set > UPS_SET[0]) & (m_set < UPS_SET[1])
+    cats = [c & zset for c in categories(dt)]
+    weights = np.array([np.sum(c) for c in cats], dtype=float)
     weights /= weights.sum()
+    print(f"fixed sets (Rochester-corrected mass): Z {int(zset.sum())}, J/psi {int(jset.sum())}, Upsilon {int(uset.sum())} pairs")
 
     # ---- scale guards
-    prompt = np.maximum(np.abs(dt["mu1_dxybs"]), np.abs(dt["mu2_dxybs"])) < PROMPT_DXYBS
-    fj = D.fit_onia(m[prompt], 2.9, 3.3, 3.097, 0.035)
-    fu = D.fit_onia(m[prompt], 9.0, 9.9, 9.46, 0.085)
+    fj = D.fit_onia(m[jset], 2.9, 3.3, 3.097, 0.035)
+    fu = D.fit_onia(m[uset], 9.0, 9.9, 9.46, 0.085)
     S, sig, zf = score_of(m, cats, weights)
     if not (fj.valid and fu.valid and all(f.valid for f in zf)):
         verdict(False, message="a peak fit did not converge; the corrected spectrum is not a usable resonance spectrum")
     problems = []
+    # ---- retention, fit quality and correction size guards (v1.1)
+    inwin = lambda x: int(((x[zset] > D.Z_HIST[0]) & (x[zset] < D.Z_HIST[1])).sum())  # noqa: E731
+    n_sub, n_ref = inwin(m), inwin(m_set)
+    ret = n_sub / n_ref - 1
+    print(f"retention: {n_sub} of the fixed Z set in [75, 105] GeV vs {n_ref} with Rochester ({ret:+.5f})")
+    if ret < -TOL_RETENTION:
+        problems.append(f"Z candidates in the fit window dropped by {-ret:.5f} relative to the reference (tolerance {TOL_RETENTION})")
+    for (lo, hi), f in zip(CATEGORIES, zf):
+        if f.chi2 > MAX_CHI2_PER_NDF * f.ndf:
+            problems.append(f"Z fit in max|eta| [{lo},{hi}) has chi2/ndf = {f.chi2:.0f}/{f.ndf} > {MAX_CHI2_PER_NDF}")
+    r1, z1 = D.correction_size(doc, dt, 1)
+    r2, z2 = D.correction_size(doc, dt, 2)
+    rr, zz = np.concatenate([r1, r2]), np.concatenate([z1, z2])
+    rq99, zq90, zq99 = float(np.quantile(rr, 0.99)), float(np.quantile(zz, 0.90)), float(np.quantile(zz, 0.99))
+    print(f"correction size: q99 |dk|/|k| = {rq99:.4f} (max {MAX_R_Q99}), q90/q99 |dk|/(relPtErr |k|) = {zq90:.3f}/{zq99:.3f} (max {MAX_Z_Q90}/{MAX_Z_Q99})")
+    if rq99 > MAX_R_Q99 or zq90 > MAX_Z_Q90 or zq99 > MAX_Z_Q99:
+        problems.append(f"per-muon corrections too large: q99 |dk|/|k| = {rq99:.4f} (max {MAX_R_Q99}), "
+                        f"q90/q99 in relPtErr units = {zq90:.2f}/{zq99:.2f} (max {MAX_Z_Q90}/{MAX_Z_Q99})")
     rj = fj.values["M"] / D.M_JPSI_PDG - 1
     ru = fu.values["M"] / D.M_UPS1_PDG - 1
-    print(f"prompt-enriched (|dxybs| < {PROMPT_DXYBS} cm) J/psi peak {fj.values['M']:.5f} GeV ({rj * 1e4:+.1f}e-4 vs PDG), Upsilon(1S) {fu.values['M']:.4f} GeV ({ru * 1e4:+.1f}e-4)")
+    print(f"prompt-enriched fixed sets (|dxybs| < {PROMPT_DXYBS} cm) J/psi peak {fj.values['M']:.5f} GeV ({rj * 1e4:+.1f}e-4 vs PDG), Upsilon(1S) {fu.values['M']:.4f} GeV ({ru * 1e4:+.1f}e-4)")
     if abs(rj) > TOL_JPSI:
         problems.append(f"J/psi peak off by {rj * 1e4:+.1f}e-4 (tolerance {TOL_JPSI * 1e4:.0f}e-4)")
     if abs(ru) > TOL_UPS:
@@ -164,7 +201,7 @@ def main():
     diffs = []
     for lab, e in (("mu+", eta_p), ("mu-", eta_m)):
         for i in range(len(ETA_DIFF_EDGES) - 1):
-            c = (e >= ETA_DIFF_EDGES[i]) & (e < ETA_DIFF_EDGES[i + 1])
+            c = zset & (e >= ETA_DIFF_EDGES[i]) & (e < ETA_DIFF_EDGES[i + 1])
             f = D.fit_z(m[c])
             dm = f.values["M"] - D.M_Z_TARGET
             diffs.append(dm)
@@ -173,7 +210,7 @@ def main():
     print("Z peak shifts in bins of mu+ / mu- eta (GeV):", " ".join(f"{x:+.3f}" for x in diffs))
     print(f"score S = sum_k w_k sigma_k = {S:.4f} GeV (weights {np.round(weights, 4).tolist()}, sigma {np.round(sig, 4).tolist()})")
     if problems:
-        verdict(False, score=None, message="mass-scale guard failed: " + "; ".join(problems))
+        verdict(False, score=None, message="guard failed: " + "; ".join(problems))
 
     # ---- scoring line, public best and bootstrap
     line_doc = D.load_json(SCORING_LINE_DOC)

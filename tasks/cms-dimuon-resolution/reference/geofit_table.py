@@ -11,6 +11,7 @@ To first order in the (small) correction, q/pt' = q/pt + (f / 1e4) * dxybs, i.e.
 c = f / 1e4 1/(GeV cm). The second-order difference is checked in reference/geofit_exact_check.py.
 These coefficients were derived for the pre-UL 2016 (legacy) reconstruction; applying them to UL2016 NanoAOD is
 our choice, not a CMS recommendation.
+Applied only for |dxybs| < 0.1 cm (v1.1, see below).
 Usage: python -I reference/geofit_table.py reference/geofit_2016_rochester.json
 """
 import json
@@ -21,8 +22,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 F = {"b": 411.34, "o": 673.40, "e": 1099.0}
 roch = json.load(open(os.path.join(HERE, "rochester_2016bUL.json")))["tables"][0]
 edges = [-2.4, -1.7, -0.9, 0.9, 1.7, 2.4]
-c = [F["e"] / 1e4, F["o"] / 1e4, F["b"] / 1e4, F["o"] / 1e4, F["e"] / 1e4]
-gf = {"features": [{"name": "eta", "edges": edges}], "a": [1.0] * 5, "b": [0.0] * 5, "linear": {"dxybs": c}}
+ce = [F["e"] / 1e4, F["o"] / 1e4, F["b"] / 1e4, F["o"] / 1e4, F["e"] / 1e4]
+# v1.1: applied only for |dxybs| < 0.1 cm. For a few strongly displaced muons (|dxybs| ~ 0.15-0.2 cm, high pt,
+# high |eta|) the first-order term would flip the curvature sign, which the checker refuses; such muons are not
+# prompt and the beam-spot constraint does not apply to them.
+dedges = [-10.0, -0.1, 0.1, 10.0]
+c = [ci if j == 1 else 0.0 for ci in ce for j in range(3)]
+gf = {"features": [{"name": "eta", "edges": edges}, {"name": "dxybs", "edges": dedges}],
+      "a": [1.0] * 15, "b": [0.0] * 15, "linear": {"dxybs": c}}
 doc = {"format": "cms-dimuon-resolution/correction-table/v1",
        "description": "Rochester UL2016 data scale + published CMS H->mumu beam-spot (GeoFit) 2016 correction, first order",
        "tables": [roch, gf]}

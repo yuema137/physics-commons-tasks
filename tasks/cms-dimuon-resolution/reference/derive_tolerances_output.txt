@@ -1,17 +1,33 @@
 rochester train      jpsi  shifts +0.00038 | max sigma at test size 0.00013
 rochester train      ups   shifts +0.00025 | max sigma at test size 0.00025
-rochester train      zcat  shifts +0.02345 -0.00527 -0.03190 | max sigma at test size 0.01438
-rochester train      zdiff shifts -0.04703 -0.02110 +0.01492 +0.01630 +0.00063 -0.06514 -0.04986 +0.00207 -0.00431 +0.00868 -0.01207 -0.01121 | max sigma at test size 0.02793
+rochester train      zcat  shifts +0.02128 -0.00393 -0.03305 | max sigma at test size 0.01351
+rochester train      zdiff shifts -0.04762 -0.01825 +0.01355 +0.01931 -0.00005 -0.06802 -0.04956 +0.00526 -0.00330 +0.00985 -0.01244 -0.01319 | max sigma at test size 0.02660
+rochester train      retention +0.00000 (n_ref 725642), chi2-ndf per category [8.5, 27.5, 226.5] (scaled to test: 89.3), q99 |dk|/|k| = 0.0063, q90/q99 |dk|/(relPtErr |k|) = 0.175/0.226
 rochester validation jpsi  shifts +0.00041 | max sigma at test size 0.00012
 rochester validation ups   shifts +0.00010 | max sigma at test size 0.00027
-rochester validation zcat  shifts +0.00546 +0.01592 -0.02343 | max sigma at test size 0.01437
-rochester validation zdiff shifts -0.06691 +0.04100 +0.02031 -0.01472 +0.00352 -0.01527 +0.00986 -0.00511 +0.02620 -0.00196 -0.00671 -0.01461 | max sigma at test size 0.02898
+rochester validation zcat  shifts +0.00703 +0.00732 -0.02258 | max sigma at test size 0.01347
+rochester validation zdiff shifts -0.06224 +0.02129 +0.02145 -0.01270 -0.00036 -0.01627 +0.01287 -0.00807 +0.01485 -0.01053 -0.00663 -0.01950 | max sigma at test size 0.02652
+rochester validation retention +0.00000 (n_ref 183611), chi2-ndf per category [12.3, 7.8, 39.6] (scaled to test: 61.7), q99 |dk|/|k| = 0.0063, q90/q99 |dk|/(relPtErr |k|) = 0.175/0.225
 pilot     validation jpsi  shifts +0.00006 | max sigma at test size 0.00012
 pilot     validation ups   shifts -0.00015 | max sigma at test size 0.00026
-pilot     validation zcat  shifts -0.00141 +0.00013 -0.03191 | max sigma at test size 0.01397
-pilot     validation zdiff shifts -0.08700 +0.04313 +0.00751 -0.01616 -0.01968 -0.03650 +0.03493 -0.03072 +0.00088 -0.01377 -0.01693 -0.02175 | max sigma at test size 0.02954
+pilot     validation zcat  shifts -0.00104 -0.00527 -0.03221 | max sigma at test size 0.01315
+pilot     validation zdiff shifts -0.08524 +0.02349 +0.00988 -0.01538 -0.01451 -0.03614 +0.03029 -0.02664 -0.00354 -0.02453 -0.01460 -0.02379 | max sigma at test size 0.02671
+pilot     validation retention -0.00021 (n_ref 183611), chi2-ndf per category [3.7, 0.6, 19.5] (scaled to test: 30.3), q99 |dk|/|k| = 0.0617, q90/q99 |dk|/(relPtErr |k|) = 0.642/4.169
+published train      jpsi  shifts +0.00030 | max sigma at test size 0.00012
+published train      ups   shifts +0.00019 | max sigma at test size 0.00024
+published train      zcat  shifts +0.03138 +0.00795 -0.01585 | max sigma at test size 0.01321
+published train      zdiff shifts -0.04058 -0.00479 +0.02654 +0.03418 +0.01157 -0.04693 -0.03115 +0.02063 +0.00526 +0.02106 -0.00250 +0.01216 | max sigma at test size 0.02616
+published train      retention +0.00015 (n_ref 725642), chi2-ndf per category [-1.8, 21.5, 152.0] (scaled to test: 59.9), q99 |dk|/|k| = 0.0607, q90/q99 |dk|/(relPtErr |k|) = 0.645/4.186
+published validation jpsi  shifts +0.00025 | max sigma at test size 0.00012
+published validation ups   shifts +0.00015 | max sigma at test size 0.00026
+published validation zcat  shifts +0.01946 +0.01620 -0.00601 | max sigma at test size 0.01321
+published validation zdiff shifts -0.06388 +0.04433 +0.02686 +0.00509 +0.01024 -0.00330 +0.05097 -0.00751 +0.01939 +0.00046 +0.00775 +0.00538 | max sigma at test size 0.02696
+published validation retention -0.00009 (n_ref 183611), chi2-ndf per category [8.7, -1.9, 13.7] (scaled to test: 21.3), q99 |dk|/|k| = 0.0599, q90/q99 |dk|/(relPtErr |k|) = 0.650/4.171
 jpsi: max|shift| = 0.00041, 3 x sigma_test = 0.00038, tolerance = 0.0008
 ups: max|shift| = 0.00025, 3 x sigma_test = 0.00081, tolerance = 0.0011
-zcat: max|shift| = 0.03191, 3 x sigma_test = 0.04313, tolerance = 0.08
-zdiff: max|shift| = 0.08700, 3 x sigma_test = 0.08862, tolerance = 0.18
-frozen tolerances: {'jpsi': 0.0008, 'ups': 0.0011, 'zcat': 0.08, 'zdiff': 0.18}
+zcat: max|shift| = 0.03305, 3 x sigma_test = 0.04053, tolerance = 0.08
+zdiff: max|shift| = 0.08524, 3 x sigma_test = 0.08089, tolerance = 0.17
+retention: max |rel. change| 0.00021, 3 sigma 0.00013 -> tolerance 0.0006 (2 x max + 3 sigma)
+chi2/ndf: largest excess scaled to test 89.3 -> limit 3.0 per ndf (ndf + 2 x excess + 3 sqrt(2 ndf))
+correction size (2 x max of references): q99 |dk|/|k| 0.0617 -> 0.124; q90 in relPtErr units 0.650 -> 1.4; q99 4.186 -> 8.4
+frozen tolerances: {'jpsi': 0.0008, 'ups': 0.0011, 'zcat': 0.08, 'zdiff': 0.17, 'retention': 0.0006000000000000001, 'chi2_per_ndf': 3.0, 'r_q99': 0.124, 'z_q90': 1.4000000000000001, 'z_q99': 8.4}

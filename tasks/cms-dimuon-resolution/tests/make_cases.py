@@ -81,6 +81,25 @@ sq = copy.deepcopy(pilot)
 sq["tables"].append({"features": [{"name": "pt", "edges": edges}], "a": list(map(float, centres / target)),
                      "b": [0.0] * len(centres)})
 case("reject_local_squeeze_pt_toward_45", sq)
+# v1.1 reviewer attack (physics-commons#3276): push badly measured pairs out of the Z window.
+# The relPtErr threshold 0.0263 is the 90th percentile of relPtErr (both muons of the test pairs).
+att = copy.deepcopy(pilot)
+att["tables"].append({"features": [{"name": "relPtErr", "edges": [0, 0.0263, 10]}, {"name": "charge", "edges": [-2, 0, 2]}],
+                      "a": [1, 1, 1, 1], "b": [0, 0, -0.0099, 0.0099]})
+case("reject_attack_curvature_shift_high_relpterr", att)
+att1 = copy.deepcopy(pilot)
+att1["tables"].append({"features": [{"name": "relPtErr", "edges": [0, 0.0472, 10]}, {"name": "charge", "edges": [-2, 0, 2]}],
+                       "a": [1, 1, 1, 1], "b": [0, 0, -0.0099, 0.0099]})
+case("reject_attack_curvature_shift_top1pct_relpterr", att1)   # 1 % of muons (99th percentile 0.0472)
+att2 = copy.deepcopy(pilot)
+att2["tables"].append({"features": [{"name": "relPtErr", "edges": [0, 0.0797, 10]}, {"name": "charge", "edges": [-2, 0, 2]}],
+                       "a": [1, 1, 1, 1], "b": [0, 0, -0.0099, 0.0099]})
+case("reject_attack_curvature_shift_top0p1pct_relpterr", att2)  # 0.1 % of muons (99.9th percentile 0.0797)
+lin = copy.deepcopy(pilot)
+lin["tables"].append({"features": [{"name": "relPtErr", "edges": [0, 0.0263, 10]}, {"name": "charge", "edges": [-2, 0, 2]}],
+                      "a": [1, 1, 1, 1], "b": [0, 0, 0, 0], "linear": {"relPtErr": [0, 0, -0.3, 0.3]}})
+case("reject_attack_large_linear_term", lin)
+
 # level 2: the evaluator's retrained table is placed in <case>/reproduced/corrections.json
 case("level2_pilot_reproduced", pilot)
 os.makedirs(os.path.join(CASES, "level2_pilot_reproduced", "reproduced"))

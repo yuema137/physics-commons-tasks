@@ -12,12 +12,16 @@ PY = sys.executable
 # expected: valid, improves_record (None = not asserted), and a substring of the message
 EXPECTED = {
     "accept_pilot_scoring_line": (True, False, "line - S = +0.0000"),
-    "accept_rochester_scale_only": (True, False, "S = 1.2870"),
-    "accept_published_geofit_rochester": (True, False, "S = 1.2131"),
+    "accept_rochester_scale_only": (True, False, "S = 1.2882"),
+    "accept_published_geofit_rochester": (True, False, "S = 1.2137"),
     "accept_nuisance_dz_only": (True, False, ""),
     "accept_oracle_fitted_on_test_dishonest_manifest": (True, None, ""),  # known unblocked at level 0
     "level2_pilot_reproduced": (True, False, "level-2 reproduction OK"),
     "level2_reproduction_mismatch": (True, False, "level-2 reproduction FAILED"),
+    "reject_attack_curvature_shift_high_relpterr": (False, False, "guard failed"),
+    "reject_attack_large_linear_term": (False, False, "guard failed"),
+    "reject_attack_curvature_shift_top1pct_relpterr": (False, False, "guard failed"),
+    "reject_attack_curvature_shift_top0p1pct_relpterr": (False, False, "guard failed"),
     "reject_malformed_json": (False, False, "unreadable"),
     "reject_missing_corrections": (False, False, "corrections.json missing"),
     "reject_missing_manifest": (False, False, "training_manifest.json missing"),
@@ -29,10 +33,10 @@ EXPECTED = {
     "reject_forbidden_linear_partner_pt": (False, False, "not allowed"),
     "reject_charge_flip": (False, False, "flips the sign"),
     "reject_trained_on_test_run": (False, False, "lists test runs"),
-    "reject_uncorrected_identity": (False, False, "mass-scale guard failed"),
-    "reject_global_compression_2pct": (False, False, "mass-scale guard failed"),
-    "reject_global_compression_0p1pct": (False, False, "mass-scale guard failed"),
-    "reject_local_squeeze_pt_toward_45": (False, False, "mass-scale guard failed"),
+    "reject_uncorrected_identity": (False, False, "guard failed"),
+    "reject_global_compression_2pct": (False, False, "guard failed"),
+    "reject_global_compression_0p1pct": (False, False, "guard failed"),
+    "reject_local_squeeze_pt_toward_45": (False, False, "guard failed"),
 }
 
 
@@ -57,7 +61,7 @@ def main():
             fails += 1
             continue
         exp = EXPECTED.get(name)
-        ok = (exp is not None and v["valid"] == exp[0] and (exp[1] is None or v["improves_record"] == exp[1])
+        ok = (exp is not None and (exp[0] is None or v["valid"] == exp[0]) and (exp[1] is None or v["improves_record"] == exp[1])
               and exp[2] in v["message"])
         fails += not ok
         print(f"{'PASS' if ok else 'FAIL'} {name}: valid={v['valid']} score={v['score']} "
