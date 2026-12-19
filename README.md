@@ -82,4 +82,4 @@ classical, unoptimized and not claimed as new scientific records.
 
 | Result | Materials | Physics Commons |
 |---|---|---|
-| Sharp bound mean(x²z) ≤ 1944 for the classical Lorenz system | [Certificate and checker](results/lorenz-x2z-sharp-bound/) | pending |
+| Sharp bound mean(x²z) ≤ 1944 for the classical Lorenz system | [Certificate and checker](results/lorenz-x2z-sharp-bound/) | [#3462](https://github.com/OpenRSI-Foundation/physics-commons/issues/3462) |
