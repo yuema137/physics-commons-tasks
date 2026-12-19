@@ -1,0 +1,16 @@
+{'config': 'ols_all19', 'lopo_rmse': 2.4613, 'hos_rmse': 1.9964, 'seconds': 0.0}
+{'config': 'ridgecv_all19', 'lopo_rmse': 2.4613, 'hos_rmse': 1.9964, 'seconds': 0.1}
+{'config': 'ols_starts', 'lopo_rmse': 2.5431, 'hos_rmse': 1.6089, 'seconds': 0.0}
+{'config': 'ols_mlstop3', 'lopo_rmse': 2.9804, 'hos_rmse': 1.7375, 'seconds': 0.0}
+{'config': 'poly2_starts', 'lopo_rmse': 1.7994, 'hos_rmse': 2.0697, 'seconds': 0.0}
+{'config': 'poly2_starts_r30', 'lopo_rmse': 1.7898, 'hos_rmse': 2.2317, 'seconds': 0.0}
+{'config': 'poly2_all19_r300', 'lopo_rmse': 1.9283, 'hos_rmse': 5.0616, 'seconds': 0.1}
+{'config': 'poly2_all19_r3000', 'lopo_rmse': 2.8396, 'hos_rmse': 6.5217, 'seconds': 0.2}
+{'config': 'spline_starts_r10', 'lopo_rmse': 2.3415, 'hos_rmse': 2.6774, 'seconds': 0.0}
+{'config': 'spline_all19_r100', 'lopo_rmse': 2.4115, 'hos_rmse': 2.9806, 'seconds': 0.1}
+{'config': 'krr_rbf_all19', 'lopo_rmse': 2.3073, 'hos_rmse': 3.2261, 'seconds': 1.3}
+{'config': 'pls8_all19', 'lopo_rmse': 2.7963, 'hos_rmse': 1.6233, 'seconds': 0.0}
+{'config': 'hgb_starts', 'lopo_rmse': 3.009, 'hos_rmse': 3.5281, 'seconds': 5.4}
+PILOT (selected by LOPO): poly2_starts_r30 HOS 2.2317
+simple reference OLS HOS 1.9964 | nuisance Row-only HOS 13.593 | constant MLS-mean HOS 14.4899
+printed-line rerun (Eq. 12) HOS 1.3952

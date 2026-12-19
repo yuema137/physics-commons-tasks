@@ -1,0 +1,11 @@
+{
+  "printed_line": {"value": 1.393, "source": "arXiv:2404.10971v1, Table 4 (row 4 inputs, HOS RMSE) and Table 5 (Symbolic Regression, 4-Param. Fit); same formula Eq. (12), text p. 23"},
+  "line_predictions": "reference/line_sr_eq12/predictions.csv",
+  "improvement_k": 2.0,
+  "require_all_positions": true,
+  "plausibility_floor_mm": 0.47,
+  "milestones": [["below-printed-sr-line-1.393", 1.393], ["below-printed-extended-ridge-1.296", 1.296], ["strong-target-1.0", 1.0]],
+  "bootstrap_resamples": 2000,
+  "bootstrap_seed": 20261218,
+  "data_sha256": "ca0bf512e4307de47a7252a38d6d8494172b0522bcaeae7df4db043665150555"
+}

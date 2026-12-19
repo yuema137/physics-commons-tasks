@@ -1,0 +1,9 @@
+{
+ "preprocessing_fit_on": "all 7151 events (as in the published line; reproduction only)",
+ "feature_selection_on": "MLS",
+ "model_selection_on": "MLS",
+ "hyperparameter_tuning_on": "MLS",
+ "uses_hos_features": true,
+ "uses_hos_position_values": false,
+ "uses_hos_labels": false
+}

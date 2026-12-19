@@ -1,0 +1,9 @@
+{
+ "preprocessing_fit_on": "MLS",
+ "feature_selection_on": "MLS",
+ "model_selection_on": "MLS",
+ "hyperparameter_tuning_on": "MLS",
+ "uses_hos_features": false,
+ "uses_hos_position_values": false,
+ "uses_hos_labels": false
+}

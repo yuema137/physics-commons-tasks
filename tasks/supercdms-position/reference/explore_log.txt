@@ -1,0 +1,35 @@
+OLS            LOPO 2.461 HOS 1.996 per {np.float64(-41.9): 1.408, np.float64(-29.5): 2.33, np.float64(-12.502): 2.034} bias {np.float64(-41.9): 0.94, np.float64(-29.5): -1.906, np.float64(-12.502): -1.757} 0.0s
+Ridge1         LOPO 2.453 HOS 1.974 per {np.float64(-41.9): 1.394, np.float64(-29.5): 2.294, np.float64(-12.502): 2.029} bias {np.float64(-41.9): 0.922, np.float64(-29.5): -1.863, np.float64(-12.502): -1.752} 0.0s
+Ridge30        LOPO 2.457 HOS 1.682 per {np.float64(-41.9): 1.204, np.float64(-29.5): 1.716, np.float64(-12.502): 2.084} bias {np.float64(-41.9): 0.634, np.float64(-29.5): -1.077, np.float64(-12.502): -1.819} 0.0s
+Huber          LOPO 2.465 HOS 2.151 per {np.float64(-41.9): 1.333, np.float64(-29.5): 2.715, np.float64(-12.502): 1.931} bias {np.float64(-41.9): 0.392, np.float64(-29.5): -2.247, np.float64(-12.502): -1.592} 0.4s
+Poly2Ridge10   LOPO 2.911 HOS 3.609 per {np.float64(-41.9): 3.437, np.float64(-29.5): 4.442, np.float64(-12.502): 1.937} bias {np.float64(-41.9): 3.08, np.float64(-29.5): 4.385, np.float64(-12.502): -1.334} 0.1s
+Poly2Ridge300  LOPO 1.928 HOS 5.062 per {np.float64(-41.9): 3.178, np.float64(-29.5): 6.79, np.float64(-12.502): 3.44} bias {np.float64(-41.9): 2.787, np.float64(-29.5): 6.72, np.float64(-12.502): -2.859} 0.1s
+HGB            LOPO 3.216 HOS 4.191 per {np.float64(-41.9): 1.745, np.float64(-29.5): 5.181, np.float64(-12.502): 4.531} bias {np.float64(-41.9): 1.523, np.float64(-29.5): 4.134, np.float64(-12.502): -4.457} 13.4s
+KNN50          LOPO 4.640 HOS 5.578 per {np.float64(-41.9): 2.996, np.float64(-29.5): 6.935, np.float64(-12.502): 5.578} bias {np.float64(-41.9): 2.771, np.float64(-29.5): 6.333, np.float64(-12.502): -5.568} 0.2s
+Traceback (most recent call last):
+  File "<tasks>/supercdms-position/reference/explore.py", line 36, in <module>
+    t = time.time(); cv = lopo(mk); m = mk().fit(Xtr, ytr); p = m.predict(Xte)
+                          ^^^^^^^^
+  File "<tasks>/supercdms-position/reference/explore.py", line 22, in lopo
+    mdl = make().fit(Xtr[~m], ytr[~m]); se.append((mdl.predict(Xtr[m]) - ytr[m]) ** 2)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tasks>/supercdms-position/.venv/lib/python3.12/site-packages/sklearn/base.py", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<tasks>/supercdms-position/.venv/lib/python3.12/site-packages/sklearn/pipeline.py", line 685, in fit
+    self._final_estimator.fit(Xt, y, **last_step_params["fit"])
+  File "<tasks>/supercdms-position/.venv/lib/python3.12/site-packages/sklearn/base.py", line 1393, in wrapper
+    estimator._validate_params()
+  File "<tasks>/supercdms-position/.venv/lib/python3.12/site-packages/sklearn/base.py", line 554, in _validate_params
+    validate_parameter_constraints(
+  File "<tasks>/supercdms-position/.venv/lib/python3.12/site-packages/sklearn/utils/_param_validation.py", line 98, in validate_parameter_constraints
+    raise InvalidParameterError(
+sklearn.utils._param_validation.InvalidParameterError: The 'loss' parameter of MLPRegressor must be a str among {'squared_error', 'poisson'}. Got (32, 32) instead.
+PLS3           LOPO 2.978 HOS 2.354 per {-41.9: 1.618, -29.5: 2.473, -12.502: 2.865} bias {-41.9: 0.244, -29.5: 1.596, -12.502: -2.195} 0.1s
+PLS6           LOPO 2.824 HOS 2.261 per {-41.9: 1.246, -29.5: 1.968, -12.502: 3.389} bias {-41.9: 0.191, -29.5: 1.206, -12.502: -3.204} 0.0s
+Ridge_sub1     LOPO 2.773 HOS 1.291 per {-41.9: 1.302, -29.5: 1.438, -12.502: 0.994} bias {-41.9: 1.028, -29.5: -0.412, -12.502: 0.15} 0.0s
+Ridge_sub2     LOPO 2.642 HOS 1.615 per {-41.9: 2.256, -29.5: 1.165, -12.502: 1.25} bias {-41.9: 2.007, -29.5: 0.058, -12.502: -0.559} 0.0s
+Ridge_starts   LOPO 2.542 HOS 1.607 per {-41.9: 2.279, -29.5: 1.178, -12.502: 1.137} bias {-41.9: 2.03, -29.5: 0.0, -12.502: -0.275} 0.0s
+Poly2_starts   LOPO 1.799 HOS 2.070 per {-41.9: 1.442, -29.5: 2.848, -12.502: 0.921} bias {-41.9: 0.939, -29.5: 2.649, -12.502: -0.254} 0.0s
+Poly3_starts   LOPO 3.303 HOS 1.928 per {-41.9: 1.773, -29.5: 2.432, -12.502: 0.944} bias {-41.9: 1.613, -29.5: 2.077, -12.502: -0.572} 0.0s
+MLP32x2        LOPO 2.339 HOS 6.149 per {-41.9: 1.574, -29.5: 9.285, -12.502: 1.895} bias {-41.9: 0.709, -29.5: 9.073, -12.502: 1.385} 326.6s

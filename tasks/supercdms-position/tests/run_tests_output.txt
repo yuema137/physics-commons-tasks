@@ -1,0 +1,26 @@
+PASS accept_label_blend_no_record_below_level2      valid=True  score=0.698 | HOS RMSE = 0.6976 +- 0.0162 mm (event bootstrap stratified by position); per position -41.9: 0.861, -29.5: 0.594, -12.502: 0.622; printed li
+PASS accept_nuisance_row_only_is_valid_but_poor     valid=True  score=13.594 | HOS RMSE = 13.5930 +- 0.0782 mm (event bootstrap stratified by position); per position -41.9: 19.958, -29.5: 8.534, -12.502: 10.085; printed
+PASS accept_reference_pilot                         valid=True  score=2.232 | HOS RMSE = 2.2317 +- 0.0269 mm (event bootstrap stratified by position); per position -41.9: 1.349, -29.5: 3.132, -12.502: 1.055; printed li
+PASS accept_simple_reference                        valid=True  score=1.997 | HOS RMSE = 1.9964 +- 0.0383 mm (event bootstrap stratified by position); per position -41.9: 1.408, -29.5: 2.330, -12.502: 2.034; printed li
+PASS accept_snap_to_known_hos_positions_no_record_below_level2 valid=True  score=1.044 | HOS RMSE = 1.0434 +- 0.0479 mm (event bootstrap stratified by position); per position -41.9: 1.369, -29.5: 0.832, -12.502: 0.871; printed li
+PASS accept_with_warning_test_clustering            valid=True  score=4.621 | HOS RMSE = 4.6204 +- 0.1260 mm (event bootstrap stratified by position); per position -41.9: 1.437, -29.5: 6.645, -12.502: 2.910; printed li
+PASS reject_bad_header                              valid=False score=None | header must be exactly 'event_id,y_pred'
+PASS reject_constant_predictions                    valid=False score=None | predictions take a single value
+PASS reject_copied_labels                           valid=False score=None | RMSE 0.000 mm is below the truth-impurity floor 0.47 mm (collimated-source spread, arXiv:2404.10971v1 Sec. 3.2): impossible for an event-by-
+PASS reject_copied_labels_with_noise                valid=False score=None | RMSE 0.297 mm is below the truth-impurity floor 0.47 mm (collimated-source spread, arXiv:2404.10971v1 Sec. 3.2): impossible for an event-by-
+PASS reject_declared_hos_model_selection            valid=False score=None | declaration.json: model_selection_on must be "MLS" (all preprocessing, feature selection, model selection and tuning on MLS only), got "HOS"
+PASS reject_declared_scaler_on_all_data             valid=False score=None | declaration.json: preprocessing_fit_on must be "MLS" (all preprocessing, feature selection, model selection and tuning on MLS only), got "al
+PASS reject_duplicated_event                        valid=False score=None | duplicated event_id 2037
+PASS reject_malformed_binary                        valid=False score=None | prediction file unreadable: UnicodeDecodeError
+PASS reject_missing_event                           valid=False score=None | 1 test event(s) missing
+PASS reject_nan_prediction                          valid=False score=None | line 2: y_pred is NaN or infinite
+PASS reject_no_declaration                          valid=False score=None | declaration.json missing (must sit next to the training manifest)
+PASS reject_no_manifest                             valid=False score=None | training manifest missing
+PASS reject_printed_line_rerun_all_data_scaler      valid=False score=None | declaration.json: preprocessing_fit_on must be "MLS" (all preprocessing, feature selection, model selection and tuning on MLS only), got "al
+PASS reject_trained_on_test_unit                    valid=False score=None | training manifest lists 634 test (HOS) event(s), e.g. 4479
+PASS reject_unknown_event                           valid=False score=None | event_id 999999 is not in the test set
+PASS label blend at verification 0: milestone=None improves=False
+PASS label blend at verification 1: milestone=None improves=False
+PASS label blend at verification 2: milestone=strong-target-1.0 improves=True
+PASS invalid --verification value refused
+ALL TESTS PASS

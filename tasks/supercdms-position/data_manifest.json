@@ -1,0 +1,18 @@
+{
+  "source": "Zenodo record 10525884 (concept record 10525883), https://zenodo.org/records/10525884; record DOI field: 10.34740/kaggle/dsv/2660709",
+  "version": "v1 (published 2024-01-18; record revision 6, modified 2024-01-18T08:18:22Z)",
+  "license": "cc-by-4.0",
+  "data_origin": "experimental: Am-241 source scan of a SuperCDMS SNOLAB HV prototype Ge detector at the University of Minnesota test facility; reduced 19-feature pulse-timing/shape set as released",
+  "download": "curl -L -o archive.zip https://zenodo.org/api/records/10525884/files/archive.zip/content",
+  "files": [
+    {"name": "archive.zip", "bytes": 377737, "md5_zenodo": "ed06f942a41c5e0ce1be2401f9cff59d",
+     "sha256": "a992c87949eda7b987f8da6946e39440989fbecb17aee95b80281ebfeecfb0cf"},
+    {"name": "archive.zip:CDMS_Dataset.csv", "bytes": 1449418, "rows": 7151,
+     "sha256": "ca0bf512e4307de47a7252a38d6d8494172b0522bcaeae7df4db043665150555",
+     "note": "byte-identical to data/reduced_dataset/reduced_data.csv in github.com/FAIR-UMN/FAIR-UMN-CDMS at commit 3502132236e70d2e73be17f6029e6645ef1793a1"}
+  ],
+  "protocol_sources": {
+    "fair_document": "github.com/FAIR-UMN/FAIR-UMN-CDMS/blob/3502132236e70d2e73be17f6029e6645ef1793a1/doc/FAIR Document - Identifying Interaction Location in SuperCDMS Detectors.pdf (PDF created 2021-10-03), Sec. 3.1 and Table 2",
+    "paper": "arXiv:2404.10971v1 (2024-04-17), Sec. 3.3, Tables 1, 4, 5"
+  }
+}
