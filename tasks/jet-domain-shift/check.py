@@ -50,7 +50,6 @@ MIN_DELTA = 0.005             # absolute floor of the improvement threshold
 K_SIGMA = 2.0
 MIN_SEEDS_RECORD = 5
 PLAUSIBILITY_CEILING = 0.96   # above the JetClass-label-trained references (0.916 probe, 0.936 TopTagging->JetClass)
-ALLOWED_UNLABELLED = re.compile(r"^(train_100M|val_5M)/ZJetsToNuNu_\d{3}\.root$")
 
 
 VERIFICATION = 0
@@ -182,15 +181,33 @@ def main():
         verdict(False, message=f"training_manifest.json missing or unreadable: {e}")
     if man.get("jetclass_labels_used") is not False:
         verdict(False, message="manifest must state jetclass_labels_used: false")
+    try:
+        pool_units = set(json.load(open(os.path.join(HERE, "split.json")))["unlabelled_pretrain_pool"]["units"])
+    except (OSError, ValueError, KeyError) as e:
+        verdict(False, message=f"split.json missing or unreadable next to check.py: {e}")
     used = man.get("jetclass_files_used_unlabelled", [])
     if not isinstance(used, list):
         verdict(False, message="jetclass_files_used_unlabelled must be a list")
     for u in used:
-        stem = os.path.basename(str(u)).replace(".root", "")
-        if stem in test_units or str(u).startswith("test_20M"):
+        u = str(u)
+        if u in pool_units:
+            continue
+        if u.startswith("test_20M") or os.path.basename(u).replace(".root", "") == u.replace(".root", "") in test_units:
             verdict(False, message=f"training manifest lists a test unit: {u}")
-        if not ALLOWED_UNLABELLED.match(str(u)):
-            verdict(False, message=f"manifest lists a JetClass file outside the allowed unlabelled QCD pool: {u}")
+        verdict(False, message=f"manifest lists a JetClass file outside the allowed unlabelled QCD pool "
+                               f"(the {len(pool_units)} files of split.json, paths as written there): {u}")
+    if len(set(map(str, used))) != len(used):
+        verdict(False, message="jetclass_files_used_unlabelled lists a file more than once")
+    ms = man.get("model_selection_data")
+    if not isinstance(ms, str) or not ms.strip():
+        verdict(False, message="manifest must declare model_selection_data (the data used to choose hyperparameters "
+                               "and checkpoints)")
+    # remove negations before looking for a declared use of JetClass labels or of the test set
+    ms_clean = re.sub(r"unlabell?ed|(no|without|not using)( \w+){0,2} labels?", " ", ms, flags=re.I)
+    if re.search(r"test|TTBar", ms_clean, re.I) or (
+            re.search(r"jet\s*class", ms_clean, re.I) and re.search(r"label|truth|accura|auc\b", ms_clean, re.I)):
+        verdict(False, message="model_selection_data declares model selection on JetClass labels or on the test set; "
+                               "only JetNet labels and the unlabelled QCD pool may be used")
     tc = man.get("threshold_calibration")
     if not isinstance(tc, str) or not tc.strip():
         verdict(False, message="manifest must declare threshold_calibration (how the 0.5 working point was fixed)")
@@ -203,6 +220,14 @@ def main():
     preds = sorted(f for f in os.listdir(sub) if re.match(r"^predictions_seed\d+\.csv(\.gz)?$", f))
     if not preds:
         verdict(False, message="no predictions_seed<k>.csv[.gz] file")
+    # one prediction file per distinct training seed: seed1.csv and seed1.csv.gz, or seed1 and seed01, are the same seed
+    seen = {}
+    for p in preds:
+        k = int(re.search(r"seed(\d+)", p).group(1))
+        if k in seen:
+            verdict(False, message=f"training seed {k} appears in two prediction files ({seen[k]} and {p}); "
+                                   "submit one file per distinct seed")
+        seen[k] = p
     accs, aucs, r50s, r30s, oracle, eff1, pool_wp = [], [], [], [], [], [], []
     boot_var = 0.0
     boot_var_auc = 0.0

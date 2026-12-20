@@ -37,7 +37,7 @@ GOOD_MANIFEST = {"labelled_training_data": "JetNet", "jetnet_files": ["g.hdf5", 
 
 def write(d, scores, name="predictions_seed1.csv.gz", idlist=None, header="event_id,score", raw=None):
     p = os.path.join(d, name)
-    with gzip.open(p, "wt") as f:
+    with (gzip.open(p, "wt") if p.endswith(".gz") else open(p, "w")) as f:
         if raw is not None:
             f.write(raw)
             return
@@ -92,6 +92,23 @@ case("manifest without threshold_calibration (refused)", False,
      lambda d: (write(d, list(ref_scores)), manifest(d, threshold_calibration="")))
 case("threshold set on the test set (refused)", False,
      lambda d: (write(d, list(ref_scores)), manifest(d, threshold_calibration="median of the test-set scores")))
+case("manifest lists a pool-like path that is not in split.json (refused)", False,
+     lambda d: (write(d, list(ref_scores)), manifest(d, jetclass_files_used_unlabelled=["val_5M/ZJetsToNuNu_119.root"])))
+case("manifest lists a pool file of split.json (accepted)", True,
+     lambda d: (write(d, list(ref_scores)), manifest(d, jetclass_files_used_unlabelled=["val_5M/ZJetsToNuNu_121.root"])))
+case("manifest without model_selection_data (refused)", False,
+     lambda d: (write(d, list(ref_scores)), manifest(d, model_selection_data=None)))
+case("model selection on JetClass labels (refused)", False,
+     lambda d: (write(d, list(ref_scores)), manifest(d, model_selection_data="accuracy on labelled JetClass val_5M jets")))
+case("model selection on the test set (refused)", False,
+     lambda d: (write(d, list(ref_scores)), manifest(d, model_selection_data="best checkpoint on the test set")))
+case("model selection on JetNet plus the unlabelled pool (accepted)", True,
+     lambda d: (write(d, list(ref_scores)),
+                manifest(d, model_selection_data="JetNet validation split; unlabelled JetClass QCD pool, no JetClass labels")))
+case("same seed as csv and csv.gz (refused)", False,
+     lambda d: (write(d, list(ref_scores)), write(d, list(ref_scores), name="predictions_seed1.csv"), manifest(d)))
+case("same seed as seed1 and seed01 (refused)", False,
+     lambda d: (write(d, list(ref_scores)), write(d, list(ref_scores), name="predictions_seed01.csv.gz"), manifest(d)))
 case("manifest uses JetNet w/z files (refused)", False,
      lambda d: (write(d, list(ref_scores)), manifest(d, jetnet_files=["g.hdf5", "q.hdf5", "t.hdf5", "w.hdf5"])))
 

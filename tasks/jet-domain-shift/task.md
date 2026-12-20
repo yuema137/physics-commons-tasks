@@ -10,7 +10,7 @@
 | Kind | `classification` |
 | Data origin | `released simulation` (JetNet and JetClass, both used as released; no new simulation) |
 | Proposer(s) | Yue Ma &#124; Halıcıoğlu Data Science Institute, University of California San Diego &#124; &#124; yuema137 &#124; proposer |
-| Version | 1.1, 2026-12-20 (accuracy and AUC are co-primary; a record needs a significant gain in both, #3393 review) |
+| Version | 1.2, 2026-12-20 (the checker enforces the manifest: exact pool list of `split.json`, `model_selection_data`, one file per distinct seed). 1.1: accuracy and AUC are co-primary; a record needs a significant gain in both (#3393 review) |
 
 ## 2. Statement
 
