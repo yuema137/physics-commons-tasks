@@ -1,0 +1,7 @@
+k=1/10 cap=64 steps=211 zero-remainder steps=0 nonfinite=0 hmin=2.57e-10 hmax=7.93e-03 max contiguity gap=0.0e+00 r_end=[0.329019666612 +/- 2.48e-13] R=[0.32901966687 +/- 2.33e-12]
+k=1/2 cap=64 steps=220 zero-remainder steps=0 nonfinite=0 hmin=5.21e-10 hmax=1.07e-02 max contiguity gap=0.0e+00 r_end=[0.464813624244 +/- 1.42e-13] R=[0.46481362477 +/- 4.90e-12]
+k=1 cap=64 steps=232 zero-remainder steps=0 nonfinite=0 hmin=1.49e-09 hmax=1.50e-02 max contiguity gap=0.0e+00 r_end=[0.693953043031 +/- 3.15e-13] R=[0.69395304453 +/- 9.07e-12]
+k=11/10 cap=64 steps=233 zero-remainder steps=0 nonfinite=0 hmin=1.66e-09 hmax=1.50e-02 max contiguity gap=0.0e+00 r_end=[0.751460582116 +/- 2.72e-13] R=[0.75146058378 +/- 5.56e-12]
+k=6/5 cap=64 steps=241 zero-remainder steps=0 nonfinite=0 hmin=1.51e-09 hmax=1.50e-02 max contiguity gap=0.0e+00 r_end=[0.814145291138 +/- 4.37e-13] R=[0.81414529265 +/- 3.56e-12]
+k=61/50 cap=64 steps=241 zero-remainder steps=0 nonfinite=0 hmin=1.87e-09 hmax=1.50e-02 max contiguity gap=0.0e+00 r_end=[0.827367180834 +/- 3.14e-13] R=[0.82736718271 +/- 8.04e-12]
+k=611/500 cap=64 steps=243 zero-remainder steps=0 nonfinite=0 hmin=1.50e-09 hmax=1.50e-02 max contiguity gap=0.0e+00 r_end=[0.828702638568 +/- 1.40e-13] R=[0.82870264007 +/- 6.65e-12]

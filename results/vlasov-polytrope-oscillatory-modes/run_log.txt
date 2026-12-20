@@ -1,0 +1,21 @@
+k=1/10: T~(0,R^2) upper = 0.98557625; sup_D0 T <= 0.98586029 (64 a-intervals, 64 evals, last-circ bound 0.887850, time 1.4s)
+k=1/10 [trial trial_k1_10.json, alphas=[0.0, 0.5, 1.0], N=4, m=2048, rel=0.002, nsub=8]: lambda_up=19.175729227; T_up=0.98586029; gap_lo=4pi^2/T_up^2=40.618977670; margin gap_lo/lambda_up=2.118249; PROVED=True
+   times: supT 1.4s, Rayleigh 1.5s; R=[0.32901966687 +/- 2.33e-12]; Taylor steps=211
+k=1/2: T~(0,R^2) upper = 1.52214250; sup_D0 T <= 1.52277648 (64 a-intervals, 64 evals, last-circ bound 1.354815, time 1.3s)
+k=1/2 [trial trial_k1_2.json, alphas=[0.0, 0.5, 1.0], N=4, m=2048, rel=0.002, nsub=8]: lambda_up=10.439912969; T_up=1.52277648; gap_lo=4pi^2/T_up^2=17.025011607; margin gap_lo/lambda_up=1.630762; PROVED=True
+   times: supT 1.3s, Rayleigh 1.3s; R=[0.46481362477 +/- 4.90e-12]; Taylor steps=220
+k=1: T~(0,R^2) upper = 2.57385080; sup_D0 T <= 2.57553777 (64 a-intervals, 64 evals, last-circ bound 2.290501, time 1.2s)
+k=1 [trial trial_k1.json, alphas=[0.0, 0.5, 1.0], N=4, m=2048, rel=0.002, nsub=8]: lambda_up=5.200453963; T_up=2.57553777; gap_lo=4pi^2/T_up^2=5.951465101; margin gap_lo/lambda_up=1.144413; PROVED=True
+   times: supT 1.2s, Rayleigh 1.3s; R=[0.69395304453 +/- 9.07e-12]; Taylor steps=232
+k=11/10: T~(0,R^2) upper = 2.86378632; sup_D0 T <= 2.86580036 (64 a-intervals, 64 evals, last-circ bound 2.554341, time 1.7s)
+k=11/10 [trial trial_k11_10.json, alphas=[0.0, 0.5, 1.0], N=4, m=2048, rel=0.002, nsub=8]: lambda_up=4.500785066; T_up=2.86580036; gap_lo=4pi^2/T_up^2=4.806930825; margin gap_lo/lambda_up=1.068021; PROVED=True
+   times: supT 1.7s, Rayleigh 2.4s; R=[0.75146058378 +/- 5.56e-12]; Taylor steps=233
+k=6/5: T~(0,R^2) upper = 3.18913781; sup_D0 T <= 3.19171787 (64 a-intervals, 64 evals, last-circ bound 2.855138, time 3.5s)
+k=6/5 [trial trial_k6_5.json, alphas=[0.0, 0.5, 1.0, 1.5, 2.0], N=6, m=4096, rel=0.001, nsub=8]: lambda_up=3.838521880; T_up=3.19171787; gap_lo=4pi^2/T_up^2=3.875348358; margin gap_lo/lambda_up=1.009594; PROVED=True
+   times: supT 3.5s, Rayleigh 5.0s; R=[0.81414529265 +/- 3.56e-12]; Taylor steps=241
+k=61/50: T~(0,R^2) upper = 3.25817465; sup_D0 T <= 3.25880561 (72 a-intervals, 80 evals, last-circ bound 2.920348, time 6.6s)
+k=61/50 [trial trial_k61_50.json, alphas=[-0.25, 0.0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0], N=6, m=16384, rel=0.0002, nsub=8]: lambda_up=3.712796327; T_up=3.25880561; gap_lo=4pi^2/T_up^2=3.717430226; margin gap_lo/lambda_up=1.001248; PROVED=True
+   times: supT 6.6s, Rayleigh 9.8s; R=[0.82736718271 +/- 8.04e-12]; Taylor steps=241
+k=611/500: T~(0,R^2) upper = 3.26530312; sup_D0 T <= 3.26592875 (72 a-intervals, 80 evals, last-circ bound 2.926759, time 7.0s)
+k=611/500 [trial trial_k611_500.json, alphas=[-0.25, 0.0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0], N=6, m=16384, rel=0.0002, nsub=8]: lambda_up=3.700461522; T_up=3.26592875; gap_lo=4pi^2/T_up^2=3.701232132; margin gap_lo/lambda_up=1.000208; PROVED=True
+   times: supT 7.0s, Rayleigh 8.2s; R=[0.82870264007 +/- 6.65e-12]; Taylor steps=243

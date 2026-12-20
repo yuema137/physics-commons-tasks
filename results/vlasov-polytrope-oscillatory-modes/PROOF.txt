@@ -1,0 +1,280 @@
+PROOF NOTE: oscillatory modes around isotropic polytropes (computer-assisted)
+===========================================================================
+
+THEOREM (computer-assisted). For each
+    k in { 1/10, 1/2, 1, 11/10, 6/5, 61/50, 611/500 }
+and every cut-off energy E0 < 0, the linearised operator L of the spherically symmetric
+gravitational Vlasov-Poisson system around the isotropic polytrope f0 = (E0 - E)_+^k has an
+eigenvalue in (0, inf sigma_ess(L)). In particular, the linearised system has a time-periodic
+(undamped) solution whose period exceeds every radial particle period in the steady state.
+
+Status: the certificate is computed in Arb interval arithmetic (python-flint 0.9, 128 bits).
+The code has been audited twice by independent reviews (audit/). The first review found a fatal bug (silent truncation of Arb power series at the default python-flint ctx.cap = 10), which is fixed; the second review found no remaining fatal issue. The result
+covers discrete values of k only, not intervals of k.
+
+Novelty, scoped to isotropic polytropes. To our knowledge (Straub, Physica D 470 (2024), Sec. 1
+and 4.3; Straub, thesis "Pulsating Galaxies", Bayreuth 2024, p. xi and Obs. 8.2.11) this is the
+first rigorous existence result for an oscillatory mode around any isotropic polytrope.
+Prior work:
+  - Hadzic-Rein-Straub, ARMA 243 (2022), arXiv:2102.11672: a sharp criterion
+    (Thm 8.11, Mathur / Birman-Schwinger operator); rigorous verification in plane symmetry;
+    in spherical symmetry only conditional, under a monotonicity assumption on the period
+    function (Thm 8.15 for shells with k + l <= 0).
+  - Kunze, Birkhauser PMP 77 (2021), Cor. 2.2: a sufficient criterion
+    sup U0'/r < 4 pi^2 / Tmax^2. Numerically it holds only for k < ~0.03 and was never verified
+    rigorously.
+  - With a central point mass: Hadzic-Rein-Schrecker-Straub, ARMA 249:45 (2025).
+
+---------------------------------------------------------------------------
+0. Setting and notation
+---------------------------------------------------------------------------
+G = 1, Delta U = 4 pi rho.
+E = |v|^2/2 + U0(x).  phi(E) = (E0 - E)_+^k, 0 < k < 7/2.
+Reduced variables: r = |x|,  w = x.v/r (radial velocity),  L = |x x v|^2.
+Psi_L(r) = U0(r) + L/(2 r^2).  T(E,L) = radial period.  D0 = {(E,L): L > 0, E_min(L) < E < E0}.
+
+Operators (Straub thesis Ch. 4):
+  - H = L^2(Omega0, dx dv / |phi'(E)|), restricted to spherically symmetric functions odd in v.
+  - Transport T = v.d_x - dU0.d_v, defined weakly (Def. 4.2.5). D(T), D(T^2) as in (4.2.12-13).
+  - L = -T^2 - R on D(L) = D(T^2) cap H, where R g = -d_v f0 . d_x U_{Tg}.
+
+y := E0 - U0, so y(0) = kappa > 0 and y(R) = 0, where R is the support radius.
+rho0 = g(y) = C_k y_+^n with n = k + 3/2, and
+    C_p = 4 sqrt2 pi Gamma(p+1) Gamma(3/2) / Gamma(p + 5/2).
+m(r) = mass inside radius r, U0' = m/r^2.  ODE: y' = -m/r^2, m' = 4 pi r^2 g(y).
+
+C2 (scaling covers every E0 < 0). If y solves y'' + 2y'/r = -4 pi C_k y_+^n with y(0) = 1, then
+    y_kappa(r) = kappa * y(kappa^{(n-1)/2} r)
+solves the same equation with y_kappa(0) = kappa. Every isotropic polytrope with exponent k is of
+this form (y(0) = kappa > 0 determines E0 = y_kappa(infinity) < 0, and conversely). The map
+    (x, v) -> (lambda x, mu v),   mu^2 = kappa,   lambda = kappa^{-(n-1)/2},
+carries one steady state to the other. It transports H isometrically up to a constant factor,
+maps T to a constant multiple of T, and maps R consistently. Hence
+    L_kappa  is unitarily equivalent to  c(kappa) L_1,   c > 0,
+and the essential spectrum scales by the same factor. (The scaling law is also used in Straub
+2024 Sec. 2, HRS 2022 Sec. 3.3 and thesis App. B.) So it suffices to take kappa = 1, which the
+code does.
+
+---------------------------------------------------------------------------
+1. Variational principle (Straub thesis Lemma 4.5.16)
+---------------------------------------------------------------------------
+  inf sigma(L) = inf_{f in D(L), f != 0} <Lf,f>_H / ||f||_H^2.
+L has an eigenvalue in the gap G = (0, inf sigma_ess) iff
+  inf sigma(L) < inf sigma_ess(L) = 4 pi^2 / (sup_{D0} T)^2.
+(Essential spectrum: thesis Sec. 4.5.2; HRS 2022 Thm 5.9.)
+
+Hypotheses (phi1)-(phi5) of the thesis hold for isotropic polytropes with 0 < k < 7/2: this is
+listed explicitly as example (4.1.6).
+
+Footnote 139 of the thesis: the infimum over D(T) cap H, over C_c^inf, and over D(L) coincide,
+with <Lf,f> read as the quadratic form ||Tf||^2 - <Rf,f>. So any f in D(T) cap H would suffice;
+in fact our trial functions lie in D(L).
+
+Hence it suffices to find
+  (a) a trial function f with Rayleigh quotient <= lambda_up, and
+  (b) T_up >= sup_{D0} T,
+such that lambda_up < 4 pi^2 / T_up^2.
+
+---------------------------------------------------------------------------
+2. Trial functions and their domain (G3, C1)
+---------------------------------------------------------------------------
+  f = sum_a h_a(E) * g_a(x,v)
+  h_a(E) = k (E0 - E)_+^{k-1+a}
+  g_a = w * Psi_a(r)
+  Psi_a(r) = r * B_a(r^2), with B_a a polynomial (so Psi_a is odd in r)
+  w * Psi_a = (x.v) * B_a(|x|^2) is a polynomial on R^6, odd in v, spherically symmetric.
+  Exponents used: a in {0, 1/2, 1} (k <= 1.1); {0, 1/2, 1, 3/2, 2} (k = 6/5);
+  {-1/4, 0, 1/4, 1/2, 3/4, 1, 3/2, 2} (k >= 1.22). The polynomial coefficients are frozen in
+  trial_k*.json (sha256 in trials.sha256).
+
+Lemma 2.1. f lies in D(T^2) cap H = D(L), with
+    T f = sum_a h_a(E) T g_a    and    T^2 f = sum_a h_a(E) T^2 g_a,
+provided k - 1 + 2 a_min > -1. (This holds: a_min = -1/4 and k >= 1.22 give 0.22 - 1/2 > -1.)
+
+Proof.
+(i) Omega0 = {E < E0} is open. On Omega0:
+    - h_a(E) is C^inf;
+    - 1/|phi'(E)| = (E0 - E)^{1-k}/k is C^1 and constant along characteristics (T E = 0);
+    - g_a is a polynomial.
+  Hence f is C^1 on Omega0 and T f is computed classically.
+(ii) Let xi be in C^1_{c,r}(Omega0). The vector field (v, -dU0) is divergence-free and xi has
+  compact support in Omega0. Integration by parts gives
+    int f T xi / |phi'| = - int (T f) xi / |phi'|.
+  This is the weak identity (4.2.10), so T f exists weakly and equals the classical T f.
+  The same argument applies to T f, which is again C^1 on Omega0 (U0 is C^2).
+(iii) Weighted norms. The integrands of ||f||_H^2, ||Tf||_H^2 and ||T^2 f||_H^2 are bounded
+  functions on bounded sets times (E0 - E)^{(k-1+a)+(k-1+b)-(k-1)} = (E0-E)^{k-1+a+b}.
+  This is integrable over the compact support iff k - 1 + a + b > -1
+  (in velocity: int (y - v^2/2)_+^p dv < inf iff p > -1).
+  Parity: f is odd in v. Spherical symmetry is clear.
+  Hence f in D(T^2) cap H = D(L).  QED
+
+Quadratic form. <Lf,f>_H = ||Tf||_H^2 - <Rf,f>_H, because -<T^2 f, f> = ||Tf||^2 (T is
+skew-adjoint, thesis Prop. 4.3.17). Furthermore:
+    rho_{Tf} = div j_f,   j_f = int v f dv,
+    hence grad U_{Tf} = 4 pi j_f (radial symmetry)
+    and   <Rf,f>_H = int (v . grad U_{Tf}) f dx dv = 4 pi int |j_f|^2 dx.
+
+Velocity moments. Write e = y - |v|^2/2, v_t = tangential velocity (|v_t|^2 = L/r^2), and
+m_p := C_p y^{p+3/2} = int e_+^p dv. For p > -1:
+    int e^p w^2         = m_{p+1}/(p+1) =: S_p
+    int e^p w^4         = 3 Q_p
+    int e^p w^2 v_t^2   = 2 Q_p
+    int e^p v_t^4       = 8 Q_p,        Q_p := m_{p+2}/((p+1)(p+2))
+    int e^p v_t^2       = 2 S_p
+Proof: integrate by parts in v using d_{v1} e^{p+1} = -(p+1) e^p v1. Checked numerically to
+1e-11 (see the earlier report).
+
+Also T(w Psi) = w^2 Psi' + (v_t^2/r - U0') Psi. This gives the densities coded in ritz_rig.py:
+  numerator per dr:
+    4 pi r^2 [ k sum_{a,b} ( 3Q A_a A_b + 8Q B_a B_b + 2Q (A_a B_b + B_a A_b) + m_p C_a C_b
+                             + S (A_a C_b + C_a A_b) + 2S (B_a C_b + C_a B_b) )
+               - 4 pi J^2 ]
+  denominator per dr:
+    4 pi r^2 k sum_{a,b} S Psi_a Psi_b
+  where p = k - 1 + a + b, A = Psi', B = Psi/r, C = -U0' Psi, and
+    J = sum_a Psi_a k m_{k+a}/(k+a).
+Sanity check: with a single a = 0 and Psi = r, the formula reproduces Lf = (U0'/r) f
+(thesis Lemma 4.5.17) exactly.
+
+---------------------------------------------------------------------------
+3. Lemma (period function in q = r^2) -- used for T_up
+---------------------------------------------------------------------------
+Let K(r) := 2 pi rho0(r) + U0'(r)/(2r) for 0 < r <= R, K(0) := (8 pi/3) rho0(0).
+For r >= R set K(r) := M/(2 r^3).
+
+Lemma 3.1.
+(a) K > 0, and K is nonincreasing on [0, inf).
+(b) For (E,L) in D0, let q- < q+ be the turning points of the radial motion in q = r^2
+    (q- = 0 when L = 0). Then
+        T(E,L) = Ttilde(q-, q+) := int_0^1 dtau / ( sqrt(tau(1-tau)) sqrt(H(tau)) ),
+        H(tau) = (1/2) int_0^1 Delta_tau(s) K( sqrt(q- + (q+ - q-) s) ) ds,
+    where Delta_tau is the triangular probability density on [0,1] with mode tau.
+(c) Ttilde(a, b) is nondecreasing in a and in b (for 0 <= a <= b), and H is nonincreasing
+    in tau.
+(d) Let Phi(q) := 2 q y(sqrt q). For (E,L) in D0 we have 0 <= q- < q*, where q* is the
+    maximiser of the concave function Phi on [0, R^2], and
+        q+ <= bbar(q-) := max{ q : Phi(q) >= Phi(q-) }.
+    bbar is nonincreasing on [0, q*].
+
+Proof.
+(a) rho0 = g(y(r)) is nonincreasing, since g is increasing and y' = -m/r^2 < 0.
+    U0'(r)/r = m(r)/r^3 = (4 pi/3) * (mean density in the ball B_r), which is nonincreasing
+    because rho0 is. Outside R, K = M/(2r^3) is decreasing. At R both expressions agree,
+    because rho0(R) = 0.
+
+(b) Set V(q) = U0(sqrt q) and F_E(q) = 2 q (E - V(q)) - L. Then 2(E - Psi_L(r)) = F_E(q)/q and
+    dr = dq/(2 sqrt q), so
+        T = 2 int dr / sqrt(2(E - Psi_L)) = int_{q-}^{q+} dq / sqrt(F_E(q)).
+    Direct computation gives -F_E''(q) = 2 pi rho0 + U0'/(2r) = K(sqrt q) > 0, independent of
+    E and L. (Use V' = U0'/(2r), V'' = (U0'' - U0'/r)/(4 r^2) and U0'' = 4 pi rho0 - 2 U0'/r.)
+    So F_E is concave with F_E(q-) = F_E(q+) = 0, and the Peano-kernel (B-spline)
+    representation of the second divided difference gives
+        F_E(q) = (q - q-)(q+ - q) * (-F_E[q-, q, q+]),
+        -F_E[q-, q, q+] = (1/2) int M(s) K(sqrt s) ds,
+    with M the hat B-spline (integral 1) on the knots q-, q, q+. Substituting
+    q = q- + (q+ - q-) tau gives (b).
+    L = 0: q- = 0, F_E(0) = 0, and the formula is the continuous extension used for T(E,0).
+    Circular orbits are the limit q- = q+, where T = pi sqrt2 / sqrt(K).
+
+(c) The point sqrt(a + (b - a) s) is nondecreasing in a and in b for s in [0,1], and K is
+    nonincreasing. So H decreases and Ttilde increases. For H in tau: the triangular
+    distributions Delta_tau are stochastically increasing in tau (their CDF decreases in tau),
+    and s -> K(...) is nonincreasing.
+
+(d) Using Phi_{E0}(q) = 2 q (E0 - V(q)) = 2 q y(sqrt q):
+        F_E(q) = Phi_{E0}(q) - 2 q (E0 - E) - L,
+    so 0 = F_E(q+) - F_E(q-) = Phi(q+) - Phi(q-) - 2 (q+ - q-)(E0 - E), i.e.
+        Phi(q+) - Phi(q-) = 2 (q+ - q-)(E0 - E) > 0.
+    Phi'' = -K < 0 (concave), with Phi(0) = Phi(R^2) = 0. Hence q- < q* and
+    q+ in [q-, bbar(q-)]. Also q+ <= R^2, since V >= E0 > E for q >= R^2.  QED
+
+Corollary 3.2 (cover). Let 0 = a_0 < a_1 < ... < a_n and let b_i >= bbar(a_i).
+Every point of D0 with q- in [a_i, a_{i+1}] has q+ <= b_i, so
+    T <= Ttilde(min(a_{i+1}, b_i), b_i).
+For q- >= a_n we have q- <= q+ <= b_n, so T <= Ttilde(b_n, b_n) = pi sqrt2 / sqrt(K(sqrt b_n)).
+Rigorous evaluation of Ttilde(a, b):
+  - by (c), on each tau-cell use H(tau_{j+1}) and the exact arcsine mass
+        int dtau / sqrt(tau(1-tau)) = 2 [asin sqrt tau]_{tau_j}^{tau_{j+1}};
+  - lower-bound H by the right-endpoint values of K on s-cells, with the exact hat masses;
+  - K values are lower bounds at exact grid points r_g >= s (valid by monotonicity).
+  - b_i: any grid q > a_i with Phi_up(q) < Phi_lo(a_i) satisfies q > bbar(a_i) (by concavity).
+The bound on sup_{D0} T uses neither the location of the maximiser nor monotonicity of T in E.
+
+---------------------------------------------------------------------------
+4. Validated steady state (steady.py)
+---------------------------------------------------------------------------
+- Centre, r <= r0 = 1e-4. Volterra form
+      y(r) = kappa - 4 pi int_0^r s (1 - s/r) g(y(s)) ds.
+  With g convex and increasing (n > 1) and y decreasing:
+      y(r) in kappa - (2 pi/3) g(kappa) r^2 + [0, (pi/5) D r^4],
+      m(r) in (4 pi/3) g(kappa) r^3 - [0, (4 pi/5) D r^5],
+      D = g'(kappa) (2 pi/3) g(kappa).
+- Taylor steps (Moore's method, order N = 14):
+  * Taylor coefficients come from Picard iteration on truncated Arb power series.
+    F1 fix: ctx.cap = 64 is set explicitly, and need_cap() / prec assertions guarantee that no
+    series is truncated. The run confirms 0 of 241 remainder coefficients vanish.
+  * A priori box B: verified by X0 + [0,h] F([r0, r0+h], B) contained in int(B)
+    (Picard-Lindelof).
+  * Lagrange remainder: the N-th coefficient computed on ([r0, r0+h], B).
+  * A step is accepted only if all quantities are finite (G2).
+  * Evaluation uses only t in [0, h] of a validated step (G4).
+- Boundary. Once y <= 1e-9 (or the enclosure becomes too wide):
+  * on [r_end, R], 0 <= y <= y_end_hi and m >= m_end_lo;
+  * R_hi solves r_end + y_hi X^2 / m_lo < X. Continuity argument: r(y) starts below the smaller
+    root of this quadratic and cannot cross it, so R <= R_hi;
+  * R_lo >= r_end + y_lo r_end^2 / m_hi;
+  * beyond r_end, y <= y_end_hi - (r - r_end) m_end_lo / r^2;
+  * the integrands vanish where y <= 0.
+- Independent check (audit/ref_mp.py, mpmath series plus Richardson-extrapolated RK4): the
+  balls contain the reference values at r = 0.001, 0.01, 0.05, 0.3 and 0.6 (k = 1).
+
+---------------------------------------------------------------------------
+5. Rayleigh quotient enclosure (ritz_rig.py)
+---------------------------------------------------------------------------
+On each Taylor step, cut into 8 pieces:
+    int over the piece = sum over even j < 8 of F_j(mid) * 2 (h/2)^{j+1}/(j+1)
+                         + F_8(piece) * 2 (h/2)^9 / 9.
+- F_j(mid): Taylor coefficients of the density at the midpoint (ODE series, then composition).
+- F_8(piece): the 8th coefficient, enclosed over the piece interval and its state box.
+- Centre piece and boundary segment: crude interval bounds. Their contribution is < 1e-11.
+- lambda_up = upper(num) / lower(den), with den > 0 and both finite (asserted).
+
+---------------------------------------------------------------------------
+6. Results (fixed code; run_all.sh; log in run_log.txt)
+---------------------------------------------------------------------------
+  k        trial (alphas; N)        m      rel     lambda_up     T_up        4pi^2/T_up^2  margin
+  1/10     {0,1/2,1}; 4            2048   2e-3    19.175729     0.985860    40.618978     2.1182
+  1/2      {0,1/2,1}; 4            2048   2e-3    10.439913     1.522776    17.025012     1.6308
+  1        {0,1/2,1}; 4            2048   2e-3     5.200454     2.575538     5.951465     1.14441
+  11/10    {0,1/2,1}; 4            2048   2e-3     4.500785     2.865800     4.806931     1.06802
+  6/5      {0,..,2}; 6             4096   1e-3     3.838522     3.191718     3.875348     1.009594
+  61/50    {-1/4,..,2}(8); 6      16384   2e-4     3.712796     3.258806     3.717430     1.001248
+  611/500  {-1/4,..,2}(8); 6      16384   2e-4     3.700462     3.265929     3.701232     1.000208
+  (Not proved: 1223/1000. Margin 0.9997 in the pre-fix run; not re-run, its trial file is not
+  frozen.)
+Runtime: 3-17 s per k (sup T 1-7 s, Rayleigh quotient 1-10 s). Total about 1.5 min.
+
+---------------------------------------------------------------------------
+7. Reproduction
+---------------------------------------------------------------------------
+  cd research/vlasov/oscillation-threshold
+  uv venv .venv && uv pip install --python .venv/bin/python numpy scipy mpmath python-flint==0.9.0
+  cd rigorous && ./run_all.sh          # certificate check, reads frozen trial_k*.json
+  shasum -a 256 -c trials.sha256       # trial files unchanged
+  (make_trials.py regenerates trial files from float Ritz; it is NOT part of the certificate.)
+  Single run: ../.venv/bin/python -I prove.py K TRIAL_JSON M REL
+  e.g.        ../.venv/bin/python -I prove.py 61/50 trial_k61_50.json 16384 0.0002
+  Independent steady-state check: ../.venv/bin/python -I ../audit/ref_mp.py 1 1 0.3,0.6
+
+---------------------------------------------------------------------------
+8. Open points
+---------------------------------------------------------------------------
+- Only discrete k. A version uniform over intervals of k needs a Lohner / Taylor-model
+  integrator in k: the naive interval-k attempt (prove_box.py) overestimates the k-dependence
+  by about 100x.
+- The essential-spectrum identification and the variational principle are cited (thesis, HRS
+  2022), not reproved.
+- Single implementation plus one audit. A second independent implementation of the Rayleigh
+  quotient would further strengthen the certificate. The 611/500 margin (2e-4) is small;
+  k <= 6/5 is the robust claim.
