@@ -12,8 +12,15 @@ A submission directory contains
                                        header "event_id,score", one row per test jet, score in [0, 1]
   training_manifest.json               see task.md section 11
 
-Primary metric: accuracy at the fixed threshold score > 0.5 on the class-balanced JetClass test set,
-averaged over the seed files. The last line printed is the Commons JSON verdict.
+  pool_predictions_seed<k>.csv[.gz]    optional: scores of the same model on the pool file val_5M/ZJetsToNuNu_121
+                                       (event_id "ZJetsToNuNu_121:<entry>", 100000 rows), used only for the secondary
+                                       "rejection at a pool-fixed working point"
+
+Co-primary metrics (task.md sections 7 and 9), both averaged over the seed files:
+  accuracy at the fixed threshold score > 0.5 on the class-balanced JetClass test set (RINO's metric), and
+  ROC AUC on the same jets (threshold-free; measures the representation, not the working point).
+A record needs a significant gain in BOTH over the scoring line, so working-point calibration alone cannot set one.
+The last line printed is the Commons JSON verdict.
 """
 import gzip
 import json
@@ -32,6 +39,13 @@ SCORING_LINE = 0.8853
 SCORING_LINE_STD = 0.0007     # seed-to-seed std of the pilot
 SCORING_LINE_N = 5
 PUBLIC_BEST = 0.847           # milestone reference: best printed public result on this protocol
+LINE_AUC = 0.9593             # AUC of the scoring-line model (pilot), mean of 5 seeds
+LINE_AUC_STD = 0.0004         # seed-to-seed std of that AUC
+LINE_AUC_BOOT = 0.0001        # bootstrap sd of that AUC over test files (measured with this checker)
+MIN_DELTA_AUC = 0.002         # absolute floor of the AUC improvement threshold
+POOL_MISTAG = 0.01            # working point fixed on the pool: 1 % of pool QCD jets above the cut
+POOL_FILE = "ZJetsToNuNu_121"
+POOL_N = 100000
 MIN_DELTA = 0.005             # absolute floor of the improvement threshold
 K_SIGMA = 2.0
 MIN_SEEDS_RECORD = 5
@@ -85,6 +99,32 @@ def read_predictions(path, index, n_total):
     if np.unique(scores).size < 2 or scores.std() < 1e-6:
         return None, "scores are constant"
     return scores, None
+
+
+def hist_auc(h1, h0):
+    """AUC from score histograms on common bins (ties inside a bin count one half)."""
+    c0 = np.cumsum(h0) - h0
+    return float((h1 * (c0 + 0.5 * h0)).sum() / (h1.sum() * h0.sum()))
+
+
+def read_pool(path):
+    opener = gzip.open if path.endswith(".gz") else open
+    out = np.full(POOL_N, np.nan)
+    try:
+        with opener(path, "rt") as f:
+            if f.readline().strip() != "event_id,score":
+                return None, "bad header"
+            for line in f:
+                eid, v = line.rstrip("\n").split(",")
+                stem, _, e = eid.partition(":")
+                if stem != POOL_FILE or not e.isdigit() or int(e) >= POOL_N:
+                    return None, f"event_id {eid!r} is not in {POOL_FILE}"
+                out[int(e)] = float(v)
+    except (OSError, EOFError, ValueError, UnicodeDecodeError) as e:
+        return None, f"unreadable: {e}"
+    if not np.isfinite(out).all():
+        return None, "missing or non-finite pool scores"
+    return out, None
 
 
 def auc(scores, y):
@@ -163,8 +203,9 @@ def main():
     preds = sorted(f for f in os.listdir(sub) if re.match(r"^predictions_seed\d+\.csv(\.gz)?$", f))
     if not preds:
         verdict(False, message="no predictions_seed<k>.csv[.gz] file")
-    accs, aucs, r50s, r30s, oracle = [], [], [], [], []
+    accs, aucs, r50s, r30s, oracle, eff1, pool_wp = [], [], [], [], [], [], []
     boot_var = 0.0
+    boot_var_auc = 0.0
     rng = np.random.default_rng(12345)
     sig_files = np.array([i for i, f in enumerate(files) if f.startswith("TTBar_")])
     bkg_files = np.array([i for i, f in enumerate(files) if f.startswith("ZJetsToNuNu_")])
@@ -181,6 +222,29 @@ def main():
             pick = np.concatenate([rng.choice(sig_files, len(sig_files)), rng.choice(bkg_files, len(bkg_files))])
             bs.append(per_file_correct[pick].sum() / ns[pick].sum())
         boot_var = max(boot_var, float(np.var(bs)))
+        # AUC bootstrap over the same file resampling, via per-file histograms on 4096 common quantile bins
+        edges = np.unique(np.quantile(s, np.linspace(0, 1, 4097)[1:-1]))
+        b = np.searchsorted(edges, s, side="right")
+        nb = len(edges) + 1
+        hf = np.bincount(file_of * nb + b, minlength=len(files) * nb).reshape(len(files), nb)
+        ba = []
+        for _ in range(300):
+            ps, pb = rng.choice(sig_files, len(sig_files)), rng.choice(bkg_files, len(bkg_files))
+            ba.append(hist_auc(hf[ps].sum(0), hf[pb].sum(0)))
+        boot_var_auc = max(boot_var_auc, float(np.var(ba)))
+        # secondary: top efficiency at 1 % QCD mistag on the test set (information; uses test labels)
+        eff1.append(float((s[y == 1] > np.quantile(s[y == 0], 1 - POOL_MISTAG)).mean()))
+        # secondary: rejection at a working point fixed on the pool (if pool scores were submitted)
+        k = re.search(r"seed(\d+)", p).group(1)
+        pool_path = [os.path.join(sub, f"pool_predictions_seed{k}.csv{ext}") for ext in (".gz", "")]
+        pool_path = [q for q in pool_path if os.path.exists(q)]
+        if pool_path:
+            ps_, perr = read_pool(pool_path[0])
+            if perr:
+                verdict(False, message=f"pool_predictions_seed{k}: {perr}")
+            cut = np.quantile(ps_, 1 - POOL_MISTAG)
+            mt = float((s[y == 0] > cut).mean())
+            pool_wp.append((float((s[y == 1] > cut).mean()), 1.0 / mt if mt > 0 else float("inf")))
         accs.append(acc)
         aucs.append(auc(s, y))
         r50s.append(rejection(s, y, 0.5))
@@ -195,17 +259,31 @@ def main():
     sigma_line = SCORING_LINE_STD / math.sqrt(SCORING_LINE_N)
     thr = max(MIN_DELTA, K_SIGMA * math.sqrt(sigma_sub ** 2 + sigma_line ** 2))
     delta = mean - SCORING_LINE
+    mean_auc = float(np.mean(aucs))
+    sd_auc = float(np.std(aucs, ddof=1)) if n > 1 else float("nan")
+    sigma_auc = math.sqrt((sd_auc ** 2 / n if n > 1 else 0.0) + boot_var_auc)
+    sigma_line_auc = math.sqrt(LINE_AUC_STD ** 2 / 5 + LINE_AUC_BOOT ** 2)
+    thr_auc = max(MIN_DELTA_AUC, K_SIGMA * math.sqrt(sigma_auc ** 2 + sigma_line_auc ** 2))
+    delta_auc = mean_auc - LINE_AUC
     score = math.floor(mean * 1e4) / 1e4
     info = (f"seeds={n} acc={mean:.4f} (seed sd {sd:.4f}, bootstrap sd {math.sqrt(boot_var):.4f}); "
-            f"AUC={np.mean(aucs):.4f} (seed sd {np.std(aucs, ddof=1) if n > 1 else float('nan'):.4f}); R50={np.mean(r50s):.1f}; R30={np.mean(r30s):.1f}; "
-            f"best-threshold acc (info, uses labels)={np.mean(oracle):.4f}; "
-            f"line={SCORING_LINE} delta={delta:+.4f} threshold={thr:.4f}")
+            f"AUC={mean_auc:.4f} (seed sd {sd_auc:.4f}, bootstrap sd {math.sqrt(boot_var_auc):.4f}); "
+            f"line acc={SCORING_LINE} delta={delta:+.4f} threshold={thr:.4f}; "
+            f"line AUC={LINE_AUC} delta={delta_auc:+.4f} threshold={thr_auc:.4f}; "
+            f"secondary: R50={np.mean(r50s):.1f}; R30={np.mean(r30s):.1f}; "
+            f"top eff at 1% test-QCD mistag={np.mean(eff1):.4f}; "
+            + (f"pool-fixed WP (1% pool mistag): top eff={np.mean([a for a, _ in pool_wp]):.4f}, "
+               f"test-QCD rejection={np.mean([r for _, r in pool_wp]):.1f}; " if pool_wp else
+               "pool-fixed WP: no pool_predictions submitted; ")
+            + f"best-threshold acc (info, uses labels)={np.mean(oracle):.4f}")
     print(info)
     if mean > PLAUSIBILITY_CEILING:
         verdict(False, score=None, message="held: accuracy above the plausibility ceiling "
                 f"{PLAUSIBILITY_CEILING} set by references trained with JetClass labels; possible label leak, "
                 "needs level 2 reproduction. " + info)
-    qualifies = delta > thr and n >= MIN_SEEDS_RECORD
+    acc_gain = delta > thr
+    auc_gain = delta_auc > thr_auc
+    qualifies = acc_gain and auc_gain and n >= MIN_SEEDS_RECORD
     if qualifies:
         milestone = "record"
     elif mean > PUBLIC_BEST + thr:
@@ -218,7 +296,11 @@ def main():
         if milestone:
             msg += f"; would qualify for milestone '{milestone}' after verification level 2 (public test labels)"
         milestone, improves = None, False
-    if delta > thr and n < MIN_SEEDS_RECORD:
+    if acc_gain and not auc_gain:
+        msg += "; accuracy above the line but no significant AUC gain: a calibration-only gain cannot set a record"
+    if auc_gain and not acc_gain:
+        msg += "; AUC above the line but accuracy is not: a record needs both"
+    if acc_gain and auc_gain and n < MIN_SEEDS_RECORD:
         msg += f"; above the line but a record needs >= {MIN_SEEDS_RECORD} seeds"
     verdict(True, score=score, milestone=milestone, improves=improves, message=msg)
 

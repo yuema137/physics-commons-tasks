@@ -1,6 +1,6 @@
 """Build accepted and rejected submissions from a reference prediction and run check.py on each.
 
-Usage: python -I tests/run_tests.py <reference predictions.csv.gz> [answer_key.npz]
+Usage: python -I tests/run_tests.py <reference predictions.csv.gz> [answer_key.npz] [scoring-line run dir]
 Cases are generated into a temporary directory (the full test set has 4M rows, too large to store per case).
 Prints one line per case with the expected and the actual verdict, then a summary; exit code 1 on any mismatch.
 """
@@ -17,6 +17,7 @@ import numpy as np
 TASK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ref = sys.argv[1]
 key_path = sys.argv[2] if len(sys.argv) > 2 else os.path.join(TASK, "work", "answer_key.npz")
+line_dir = sys.argv[3] if len(sys.argv) > 3 else os.path.join(TASK, "reference", "runs", "pilot_gbdt_qcdcalib_5seeds")
 key = np.load(key_path)
 ids = np.concatenate([[f"{f}:{i}" for i in range(n)] for f, n in zip(key["files"], key["n"])])
 y = key["label"]
@@ -108,6 +109,31 @@ case("synthetic label-informed 5 seeds at 0.90, verification 0 (valid; no record
 case("same, verification 2 (record path; level 2 retraining is what would expose it)", True, five_seeds, True, 2)
 case("synthetic 2 seeds at 0.90, verification 2 (valid, no record: too few seeds)", True,
      lambda d: five_seeds(d, 2), False, 2)
+
+def read_scores(path):
+    out = np.empty(len(ids))
+    with gzip.open(path, "rt") as f:
+        f.readline()
+        for ln in f:
+            e, v = ln.rstrip("\n").split(",")
+            out[pos[e]] = float(v)
+    return out
+
+
+def retuned_line(d):
+    # the scoring-line model, each seed re-thresholded at its best TEST-set cut (mapped to 0.5): accuracy ~0.896,
+    # i.e. above the line by ~0.010 > 0.005, with the AUC unchanged. Must not get a record (calibration only).
+    for k in range(1, 6):
+        sc = read_scores(os.path.join(line_dir, f"predictions_seed{k}.csv.gz"))
+        q = np.quantile(sc, np.linspace(0.01, 0.99, 197))
+        t = q[int(np.argmax([((sc > x) == y).mean() for x in q]))]
+        sc2 = np.where(sc <= t, 0.5 * sc / t, 0.5 + 0.5 * (sc - t) / (1 - t))
+        write(d, list(sc2), name=f"predictions_seed{k}.csv.gz")
+    manifest(d, threshold_calibration="cut re-tuned (built to exercise the checker; a real one may use only the pool)")
+
+
+case("line model re-tuned to the best threshold, 5 seeds, verification 2 (valid; NO record: AUC unchanged)", True,
+     retuned_line, False, 2)
 
 fails = 0
 for name, ev, build, er, ver in cases:

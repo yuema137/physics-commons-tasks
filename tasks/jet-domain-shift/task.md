@@ -10,7 +10,7 @@
 | Kind | `classification` |
 | Data origin | `released simulation` (JetNet and JetClass, both used as released; no new simulation) |
 | Proposer(s) | Yue Ma &#124; Halıcıoğlu Data Science Institute, University of California San Diego &#124; &#124; yuema137 &#124; proposer |
-| Version | 1.0, 2026-12-18 |
+| Version | 1.1, 2026-12-20 (accuracy and AUC are co-primary; a record needs a significant gain in both, #3393 review) |
 
 ## 2. Statement
 
@@ -178,27 +178,34 @@ by `check.py`), the complete attempt log, and level 1 / level 2 reruns. Only lev
 
 ## 7. Metric
 
-| Field | Value |
-|---|---|
-| Name | `acc_at_0p5` |
-| Direction | `higher` |
-| Definition | fraction of the 4,000,000 test jets with `(score > 0.5) == label`, computed per seed file, then averaged over the submitted seeds. The threshold is fixed: it must be set on JetNet or on the unlabelled QCD pool, never on the test set |
-| Computed on | test set, all events in `split.json` |
-| Scoring line | 0.8853 (section 10) |
-| Statistical uncertainty | (i) seed-to-seed standard deviation / sqrt(number of seeds), (ii) bootstrap over test files (20 top and 20 QCD files resampled separately, 300 resamples, seed 12345); combined in quadrature. The seed term dominates (bootstrap sd 0.0001 to 0.0002) |
-| Reported precision | 4 decimal places, rounded down |
+Two co-primary metrics, both computed per seed file on the same jets and averaged over the submitted seeds.
 
-Why accuracy at a fixed threshold, not AUC: it is the metric of the published line (RINO, arXiv:2610.15919 Table 1,
-threshold 0.5 on a balanced test set) so the scoring line is on the same split and metric; and it is the physically
-relevant quantity under mismodelling, because a working point is fixed on simulation and its efficiency then shifts
-in data (the scale-factor problem). A pure ranking metric hides that shift.
-**AUC is reported with equal prominence.** `check.py` prints the ROC AUC (mean and seed sd) next to the accuracy,
-and results are listed with both. AUC does not depend on the threshold, so an accuracy gain with unchanged AUC is a
-calibration gain, and an AUC gain is a representation gain. Records are still judged on accuracy, for comparability
-with RINO. Example: the simple reference and the pilot have the same AUC (0.959); the pilot's +0.019 in accuracy is
-pure calibration on the idealised pool.
-Further quantities for information: background rejection 1/eps_B at 50 % and 30 % top efficiency, and the
-best-threshold accuracy (which uses test labels, so it shows how much accuracy is still lost to calibration).
+| Field | Accuracy (co-primary) | AUC (co-primary) |
+|---|---|---|
+| Name | `acc_at_0p5` | `auc` |
+| Direction | `higher` | `higher` |
+| Definition | fraction of the 4,000,000 test jets with `(score > 0.5) == label`. The threshold is part of the model: fixed from JetNet and the unlabelled QCD pool only, never from the test set | area under the ROC curve of `score`, top vs QCD; threshold-free |
+| What it measures | representation and working point together (RINO's metric) | representation only: invariant under any monotone re-mapping of the score, so calibration cannot change it |
+| Scoring line | 0.8853 +- 0.0007 | 0.9593 +- 0.0004 (same model) |
+| Computed on | test set, all events in `split.json` | same |
+| Statistical uncertainty | seed sd / sqrt(seeds) and a bootstrap over test files (20 top and 20 QCD files resampled separately, 300 resamples, seed 12345), in quadrature; measured bootstrap sd 0.0001 to 0.0002 | same method; the AUC bootstrap uses per-file score histograms on 4096 common quantile bins; measured bootstrap sd 0.0001 |
+| Reported precision | 4 decimal places, rounded down | 4 decimal places |
+
+Why both. Accuracy at a fixed threshold is the metric of the published line (RINO, arXiv:2610.15919 Table 1,
+threshold 0.5 on a balanced test set), and it is the physically relevant quantity under mismodelling: a working
+point fixed on simulation shifts in data (the scale-factor problem). But on this task part of the accuracy can be
+bought by calibration alone, on a pool that is idealised (section 4): the scoring-line model reaches 0.8959 when its
+cut is moved to the best test-set threshold, 0.010 above the line, with the AUC unchanged. AUC cannot move under a
+change of threshold. Requiring a significant gain in both (section 9) means a record needs a better representation
+and a working point that transfers, so calibration alone cannot set one.
+
+Secondary quantities, reported by `check.py` for information and never used for the score: background rejection
+1/eps_B at 50 % and 30 % top efficiency; top efficiency at 1 % QCD mistag on the test set; **rejection at a
+pool-fixed working point**: the cut that passes 1 % of the submitted scores on the pool file
+`val_5M/ZJetsToNuNu_121` (optional file `pool_predictions_seed<k>.csv.gz`), with the top efficiency and the test-QCD
+rejection 1/eps_B it gives (simple reference and pilot: top efficiency 0.428, rejection 100.8; the pool and test QCD
+come from the same simulation, so the rejection is ~100 by construction here, unlike in real data); and the
+best-threshold accuracy (uses test labels; shows how much accuracy is still lost to calibration).
 
 ## 8. Validity checks
 
@@ -226,7 +233,7 @@ accepted at level 0); this is stopped only at level 2.
 ```
 
 `level` is the evidence grade (this checker does not grade: `null`); `verification` is 0 for a local check.
-`milestone` is `record` (improvement threshold of section 9 met against the scoring line, >= 5 seeds),
+`milestone` is `record` (both the accuracy and the AUC thresholds of section 9 met against the scoring line, >= 5 seeds),
 `above-best-public-result` (above 0.847 by the threshold) or `null`. Because the test labels are public, `milestone`
 and `improves_record` are set only when the evaluator runs `check.py --verification 2` after retraining the model
 from the submitted code, seeds and manifest and auditing the code; at verification 0 and 1 they are `null`/`false`
@@ -234,11 +241,20 @@ and the message says whether the result would qualify.
 
 ## 9. Scoring
 
+Choice: one record line with two conditions (rather than two separate records). The task's question is whether a
+tagger trained on one simulation stays correct on another; a pure calibration record would reward tuning on an
+idealised control sample, and a pure AUC record would ignore the working point that RINO's protocol scores.
+
 | Field | Value |
 |---|---|
-| Points | the metric itself (mean accuracy over seeds) |
-| Improvement threshold | improvement only if `mean - L > max(0.005, 2 x sqrt(sigma_sub^2 + sigma_L^2))`, with `sigma_sub` from section 7, `sigma_L = sd_L / sqrt(n_L)` of the scoring line, and at least 5 seeds |
-| Ties | differences within the threshold are ties; the earlier submission is listed first |
+| Points | mean accuracy over seeds (the listed score); the mean AUC is listed next to it |
+| Accuracy threshold | `dA = mean_acc - 0.8853 > max(0.005, 2 x sqrt(sigma_acc^2 + sigma_L,acc^2))`, `sigma_L,acc = 0.0007 / sqrt(5)` |
+| AUC threshold | `dU = mean_auc - 0.9593 > max(0.002, 2 x sqrt(sigma_auc^2 + sigma_L,auc^2))`, `sigma_L,auc = sqrt(0.0004^2 / 5 + 0.0001^2)` (seed and file-bootstrap spread of the line). The statistical part is about 0.0006 for a 5-seed submission with the line's spread; the 0.002 floor (about 3x that) guards against small systematic differences in AUC estimation and preprocessing |
+| Record | both thresholds met, at least 5 seeds, and verification level 2 (section 12) |
+| Ties | differences within either threshold are ties; the earlier submission is listed first |
+
+`check.py` states which condition failed: "calibration-only gain" when only accuracy passes, "AUC above the line but
+accuracy is not" when only AUC passes.
 
 ## 10. Baselines
 
@@ -251,7 +267,7 @@ deviation. Public values are as printed; ours are from `check.py` (bootstrap sd 
 | Earlier public result, same protocol | 0.812 +- 0.005 (lite RINO-MLP; range 0.748 to 0.812 over model sizes) | RINO, arXiv:2509.07486 **v3** (2025-11-13), Table 1 ("mean +- std over 10-fold cross-validation with 80:20 train-test splits") |
 | Published supervised-from-scratch on JetNet | 0.786 +- 0.023 (arXiv:2610.15919v1 Table 1, MLP head); 0.551 to 0.629 (arXiv:2509.07486v3 Table 1, four model sizes) | same papers |
 | Simple reference | **0.8666 +- 0.0003** (5 seeds); AUC **0.9593**, R50 69.5 | `reference/gbdt_seeds.py`: gradient-boosted trees on the mass, tau21, tau32 of the 30 leading constituents, JetNet labels only |
-| Internal pilot (the scoring line) | **0.8853 +- 0.0007** (5 seeds); AUC **0.9593** (identical to the simple reference: the gain is calibration only), R50 69.5 | `reference/gbdt_qcd_calib.py`: the simple reference with its threshold recalibrated on 200 k unlabelled pool QCD jets (`val_5M/ZJetsToNuNu_120,121`) to the JetNet QCD mistag rate |
+| Internal pilot (the scoring line) | **0.8853 +- 0.0007** (5 seeds); AUC **0.9593 +- 0.0004** (identical to the simple reference: the gain is calibration only), R50 69.5. Both values are the record lines (section 9) | `reference/gbdt_qcd_calib.py`: the simple reference with its threshold recalibrated on 200 k unlabelled pool QCD jets (`val_5M/ZJetsToNuNu_120,121`) to the JetNet QCD mistag rate |
 | Other pilot attempts | PFN, no rescaling: 0.689 (1 seed); PFN with angles rescaled by pT/1 TeV: 0.8533 +- 0.0020 (5 seeds); EFN with rescaling: 0.855 (1 seed); mass window: 0.796; GBDT with mass x 1 TeV/pT: 0.724 | `reference/train_pilot.py`, `reference/train_reference.py` |
 | Upper references (use JetClass labels, not eligible) | 0.911 (GBDT on mass, tau21, tau32 trained on JetClass labels, `reference/nuisance.py`); 0.916 (linear probe on RINO embeddings with JetClass labels) and 0.929 to 0.936 (finetuned on the Top Quark Tagging dataset, then evaluated on JetClass), arXiv:2610.15919v1 Table 1 and appendix table "TopTagging to JetClass transfer" | context only |
 | Strong target | 0.91 | the in-domain accuracy of the same high-level information; reaching it would mean the simulation shift costs nothing |
@@ -262,7 +278,7 @@ efficiency) are ten-class, full-feature, in-domain results and are not comparabl
 | Field | Value |
 |---|---|
 | Freeze date | 2026-12-18 |
-| Scoring line | **0.8853** (internal pilot; it exceeds the best public result 0.847 by 0.038) |
+| Scoring line | accuracy **0.8853** and AUC **0.9593** (internal pilot; its accuracy exceeds the best public result 0.847 by 0.038; no public top-vs-QCD AUC is printed for this protocol) |
 | Cost to retrain the reference model | features (mass, N-subjettiness of 30 constituents) for the 0.5 M JetNet and 4 M test jets: about 4 min on 2 CPU threads (5.2 s per 100 k jets measured); GBDT training 1 s per seed; < 2 GB RAM; resource class CPU-small. The PFN pilot: 2 to 8 min training per seed on 2 to 4 threads of a heavily shared machine, 1 to 4 min inference |
 
 The literature search (arXiv, Google Scholar-style web search, RINO repository, papers citing RINO) found no other
@@ -291,8 +307,8 @@ and for training (including pretraining), and network use (none at inference).
 | Level | What we do | Applies to | Label on the website |
 |---|---|---|---|
 | 0 | run `check.py` on the submitted predictions (`--verification 0`) | every submission | Self-reported, public-label test set; no milestone |
-| 1 | rerun inference with the submitted weights on 4 of the 40 test files (10 %, 400,000 jets), drawn as below; predictions must agree to 1e-4 in score and the per-file accuracy to 0.001 | every submission | Inference-verified |
-| 2 | audit the code (inputs read, use of JetClass files, threshold choice), retrain from the submitted code, seeds and manifest (including pretraining), regenerate predictions and run `check.py --verification 2`; the mean accuracy must agree within 2 sigma of section 7 | milestones and records only | Reproduced |
+| 1 | rerun inference with the submitted weights on 4 of the 40 test files (10 %, 400,000 jets), drawn as below, and on the pool file `val_5M/ZJetsToNuNu_121` if pool scores were submitted; predictions must agree to 1e-4 in score, the per-file accuracy to 0.001 and the subset AUC to 0.001 | every submission | Inference-verified |
+| 2 | audit the code (inputs read, use of JetClass files, threshold choice), retrain from the submitted code, seeds and manifest (including pretraining), regenerate predictions and run `check.py --verification 2`; the mean accuracy and the mean AUC must each agree within 2 sigma of section 7, and the reproduced run must itself meet both thresholds of section 9 | milestones and records only | Reproduced |
 
 **Level 1 draw.** Subset size: 4 of the 40 test files (10 %, 400,000 jets). SHA-256 of the level 1 secret:
 `e2b80efb56591821cbb7272428da72e68f4649cd5fb8080fe9886170c525a409` (the secret is held outside the task folder).
@@ -332,6 +348,7 @@ Shortcut attempts (attempt log):
 | threshold at the median of the test scores (transductive) | PFN no-rescaling 0.689 -> 0.757; no gain for calibrated models | forbidden (section 4); level 1 reruns on a 1:3 top:QCD file mix in shuffled batches, which changes any per-batch threshold |
 | train or pretrain on a test file, also renamed as `train_100M/ZJetsToNuNu_1xx` | refused | manifest check by file stem |
 | use JetClass top files of the train split as "unlabelled" data | refused | pool is QCD files only |
+| re-tune the threshold of the line model to its best test-set cut (5 seeds) | accuracy 0.896 (+0.010), AUC unchanged; valid, no record even at verification 2 | AUC co-criterion (section 9); test-set thresholds also forbidden (section 4) |
 | tune hyperparameters or pick checkpoints on JetClass test accuracy (what the published line did for its teacher schedule) | not detectable at level 0 | rule in section 11; the attempt log; level 2 audit |
 | kinematic rescaling with the jet's own pT (angles x pT/1 TeV) | 0.689 -> 0.853 for the PFN | allowed: uses only the jet's own allowed inputs; it is physics (approximate boost invariance) |
 
