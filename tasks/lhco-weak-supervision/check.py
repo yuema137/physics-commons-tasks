@@ -27,8 +27,9 @@ import metric  # noqa: E402
 NSIG = 500
 DRAWS = [0, 1, 2, 3, 4]
 COLS = [f"score_d{k}" for k in DRAWS] + ["score_null"]
-SCORING_LINE = 15.0        # task.md section 10: at/above every published label-free value at N_sig = 500 (highest:
-                           # Hein et al. arXiv:2511.14832 Fig. 4, CATHODE-HGB, ~14.6 figure-read) and our references
+SCORING_LINE = 16.0        # task.md section 10 (v1.1): 0.7 above the upper edge of the published label-free band at
+                           # N_sig = 500 (Hein et al. arXiv:2511.14832 Fig. 4, CATHODE-HGB ARGOS 14.69, band to 15.29)
+PUBLISHED_EDGE = 15.29     # upper edge of that 16-84 % band (vector figure data, reference/figread/)
 IDEALIZED = 13.09          # internal idealized AD on this split, settings of arXiv:2309.13111
 BEST_INTERNAL = 7.03       # best internal label-free reference (CATHODE reimplementation); see task.md section 10
 SIMPLE_REF = 2.39          # CWoLa hunting reference on this split
@@ -177,6 +178,8 @@ def main():
     improves = mean - K_THRESHOLD * se > SCORING_LINE
     if improves:
         milestone = "record"
+    elif mean - K_THRESHOLD * se > PUBLISHED_EDGE:
+        milestone = "above-published-label-free"
     elif mean - K_THRESHOLD * se > IDEALIZED:
         milestone = "beyond-internal-idealized"
     elif mean - K_THRESHOLD * se > BEST_INTERNAL:

@@ -10,7 +10,7 @@
 | Kind | `classification` (weakly supervised / unsupervised; label-free training) |
 | Data origin | released simulation (LHC Olympics 2020 R&D dataset and the additional QCD sample, used as released; no new events are generated) |
 | Proposer(s) | Yue Ma &#124; Halıcıoğlu Data Science Institute, University of California San Diego &#124; &#124; yuema137 &#124; proposer |
-| Version | 1.0, 2026-12-18 (draft) |
+| Version | 1.1, 2026-12-20 (scoring line raised to 16.0; published values re-read from the vector figure data, #3306 review) |
 
 ## 2. Statement
 
@@ -39,9 +39,9 @@ idealized limit:
 - on this split, our CATHODE reimplementation reaches 14.38 against an idealized detector of 14.60.
 
 At 500 injected the published label-free results spread widely, from about 3 to about 15 (all read from figures),
-and our own label-free references reach only 2.4–7.0. The scoring line (section 10) is set at or above every
-published value, so a record means doing reliably what the best published runs reach only in their best
-configuration. The 1000-event point is kept as context.
+and our own label-free references reach only 2.4–7.0. The scoring line (section 10) is set at 16.0, clearly above
+the upper edge of every published label-free result at this injection (15.29, including the published 16–84 %
+band), so a record means doing reliably better than the best published runs. The 1000-event point is kept as context.
 
 ## 3. Data
 
@@ -200,7 +200,7 @@ follows the review of the sibling task #2820.
 
 | Field | Value |
 |---|---|
-| Points | not assigned in this draft. Milestones, awarded only at verification level 2: `above-simple-reference` (mean − 2 SE > 2.39), `above-internal-references` (mean − 2 SE > 7.03, the best internal label-free reference, section 10), `beyond-internal-idealized` (mean − 2 SE > 13.09), `record` (mean − 2 SE > 15.0, the scoring line) |
+| Points | not assigned in this draft. Milestones, awarded only at verification level 2: `above-simple-reference` (mean − 2 SE > 2.39), `above-internal-references` (mean − 2 SE > 7.03, the best internal label-free reference, section 10), `beyond-internal-idealized` (mean − 2 SE > 13.09), `above-published-label-free` (mean − 2 SE > 15.29, the upper edge of the published band), `record` (mean − 2 SE > 16.0, the scoring line) |
 | Improvement threshold | an improvement counts only if mean − 2 × SE > scoring line, with SE from section 7, and only at verification level 2 |
 | Ties | differences within the threshold are ties; the earlier submission is listed first |
 
@@ -214,22 +214,32 @@ Internal numbers:
 - are recomputed from the saved predictions by `reference/summarize.py` (output in
   `reference/results/summary.json`).
 
-### Published values at N_sig = 500 (all read by us from the figure images; none is printed as a number)
+### Published values at N_sig = 500 (none is printed as a number)
 
-Reading uncertainty is about ±0.4 unless stated. "Label-free" means no truth labels and no perfect background
-template.
+**How the values were read.** For the two papers that set the line, Hein et al. (arXiv:2511.14832) and R-ANODE
+(arXiv:2312.11629v1), we read the plotted data directly from the vector PDF figures in the arXiv source files, not
+from images: the y axis is calibrated by a linear fit to the tick-label positions (residual below 0.01 in SIC), each
+curve is read at the plotted point, and series are identified by the legend colours. The scripts are in
+`reference/figread/` (`read_series.py`, `legend.py`, `ranode.py`), and the readings are exact to about ±0.02, the
+width of a plotted line. The remaining values (Benne et al., CATHODE Fig. 7, Finke et al.) were read by eye from the
+figures, with an uncertainty of about ±0.4; none of them is near the line. "Label-free" means no truth labels and
+no perfect background template.
 
 | Paper, figure | Method (label-free unless noted) | Value at 500 | How read |
 |---|---|---|---|
-| Hein et al., arXiv:2511.14832, Fig. 4 (after hyperparameter optimization) | CATHODE with HGB classifier, ARGOS (data-driven) selection | **≈ 14.6** | figure; median of 10 runs on one fixed signal set; band ≈ 14–15 |
-| same | CATHODE-HGB, BCE (validation-loss) selection | ≈ 14.6 | figure |
-| same | CATHODE-NN ARGOS ≈ 8.8; CATHODE-AdaBoost ARGOS ≈ 8.2; CWoLa-HGB ARGOS ≈ 4.2, BCE ≈ 2.4 | | figure |
-| same | IAD-HGB (not label-free): ARGOS ≈ 15.2, BCE ≈ 13.9; selection by test max SIC (oracle) ≈ 15.8 | | figure |
-| Hein et al., Fig. 2 (default NN hyperparameters, epoch selection only) | CATHODE: ARGOS ≈ 11.5, BCE ≈ 8.6 (oracle ≈ 12.5); CWoLa: ARGOS ≈ 3.0, BCE ≈ 1.8 | | figure |
+| Hein et al., arXiv:2511.14832, Fig. 4 (after hyperparameter optimization), `plots/1D_cathode_optimized.pdf` | CATHODE with HGB classifier, ARGOS (data-driven) selection | **14.69** (16–84 % band 13.84–15.29) | vector data; median of 10 runs on one fixed signal set |
+| same | CATHODE-HGB, BCE (validation-loss) selection | 14.56 (band 14.22–15.00) | vector data |
+| same | CATHODE-HGB, selection by test max SIC (oracle, not label-free) | 14.71 (band 14.33–15.25) | vector data |
+| same | CATHODE-NN ARGOS 8.76; CATHODE-AdaBoost ARGOS 8.15; CWoLa-HGB ARGOS 4.24, BCE 2.38 | | vector data (`1D_cwola_optimized.pdf` for CWoLa) |
+| same, `1D_IAD_optimized.pdf` | IAD-HGB (not label-free): ARGOS 15.21, BCE 13.90; oracle 15.79 | | vector data |
+| Hein et al., Fig. 3 (architecture selection), `1D_selection_all.pdf` | CATHODE: ARGOS 14.41, BCE 14.41 (oracle 14.69); CWoLa: ARGOS 3.58, BCE 3.59 | | vector data |
+| Hein et al., Fig. 2 (default NN hyperparameters, epoch selection only), `1D_epoch_selection_all.pdf` | CATHODE: ARGOS 11.55, BCE 8.54 (oracle 12.50); CWoLa: ARGOS 3.03, BCE 1.74 | | vector data |
 | Benne et al., arXiv:2609.17659, Fig. 3, "Baseline" features | CATHODE ≈ 13.2; with classification domain adaptation ≈ 12.3; with regression domain adaptation ≈ 12.4; LaCATHODE ≈ 7.7 | | figure; median of 10 runs; 20 % εB cut-off stated in the text |
 | Benne et al., Fig. 2 | IAD (not label-free) ≈ 14.6 | | figure |
 | CATHODE, arXiv:2109.00546v3, Fig. 7 left, S/B = 0.30 % | CATHODE ≈ 5.5 (68 % band ≈ 2–12.5); CWoLa ≈ 2.6; ANODE ≈ 3.7; IAD ≈ 6.7; supervised ≈ 18.3 | | figure; median of 10 injections |
-| R-ANODE, arXiv:2312.11629v1, Fig. 2 left | R-ANODE (learned w): **SIC at FPR = 10⁻³ ≈ 11.1** (ideal-w ≈ 11.2); IAD ≈ 8.9; ANODE ≈ 3.4; supervised ≈ 11.9 | | figure. This is a fixed-working-point SIC, not max SIC. Max SIC is at least this value but is not shown at 500 (Fig. 1 shows only 300 and 1000) |
+| R-ANODE, arXiv:2312.11629v1, Fig. 2 left, `figures/SIC_at_fpr_0.001.pdf` | R-ANODE (learned w): **SIC at FPR = 10⁻³: 11.16–11.20** (ideal w 11.24–11.34); IAD-BDT 8.91–8.95; ANODE 3.38–3.43; supervised 11.89 | | vector data; each method is drawn as two curves in the PDF and both values are given. This is a fixed-working-point SIC, not max SIC |
+| R-ANODE, Fig. 1, `figures/SIC_curves_learned_300.pdf` and `_1000.pdf` | max SIC of R-ANODE (learned w): 9.63–11.07 at N_sig = 300; 14.87–15.55 at N_sig = 1000. IAD-BDT: 8.26–9.37 and 13.95–14.45. Supervised: 15.51–15.93 | | vector data; max of each drawn curve. Max SIC at 500 is not shown |
+| **R-ANODE, estimate at N_sig = 500** | max SIC **≈ 13.4–14.3** | | our interpolation: at FPR = 10⁻³ R-ANODE (learned) covers 71 % of its rise from 300 to 1000 by N_sig = 500 (9.05 → 11.20 → 12.08); the same fraction applied to the max-SIC range gives 9.63 + 0.71 × (14.87 − 9.63) = 13.4 to 11.07 + 0.71 × (15.55 − 11.07) = 14.3. An estimate, not a reading |
 | Finke et al., arXiv:2309.13111v1, Fig. 4 | IAD-BDT (not label-free) at ≈ 380 SR signal events | somewhere between 2.5 and 10, steep curve, not reliable | figure. Fig. 5 prints cell values, 10–12 near S/√B ≈ 1.1, but with a template of the same size as the data |
 
 Other papers on this dataset use different features (ΔR in CURTAINs and FETA), a different SR and simulation
@@ -279,9 +289,9 @@ spread is large (3.9–11.5), as in the CATHODE Fig. 7 band.
 | Field | Value |
 |---|---|
 | Freeze date | 2026-12-18 |
-| Scoring line | **15.0** |
-| Why 15.0 | The highest published label-free value at this injection is ≈ 14.6: CATHODE with an HGB classifier after label-free hyperparameter selection (Hein et al., Fig. 4). The line is that reading plus its reading uncertainty (0.4), rounded up, so it is not already met or plausibly met by any published method. It is far above our best internal label-free reference (7.03) and above our idealized detector on this split (13.09). The published IAD values at this point (≈ 14.6–15.8) show that 15 is reachable in principle. The internal supervised reference is 16.46 |
-| What a record means | a label-free method whose five-draw mean minus 2 SE exceeds 15.0, reproduced at verification level 2 |
+| Scoring line | **16.0** (v1.1; was 15.0) |
+| Why 16.0 | The highest published label-free value at this injection is CATHODE-HGB with label-free ARGOS selection, 14.69, with a 16–84 % band up to 15.29 (Hein et al., Fig. 4, vector data). Our estimate for R-ANODE at this injection is 13.4–14.3 (table above). The line is 0.7 above the upper edge of the published band (15.29) and 1.7 above the upper end of the R-ANODE estimate, so it is not met or plausibly met by any published label-free method. It is also above the published idealized detector with label-free selection (IAD-HGB ARGOS 15.21) and with oracle selection (15.79). It stays below our internal supervised reference (16.46), so it is reachable in principle. Caveat: the published values use their own test sets and SIC conventions; our test set and the 25-event cut are those of section 7 |
+| What a record means | a label-free method whose five-draw mean minus 2 SE exceeds 16.0, reproduced at verification level 2 |
 | Cost to retrain the references | CWoLa: about 2 min for 5 draws (4 threads). CATHODE reimplementation: 7–15 min per draw (2 threads, shared machine), 0.6 GB. Idealized detector (Finke settings): about 0.5–4 min per draw. Class CPU-small |
 
 ## 11. Submission
@@ -366,10 +376,10 @@ trainings.
 
 - [x] Data downloaded from the public entry; MD5 matches Zenodo; SHA-256 in `data_manifest.json`.
 - [x] `split_check.py` passes, and fails on the planted leak.
-- [x] Every published value at N_sig = 500 collected. All are figure readings, made by us from the figure images,
-  with a reading uncertainty. No public predictions exist on this split, so none was rerun through `check.py`.
+- [x] Every published value at N_sig = 500 collected. All are figure readings: those that set the line are read from
+  the vector figure data (`reference/figread/`), the others by eye with a reading uncertainty. No public predictions exist on this split, so none was rerun through `check.py`.
   CATHODE was reimplemented (7.03 ± 1.61). An R-ANODE reimplementation was attempted and failed (section 10).
-- [x] Scoring line set at or above every published and internal value (15.0), with the reasoning in section 10.
+- [x] Scoring line set clearly above every published label-free value and band (16.0), with the reasoning in section 10.
 - [x] Cost to retrain the references measured; CPU-small.
 - [x] SHA-256 of the level 1 secret published (section 12). The secret is held outside the task folder.
 - [x] `tests/` cases handled by `check.py` (`python -I tests/run_tests.py`, 22 cases):
