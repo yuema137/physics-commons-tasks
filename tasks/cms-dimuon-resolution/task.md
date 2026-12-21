@@ -177,7 +177,7 @@ skim produced by `skim.py` from the 9 pinned files; runs are only partly contain
     over all muons, and within ±0.0015 in each of five bins of reconstructed pt (below 35, 35-42, 42-50, 50-65,
     above 65 GeV). A correction that uses only other measurements (a scale factor, a term in `dxybs`) changes r
     for single muons, but the changes average out: the references give at most 1.2e-4 over all muons and 3.6e-4
-    in a bin. The spectrum prior of solution #3801 gives -0.010 over all muons and -0.044 for 42-50 GeV. A prior
+    in a bin. The spectrum prior of solution #3801 gives -0.010 over all muons and -0.042 for 42-50 GeV. A prior
     at the limit of the guard can lower S by about 0.05 %, a tenth of the improvement threshold.
   - **How the tolerances were set (train and validation runs only; v1.1 frozen 2026-12-19, v1.2 re-derived
     2026-12-21 with the fixed-tail fit, both before the test rerun).** `reference/derive_tolerances.py` evaluates the reference corrections where they are out of sample
@@ -464,8 +464,8 @@ CPU checking).
     `accept_binning_on_dxyErr_dzErr`).
   - The tables of solution #3801, evaluated by us with the v1.2 fit and without the new refusals: main table
     1.1794 GeV (v1.1: 1.1817), tracking-only control 1.1980 GeV (v1.1: 1.2037; 0.56 % below the line). Under v1.2
-    both are refused because they use `dxy`; the main table also fails the response guard (-0.010; -0.044 for
-    42-50 GeV), the control passes it (+2e-5; largest bin 5.4e-4).
+    both are refused because they use `dxy`; the main table also fails the response guard (-0.010; -0.042 for
+    42-50 GeV), the control passes it (+2e-5; largest bin 5.1e-4).
 - [x] Shortcut review: see REPORT.md. **Not blocked at level 0:** fitting the table on the public test runs and
   declaring only train runs. For the pilot's model class this gains only 0.0005 ± 0.0010 GeV (S = 1.2042, v1.2), but a higher-capacity table could gain more. Only level 2 reproduction catches it.
 - [x] Required citation and wording follow the release's terms (section 3).
