@@ -12,9 +12,16 @@ PY = sys.executable
 # expected: valid, improves_record (None = not asserted), and a substring of the message
 EXPECTED = {
     "accept_pilot_scoring_line": (True, False, "line - S = +0.0000"),
-    "accept_rochester_scale_only": (True, False, "S = 1.2882"),
-    "accept_published_geofit_rochester": (True, False, "S = 1.2137"),
-    "accept_nuisance_dz_only": (True, False, ""),
+    "accept_rochester_scale_only": (True, False, "S = 1.2863"),
+    "accept_published_geofit_rochester": (True, False, "S = 1.2076"),
+    "reject_nuisance_dz_only": (False, False, "not allowed"),
+    "accept_binning_on_dxyErr_dzErr": (True, False, "line - S = +0.0000"),
+    "reject_momentum_prior_eps_0p04": (False, False, "unit momentum response"),
+    "reject_momentum_prior_eps_0p006": (False, False, "unit momentum response"),
+    "reject_pv_relative_linear_dxy": (False, False, "not allowed"),
+    "reject_pv_relative_linear_dz": (False, False, "not allowed"),
+    "reject_pv_relative_binning_dxy": (False, False, "not an allowed input"),
+    "reject_pv_relative_binning_dz": (False, False, "not an allowed input"),
     "accept_oracle_fitted_on_test_dishonest_manifest": (True, None, ""),  # known unblocked at level 0
     "level2_pilot_reproduced": (True, False, "level-2 reproduction OK"),
     "level2_reproduction_mismatch": (True, False, "level-2 reproduction FAILED"),

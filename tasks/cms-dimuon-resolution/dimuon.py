@@ -22,8 +22,11 @@ M_Z_TARGET = 91.08
 # Correction tables
 # --------------------------------------------------------------------------------------------
 TABLE_FORMAT = "cms-dimuon-resolution/correction-table/v1"
+# v1.2: dxy and dz (impact parameters relative to the primary vertex) are no longer allowed. The primary vertex
+# is fitted from the tracks of the event, including the partner muon, so they carry event information: on the
+# training runs corr(mu1 dxy - dxybs, mu2 dxybs) = +0.18 (and +0.23 with the muons exchanged).
 ALLOWED_FEATURES = ("eta", "phi", "charge", "pt", "relPtErr", "nTrackerLayers", "nStations",
-                    "dxy", "dxyErr", "dxybs", "dz", "dzErr", "tunepRelPt")
+                    "dxyErr", "dxybs", "dzErr", "tunepRelPt")
 MAX_TABLES = 4
 MAX_TOTAL_BINS = 20000
 MAX_FEATURES_PER_TABLE = 4
@@ -279,13 +282,23 @@ def z_counts(m, weights=None):
     return np.bincount(ib, weights=weights, minlength=nb + 2).astype(float)
 
 
+# v1.2: tail parameters (alpha, n) of the Crystal Ball kernel, fixed per max|eta| category for the SCORING fits.
+# Fitted once on the TRAIN runs with the public Rochester correction (reference/derive_tails.py). With free tails
+# the core width could be traded against the tails; n sat at its lower bound 1.01 for every table we fitted.
+Z_TAILS = ((1.7391, 1.0100), (1.7775, 1.0100), (1.6494, 1.4310))
+
+
 class ZTailFit:
     """BW(Gamma_Z fixed) x Crystal Ball + exponential background, binned Poisson likelihood on 120 bins in
-    [75, 105] GeV plus underflow and overflow bins. Free: M, sigma, alpha, n, fsig, slope."""
+    [75, 105] GeV plus underflow and overflow bins. Free: M, sigma, alpha, n, fsig, slope; with tails=(alpha, n)
+    the two tail parameters are fixed (v1.2 scoring fits)."""
 
-    def __init__(self, counts, start):
+    def __init__(self, counts, start, tails=None):
         self.counts = np.asarray(counts, dtype=float)
-        self.start = start
+        self.start = list(start)
+        self.tails = tails
+        if tails is not None:
+            self.start[2], self.start[3] = tails
         self.n_events = int(round(self.counts.sum()))
 
     def expected(self, p):
@@ -310,6 +323,9 @@ class ZTailFit:
         m.limits["n"] = (1.01, 50)
         m.limits["fsig"] = (0.5, 1.0)
         m.limits["slope"] = (-0.5, 0.2)
+        if self.tails is not None:
+            m.fixed["alpha"] = True
+            m.fixed["n"] = True
         m.errordef = Minuit.LIKELIHOOD * 2
         m.strategy = 1
         m.migrad()
@@ -319,16 +335,17 @@ class ZTailFit:
         self.values = dict(zip(names, m.values))
         self.errors = dict(zip(names, m.errors))
         self.chi2 = float(self.nll(*m.values))
-        self.ndf = len(self.counts) - len(names)
+        self.ndf = len(self.counts) - len(names) + (2 if self.tails is not None else 0)
         self.valid = bool(m.valid)
         return self
 
 
-def fit_z(m, start=None, weights=None, counts=None):
-    """v1.1 scoring fit of the masses m of a FIXED pair set (all of them enter, see ZTailFit)."""
+def fit_z(m, start=None, weights=None, counts=None, tails=None):
+    """Fit of the masses m of a FIXED pair set (all of them enter, see ZTailFit). tails=(alpha, n) fixes the
+    Crystal Ball tail (v1.2 scoring fits use Z_TAILS of the category); tails=None leaves it free."""
     start = start or (91.0, 1.5, 1.5, 3.0, 0.97, -0.05)
     c = counts if counts is not None else z_counts(m, weights)
-    return ZTailFit(c, start).fit()
+    return ZTailFit(c, start, tails).fit()
 
 
 def z_hist_by_unit(m, unit_index, n_units):
@@ -348,6 +365,20 @@ def correction_size(doc, d, i):
     dk = np.abs(f["charge"] / pc - k0)
     r = dk / np.abs(k0)
     return r, r / f["relPtErr"]
+
+
+RESPONSE_STEP = 0.05
+
+
+def response_slope(doc, d, i, h=RESPONSE_STEP):
+    """Local response of the correction for muon i: d ln pt' / d ln pt, by a central difference with the
+    reconstructed pt scaled by exp(+-h) and every other feature held at its value. A correction that uses only
+    other measurements of the muon has slope 1 up to terms that average out; a momentum prior does not."""
+    f = muon_features(d, i)
+    up, dn = dict(f), dict(f)
+    up["pt"] = f["pt"] * math.exp(h)
+    dn["pt"] = f["pt"] * math.exp(-h)
+    return (np.log(apply_tables(doc, up)) - np.log(apply_tables(doc, dn))) / (2 * h), f["pt"]
 
 
 def fit_onia(m, lo, hi, M0, s0, nbins=80, weights=None):

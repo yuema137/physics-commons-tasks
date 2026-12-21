@@ -32,24 +32,31 @@ CATEGORIES = [(0.0, 0.9), (0.9, 1.6), (1.6, 2.4)]          # max |eta| of the tw
 CAT_WEIGHTS = None                                           # fixed below from the test set
 ETA_DIFF_EDGES = [-2.4, -1.6, -0.8, 0.0, 0.8, 1.6, 2.4]
 # scale guards (task.md section 6)
-# v1.1 tolerances, frozen 2026-12-19 from TRAIN and VALIDATION runs only (reference/derive_tolerances.py,
+# Tolerances frozen from TRAIN and VALIDATION runs only (v1.1 of 2026-12-19; re-derived for v1.2 on 2026-12-21
+# with the fixed-tail scoring fit: TOL_ZCAT 0.08 -> 0.07, MAX_CHI2_PER_NDF 3.0 -> 2.9) (reference/derive_tolerances.py,
 # output in reference/derive_tolerances_output.txt and reference/tolerances.json). References: Rochester on
 # train and validation, the published beam-spot correction on train and validation, the pilot on validation.
 # Scale guards: max |shift| + 3 x the statistical error expected at the test size, rounded up.
 TOL_JPSI = 8e-4          # relative, J/psi vs PDG (prompt-enriched fixed set)
 TOL_UPS = 11e-4          # relative, Upsilon(1S) vs PDG (prompt-enriched fixed set)
-TOL_ZCAT = 0.08          # GeV, Z category peak vs M_Z_TARGET
+TOL_ZCAT = 0.07          # GeV, Z category peak vs M_Z_TARGET
 TOL_ZDIFF = 0.17         # GeV, Z peak in bins of mu+ eta and mu- eta vs M_Z_TARGET
 # Retention (one-sided): pairs of the fixed Z set with corrected mass in [75, 105] GeV may not fall below the
 # Rochester count by more than this fraction (2 x max reference change + 3 sigma).
 TOL_RETENTION = 6e-4
 # Fit quality: chi2/ndf of each category fit (ndf + 2 x largest reference excess scaled to test size + 3 sqrt(2 ndf)).
-MAX_CHI2_PER_NDF = 3.0
+MAX_CHI2_PER_NDF = 2.9
 # Correction size over all test muons (2 x the largest reference value): quantiles of |delta(q/pt)| / |q/pt|
 # and of |delta(q/pt)| / (relPtErr |q/pt|).
 MAX_R_Q99 = 0.124
 MAX_Z_Q90 = 1.4
 MAX_Z_Q99 = 8.4
+# Unit response (v1.2): mean over the muons of the fixed Z set of the local slope d ln pt'/d ln pt (dimuon.
+# response_slope), minus 1; over all muons and in bins of the reconstructed pt. Limits: 2 x the largest reference
+# value + 3 sigma at test size (reference/derive_tolerances.py), from train and validation runs only.
+RESPONSE_PT_EDGES = [0.0, 35.0, 42.0, 50.0, 65.0, 1e9]
+MAX_RESPONSE_DEV = 0.0005
+MAX_RESPONSE_DEV_BIN = 0.0015
 # Fixed pair sets (v1.1): selected on the Rochester-corrected mass, independent of the submission.
 SET_DOC = os.path.join(HERE, "reference", "rochester_2016bUL.json")
 JPSI_SET = (2.8, 3.4)
@@ -84,8 +91,8 @@ def categories(d):
 
 def score_of(m, cats, weights, w=None):
     sig, fits = [], []
-    for c in cats:
-        f = D.fit_z(m[c], weights=None if w is None else w[c])
+    for c, tails in zip(cats, D.Z_TAILS):
+        f = D.fit_z(m[c], weights=None if w is None else w[c], tails=tails)
         sig.append(f.values["sigma"])
         fits.append(f)
     return float(np.dot(weights, sig)), sig, fits
@@ -183,6 +190,21 @@ def main():
     if rq99 > MAX_R_Q99 or zq90 > MAX_Z_Q90 or zq99 > MAX_Z_Q99:
         problems.append(f"per-muon corrections too large: q99 |dk|/|k| = {rq99:.4f} (max {MAX_R_Q99}), "
                         f"q90/q99 in relPtErr units = {zq90:.2f}/{zq99:.2f} (max {MAX_Z_Q90}/{MAX_Z_Q99})")
+    # ---- unit-response guard (v1.2): mean local slope d ln pt'/d ln pt over the muons of the fixed Z set
+    sl, pts = zip(*(D.response_slope(doc, dt, i) for i in (1, 2)))
+    sl, pts = np.concatenate([x[zset] for x in sl]), np.concatenate([x[zset] for x in pts])
+    dev_all = float(np.mean(sl) - 1)
+    dev_bins = []
+    for lo, hi in zip(RESPONSE_PT_EDGES[:-1], RESPONSE_PT_EDGES[1:]):
+        sel = (pts >= lo) & (pts < hi)
+        dev_bins.append(float(np.mean(sl[sel]) - 1) if sel.any() else 0.0)
+    print(f"response: mean d ln pt'/d ln pt - 1 = {dev_all:+.5f} (max {MAX_RESPONSE_DEV}); in pt bins "
+          f"{RESPONSE_PT_EDGES[:-1]} GeV: " + " ".join(f"{x:+.5f}" for x in dev_bins) + f" (max {MAX_RESPONSE_DEV_BIN})")
+    if abs(dev_all) > MAX_RESPONSE_DEV or max(abs(x) for x in dev_bins) > MAX_RESPONSE_DEV_BIN:
+        worst = int(np.argmax(np.abs(dev_bins)))
+        problems.append(f"correction does not keep unit momentum response: mean d ln pt'/d ln pt - 1 = {dev_all:+.4f} "
+                        f"(max {MAX_RESPONSE_DEV}), and {dev_bins[worst]:+.4f} for pt in "
+                        f"[{RESPONSE_PT_EDGES[worst]:g}, {RESPONSE_PT_EDGES[worst + 1]:g}) GeV (max {MAX_RESPONSE_DEV_BIN})")
     rj = fj.values["M"] / D.M_JPSI_PDG - 1
     ru = fu.values["M"] / D.M_UPS1_PDG - 1
     print(f"prompt-enriched fixed sets (|dxybs| < {PROMPT_DXYBS} cm) J/psi peak {fj.values['M']:.5f} GeV ({rj * 1e4:+.1f}e-4 vs PDG), Upsilon(1S) {fu.values['M']:.4f} GeV ({ru * 1e4:+.1f}e-4)")
@@ -231,7 +253,8 @@ def main():
     bs, bd = [], []
 
     def boot_score(H, w):
-        return float(np.dot(weights, [D.fit_z(None, counts=w @ h).values["sigma"] for h in H]))
+        return float(np.dot(weights, [D.fit_z(None, counts=w @ h, tails=t).values["sigma"]
+                                      for h, t in zip(H, D.Z_TAILS)]))
     for _ in range(args.n_boot):
         w = rng.poisson(1.0, len(uniq)).astype(float)
         s_sub = boot_score(H_sub, w)

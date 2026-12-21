@@ -1,0 +1,5 @@
+max|eta| [0.0, 0.9): 148088 pairs; free fit alpha = 1.7391, n = 1.0100 (lower bound 1.01), sigma = 0.7989, chi2/ndf = 124/116; with the rounded tails fixed: sigma = 0.7989, chi2/ndf = 124/118
+max|eta| [0.9, 1.6): 279596 pairs; free fit alpha = 1.7775, n = 1.0100 (lower bound 1.01), sigma = 1.1782, chi2/ndf = 144/116; with the rounded tails fixed: sigma = 1.1781, chi2/ndf = 144/118
+max|eta| [1.6, 2.4): 323523 pairs; free fit alpha = 1.6494, n = 1.4310 (lower bound 1.01), sigma = 1.6127, chi2/ndf = 343/116; with the rounded tails fixed: sigma = 1.6128, chi2/ndf = 343/118
+Z_TAILS = ((1.7391, 1.01), (1.7775, 1.01), (1.6494, 1.431))
+frozen in dimuon.py: ((1.7391, 1.01), (1.7775, 1.01), (1.6494, 1.431)) match

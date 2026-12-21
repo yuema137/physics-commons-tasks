@@ -16,7 +16,7 @@ zset = (m_set > D.Z_SET_WINDOW[0]) & (m_set < D.Z_SET_WINDOW[1])     # fixed set
 cats = [zset & (emax >= lo) & (emax < hi) for lo, hi in [(0, .9), (.9, 1.6), (1.6, 2.4)]]
 W = np.array([c.sum() for c in cats], float); W /= W.sum()
 def S(m):
-    return float(W @ [D.fit_z(m[c]).values["sigma"] for c in cats])
+    return float(W @ [D.fit_z(m[c], tails=t).values["sigma"] for c, t in zip(cats, D.Z_TAILS)])
 pts = []
 for i in (1, 2):
     f = D.muon_features(t, i)

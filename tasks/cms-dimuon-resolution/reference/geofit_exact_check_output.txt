@@ -1,1 +1,1 @@
-S exact GeoFit form = 1.2130 GeV; S first-order table = 1.2137 GeV
+S exact GeoFit form = 1.2074 GeV; S first-order table = 1.2076 GeV

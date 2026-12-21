@@ -1,0 +1,1 @@
+{"format": "cms-dimuon-resolution/correction-table/v1", "tables": [{"features": [{"name": "dxy", "edges": [-1.0, 0.0, 1.0]}], "a": [1.0, 1.0], "b": [0.0, 0.0]}]}

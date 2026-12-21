@@ -10,7 +10,7 @@
 | Kind | `reconstruction` (calibration) |
 | Data origin | `experimental` (real CMS detector data; no simulation is used) |
 | Proposer(s) | Yue Ma &#124; Halıcıoğlu Data Science Institute, University of California San Diego &#124; &#124; yuema137 &#124; proposer |
-| Version | 1.1, 2026-12-19 (fixed scored pair set, tail-aware fit, retention/fit-quality/correction-size guards after review of physics-commons#3276); 1.0, 2026-12-18 |
+| Version | 1.2, 2026-12-21 (unit-response guard, fixed-tail scoring fit, impact parameters relative to the primary vertex removed; after the first solution, physics-commons#3801, and the notes on it in #3276); 1.1, 2026-12-19 (fixed scored pair set, tail-aware fit, retention/fit-quality/correction-size guards after review of physics-commons#3276); 1.0, 2026-12-18 |
 
 ## 2. Statement
 
@@ -69,8 +69,14 @@ Per muon, from the NanoAOD `Muon_*` branches of the selected muon itself:
 | `pt`, `eta`, `phi`, `charge` | GeV, -, rad, +-1 | `pt` is the quantity being corrected |
 | `relPtErr` = `ptErr / pt` | - | |
 | `nTrackerLayers`, `nStations` | - | track and muon-station counts |
-| `dxy`, `dxyErr`, `dxybs`, `dz`, `dzErr` | cm | impact parameters w.r.t. the primary vertex (`dxy`, `dz`) and the beam spot (`dxybs`) |
+| `dxybs`, `dxyErr`, `dzErr` | cm | transverse impact parameter w.r.t. the beam spot, and the uncertainties of the track's impact parameters |
 | `tunepRelPt` | - | TuneP / tracker pt ratio |
+
+**Unit response (v1.2).** A correction must be a better measurement of the muon's momentum from its other
+measured quantities. It may not pull the momentum toward where muons of the sample usually are (a momentum-spectrum
+prior, or any other sample-dependent shrinkage). Such a prior compresses the response: with Gamma_Z fixed in the
+fit, the narrower Breit-Wigner part is booked as resolution. `check.py` tests this (section 6), and the level 2
+audit applies the rule to the code whatever form the prior takes.
 
 Participants may use anything they like to *derive* the table (training-run data, the validation runs, public
 CMS simulation, published corrections), as long as the training manifest lists every run used.
@@ -79,6 +85,7 @@ CMS simulation, published corrections), as long as the training manifest lists e
 
 | Field | Why forbidden |
 |---|---|
+| `dxy`, `dz` (impact parameters w.r.t. the primary vertex; allowed in v1.0 and v1.1, removed in v1.2) | the primary vertex is fitted from the tracks of the event, including the partner muon, so these are event information. On the training runs, one muon's `dxy - dxybs` has a correlation of +0.18 with the other muon's `dxybs` (+0.23 with the muons exchanged). The published CMS correction uses the beam spot only |
 | any property of the other muon, the pair, or the event (pair mass, partner pt, `PV_*`, number of vertices, trigger bits) | per-event information can pull each pair to the Z mass and shrink the peak without improving any muon measurement |
 | `run`, `luminosityBlock`, `event` | the split is by run; a table indexed by test runs could only have been fitted on test data |
 | isolation (`pfRelIso*`, `tkRelIso`, `miniPFRelIso*`), `FsrPhoton_*`, `Muon_fsrPhotonIdx`, jets, any non-muon collection | photon and hadronic activity can recover final-state radiation, which changes the line shape rather than the momentum measurement; kept out so the task stays a tracking calibration |
@@ -136,8 +143,14 @@ skim produced by `skim.py` from the 9 pinned files; runs are only partly contain
 - **Resolution truth:** the corrected masses of **all** pairs of the fixed Z set, in three categories of the larger
   |eta| of the two muons ([0, 0.9), [0.9, 1.6), [1.6, 2.4]). Each category is fitted with a non-relativistic
   Breit-Wigner of fixed width Gamma_Z convolved with a Crystal Ball resolution function (Gaussian core sigma,
-  low-side power-law tail for final state radiation, alpha and n free), plus an exponential background, by a binned
-  Poisson likelihood. There are 120 bins in [75, 105] GeV plus **one underflow and one overflow bin** that hold every
+  low-side power-law tail for final state radiation), plus an exponential background, by a binned Poisson
+  likelihood. **Since v1.2 the tail parameters are fixed** per category to the values fitted on the training runs
+  with the Rochester correction: (alpha, n) = (1.7391, 1.01), (1.7775, 1.01), (1.6494, 1.431)
+  (`reference/derive_tails.py`, `dimuon.Z_TAILS`). With free tails the core width could be traded against the
+  tails, and n sat at its lower bound 1.01 in two categories for every table we fitted, so the score depended on
+  that bound. The power-law tail describes radiation, which a momentum correction does not change. Fixing it costs
+  at most 10 units of chi2 per category for the references and the first solution, and lowers the statistical
+  uncertainty of S from 0.010 to 0.008 GeV. Free parameters: M, sigma, signal fraction, background slope. There are 120 bins in [75, 105] GeV plus **one underflow and one overflow bin** that hold every
   set pair whose corrected mass is below 75 or above 105 GeV. Their expected counts are the model integrals over
   [70, 75] and [105, 110] GeV, with the model normalised on [70, 110] GeV (`dimuon.fit_z`, `ZTailFit`). A pair pushed
   out of the window therefore stays in the likelihood and must be explained by the line shape. In v1.0 only pairs
@@ -147,18 +160,27 @@ skim produced by `skim.py` from the 9 pinned files; runs are only partly contain
   - J/psi and Upsilon(1S) peak positions (Gaussian plus linear background in [2.9, 3.3] and [9.0, 9.9] GeV) on
     prompt-enriched pairs (both muons |dxybs| < 0.01 cm) within 8e-4 and 1.1e-3 of the PDG masses. Non-prompt J/psi from
     b-hadron decays are excluded because any beam-spot-type correction (section 10) legitimately mis-measures them.
-  - Z fitted mass parameter in each eta category within ±0.08 GeV of M_Z_TARGET = 91.08 GeV, and in 12 bins
-    (mu+ eta and mu- eta, 6 bins each) within ±0.17 GeV. All Z guard fits use the fixed set and the tail-aware fit.
+  - Z fitted mass parameter in each eta category within ±0.07 GeV of M_Z_TARGET = 91.08 GeV, and in 12 bins
+    (mu+ eta and mu- eta, 6 bins each) within ±0.17 GeV. All Z guard fits use the fixed set and the tail-aware fit
+    (fixed tails for the category fits, free tails for the 12 bins).
   - **Retention (v1.1, one-sided):** the number of fixed-set pairs with corrected mass in [75, 105] GeV may not fall
     more than 6e-4 (relative) below the count with Rochester. Increases are allowed, since a genuinely better
     resolution pulls pairs in.
-  - **Fit quality (v1.1):** chi2/ndf <= 3.0 for each category fit (ndf = 116).
+  - **Fit quality (v1.1):** chi2/ndf <= 2.9 for each category fit (ndf = 118 with the fixed tails).
   - **Correction size (v1.1):** over all muons of the test pairs, the 99th percentile of |delta(q/pt)| / |q/pt| must
     be <= 0.124, and the 90th and 99th percentiles of |delta(q/pt)| / (relPtErr |q/pt|), i.e. the shift in units of
     the muon's own error, must be <= 1.4 and <= 8.4. Quantiles rather than maxima are used because the legitimate
     beam-spot correction is large for the few strongly displaced muons.
-  - **How the tolerances were set (train and validation runs only; v1.1 frozen 2026-12-19, before the test
-    rerun).** `reference/derive_tolerances.py` evaluates the reference corrections where they are out of sample
+  - **Unit response (v1.2):** for every muon of the fixed Z set, the local response of the submitted table is
+    r = d ln pt' / d ln pt, computed by a central difference with the reconstructed pt scaled by exp(±0.05) and
+    every other feature held at its value (`dimuon.response_slope`). The mean of r - 1 must be within ±0.0005
+    over all muons, and within ±0.0015 in each of five bins of reconstructed pt (below 35, 35-42, 42-50, 50-65,
+    above 65 GeV). A correction that uses only other measurements (a scale factor, a term in `dxybs`) changes r
+    for single muons, but the changes average out: the references give at most 1.2e-4 over all muons and 3.6e-4
+    in a bin. The spectrum prior of solution #3801 gives -0.010 over all muons and -0.044 for 42-50 GeV. A prior
+    at the limit of the guard can lower S by about 0.05 %, a tenth of the improvement threshold.
+  - **How the tolerances were set (train and validation runs only; v1.1 frozen 2026-12-19, v1.2 re-derived
+    2026-12-21 with the fixed-tail fit, both before the test rerun).** `reference/derive_tolerances.py` evaluates the reference corrections where they are out of sample
     or public: Rochester on train and on validation, the published beam-spot correction (section 10) on train and
     on validation, and the pilot on validation (it was fitted on train). All of them use the fixed sets and the
     tail-aware fit. The rules:
@@ -167,7 +189,8 @@ skim produced by `skim.py` from the 9 pinned files; runs are only partly contain
     - retention: 2 x (largest relative change) + 3 x (its binomial error at test size);
     - fit quality: ndf + 2 x (largest chi2 - ndf, scaled to the test size by n_test / n_part) + 3 sqrt(2 ndf),
       expressed per ndf;
-    - correction size: 2 x the largest reference quantile.
+    - correction size: 2 x the largest reference quantile;
+    - response: 2 x (largest |mean r - 1|) + 3 x (its statistical error at test size), rounded up to 5e-4.
 
     Inputs, from `reference/derive_tolerances_output.txt` (frozen values also in `reference/tolerances.json`):
 
@@ -175,12 +198,14 @@ skim produced by `skim.py` from the 9 pinned files; runs are only partly contain
     |---|---|---|
     | J/psi (relative) | max \|shift\| 4.1e-4, 3 sigma 3.8e-4 | 8e-4 |
     | Upsilon(1S) (relative) | 2.5e-4, 8.1e-4 | 1.1e-3 |
-    | Z per category | 0.033 GeV, 0.041 GeV | 0.08 GeV |
+    | Z per category | 0.038 GeV, 0.032 GeV | 0.07 GeV |
     | Z per eta x charge bin | 0.085 GeV, 0.081 GeV | 0.17 GeV |
     | retention (one-sided) | max change 2.1e-4, 3 sigma 1.3e-4 | 6e-4 |
-    | chi2/ndf per category | largest excess scaled to test 89 | 3.0 |
+    | chi2/ndf per category | largest excess scaled to test 89 | 2.9 |
     | q99 \|dk\|/\|k\| | 0.062 | 0.124 |
     | q90 / q99 \|dk\|/(relPtErr \|k\|) | 0.65 / 4.19 | 1.4 / 8.4 |
+    | response, all muons | max 1.2e-4, sigma 2e-5 | 5e-4 |
+    | response, pt bins | max 3.6e-4, sigma 1.6e-4 | 1.5e-3 |
 
     Earlier versions: tolerances chosen after looking at test values (draft: 7e-4, 1e-3, 0.08, 0.15 GeV), then
     v1.0 values from train and validation with the window-only fit (8e-4, 1.1e-3, 0.08, 0.18 GeV). M_Z_TARGET is a
@@ -207,8 +232,11 @@ skim produced by `skim.py` from the 9 pinned files; runs are only partly contain
   relPtErr) so far that their pairs leave the Z window. In v1.0 this lowered the fitted width by about 12-20 %
   without improving any measurement. Since v1.1 the scored set is fixed, out-of-window pairs stay in the fit, and
   the retention, fit-quality and correction-size guards refuse it, even when only the 0.1 % worst-measured muons
-  are shifted (tests `reject_attack_*`). A correction built from a nuisance-like quantity (the longitudinal impact
-  parameter `dz` in place of `dxybs`) does not improve on the simple reference (section 13).
+  are shifted (tests `reject_attack_*`). A momentum prior that compresses the response around the Jacobian peak
+  and leaves the momentum unchanged elsewhere keeps every peak in place and passes all v1.1 guards; the first
+  solution (#3801) disclosed that its main table did this. Since v1.2 the unit-response guard refuses it (tests
+  `reject_momentum_prior_*`). A prior hidden in a feature correlated with pt is not excluded by the checker; the
+  rule in section 4 and the level 2 audit apply to it.
 
 ## 7. Metric
 
@@ -216,7 +244,7 @@ skim produced by `skim.py` from the 9 pinned files; runs are only partly contain
 |---|---|
 | Name | `S`, event-weighted Gaussian resolution of the Z peak |
 | Direction | lower is better |
-| Definition | S = sum_k w_k sigma_k over the three eta categories; sigma_k is the Crystal Ball core width of the fit in section 6 with Gamma_Z fixed; w_k = fraction of the fixed Z set in category k (0.1940, 0.3681, 0.4379) |
+| Definition | S = sum_k w_k sigma_k over the three eta categories; sigma_k is the Crystal Ball core width of the fit in section 6 with Gamma_Z and the tail parameters fixed; w_k = fraction of the fixed Z set in category k (0.1940, 0.3681, 0.4379) |
 | Computed on | the fixed Z set of the test runs (section 6: 296,534 pairs, selected by the Rochester-corrected mass in [70, 110] GeV); every pair enters the fit |
 | Statistical uncertainty | bootstrap with Poisson(1) weights per luminosity section (2,369 test lumisections), 100 resamples, seed 20261218; the improvement test uses the paired difference to the scoring line on the same resamples |
 | Reported precision | 4 decimals in GeV |
@@ -239,7 +267,9 @@ statistical uncertainty of S. A lumisection (23 s of data) keeps any short-time 
 - [x] the training manifest lists any test run;
 - [x] any scale guard of section 6 fails, or any peak fit fails to converge;
 - [x] (v1.1) the in-window count of the fixed Z set drops below the reference by more than 6e-4, a category fit has
-  chi2/ndf > 3.0, or the per-muon correction-size quantiles exceed their limits (section 6);
+  chi2/ndf > 2.9, or the per-muon correction-size quantiles exceed their limits (section 6);
+- [x] (v1.2) the mean local response of the table differs from 1 by more than 5e-4 over all muons of the fixed Z
+  set, or by more than 1.5e-3 in a pt bin (section 6);
 - [x] the skim does not match the pinned content digest.
 
 There is no per-event output, so "missing, duplicated or unknown event_id" and "constant scores" cannot occur. The
@@ -248,7 +278,7 @@ closest analogue of a constant output, the identity table (uncorrected momenta),
 ### Output of `check.py`
 
 ```json
-{"valid": true, "level": "B", "verification": 0, "milestone": null, "score": 1.2115, "improves_record": false, "message": "S = 1.2115 +- 0.0099 GeV ...; scoring line 1.2115; line - S = +0.0000 +- 0.0000 GeV (paired); ..."}
+{"valid": true, "level": "B", "verification": 0, "milestone": null, "score": 1.2048, "improves_record": false, "message": "S = 1.2048 +- 0.0078 GeV ...; scoring line 1.2048; line - S = +0.0000 +- 0.0000 GeV (paired); ..."}
 ```
 
 `level` is the evidence grade (B: experimental data with a physics-defined truth). `verification` is the
@@ -272,30 +302,31 @@ most about 0.08 % from a global factor) and above the difference between the two
 
 ## 10. Baselines
 
-All values on the test runs, computed by `check.py` (100 bootstrap resamples).
+All values on the test runs, computed by `check.py` v1.2 (fixed-tail fit, 100 bootstrap resamples). Values of v1.1
+(free tails) are given in brackets for comparison with earlier results.
 
 | Baseline | S (GeV) ± stat | Source |
 |---|---|---|
-| Simple reference: uncorrected NanoAOD pt | 1.2808 (refused by the scale guards: prompt J/psi -12.7e-4, Upsilon -16.7e-4, Z categories -0.084 to -0.25 GeV) | `tests/cases/reject_uncorrected_identity` |
-| Best public scale correction for this NanoAOD: Rochester UL2016 (RoccoR2016bUL.txt, data scale) | 1.2882 ± 0.0106 (sigma_k = 0.820, 1.177, 1.589) | public file (two byte-identical public copies, first committed 2021-12-07); converted by `reference/rochester_table.py`, rerun through `check.py` |
-| Best public result: Rochester UL2016 + the published CMS beam-spot pT correction (CMS, JHEP 01 (2021) 148, Section 5), 2016 coefficients from public analyst code | 1.2137 ± 0.0100 (sigma_k = 0.760, 1.108, 1.503), first-order table applied for \|dxybs\| < 0.1 cm; the exact published functional form (same restriction), evaluated outside `check.py`, gives 1.2130 | `reference/geofit_table.py` -> `reference/geofit_2016_rochester.json`, rerun through `check.py` (test `accept_published_geofit_rochester`); exact form: `reference/geofit_exact_check.py` |
-| Internal pilot (scoring line) | **1.2115 ± 0.0099** (sigma_k = 0.756, 1.108, 1.500); published technique - pilot = 0.0021 ± 0.0015 GeV (paired, not significant); Rochester - pilot = 0.0767 ± 0.0041 GeV (paired) | `reference/pilot.py`: a re-derivation of the published technique on the training runs. Rochester scale, then a beam-spot correction linear in `dxybs`, with coefficients per (eta, charge, pt) bin fitted on train runs, then a global scale |
+| Simple reference: uncorrected NanoAOD pt | refused by the scale guards (prompt J/psi -12.7e-4, Upsilon -16.7e-4, Z categories -0.087 GeV and below) [v1.1: 1.2808] | `tests/cases/reject_uncorrected_identity` |
+| Best public scale correction for this NanoAOD: Rochester UL2016 (RoccoR2016bUL.txt, data scale) | 1.2863 ± 0.0083 (sigma_k = 0.826, 1.182, 1.578) [v1.1: 1.2882 ± 0.0106] | public file (two byte-identical public copies, first committed 2021-12-07); converted by `reference/rochester_table.py`, rerun through `check.py` |
+| Best public result: Rochester UL2016 + the published CMS beam-spot pT correction (CMS, JHEP 01 (2021) 148, Section 5), 2016 coefficients from public analyst code | 1.2076 ± 0.0080 (sigma_k = 0.772, 1.112, 1.481) [v1.1: 1.2137 ± 0.0100], first-order table applied for \|dxybs\| < 0.1 cm; the exact published functional form (same restriction), evaluated outside `check.py`, gives 1.2074 | `reference/geofit_table.py` -> `reference/geofit_2016_rochester.json`, rerun through `check.py` (test `accept_published_geofit_rochester`); exact form: `reference/geofit_exact_check.py` |
+| Internal pilot (scoring line) | **1.2048 ± 0.0078** (sigma_k = 0.768, 1.111, 1.477) [v1.1: 1.2115 ± 0.0099]; published technique - pilot = 0.0029 ± 0.0011 GeV (paired; 0.24 %, below the 0.5 % threshold); Rochester - pilot = 0.0815 ± 0.0027 GeV (paired) | `reference/pilot.py`: a re-derivation of the published technique on the training runs. Rochester scale, then a beam-spot correction linear in `dxybs`, with coefficients per (eta, charge, pt) bin fitted on train runs, then a global scale |
 | Strong target | open-ended; 1.15 GeV (about 5 % below the line) is an illustrative milestone only | any further significant narrowing beyond the published beam-spot technique. That technique is reported to be already equivalent to a full beam-spot-constrained refit (section 10 below), so we do not claim a known physics route to a specific value |
 
 **Is the line easy to beat?** The pilot was built in about one hour. Two easy variants did not beat it: 6
 iterations instead of 3 gave -0.08 % (v1.0 fit, far below the 0.5 % threshold), and finer pt bins made the
-linearised fit diverge. Fitting the same model on the test runs gains 0.0014 ± 0.0015 GeV (v1.1). The strong target is
+linearised fit diverge. Fitting the same model on the test runs gains 0.0005 ± 0.0010 GeV (v1.2). The strong target is
 open-ended, and we say so plainly. The published analytical correction is reported to be equivalent to a full
 beam-spot-constrained refit, so we know of no physics route to a specific further gain. Ideas a participant might
 try include per-muon constraint weights from `dxyErr` and the beam-spot width, phi dependence, protection against
-non-prompt muons, and using the primary-vertex and beam-spot impact parameters together. 1.15 GeV is only an
+non-prompt muons. (The primary-vertex impact parameters, suggested here in v1.1, are no longer allowed: section 4.) 1.15 GeV is only an
 illustrative milestone. We have not shown that further gains are hard to get, only that the obvious tweaks give
 nothing.
 
 | Field | Value |
 |---|---|
 | Freeze date | 2026-12-18 |
-| Scoring line | the internal pilot (1.2115 in v1.1; 1.2107 in v1.0). It is statistically equivalent to the best public result (1.2137; difference 0.0021 ± 0.0015 GeV) and is the better of the two numerically |
+| Scoring line | the internal pilot (1.2048 in v1.2; 1.2115 in v1.1; 1.2107 in v1.0). It is close to the best public result (1.2076; difference 0.0029 ± 0.0011 GeV, 0.24 %) and is the better of the two numerically |
 | Cost to retrain the reference model | pilot fit: about 3 min on one CPU core (Apple M5), < 2 GB RAM; skim: 64 s wall on 6 processes, 0.9 GB peak RSS; checker: about 75 s CPU with 100 bootstrap resamples. Resource class CPU-small |
 
 **What is public, and why the scoring line is a re-derivation of a published technique.** The muon momentum scale corrections that CMS provides for
@@ -305,7 +336,7 @@ its date is unverified). The official repository (gitlab.cern.ch/akhukhun/roccor
 `RoccoR2016bUL.txt` (Run2016F-H, "postVFP") is publicly mirrored, byte-identical (SHA-256 53b6e1a2...), in
 `latinos/LatinoAnalysis` (first committed 2021-12-07) and `cms-btv-pog/BTVNanoCommissioning`. Its data correction
 is a scale correction: on the test runs it moves the Z, J/psi and Upsilon peaks to their targets but leaves S
-unchanged within statistics (1.2882 vs 1.2808 uncorrected). It remains the best public *scale* correction for
+unchanged within statistics (1.2882 vs 1.2808 uncorrected, v1.1 fit). It remains the best public *scale* correction for
 this NanoAOD.
 
 The resolution gain comes from a published CMS technique. Section 5 ("Event selection") of CMS Collaboration,
@@ -327,10 +358,10 @@ bafb7a8ef9, 2021-10-14). The form is pt' = pt - f(|eta|) (dxybs q) pt^2 / 10^4, 
 reconstruction. We still reran it as the best public result. To first order it is the table term
 c = f / 10^4 on `dxybs`. We apply it only for |dxybs| < 0.1 cm: for a few strongly displaced muons in the
 validation runs the first-order term would flip the curvature sign, and the beam-spot constraint does not apply
-to non-prompt muons anyway. Through `check.py` this gives S = 1.2137 ± 0.0100 GeV; the exact form gives 1.2130 GeV.
+to non-prompt muons anyway. Through `check.py` this gives S = 1.2076 ± 0.0080 GeV; the exact form gives 1.2074 GeV.
 Our pilot re-derives this published technique on the training runs (Rochester scale plus a beam-spot correction
 linear in `dxybs`). Its fitted coefficients have the same sign and size as the published ones (about 0.03-0.15
-1/(GeV cm), larger at high |eta|), and its S = 1.2115 is statistically equivalent. The beam-spot correction is not
+1/(GeV cm), larger at high |eta|), and its S = 1.2048 is 0.24 % lower, below the improvement threshold. The beam-spot correction is not
 our idea. The pilot is used as the scoring line only because it is numerically the better of the two.
 
 The CMS performance papers (JINST 13 (2018) P06015, 2015-2016
@@ -373,7 +404,7 @@ and is not comparable.
 The submission cannot hold per-event truth: it is a per-muon table of at most 20,000 bins, applied by the checker,
 and it never sees the partner muon or the pair mass. But the test runs are public, so the table can be *fitted on
 them*. That is the form in which this task's scored truth, the test Z line shape, can be stored in a submission,
-and nothing at level 0 or 1 can detect it. We measured the effect for the pilot's model class (0.0014 ± 0.0015 GeV in v1.1,
+and nothing at level 0 or 1 can detect it. We measured the effect for the pilot's model class (0.0005 ± 0.0010 GeV in v1.2,
 negligible), but a table with thousands of bins fitted on the 290k test Z candidates could absorb test-run
 fluctuations and run-specific conditions. Following the rule adopted after the review of the sibling task #2820,
 `check.py` therefore sets `improves_record = false` and `milestone = null` unless `--reproduced` is given and the
@@ -402,7 +433,7 @@ CPU checking).
   - [x] the analogue of constant scores: the identity table (refused by the scale guards);
   - [x] forbidden fields (`run`, `event`, `pfRelIso04_all`, a partner-muon field) (refused);
   - [x] a model trained on a test unit, honestly declared (refused by the manifest check).
-- [x] Nuisance-only test: the same fit with `dz` instead of `dxybs` gives S = 1.2843 ± 0.0106 GeV, no better than the simple reference (1.2808) and 0.0728 ± 0.0039 GeV worse than the pilot.
+- [x] Nuisance-only test (v1.1 values; `dz` is no longer an allowed input and the table is now refused, test `reject_nuisance_dz_only`): the same fit with `dz` instead of `dxybs` gave S = 1.2843 ± 0.0106 GeV, no better than the simple reference (1.2808) and 0.0728 ± 0.0039 GeV worse than the pilot.
 - [x] Fit closure (`reference/closure_toy.py`, v1.1 tail-aware fit on a toy set restricted to [70, 110] GeV): toy
   Breit-Wigner x Gaussian samples (400k events before the restriction) with sigma = 0.80 and 1.30 GeV are refitted
   with sigma = 0.8029 ± 0.0057 and 1.2971 ± 0.0054 GeV, M = 91.188 and 91.201 GeV (true 91.19). A pure-background sample drives the signal fraction to its lower limit.
@@ -422,8 +453,21 @@ CPU checking).
   - `reject_attack_curvature_shift_top1pct_relpterr`: S = 1.189; retention -1.2 %, q99 size.
   - `reject_attack_curvature_shift_top0p1pct_relpterr`: S = 1.206, a gain of 0.45 %, below the 0.5 % threshold
     even if it had passed; retention -0.14 %.
+- [x] v1.2 (first solution, physics-commons#3801, and the notes on it in #3276). Three changes, all derived on
+  train and validation runs, then all references and all 33 cases rerun (33/33 as expected):
+  - **Unit-response guard.** On test, mean r - 1 is 0, +1.1e-4 and +1.2e-4 for Rochester, the published
+    correction and the pilot (largest pt bin: 3.5e-4). Two synthetic momentum priors that pass every v1.1 guard are
+    refused: `reject_momentum_prior_eps_0p04` (response 0.96 at 45 GeV; it would give S = 1.1955, 0.77 % below the
+    line) and `reject_momentum_prior_eps_0p006` (S = 1.2029, 0.16 %).
+  - **Fixed tails.** Scores of the references change by -0.002 to -0.007 GeV and keep their order.
+  - **`dxy`, `dz` removed** (tests `reject_pv_relative_*`); `dxyErr` and `dzErr` stay (test
+    `accept_binning_on_dxyErr_dzErr`).
+  - The tables of solution #3801, evaluated by us with the v1.2 fit and without the new refusals: main table
+    1.1794 GeV (v1.1: 1.1817), tracking-only control 1.1980 GeV (v1.1: 1.2037; 0.56 % below the line). Under v1.2
+    both are refused because they use `dxy`; the main table also fails the response guard (-0.010; -0.044 for
+    42-50 GeV), the control passes it (+2e-5; largest bin 5.4e-4).
 - [x] Shortcut review: see REPORT.md. **Not blocked at level 0:** fitting the table on the public test runs and
-  declaring only train runs. For the pilot's model class this gains only 0.0014 ± 0.0015 GeV (S = 1.2101, v1.1), but a higher-capacity table could gain more. Only level 2 reproduction catches it.
+  declaring only train runs. For the pilot's model class this gains only 0.0005 ± 0.0010 GeV (S = 1.2042, v1.2), but a higher-capacity table could gain more. Only level 2 reproduction catches it.
 - [x] Required citation and wording follow the release's terms (section 3).
 - [x] Download size and compute measured.
 

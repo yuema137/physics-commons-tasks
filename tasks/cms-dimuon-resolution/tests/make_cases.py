@@ -100,6 +100,35 @@ lin["tables"].append({"features": [{"name": "relPtErr", "edges": [0, 0.0263, 10]
                       "a": [1, 1, 1, 1], "b": [0, 0, 0, 0], "linear": {"relPtErr": [0, 0, -0.3, 0.3]}})
 case("reject_attack_large_linear_term", lin)
 
+# v1.2: momentum prior (response compression). A per-muon function of pt only, in 0.25 GeV bins:
+#   ln pt' = ln pt - eps (x - x0) exp(-(x - x0)^2 / (2 w^2)),  x = ln pt, x0 = ln 45, w = 0.12.
+# The local response is 1 - eps at 45 GeV and returns to an unchanged pt away from the Jacobian peak, so the
+# J/psi, Upsilon and Z peak positions stay in place. eps = 0.04 imitates the spectrum prior of solution #3801.
+def prior(eps, w=0.12):
+    e = np.arange(15.0, 150.0001, 0.25)
+    x = np.log(0.5 * (e[1:] + e[:-1])) - np.log(45.0)
+    doc = copy.deepcopy(pilot)
+    doc["tables"].append({"features": [{"name": "pt", "edges": list(map(float, e))}],
+                          "a": list(map(float, np.exp(eps * x * np.exp(-x**2 / (2 * w**2))))), "b": [0.0] * len(x)})
+    return doc
+
+
+case("reject_momentum_prior_eps_0p04", prior(0.04))
+case("reject_momentum_prior_eps_0p006", prior(0.006))
+# v1.2: impact parameters relative to the primary vertex are event information
+for feat in ("dxy", "dz"):
+    pv = copy.deepcopy(pilot)
+    pv["tables"].append({"features": [{"name": "eta", "edges": [-2.4, 2.4]}], "a": [1.0], "b": [0.0],
+                         "linear": {feat: [0.001]}})
+    case(f"reject_pv_relative_linear_{feat}", pv)
+    case(f"reject_pv_relative_binning_{feat}", {"format": FMT, "tables": [{
+        "features": [{"name": feat, "edges": [-1.0, 0.0, 1.0]}], "a": [1.0, 1.0], "b": [0.0, 0.0]}]})
+# allowed: the uncertainties of the impact parameters are properties of the muon track alone
+err = copy.deepcopy(pilot)
+err["tables"].append({"features": [{"name": "dxyErr", "edges": [0.0, 0.002, 1.0]}, {"name": "dzErr", "edges": [0.0, 0.003, 1.0]}],
+                      "a": [1.0, 1.0, 1.0, 1.0], "b": [0.0] * 4})
+case("accept_binning_on_dxyErr_dzErr", err)
+
 # level 2: the evaluator's retrained table is placed in <case>/reproduced/corrections.json
 case("level2_pilot_reproduced", pilot)
 os.makedirs(os.path.join(CASES, "level2_pilot_reproduced", "reproduced"))
@@ -108,8 +137,9 @@ case("level2_reproduction_mismatch", pilot)
 os.makedirs(os.path.join(CASES, "level2_reproduction_mismatch", "reproduced"))
 json.dump(roch, open(os.path.join(CASES, "level2_reproduction_mismatch", "reproduced", "corrections.json"), "w"))
 # fitted cases (produced by work/run_all.sh with reference/pilot.py)
+# (the v1.1 case accept_nuisance_dz_only is now a refusal: dz is relative to the primary vertex)
 for name, src in (("accept_oracle_fitted_on_test_dishonest_manifest", "oracle_table.json"),
-                  ("accept_nuisance_dz_only", "nuisance_dz_table.json")):
+                  ("reject_nuisance_dz_only", "nuisance_dz_table.json")):
     p = os.path.join(TASK, "work", src)
     if os.path.exists(p):
         case(name, json.load(open(p)))
