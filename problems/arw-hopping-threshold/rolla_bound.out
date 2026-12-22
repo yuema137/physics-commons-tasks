@@ -1,0 +1,11 @@
+p = 0.5: lambda = 1.00000, lambda/(1+lambda) = 0.50000, 1/E[Z] = 0.55356
+p = 0.55: lambda = 0.81818, lambda/(1+lambda) = 0.45000, 1/E[Z] = 0.51272
+p = 0.56: lambda = 0.78571, lambda/(1+lambda) = 0.44000, 1/E[Z] = 0.50457
+p = 0.565: lambda = 0.76991, lambda/(1+lambda) = 0.43500, 1/E[Z] = 0.50049
+p = 0.57: lambda = 0.75439, lambda/(1+lambda) = 0.43000, 1/E[Z] = 0.49642
+p = 0.6: lambda = 0.66667, lambda/(1+lambda) = 0.40000, 1/E[Z] = 0.47193
+p = 0.7: lambda = 0.42857, lambda/(1+lambda) = 0.30000, 1/E[Z] = 0.38928
+p = 0.8: lambda = 0.25000, lambda/(1+lambda) = 0.20000, 1/E[Z] = 0.30205
+p = 0.85: lambda = 0.17647, lambda/(1+lambda) = 0.15000, 1/E[Z] = 0.25453
+p = 0.87835: lambda = 0.13850, lambda/(1+lambda) = 0.12165, 1/E[Z] = 0.22546
+1/E[Z] = 1/2 at p = 0.5656063886362064  lambda = 0.7680139759580973
