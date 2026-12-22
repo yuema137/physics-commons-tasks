@@ -1,0 +1,5 @@
+int_B exp(15 w) = 35.290695258338864 (needs <= 64, so that h(rho) <= log 64 - 15 m)
+sup_m of the upper bound on s_red(-6): -1.0667479296303695 (needs < -1)
+uniform ball R = 0.0045: Q = 90.22237, T = 3.40746, s_red(-40.0) >= -12.93967 (needs > -13.2)
+uniform ball R = 1.0: Q = 1.19937, T = 3.06646, s_red(4.0) >= 3.11320 (needs > 3.0)
+chord at e = -6 (t = 17/22): -0.6818181818181812

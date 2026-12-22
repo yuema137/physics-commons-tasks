@@ -1,0 +1,4 @@
+boxes 65536 not contained in S: 26822 | S convex check (cross products): [-4.86717, -3.9347980000000007, -14.489626666666666, -15.421998666666665]
+iterations 8 surviving boxes 6
+x range -1.59375 -1.5625 y range -1.609375 -1.5625
+q- = -1.5838962679253066  in S? False

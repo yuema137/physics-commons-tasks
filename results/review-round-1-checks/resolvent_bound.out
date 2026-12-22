@@ -1,0 +1,6 @@
+c2 from the collision-invariant identity at |xi| = 0, 1, 2.5: [np.float64(1.595769121605737), np.float64(1.5957691216057364), np.float64(1.5957691216057373)]
+k =      100: max over sample xi of the integral = 2.5941   (claimed bound 1300/sqrt(2k) = 91.924)  values [2.5941, 2.3564, 1.7091, 0.7213, 2.1507, 1.0844, 1.6113, 2.4726, 0.252]
+k =     1000: max over sample xi of the integral = 0.3822   (claimed bound 1300/sqrt(2k) = 29.069)  values [0.3822, 0.3539, 0.2625, 0.1158, 0.3207, 0.1609, 0.2425, 0.3672, 0.0447]
+k =    10000: max over sample xi of the integral = 0.0505   (claimed bound 1300/sqrt(2k) = 9.192)  values [0.0505, 0.0472, 0.0354, 0.0159, 0.0426, 0.0213, 0.0324, 0.0487, 0.0064]
+k =   100000: max over sample xi of the integral = 0.0063   (claimed bound 1300/sqrt(2k) = 2.907)  values [0.0063, 0.0059, 0.0045, 0.002, 0.0053, 0.0027, 0.0041, 0.0061, 0.0008]
+k =  1000000: max over sample xi of the integral = 0.0008   (claimed bound 1300/sqrt(2k) = 0.919)  values [0.0008, 0.0007, 0.0005, 0.0002, 0.0006, 0.0003, 0.0005, 0.0007, 0.0001]

@@ -1,0 +1,6 @@
+t* = 0.1715728752538097  beta* = 0.21112957842716634
+t/t* = 1.0 mismatches or negative weights for n <= 14: []
+t/t* = 0.5 mismatches or negative weights for n <= 14: []
+t = 0.1715 below t* first negative path weight, n <= 3000: None
+t = 0.1716 above t* first negative path weight, n <= 3000: 295
+t = 0.172 above t* first negative path weight, n <= 3000: 73
