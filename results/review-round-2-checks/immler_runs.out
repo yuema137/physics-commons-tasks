@@ -1,0 +1,17 @@
+results parsed: 400 | 'Result' occurrences in file: 400
+upper flags: listed 400 of 400 ; mirrored 0 of 400
+elements without successor: 0
+pairs (upper, lower) with overlapping padded sources: 0
+upper branch: 400 cells, acyclic; longest chain of same-branch cells: 38; longest chain entered from the other branch and able to leave: 38
+lower branch: 400 cells, acyclic; longest chain of same-branch cells: 38; longest chain entered from the other branch and able to leave: 38
+k = 30: upper: closed walk of pattern (S^30 O)^m exists: True; cells with a continuation: 15 | lower: closed walk of pattern (S^30 O)^m exists: True; cells with a continuation: 15
+k = 31: upper: closed walk of pattern (S^31 O)^m exists: True; cells with a continuation: 13 | lower: closed walk of pattern (S^31 O)^m exists: True; cells with a continuation: 13
+k = 32: upper: closed walk of pattern (S^32 O)^m exists: True; cells with a continuation: 12 | lower: closed walk of pattern (S^32 O)^m exists: True; cells with a continuation: 12
+k = 33: upper: closed walk of pattern (S^33 O)^m exists: True; cells with a continuation: 10 | lower: closed walk of pattern (S^33 O)^m exists: True; cells with a continuation: 10
+k = 34: upper: closed walk of pattern (S^34 O)^m exists: True; cells with a continuation: 9 | lower: closed walk of pattern (S^34 O)^m exists: True; cells with a continuation: 9
+k = 35: upper: closed walk of pattern (S^35 O)^m exists: True; cells with a continuation: 7 | lower: closed walk of pattern (S^35 O)^m exists: True; cells with a continuation: 7
+k = 36: upper: closed walk of pattern (S^36 O)^m exists: True; cells with a continuation: 5 | lower: closed walk of pattern (S^36 O)^m exists: True; cells with a continuation: 5
+k = 37: upper: closed walk of pattern (S^37 O)^m exists: True; cells with a continuation: 3 | lower: closed walk of pattern (S^37 O)^m exists: True; cells with a continuation: 3
+k = 38: upper: closed walk of pattern (S^38 O)^m exists: False; cells with a continuation: 2 | lower: closed walk of pattern (S^38 O)^m exists: False; cells with a continuation: 2
+k = 39: upper: closed walk of pattern (S^39 O)^m exists: False; cells with a continuation: 0 | lower: closed walk of pattern (S^39 O)^m exists: False; cells with a continuation: 0
+k = 40: upper: closed walk of pattern (S^40 O)^m exists: False; cells with a continuation: 0 | lower: closed walk of pattern (S^40 O)^m exists: False; cells with a continuation: 0

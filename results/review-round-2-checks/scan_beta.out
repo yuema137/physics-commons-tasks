@@ -1,0 +1,7 @@
+beta=0.25: r1..r4=[0.194, 0.01358, 0.00211, 0.00022] t=0.2062 | path weights positive up to 4000: True (first neg None) | induction rho*: 0.673 | cycle margin: 0.4424
+beta=0.27: r1..r4=[0.21014, 0.01603, 0.00271, 0.0003] t=0.2245 | path weights positive up to 4000: False (first neg 30) | induction rho*: None | cycle margin: None
+beta=0.28: r1..r4=[0.21825, 0.01734, 0.00305, 0.00035] t=0.2337 | path weights positive up to 4000: False (first neg 14) | induction rho*: None | cycle margin: None
+beta=0.29: r1..r4=[0.22638, 0.01871, 0.00341, 0.00041] t=0.2430 | path weights positive up to 4000: False (first neg 10) | induction rho*: None | cycle margin: None
+beta=0.3: r1..r4=[0.23455, 0.02014, 0.00381, 0.00047] t=0.2523 | path weights positive up to 4000: False (first neg 8) | induction rho*: None | cycle margin: None
+beta=0.31: r1..r4=[0.24273, 0.02164, 0.00424, 0.00054] t=0.2618 | path weights positive up to 4000: False (first neg 7) | induction rho*: None | cycle margin: None
+beta=0.32: r1..r4=[0.25095, 0.02319, 0.00471, 0.00062] t=0.2712 | path weights positive up to 4000: False (first neg 6) | induction rho*: None | cycle margin: None

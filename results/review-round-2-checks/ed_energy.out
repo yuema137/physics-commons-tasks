@@ -1,0 +1,18 @@
+L=8: <P_s> at beta=1.26: 0.5005657   crossing <P_s> = 1/2 at beta = 1.256537
+L=10: <P_s> at beta=1.26: 0.5003969   crossing <P_s> = 1/2 at beta = 1.257558
+L=12: <P_s> at beta=1.26: 0.5003805   crossing <P_s> = 1/2 at beta = 1.257658
+L=14: <P_s> at beta=1.26: 0.5003789   crossing <P_s> = 1/2 at beta = 1.257667
+L=16: <P_s> at beta=1.26: 0.5003788   crossing <P_s> = 1/2 at beta = 1.257668
+check of the infrared bound <(S^3_tot)^2>/L <= 1/(4 beta):
+  L=8 beta=0.3: 0.21280 <= 0.83333  True
+  L=8 beta=0.7: 0.16652 <= 0.35714  True
+  L=8 beta=1.0: 0.13653 <= 0.25000  True
+  L=8 beta=1.5: 0.09779 <= 0.16667  True
+  L=8 beta=3.0: 0.04163 <= 0.08333  True
+  L=8 beta=10.0: 0.00132 <= 0.02500  True
+  L=12 beta=0.3: 0.21280 <= 0.83333  True
+  L=12 beta=0.7: 0.16652 <= 0.35714  True
+  L=12 beta=1.0: 0.13654 <= 0.25000  True
+  L=12 beta=1.5: 0.09789 <= 0.16667  True
+  L=12 beta=3.0: 0.04391 <= 0.08333  True
+  L=12 beta=10.0: 0.00445 <= 0.02500  True

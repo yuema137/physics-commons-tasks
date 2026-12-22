@@ -1,0 +1,5 @@
+fine cells in the file: 7259 distinct: 7259
+with mirror images: 14518
+fine cells not inside a single coarse source: 0
+  coarse L | fine side y>x : 7259
+  coarse U | fine side y<x : 7259

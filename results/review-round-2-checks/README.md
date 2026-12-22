@@ -1,0 +1,13 @@
+# Checks of arguments supplied in the second review round (2026-12-22)
+
+Rechecks of the new baselines that the second reviews of physics-commons#4198 and #4192 asked us to adopt.
+External data are not copied here; the scripts take their paths as arguments.
+
+| Issue | Claim from the review | How we checked it | Result |
+|---|---|---|---|
+| #4198 | separable for β ≤ 0.25 (connected-bond shifts 0.195, 0.015, 0.207ᵐ/3 + 2·0.065ᵐ) | `bond_norms.py`: exact Pauli 1-norms of the connected terms D_m for m ≤ 7 bonds; for one bond the exact two-qubit separability threshold r₁ = 3\|B\| − (A − 1) = 0.1940; Taylor bound tᵐ for m ≥ 8. `scan_beta.py`: path weights by recurrence, an induction constant ρ* with ρ* ≤ 1 − Σ r_m ρ*⁻ᵐ, and the cycle weights | confirmed at β = 0.25 (r = 0.1940, 0.01358, 0.00211, …, all below the review's values; ρ* = 0.673; cycle margin 0.44). The same method fails at β = 0.27 (a path weight is negative at n = 30) |
+| #4198 | entangled for β > 3/2 from the infrared bound | read Björnberg–Ueltschi (arXiv:2204.12896), Eq. (2.4), Theorem 3.1, Lemma 4.1. After the sublattice rotation J = 1/2, ε(π) = 2, and the uniform total spin is conserved, so ⟨(S³_tot)²⟩/L ≤ 1/(4β); with Tóth et al., Eq. (7b), this gives entanglement for β > 3/2. `ed_energy.py` checks the inequality on L = 8, 12 | confirmed |
+| #4198 | entangled for β ≥ 1.26 (certified singlet weight > 0.50014 per bond at β = 1.26) | `ed_energy.py`: exact diagonalization, L = 8 to 16 | consistent (0.5003788 at L = 16; crossing at β = 1.257668), but the certificate for all large L is **not reproduced** |
+| #4192 | (+³⁸ −) and its mirror are forbidden, from Immler's verified coarse cover | `immler_runs.py` on `Ex/Lorenz/Result_File_Coarse.thy` of the AFP release of 2017-10-10 (sha256 of the archive 1db2994b…984a14): 400 results and their mirrors, relation res → res′ as in `get_results` | confirmed: the same-branch relation is acyclic with longest chain 38, so no orbit has 39 consecutive returns on one branch; no closed walk of pattern (S³⁸O)ᵐ exists, so (+³⁸ −) is excluded; (S³⁷O)ᵐ is not excluded by this cover |
+| #4192 | the fine cover is contained in the coarse one, branch by branch | `fine_vs_coarse.py` with Tucker's ResultFile (7,259 cells; sha256 17612…50046) | confirmed: all 14,518 cells lie inside a single coarse rectangle; cells in {y < x} lie in upper coarse rectangles and cells in {y > x} in lower ones |
+| #4192 | a validated 27-hit itinerary (Chandler, Hexagon 2612.03133v1) | read Computation 2.8 and Sections 18.1–18.3 | the statement is there (R L²⁵ R in Tucker's coding); the preprint is marked as primarily AI-generated with no part understood by a human; we did not run its programs |
