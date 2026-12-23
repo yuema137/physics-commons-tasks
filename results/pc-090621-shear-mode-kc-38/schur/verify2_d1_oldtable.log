@@ -1,0 +1,7 @@
+verify2.py:85: RuntimeWarning: overflow encountered in scalar divide
+  ratio = smax/Abar[i, j] if Abar[i, j] > 0 else np.inf
+table (4489, 8978) float64 min 9.634e-322 max 3.071e+01 entries below 1e-200: 2
+VIOLATION pair 0 67 mnear 44 sample 0.084196541527608 Abar 9.63e-322
+VIOLATION pair 0 66 mnear 44 sample 0.08116579439196858 Abar 9.63e-322
+kernel table: 400 pairs checked, worst sample/Abar = inf, violations 2
+weights: 60 cells checked, worst quadrature/om = 0.9998

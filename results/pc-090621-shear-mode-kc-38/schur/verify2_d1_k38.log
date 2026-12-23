@@ -1,0 +1,3 @@
+table (4489, 8978) float32 min 3.422e-28 max 3.071e+01 entries below 1e-200: 0
+kernel table: 400 pairs checked, worst sample/Abar = 0.9117, violations 0
+weights: 60 cells checked, worst quadrature/om = 0.9998

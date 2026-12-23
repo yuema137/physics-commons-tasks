@@ -1,0 +1,11 @@
+grid d1 k 38 interval 24: s in [9.5265, 9.7765], certified theta 0.9547
+x = (0.02, 0.02): K f0 / (nu f0) = 1.000000 ;  I(x,s)/q(x) at s = sa, mid, sb: 0.0437 0.0444 0.0452 ; frac of K1<0 mass 0.00e+00
+x = (0.35, 0.01): K f0 / (nu f0) = 1.000000 ;  I(x,s)/q(x) at s = sa, mid, sb: 0.4176 0.4230 0.4286 ; frac of K1<0 mass 0.00e+00
+x = (1.05, 0.02): K f0 / (nu f0) = 1.000000 ;  I(x,s)/q(x) at s = sa, mid, sb: 0.5010 0.5047 0.5086 ; frac of K1<0 mass 0.00e+00
+x = (1.55, 0.05): K f0 / (nu f0) = 1.000000 ;  I(x,s)/q(x) at s = sa, mid, sb: 0.5087 0.5115 0.5143 ; frac of K1<0 mass 0.00e+00
+x = (2.05, 0.35): K f0 / (nu f0) = 1.000000 ;  I(x,s)/q(x) at s = sa, mid, sb: 0.5557 0.5579 0.5601 ; frac of K1<0 mass 0.00e+00
+x = (0.55, 1.05): K f0 / (nu f0) = 1.000000 ;  I(x,s)/q(x) at s = sa, mid, sb: 0.5118 0.5139 0.5160 ; frac of K1<0 mass -2.08e-03
+x = (3.05, 0.05): K f0 / (nu f0) = 1.000000 ;  I(x,s)/q(x) at s = sa, mid, sb: 0.4946 0.4960 0.4973 ; frac of K1<0 mass 0.00e+00
+x = (1.05, 2.55): K f0 / (nu f0) = 1.000000 ;  I(x,s)/q(x) at s = sa, mid, sb: 0.5382 0.5398 0.5413 ; frac of K1<0 mass -3.81e-02
+x = (5.10, 0.10): K f0 / (nu f0) = 1.000000 ;  I(x,s)/q(x) at s = sa, mid, sb: 0.3274 0.3279 0.3285 ; frac of K1<0 mass 0.00e+00
+x = (0.15, 6.10): K f0 / (nu f0) = 1.000040 ;  I(x,s)/q(x) at s = sa, mid, sb: 0.0022 0.0022 0.0022 ; frac of K1<0 mass -1.78e-01
