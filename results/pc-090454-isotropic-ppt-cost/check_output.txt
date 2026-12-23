@@ -1,0 +1,6 @@
+F=3/4 r=573/2000=0.2865: sup K*nu <= 1.001169, objective/sup >= 0.250228, needed > 0.25: CERTIFIED
+F=4/5 r=97/250=0.388: sup K*nu <= 1.001578, objective/sup >= 0.200589, needed > 0.2: CERTIFIED
+F=9/10 r=159/250=0.636: sup K*nu <= 1.001646, objective/sup >= 0.100536, needed > 0.1: CERTIFIED
+# negative controls: rate raised to 0.29; one knot value raised by 0.2 (both must fail)
+F=3/4 r=29/100=0.29: sup K*nu <= 1.001169, objective/sup >= 0.248403, needed > 0.25: FAILED
+F=3/4 r=573/2000=0.2865: sup K*nu <= 1.061075, objective/sup >= 0.243889, needed > 0.25: FAILED
