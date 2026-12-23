@@ -1,0 +1,2 @@
+stiffness and mass ordering holds on M
+same geometry 593c7ccc4f1cd959 band 6 a 504/125 b 27/4 certified uniform G >= 171801/500000 0.343602
