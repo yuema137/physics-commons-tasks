@@ -1,0 +1,4 @@
+raw [1.3778e-27 +/- 1.06e-32] [1.9944e-26 +/- 4.38e-31] H antiherm 0.0 low eig [np.float64(0.015099997879026581), np.float64(0.015100001577877782), np.float64(0.09103180022762737)]
+defect [0.78729253125416951296 +/- 4.97e-21] negative 129 of 256 -> index parity odd gap > [0.0150999978789 +/- 1.49e-14] |V'V-1|_F [3.71e-14 +/- 1.89e-17] offdiag [1.41e-13 +/- 2.22e-16]
+CERTIFIED: odd index and gap > 0.015
+defect 0.7872925312541688 antiherm 0.0 neg 129 gap 0.01509999787902934
