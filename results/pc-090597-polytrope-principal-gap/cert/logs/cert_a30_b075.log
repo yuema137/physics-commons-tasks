@@ -1,0 +1,22 @@
+PC-090597 certificate, k = 2, alpha = 30.000000 beta = 0.75000000  prec 256 order 24 r0 = 2^-20 zone 0.25 sub_rel 0.005  python-flint 0.9.0
+pass 1: steps 618  time 49.5s
+  t1 (half period)      = [4.1836223116419666 +/- 6.46e-17]  rad 1.47e-17
+  T* = 2 t1             = [8.3672446232839333 +/- 2.99e-17]
+  omega0 = pi/t1        = [0.75092645070936077 +/- 4.26e-18]
+  lambda* = omega0^2    = [0.56389053437495803 +/- 6.46e-18]  rad 3.98e-18
+  R                     = [1.6346495996464502873 +/- 7.13e-20]  rad 2.76e-20
+  M                     = [0.32408362842375937016 +/- 4.57e-21]  rad 2.45e-21
+pass 2: steps 618  time 80.5s
+zone I  (0 < r <= r0 = 9.537e-07):
+  chi in [0.37546322536 +/- 5.34e-12]  chi_q in [1.4020361383 +/- 2.62e-11]  chi_qq in [-2.534722271 +/- 7.70e-10]
+  A/r in [1361.1185634 +/- 2.49e-8]  Bb/r in [23.46846416 +/- 3.21e-9]  Cbar in [0.7829061088 +/- 2.36e-11]
+zone II: 4117 cells, r up to [1.630681493 +/- 2.31e-10]  max relative radius of A/r enclosure 6.69e-03  time 85.8s
+zone III (t1 - t <= 0.2500, r in [1.63 +/- 4.66e-3] ):
+  chi in [3.8 +/- 0.0522]  chi_q in [1.6 +/- 0.0660]  chi_qq in [0.29 +/- 7.54e-3]
+  A/r in [1.0e+1 +/- 0.443]  Bb/r in [0.8 +/- 0.0374]  Cbar in [+/- 2.13e-7]
+  check at tau_e: chi_q = [1.55563225911 +/- 1.56e-12] (hull [1.6 +/- 0.0660] )  chi_qq = [0.2889804742 +/- 6.08e-11] (hull [0.29 +/- 7.54e-3] )
+RESULT: for all 0 < r < R:
+  A(r)/r   >= [6.13345829713 +/- 2.28e-12]   ( zone II r~1.234772 )
+  Bb(r)/r  >= [0.362108028924 +/- 4.47e-13]   ( zone II r~0.761280 )
+  Cbar(r)  <= [0.782969791499 +/- 1.56e-13]   ( zone II r~0.000023 )
+CERTIFIED: A > 0, Bb > 0, sup Cbar < 1.   total time 85.8s

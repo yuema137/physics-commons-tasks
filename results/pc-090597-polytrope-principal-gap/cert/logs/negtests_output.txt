@@ -1,0 +1,6 @@
+logs in cert/logs
+main exit=0 :: CERTIFIED: A > 0, Bb > 0, sup Cbar < 1.
+alpha=1 beta=1 exit=1 :: AssertionError: Cbar not certified < 1 at zone I: [1.2777017692 +/- 4.66e-11]
+alpha=25 beta=0 exit=1 :: AssertionError: Bb/r not certified positive at zone I: [-10.13888908 +/- 5.24e-9]
+alpha=200 beta=1/100 exit=1 :: AssertionError: Bb/r not certified positive at zone I: [-9.69079104 +/- 2.34e-9]
+NEGATIVE TESTS OK

@@ -1,0 +1,21 @@
+PC-090597 certificate, k = 2, alpha = 1.0000000 beta = 1.0000000  prec 256 order 24 r0 = 2^-20 zone 0.25 sub_rel 0.005  python-flint 0.9.0
+pass 1: steps 618  time 45.0s
+  t1 (half period)      = [4.1836223116419666 +/- 6.46e-17]  rad 1.47e-17
+  T* = 2 t1             = [8.3672446232839333 +/- 2.99e-17]
+  omega0 = pi/t1        = [0.75092645070936077 +/- 4.26e-18]
+  lambda* = omega0^2    = [0.56389053437495803 +/- 6.46e-18]  rad 3.98e-18
+  R                     = [1.6346495996464502873 +/- 7.13e-20]  rad 2.76e-20
+  M                     = [0.32408362842375937016 +/- 4.57e-21]  rad 2.45e-21
+pass 2: steps 618  time 72.4s
+zone I  (0 < r <= r0 = 9.537e-07):
+  chi in [0.37546322536 +/- 5.34e-12]  chi_q in [1.4020361383 +/- 2.62e-11]  chi_qq in [-2.534722271 +/- 7.70e-10]
+  A/r in [61.63423798 +/- 5.33e-9]  Bb/r in [34.67091524 +/- 4.58e-9]  Cbar in [1.2777017692 +/- 4.66e-11]
+Traceback (most recent call last):
+  File "cert.py", line 577, in <module>
+    certify(a.alpha, a.beta, N=a.order, r0_exp=a.r0exp, zone=a.zone, sub_rel=a.subrel, out=a.out)
+  File "cert.py", line 419, in certify
+    upd(Ar, Br, Cb, "zone I")
+  File "cert.py", line 403, in upd
+    assert Cb < 1, "Cbar not certified < 1 at %s: %s" % (where, Cb)
+           ^^^^^^
+AssertionError: Cbar not certified < 1 at zone I: [1.2777017692 +/- 4.66e-11]
