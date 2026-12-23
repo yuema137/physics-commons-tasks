@@ -1,0 +1,24 @@
+d=4: G4 orbit variables 172, D1 orbit variables 5
+constraints: 33 rows (33 basic), rank 11 -> 166 free variables
+[   17.6s] PRIMAL certificate for the Hubbard model on the hypercube Q_4 (= periodic 4x4 square lattice): 16 sites, 32 nearest-neighbour bonds, t = 1, U = 4, N_up = 8, N_dn = 8, no singlet constraint, no particle-hole constraint
+[   18.0s] P2 ok: tensors invariant under bit flips, bit transpositions, spin flip; antisymmetric; Hermitian; Sz-conserving
+[   18.0s] P1 ok: sum_j G4[i,j,j,k] = (N_s-1) D1[i,k] (same spin), = N_s' D1[i,k] (opposite spin), tr D1_s = N_s
+[   18.0s] energy l(H) = (exact rational, 66-bit denominator)  ~ -13.771115753664365
+[   18.1s] P3 ok: g1     positive definite for 16 characters, dims [1] (total 16 of 16)
+[   18.1s] P3 ok: h1     positive definite for 16 characters, dims [1] (total 16 of 16)
+[   18.2s] P3 ok: Paa    positive definite for 15 characters, dims [8] (total 120 of 120)
+[   18.3s] P3 ok: Pab    positive definite for 16 characters, dims [16] (total 256 of 256)
+[   18.4s] P3 ok: Qaa    positive definite for 15 characters, dims [8] (total 120 of 120)
+[   18.4s] P3 ok: Qab    positive definite for 16 characters, dims [16] (total 256 of 256)
+[   18.6s] P3 ok: G00    positive definite for 16 characters, dims [31, 32] (total 511 of 512)
+[   18.7s] P3 ok: Gpm    positive definite for 16 characters, dims [16] (total 256 of 256)
+[   19.0s] P3 ok: T1aaa  positive definite for 16 characters, dims [35] (total 560 of 560)
+[   21.7s] P3 ok: T1aab  positive definite for 16 characters, dims [120] (total 1920 of 1920)
+[   34.8s] P3 ok: T2a    positive definite for 16 characters, dims [376] (total 6016 of 6016)
+[   35.7s] P3 ok: T2b    positive definite for 16 characters, dims [120] (total 1920 of 1920)
+[   35.7s]    largest dominance ratio 3.720e-07 at ('T2a', 15); smallest eigenvalue estimate 1.181e-10 at ('T2a', 12)
+[   35.7s] P4 ok: G block with the constant 1: null vectors N_up - 8, N_dn - 8 verified; remaining block = G00
+[  103.7s] P4 ok: T2' block (C,L): null vector with nonzero L component verified for every character; C-part = T2a block
+PRIMAL CERTIFICATE VALID
+upper bound (exact): -15504897944169701 / 1125899906842624
+upper bound (decimal, rounded up): -13.771115753664

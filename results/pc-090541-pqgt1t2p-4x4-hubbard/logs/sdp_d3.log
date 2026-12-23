@@ -1,0 +1,41 @@
+d=3: G4 orbit variables 68, D1 orbit variables 4
+constraints: 17 rows (17 basic), rank 9 -> 63 free variables
+  block g1     built in 0.0s
+  block h1     built in 0.0s
+  block Paa    built in 0.0s
+  block Pab    built in 0.0s
+  block Qaa    built in 0.0s
+  block Qab    built in 0.0s
+  block G00    built in 0.0s
+  block Gpm    built in 0.0s
+  block T1aaa  built in 0.0s
+  block T1aab  built in 0.0s
+  block T2a    built in 0.0s
+  block T2b    built in 0.0s
+m = 63, blocks: [('g1', 0, 1), ('g1', 1, 1), ('g1', 3, 1), ('g1', 7, 1), ('h1', 0, 1), ('h1', 1, 1), ('h1', 3, 1), ('h1', 7, 1), ('Paa', 1, 4), ('Paa', 3, 4), ('Paa', 7, 4), ('Pab', 0, 8), ('Pab', 1, 8), ('Pab', 3, 8), ('Pab', 7, 8), ('Qaa', 1, 4), ('Qaa', 3, 4), ('Qaa', 7, 4), ('Qab', 0, 8), ('Qab', 1, 8), ('Qab', 3, 8), ('Qab', 7, 8), ('G00', 0, 15), ('G00', 1, 16), ('G00', 3, 16), ('G00', 7, 16), ('Gpm', 0, 8), ('Gpm', 1, 8), ('Gpm', 3, 8), ('Gpm', 7, 8), ('T1aaa', 0, 7), ('T1aaa', 1, 7), ('T1aaa', 3, 7), ('T1aaa', 7, 7), ('T1aab', 0, 28), ('T1aab', 1, 28), ('T1aab', 3, 28), ('T1aab', 7, 28), ('T2a', 0, 92), ('T2a', 1, 92), ('T2a', 3, 92), ('T2a', 7, 92), ('T2b', 0, 28), ('T2b', 1, 28), ('T2b', 3, 28), ('T2b', 7, 28)]
+mixed state strictly feasible; energy 8.0
+it   0  pobj 8.000000000000  dobj -164.000000000000  <X,S> 2.280e+02  pinf 9.90e-01  sig 6.7e-02 aS 1.000 aX 0.768  (0.1s)
+it   1  pobj 4.470095215657  dobj -44.920706803602  <X,S> 6.317e+01  pinf 2.29e-01  sig 2.1e-01 aS 0.809 aX 0.803  (0.0s)
+it   2  pobj -2.198764306186  dobj -22.139943523635  <X,S> 2.296e+01  pinf 4.52e-02  sig 9.3e-02 aS 0.628 aX 0.528  (0.1s)
+it   3  pobj -3.185429505753  dobj -13.594267000558  <X,S> 1.186e+01  pinf 2.13e-02  sig 1.3e-01 aS 0.649 aX 0.469  (0.0s)
+it   4  pobj -4.376457128703  dobj -10.297480735341  <X,S> 6.704e+00  pinf 1.13e-02  sig 1.5e-01 aS 0.813 aX 0.379  (0.0s)
+it   5  pobj -5.217214950423  dobj -8.829491351734  <X,S> 4.104e+00  pinf 7.04e-03  sig 1.1e-01 aS 0.737 aX 0.853  (0.0s)
+it   6  pobj -5.754956588363  dobj -6.740244012114  <X,S> 1.058e+00  pinf 1.03e-03  sig 3.8e-01 aS 0.594 aX 0.405  (0.0s)
+it   7  pobj -5.844927885799  dobj -6.567213195695  <X,S> 7.656e-01  pinf 6.16e-04  sig 3.4e-01 aS 1.000 aX 0.615  (0.2s)
+it   8  pobj -5.945954913920  dobj -6.345561909826  <X,S> 4.163e-01  pinf 2.37e-04  sig 1.5e-01 aS 0.928 aX 0.679  (0.1s)
+it   9  pobj -5.983654169351  dobj -6.145573564982  <X,S> 1.673e-01  pinf 7.62e-05  sig 2.8e-01 aS 1.000 aX 0.987  (0.0s)
+it  10  pobj -5.988930037616  dobj -6.037827604646  <X,S> 4.897e-02  pinf 9.64e-07  sig 1.6e-02 aS 0.919 aX 0.906  (0.1s)
+it  11  pobj -5.994195284481  dobj -5.999435046409  <X,S> 5.246e-03  pinf 9.10e-08  sig 4.9e-03 aS 0.948 aX 0.941  (0.1s)
+it  12  pobj -5.994609122731  dobj -5.994941269913  <X,S> 3.325e-04  pinf 5.41e-09  sig 2.6e-03 aS 0.944 aX 0.935  (0.1s)
+it  13  pobj -5.994632281763  dobj -5.994654438137  <X,S> 2.218e-05  pinf 3.51e-10  sig 2.9e-03 aS 0.938 aX 0.928  (0.1s)
+it  14  pobj -5.994633633235  dobj -5.994635272277  <X,S> 1.641e-06  pinf 2.54e-11  sig 3.6e-03 aS 0.929 aX 0.920  (0.1s)
+it  15  pobj -5.994633721171  dobj -5.994633856270  <X,S> 1.351e-07  pinf 2.25e-12  sig 1.1e-02 aS 0.918 aX 0.822  (0.1s)
+it  16  pobj -5.994633727688  dobj -5.994633752234  <X,S> 2.484e-08  pinf 7.23e-12  sig 2.7e-01 aS 1.000 aX 0.112  (0.2s)
+it  17  pobj -5.994633728089  dobj -5.994633750207  <X,S> 2.239e-08  pinf 9.58e-12  sig 8.9e-01 aS 1.000 aX 0.081  (0.1s)
+it  18  pobj -5.994633727569  dobj -5.994633750181  <X,S> 2.270e-08  pinf 1.09e-11  sig 7.1e-01 aS 1.000 aX 0.495  (0.1s)
+it  19  pobj -5.994633727725  dobj -5.994633747177  <X,S> 1.934e-08  pinf 9.77e-12  sig 1.9e-02 aS 0.970 aX 0.371  (0.1s)
+it  20  pobj -5.994633728324  dobj -5.994633740245  <X,S> 1.194e-08  pinf 7.62e-12  sig 9.4e-01 aS 1.000 aX 0.001  (0.1s)
+it  21  pobj -5.994633727916  dobj -5.994633740243  <X,S> 1.235e-08  pinf 7.60e-12  sig 6.0e-02 aS 1.000 aX 0.676  (0.1s)
+it  22  pobj -5.994633728328  dobj -5.994633732640  <X,S> 4.381e-09  pinf 2.81e-12
+converged
+RESULT pobj -5.994633728328 dobj -5.994633732640 gap 4.381e-09 pinf 2.81e-12

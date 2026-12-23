@@ -1,0 +1,12 @@
+d=4: G4 orbit variables 172, D1 orbit variables 5
+constraints: 33 rows (33 basic), rank 11 -> 166 free variables
+[   19.4s] DUAL certificate for the Hubbard model on the hypercube Q_4 (= periodic 4x4 square lattice): 16 sites, 32 nearest-neighbour bonds, t = 1, U = 4, N_up = 8, N_dn = 8, no singlet constraint, no particle-hole constraint
+[   19.8s] D0 ok: 172 orbit values of G4 (independent component computation), 5 of D1; 11 independent contraction/normalisation relations; affine space of dimension 166
+[   23.3s] D1 ok: 58 multiplier blocks positive definite (largest dominance ratio 1.828e-02)
+[   25.6s] D2: residual on invariant functionals: constant -13.771116210753, sum |coefficients| = 2.178e-08
+[   26.1s]    Pab: lambda = 8.871e-11, trace 64 (identity verified)
+[   26.1s]    Paa: lambda = 1.791e-11, trace 28 (identity verified)
+[   26.1s] D2 ok: residual absorbed exactly; total shift 6.179e-09
+DUAL CERTIFICATE VALID
+lower bound (exact): -47631048086822349605 / 3458764513820540928
+lower bound (decimal, rounded down): -13.771116216932

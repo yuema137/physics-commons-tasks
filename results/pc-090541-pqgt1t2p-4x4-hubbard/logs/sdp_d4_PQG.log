@@ -1,0 +1,36 @@
+d=4: G4 orbit variables 172, D1 orbit variables 5
+constraints: 33 rows (33 basic), rank 11 -> 166 free variables
+  block g1     built in 0.0s
+  block h1     built in 0.0s
+  block Paa    built in 0.0s
+  block Pab    built in 0.0s
+  block Qaa    built in 0.0s
+  block Qab    built in 0.0s
+  block G00    built in 0.0s
+  block Gpm    built in 0.0s
+m = 166, blocks: [('g1', 0, 1), ('g1', 1, 1), ('g1', 3, 1), ('g1', 7, 1), ('g1', 15, 1), ('h1', 0, 1), ('h1', 1, 1), ('h1', 3, 1), ('h1', 7, 1), ('h1', 15, 1), ('Paa', 1, 8), ('Paa', 3, 8), ('Paa', 7, 8), ('Paa', 15, 8), ('Pab', 0, 16), ('Pab', 1, 16), ('Pab', 3, 16), ('Pab', 7, 16), ('Pab', 15, 16), ('Qaa', 1, 8), ('Qaa', 3, 8), ('Qaa', 7, 8), ('Qaa', 15, 8), ('Qab', 0, 16), ('Qab', 1, 16), ('Qab', 3, 16), ('Qab', 7, 16), ('Qab', 15, 16), ('G00', 0, 31), ('G00', 1, 32), ('G00', 3, 32), ('G00', 7, 32), ('G00', 15, 32), ('Gpm', 0, 16), ('Gpm', 1, 16), ('Gpm', 3, 16), ('Gpm', 7, 16), ('Gpm', 15, 16)]
+mixed state strictly feasible; energy 16.0
+it   0  pobj 16.000000000000  dobj 115.000000000000  <X,S> 1.410e+02  pinf 9.97e-01  sig 4.4e-01 aS 0.175 aX 0.649  (0.1s)
+it   1  pobj 2.550671824244  dobj -23.053662914602  <X,S> 1.145e+02  pinf 3.50e-01  sig 1.7e-01 aS 0.751 aX 0.695  (0.0s)
+it   2  pobj -4.026610569223  dobj -23.784889477319  <X,S> 4.762e+01  pinf 1.07e-01  sig 2.4e-01 aS 0.993 aX 0.810  (0.0s)
+it   3  pobj -10.851582762201  dobj -22.217380769175  <X,S> 1.679e+01  pinf 2.02e-02  sig 1.3e-01 aS 0.681 aX 0.833  (0.0s)
+it   4  pobj -13.429183027459  dobj -17.763283134169  <X,S> 5.250e+00  pinf 3.39e-03  sig 2.6e-01 aS 0.717 aX 0.607  (0.0s)
+it   5  pobj -14.305713393113  dobj -16.712686254878  <X,S> 2.768e+00  pinf 1.33e-03  sig 9.5e-02 aS 0.751 aX 0.501  (0.0s)
+it   6  pobj -14.762854943985  dobj -15.943587753294  <X,S> 1.361e+00  pinf 6.64e-04  sig 1.3e-01 aS 0.828 aX 0.752  (0.0s)
+it   7  pobj -14.875292331389  dobj -15.292653802108  <X,S> 4.620e-01  pinf 1.64e-04  sig 1.1e-01 aS 0.747 aX 0.648  (0.0s)
+it   8  pobj -14.922794300560  dobj -15.095891040480  <X,S> 1.888e-01  pinf 5.78e-05  sig 1.2e-01 aS 0.870 aX 0.943  (0.0s)
+it   9  pobj -14.941119839519  dobj -14.974516787176  <X,S> 3.430e-02  pinf 3.31e-06  sig 3.1e-02 aS 0.841 aX 0.803  (0.0s)
+it  10  pobj -14.946439437442  dobj -14.953633260245  <X,S> 7.372e-03  pinf 6.54e-07  sig 1.8e-01 aS 0.709 aX 0.980  (0.0s)
+it  11  pobj -14.947219612656  dobj -14.948946511369  <X,S> 1.730e-03  pinf 1.32e-08  sig 3.2e-01 aS 0.642 aX 1.000  (0.1s)
+it  12  pobj -14.947536478960  dobj -14.948271584516  <X,S> 7.351e-04  pinf 7.63e-13  sig 6.4e-02 aS 0.774 aX 0.645  (0.0s)
+it  13  pobj -14.947703093688  dobj -14.947966711062  <X,S> 2.636e-04  pinf 8.74e-13  sig 2.0e-01 aS 0.658 aX 0.510  (0.0s)
+it  14  pobj -14.947749733173  dobj -14.947895352085  <X,S> 1.456e-04  pinf 4.98e-13  sig 4.0e-02 aS 0.891 aX 0.892  (0.0s)
+it  15  pobj -14.947772264892  dobj -14.947793281427  <X,S> 2.102e-05  pinf 5.72e-13  sig 2.9e-03 aS 0.831 aX 0.919  (0.0s)
+it  16  pobj -14.947775631455  dobj -14.947777752027  <X,S> 2.121e-06  pinf 5.09e-13  sig 3.7e-02 aS 0.707 aX 0.734  (0.0s)
+it  17  pobj -14.947776091412  dobj -14.947776729178  <X,S> 6.381e-07  pinf 2.36e-12  sig 2.0e-01 aS 0.943 aX 0.819  (0.0s)
+it  18  pobj -14.947776260803  dobj -14.947776455568  <X,S> 1.958e-07  pinf 1.04e-11  sig 2.4e-01 aS 1.000 aX 0.960  (0.0s)
+it  19  pobj -14.947776283457  dobj -14.947776332673  <X,S> 5.212e-08  pinf 1.34e-11  sig 6.0e-02 aS 0.882 aX 0.977  (0.0s)
+it  20  pobj -14.947776290103  dobj -14.947776291120  <X,S> 4.968e-09  pinf 2.05e-11  sig 4.7e-03 aS 0.943 aX 0.920  (0.0s)
+it  21  pobj -14.947776291378  dobj -14.947776287233  <X,S> 3.870e-10  pinf 4.04e-11
+converged
+RESULT pobj -14.947776291378 dobj -14.947776287233 gap 3.870e-10 pinf 4.04e-11

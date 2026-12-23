@@ -1,0 +1,4 @@
+d=3: G4 orbit variables 68, D1 orbit variables 4
+constraints: 17 rows (17 basic), rank 9 -> 63 free variables
+primal: denominator bits 63, energy = -5.994633588381341
+written cert/primal_d3.json, cert/dual_d3.json.gz

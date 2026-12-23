@@ -1,0 +1,36 @@
+d=2: G4 orbit variables 23, D1 orbit variables 3
+constraints: 24 rows (9 basic), rank 11 -> 15 free variables
+g1     dim    4  max|formula-direct| 0.00e+00  sym err 3.5e-18  min eig +4.585e-01
+h1     dim    4  max|formula-direct| 1.11e-16  sym err 3.5e-18  min eig +4.567e-01
+Paa    dim    6  max|formula-direct| 0.00e+00  sym err 1.7e-18  min eig +1.197e-01
+Pab    dim   16  max|formula-direct| 0.00e+00  sym err 1.7e-18  min eig +1.886e-01
+Qaa    dim    6  max|formula-direct| 1.39e-16  sym err 3.5e-18  min eig +1.197e-01
+Qab    dim   16  max|formula-direct| 1.94e-16  sym err 3.5e-18  min eig +1.904e-01
+G00    dim   32  max|formula-direct| 1.11e-16  sym err 3.5e-18  min eig -3.209e-91
+Gpm    dim   16  max|formula-direct| 8.33e-17  sym err 1.7e-18  min eig +1.891e-01
+T1aaa  dim    4  max|formula-direct| 5.55e-17  sym err 1.7e-18  min eig -2.776e-17
+T1aab  dim   24  max|formula-direct| 1.67e-16  sym err 3.5e-18  min eig +1.011e-01
+T2a    dim   88  max|formula-direct| 1.67e-16  sym err 3.5e-18  min eig +4.140e-02
+T2b    dim   24  max|formula-direct| 1.11e-16  sym err 3.5e-18  min eig +1.011e-01
+G00c   dim   33  max|formula-direct| 1.11e-16  sym err 3.5e-18  min eig -1.270e-16
+T2ap   dim   92  max|formula-direct| 1.67e-16  sym err 3.5e-18  min eig -2.357e-16
+E0 = -2.102748483462074  gap 0.29632463163896783
+orbit reconstruction err 2.7755575615628914e-16 2.220446049250313e-16
+max constraint residual (incl. PH): 2.220446049250313e-16  rows 24
+energy from row -1.337861412655142  direct -1.3378614126551405
+param err 2.3592239273284576e-16
+g1     full dim    4 reduced total    4  spectra diff 2.50e-16  (dropped 0, smallest full eig 1.81e-01)
+h1     full dim    4 reduced total    4  spectra diff 2.78e-16  (dropped 0, smallest full eig 1.81e-01)
+Paa    full dim    6 reduced total    6  spectra diff 5.00e-16  (dropped 0, smallest full eig 4.10e-02)
+Pab    full dim   16 reduced total   16  spectra diff 4.44e-16  (dropped 0, smallest full eig 4.61e-03)
+Qaa    full dim    6 reduced total    6  spectra diff 1.67e-16  (dropped 0, smallest full eig 4.10e-02)
+Qab    full dim   16 reduced total   16  spectra diff 2.22e-16  (dropped 0, smallest full eig 4.61e-03)
+G00 w=0 with null vector dropped: dim 7 min eig 0.1591678581200226
+G00    full dim   32 reduced total   32  spectra diff 7.77e-16  (dropped 0, smallest full eig -7.78e-17)
+Gpm    full dim   16 reduced total   16  spectra diff 2.78e-16  (dropped 0, smallest full eig 2.46e-02)
+T1aaa  full dim    4 reduced total    4  spectra diff 7.90e-17  (dropped 0, smallest full eig -1.75e-16)
+T1aab  full dim   24 reduced total   24  spectra diff 3.89e-16  (dropped 0, smallest full eig 7.09e-03)
+T2a    full dim   88 reduced total   88  spectra diff 4.44e-15  (dropped 0, smallest full eig 5.98e-03)
+T2b    full dim   24 reduced total   24  spectra diff 2.22e-16  (dropped 0, smallest full eig 7.09e-03)
+mixed state satisfies all rows exactly
+ALL OK

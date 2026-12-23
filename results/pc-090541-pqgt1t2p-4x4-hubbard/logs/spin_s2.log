@@ -1,0 +1,3 @@
+l(S^2) at cert/primal_4x4.json = 201316215 / 4503599627370496 = 4.470118e-08
+l(S^2) at the maximally mixed sector state = 4
+l(S^2) at the unshifted floating-point solver iterate (not certified) = 4.701e-09

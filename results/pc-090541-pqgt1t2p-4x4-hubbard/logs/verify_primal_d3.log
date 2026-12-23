@@ -1,0 +1,24 @@
+d=3: G4 orbit variables 68, D1 orbit variables 4
+constraints: 17 rows (17 basic), rank 9 -> 63 free variables
+[    0.2s] PRIMAL certificate for the Hubbard model on the hypercube Q_3: 8 sites, 12 nearest-neighbour bonds, t = 1, U = 4, N_up = 4, N_dn = 4, no singlet constraint, no particle-hole constraint
+[    0.2s] P2 ok: tensors invariant under bit flips, bit transpositions, spin flip; antisymmetric; Hermitian; Sz-conserving
+[    0.2s] P1 ok: sum_j G4[i,j,j,k] = (N_s-1) D1[i,k] (same spin), = N_s' D1[i,k] (opposite spin), tr D1_s = N_s
+[    0.2s] energy l(H) = (exact rational, 63-bit denominator)  ~ -5.994633588381341
+[    0.2s] P3 ok: g1     positive definite for 8 characters, dims [1] (total 8 of 8)
+[    0.2s] P3 ok: h1     positive definite for 8 characters, dims [1] (total 8 of 8)
+[    0.2s] P3 ok: Paa    positive definite for 7 characters, dims [4] (total 28 of 28)
+[    0.2s] P3 ok: Pab    positive definite for 8 characters, dims [8] (total 64 of 64)
+[    0.2s] P3 ok: Qaa    positive definite for 7 characters, dims [4] (total 28 of 28)
+[    0.2s] P3 ok: Qab    positive definite for 8 characters, dims [8] (total 64 of 64)
+[    0.2s] P3 ok: G00    positive definite for 8 characters, dims [15, 16] (total 127 of 128)
+[    0.2s] P3 ok: Gpm    positive definite for 8 characters, dims [8] (total 64 of 64)
+[    0.3s] P3 ok: T1aaa  positive definite for 8 characters, dims [7] (total 56 of 56)
+[    0.4s] P3 ok: T1aab  positive definite for 8 characters, dims [28] (total 224 of 224)
+[    0.6s] P3 ok: T2a    positive definite for 8 characters, dims [92] (total 736 of 736)
+[    0.6s] P3 ok: T2b    positive definite for 8 characters, dims [28] (total 224 of 224)
+[    0.6s]    largest dominance ratio 1.298e-07 at ('T2a', 3); smallest eigenvalue estimate 2.756e-10 at ('T2a', 5)
+[    0.7s] P4 ok: G block with the constant 1: null vectors N_up - 4, N_dn - 4 verified; remaining block = G00
+[    1.7s] P4 ok: T2' block (C,L): null vector with nonzero L component verified for every character; C-part = T2a block
+PRIMAL CERTIFICATE VALID
+upper bound (exact): -53994859189713735 / 9007199254740992
+upper bound (decimal, rounded up): -5.994633588381

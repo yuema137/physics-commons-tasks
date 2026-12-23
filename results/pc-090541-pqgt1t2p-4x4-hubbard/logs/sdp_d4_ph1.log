@@ -1,0 +1,46 @@
+d=4: G4 orbit variables 172, D1 orbit variables 5
+constraints: 115 rows (33 basic), rank 63 -> 114 free variables
+  block g1     built in 0.0s
+  block h1     built in 0.0s
+  block Paa    built in 0.0s
+  block Pab    built in 0.0s
+  block Qaa    built in 0.0s
+  block Qab    built in 0.0s
+  block G00    built in 0.0s
+  block Gpm    built in 0.0s
+  block T1aaa  built in 0.0s
+  block T1aab  built in 0.2s
+  block T2a    built in 0.5s
+  block T2b    built in 0.1s
+m = 114, blocks: [('g1', 0, 1), ('g1', 1, 1), ('g1', 3, 1), ('g1', 7, 1), ('g1', 15, 1), ('h1', 0, 1), ('h1', 1, 1), ('h1', 3, 1), ('h1', 7, 1), ('h1', 15, 1), ('Paa', 1, 8), ('Paa', 3, 8), ('Paa', 7, 8), ('Paa', 15, 8), ('Pab', 0, 16), ('Pab', 1, 16), ('Pab', 3, 16), ('Pab', 7, 16), ('Pab', 15, 16), ('Qaa', 1, 8), ('Qaa', 3, 8), ('Qaa', 7, 8), ('Qaa', 15, 8), ('Qab', 0, 16), ('Qab', 1, 16), ('Qab', 3, 16), ('Qab', 7, 16), ('Qab', 15, 16), ('G00', 0, 31), ('G00', 1, 32), ('G00', 3, 32), ('G00', 7, 32), ('G00', 15, 32), ('Gpm', 0, 16), ('Gpm', 1, 16), ('Gpm', 3, 16), ('Gpm', 7, 16), ('Gpm', 15, 16), ('T1aaa', 0, 35), ('T1aaa', 1, 35), ('T1aaa', 3, 35), ('T1aaa', 7, 35), ('T1aaa', 15, 35), ('T1aab', 0, 120), ('T1aab', 1, 120), ('T1aab', 3, 120), ('T1aab', 7, 120), ('T1aab', 15, 120), ('T2a', 0, 376), ('T2a', 1, 376), ('T2a', 3, 376), ('T2a', 7, 376), ('T2a', 15, 376), ('T2b', 0, 120), ('T2b', 1, 120), ('T2b', 3, 120), ('T2b', 7, 120), ('T2b', 15, 120)]
+mixed state strictly feasible; energy 16.0
+it   0  pobj 16.000000000000  dobj -737.500000000000  <X,S> 9.935e+02  pinf 9.97e-01  sig 9.6e-02 aS 1.000 aX 0.771  (1.6s)
+it   1  pobj 10.605900843817  dobj -232.067117754786  <X,S> 2.988e+02  pinf 2.28e-01  sig 2.9e-01 aS 1.000 aX 0.841  (1.3s)
+it   2  pobj -3.992829161768  dobj -110.649026090512  <X,S> 1.161e+02  pinf 3.62e-02  sig 9.9e-02 aS 0.410 aX 0.704  (1.4s)
+it   3  pobj -6.837839969325  dobj -48.573861259098  <X,S> 4.456e+01  pinf 1.07e-02  sig 3.1e-01 aS 0.672 aX 0.455  (1.4s)
+it   4  pobj -9.710410970352  dobj -37.836955610499  <X,S> 2.968e+01  pinf 5.84e-03  sig 1.7e-01 aS 0.534 aX 0.325  (1.4s)
+it   5  pobj -11.288994855027  dobj -31.323532785703  <X,S> 2.109e+01  pinf 3.94e-03  sig 4.2e-01 aS 0.571 aX 0.146  (1.4s)
+it   6  pobj -11.260342559638  dobj -29.691819975693  <X,S> 1.933e+01  pinf 3.37e-03  sig 2.0e-01 aS 0.749 aX 0.690  (1.4s)
+it   7  pobj -12.711983123703  dobj -20.919550987431  <X,S> 8.489e+00  pinf 1.05e-03  sig 3.3e-01 aS 0.974 aX 0.466  (1.4s)
+it   8  pobj -13.261542106447  dobj -18.677780754621  <X,S> 5.567e+00  pinf 5.58e-04  sig 4.7e-01 aS 1.000 aX 0.753  (1.3s)
+it   9  pobj -13.378117415440  dobj -16.653768690050  <X,S> 3.313e+00  pinf 1.38e-04  sig 1.7e-01 aS 0.772 aX 0.663  (1.3s)
+it  10  pobj -13.680718093828  dobj -15.106177066725  <X,S> 1.438e+00  pinf 4.65e-05  sig 5.4e-01 aS 1.000 aX 0.499  (1.3s)
+it  11  pobj -13.661970135920  dobj -14.769419162276  <X,S> 1.114e+00  pinf 2.33e-05  sig 3.9e-01 aS 1.000 aX 0.945  (1.0s)
+it  12  pobj -13.728744331006  dobj -14.200171726332  <X,S> 4.718e-01  pinf 1.28e-06  sig 1.2e-01 aS 0.836 aX 0.599  (1.1s)
+it  13  pobj -13.765436933879  dobj -13.978527367368  <X,S> 2.132e-01  pinf 5.14e-07  sig 5.8e-01 aS 1.000 aX 0.700  (1.1s)
+it  14  pobj -13.764706881976  dobj -13.915076452408  <X,S> 1.504e-01  pinf 1.54e-07  sig 6.3e-02 aS 0.914 aX 0.891  (1.0s)
+it  15  pobj -13.770469737704  dobj -13.795152369510  <X,S> 2.469e-02  pinf 1.67e-08  sig 1.1e-02 aS 0.944 aX 0.926  (1.2s)
+it  16  pobj -13.771071787398  dobj -13.773137746785  <X,S> 2.066e-03  pinf 1.24e-09  sig 2.3e-03 aS 0.948 aX 0.928  (1.2s)
+it  17  pobj -13.771113638280  dobj -13.771265188837  <X,S> 1.516e-04  pinf 8.75e-11  sig 4.9e-03 aS 0.946 aX 0.918  (1.1s)
+it  18  pobj -13.771115911344  dobj -13.771128895365  <X,S> 1.299e-05  pinf 6.87e-12  sig 1.2e-02 aS 0.945 aX 0.912  (1.2s)
+it  19  pobj -13.771116042480  dobj -13.771117315191  <X,S> 1.276e-06  pinf 1.92e-11  sig 4.1e-01 aS 1.000 aX 0.362  (1.2s)
+it  20  pobj -13.771116046329  dobj -13.771117039068  <X,S> 1.002e-06  pinf 9.63e-11  sig 8.5e-01 aS 1.000 aX 0.020  (1.0s)
+it  21  pobj -13.771116042823  dobj -13.771117036236  <X,S> 1.002e-06  pinf 9.38e-11  sig 1.8e-01 aS 1.000 aX 0.219  (1.3s)
+it  22  pobj -13.771116050095  dobj -13.771116858348  <X,S> 8.161e-07  pinf 8.35e-11  sig 2.9e-01 aS 1.000 aX 0.974  (1.4s)
+it  23  pobj -13.771116049463  dobj -13.771116298636  <X,S> 2.510e-07  pinf 2.30e-11  sig 6.7e-01 aS 1.000 aX 0.027  (1.2s)
+it  24  pobj -13.771116050202  dobj -13.771116296214  <X,S> 2.479e-07  pinf 1.87e-11  sig 8.9e-01 aS 1.000 aX 0.271  (2.0s)
+it  25  pobj -13.771116049641  dobj -13.771116288722  <X,S> 2.407e-07  pinf 1.27e-11  sig 9.5e-01 aS 1.000 aX 0.986  (1.2s)
+it  26  pobj -13.771116049543  dobj -13.771116277465  <X,S> 2.292e-07  pinf 4.55e-12  sig 3.0e-01 aS 1.000 aX 0.059  (1.2s)
+it  27  pobj -13.771116051271  dobj -13.771116268086  <X,S> 2.181e-07  pinf 4.42e-12  sig 9.9e-01 aS 1.000 aX 0.001  (1.8s)
+cholesky failed; stopping
+RESULT pobj -13.771116051271 dobj -13.771116268086 gap 2.181e-07 pinf 4.42e-12

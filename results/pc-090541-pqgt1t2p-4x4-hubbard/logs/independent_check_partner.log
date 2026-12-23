@@ -1,0 +1,39 @@
+[   0.0s] Wick engine brute-force validated on Q2 (random complex state): max error = 3.331e-16
+
+==================== CHECK A: PRIMAL ====================
+[   0.0s] Loaded primal_4x4.json: d=4, U=4, nG=172, nD=5, den=55340232221128654848 (66 bits)
+[   0.7s] A1 ok: orbit reconstruction 100% consistent! Entries visited by 172 orbits = 357952, strictly nonzero = 357952
+[   0.7s]    (Listed orbits with num==0: 0; note G4_int has 0 elsewhere)
+[   0.9s] A2 ok: EXACT contractions verified! same_bad=0, opp_bad=0, tr_up/den=8, tr_dn/den=8
+[   0.9s] A3 ok: exact E = -15504897944169701/1125899906842624
+[   0.9s]        E (decimal) = -13.771115753664365  (target: -13.771115753664365)
+[   0.9s]        diff = +0.000e+00
+[   0.9s]        kinetic = -20.891598225486, 4*D = 7.120482471822, D/site = 0.111257538622
+[   0.9s] A4: Eigenvalues of full condition matrices (float64):
+[   0.9s]   g1         (  16x  16): min = +3.646805e-02, 2nd = +7.890353e-02, max = 0.963532, sym_err = 0.0e+00
+[   0.9s]   h1         (  16x  16): min = +3.646805e-02, 2nd = +7.890353e-02, max = 0.963532, sym_err = 0.0e+00
+[   0.9s]   Paa        ( 120x 120): min = +2.429372e-03, 2nd = +2.429372e-03, max = 0.887355, sym_err = 0.0e+00
+[   0.9s]   Pab        ( 256x 256): min = +2.503174e-09, 2nd = +2.503174e-09, max = 0.939972, sym_err = 0.0e+00
+[   0.9s]   Qaa        ( 120x 120): min = +2.429372e-03, 2nd = +2.429372e-03, max = 0.887355, sym_err = 0.0e+00
+[   0.9s]   Qab        ( 256x 256): min = +2.503174e-09, 2nd = +2.503174e-09, max = 0.939972, sym_err = 0.0e+00
+[   1.0s]   G00        ( 512x 512): min = -1.524148e-17, 2nd = +2.669840e-09, max = 11.751861, sym_err = 0.0e+00
+[   1.0s]   Gpm        ( 256x 256): min = +2.793823e-09, 2nd = +1.348232e-03, max = 1.987429, sym_err = 0.0e+00
+[   1.1s]   T1aaa      ( 560x 560): min = +1.614978e-02, 2nd = +1.614978e-02, max = 0.817621, sym_err = 0.0e+00
+[   2.8s]   T1aab      (1920x1920): min = +2.363303e-09, 2nd = +2.363303e-09, max = 0.881661, sym_err = 0.0e+00
+[   4.0s]   T2b        (1920x1920): min = +2.566417e-09, 2nd = +2.566417e-09, max = 1.957945, sym_err = 0.0e+00
+[   4.0s]   Building T2a (6016x6016)...
+[  61.4s]   T2a        (6016x6016): min = +1.181411e-10, 2nd = +1.181411e-10, max = 11.751467, sym_err = 0.0e+00
+[  61.4s] A5: Building T2' (6032x6032) with L = a_{k,u} and checking 16 null vectors n_k...
+[  61.8s] A5: max ||M_t2p @ n_k||_2 over k=0..15 = 2.291e-15
+[  95.0s]   T2ap       (6032x6032): min = -5.903100e-16, 2nd = -5.153198e-16, max = 11.753141, sym_err = 0.0e+00
+[  95.0s]     (count of |eig| < 1e-11: 16; expect 16 null vectors!)
+
+==================== CHECK B: DUAL ====================
+[  95.2s] Loaded dual_4x4.json.gz: d=4, U=4, K=60, #blocks=58
+[  95.4s] B2 ok: checked 58 blocks. Smallest eigenvalue overall: +1.000001e-10 at ('T2a', 7)
+[  95.4s]    Blocks with eig < -1e-12: 0 []
+[ 108.0s] B1: max symmetry error of B_w across all 58*3 blocks = 5.551e-17, max |<X_k, B_k>| = 5.410
+[ 108.0s]   primal_4x4 : l(H) = -13.771115753664, sum <X,B> = +0.000000456981, Q(l) = -13.771116210645, Q - target = +1.081e-10
+[ 108.0s]   max_mixed  : l(H) = +16.000000000000, sum <X,B> = +29.771116210730, Q(l) = -13.771116210730, Q - target = +2.314e-11
+[ 108.0s]   Neel_avg   : l(H) = +0.000000000000, sum <X,B> = +13.771116210717, Q(l) = -13.771116210717, Q - target = +3.579e-11
+[ 108.0s] DONE.
