@@ -1,0 +1,50 @@
+p = 131/200, K = 10 layers
+  ok   1/2 < p < 1
+[A] layer table: phi_hat(h,h') >= 1 - f_{h,h'} (exact f, denominator 200^130)
+  ok   phi_hat >= 1 - f for all 100 pairs
+  ok   0 <= phi_hat <= 1
+  ok   r = phi_hat(K,K) > 0
+       r = phi_hat(K,K) = 673098847717/1000000000000 = 0.673098847717 ; exact 1 - f_0 = 0.673098847716788
+       sha256 of exact numerators of f: 5b1eed737ddd6066eafad568ccd0849183f80873360fdbd549149e0600a7e4c4
+[B] the quadratic  r z U^2 - Y U + Z = 0
+  ok   coefficient of U^2 is exactly r z
+  ok   Y(0) = 1
+  ok   Z(0) = w
+  ok   the five hatted polynomials have zero constant term
+       deg Y = 19, deg Z = 27
+[C] the sequence a_n (exact rationals, n <= 63)
+  ok   a_1 = w
+  ok   a_n = (Y_n + b_n)/(2r) for 1 <= n <= 63
+  ok   a_n > a_{n+1} > 0 for 1 <= n <= 62
+[D] majorants: hatted polynomials dominate the true ones coefficientwise
+  ok   J_hat >= J (coefficients 0..9)
+  ok   K_hat >= K (coefficients 0..9)
+  ok   Lam_hat >= Lam (coefficients 0..9)
+  ok   Lam0_hat >= Lam0 (coefficients 0..18)
+  ok   Gam_hat >= Gam (coefficients 0..18)
+[E] the polynomial P = Y^2 - 4 r z Z = 1 - c_1 z + sum_{i>=2} c_i z^i, degree 38
+  ok   P(0) = 1
+  ok   c_1 > 0
+  ok   c_i >= 0 for 2 <= i <= 38
+  ok   c_1 > sum_{i>=2} i c_i
+  ok   P(1) > 0
+       c_1 = 1.024402045722, sum i c_i = 0.083188, P(1) = 2.997566e-03
+  ok   n0 >= 3D/2 and n0 > D
+  ok   (1 - 3/(2 n0)) c_1 - sum c_i kappa^(i-1) >= 1/kappa  (n0 = 60, kappa = 2)
+       left side = 0.726954
+  ok   b_{n0-D} > 0
+  ok   0 < b_k <= b_{k-1} <= kappa b_k for 23 <= k <= 59
+  ok   deg Y < n0
+[F] rho > 0
+  ok   Y(1) < 2 r
+       rho > 1 - Y(1)/(2r) >= 0.383123212 (rounded down)
+       theta(p) >= rho * (1 - f_0) >= 0.257879793 (rounded down)
+  ok   theta lower bound > 0
+  ok   theta lower bound >= 2578/10000
+[G] consistency checks, not needed for the proof (series to order 40)
+  ok   G_n = Nhat_n for 1 <= n <= 40 (the quadratic encodes G = Nhat)
+  ok   direct chain-sum bound Nb_n <= G_n for 1 <= n <= 40
+       smallest relative slack (G_n - Nb_n)/G_n over 2 <= n <= 40: 9.297e-10
+
+ALL CHECKS PASSED  (31 checks)
+Conclusion: theta(131/200) >= 0.257879 > 0, hence p_c <= 131/200 = 0.655
