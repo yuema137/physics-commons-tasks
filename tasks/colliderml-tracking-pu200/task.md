@@ -1,7 +1,8 @@
 # Track finding at pileup 200 on ColliderML: more complete tracks, or good tracks fast enough for a trigger
 
-Version 1.0, 2026-12-23. "Not yet computed" marks values that nobody has measured; the procedure is given. Section 14
-lists what is not yet available, including the checker. The place of every number is in `sources.md`. "Our own
+Version 1.1, 2026-12-23. "Not yet computed" marks values that nobody has measured; the procedure is given. Section 14
+lists what is not yet available. `SCORING.md` defines the scoring exactly and decides in case of doubt; `README.md` gives
+the commands; `CHANGES-v1.1.md` lists the changes. The place of every number is in `sources.md`. "Our own
 pre-publication test" means a check we made on part of the released data; method and sample are given.
 
 ## 1. Summary
@@ -14,7 +15,7 @@ pre-publication test" means a check we made on part of the released data; method
 | Kind | `reconstruction` |
 | Data origin | `released simulation` (ColliderML Release 1, Geant4, used as released) |
 | Proposer(s) | Yue Ma &#124; Halıcıoğlu Data Science Institute, University of California San Diego &#124; &#124; yuema137 &#124; proposer |
-| Version | 1.0, 2026-12-23 |
+| Version | 1.1, 2026-12-23 |
 
 | Track | Ranked quantity | L1 | L2 | L3 | L4 |
 |---|---|---|---|---|---|
@@ -96,8 +97,9 @@ event, with many more low-momentum and displaced particles.
 | Download command | `hf download CERN/ColliderML-Release-1 --repo-type dataset --revision 85c02c115f661ba9d9380e157319189fb3c0167b --include "data/ttbar_pu200_tracker_hits/*" "data/ttbar_pu200_particles/*" "data/ttbar_pu200_tracks/*"` |
 | Evaluation inputs | ODD geometry, material map and geometry-id map from `config/` of `OpenDataDetector/Track-And-Field-Public`, tag `v1.2.1-paper` |
 
-`data_manifest.json` will list path, size and SHA-256 of every file, taken from the Hugging Face file listing at the
-pinned revision, which publishes a SHA-256 per file.
+`data_manifest.json` lists path, size and SHA-256 of every file, taken from the Hugging Face file listing at the pinned
+revision. `download.py` checks them. With `--trim` it keeps only the test and validation events, which is enough for
+scoring.
 
 `hit_id` is not a column. It is the position (from 0) of a hit in the per-event lists, and `tracks.hit_ids` uses the
 same index.
@@ -106,9 +108,9 @@ same index.
 
 ### Allowed inputs (whitelist)
 
-A public script, `make_inputs.py` (not yet available), will build an input file with only these fields. It puts the hits
-of each event in random order and replaces event ids by random labels. The file must not keep the original row number in
-any index or metadata. Evaluator reruns use a new order and new labels.
+`make_inputs.py` builds input files with only these fields. It puts the hits of each event in a shuffled order and
+replaces event ids by labels; both follow from a seed (`SCORING.md` section 8). The seed for submissions is `public`.
+Evaluator reruns use another seed.
 
 | Field | Type | Notes |
 |---|---|---|
@@ -144,10 +146,10 @@ comes from the measured positions.
 |---|---|---|
 | `event_id` | uint64 | event label |
 | `hit_id` | uint64 | hit index as given in the input file |
-| `predicted_track_id` | int64 | track label, unique within the event; `-1` if the hit is on no track |
-| `track_rank` | int64 | order of preference within the event, 1 is best; unique per track; ignored for `-1` |
+| `predicted_track_id` | int64 | track label, 0 or larger, unique within the event; `-1` if the hit is on no track |
+| `track_rank` | int64 | order of preference within the event, 1 is best, gaps allowed; unique per track; ignored for `-1`, where it may be null |
 
-A hit may be on several tracks (one row each). Every hit appears at least once. A repeated triple is an error. This is
+Rows may be in any order. A hit may be on several tracks (one row each). Every hit appears at least once. A repeated triple is an error. This is
 the schema of the published evaluation, with a rank in place of its optional score. One file is submitted per training
 seed. Each has about 2.5 billion rows, so write it event by event.
 
@@ -159,17 +161,26 @@ the test set was evaluated.
 
 | Set | Events |
 |---|---|
-| **Test** | the published list of arXiv:2612.25133: `configs/events/ttbar_pu200_test.json`, tag `v1.2.1-paper`, SHA-256 `84e2a7c9eb15d8a89d53915d16e557a3b0be0c06a4ddee76e38b19a9521d620e`, 10,000 ids. **9,998 are scored**: events 31298 and 89521 have hits without a truth link and are excluded, as in the paper |
+| **Test** | the published list of arXiv:2612.25133: `configs/events/ttbar_pu200_test.json`, tag `v1.2.1-paper`, SHA-256 `84e2a7c9eb15d8a89d53915d16e557a3b0be0c06a4ddee76e38b19a9521d620e`, 10,000 ids. **9,998 are scored**: events 31298 and 89521 are excluded, as in the paper, which names measurements without truth associations as the reason |
 | **Validation** | the 2,000 smallest `ttbar_pu200` ids from 90,000 upwards that are not on the test list. They run from 90000 to 92228. SHA-256 of the list written as compact JSON: `dd3a478d2c0a24ef43f1d828e14951bd2793bbb05b08bd892afe7dd17612d43d` |
 | **Training** | the other 88,000 `ttbar_pu200` events; and `ttbar_pu0` events once the overlap list below is published |
 
-A validation event in which any hit has a particle id missing from `particles` is skipped, and its id is reported.
+**Hits without a particle.** In 5 of 500 events of our own test, 1 to 16 hits have a particle id that is missing from
+`particles`; one of the 5 is a scored test event. Such events stay in the test and validation sets. The hits belong to no
+particle: they count in the length of a track, but match nothing. The published evaluation does the same.
 
 **No other sample may be used for training.** Some collisions occur in more than one sample of the release, and this
 decides which samples are allowed. `pileup_only_pu0` shares collisions with some `ttbar_pu200` events. In our own
-pre-publication test we compared the exact energies of the primary particles, collision by collision, for two pairs of
-files. 4,924 of 7,779 and 3,706 of 7,767 collisions of the pileup-only files also occur in `ttbar_pu200`, in 32 and 24
-events. Five of these are test events (41479, 41483, 41493, 90025, 90037). The dataset card says that pileup is not
+test we compared the exact energies of the primary particles, collision by collision and by the rule of step 3 below, for
+two pairs of files:
+
+| `pileup_only_pu0` file (events) | `ttbar_pu200` file (events) | Collisions of the first file with at least 5 primary particles | Of these, found in the second file | In events |
+|---|---|---|---|---|
+| 500 (5,000,000 to 5,009,999) | 900 (90,000 to 90,099) | 7,738 | 4,926 | 32: 90,016 to 90,047 |
+| 42 (420,000 to 429,999) | 414 (41,400 to 41,499) | 7,725 | 3,707 | 24 between 41,473 and 41,499 |
+
+File k is `train-<k, five digits>-of-01000.parquet` in `data/pileup_only_pu0_particles` or `data/ttbar_pu200_particles`, at the revision
+of section 3. Five of these events are test events (41479, 41483, 41493, 90025, 90037). The dataset card says that pileup is not
 reused in other `pu200` events, and our partial reads agree with that. The remaining samples have not been checked in
 full, so they are not allowed either.
 
@@ -180,27 +191,36 @@ full, so they are not allowed either.
    exact float32 values, sorted.
 2. Index every collision of all validation and test events. Compare with every collision of all other `ttbar_pu200`
    events and all `ttbar_pu0` events, reading every file.
-3. Two collisions match if at least 5 energies are identical and these are at least half of the smaller list. Collisions
-   with fewer than 5 primary particles are skipped (our choice).
+3. Two collisions match if at least 5 energies are identical and these are at least half of the smaller list. Identical
+   means the same 32 bits; there is no tolerance for rounding. A value that occurs several times counts as often as it
+   occurs in both lists. The order, the event number and the number of the collision do not matter. Collisions with fewer
+   than 5 primary particles are skipped (our choice).
 4. Every training event with a match goes on a published forbidden list, `overlap_forbidden.json`.
 
-Status: not yet run in full. In our own pre-publication test (exact energies, part of the files) we found no repeated
+The program is `overlap_search.py`; section 7 of `README.md` has the commands. It writes the list only after a complete
+search. A copy whose energies were all recomputed or rounded would not be found.
+
+Status: not yet run in full. In our own pre-publication test on part of the files we found no repeated
 collision among 1,800 `pu200` events, and no shared hard scatter between 20,000 `ttbar_pu0` and 1,100 `ttbar_pu200`
 events. The second result still allows a randomly spread overlap of up to about 14% (95%).
+This early test compared only the two largest energies and the number of primary particles of each collision, not the rule
+of step 3. In the two file pairs above, that short key missed 3 of 8,633 matches.
 
 **What the published baselines did.** The 128 events that the paper used to compare checkpoints and set thresholds lie
 inside its test list. They are 1.3% of it, so any effect is small. The checker also reports results on the 9,870 scored
 events without them. Their ids are in `paper/results/hit-filter/graph-calibration.json.zst` of the same tag.
 
-**Released checkpoints and the validation set.** The paper trained on 80,000 events outside its test list, but we found
-no published list of their ids. The checkpoints have therefore probably seen most of our validation events, and their
-validation scores may be too good.
+**Released checkpoints and the validation set.** The paper trained on 80,000 events outside its test list. It
+publishes no list of their ids, but the list can be rebuilt: the public data reader splits the 100,000 ids with a fixed
+seed (44), and our rebuild gives exactly the published test list (`reference/paper_split.py`). By this rebuild, 1,765 of
+our 2,000 validation events were training events of the paper and 235 were in its own validation set. Validation scores
+of the released checkpoints are therefore probably too good, except on those 235 events.
 
 **Leaderboard models.** The ColliderML leaderboard holds out ids 90,000 to 99,999, and only 1,049 of our test events are
 in that range. Models trained for it have normally trained on our test events and are not eligible.
 
-`split_check.py` (not yet available) will confirm the list hashes and sizes, check that training ids are disjoint from
-validation, test and forbidden ids, and must fail when one test id is planted in the training list.
+`split_check.py` confirms the list hashes and sizes, checks that training ids are disjoint from validation, test and
+forbidden ids, and tests itself with a planted test id.
 
 ## 6. Ground truth
 
@@ -210,7 +230,7 @@ validation, test and forbidden ids, and must fail when one test id is planted in
   so the hits are cleaner than in a real detector.
 
 Kinematics use the particle's production values: pT = sqrt(px² + py²), η = asinh(pz / pT), ρ = sqrt(vx² + vy²).
-Intervals include their lower edge only.
+Intervals include their lower edge only. `SCORING.md` section 3 gives the same cuts as comparisons of squares in binary64.
 
 | Selection | Definition | Particles in the 9,998 events |
 |---|---|---|
@@ -237,9 +257,9 @@ Two steps come first, for submissions and references alike:
 2. **Duplicate clean-up.** Go through the tracks of an event in the order of `track_rank`. Remove a track if more than
    50% of its hits are on one single track already kept.
 
-All metrics use the kept tracks. For the references, the rank follows the method's own track score if it has one, and
-otherwise the number of hits, largest first. Ties go to the smaller track label. In our own pre-publication test on 100
-events of the CKF tracks, the clean-up changed no metric. Its effect on GraphMF-kNN, which has more duplicates, is not
+All metrics use the kept tracks. For the references, the rank is the number of hits, largest first (the public code
+does not write out a score per track). Ties go to the smaller track label. In our own test on 500
+events of the CKF tracks, the clean-up changed no count. Its effect on GraphMF-kNN, which has more duplicates, is not
 yet computed.
 
 For a track t with n_t hits, let p be the particle with most hits on t (ties: smaller `particle_id`), and m the number
@@ -247,7 +267,9 @@ of its hits on t.
 
 - purity(t) = m / n_t
 - completeness(t) = m / n_p
-- t is **matched to p at level f** if purity ≥ f and completeness ≥ f. "Loose" is f = 0.5, "tight" is f = 0.9.
+- t is **matched to p at level f** if purity ≥ f and completeness ≥ f. "Loose" is f = 0.5, "tight" is f = 0.9. These are
+  comparisons of integers, for example 10·m ≥ 9·n_t. The paper's own 0.75 level uses purity only, so it cannot be compared
+  with ours.
 
 ### 7.2 Physics metrics
 
@@ -280,9 +302,13 @@ Reported for: ε at f = 0.5, 0.75, 0.9 and 1.0 for T, P and H; ε(T) at 0.5 and 
 
 **High-pT efficiency** ε_high is ε(T, 0.9) for 8.11 ≤ pT < 100 GeV (66,689 particles).
 
-### 7.3 Track-parameter resolution
+### 7.3 Track fit and track-parameter resolution
 
-This can be defined from public files. Fit every scored track with the Kalman filter of the published evaluation
+**Reported only: no level depends on this section.** The fit is external floating-point software, and the result can
+depend on the processor. macOS arm64 and emulated Linux x86-64 fitted and passed the same tracks, and the numbers agree
+to a relative 1.7e-6; native x86-64 is untested (`SCORING.md` section 12). `reference/fit_tracks.py` runs the fit.
+
+Fit every scored track with the Kalman filter of the published evaluation
 (`tracking_core`, tag `v1.2.1-paper`, ACTS 48.5.0; 3 T field; χ² cut 100; triplet seed with 10 mm minimum transverse
 spacing). Keep fits with pT ≥ 0.9 GeV, at least 7 measurements, at most 2 holes and at most 2 outliers. For tracks
 loosely matched to T, histogram fitted minus true value for d0, z0, φ, θ, q/p and relative q/pT. The resolution is
@@ -303,7 +329,7 @@ computed before the clock starts. All stages run in one program, one after anoth
 
 | Metric | Definition |
 |---|---|
-| **Throughput R** (ranked) | events per second and per GPU, over the first 1,000 scored test events in list order. Batching and overlapping stages are allowed and stated. Total events divided by total wall time; 10 passes |
+| **Throughput R** (ranked) | events per second and per GPU, over the first 1,000 scored test events in list order. Batching and overlapping stages are allowed and stated. 10 passes; R is the mean over passes of (events / wall time of the pass) |
 | Single-event latency | wall time for one event alone, no batching. Median, 16th, 84th and 99th percentiles over the same 1,000 events. Reported, not ranked |
 | Latency at the ranked setting | for each event, the time from the moment the program starts to read the hits of its batch from CPU memory to the moment its track list is in CPU memory, at the settings used for R; median and 99th percentile. Waiting for a batch to fill is not included |
 | Stage profile | time of each stage in the single-event run |
@@ -312,22 +338,42 @@ computed before the clock starts. All stages run in one program, one after anoth
 | FPGA results (optional) | device, clock, latency, throughput, resource use. Listed separately |
 | Compute | number of models trained and used, hardware, GPU-hours of the final trainings and of the whole development |
 
+`SCORING.md` section 7 fixes the timing procedure step by step, and `example/time_it.py` is a template.
+
 Throughput and latency answer different questions. Throughput sets how many GPUs a trigger farm needs. Latency sets how
 long events must be buffered. Large batches can raise the first and worsen the second, so both are reported.
 
 ### 7.5 Uncertainties, including training seeds
 
-A learned method is trained at least **3 times** with different seeds and otherwise identical settings. A run means the
+**What counts as trained.** A method is trained if any number that it uses was chosen by a program that used data. This
+includes a grid search and a fit. Cuts set by hand do not count, but the signed statement describes them. Declared public
+weights used unchanged do not count either.
+
+**Fit and choose.** In the training manifest, `fit` sets the parameters of a model, including network weights, by
+optimisation. `choose` selects among a finite list of settings, thresholds or stopping times. A grid search or a threshold
+choice on validation events is `choose` and is allowed, also as the only step of a method that uses data. `fit` on
+validation events is refused.
+
+A trained method is trained at least **3 times** with different seeds and otherwise identical settings. A run means the
 whole system: an ensemble retrains all its members for each run. All runs of the final setting are reported, and none
 may be left out.
 
-For n runs, let m be the mean of a metric over runs, s the standard deviation between runs, and b the bootstrap error of
-m from resampling events (1,000 resamples, seed 0, the same events for all runs). The one-sided 95% bound is
+For n runs, let m be the mean of a metric over runs, s the standard deviation between runs, and b the error of m from the
+finite number of events. b has a closed form and uses no random numbers. For a metric R = ΣA/ΣB with sums over N events,
+
+    u_i = mean over runs of (A_i − R·B_i) / ΣB,     b² = N/(N − 1) · Σ u_i²
+
+The one-sided 95% bound is
 
     m − t · sqrt(s²/n + b²)    (plus sign for metrics where smaller is better)
 
 where t is the 95% point of Student's t with n − 1 degrees of freedom: 2.92 for n = 3, 2.13 for n = 5, 1.83 for n = 10.
-A method without training, or one that uses declared public weights unchanged, has a single run and uses m ∓ 1.645 b.
+`SCORING.md` section 6 gives the table and the exact comparison with a limit, which has no rounding error. A method
+without training, or one that uses declared public weights unchanged, has a single run and uses m ∓ 1.645 b.
+
+**Equal runs.** Two runs of a trained method with the same scored tracks in every event are refused, unless
+`submission.json` explains them in `equal_runs_explained`, for example because the training is deterministic. Accepted
+equal runs count as separate runs, and the verdict states that they are equal.
 
 **More seeds help.** The published seed spread is 0.49 pp for GraphMF at pileup 0; at pileup 200 it is
 unknown. With that spread the bound lies 0.83 pp below the mean for 3 runs, 0.47 pp for 5 and 0.28 pp for 10.
@@ -335,21 +381,29 @@ unknown. With that spread the bound lies 0.83 pp below the mean for 3 runs, 0.47
 The bound on R uses the 10 timing passes in the same way, with n = 10 and b = 0. Speed submissions are timed with one
 run and checked for quality with all runs. **The timed program must be the one that made the submitted predictions**,
 with the same weights, precision, thresholds and batch size. The track lists from the timing run are saved and scored,
-and every quality metric must agree within 0.1 pp with the submitted predictions on the same 1,000 events.
+and five metrics must agree within 0.1 pp with the submitted predictions of that run on the same 1,000 events: ε(T, 0.9),
+ε_high, ε(T, 0.5), the fake rate and the duplicate rate. Otherwise the submission is refused.
 
 ## 8. Checker specification and validity
 
-**The checker is specified here but not yet written.** `check.py` reads the predictions, the event map and the truth,
-computes section 7, applies section 9 and prints the Commons JSON line. It refuses a submission, with a reason, when:
+`check.py` reads the predictions, the event map and the truth, computes section 7 except the fit, applies section 9 and
+prints the verdict as one line of JSON, in the format of the physics-commons platform. It refuses a submission, with a reason, when:
 
 - a file is missing or malformed, or an id or rank is not an integer;
 - an event or hit is missing or unknown, a (event, hit, track) triple is repeated, a track has two ranks, two tracks of
   an event share a rank, or a hit has both a `-1` row and a track row;
-- fewer than 3 runs are given for a method that was trained or fine-tuned for the submission;
-- the training manifest is missing, lists a sample not allowed in section 5, or fails `split_check.py`;
-- the signed statement, the number of test evaluations or the compute report is missing.
+- fewer than 3 runs are given for a trained method (7.5), or two of its runs have the same scored tracks in every event
+  and `submission.json` has no text `equal_runs_explained`;
+- the training manifest is missing, lists a sample not allowed in section 5, fails `split_check.py`, or lists no
+  event (`fit` or `choose`) although the method was trained;
+- the signed statement, the number of test evaluations or the compute report is missing, or still holds the example text
+  of the templates;
+- for Speed, the timing file is missing or incomplete, or its track lists disagree with the submission (7.5).
 
-**The checker must first reproduce published counts.** This needs no GPU. Applied to the released `tracks` table on the
+`SCORING.md` section 2 has the complete list.
+
+**The checker must first reproduce published counts.** This needs no GPU. `verify_ckf.py` does it file by file, but the
+full count has not been run yet. Applied to the released `tracks` table on the
 9,998 events without the duplicate clean-up, it must give the published CKF counts:
 
 | Quantity | Count |
@@ -360,22 +414,25 @@ computes section 7, applies section 9 and prints the Commons JSON line. It refus
 | Duplicates, T | 676 |
 
 Any difference must be explained before the checker is used, and the counts with the clean-up will be published next to
-these. In our own pre-publication test, a separate short scorer applied to the CKF tracks of 100 events gave 82.72 ±
-0.14 (tight) and 96.28 ± 0.06 (loose), against the published 82.92 and 96.38. Two places where our rules might differ
-from ACTS are ties for the majority particle, and `primary` for ACTS's own secondary flag. The number of particles in T
-agrees on those 100 events (806 against 808.6 per event); only the full count can prove it.
+these. In our own test on 500 events of five files, `check.py`'s scoring gave 83.00 ± 0.07 (tight) and 96.39 ± 0.03 (loose),
+against the published 82.92 and 96.38. For the 100 of these events that are on the test list, the number of scored tracks
+was equal to the published number of each event. Two places where our rules might differ from ACTS are ties for the
+majority particle, and `primary` for ACTS's own secondary flag. Only the full count can prove that they agree.
 
 ```json
 {"valid": true, "level": null, "verification": 0, "milestone": null, "score": 0.0, "improves_record": false, "message": "track=accuracy; achieved=L2; full metric vector in metrics.json"}
 ```
 
-`score` is the bound on ε(T, 0.9) or on R; the mean is reported next to it and decides Accuracy L2. `level` keeps its
-Commons meaning (evidence grade); the achievement level L1 to L4 goes into `message`. The full vector is written to
-`metrics.json` and always published.
+`score` is the bound on ε(T, 0.9) or on R; the mean is reported next to it and decides Accuracy L2. The
+achieved level L1 to L4 is in `message`, and is `achieved_level` in `metrics.json`. `level` and `milestone` are fields of
+the platform's format that this task does not use; they are always null. The full vector is written to `metrics.json` and
+always published. `score` is null if there is no such value.
 
 ## 9. Levels
 
-No metrics are combined into one number. Every line of a level must hold. **Limits are one-sided 95% bounds of section
+No metrics are combined into one number. Every line of a level must hold, and the achieved level is the highest one whose
+own lines all hold; a level does not need the lower ones. The limits are repeated with their exact kind in `SCORING.md`
+section 10, and a test compares the two tables. **Limits are one-sided 95% bounds of section
 7.5**: lower bounds for efficiencies and throughput, upper bounds for fakes and duplicates. The one exception is
 Accuracy L2, where every limit applies to the mean over the reported runs.
 
@@ -386,7 +443,6 @@ Accuracy L2, where every limit applies to the mean over the reported runs.
 | **ε(T, 0.9)** at least [%] | 82.8 | 93.01 (mean) | 94.3 | 97.5 |
 | ε_high at least [%] | reported | 89.9 | 89.9 | **93.2** |
 | ε(T, 0.5) at least [%] | 95.9 | 98.4 | 98.4 | 98.4 |
-| ε(T, 0.5) after the fit at least [%] | reported | 96.8 | 96.8 | 96.8 |
 | Fake rate at most [%] | 3.4 | 0.475 | 0.475 | 0.475 |
 | Fakes per event at most | 52 | 4.33 | 4.33 | 4.33 |
 | Duplicate rate at most [%] | 0.606 | 0.606 | 0.606 | 0.606 |
@@ -422,7 +478,6 @@ with a non-public calibration by cluster size.
 | ε(T, 0.9) at least [%] (reference − 1.0 pp) | 91.7 | 91.7 | 92.3 | 92.3 |
 | ε_high at least [%] (reference − 1.0 pp) | 85.9 | 85.9 | 89.9 | 89.9 |
 | ε(T, 0.5) at least [%] | 98.4 | 98.4 | 98.4 | 98.4 |
-| ε(T, 0.5) after the fit at least [%] | 96.4 | 96.4 | 96.8 | 96.8 |
 | Fake rate at most [%] | 1.4 | 1.4 | 0.475 | 0.475 |
 | Fakes per event at most | 22.9 | 22.9 | 4.33 | 4.33 |
 | Duplicate rate at most [%]; per event | 0.606; 5.09 | same | same | same |
@@ -450,16 +505,17 @@ removed overhead are all valid gains.
 - **The public module map** (`modulemap_newcuts_selected996_clean`, a table of sensor triplets that particles connect,
   from the same Zenodo record as the checkpoints) is allowed on both tracks at every level when declared. It does not
   count as public weights. Its records say that it was made from training statistics, and a path name points to 80,000
-  events. The ids of those events are not published, so we could not check them against the test list. The 300 events
+  events. These are probably the 80,000 training events of the paper, which exclude the test list (section 5), but no
+  record confirms it. The 300 events
   used to tune and confirm its cuts are listed, and none is a test event.
 - **Records.** Accuracy: a result at L2 or above whose bound on ε(T, 0.9) is above the record's mean. Speed: a result at
-  L2 or above whose bound on R is at least 1.2 times the record's R, or which reaches a higher level. Otherwise it is a
+  L2 or above whose bound on R is at least 1.2 times the record's R, or which reaches a higher level. A record at a lower level is possible if it is 1.2 times faster. Otherwise it is a
   tie, and the earlier submission is listed first. Limits do not follow the record, so quality cannot drift down from
   record to record.
 
 **Why these tolerances.** They are our choices. 1.0 pp is about twice the known seed spread, because the bounds include
-that spread. The limits on ε(T, 0.5), before and after the fit, are 0.5 pp below the published values; for the GNN
-columns the limit before the fit is that of GraphMF-kNN. Fake and duplicate limits are the published GraphMF-kNN values
+that spread. The limits on ε(T, 0.5) are 0.5 pp below the published value of GraphMF-kNN, in all columns except L1 of the
+Accuracy track. Fake and duplicate limits are the published GraphMF-kNN values
 plus 0.10 pp, or times 1.25 per event. For the L1 and GNN columns they are the published values with a similar small
 allowance. Limits per event are needed as well as rates, because many easy extra tracks lower a rate without removing
 one fake.
@@ -500,7 +556,7 @@ pileup 200.
 **Not measured yet.** These values will come from running the released checkpoints (Zenodo
 10.5281/zenodo.25206338) and code through `check.py`:
 
-- all values after the clean-up, high-pT duplicate rates, and event-bootstrap errors;
+- all values after the clean-up, high-pT duplicate rates, and event errors;
 - throughput and end-to-end latency as defined in 7.4. The published times are sums of separately timed stages, some
   with input already on the GPU, and the networks and the GNN track builder ran under different PyTorch versions. **No
   end-to-end time of a joined program is published**;
@@ -520,8 +576,9 @@ per bin). Procedure:
 
 1. Run both released checkpoints on the scored test events. The merge has no free setting to tune, so one run is enough.
    Validation events are not suitable here, because the checkpoints were probably trained on most of them (section 5).
-2. Take all tracks of both and fit each as in 7.3. Rank fitted tracks before failed ones, then by number of hits (more
-   first), then by χ² per degree of freedom (smaller first).
+   `reference/run_references.sh` is a script for this; it has never been run, because it needs a GPU.
+2. Take all tracks of both and fit each as in 7.3. Rank tracks whose fit returned a result before the others, then by number of hits (more
+   first), then by χ² per degree of freedom (smaller first), then GraphMF-kNN before GNN, then by smaller label.
 3. Apply the clean-up of 7.1 and score. Publish the result next to both single methods on the same events.
 4. If the merge beats GraphMF-kNN within the L2 limits, list it as the best known reference. If this happens before the
    first result at L2 or above is accepted, set L2 to its value minus 0.3 pp, and L3 to the larger of 94.3% and its
@@ -548,14 +605,21 @@ metric, and cannot be compared.
 
 ## 11. Submission
 
-- one prediction file per run, for the 9,998 events, and the chosen track;
-- code and commit, environment or container, inference files with hashes;
-- training manifest: every sample and event id used, and for what; seeds of all runs;
-- compute report (7.4): number of models, hardware, GPU-hours;
-- number of times the test set was evaluated;
-- declared public weights or outputs, if any;
-- the signed statement of the anti-reward-hacking rules;
-- for Speed, the timing script and its raw output.
+A submission is one directory. `example/templates/` has a template of each file, and `example/run_finder.py` writes a
+complete example. `SCORING.md` section 2 gives the type of every field and the refusal rules. Integers are written with digits
+only: `3.0`, `1e3`, `true` and `false` are refused.
+
+| File | Content |
+|---|---|
+| `submission.json` | `track` (`accuracy` or `speed`); `trained` (true if any number used by the method was chosen by a program using data, including a grid search or a fit; see 7.5); `public_weights` (list of declared public weights or outputs, empty if none); `public_module_map` (true or false); `runs` (list of objects with `seed` and `predictions`, the file name); `test_evaluations` (integer); `equal_runs_explained` (text, only if two trained runs have the same scored tracks) |
+| prediction files | one per run, for the 9,998 events (section 4) |
+| `training_manifest.json` | `samples`: list of `sample`, `use` (`fit` or `choose`, see 7.5) and `events` (ids of that sample, or pairs `[first, last]`) |
+| `statement.json` | the signed statement of the anti-reward-hacking rules: `what_was_tried`, `artefact_checks`, `no_forbidden_shortcut_was_used`, `signed_by`, `date` |
+| `compute.json` | `models_trained`, `models_used`, `hardware`, `gpu_hours_final`, `gpu_hours_development` |
+| `timing.json` and its track lists | Speed only: output of the timing script (`SCORING.md` section 7) |
+
+Also give, as links: code and commit, environment or container, inference files with hashes, and for Speed the timing
+script.
 
 Interface for reruns: `init(artifact_dir)`, untimed, and `predict(events) -> tracks`, timed.
 
@@ -584,16 +648,15 @@ the definitions handle them.
 | Incomplete timing | one clock for the full process on a named card (7.4) |
 | Many easy tracks that dilute the fake rate | fakes per event |
 | A gain on average that gives up a region | limits on ε_high and in each \|η\| bin |
-| Good hit lists that cannot be fitted | efficiency after the fit |
+| Good hit lists that cannot be fitted | efficiency after the fit is reported (7.3), but sets no level |
 | Large batches that raise throughput but delay events | latency at the ranked setting is reported |
 
 ## 14. Not yet available
 
-- **Checker and scripts.** `check.py`, `split_check.py`, `make_inputs.py` and the files `data_manifest.json` and
-  `split.json` are specified above but not written. The checker must reproduce the CKF counts of section 8 before it is
-  used.
-- **Full overlap search** (section 5) and its list `overlap_forbidden.json`. Until it is published, `ttbar_pu0` may not
-  be used for training.
+- **Full check of the checker.** The published CKF counts of section 8 have been compared on 500 events, not on all 9,998.
+- **Reference runs.** The scripts for the released checkpoints in `reference/` have never been run on a GPU.
+- **Full overlap search** (section 5) and its list `overlap_forbidden.json`. The program exists and is tested on a few
+  real files and on planted overlaps. Until the list is published, `ttbar_pu0` may not be used for training.
 - **End-to-end timings** of GraphMF-kNN and the GNN on the named card. Only sums of stage times are published.
 - **Checkpoint merge** (section 10), and the values of GraphMF-kNN and the GNN after the duplicate clean-up, including
   the high-pT duplicate rate.

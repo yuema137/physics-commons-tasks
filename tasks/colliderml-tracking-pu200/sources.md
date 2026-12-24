@@ -1,6 +1,6 @@
 # Sources for `task.md`
 
-Version 1.0, 2026-12-23. Sources were read on that day. "Paper" is arXiv:2612.25133v1
+Version 1.1, 2026-12-23. Sources were read on that day. "Paper" is arXiv:2612.25133v1
 (https://arxiv.org/pdf/2612.25133). "Repo" is https://github.com/OpenDataDetector/Track-And-Field-Public at tag
 `v1.2.1-paper`; raw files are under
 https://raw.githubusercontent.com/OpenDataDetector/Track-And-Field-Public/v1.2.1-paper/ . "Card" is the README of
@@ -44,7 +44,7 @@ test" means our own pre-publication test on part of the released data, listed ne
 | All 128 development events are among the scored events | Repo `AUDIT.md`, Gap 16; confirmed by us by intersecting `paper/results/hit-filter/graph-calibration.json.zst` (`per_event[].event_id`) with the test list |
 | Leaderboard range 90,000-100,000 (end excluded) | https://github.com/OpenDataDetector/ColliderML, `colliderml/tasks/tracking/task.py`, `eval_event_range` |
 | Validation list: 2,000 ids, 90000 to 92228, and its SHA-256 | computed by us from the test list; hash of the compact JSON array, `separators=(',',':')` |
-| No list of the 80,000 training ids | searched the file names of the Repo at the tag only; none found |
+| No published list of the 80,000 training ids, but it can be rebuilt | Repo at the tag: no such file name. `reference/paper_split.py`: seed 44 and torch's random split give the published test list exactly; the 80,000 and 10,000 other ids follow |
 
 ## Definitions
 
@@ -58,9 +58,11 @@ test" means our own pre-publication test on part of the released data, listed ne
 | Tracks need at least 7 hits; fit settings and cuts | Paper, section 4; Repo `definitions.py`, `eval.py` |
 | Resolution: three Gaussian fits, ±3σ, windows 1-2 and 5-15 GeV | Repo `packages/tracking_core/README.md`, "Residuals and saved results"; Paper, Table F4 |
 | pT bin edges | Repo `paper/results/pattern-recognition/logpt-pu200.json`, `edges` |
+| Hits whose particle is not in the table belong to no particle, but count in the track length | ACTS v48.5.0, `Examples/Io/Arrow/src/ColliderMLRelease1InputConverter.cpp` (no entry in the measurement-particle map) and `TrackTruthMatcher.cpp` (`nMeasurements`) |
+| The paper's 0.75 level uses purity only | Repo `definitions.py`, `WORKING_POINTS` |
 
 Our own additions, not in the paper: fakes and duplicates per event, selection D and its ρ bins, end-to-end latency,
-event bootstrap, the seed-aware bounds, the duplicate clean-up, the validation set, and all levels,
+event errors, the seed-aware bounds, the duplicate clean-up, the validation set, and all levels,
 tolerances and limits.
 
 The duplicate rate in `task.md` is the paper's text definition, d / (d + matched). It reproduces the paper's Table 2.
@@ -100,11 +102,16 @@ All tests read released files at the pinned revision. No model was trained and n
 |---|---|---|---|
 | 1 | Hit order: compare neighbouring hits within a sensor | 20 `ttbar_pu200` events, 5.18 million hits | 99.86% of neighbouring pairs in increasing time |
 | 2 | Hit time minus straight-line flight time, for high-pT particles | the same 20 events | median spread 1.1 ps along one particle, 180 ps between particles |
-| 3 | Shared collisions: exact float32 energies of primary particles, `pileup_only_pu0` files 500 and 42 against `ttbar_pu200` files 900 and 414 | 7,779 and 7,767 collisions | 4,924 and 3,706 also occur in `ttbar_pu200`, in 32 and 24 events; 5 of these are on the test list. A coarser search by particle counts, in every second file, found 121 such events among 50,000 of `ttbar_pu200`, 37 among 5,000 of `ggf_pu200` and 23 among 5,000 of `zee_pu200` |
-| 4 | Same comparison inside the `pu200` samples, and of hard scatters in `ttbar_pu0` and `ttbar_pu200` | 18 files with 1,800 `pu200` events; 20,000 and 1,100 events | no match in either. For `ggf`, one hard scatter occurs in both the `pu0` and the `pu200` sample (3,000 and 200 events read) |
+| 3 | Shared collisions by the rule of `task.md` section 5: exact float32 energies of primary particles, `pileup_only_pu0` files 500 and 42 against `ttbar_pu200` files 900 and 414. Counted by `tests/overlap_brute_force.py`, and equal in `overlap_search.py --control` | 7,738 and 7,725 collisions with at least 5 primary particles | 4,926 and 3,707 also occur in `ttbar_pu200`, in 32 and 24 events; 5 of these are on the test list. Version 1.0 gave 4,924 of 7,779 and 3,706 of 7,767, by a short key (two largest energies and number of particles), see `CHANGES-v1.1.md` row 4a. A coarser search by particle counts, in every second file, found 121 such events among 50,000 of `ttbar_pu200`, 37 among 5,000 of `ggf_pu200` and 23 among 5,000 of `zee_pu200` |
+| 4 | Comparison by the short key of version 1.0 (two largest energies and number of primary particles) inside the `pu200` samples, and of hard scatters in `ttbar_pu0` and `ttbar_pu200` | 18 files with 1,800 `pu200` events; 20,000 and 1,100 events | no match in either. For `ggf`, one hard scatter occurs in both the `pu0` and the `pu200` sample (3,000 and 200 events read) |
 | 5 | z positions of barrel pixel hits on a 50 µm grid | within `ttbar_pu200` events 0 to 99 | 16.3% |
 | 6 | Separate short scorer on the released CKF tracks | 100 events | tight 82.72 ± 0.14, loose 96.28 ± 0.06, 806 particles in T per event; the duplicate clean-up changes no metric |
 | 7 | Hits grouped by sensor, or in file-order blocks of 12 | 20 events | efficiency 0.00 at both levels |
+| 8 | `verify_ckf.py --all-events --edges` on files 587, 625, 644, 799, 969 | 500 events, 100 of them scored test events | tight 83.00 ± 0.07, loose 96.39 ± 0.03, fake rate 3.30 ± 0.04, 810.4 particles in T per event; scored tracks equal the published number in 100 of 100 test events (Repo `detailed-pu200.json.zst`); clean-up changes no count; 5 events with 1 to 16 hits of missing particles; closest particle to a selection edge 1.3e-8 (relative) |
+| 9 | Closed-form event error against a bootstrap with 20,000 resamples, seven metrics | 298 events of files 625, 799, 969 | ratio 0.997 to 1.009 |
+| 10 | Track fit repeated, and with 1 and 3 threads, on one macOS arm64 machine | 7,461 CKF tracks, 5 events | identical bits |
+| 11 | The same fit on macOS arm64 and under emulated Linux x86-64 | the same tracks | the same tracks fitted and passed; largest relative difference 1.7e-6 (d0) |
+| 12 | Sample path of `README.md` in new environments | macOS arm64 and Linux arm64 | equal predictions and metrics |
 
 Two values are derived from published files, not tested: choosing the better of the two checkpoints in each \|η\| bin
 gives 93.77% (Repo, counts per bin), and the published threshold scan of GraphMF-kNN on 100 events has a largest gain of
@@ -118,8 +125,10 @@ gives 93.77% (Repo, counts per bin), and the published threshold scan of GraphMF
 
 - That the released checkpoints reproduce the published counts with our rules, and the effect of the clean-up on them.
 - That the `primary` column equals the ACTS secondary flag used in the paper.
+- That all published CKF counts are reproduced on all 9,998 events.
+- The fit and the scoring on a native x86-64 machine.
 - The full overlap search of section 5.
 - Whether 97.5% is reachable from the public positions.
-- Which 80,000 events the module map was made from.
+- Which 80,000 events the module map was made from (probably the paper's training events).
 - Seed spread at pileup 200.
 - Parameter counts, integrated purity and completeness, end-to-end latency, throughput: no published value found.

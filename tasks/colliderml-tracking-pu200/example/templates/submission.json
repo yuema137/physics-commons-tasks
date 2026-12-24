@@ -1,0 +1,10 @@
+{
+ "track": "accuracy",
+ "trained": false,
+ "public_weights": [],
+ "public_module_map": false,
+ "runs": [
+  {"seed": 0, "predictions": "run0.parquet"}
+ ],
+ "test_evaluations": 0
+}
