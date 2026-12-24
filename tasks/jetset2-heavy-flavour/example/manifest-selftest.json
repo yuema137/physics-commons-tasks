@@ -1,0 +1,49 @@
+{
+ "files": {},
+ "training_files": [
+  "train/jetset2-release_v1.pp_output_train-full_0.h5"
+ ],
+ "validation_files": [
+  "train/jetset2-release_v1.pp_output_train-full_176.h5"
+ ],
+ "training_residues": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "input_fields": {
+  "jets": [
+   "pt_btagJes",
+   "absEta_btagJes"
+  ],
+  "tracks": [
+   "valid",
+   "lifetimeSignedD0Significance",
+   "lifetimeSignedZ0SinThetaSignificance",
+   "ptfrac",
+   "deta",
+   "dphi",
+   "leptonID"
+  ]
+ },
+ "rescaling_constants": null,
+ "networks": 1,
+ "outside_material": [],
+ "test_evaluations": 1,
+ "training": {},
+ "cost": {},
+ "statement": {
+  "tried": "Self-test: the released scores of TN25-86M in the submission format.",
+  "outside_material": "released scores of TN25-86M; this is a test of the checker, not an entry",
+  "artefact_checks": "not applicable to a self-test",
+  "no_forbidden_shortcut": true,
+  "signed_by": "self-test",
+  "date": "2026-12-23"
+ },
+ "equal_runs_explained": "Self-test: the same released scores are used three times."
+}

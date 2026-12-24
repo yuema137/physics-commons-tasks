@@ -1,0 +1,339 @@
+{
+ "case": "L3_just_above",
+ "variants": [
+  {
+   "change": {},
+   "milestone": "L3",
+   "refcheck": true
+  },
+  {
+   "change": {
+    "submission": {
+     "networks_per_seed": 1,
+     "training_events_per_seed": 999
+    }
+   },
+   "milestone": "L3",
+   "refcheck": true
+  },
+  {
+   "change": {
+    "submission": {
+     "networks_per_seed": 1,
+     "training_events_per_seed": 1001
+    }
+   },
+   "milestone": "L1",
+   "refcheck": true
+  },
+  {
+   "change": {
+    "reference": {
+     "networks_per_seed": 1,
+     "training_events_per_seed": 1001
+    }
+   },
+   "milestone": "L3",
+   "refcheck": true
+  },
+  {
+   "change": {
+    "reference": {
+     "networks_per_seed": 1,
+     "training_events_per_seed": 999
+    }
+   },
+   "milestone": "L1",
+   "refcheck": true
+  },
+  {
+   "change": {
+    "reference": null
+   },
+   "milestone": "L1",
+   "refcheck": false
+  },
+  {
+   "change": {
+    "submission": null
+   },
+   "milestone": "L1",
+   "refcheck": true
+  },
+  {
+   "change": {
+    "submission": {
+     "networks_per_seed": 1
+    }
+   },
+   "milestone": "L1",
+   "refcheck": true
+  },
+  {
+   "change": {
+    "submission": {
+     "training_events_per_seed": 1000
+    }
+   },
+   "milestone": "L1",
+   "refcheck": true
+  },
+  {
+   "change": {
+    "reference": {
+     "networks_per_seed": 1
+    }
+   },
+   "milestone": "L1",
+   "refcheck": true
+  },
+  {
+   "change": {
+    "reference": {
+     "training_events_per_seed": 1000
+    }
+   },
+   "milestone": "L1",
+   "refcheck": false
+  },
+  {
+   "change": {
+    "submission": {
+     "networks_per_seed": 4,
+     "training_events_per_seed": 1000
+    }
+   },
+   "milestone": "L1",
+   "refcheck": true
+  },
+  {
+   "change": {
+    "reference": {
+     "networks_per_seed": 4,
+     "training_events_per_seed": 1000
+    }
+   },
+   "milestone": "L1",
+   "refcheck": false
+  },
+  {
+   "change": {
+    "recipe_only": false
+   },
+   "milestone": "L3",
+   "refcheck": true
+  },
+  {
+   "change": {
+    "recipe_only": true
+   },
+   "milestone": "L1",
+   "refcheck": true
+  },
+  {
+   "change": {
+    "outside_information": [
+     "x"
+    ]
+   },
+   "milestone": null,
+   "refcheck": true
+  },
+  {
+   "change": {
+    "submission": {
+     "networks_per_seed": 0,
+     "training_events_per_seed": 1000
+    },
+    "reference": {
+     "networks_per_seed": 0,
+     "training_events_per_seed": 1000
+    }
+   },
+   "milestone": "L1",
+   "refcheck": false
+  },
+  {
+   "change": {
+    "submission": {
+     "networks_per_seed": 1,
+     "training_events_per_seed": 0
+    },
+    "reference": {
+     "networks_per_seed": 1,
+     "training_events_per_seed": 0
+    }
+   },
+   "milestone": "L1",
+   "refcheck": true
+  },
+  {
+   "change": {
+    "submission": {
+     "networks_per_seed": -1,
+     "training_events_per_seed": 1000
+    },
+    "reference": {
+     "networks_per_seed": -1,
+     "training_events_per_seed": 1000
+    }
+   },
+   "milestone": "L1",
+   "refcheck": false
+  },
+  {
+   "change": {
+    "submission": {
+     "networks_per_seed": 1,
+     "training_events_per_seed": -1
+    },
+    "reference": {
+     "networks_per_seed": 1,
+     "training_events_per_seed": -1
+    }
+   },
+   "milestone": "L1",
+   "refcheck": true
+  },
+  {
+   "change": {
+    "submission": {
+     "networks_per_seed": 1.5,
+     "training_events_per_seed": 1000
+    },
+    "reference": {
+     "networks_per_seed": 1.5,
+     "training_events_per_seed": 1000
+    }
+   },
+   "milestone": "L1",
+   "refcheck": false
+  },
+  {
+   "change": {
+    "submission": {
+     "networks_per_seed": 1,
+     "training_events_per_seed": 1.5
+    },
+    "reference": {
+     "networks_per_seed": 1,
+     "training_events_per_seed": 1.5
+    }
+   },
+   "milestone": "L1",
+   "refcheck": true
+  },
+  {
+   "change": {
+    "submission": {
+     "networks_per_seed": 1.0,
+     "training_events_per_seed": 1000
+    },
+    "reference": {
+     "networks_per_seed": 1.0,
+     "training_events_per_seed": 1000
+    }
+   },
+   "milestone": "L1",
+   "refcheck": false
+  },
+  {
+   "change": {
+    "submission": {
+     "networks_per_seed": 1,
+     "training_events_per_seed": 1.0
+    },
+    "reference": {
+     "networks_per_seed": 1,
+     "training_events_per_seed": 1.0
+    }
+   },
+   "milestone": "L1",
+   "refcheck": true
+  },
+  {
+   "change": {
+    "submission": {
+     "networks_per_seed": true,
+     "training_events_per_seed": 1000
+    },
+    "reference": {
+     "networks_per_seed": true,
+     "training_events_per_seed": 1000
+    }
+   },
+   "milestone": "L1",
+   "refcheck": false
+  },
+  {
+   "change": {
+    "submission": {
+     "networks_per_seed": 1,
+     "training_events_per_seed": true
+    },
+    "reference": {
+     "networks_per_seed": 1,
+     "training_events_per_seed": true
+    }
+   },
+   "milestone": "L1",
+   "refcheck": true
+  },
+  {
+   "change": {
+    "submission": {
+     "networks_per_seed": "1",
+     "training_events_per_seed": 1000
+    },
+    "reference": {
+     "networks_per_seed": "1",
+     "training_events_per_seed": 1000
+    }
+   },
+   "milestone": "L1",
+   "refcheck": false
+  },
+  {
+   "change": {
+    "submission": {
+     "networks_per_seed": 1,
+     "training_events_per_seed": "1"
+    },
+    "reference": {
+     "networks_per_seed": 1,
+     "training_events_per_seed": "1"
+    }
+   },
+   "milestone": "L1",
+   "refcheck": true
+  },
+  {
+   "change": {
+    "submission": {
+     "networks_per_seed": null,
+     "training_events_per_seed": 1000
+    },
+    "reference": {
+     "networks_per_seed": null,
+     "training_events_per_seed": 1000
+    }
+   },
+   "milestone": "L1",
+   "refcheck": false
+  },
+  {
+   "change": {
+    "submission": {
+     "networks_per_seed": 1,
+     "training_events_per_seed": null
+    },
+    "reference": {
+     "networks_per_seed": 1,
+     "training_events_per_seed": null
+    }
+   },
+   "milestone": "L1",
+   "refcheck": true
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "submission": {
+  "networks_per_seed": 2,
+  "training_events_per_seed": 1000
+ },
+ "reference": {
+  "networks_per_seed": 2,
+  "training_events_per_seed": 1000
+ },
+ "outside_information": [],
+ "recipe_only": false,
+ "reference_seeds": [
+  1,
+  2,
+  3
+ ],
+ "single_seeds": [
+  1,
+  1,
+  1,
+  2,
+  3,
+  3
+ ]
+}

@@ -1,0 +1,61 @@
+# Changes of the task
+
+## 1.1 (2026-12-23), not yet published
+
+The metric, the gains required for L2, L3 and L4, the data and the allowed inputs are the same as in 1.0. L1, the conditions and the rules for the matched reference became stricter (9, 14, 15, 21, 24, 25). Every change that can alter a verdict is marked.
+
+| # | Change | Why | Effect on a verdict |
+|---|---|---|---|
+| 1 | Bootstrap errors replaced by closed-form errors from per-event influence values | A bootstrap depends on a random generator | **Possible, see below** |
+| 2 | `SCORING.md` is the normative definition; bin edges are binary64 values; float32 `qr` columns are refused | 0.1, 0.45, 0.6, 0.725 have no exact binary form | **Possible** for values exactly on an edge; float32 files must be converted |
+| 3 | A numerical slack of 10⁻⁹ in every test | Exact ties must be decided the same way everywhere | Only for differences below 10⁻⁹. If a number is within 2·10⁻¹¹ of a limit, the checker stops and asks for higher precision |
+| 4 | ν is at most 10⁶, and 10⁶ if all seeds are equal (1.0: t = 1.645) | "All equal" depended on rounding | t = 1.644855 instead of 1.645 |
+| 5 | Log loss limits qr to ±0.9999998 instead of p to [10⁻⁷, 1 − 10⁻⁷] | 1 − 10⁻⁷ is not exact | Relative change of such a term below 10⁻⁹ |
+| 6 | Calibration line is `null` exactly if the classes do not overlap in qr | "Does not converge" depended on the program | None; reported only |
+| 7 | Longer reference training is rounded up to whole epochs | The public trainer works in epochs | The reference may get up to one epoch more |
+| 8 | Names and format of `manifest.json` and `statement.txt` are defined | They were not | A submission without them is refused |
+| 9 | If the reference averages M > 1 networks, each network's predictions are submitted (`single_seed<k>_net<m>.parquet`) | 1.0 required a test of the single networks but defined no files | **Possible**: without them no level above L1. All M files of every reference seed are needed, no others, no two equal, and their average must be the reference file within 10⁻⁶ in every event; otherwise the best networks could be picked, or a weak file could be submitted as the reference |
+| 10 | Missing or unequal declarations of networks or budget give no level above L1 in the checker | 1.0 stated the rule but not what the checker does | **Possible** |
+| 11 | A score is given only for the official test file, recognised by its content | Sample runs must not look like results | None on the official file |
+| 12 | The condition on C is written as one tolerance, max(0, 0.01 − C of the reference) | 1.0 gave two conditions joined by "or" | None intended |
+| 13 | L1 is `null` with a note while no standard reference exists; `improves_record` is always false; missing cost figures are printed as `MISSING` | 1.0 did not say | None |
+| 14 | L1, and the check of the single reference networks, also need a mean ε at most 3% below the standard reference; 1% for the single networks if the reference has several per seed | A large scatter between seeds made L1 easy to pass: seeds with ε = 0.585, 0, 0 passed against 0.58. With the 3% rule alone, a reference 3% too weak with scattered single networks gave L2 to a method only 1% better than an honest reference | **Yes**, stricter |
+| 15 | A condition also fails if the change exceeds a hard limit, twice the tolerance, whatever the scatter. For the log loss (tolerance 0) it is 1% of the reference value; for C at least 0.01; for abs(Δwᵢ) and abs(μᵢ) only in bins with at least 1% of the events in every file of the standard reference (of the matched reference while there is no standard) | The same gap | **Yes**, stricter |
+| 16 | L2 to L4 need a mean reference ε above 10⁻⁹ | "Above 0" cannot be decided in binary64 | Only for a reference without any tagging power |
+| 17 | New refusals: missing or wrong SHA-256, unexpected `*.parquet` files, equal files without explanation, a reference file equal to a submission file, empty `fit_files`, incomplete or unsigned statement | Careless mistakes went unnoticed | **Yes**, such a submission is refused |
+| 18 | Warnings for likely mistakes | The same | None |
+| 19 | Only reference networks below B/M events are trained again (1.0: all of them, if one is below) | Others already have the budget | A slightly weaker or stronger reference is possible |
+| 20 | The rule for the first longer training compares ε on the validation file (1.0 did not say) | The test file is for the final score only | None on the checker |
+| 21 | A condition on abs(Δwᵢ) or abs(μᵢ) fails if the quantity is `null` for a submission or matched-reference file, in the bins of row 15 (1.0: skipped) | One submission or reference file with an empty bin removed the condition | **Yes**, stricter |
+| 22 | Repeated keys, NaN and Infinity in `manifest.json` are refused; what a blank, a line and several `Signed:` lines mean is defined | Programs differed | Only for such files |
+| 23 | Programs, tests, example, reference script and SHA-256 values added | Section 14 of 1.0 listed them as missing | None |
+| 24 | Every condition must hold against the standard reference as well as against the matched reference, with tolerances from the values of each (1.0: matched reference only) | A submitter could give the matched reference the same defect as the submission | **Yes**, stricter |
+| 25 | With M > 1, the RMS difference of qr between any two single reference networks must be at least half of the mean between the standard networks | Copies of one network with tiny changes counted as M networks, so that an honest average without any gain got L2 | **Yes**, stricter |
+| 26 | A level computed from files is called a claim. L2 and above are verified only by rerunning the submitted networks and retraining at least one reference seed and one submission seed, drawn at random; what must agree is stated (1.0: retraining the submission, optional) | Files cannot show discarded runs, the real training or which networks form an average | None on the checker; `verification` 2 has a new meaning |
+
+### Is the closed form equivalent to the bootstrap?
+
+**For the level tests, yes.** On the real test file with synthetic predictions (N = 1,000,000; one submission and one reference file; 20,000 resamples), the ratio of
+closed-form to bootstrap error was 1.003 for ε and 0.998 for the paired difference of ε. The bootstrap itself is only known to 0.5% here. In a smaller test
+(N = 4,000; 2,000 resamples) the log loss, the AUC and ε in the strata agreed within 6%, most within 2%.
+
+**For abs(Δwᵢ), abs(μᵢ) and C, no, if the value is close to zero.** The absolute value is not smooth at zero. There the closed form was up to 1.7 times larger for one file,
+and between 0.79 and 3.0 times the bootstrap error for a difference. It agrees when the value is several σ from zero.
+
+This hardly matters for a verdict. Such a condition can only fail if the change exceeds 0.01 (for C, if C exceeds 0.01). At N = 1,000,000 the test-event error of these changes was
+0.0006 to 0.003 in our example, so a change of 0.01 is significant with either error, unless the scatter between seeds is large, and this scatter is treated as before. A verdict can
+differ only for bins with very few events.
+
+This was measured for the noise from test events before rule 15. With rule 15 the hard limits do not depend on the error at all.
+
+### Do the 3% rule and the hard limits refuse ordinary seed scatter?
+
+| Test, each group with 3 seeds | 3% rule on ε | Hard limits |
+|---|---|---|
+| Simulated calibrated tagger, ε ≈ 0.32, 200,000 events, seed scatter 0.43% of ε (that of our small network): 40 pairs of equally good groups | largest difference 0.45 of the limit; 0 refused | 0 failed. The strata of ε came closest (largest absolute change 1.2 times the limit, in the harmless direction) |
+| The same with scatter 1% | 1 of 40 refused | 24 failures in 40 pairs, mostly strata of ε |
+| The same with scatter 2% | 3 of 40 refused | 83 failures in 40 pairs |
+| `example/logistic.py`, 9 seeds, full test file, 6 pairs of groups | largest difference 0.36 of the limit | log loss, AUC and C below 0.55 of the limit; strata of ε up to 3.3 times (ε is only 0.053, so 2% of it is 0.001) |
+
+The simulated groups are equally good on average; a submission with a true gain of 3% or more has more room. In the logistic example the bins with few events reached 7 times the limit for abs(Δw) and 29 times for abs(μ) between
+equally good groups. This is why rule 15 has the condition of 1% of the events. A method whose seeds scatter by 1% of ε or more should use more than 3 seeds.

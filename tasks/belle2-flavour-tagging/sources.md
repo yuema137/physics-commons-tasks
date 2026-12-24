@@ -1,6 +1,6 @@
 # Sources for `task.md`
 
-Version 1.0, 2026-12-23. All sources were read on that date.
+Version 1.1, 2026-12-23. All sources were read on that date.
 
 - **"Own"** marks our own calculation or reading of the files.
 - **"Pre-publication test"** marks checks we ran before publishing. The test and validation files were read in full; of the
@@ -82,3 +82,14 @@ Version 1.0, 2026-12-23. All sources were read on that date.
 - Agreement between published values and the FlavorClass sample; size of the seed spread; any information ceiling.
 - A TFlaT value of 44.3% appears in search summaries of a student talk (Siegen, 2026). We could not open the PDF, so
   it is not used.
+
+## Added in version 1.1
+
+| Statement | Source |
+|---|---|
+| SHA-256 of the test and validation files | computed on full downloads whose MD5 equals the Zenodo value |
+| Counts, label sums, no repeats in or between test and validation | `split_check.py --skip-training` on the full files. The training file was only checked on its last row group |
+| Content digest, class counts of the test file | `check.py` on the full test file |
+| `eps_public` agrees with the public program | public `evaluate.py` at the pinned commit against `check.py`, last 78,400 test events, random predictions with and without values on bin edges |
+| Closed-form against bootstrap errors | our test, `CHANGELOG.md`; a small version is in `tests/test_check.py` |
+| 2,302,741 parameters, 2,301,131 trainable | also printed by the public trainer in the smoke test of `reference/run_tflat.py` |

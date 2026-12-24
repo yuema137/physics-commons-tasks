@@ -1,8 +1,8 @@
 # Sources for `task.md`
 
-Version 1.0, 2026-12-23. All sources were read on that date.
+Version 1.1, 2026-12-24. All sources were read on 2026-12-23 or 2026-12-24.
 
-**"Pre-publication test"** marks our own calculations on part of the released files, mostly on the public score columns.
+**"Pre-publication test"** marks our own calculations on part of the released files, mostly on the public score columns, in part with the public model files.
 
 Abbreviations: REPO = https://gitlab.cern.ch/atlas/open-data/jetset2-open-data (current commit `b49a3f5d`,
 2026-09-28). NOTE = https://atlas.web.cern.ch/Atlas/GROUPS/PHYSICS/PUBNOTES/ATL-SOFT-PUB-2026-002/ . The NOTE PDF
@@ -36,6 +36,8 @@ abstract, captions and figures.
 | Input list: 2 jet, 24 track, 5 flow, 28 electron variables; one jet per ONNX call | REPO `models/README.md`, "Running the ONNX"; `training/TN25-86M.yaml`, `variables` |
 | f_c = 0.2, f_tau = 0.1 for GN3 and TN25-86M | REPO `README.md`, "Reference tagger scores" |
 | f_b = 0.3, f_tau = 0.01 for c-tagging with GN2 | arXiv:2505.19689, definition of D_c |
+| Training in mixed 16-bit precision (`precision: bf16-mixed`) | REPO `training/TN25-86M.yaml`, `trainer` |
+| Network code used for the rerun in `tn25_autocast.py` | package `salt-ml` 0.13.0, MIT licence, https://pypi.org/project/salt-ml/ |
 | Region 20–250 GeV, \|η\| < 2.5 | REPO `plotting/plot_roc.py`; NOTE Fig. 8 |
 | About 7.7B unique jets, several passes, stopped on validation loss; GN3 about 12M parameters, 350M unique jets | arXiv:2610.06784, Sec. 9 (p. 20) and Sec. 8.3 (p. 19) |
 | 12M-parameter comparison model | NOTE Fig. 8 caption |
@@ -64,7 +66,8 @@ abstract, captions and figures.
 | Spectrum only | log of the pT–η histogram per flavour. Alone, at 70%: R_c 1.6, R_light 2.1. Added to TN25-86M, R_light at 77% times 1.133 ± 0.021; with equal spectra times 0.91 ± 0.02 |
 | Location of the validation rows | sampled rows of training files 0, 1, 60, 120, 160, 174, 175 (residues 0–7) and 176, 180, 190, 196, 197 (residue 8) |
 | JetSet v1 overlap | of 435,659 test jets of sample 601589 matched to a truth jet, 26,565 share event number and truth-jet pT with a jet in a 1.2M-jet subset of JetSet v1. With shifted event numbers: none |
-| ONNX file in `float32` on 300 `ttbar` jets | D_b differs from the released scores with standard deviation 0.14. Cause unknown; an input error of ours is possible. Input names, order and shapes were compared with the ATLAS instructions, and no error was found |
+| ONNX file in `float32` on 300 `ttbar` jets | D_b differs from the released scores with standard deviation 0.14. Input names, order and shapes were compared with the ATLAS instructions, and no error was found |
+| Checkpoint of TN25-86M on a CPU, first 300 jets of `ttbar_0`, two programs written separately | `bfloat16` autocast: standard deviation 0.036 in both. `float32`: 0.140 on 300 jets in one, 0.14 on 100 jets in the other. `tn25_autocast.py` on Linux, 300 jets: 0.0358 and 0.1395. In `float32` the checkpoint and the ONNX file agree within 1.4 × 10⁻⁵ per probability. Not tested: GPU, larger batches, effect on E |
 | Averaging networks | 6 seeds of a small track-only network, about 58,000 training jets, far weaker than GN2: R_light 1.29 and 1.31 times the mean single seed at two working points. The size does not carry over to TN25-86M |
 | Loss difference visible with 10M jets per side | about 0.2%, estimated from the spread of loss(TN25-86M) − loss(GN3): 7.8M jets needed |
 
@@ -99,6 +102,9 @@ Released scores only, read on 2026-12-23. `ttbar`: first 1,500,000 rows of `pp_o
 
 - Inference FLOPs of TN25-86M: 2 × 86.2M × 42.6 ≈ 7.3 × 10⁹ per jet; times 1.096 × 10⁹ test jets ≈ 8 × 10¹⁸, or about 90 A100
   GPU-hours at the training rate below.
+- Simulation of the guards (section 9): 108 guards, z = 3.31, three trainings, 20,000 trials per value, normal statistical error of 0.3% or 1%, normal or log-normal scatter between trainings. In the table for a scatter of 3% to 10%, the scatter
+  is independent between guards or half of its variance is common to all. The errors and the scatter are assumptions, not measurements. A second simulation, written separately, with 60 guards gives the same picture.
+- Cost of run 7 in `FULL-RUNS.md`: 6 × 12M parameters × 42.6 tokens × 350M jets ≈ 1.1 × 10¹⁸ FLOPs per pass, about 12 A100 GPU-hours at the rate below. Inference: 2 × 12M × 42.6 × 1.096 × 10⁹ ≈ 1.1 × 10¹⁸.
 - About 110 guards: 20 in region M, 88 in pT bins and processes before merging, 1 for calibration. One-sided normal quantile for
   5%/110: 3.3. With 10,000 tagged jets on each side the counting error of a ratio is at most 1.4%, and 3.3 × 1.4% ≈ 5%.
 - 77% × 1.10^¼ = 78.86%; 77% × 1.30^¼ = 82.22%; (76.5/77)⁴ = 0.974.
@@ -114,7 +120,7 @@ Released scores only, read on 2026-12-23. `ttbar`: first 1,500,000 rows of `pp_o
 
 ## Choices made for this task, not published values
 
-The 10% and 30% steps, the 0.5-point tolerance of L2, the guard limits 0.90, 0.95 and 1.02, the minimum counts, the pT bins, the
+The 10% and 30% steps, the 0.5-point tolerance of L2, the guard limits 0.90, 0.95 and 1.02, the bounds 0.05 and 1.04 on the ratio itself, the range of 1/T and the strength 10⁻⁶ of the pull in the calibration fit, the 5% error rate of the guards, the 0.95 that decides about the L3 guard limits, the limits 0.6 and 0.2 of the order warning, the limits 0.01 and 0.05 of run 5a, the minimum counts, the pT bins, the
 reweighting cap and the agreement limits of section 8.
 
 ## Not verified
@@ -124,6 +130,7 @@ reweighting cap and the agreement limits of section 8.
 - Published inference timing or FLOPs of TN25-86M: none found.
 - Exact rejections, and E, of any tagger on the full test set.
 - Residues of all rows in all training files.
-- Cause of the difference between released and `float32` TN25-86M scores.
+- Cause of the rest of the difference between released and recomputed TN25-86M scores (0.036 in D_b), and its effect on E.
+- Scatter of the guards between trainings.
 - Discriminant constants ATLAS used for c-tagging with TN25-86M.
 - Number of jets in each high-pT bin.

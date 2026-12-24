@@ -1,0 +1,26 @@
+{
+ "fit_files": [
+  "TFlaT_training_samples.parquet"
+ ],
+ "choose_files": [
+  "TFlaT_validation_samples.parquet"
+ ],
+ "submission": {
+  "networks_per_seed": 1,
+  "training_events_per_seed": 1000
+ },
+ "reference": {
+  "networks_per_seed": 1,
+  "training_events_per_seed": 1000
+ },
+ "outside_information": [],
+ "recipe_only": false,
+ "sha256": {
+  "predictions_seed1.parquet": "E75F9F66383D7B2B89897FA430AA3F1195DB39B84B7231443A261CB3351EDED7",
+  "predictions_seed2.parquet": "749B0E2F612B4FCCC8E245170C98053E0A4068CDBBE2F4C2738423EBF91E1339",
+  "predictions_seed3.parquet": "29ECD9F1F9759123D8536207D0F5D1735E81C8ADD4F2791326396589A1AB6669",
+  "reference_seed1.parquet": "538AD8E5FD5032B60AC3DAE6FA2D2FFB9EC8998CD19227F1AE204F6F1B56B1B4",
+  "reference_seed2.parquet": "96A27DF7421D393FC0A365600409C86FC61611E803FA5D096B9251AA0F3EAF6A",
+  "reference_seed3.parquet": "6903DC3D2021BB8E9F04B5D31CF48A94F296A703B6994E30E3F11E82A51F0CF5"
+ }
+}

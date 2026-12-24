@@ -1,6 +1,7 @@
 # Heavy-flavour jet tagging on ATLAS JetSet2
 
-Version 1.0, 2026-12-23. "Not verified" marks anything we could not confirm. "To be computed" marks a number nobody has
+Version 1.1, 2026-12-24. `SCORING.md` is the exact definition of the scoring; if this page and `SCORING.md` differ, `SCORING.md`
+decides. The changes since version 1.0 are in `CHANGES.md`. "Not verified" marks anything we could not confirm. "To be computed" marks a number nobody has
 measured on the full test set. "Our choice" marks a threshold set by this task and not calibrated. Every number is traced in
 `sources.md`.
 
@@ -17,7 +18,7 @@ sample is given each time. The full test set was not read.
 | Kind | `classification` |
 | Data origin | `released simulation` (ATLAS full simulation, used as released) |
 | Proposer(s) | Yue Ma \| Halıcıoğlu Data Science Institute, University of California San Diego \| \| yuema137 \| proposer |
-| Version | 1.0, 2026-12-23 |
+| Version | 1.1, 2026-12-24 |
 
 **Ranked quantity:** the b-jet efficiency E reached while c- and light-jet rejection are both at least those of TN25-86M at
 its 77% working point.
@@ -26,8 +27,8 @@ its 77% working point.
 |---|---|---|
 | **L1** | that of GN2, about 64% (natural spectrum, 1.4 million jets; full value to be computed) | reach the previous generation of ATLAS taggers |
 | **L2** | 76.5% | match TN25-86M (77% by definition) |
-| **L3** | 78.9% | +10% equivalent luminosity for HH→4b |
-| **L4 candidate** | 82.2%, and the same gain at high pT | +30% equivalent luminosity for HH→4b |
+| **L3** | 78.86% | +10% equivalent luminosity for HH→4b |
+| **L4 candidate** | 82.22%, and the same gain at high pT | +30% equivalent luminosity for HH→4b |
 
 L1 and L2 use the mean over seeds; L3 and L4 are one-sided 95% lower bounds. Section 9 has the full conditions.
 
@@ -133,8 +134,9 @@ loss. Each jet is scored on its own, without looking at other jets in the file o
 
 ### Output
 
-The submitted model writes one HDF5 file per test file, in the same row order, with `float32` arrays `logp_b`, `logp_c`,
-`logp_light` and `logp_tau`: natural logarithms of the four class probabilities. "Light" means s, u/d and gluon jets
+The submitted model gives four class probabilities per jet. They are stored in one HDF5 file per test file, with the same file name and row order,
+as `float32` arrays `p_b`, `p_c`, `p_light` and `p_tau`. The layout of a submission is in `SCORING.md`, section 2; the interface of the model is in
+`README.md`. "Light" means s, u/d and gluon jets
 together. The row key is (file name, row number).
 
 ## 5. Split
@@ -177,10 +179,14 @@ The unit of independence is the simulated event. An event has one `eventNumber`,
   for GN2; we use one definition for all)
 - D_c = ln[ p_c / (0.3 p_b + 0.01 p_tau + 0.69 p_light) ], the ATLAS constants for GN2
 
-A submission may rescale its class probabilities by constants chosen on the validation set. This is declared.
+The checker compares the ratios inside the logarithms, not the logarithms, because logarithm functions differ in the last digit. A submission may rescale its
+class probabilities by constants chosen on the validation set. This is declared.
 
-**Region M:** process `ttbar`, 20 < `pt_btagJes` < 250 GeV, `absEta_btagJes` < 2.5. **The files store momenta in MeV**, so this is
-20,000 < `pt_btagJes` < 250,000. All other regions and bins also require `absEta_btagJes` < 2.5; bins include their lower edge.
+**Submit normal probabilities**, as they come from the softmax of the network, without a large artificial offset or temperature. The checker refits the calibration anyway. Extreme values can make
+that fit fail, for lack of digits or because it takes too many passes. Then the checker gives no verdict (`SCORING.md`, section 7).
+
+**Region M:** process `ttbar`, 20 ≤ `pt_btagJes` < 250 GeV, `absEta_btagJes` < 2.5. **The files store momenta in MeV**, so this is
+20,000 ≤ `pt_btagJes` < 250,000. All other regions and bins also require `absEta_btagJes` < 2.5; bins include their lower edge.
 
 **Efficiency and rejection.** A jet is tagged if D ≥ t. For class j, ε_j(t) is the weighted fraction of j-jets that are
 tagged, and R_j = 1/ε_j. False-negative rate = 1 − ε_b. False-positive rate for background j = ε_j.
@@ -205,10 +211,11 @@ E is computed twice, and the targets are recomputed each time:
 - **E_nat:** every jet has weight 1.
 - **E_com:** b-, c- and tau-jets are reweighted to the light-jet spectrum in 23 pT bins of 10 GeV and 5 bins of |η| of width
   0.5. For a jet of flavour j in bin k the weight is (share of light-jets in bin k)/(share of j-jets in bin k), capped at 20;
-  light-jets have weight 1. The bins cover the region of E: here 20–250 GeV and |η| from 0 to 2.5. The evaluator computes the
+  light-jets have weight 1. Weights are rounded down to
+  a multiple of 2⁻²⁰, so that all weighted counts are integers. The bins cover the region of E: here 20–250 GeV and |η| from 0 to 2.5. The evaluator computes the
   weights once from all test jets of the region and publishes them. They stay fixed in the error calculation of section 7.5.
 
-**E without a subscript is the smaller of E_nat and E_com.** For TN25-86M both are 77% by construction.
+**E without a subscript is the smaller of E_nat and E_com.** For TN25-86M both are 77% by construction, up to the few b-jets that lie between its cut and the next background jet.
 
 **Our own pre-publication test on 1,444,329 region-M jets** (first 1.5M rows of `pp_output_test_ttbar_0.h5`, released scores):
 
@@ -243,7 +250,7 @@ trigger and calibration.
 | M6 | R_c, R_light at ε_b = 70, 77%, cut set again inside each bin | every pT bin and process |
 | M7 | E at high pT (section 9, L4) | `Zprime`, `DSID` 800030 |
 | M8 | calibration: NLL and ECE, before and after recalibration | region M |
-| M9 | stress tests P1–P3, and Run 2 against Run 3 | region M |
+| M9 | stress tests P1–P3, and Run 2 against Run 3 (without sample 601589, which mixes both) | region M |
 | M10 | cost: parameters, model size, FLOPs, throughput, latency, memory | section 7.6 |
 | M11 | training: unique jets, total jets processed, number of networks, GPU-hours, hardware | declared |
 
@@ -253,9 +260,8 @@ a guard.
 
 **Calibration (M8).** Each jet has weight 1/(4 N_y), so the four classes count equally. NLL is the weighted mean of
 −ln p of the true class. ECE is the average over classes k of Σ_bins (share of weight in bin) × |mean p_k − fraction of
-class k|, with 20 equal-weight bins in p_k. Recalibration maps ln p_k to (ln p_k)/T + a_k, then normalises, with a_light = 0. The
-constants are fitted on one half of the test events and applied to the other half, and vice versa. The halves are chosen
-by a hash of (`DSID`, `eventNumber`). This needs only test predictions, and it affects only M8.
+class k|, with 20 bins of equal width in p_k. Recalibration maps ln p_k to (ln p_k)/T + a_k, then normalises, with a_light = 0 and 0.01 ≤ 1/T ≤ 100. A very weak pull towards no recalibration makes the fit unique for all input. The
+constants are fitted on one half of the test events and applied to the other half, and vice versa. The halves are the even and the odd event groups of section 7.5. This needs only test predictions, and it affects only M8.
 
 **Stress tests (M9).** The evaluator changes copies of one `ttbar` test file and recomputes R_c and R_light at 77%: P1 drops
 each track with probability 5%; P2 makes impact-parameter uncertainties 10% larger, dividing the matching significances by 1.1;
@@ -264,7 +270,7 @@ alternative event generator for region M, so generator dependence cannot be test
 
 ### 7.5 Uncertainties
 
-- **Test sample, σ_stat.** Assign events to 100 groups of similar size by a hash of (`DSID`, `eventNumber`). Leave out one
+- **Test sample, σ_stat.** The group of an event is ⌊`eventNumber`/10⌋ mod 100. Leave out one
   group at a time and recompute the targets and E on the same remaining jets, so that shared fluctuations cancel. x_g is the
   mean of E over seeds. σ_stat² = (99/100) Σ (x_g − mean)².
 - **Training, s.** The standard deviation of E over seeds. Give at least 3 seeds where training is affordable.
@@ -273,8 +279,7 @@ alternative event generator for region M, so generator dependence cannot be test
 
 **A single very large training** is allowed; the submitter decides. The submitter then also trains at least 3 seeds with the
 same inputs, data mix, loss and architecture family and at least one tenth of the training FLOPs each (our choice), using
-fewer jets, a smaller network or both. Only region M is needed for them. Their s is used with n = 1 and ν = (number of small
-runs) − 1. This assumes that the seed spread does not grow with scale. Such a result is labelled "single training". With
+fewer jets, a smaller network or both. Only region M is needed for them. Their s is used with n = 1 and ν = (number of small runs) − 1, also if there are two full runs. The s of region M is used at high pT too. The small runs enter only the error of E, never a guard. This assumes that the seed spread does not grow with scale or with pT. Such a result is labelled "single training". With
 fewer than 3 full runs and fewer than 3 small runs, only L1 and L2 can be reached.
 
 ### 7.6 Cost (reported, not ranked)
@@ -291,7 +296,7 @@ source would allow a speed track later.
 
 ## 8. Checker
 
-This section specifies `check.py`. The program is not written yet (section 14).
+`check.py` implements `SCORING.md`. The conformance vectors in `conformance/` let any other program be tested against the same definition.
 
 **The final score comes from predictions that the evaluator makes with the submitted model**, on all 111 test files
 stripped to the allowed input fields. Submitted prediction files give only a self-reported preview.
@@ -299,10 +304,13 @@ stripped to the allowed input fields. Submitted prediction files give only a sel
 `check.py` refuses a submission, with a reason, if:
 
 - a file is missing, or has the wrong length, type or names;
-- a value is not finite, the four probabilities do not sum to 1 within 0.01, or all scores are equal (smaller deviations are removed by
-  dividing by the sum);
+- a value is not finite or negative, the four probabilities do not sum to 1 within 0.01, or all scores are equal;
 - the manifest lists a test file or JetSet v1 as training data, or an input field that is not allowed;
-- the signed statement or the number of test evaluations is missing.
+- the signed statement or the number of test evaluations is missing, or a text still holds a template;
+- a file is not listed in the manifest with its SHA-256, or has changed, is damaged, is a link, or does not belong in the submission;
+- two runs hold the same predictions and the manifest does not explain why.
+
+The complete list is in `SCORING.md`, sections 2 and 11. The checker only warns if rows or columns seem to be in the wrong order.
 
 **Numerical agreement** is judged on performance, not on single scores. Between the preview and the evaluator's run, E must
 agree within 0.1 percentage points and every guard metric within 1% (our choices). The same limits hold when rows are shuffled or
@@ -312,12 +320,14 @@ difference is published.
 The checker prints the full metric vector and each condition of section 9, then one JSON line:
 
 ```json
-{"valid": true, "level": "<evidence grade>", "verification": 1, "milestone": "L2", "score": 0.771, "improves_record": false, "message": "L3 not reached: lower bound of E = 0.768"}
+{"valid": true, "level": "<evidence grade>", "verification": 1, "milestone": "L2", "score": 0.771, "improves_record": false, "rule": null, "message": "L3 not reached: lower bound of E = 0.768"}
 ```
 
-`score` is E (mean over seeds). `milestone` is the highest level whose numerical conditions hold. The numbers are examples.
+`score` is E (mean over seeds). `milestone` is the highest level whose numerical conditions hold, together with those of all lower levels. The numbers are examples.
 
-Required tests: TN25-86M scores (E = 77%, L2, not L3); GN2 scores (L1); TN25-86M plus the spectrum term (not L3); perfect
+**Second implementation:** a C++ program written from `SCORING.md` reproduced all 348 test vectors at its first run on the present definition of the scoring. Its author had seen earlier vectors. A later repair of rounding in `scoring.py` changed no expected value.
+
+Tests in `tests/`: TN25-86M scores (E = 77%, L2, not L3); GN2 scores (L1); TN25-86M plus the spectrum term (not L3); perfect
 scores built from the label (E = 100%, which the checker cannot tell from cheating; the ban applies); constant scores
 (refused); a missing row (refused).
 
@@ -327,10 +337,10 @@ scores built from the label (E = 100%, which the checker cannot tell from cheati
 |---|---|---|---|
 | **L1** | mean E_nat ≥ E_nat of GN2v01 | – | – |
 | **L2** | mean E_nat and mean E_com ≥ 76.5% | at least −3%, i.e. a match | guards at 0.90, reference TN25-86M |
-| **L3** | 95% lower bound of E ≥ **78.9%** | at least +10% | guards at 0.95, reference the better tagger |
-| **L4 candidate** | 95% lower bound of E ≥ **82.2%** | at least +30% | L3 guards, the same gain at high pT, and an expert-checked physics conversion |
+| **L3** | 95% lower bound of E ≥ **78.86%** | at least +10% | guards at 0.95, reference the better tagger |
+| **L4 candidate** | 95% lower bound of E ≥ **82.22%** | at least +30% | L3 guards, the same gain at high pT, and an expert-checked physics conversion |
 
-The exact limits are 77% × 1.10^¼ = 78.86% and 77% × 1.30^¼ = 82.22%. L2 is judged leniently: its 0.5-point tolerance is our
+The limits of L3 and L4 are exactly 77% × 1.10^¼ and 77% × 1.30^¼. L2 is judged leniently: its 0.5-point tolerance is our
 choice. The 30% step is our definition of a significant advance: the same sensitivity as 30% more collision data; 10% is an
 intermediate step.
 
@@ -341,28 +351,54 @@ or L4 can be reached with these inputs is not known.
 
 ### Guards
 
-A gain in E must not hide a loss elsewhere. Each metric below, averaged over seeds, is divided by its reference value.
+A gain in E must not hide a loss elsewhere. Each metric below is divided by its reference value; for rejections, the mis-tag rate is averaged over seeds first.
 The ratio must be at least 0.90 for L2 and at least 0.95 for L3 and L4 (our choices).
+The margin for errors, described below, covers only the finite test sample, not the scatter between seeds, and the ratio itself may be at most 0.05 below its limit. So a large scatter between seeds does not help.
+
+All guards on rejections use the natural spectrum.
 
 - R_c and R_light at ε_b = 70, 77, 85 and 90%, and R_tau at 70, 77 and 85%, in region M
 - R_b, R_light and R_tau at ε_c = 20, 30 and 50%, in region M
-- R_c and R_light at ε_b = 70 and 77% in every pT bin and process (M6)
-- calibration: NLL after recalibration at most 1.02 times that of TN25-86M
+- R_c and R_light at ε_b = 70 and 77% in every pT bin and process (M6), without `Zprime` sample 426345
+- calibration: NLL after recalibration at most 1.02 times that of TN25-86M (the mean itself at most 1.04 times)
 
 **Reference.** For L2 it is TN25-86M. For L3 and L4 it is, metric by metric, the better of TN25-86M and GN3EPCLV01, because
-GN3 is stronger in several places (section 10).
+GN3 is stronger in several places (section 10). It is chosen once, on all jets. The calibration guard always uses TN25-86M.
 
 **Small counts.** A rejection guard applies only if the bin holds at least 100,000 signal jets, and both TN25-86M and GN3EPCLV01 tag at
-least 10,000 background jets (a 1% statistical error). If not, the bin is merged with the next lower pT bin of the same process,
+least 10,000 background jets (a 1% statistical error). Each combination of process, background and efficiency is treated on its own. If not, the bin is merged with the next lower pT bin of the same process,
 starting from the highest bin; the lowest bin is merged upwards. If the whole process has too few, the metric is
 reported only. The list of merged bins follows from the reference scores alone. It is published before the first submission is judged.
 
 **Many guards, one error rate.** There are about 110 guards, so a fixed limit alone would fail honest models by chance. Let m
 be the final number of guards. A guard fails only if its ratio misses the limit by more than z·σ, with z the one-sided normal
-quantile for 5%/m (Bonferroni; z = 3.3 for m = 110). σ is the error of the ratio: the event groups of section 7.5, plus the
-seed spread s/√n (for a single training, s from its small runs). A model that sits exactly at every limit then fails by
-chance in at most about 5% of cases. The background counts contribute at most about 5 percentage points to the allowance, and
-less in larger bins. All ratios are published, including those below a limit.
+quantile for 5%/m (Bonferroni; z = 3.3 for m = 110). σ is the statistical error of the ratio from the event groups of section 7.5. It does not contain
+the scatter between seeds, which would otherwise make a guard easier to pass for an unstable training. The allowance is at most about 5 percentage points, and
+less in larger bins. All ratios are published with the scatter of the runs, including ratios below a limit.
+
+A simulation of the rule (108 guards and the calibration, 3 seeds, statistical error 0.3% or 1% per guard) gives these probabilities to pass:
+
+| True ratio to the reference | Scatter between seeds, in units of the statistical error | Limit | Probability to pass |
+|---|---|---|---|
+| 1 in all guards | 0, 1 or 2 | 0.90 and 0.95 | 1.000 for all guards together |
+| 0.98 in all guards | 0, 1 or 2 | 0.95 | at least 0.998 for all guards together |
+| exactly the limit in all guards | 0 / 1 / 2 | 0.90 and 0.95 | 0.92 to 0.93 / 0.73 to 0.83 / 0.14 to 0.71 for all guards together |
+| 0.87 in all guards | 0, 1 or 2 | 0.90 | at most 0.012 for all guards together |
+| 0.87 in one guard | 0 to 2 | 0.90 | 0.00 for this guard at 0.3% error; 0.44 to 0.46 at 1% error, about the largest that a guard can have |
+
+**The scatter between trainings is the open point of this rule.** The table covers a scatter of up to 2%. For an honest model as good as the reference, trained three times, the probability to pass all guards falls when the tagged
+background K of a guard varies more from training to training:
+
+| Scatter of K between trainings, in every guard | L2 (limit 0.90) | L3 (limit 0.95) |
+|---|---|---|
+| 3% | 1.00 | 0.97 to 1.00 |
+| 4% | 1.00 | 0.63 to 0.97 |
+| 6% | 0.96 to 1.00 | 0.02 to 0.74 |
+| 10% | 0.09 to 0.77 | 0.00 to 0.32 |
+
+The ranges cover a statistical error of 0.3% to 1%, and a scatter that is independent between guards or half common to all of them. **The real scatter is not known.** It must be measured with the first reference training of three
+seeds (`FULL-RUNS.md`, run 7). The limits of the L3 guards are then checked once and may be changed, before the first L3 result is accepted. The check uses only the scatter and the statistical errors, not how well the model does. A change
+gets a new version number and is listed in `CHANGES.md`. After that the limits stay.
 
 ### L4 at high pT
 
@@ -412,11 +448,18 @@ with n the tagged background jets.
 **Full-sample values: to be computed** from `flavour_label`, `pt_btagJes`, `absEta_btagJes`, `DSID`, `eventNumber` and the
 score columns of the 111 test files, following section 7. The model inputs are not needed.
 
-**Precision of the released scores.** They are stored with 16-bit (`bfloat16`) precision. The public ONNX file, run in
-`float32` on 300 jets, gives a D_b that differs with a standard deviation of 0.14. Rounding alone does not explain this. The
-ATLAS repository states that both model files reproduce the released scores. Our rerun was very small and may contain an
-input error of our own, so we draw no conclusion from it. **The released scores define the reference.** Scoring needs no
-model file, and the reference does not change later.
+**Precision of the released scores.** They are stored with 16-bit (`bfloat16`) precision. The public model does not give exactly these scores when it runs in `float32`: on 300 jets, D_b differs
+with a standard deviation of 0.14. Rounding the output alone does not explain this. **Most of it comes from 16-bit arithmetic inside the network.** The published training configuration uses mixed `bfloat16` precision
+(`bf16-mixed`). With the same precision in the rerun, the difference falls to a quarter:
+
+| Rerun of the public checkpoint on a CPU, first 300 jets of `ttbar_0` | Standard deviation of the difference in D_b |
+|---|---|
+| `float32` | 0.140 |
+| `bfloat16` autocast | 0.036 |
+
+Two programs written separately agree on both numbers, and the checkpoint agrees with the ONNX file in `float32` within 1.4 × 10⁻⁵ per probability. The rest, 0.036, may come from GPU kernels or from another batch size;
+**this has not been tested**. How much E changes between the two precisions **has not been measured** either. **The released scores define the reference.** Scoring needs no
+model file, and the reference does not change later. A competitor who compares with TN25-86M should use the released scores, not a rerun.
 
 | Field | Value |
 |---|---|
@@ -427,7 +470,8 @@ model file, and the reference does not change later.
 
 ### Did TN25-86M train on test jets?
 
-**Not verified.** No public source we found says which `eventNumber` values it was trained on. If test jets were used, the
+**Not verified.** No public source we found says which `eventNumber` values it was trained on. The published configuration
+(`training/TN25-86M.yaml`) names only training files, 0–196 for training and 197 for validation, which speaks against test jets but does not prove it. If test jets were used, the
 baseline is too strong: levels become harder, and no false record results. Two ways to settle it:
 
 1. Ask the ATLAS flavour-tagging open-data contacts.
@@ -443,7 +487,7 @@ baseline is too strong: levels become harder, and no false record results. Two w
 
 - The model as one runnable inference package, with weights and an environment lock file.
 - Test-set predictions for all seeds (preview).
-- Code at a fixed commit, training logs, all seeds, and a manifest: files, residues, `DSID` selection, unique jets, passes.
+- Code at a fixed commit, training logs, all seeds, and a manifest: training files, residues, `DSID` selection, unique jets, passes, and the SHA-256 of every submitted file.
 - The list of input fields and any rescaling constants.
 - **Compute report:** number of networks (teachers included), GPU-hours, hardware, memory, FLOPs, throughput and latency.
 - The number of test evaluations. It is published next to the result.
@@ -471,15 +515,16 @@ separate from levels L1–L4. Resource class: GPU.
 
 ## 14. Not yet available
 
-- **Checker:** `check.py` is specified in section 8 but not written.
-- **Split check:** `split_check.py` is not written. It should list the residues of every file and fail when one test row is planted in
-  the training files.
-- **Full-sample reference values:** the targets R_c* and R_light*, E of GN2v01 and GN3EPCLV01, all guard values and the list of merged
-  bins. They follow from public scores by the procedure of section 7. Until they exist, no level can be awarded.
-- **Weights of the common spectrum:** not computed on the full test set.
-- **SHA-256:** not recorded. Adler-32 values are on the record.
+- **Full-sample reference values:** the targets, E of GN2v01 and GN3EPCLV01, all guard values and the list of merged bins. `reference.py`
+  computes them from the public scores (about 145 GB of partial reads; `FULL-RUNS.md`). Until they are published, no level can be
+  awarded. Partial runs of the program reproduce the values of sections 7.2 and 10.
+- **Weights of the common spectrum:** the same run writes them.
+- **Full split check:** `split_check.py` has been run on the sample only.
+- **SHA-256 of the full files:** not recorded. Adler-32 values are in `files.json`, and `download.py` checks them;
+  `download.py verify` writes the SHA-256 values.
+- **Scatter of the guards between trainings:** not known. It decides whether the L3 guard limits can stay (section 9, Guards).
 - **Events used to train TN25-86M, and the licence of its model files:** not verified.
-- **Difference between the released scores and our small ONNX rerun:** not explained (section 10).
+- **Rest of the difference between the released scores and a rerun of the model:** not explained (section 10). `tn25_autocast.py` repeats the test on a GPU with more jets, which also shows the effect on E.
 
 ## 15. References
 

@@ -1,0 +1,11 @@
+{
+ "train/jetset2-release_v1.pp_output_train-full_0.h5": "79c62f09bd913fe43105aaaa0ceda56ae13c055fa9dd311aaef58d99deb23c23",
+ "train/jetset2-release_v1.pp_output_train-full_176.h5": "63333e2aacc1741a4700413ce0deeb5d5d9c1a16be7ba3d6c97c940789199502",
+ "test/ttbar/pp_output_test_ttbar_0.h5": "71c2945e23fecd3e1edac13f0044983c8e95cec7f9d53fffc99613fa3547c2bd",
+ "test/Zprime/pp_output_test_Zprime_5.h5": "c2d07f09ee92e7f031d474722290233b048dfe25bc1fb7b8ac01e24e05d11b92",
+ "test/qcd/pp_output_test_qcd_20.h5": "77ca987406264bf73c5776b7781e6cdc4a80809b99f600963b6f873b60970230",
+ "test/VHbb/pp_output_test_VHbb_0.h5": "c43a10ebae9395281e8918797b0a2b05c227fe9063151d9a614e2d68b21a6647",
+ "test/VHcc/pp_output_test_VHcc_0.h5": "70d5b24e2326b55aab92476a3d39fcd870e0f5eefcc20000c8ecae3e9cb34ad6",
+ "test/VHtautau/pp_output_test_VHtautau_0.h5": "b4ffbebfe002e85d0450ec96bb373e14f28d1c0c28ae72e44caf226d6c3785a8",
+ "test/Gammatautau/pp_output_test_Gammatautau_0.h5": "f595894da7b84a7d55cafceded858e73c27883e1e996e94097b5014a17c722b8"
+}

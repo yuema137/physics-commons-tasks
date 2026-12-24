@@ -1,0 +1,530 @@
+{
+ "good": {
+  "truth": "truth.parquet",
+  "status": "scored",
+  "warnings": [
+   "S1:seed_far",
+   "S2:seed_far",
+   "R2:seed_far",
+   "R3:seed_far"
+  ]
+ },
+ "good_with_float32_truth": {
+  "truth": "truth_float32.parquet",
+  "status": "scored",
+  "warnings": [
+   "S1:seed_far",
+   "S2:seed_far",
+   "R2:seed_far",
+   "R3:seed_far"
+  ]
+ },
+ "good_rows_in_other_order": {
+  "truth": "truth.parquet",
+  "status": "scored",
+  "warnings": [
+   "S1:seed_far",
+   "S2:seed_far",
+   "R2:seed_far",
+   "R3:seed_far"
+  ]
+ },
+ "good_columns_in_other_order": {
+  "truth": "truth.parquet",
+  "status": "scored",
+  "warnings": [
+   "S1:seed_far",
+   "S2:seed_far",
+   "R2:seed_far",
+   "R3:seed_far"
+  ]
+ },
+ "good_with_byte_order_mark": {
+  "truth": "truth.parquet",
+  "status": "scored",
+  "warnings": [
+   "S1:seed_far",
+   "S2:seed_far",
+   "R2:seed_far",
+   "R3:seed_far"
+  ]
+ },
+ "good_equal_runs_explained": {
+  "truth": "truth.parquet",
+  "status": "scored",
+  "warnings": [
+   "R2:seed_far",
+   "R3:seed_far"
+  ]
+ },
+ "warning_sign_swapped": {
+  "truth": "truth.parquet",
+  "status": "scored",
+  "warnings": [
+   "S1:eps_low",
+   "S1:auc_below_half",
+   "S1:seed_far",
+   "S2:eps_low",
+   "S2:auc_below_half",
+   "S2:seed_far",
+   "S3:eps_low",
+   "S3:auc_below_half",
+   "R2:seed_far",
+   "R3:seed_far"
+  ]
+ },
+ "warning_probability_instead_of_qr": {
+  "truth": "truth.parquet",
+  "status": "scored",
+  "warnings": [
+   "S1:eps_low",
+   "S1:no_negative_qr",
+   "S1:seed_far",
+   "S2:eps_low",
+   "S2:no_negative_qr",
+   "S2:seed_far",
+   "S3:no_negative_qr",
+   "S3:seed_far",
+   "R2:seed_far",
+   "R3:seed_far"
+  ]
+ },
+ "warning_hard_labels": {
+  "truth": "truth.parquet",
+  "status": "scored",
+  "warnings": [
+   "S1:two_values",
+   "S2:two_values",
+   "S3:two_values",
+   "R2:seed_far",
+   "R3:seed_far"
+  ]
+ },
+ "equal_runs": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "equal_runs_blank_explanation": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "equal_runs_up_to_the_sign_of_zero": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "reference_equals_submission": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "two_seeds": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "one_file_per_seed_misnamed": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "reference_misnamed": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "seed_number_twice": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "seed_number_twice_both_hashed": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "name_in_capitals": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "folder_with_the_name_of_a_file": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "folder_instead_of_a_seed": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "good_seed_10": {
+  "truth": "truth.parquet",
+  "status": "scored",
+  "warnings": [
+   "S1:seed_far",
+   "S2:seed_far",
+   "S3:no_negative_qr",
+   "S3:seed_far",
+   "R2:seed_far",
+   "R3:seed_far"
+  ]
+ },
+ "good_with_single_networks": {
+  "truth": "truth.parquet",
+  "status": "scored",
+  "warnings": [
+   "S1:seed_far",
+   "S2:seed_far",
+   "R2:seed_far",
+   "R3:seed_far"
+  ]
+ },
+ "single_network_without_hash": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "single_network_unreadable": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "single_network_nan": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "equal_single_networks": {
+  "truth": "truth.parquet",
+  "status": "scored",
+  "warnings": [
+   "S1:seed_far",
+   "S2:seed_far",
+   "R2:seed_far",
+   "R3:seed_far"
+  ]
+ },
+ "not_parquet": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "empty_file": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "no_rows": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "extra_column": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "other_column_name": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "float32_qr": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "int32_row": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "null_value": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "missing_row": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "repeated_row": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "repeated_and_missing_row": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "rows_from_one": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "negative_row": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "qr_nan": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "qr_infinite": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "qr_just_above_one": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "qr_below_minus_one": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "qr_one_and_minus_one": {
+  "truth": "truth.parquet",
+  "status": "scored",
+  "warnings": [
+   "S1:seed_far",
+   "S2:seed_far",
+   "S3:seed_far",
+   "R2:seed_far",
+   "R3:seed_far"
+  ]
+ },
+ "constant": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "constant_zero_of_both_signs": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "constant_reference": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "changed_after_hashing": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "hashes_missing": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "one_hash_missing": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "hash_of_absent_file": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "fit_on_validation": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "fit_files_empty": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "fit_files_is_text": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "choose_on_test": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "choose_files_missing": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "choose_files_empty": {
+  "truth": "truth.parquet",
+  "status": "scored",
+  "warnings": [
+   "S1:seed_far",
+   "S2:seed_far",
+   "R2:seed_far",
+   "R3:seed_far"
+  ]
+ },
+ "outside_information_missing": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "outside_information_none_as_text": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "outside_information_na": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "outside_information_nothing": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "outside_information_no": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "outside_information_blanks_and_none": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "outside_information_blank": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "outside_information_number": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "outside_information_null": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "outside_information_none_with_full_stop": {
+  "truth": "truth.parquet",
+  "status": "scored",
+  "warnings": [
+   "S1:seed_far",
+   "S2:seed_far",
+   "R2:seed_far",
+   "R3:seed_far"
+  ]
+ },
+ "submission_and_reference_missing": {
+  "truth": "truth.parquet",
+  "status": "scored",
+  "warnings": [
+   "S1:seed_far",
+   "S2:seed_far",
+   "R2:seed_far",
+   "R3:seed_far"
+  ]
+ },
+ "submission_and_reference_not_objects": {
+  "truth": "truth.parquet",
+  "status": "scored",
+  "warnings": [
+   "S1:seed_far",
+   "S2:seed_far",
+   "R2:seed_far",
+   "R3:seed_far"
+  ]
+ },
+ "hash_in_capitals": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "equal_runs_unicode_blank_explanation": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "recipe_only_is_text": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "manifest_not_json": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "manifest_key_repeated": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "manifest_key_repeated_inside": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "manifest_nan": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "manifest_infinity": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "manifest_is_a_list": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "manifest_utf16": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "no_manifest": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "no_statement": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "statement_only_signature": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "statement_one_answer_missing": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "statement_unsigned": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "statement_template_name": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "statement_placeholder": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "statement_name_as_name": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "statement_one_good_one_placeholder": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "statement_u001c_before_signed": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "statement_u200b_before_signed": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "statement_answer_is_a_unicode_blank": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "statement_signature_after_line_separator": {
+  "truth": "truth.parquet",
+  "status": "refused"
+ },
+ "good_two_signatures": {
+  "truth": "truth.parquet",
+  "status": "scored",
+  "warnings": [
+   "S1:seed_far",
+   "S2:seed_far",
+   "R2:seed_far",
+   "R3:seed_far"
+  ]
+ },
+ "good_blanks_before_lines": {
+  "truth": "truth.parquet",
+  "status": "scored",
+  "warnings": [
+   "S1:seed_far",
+   "S2:seed_far",
+   "R2:seed_far",
+   "R3:seed_far"
+  ]
+ },
+ "good_answers_without_space": {
+  "truth": "truth.parquet",
+  "status": "scored",
+  "warnings": [
+   "S1:seed_far",
+   "S2:seed_far",
+   "R2:seed_far",
+   "R3:seed_far"
+  ]
+ },
+ "good_carriage_returns": {
+  "truth": "truth.parquet",
+  "status": "scored",
+  "warnings": [
+   "S1:seed_far",
+   "S2:seed_far",
+   "R2:seed_far",
+   "R3:seed_far"
+  ]
+ }
+}

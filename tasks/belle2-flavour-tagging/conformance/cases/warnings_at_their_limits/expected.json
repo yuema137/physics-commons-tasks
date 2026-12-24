@@ -1,0 +1,2159 @@
+{
+"status": "scored",
+"S1.N": 200,
+"S1.auc_2U": 10375,
+"S1.count": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+39,
+36,
+36,
+39,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+25,
+25,
+0,
+0
+],
+"S1.eps": {
+"dec": "0.0012",
+"hex": "0x1.3a92a30553261p-10"
+},
+"S1.eps.err": {
+"dec": "0.004895303872079853",
+"hex": "0x1.40d19208d942cp-8"
+},
+"S1.C": {
+"dec": "0.46",
+"hex": "0x1.d70a3d70a3d71p-2"
+},
+"S1.C.err": {
+"dec": "0.08158431221748456",
+"hex": "0x1.4e2b5a0d73b5bp-4"
+},
+"S1.auc": {
+"dec": "0.51875",
+"hex": "0x1.099999999999ap-1"
+},
+"S1.auc.err": {
+"dec": "0.03824387205814809",
+"hex": "0x1.394b367863915p-5"
+},
+"S1.loss": {
+"dec": "0.7845487733993415",
+"hex": "0x1.91b06077bbf2cp-1"
+},
+"S1.loss.err": {
+"dec": "0.03381756909176858",
+"hex": "0x1.15089528f091fp-5"
+},
+"S1.eps_public": null,
+"S1.eps_public.err": null,
+"S1.tag": {
+"dec": "0.75",
+"hex": "0x1.8000000000000p-1"
+},
+"S1.tag.err": {
+"dec": "0.030618621784789725",
+"hex": "0x1.f5a7cecdb684ap-6"
+},
+"S1.w": {
+"dec": "0.48",
+"hex": "0x1.eb851eb851eb8p-2"
+},
+"S1.w.err": {
+"dec": "0.04079215610874228",
+"hex": "0x1.4e2b5a0d73b5bp-5"
+},
+"S1.w_B0": {
+"dec": "0.48",
+"hex": "0x1.eb851eb851eb8p-2"
+},
+"S1.w_B0.err": {
+"dec": "0.057688820407423826",
+"hex": "0x1.d896399fd49adp-5"
+},
+"S1.w_B0bar": {
+"dec": "0.48",
+"hex": "0x1.eb851eb851eb8p-2"
+},
+"S1.w_B0bar.err": {
+"dec": "0.057688820407423826",
+"hex": "0x1.d896399fd49adp-5"
+},
+"S1.cal_a": {
+"dec": "4.482359268819759e-42",
+"hex": "0x1.8fd6fda4564abp-138"
+},
+"S1.cal_a.err": {
+"dec": "0.14150628549503205",
+"hex": "0x1.21ce0c23096cbp-3"
+},
+"S1.cal_b": {
+"dec": "0.07285801232987782",
+"hex": "0x1.2a6d29c35590cp-4"
+},
+"S1.cal_b.err": {
+"dec": "0.14876049931435414",
+"hex": "0x1.30a9583bef2b2p-3"
+},
+"S1.bin1.f": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S1.bin1.f.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S1.bin1.w": null,
+"S1.bin1.w.err": null,
+"S1.bin1.D": null,
+"S1.bin1.D.err": null,
+"S1.bin1.w_B0": null,
+"S1.bin1.w_B0.err": null,
+"S1.bin1.w_B0bar": null,
+"S1.bin1.w_B0bar.err": null,
+"S1.bin1.eff_B0": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S1.bin1.eff_B0.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S1.bin1.eff_B0bar": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S1.bin1.eff_B0bar.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S1.bin1.dw": null,
+"S1.bin1.dw.err": null,
+"S1.bin1.mu": null,
+"S1.bin1.mu.err": null,
+"S1.bin1.calib": null,
+"S1.bin1.calib.err": null,
+"S1.bin1.calib_plus": null,
+"S1.bin1.calib_plus.err": null,
+"S1.bin1.calib_minus": null,
+"S1.bin1.calib_minus.err": null,
+"S1.bin2.f": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S1.bin2.f.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S1.bin2.w": null,
+"S1.bin2.w.err": null,
+"S1.bin2.D": null,
+"S1.bin2.D.err": null,
+"S1.bin2.w_B0": null,
+"S1.bin2.w_B0.err": null,
+"S1.bin2.w_B0bar": null,
+"S1.bin2.w_B0bar.err": null,
+"S1.bin2.eff_B0": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S1.bin2.eff_B0.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S1.bin2.eff_B0bar": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S1.bin2.eff_B0bar.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S1.bin2.dw": null,
+"S1.bin2.dw.err": null,
+"S1.bin2.mu": null,
+"S1.bin2.mu.err": null,
+"S1.bin2.calib": null,
+"S1.bin2.calib.err": null,
+"S1.bin2.calib_plus": null,
+"S1.bin2.calib_plus.err": null,
+"S1.bin2.calib_minus": null,
+"S1.bin2.calib_minus.err": null,
+"S1.bin3.f": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S1.bin3.f.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S1.bin3.w": null,
+"S1.bin3.w.err": null,
+"S1.bin3.D": null,
+"S1.bin3.D.err": null,
+"S1.bin3.w_B0": null,
+"S1.bin3.w_B0.err": null,
+"S1.bin3.w_B0bar": null,
+"S1.bin3.w_B0bar.err": null,
+"S1.bin3.eff_B0": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S1.bin3.eff_B0.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S1.bin3.eff_B0bar": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S1.bin3.eff_B0bar.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S1.bin3.dw": null,
+"S1.bin3.dw.err": null,
+"S1.bin3.mu": null,
+"S1.bin3.mu.err": null,
+"S1.bin3.calib": null,
+"S1.bin3.calib.err": null,
+"S1.bin3.calib_plus": null,
+"S1.bin3.calib_plus.err": null,
+"S1.bin3.calib_minus": null,
+"S1.bin3.calib_minus.err": null,
+"S1.bin4.f": {
+"dec": "0.75",
+"hex": "0x1.8000000000000p-1"
+},
+"S1.bin4.f.err": {
+"dec": "0.030618621784789725",
+"hex": "0x1.f5a7cecdb684ap-6"
+},
+"S1.bin4.w": {
+"dec": "0.48",
+"hex": "0x1.eb851eb851eb8p-2"
+},
+"S1.bin4.w.err": {
+"dec": "0.04079215610874228",
+"hex": "0x1.4e2b5a0d73b5bp-5"
+},
+"S1.bin4.D": {
+"dec": "0.04",
+"hex": "0x1.47ae147ae147bp-5"
+},
+"S1.bin4.D.err": {
+"dec": "0.08158431221748456",
+"hex": "0x1.4e2b5a0d73b5bp-4"
+},
+"S1.bin4.w_B0": {
+"dec": "0.48",
+"hex": "0x1.eb851eb851eb8p-2"
+},
+"S1.bin4.w_B0.err": {
+"dec": "0.057688820407423826",
+"hex": "0x1.d896399fd49adp-5"
+},
+"S1.bin4.w_B0bar": {
+"dec": "0.48",
+"hex": "0x1.eb851eb851eb8p-2"
+},
+"S1.bin4.w_B0bar.err": {
+"dec": "0.057688820407423826",
+"hex": "0x1.d896399fd49adp-5"
+},
+"S1.bin4.eff_B0": {
+"dec": "0.75",
+"hex": "0x1.8000000000000p-1"
+},
+"S1.bin4.eff_B0.err": {
+"dec": "0.04330127018922193",
+"hex": "0x1.62b9586ad0a22p-5"
+},
+"S1.bin4.eff_B0bar": {
+"dec": "0.75",
+"hex": "0x1.8000000000000p-1"
+},
+"S1.bin4.eff_B0bar.err": {
+"dec": "0.04330127018922193",
+"hex": "0x1.62b9586ad0a22p-5"
+},
+"S1.bin4.dw": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S1.bin4.dw.err": {
+"dec": "0.08158431221748456",
+"hex": "0x1.4e2b5a0d73b5bp-4"
+},
+"S1.bin4.mu": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S1.bin4.mu.err": {
+"dec": "0.040824829046386304",
+"hex": "0x1.4e6fdf33cf032p-5"
+},
+"S1.bin4.calib": {
+"dec": "0.46",
+"hex": "0x1.d70a3d70a3d71p-2"
+},
+"S1.bin4.calib.err": {
+"dec": "0.08158431221748456",
+"hex": "0x1.4e2b5a0d73b5bp-4"
+},
+"S1.bin4.calib_plus": {
+"dec": "0.46",
+"hex": "0x1.d70a3d70a3d71p-2"
+},
+"S1.bin4.calib_plus.err": {
+"dec": "0.11537764081484765",
+"hex": "0x1.d896399fd49adp-4"
+},
+"S1.bin4.calib_minus": {
+"dec": "0.46",
+"hex": "0x1.d70a3d70a3d71p-2"
+},
+"S1.bin4.calib_minus.err": {
+"dec": "0.11537764081484765",
+"hex": "0x1.d896399fd49adp-4"
+},
+"S1.bin5.f": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S1.bin5.f.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S1.bin5.w": null,
+"S1.bin5.w.err": null,
+"S1.bin5.D": null,
+"S1.bin5.D.err": null,
+"S1.bin5.w_B0": null,
+"S1.bin5.w_B0.err": null,
+"S1.bin5.w_B0bar": null,
+"S1.bin5.w_B0bar.err": null,
+"S1.bin5.eff_B0": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S1.bin5.eff_B0.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S1.bin5.eff_B0bar": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S1.bin5.eff_B0bar.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S1.bin5.dw": null,
+"S1.bin5.dw.err": null,
+"S1.bin5.mu": null,
+"S1.bin5.mu.err": null,
+"S1.bin5.calib": null,
+"S1.bin5.calib.err": null,
+"S1.bin5.calib_plus": null,
+"S1.bin5.calib_plus.err": null,
+"S1.bin5.calib_minus": null,
+"S1.bin5.calib_minus.err": null,
+"S1.bin6.f": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S1.bin6.f.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S1.bin6.w": null,
+"S1.bin6.w.err": null,
+"S1.bin6.D": null,
+"S1.bin6.D.err": null,
+"S1.bin6.w_B0": null,
+"S1.bin6.w_B0.err": null,
+"S1.bin6.w_B0bar": null,
+"S1.bin6.w_B0bar.err": null,
+"S1.bin6.eff_B0": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S1.bin6.eff_B0.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S1.bin6.eff_B0bar": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S1.bin6.eff_B0bar.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S1.bin6.dw": null,
+"S1.bin6.dw.err": null,
+"S1.bin6.mu": null,
+"S1.bin6.mu.err": null,
+"S1.bin6.calib": null,
+"S1.bin6.calib.err": null,
+"S1.bin6.calib_plus": null,
+"S1.bin6.calib_plus.err": null,
+"S1.bin6.calib_minus": null,
+"S1.bin6.calib_minus.err": null,
+"S1.bin7.f": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S1.bin7.f.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S1.bin7.w": null,
+"S1.bin7.w.err": null,
+"S1.bin7.D": null,
+"S1.bin7.D.err": null,
+"S1.bin7.w_B0": null,
+"S1.bin7.w_B0.err": null,
+"S1.bin7.w_B0bar": null,
+"S1.bin7.w_B0bar.err": null,
+"S1.bin7.eff_B0": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S1.bin7.eff_B0.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S1.bin7.eff_B0bar": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S1.bin7.eff_B0bar.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S1.bin7.dw": null,
+"S1.bin7.dw.err": null,
+"S1.bin7.mu": null,
+"S1.bin7.mu.err": null,
+"S1.bin7.calib": null,
+"S1.bin7.calib.err": null,
+"S1.bin7.calib_plus": null,
+"S1.bin7.calib_plus.err": null,
+"S1.bin7.calib_minus": null,
+"S1.bin7.calib_minus.err": null,
+"S1.stratum_lepton.N": 200,
+"S1.stratum_lepton.eps": {
+"dec": "0.0012",
+"hex": "0x1.3a92a30553261p-10"
+},
+"S1.stratum_lepton.eps.err": {
+"dec": "0.004895303872079853",
+"hex": "0x1.40d19208d942cp-8"
+},
+"S1.stratum_lepton.C": {
+"dec": "0.46",
+"hex": "0x1.d70a3d70a3d71p-2"
+},
+"S1.stratum_lepton.C.err": {
+"dec": "0.08158431221748456",
+"hex": "0x1.4e2b5a0d73b5bp-4"
+},
+"S1.stratum_lepton.w": {
+"dec": "0.48",
+"hex": "0x1.eb851eb851eb8p-2"
+},
+"S1.stratum_lepton.w.err": {
+"dec": "0.04079215610874228",
+"hex": "0x1.4e2b5a0d73b5bp-5"
+},
+"S1.stratum_kaon.N": 0,
+"S1.stratum_kaon.eps": null,
+"S1.stratum_kaon.eps.err": null,
+"S1.stratum_kaon.C": null,
+"S1.stratum_kaon.C.err": null,
+"S1.stratum_kaon.w": null,
+"S1.stratum_kaon.w.err": null,
+"S1.stratum_other.N": 0,
+"S1.stratum_other.eps": null,
+"S1.stratum_other.eps.err": null,
+"S1.stratum_other.C": null,
+"S1.stratum_other.C.err": null,
+"S1.stratum_other.w": null,
+"S1.stratum_other.w.err": null,
+"S1.stratum_tracks1-3.N": 200,
+"S1.stratum_tracks1-3.eps": {
+"dec": "0.0012",
+"hex": "0x1.3a92a30553261p-10"
+},
+"S1.stratum_tracks1-3.eps.err": {
+"dec": "0.004895303872079853",
+"hex": "0x1.40d19208d942cp-8"
+},
+"S1.stratum_tracks1-3.C": {
+"dec": "0.46",
+"hex": "0x1.d70a3d70a3d71p-2"
+},
+"S1.stratum_tracks1-3.C.err": {
+"dec": "0.08158431221748456",
+"hex": "0x1.4e2b5a0d73b5bp-4"
+},
+"S1.stratum_tracks1-3.w": {
+"dec": "0.48",
+"hex": "0x1.eb851eb851eb8p-2"
+},
+"S1.stratum_tracks1-3.w.err": {
+"dec": "0.04079215610874228",
+"hex": "0x1.4e2b5a0d73b5bp-5"
+},
+"S1.stratum_tracks4-6.N": 0,
+"S1.stratum_tracks4-6.eps": null,
+"S1.stratum_tracks4-6.eps.err": null,
+"S1.stratum_tracks4-6.C": null,
+"S1.stratum_tracks4-6.C.err": null,
+"S1.stratum_tracks4-6.w": null,
+"S1.stratum_tracks4-6.w.err": null,
+"S1.stratum_tracks7+.N": 0,
+"S1.stratum_tracks7+.eps": null,
+"S1.stratum_tracks7+.eps.err": null,
+"S1.stratum_tracks7+.C": null,
+"S1.stratum_tracks7+.C.err": null,
+"S1.stratum_tracks7+.w": null,
+"S1.stratum_tracks7+.w.err": null,
+"S2.N": 200,
+"S2.auc_2U": 10000,
+"S2.count": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+50,
+50,
+50,
+50,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+"S2.eps": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S2.eps.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S2.C": {
+"dec": "0.35",
+"hex": "0x1.6666666666666p-2"
+},
+"S2.C.err": {
+"dec": "0.07079901129253148",
+"hex": "0x1.21fe24e172ec5p-4"
+},
+"S2.auc": {
+"dec": "0.5",
+"hex": "0x1.0000000000000p-1"
+},
+"S2.auc.err": {
+"dec": "0.035355339059327376",
+"hex": "0x1.21a1851ff630ap-5"
+},
+"S2.loss": {
+"dec": "0.7603131972139501",
+"hex": "0x1.8547c57980920p-1"
+},
+"S2.loss.err": {
+"dec": "0.026271736515773855",
+"hex": "0x1.ae6fa6493d7bfp-6"
+},
+"S2.eps_public": null,
+"S2.eps_public.err": null,
+"S2.tag": {
+"dec": "1.0",
+"hex": "0x1.0000000000000p+0"
+},
+"S2.tag.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S2.w": {
+"dec": "0.5",
+"hex": "0x1.0000000000000p-1"
+},
+"S2.w.err": {
+"dec": "0.035355339059327376",
+"hex": "0x1.21a1851ff630ap-5"
+},
+"S2.w_B0": {
+"dec": "0.5",
+"hex": "0x1.0000000000000p-1"
+},
+"S2.w_B0.err": {
+"dec": "0.05",
+"hex": "0x1.999999999999ap-5"
+},
+"S2.w_B0bar": {
+"dec": "0.5",
+"hex": "0x1.0000000000000p-1"
+},
+"S2.w_B0bar.err": {
+"dec": "0.05",
+"hex": "0x1.999999999999ap-5"
+},
+"S2.cal_a": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S2.cal_a.err": {
+"dec": "0.14312455181249373",
+"hex": "0x1.251e7c2a50860p-3"
+},
+"S2.cal_b": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S2.cal_b.err": {
+"dec": "0.19289065147030324",
+"hex": "0x1.8b0a40fe2716fp-3"
+},
+"S2.bin1.f": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S2.bin1.f.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S2.bin1.w": null,
+"S2.bin1.w.err": null,
+"S2.bin1.D": null,
+"S2.bin1.D.err": null,
+"S2.bin1.w_B0": null,
+"S2.bin1.w_B0.err": null,
+"S2.bin1.w_B0bar": null,
+"S2.bin1.w_B0bar.err": null,
+"S2.bin1.eff_B0": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S2.bin1.eff_B0.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S2.bin1.eff_B0bar": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S2.bin1.eff_B0bar.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S2.bin1.dw": null,
+"S2.bin1.dw.err": null,
+"S2.bin1.mu": null,
+"S2.bin1.mu.err": null,
+"S2.bin1.calib": null,
+"S2.bin1.calib.err": null,
+"S2.bin1.calib_plus": null,
+"S2.bin1.calib_plus.err": null,
+"S2.bin1.calib_minus": null,
+"S2.bin1.calib_minus.err": null,
+"S2.bin2.f": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S2.bin2.f.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S2.bin2.w": null,
+"S2.bin2.w.err": null,
+"S2.bin2.D": null,
+"S2.bin2.D.err": null,
+"S2.bin2.w_B0": null,
+"S2.bin2.w_B0.err": null,
+"S2.bin2.w_B0bar": null,
+"S2.bin2.w_B0bar.err": null,
+"S2.bin2.eff_B0": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S2.bin2.eff_B0.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S2.bin2.eff_B0bar": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S2.bin2.eff_B0bar.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S2.bin2.dw": null,
+"S2.bin2.dw.err": null,
+"S2.bin2.mu": null,
+"S2.bin2.mu.err": null,
+"S2.bin2.calib": null,
+"S2.bin2.calib.err": null,
+"S2.bin2.calib_plus": null,
+"S2.bin2.calib_plus.err": null,
+"S2.bin2.calib_minus": null,
+"S2.bin2.calib_minus.err": null,
+"S2.bin3.f": {
+"dec": "1.0",
+"hex": "0x1.0000000000000p+0"
+},
+"S2.bin3.f.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S2.bin3.w": {
+"dec": "0.5",
+"hex": "0x1.0000000000000p-1"
+},
+"S2.bin3.w.err": {
+"dec": "0.035355339059327376",
+"hex": "0x1.21a1851ff630ap-5"
+},
+"S2.bin3.D": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S2.bin3.D.err": {
+"dec": "0.07071067811865475",
+"hex": "0x1.21a1851ff630ap-4"
+},
+"S2.bin3.w_B0": {
+"dec": "0.5",
+"hex": "0x1.0000000000000p-1"
+},
+"S2.bin3.w_B0.err": {
+"dec": "0.05",
+"hex": "0x1.999999999999ap-5"
+},
+"S2.bin3.w_B0bar": {
+"dec": "0.5",
+"hex": "0x1.0000000000000p-1"
+},
+"S2.bin3.w_B0bar.err": {
+"dec": "0.05",
+"hex": "0x1.999999999999ap-5"
+},
+"S2.bin3.eff_B0": {
+"dec": "1.0",
+"hex": "0x1.0000000000000p+0"
+},
+"S2.bin3.eff_B0.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S2.bin3.eff_B0bar": {
+"dec": "1.0",
+"hex": "0x1.0000000000000p+0"
+},
+"S2.bin3.eff_B0bar.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S2.bin3.dw": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S2.bin3.dw.err": {
+"dec": "0.07071067811865475",
+"hex": "0x1.21a1851ff630ap-4"
+},
+"S2.bin3.mu": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S2.bin3.mu.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S2.bin3.calib": {
+"dec": "0.35",
+"hex": "0x1.6666666666666p-2"
+},
+"S2.bin3.calib.err": {
+"dec": "0.07079901129253148",
+"hex": "0x1.21fe24e172ec5p-4"
+},
+"S2.bin3.calib_plus": {
+"dec": "0.3",
+"hex": "0x1.3333333333333p-2"
+},
+"S2.bin3.calib_plus.err": {
+"dec": "0.1",
+"hex": "0x1.999999999999ap-4"
+},
+"S2.bin3.calib_minus": {
+"dec": "0.4",
+"hex": "0x1.999999999999ap-2"
+},
+"S2.bin3.calib_minus.err": {
+"dec": "0.1",
+"hex": "0x1.999999999999ap-4"
+},
+"S2.bin4.f": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S2.bin4.f.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S2.bin4.w": null,
+"S2.bin4.w.err": null,
+"S2.bin4.D": null,
+"S2.bin4.D.err": null,
+"S2.bin4.w_B0": null,
+"S2.bin4.w_B0.err": null,
+"S2.bin4.w_B0bar": null,
+"S2.bin4.w_B0bar.err": null,
+"S2.bin4.eff_B0": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S2.bin4.eff_B0.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S2.bin4.eff_B0bar": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S2.bin4.eff_B0bar.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S2.bin4.dw": null,
+"S2.bin4.dw.err": null,
+"S2.bin4.mu": null,
+"S2.bin4.mu.err": null,
+"S2.bin4.calib": null,
+"S2.bin4.calib.err": null,
+"S2.bin4.calib_plus": null,
+"S2.bin4.calib_plus.err": null,
+"S2.bin4.calib_minus": null,
+"S2.bin4.calib_minus.err": null,
+"S2.bin5.f": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S2.bin5.f.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S2.bin5.w": null,
+"S2.bin5.w.err": null,
+"S2.bin5.D": null,
+"S2.bin5.D.err": null,
+"S2.bin5.w_B0": null,
+"S2.bin5.w_B0.err": null,
+"S2.bin5.w_B0bar": null,
+"S2.bin5.w_B0bar.err": null,
+"S2.bin5.eff_B0": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S2.bin5.eff_B0.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S2.bin5.eff_B0bar": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S2.bin5.eff_B0bar.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S2.bin5.dw": null,
+"S2.bin5.dw.err": null,
+"S2.bin5.mu": null,
+"S2.bin5.mu.err": null,
+"S2.bin5.calib": null,
+"S2.bin5.calib.err": null,
+"S2.bin5.calib_plus": null,
+"S2.bin5.calib_plus.err": null,
+"S2.bin5.calib_minus": null,
+"S2.bin5.calib_minus.err": null,
+"S2.bin6.f": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S2.bin6.f.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S2.bin6.w": null,
+"S2.bin6.w.err": null,
+"S2.bin6.D": null,
+"S2.bin6.D.err": null,
+"S2.bin6.w_B0": null,
+"S2.bin6.w_B0.err": null,
+"S2.bin6.w_B0bar": null,
+"S2.bin6.w_B0bar.err": null,
+"S2.bin6.eff_B0": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S2.bin6.eff_B0.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S2.bin6.eff_B0bar": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S2.bin6.eff_B0bar.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S2.bin6.dw": null,
+"S2.bin6.dw.err": null,
+"S2.bin6.mu": null,
+"S2.bin6.mu.err": null,
+"S2.bin6.calib": null,
+"S2.bin6.calib.err": null,
+"S2.bin6.calib_plus": null,
+"S2.bin6.calib_plus.err": null,
+"S2.bin6.calib_minus": null,
+"S2.bin6.calib_minus.err": null,
+"S2.bin7.f": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S2.bin7.f.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S2.bin7.w": null,
+"S2.bin7.w.err": null,
+"S2.bin7.D": null,
+"S2.bin7.D.err": null,
+"S2.bin7.w_B0": null,
+"S2.bin7.w_B0.err": null,
+"S2.bin7.w_B0bar": null,
+"S2.bin7.w_B0bar.err": null,
+"S2.bin7.eff_B0": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S2.bin7.eff_B0.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S2.bin7.eff_B0bar": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S2.bin7.eff_B0bar.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S2.bin7.dw": null,
+"S2.bin7.dw.err": null,
+"S2.bin7.mu": null,
+"S2.bin7.mu.err": null,
+"S2.bin7.calib": null,
+"S2.bin7.calib.err": null,
+"S2.bin7.calib_plus": null,
+"S2.bin7.calib_plus.err": null,
+"S2.bin7.calib_minus": null,
+"S2.bin7.calib_minus.err": null,
+"S2.stratum_lepton.N": 200,
+"S2.stratum_lepton.eps": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S2.stratum_lepton.eps.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S2.stratum_lepton.C": {
+"dec": "0.35",
+"hex": "0x1.6666666666666p-2"
+},
+"S2.stratum_lepton.C.err": {
+"dec": "0.07079901129253148",
+"hex": "0x1.21fe24e172ec5p-4"
+},
+"S2.stratum_lepton.w": {
+"dec": "0.5",
+"hex": "0x1.0000000000000p-1"
+},
+"S2.stratum_lepton.w.err": {
+"dec": "0.035355339059327376",
+"hex": "0x1.21a1851ff630ap-5"
+},
+"S2.stratum_kaon.N": 0,
+"S2.stratum_kaon.eps": null,
+"S2.stratum_kaon.eps.err": null,
+"S2.stratum_kaon.C": null,
+"S2.stratum_kaon.C.err": null,
+"S2.stratum_kaon.w": null,
+"S2.stratum_kaon.w.err": null,
+"S2.stratum_other.N": 0,
+"S2.stratum_other.eps": null,
+"S2.stratum_other.eps.err": null,
+"S2.stratum_other.C": null,
+"S2.stratum_other.C.err": null,
+"S2.stratum_other.w": null,
+"S2.stratum_other.w.err": null,
+"S2.stratum_tracks1-3.N": 200,
+"S2.stratum_tracks1-3.eps": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S2.stratum_tracks1-3.eps.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S2.stratum_tracks1-3.C": {
+"dec": "0.35",
+"hex": "0x1.6666666666666p-2"
+},
+"S2.stratum_tracks1-3.C.err": {
+"dec": "0.07079901129253148",
+"hex": "0x1.21fe24e172ec5p-4"
+},
+"S2.stratum_tracks1-3.w": {
+"dec": "0.5",
+"hex": "0x1.0000000000000p-1"
+},
+"S2.stratum_tracks1-3.w.err": {
+"dec": "0.035355339059327376",
+"hex": "0x1.21a1851ff630ap-5"
+},
+"S2.stratum_tracks4-6.N": 0,
+"S2.stratum_tracks4-6.eps": null,
+"S2.stratum_tracks4-6.eps.err": null,
+"S2.stratum_tracks4-6.C": null,
+"S2.stratum_tracks4-6.C.err": null,
+"S2.stratum_tracks4-6.w": null,
+"S2.stratum_tracks4-6.w.err": null,
+"S2.stratum_tracks7+.N": 0,
+"S2.stratum_tracks7+.eps": null,
+"S2.stratum_tracks7+.eps.err": null,
+"S2.stratum_tracks7+.C": null,
+"S2.stratum_tracks7+.C.err": null,
+"S2.stratum_tracks7+.w": null,
+"S2.stratum_tracks7+.w.err": null,
+"S3.N": 200,
+"S3.auc_2U": 20000,
+"S3.count": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+100,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+100,
+0,
+0,
+0
+],
+"S3.eps": {
+"dec": "0.5",
+"hex": "0x1.0000000000000p-1"
+},
+"S3.eps.err": {
+"dec": "0.035355339059327376",
+"hex": "0x1.21a1851ff630ap-5"
+},
+"S3.C": {
+"dec": "0.30000000000000004",
+"hex": "0x1.3333333333334p-2"
+},
+"S3.C.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.auc": {
+"dec": "1.0",
+"hex": "0x1.0000000000000p+0"
+},
+"S3.auc.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.loss": {
+"dec": "0.4278330550288601",
+"hex": "0x1.b619de4dfca4dp-2"
+},
+"S3.loss.err": {
+"dec": "0.018760541730760926",
+"hex": "0x1.335f6a4c164e3p-6"
+},
+"S3.eps_public": null,
+"S3.eps_public.err": null,
+"S3.tag": {
+"dec": "0.5",
+"hex": "0x1.0000000000000p-1"
+},
+"S3.tag.err": {
+"dec": "0.035355339059327376",
+"hex": "0x1.21a1851ff630ap-5"
+},
+"S3.w": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.w.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.w_B0": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.w_B0.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.w_B0bar": null,
+"S3.w_B0bar.err": null,
+"S3.cal_a": null,
+"S3.cal_a.err": null,
+"S3.cal_b": null,
+"S3.cal_b.err": null,
+"S3.bin1.f": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.bin1.f.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.bin1.w": null,
+"S3.bin1.w.err": null,
+"S3.bin1.D": null,
+"S3.bin1.D.err": null,
+"S3.bin1.w_B0": null,
+"S3.bin1.w_B0.err": null,
+"S3.bin1.w_B0bar": null,
+"S3.bin1.w_B0bar.err": null,
+"S3.bin1.eff_B0": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.bin1.eff_B0.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.bin1.eff_B0bar": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.bin1.eff_B0bar.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.bin1.dw": null,
+"S3.bin1.dw.err": null,
+"S3.bin1.mu": null,
+"S3.bin1.mu.err": null,
+"S3.bin1.calib": null,
+"S3.bin1.calib.err": null,
+"S3.bin1.calib_plus": null,
+"S3.bin1.calib_plus.err": null,
+"S3.bin1.calib_minus": null,
+"S3.bin1.calib_minus.err": null,
+"S3.bin2.f": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.bin2.f.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.bin2.w": null,
+"S3.bin2.w.err": null,
+"S3.bin2.D": null,
+"S3.bin2.D.err": null,
+"S3.bin2.w_B0": null,
+"S3.bin2.w_B0.err": null,
+"S3.bin2.w_B0bar": null,
+"S3.bin2.w_B0bar.err": null,
+"S3.bin2.eff_B0": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.bin2.eff_B0.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.bin2.eff_B0bar": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.bin2.eff_B0bar.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.bin2.dw": null,
+"S3.bin2.dw.err": null,
+"S3.bin2.mu": null,
+"S3.bin2.mu.err": null,
+"S3.bin2.calib": null,
+"S3.bin2.calib.err": null,
+"S3.bin2.calib_plus": null,
+"S3.bin2.calib_plus.err": null,
+"S3.bin2.calib_minus": null,
+"S3.bin2.calib_minus.err": null,
+"S3.bin3.f": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.bin3.f.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.bin3.w": null,
+"S3.bin3.w.err": null,
+"S3.bin3.D": null,
+"S3.bin3.D.err": null,
+"S3.bin3.w_B0": null,
+"S3.bin3.w_B0.err": null,
+"S3.bin3.w_B0bar": null,
+"S3.bin3.w_B0bar.err": null,
+"S3.bin3.eff_B0": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.bin3.eff_B0.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.bin3.eff_B0bar": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.bin3.eff_B0bar.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.bin3.dw": null,
+"S3.bin3.dw.err": null,
+"S3.bin3.mu": null,
+"S3.bin3.mu.err": null,
+"S3.bin3.calib": null,
+"S3.bin3.calib.err": null,
+"S3.bin3.calib_plus": null,
+"S3.bin3.calib_plus.err": null,
+"S3.bin3.calib_minus": null,
+"S3.bin3.calib_minus.err": null,
+"S3.bin4.f": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.bin4.f.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.bin4.w": null,
+"S3.bin4.w.err": null,
+"S3.bin4.D": null,
+"S3.bin4.D.err": null,
+"S3.bin4.w_B0": null,
+"S3.bin4.w_B0.err": null,
+"S3.bin4.w_B0bar": null,
+"S3.bin4.w_B0bar.err": null,
+"S3.bin4.eff_B0": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.bin4.eff_B0.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.bin4.eff_B0bar": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.bin4.eff_B0bar.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.bin4.dw": null,
+"S3.bin4.dw.err": null,
+"S3.bin4.mu": null,
+"S3.bin4.mu.err": null,
+"S3.bin4.calib": null,
+"S3.bin4.calib.err": null,
+"S3.bin4.calib_plus": null,
+"S3.bin4.calib_plus.err": null,
+"S3.bin4.calib_minus": null,
+"S3.bin4.calib_minus.err": null,
+"S3.bin5.f": {
+"dec": "0.5",
+"hex": "0x1.0000000000000p-1"
+},
+"S3.bin5.f.err": {
+"dec": "0.035355339059327376",
+"hex": "0x1.21a1851ff630ap-5"
+},
+"S3.bin5.w": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.bin5.w.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.bin5.D": {
+"dec": "1.0",
+"hex": "0x1.0000000000000p+0"
+},
+"S3.bin5.D.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.bin5.w_B0": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.bin5.w_B0.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.bin5.w_B0bar": null,
+"S3.bin5.w_B0bar.err": null,
+"S3.bin5.eff_B0": {
+"dec": "1.0",
+"hex": "0x1.0000000000000p+0"
+},
+"S3.bin5.eff_B0.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.bin5.eff_B0bar": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.bin5.eff_B0bar.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.bin5.dw": null,
+"S3.bin5.dw.err": null,
+"S3.bin5.mu": {
+"dec": "1.0",
+"hex": "0x1.0000000000000p+0"
+},
+"S3.bin5.mu.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.bin5.calib": {
+"dec": "0.30000000000000004",
+"hex": "0x1.3333333333334p-2"
+},
+"S3.bin5.calib.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.bin5.calib_plus": {
+"dec": "0.30000000000000004",
+"hex": "0x1.3333333333334p-2"
+},
+"S3.bin5.calib_plus.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.bin5.calib_minus": null,
+"S3.bin5.calib_minus.err": null,
+"S3.bin6.f": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.bin6.f.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.bin6.w": null,
+"S3.bin6.w.err": null,
+"S3.bin6.D": null,
+"S3.bin6.D.err": null,
+"S3.bin6.w_B0": null,
+"S3.bin6.w_B0.err": null,
+"S3.bin6.w_B0bar": null,
+"S3.bin6.w_B0bar.err": null,
+"S3.bin6.eff_B0": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.bin6.eff_B0.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.bin6.eff_B0bar": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.bin6.eff_B0bar.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.bin6.dw": null,
+"S3.bin6.dw.err": null,
+"S3.bin6.mu": null,
+"S3.bin6.mu.err": null,
+"S3.bin6.calib": null,
+"S3.bin6.calib.err": null,
+"S3.bin6.calib_plus": null,
+"S3.bin6.calib_plus.err": null,
+"S3.bin6.calib_minus": null,
+"S3.bin6.calib_minus.err": null,
+"S3.bin7.f": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.bin7.f.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.bin7.w": null,
+"S3.bin7.w.err": null,
+"S3.bin7.D": null,
+"S3.bin7.D.err": null,
+"S3.bin7.w_B0": null,
+"S3.bin7.w_B0.err": null,
+"S3.bin7.w_B0bar": null,
+"S3.bin7.w_B0bar.err": null,
+"S3.bin7.eff_B0": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.bin7.eff_B0.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.bin7.eff_B0bar": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.bin7.eff_B0bar.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.bin7.dw": null,
+"S3.bin7.dw.err": null,
+"S3.bin7.mu": null,
+"S3.bin7.mu.err": null,
+"S3.bin7.calib": null,
+"S3.bin7.calib.err": null,
+"S3.bin7.calib_plus": null,
+"S3.bin7.calib_plus.err": null,
+"S3.bin7.calib_minus": null,
+"S3.bin7.calib_minus.err": null,
+"S3.stratum_lepton.N": 200,
+"S3.stratum_lepton.eps": {
+"dec": "0.5",
+"hex": "0x1.0000000000000p-1"
+},
+"S3.stratum_lepton.eps.err": {
+"dec": "0.035355339059327376",
+"hex": "0x1.21a1851ff630ap-5"
+},
+"S3.stratum_lepton.C": {
+"dec": "0.30000000000000004",
+"hex": "0x1.3333333333334p-2"
+},
+"S3.stratum_lepton.C.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.stratum_lepton.w": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.stratum_lepton.w.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.stratum_kaon.N": 0,
+"S3.stratum_kaon.eps": null,
+"S3.stratum_kaon.eps.err": null,
+"S3.stratum_kaon.C": null,
+"S3.stratum_kaon.C.err": null,
+"S3.stratum_kaon.w": null,
+"S3.stratum_kaon.w.err": null,
+"S3.stratum_other.N": 0,
+"S3.stratum_other.eps": null,
+"S3.stratum_other.eps.err": null,
+"S3.stratum_other.C": null,
+"S3.stratum_other.C.err": null,
+"S3.stratum_other.w": null,
+"S3.stratum_other.w.err": null,
+"S3.stratum_tracks1-3.N": 200,
+"S3.stratum_tracks1-3.eps": {
+"dec": "0.5",
+"hex": "0x1.0000000000000p-1"
+},
+"S3.stratum_tracks1-3.eps.err": {
+"dec": "0.035355339059327376",
+"hex": "0x1.21a1851ff630ap-5"
+},
+"S3.stratum_tracks1-3.C": {
+"dec": "0.30000000000000004",
+"hex": "0x1.3333333333334p-2"
+},
+"S3.stratum_tracks1-3.C.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.stratum_tracks1-3.w": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.stratum_tracks1-3.w.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S3.stratum_tracks4-6.N": 0,
+"S3.stratum_tracks4-6.eps": null,
+"S3.stratum_tracks4-6.eps.err": null,
+"S3.stratum_tracks4-6.C": null,
+"S3.stratum_tracks4-6.C.err": null,
+"S3.stratum_tracks4-6.w": null,
+"S3.stratum_tracks4-6.w.err": null,
+"S3.stratum_tracks7+.N": 0,
+"S3.stratum_tracks7+.eps": null,
+"S3.stratum_tracks7+.eps.err": null,
+"S3.stratum_tracks7+.C": null,
+"S3.stratum_tracks7+.C.err": null,
+"S3.stratum_tracks7+.w": null,
+"S3.stratum_tracks7+.w.err": null,
+"S4.N": 200,
+"S4.auc_2U": 10750,
+"S4.count": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+28,
+23,
+22,
+27,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+50,
+50,
+0,
+0
+],
+"S4.eps": {
+"dec": "0.005",
+"hex": "0x1.47ae147ae147bp-8"
+},
+"S4.eps.err": {
+"dec": "0.009956153875869938",
+"hex": "0x1.463e45a539196p-7"
+},
+"S4.C": {
+"dec": "0.4",
+"hex": "0x1.999999999999ap-2"
+},
+"S4.C.err": {
+"dec": "0.099498743710662",
+"hex": "0x1.978bfea3afa1ep-4"
+},
+"S4.auc": {
+"dec": "0.5375",
+"hex": "0x1.1333333333333p-1"
+},
+"S4.auc.err": {
+"dec": "0.03735304539123952",
+"hex": "0x1.31ff038b90671p-5"
+},
+"S4.loss": {
+"dec": "0.7376023914561878",
+"hex": "0x1.79a7054982ed4p-1"
+},
+"S4.loss.err": {
+"dec": "0.027507835218023465",
+"hex": "0x1.c2b039294a6dfp-6"
+},
+"S4.eps_public": null,
+"S4.eps_public.err": null,
+"S4.tag": {
+"dec": "0.5",
+"hex": "0x1.0000000000000p-1"
+},
+"S4.tag.err": {
+"dec": "0.035355339059327376",
+"hex": "0x1.21a1851ff630ap-5"
+},
+"S4.w": {
+"dec": "0.45",
+"hex": "0x1.ccccccccccccdp-2"
+},
+"S4.w.err": {
+"dec": "0.049749371855331",
+"hex": "0x1.978bfea3afa1ep-5"
+},
+"S4.w_B0": {
+"dec": "0.46",
+"hex": "0x1.d70a3d70a3d71p-2"
+},
+"S4.w_B0.err": {
+"dec": "0.07048404074682438",
+"hex": "0x1.20b3df9e5c552p-4"
+},
+"S4.w_B0bar": {
+"dec": "0.44",
+"hex": "0x1.c28f5c28f5c29p-2"
+},
+"S4.w_B0bar.err": {
+"dec": "0.07019971509913697",
+"hex": "0x1.1f89bc88a1044p-4"
+},
+"S4.cal_a": {
+"dec": "0.0020104550292429873",
+"hex": "0x1.0783ad338bfb7p-9"
+},
+"S4.cal_a.err": {
+"dec": "0.1417907058100908",
+"hex": "0x1.22632a62a6164p-3"
+},
+"S4.cal_b": {
+"dec": "0.18269512245127736",
+"hex": "0x1.7628dc40891dfp-3"
+},
+"S4.cal_b.err": {
+"dec": "0.18298363536888157",
+"hex": "0x1.76c01fcce678ep-3"
+},
+"S4.bin1.f": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S4.bin1.f.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S4.bin1.w": null,
+"S4.bin1.w.err": null,
+"S4.bin1.D": null,
+"S4.bin1.D.err": null,
+"S4.bin1.w_B0": null,
+"S4.bin1.w_B0.err": null,
+"S4.bin1.w_B0bar": null,
+"S4.bin1.w_B0bar.err": null,
+"S4.bin1.eff_B0": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S4.bin1.eff_B0.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S4.bin1.eff_B0bar": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S4.bin1.eff_B0bar.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S4.bin1.dw": null,
+"S4.bin1.dw.err": null,
+"S4.bin1.mu": null,
+"S4.bin1.mu.err": null,
+"S4.bin1.calib": null,
+"S4.bin1.calib.err": null,
+"S4.bin1.calib_plus": null,
+"S4.bin1.calib_plus.err": null,
+"S4.bin1.calib_minus": null,
+"S4.bin1.calib_minus.err": null,
+"S4.bin2.f": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S4.bin2.f.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S4.bin2.w": null,
+"S4.bin2.w.err": null,
+"S4.bin2.D": null,
+"S4.bin2.D.err": null,
+"S4.bin2.w_B0": null,
+"S4.bin2.w_B0.err": null,
+"S4.bin2.w_B0bar": null,
+"S4.bin2.w_B0bar.err": null,
+"S4.bin2.eff_B0": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S4.bin2.eff_B0.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S4.bin2.eff_B0bar": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S4.bin2.eff_B0bar.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S4.bin2.dw": null,
+"S4.bin2.dw.err": null,
+"S4.bin2.mu": null,
+"S4.bin2.mu.err": null,
+"S4.bin2.calib": null,
+"S4.bin2.calib.err": null,
+"S4.bin2.calib_plus": null,
+"S4.bin2.calib_plus.err": null,
+"S4.bin2.calib_minus": null,
+"S4.bin2.calib_minus.err": null,
+"S4.bin3.f": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S4.bin3.f.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S4.bin3.w": null,
+"S4.bin3.w.err": null,
+"S4.bin3.D": null,
+"S4.bin3.D.err": null,
+"S4.bin3.w_B0": null,
+"S4.bin3.w_B0.err": null,
+"S4.bin3.w_B0bar": null,
+"S4.bin3.w_B0bar.err": null,
+"S4.bin3.eff_B0": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S4.bin3.eff_B0.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S4.bin3.eff_B0bar": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S4.bin3.eff_B0bar.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S4.bin3.dw": null,
+"S4.bin3.dw.err": null,
+"S4.bin3.mu": null,
+"S4.bin3.mu.err": null,
+"S4.bin3.calib": null,
+"S4.bin3.calib.err": null,
+"S4.bin3.calib_plus": null,
+"S4.bin3.calib_plus.err": null,
+"S4.bin3.calib_minus": null,
+"S4.bin3.calib_minus.err": null,
+"S4.bin4.f": {
+"dec": "0.5",
+"hex": "0x1.0000000000000p-1"
+},
+"S4.bin4.f.err": {
+"dec": "0.035355339059327376",
+"hex": "0x1.21a1851ff630ap-5"
+},
+"S4.bin4.w": {
+"dec": "0.45",
+"hex": "0x1.ccccccccccccdp-2"
+},
+"S4.bin4.w.err": {
+"dec": "0.049749371855331",
+"hex": "0x1.978bfea3afa1ep-5"
+},
+"S4.bin4.D": {
+"dec": "0.1",
+"hex": "0x1.999999999999ap-4"
+},
+"S4.bin4.D.err": {
+"dec": "0.099498743710662",
+"hex": "0x1.978bfea3afa1ep-4"
+},
+"S4.bin4.w_B0": {
+"dec": "0.46",
+"hex": "0x1.d70a3d70a3d71p-2"
+},
+"S4.bin4.w_B0.err": {
+"dec": "0.07048404074682438",
+"hex": "0x1.20b3df9e5c552p-4"
+},
+"S4.bin4.w_B0bar": {
+"dec": "0.44",
+"hex": "0x1.c28f5c28f5c29p-2"
+},
+"S4.bin4.w_B0bar.err": {
+"dec": "0.07019971509913697",
+"hex": "0x1.1f89bc88a1044p-4"
+},
+"S4.bin4.eff_B0": {
+"dec": "0.5",
+"hex": "0x1.0000000000000p-1"
+},
+"S4.bin4.eff_B0.err": {
+"dec": "0.05",
+"hex": "0x1.999999999999ap-5"
+},
+"S4.bin4.eff_B0bar": {
+"dec": "0.5",
+"hex": "0x1.0000000000000p-1"
+},
+"S4.bin4.eff_B0bar.err": {
+"dec": "0.05",
+"hex": "0x1.999999999999ap-5"
+},
+"S4.bin4.dw": {
+"dec": "0.02",
+"hex": "0x1.47ae147ae147bp-6"
+},
+"S4.bin4.dw.err": {
+"dec": "0.0994786409235671",
+"hex": "0x1.9776ea56ad0c3p-4"
+},
+"S4.bin4.mu": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S4.bin4.mu.err": {
+"dec": "0.07071067811865475",
+"hex": "0x1.21a1851ff630ap-4"
+},
+"S4.bin4.calib": {
+"dec": "0.4",
+"hex": "0x1.999999999999ap-2"
+},
+"S4.bin4.calib.err": {
+"dec": "0.099498743710662",
+"hex": "0x1.978bfea3afa1ep-4"
+},
+"S4.bin4.calib_plus": {
+"dec": "0.3979591836734694",
+"hex": "0x1.97829cbc14e5ep-2"
+},
+"S4.bin4.calib_plus.err": {
+"dec": "0.1421114589732238",
+"hex": "0x1.230b55256a2c2p-3"
+},
+"S4.bin4.calib_minus": {
+"dec": "0.4019607843137255",
+"hex": "0x1.9b9b9b9b9b9bap-2"
+},
+"S4.bin4.calib_minus.err": {
+"dec": "0.139353430780679",
+"hex": "0x1.1d6554de4ead1p-3"
+},
+"S4.bin5.f": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S4.bin5.f.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S4.bin5.w": null,
+"S4.bin5.w.err": null,
+"S4.bin5.D": null,
+"S4.bin5.D.err": null,
+"S4.bin5.w_B0": null,
+"S4.bin5.w_B0.err": null,
+"S4.bin5.w_B0bar": null,
+"S4.bin5.w_B0bar.err": null,
+"S4.bin5.eff_B0": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S4.bin5.eff_B0.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S4.bin5.eff_B0bar": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S4.bin5.eff_B0bar.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S4.bin5.dw": null,
+"S4.bin5.dw.err": null,
+"S4.bin5.mu": null,
+"S4.bin5.mu.err": null,
+"S4.bin5.calib": null,
+"S4.bin5.calib.err": null,
+"S4.bin5.calib_plus": null,
+"S4.bin5.calib_plus.err": null,
+"S4.bin5.calib_minus": null,
+"S4.bin5.calib_minus.err": null,
+"S4.bin6.f": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S4.bin6.f.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S4.bin6.w": null,
+"S4.bin6.w.err": null,
+"S4.bin6.D": null,
+"S4.bin6.D.err": null,
+"S4.bin6.w_B0": null,
+"S4.bin6.w_B0.err": null,
+"S4.bin6.w_B0bar": null,
+"S4.bin6.w_B0bar.err": null,
+"S4.bin6.eff_B0": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S4.bin6.eff_B0.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S4.bin6.eff_B0bar": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S4.bin6.eff_B0bar.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S4.bin6.dw": null,
+"S4.bin6.dw.err": null,
+"S4.bin6.mu": null,
+"S4.bin6.mu.err": null,
+"S4.bin6.calib": null,
+"S4.bin6.calib.err": null,
+"S4.bin6.calib_plus": null,
+"S4.bin6.calib_plus.err": null,
+"S4.bin6.calib_minus": null,
+"S4.bin6.calib_minus.err": null,
+"S4.bin7.f": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S4.bin7.f.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S4.bin7.w": null,
+"S4.bin7.w.err": null,
+"S4.bin7.D": null,
+"S4.bin7.D.err": null,
+"S4.bin7.w_B0": null,
+"S4.bin7.w_B0.err": null,
+"S4.bin7.w_B0bar": null,
+"S4.bin7.w_B0bar.err": null,
+"S4.bin7.eff_B0": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S4.bin7.eff_B0.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S4.bin7.eff_B0bar": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S4.bin7.eff_B0bar.err": {
+"dec": "0.0",
+"hex": "0x0.0p+0"
+},
+"S4.bin7.dw": null,
+"S4.bin7.dw.err": null,
+"S4.bin7.mu": null,
+"S4.bin7.mu.err": null,
+"S4.bin7.calib": null,
+"S4.bin7.calib.err": null,
+"S4.bin7.calib_plus": null,
+"S4.bin7.calib_plus.err": null,
+"S4.bin7.calib_minus": null,
+"S4.bin7.calib_minus.err": null,
+"S4.stratum_lepton.N": 200,
+"S4.stratum_lepton.eps": {
+"dec": "0.005",
+"hex": "0x1.47ae147ae147bp-8"
+},
+"S4.stratum_lepton.eps.err": {
+"dec": "0.009956153875869938",
+"hex": "0x1.463e45a539196p-7"
+},
+"S4.stratum_lepton.C": {
+"dec": "0.4",
+"hex": "0x1.999999999999ap-2"
+},
+"S4.stratum_lepton.C.err": {
+"dec": "0.099498743710662",
+"hex": "0x1.978bfea3afa1ep-4"
+},
+"S4.stratum_lepton.w": {
+"dec": "0.45",
+"hex": "0x1.ccccccccccccdp-2"
+},
+"S4.stratum_lepton.w.err": {
+"dec": "0.049749371855331",
+"hex": "0x1.978bfea3afa1ep-5"
+},
+"S4.stratum_kaon.N": 0,
+"S4.stratum_kaon.eps": null,
+"S4.stratum_kaon.eps.err": null,
+"S4.stratum_kaon.C": null,
+"S4.stratum_kaon.C.err": null,
+"S4.stratum_kaon.w": null,
+"S4.stratum_kaon.w.err": null,
+"S4.stratum_other.N": 0,
+"S4.stratum_other.eps": null,
+"S4.stratum_other.eps.err": null,
+"S4.stratum_other.C": null,
+"S4.stratum_other.C.err": null,
+"S4.stratum_other.w": null,
+"S4.stratum_other.w.err": null,
+"S4.stratum_tracks1-3.N": 200,
+"S4.stratum_tracks1-3.eps": {
+"dec": "0.005",
+"hex": "0x1.47ae147ae147bp-8"
+},
+"S4.stratum_tracks1-3.eps.err": {
+"dec": "0.009956153875869938",
+"hex": "0x1.463e45a539196p-7"
+},
+"S4.stratum_tracks1-3.C": {
+"dec": "0.4",
+"hex": "0x1.999999999999ap-2"
+},
+"S4.stratum_tracks1-3.C.err": {
+"dec": "0.099498743710662",
+"hex": "0x1.978bfea3afa1ep-4"
+},
+"S4.stratum_tracks1-3.w": {
+"dec": "0.45",
+"hex": "0x1.ccccccccccccdp-2"
+},
+"S4.stratum_tracks1-3.w.err": {
+"dec": "0.049749371855331",
+"hex": "0x1.978bfea3afa1ep-5"
+},
+"S4.stratum_tracks4-6.N": 0,
+"S4.stratum_tracks4-6.eps": null,
+"S4.stratum_tracks4-6.eps.err": null,
+"S4.stratum_tracks4-6.C": null,
+"S4.stratum_tracks4-6.C.err": null,
+"S4.stratum_tracks4-6.w": null,
+"S4.stratum_tracks4-6.w.err": null,
+"S4.stratum_tracks7+.N": 0,
+"S4.stratum_tracks7+.eps": null,
+"S4.stratum_tracks7+.eps.err": null,
+"S4.stratum_tracks7+.C": null,
+"S4.stratum_tracks7+.C.err": null,
+"S4.stratum_tracks7+.w": null,
+"S4.stratum_tracks7+.w.err": null,
+"equal_runs": [],
+"warnings": [
+"S1:seed_far",
+"S2:eps_low",
+"S2:two_values",
+"S2:seed_far",
+"S3:no_negative_qr",
+"S3:two_values",
+"S3:seed_far",
+"S4:seed_far"
+],
+"score": {
+"dec": "0.12655",
+"hex": "0x1.032ca57a786c2p-3"
+},
+"milestone": null
+}

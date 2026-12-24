@@ -1,0 +1,60 @@
+{
+ "files": {},
+ "training_files": [
+  "train/jetset2-release_v1.pp_output_train-full_0.h5"
+ ],
+ "validation_files": [
+  "train/jetset2-release_v1.pp_output_train-full_176.h5"
+ ],
+ "training_residues": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "input_fields": {
+  "jets": [
+   "pt_btagJes",
+   "absEta_btagJes"
+  ],
+  "tracks": [
+   "valid",
+   "lifetimeSignedD0Significance",
+   "lifetimeSignedZ0SinThetaSignificance",
+   "ptfrac",
+   "deta",
+   "dphi",
+   "leptonID"
+  ]
+ },
+ "rescaling_constants": null,
+ "networks": 1,
+ "outside_material": [],
+ "test_evaluations": 1,
+ "training": {
+  "unique_jets": null,
+  "jets_processed": null,
+  "gpu_hours": 0,
+  "hardware": "laptop CPU"
+ },
+ "cost": {
+  "parameters": null,
+  "model_bytes": null,
+  "flops_per_jet": null,
+  "throughput": null,
+  "latency": null,
+  "tool": "timing.py"
+ },
+ "statement": {
+  "tried": "Example of the package: boosted trees on track quantities, one setting.",
+  "outside_material": "none",
+  "artefact_checks": "none, this is a pipeline example",
+  "no_forbidden_shortcut": true,
+  "signed_by": "package example",
+  "date": "2026-12-23"
+ }
+}

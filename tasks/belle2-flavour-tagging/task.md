@@ -1,6 +1,6 @@
 # B-flavour tagging at Belle II on the FlavorClass dataset
 
-Version 1.0, 2026-12-23. "Not verified" marks anything we could not confirm. "To be computed" marks a number that no source
+Version 1.1, 2026-12-23. The changes from 1.0 and their effects are listed in `CHANGELOG.md`. "Not verified" marks anything we could not confirm. "To be computed" marks a number that no source
 gives and that has not been measured. Every number is traced in `sources.md`.
 
 "Our own pre-publication test" always means the same check. A small transformer (2 blocks, width 96, first 10 clusters only) was
@@ -17,7 +17,7 @@ shows how the rules behave; it is not a prediction for the reference model, whic
 | Kind | `classification` |
 | Data origin | `released simulation` (Belle II full detector simulation, used as released) |
 | Proposer(s) | Yue Ma \| Halıcıoğlu Data Science Institute, University of California San Diego \| \| yuema137 \| proposer |
-| Version | 1.0, 2026-12-23 |
+| Version | 1.1, 2026-12-23 |
 
 ## 2. Statement
 
@@ -125,13 +125,14 @@ of these columns; it omits `isPXDOn`.
 
 ### Output
 
-One file per seed, `predictions_seed<k>.parquet`, and the same for the matched reference, `reference_seed<k>.parquet`. Each has
-one row per test event:
+One file per seed, `predictions_seed<k>.parquet`, and the same for the matched reference, `reference_seed<k>.parquet`. If the reference
+averages M > 1 networks, the predictions of all M networks of every reference seed k are added as `single_seed<k>_net<m>.parquet`: M files per seed, no more and no fewer. Each file has exactly these two
+columns, with one row per test event:
 
 | Column | Type | Meaning |
 |---|---|---|
 | `row` | int64 | zero-based position in the test file, 0 to 999,999 |
-| `qr` | float64 in [−1, 1] | q·r. Positive means B⁰ (`qrCombined` = 1), negative means B̄⁰. Exactly 0 means "not tagged" |
+| `qr` | float64 in [−1, 1] | q·r. Positive means B⁰ (`qrCombined` = 1), negative means B̄⁰. Exactly 0 means "not tagged". float32 columns are refused: widen float32 output to float64 first |
 
 The implied probability of B⁰ is p = (1 + qr)/2. The correspondence 1 ↔ B⁰ follows from the record (q = 1 for B⁰) and
 the public code (q_true = 2·`qrCombined` − 1).
@@ -181,13 +182,16 @@ rough comparison possible, but this has not been tested on FlavorClass.
 
 ## 7. Metrics
 
+`SCORING.md` is the normative definition, from the files to the verdict, including numerical precision; this section explains it.
+Other implementations, in any language, must reproduce the test cases in `conformance/`.
+
 Notation: N = all test events; t = ±1 the true flavour; q = sign(qr); r = |qr|. An event is tagged if qr ≠ 0.
 
 ### 7.1 Main score: signed effective tagging efficiency
 
 Use the seven standard Belle II bins in r:
 [0, 0.1), [0.1, 0.25), [0.25, 0.45), [0.45, 0.6), [0.6, 0.725), [0.725, 0.875), **[0.875, 1]**.
-Untagged events enter no bin but stay in N. In bin i, with nᵢ tagged events:
+r is compared exactly with the binary64 values of these edges. Untagged events enter no bin but stay in N. In bin i, with nᵢ tagged events:
 
 - fᵢ = nᵢ/N
 - wᵢ = (events with q ≠ t)/nᵢ
@@ -203,7 +207,7 @@ Untagged events enter no bin but stay in N. In bin i, with nᵢ tagged events:
 
 ### 7.2 Difference from the public `evaluate.py`
 
-The checker reports both ε and `eps_public`, an exact copy of the public calculation. Only ε is ranked.
+The checker reports both ε and `eps_public`, the public calculation (compared with the public program on 78,400 events: equal to 10⁻¹⁴). Only ε is ranked.
 
 | Case | Public `evaluate.py` | Here |
 |---|---|---|
@@ -219,7 +223,8 @@ Test vector: qr = (.05, −.05, .1, −.2, .3, −.5, .6, −.7, .8, .9, −.9, 
 
 ### 7.3 Full metric vector (always reported)
 
-"Binomial" means √[x(1 − x)/n]. "Bootstrap" means 1000 resamples of the test events with a fixed seed.
+"Binomial" means √[x(1 − x)/n]. "Influence" means √(Σz²)/N, where z is the influence of each test event on the quantity (closed formulas in
+`SCORING.md` section 6). There is no random resampling.
 
 | Metric | Definition | Uncertainty |
 |---|---|---|
@@ -230,11 +235,11 @@ Test vector: qr = (.05, −.05, .1, −.2, .3, −.5, .6, −.7, .8, .9, −.9, 
 | Wrong tags by true flavour | wᵢ(B⁰): true B⁰ tagged B̄⁰; wᵢ(B̄⁰): true B̄⁰ tagged B⁰. Reported separately, per bin and overall | binomial |
 | Wrong-tag difference | Δwᵢ = wᵢ(B⁰) − wᵢ(B̄⁰) | the two in quadrature |
 | Efficiency by true flavour | εᵢ(B⁰), εᵢ(B̄⁰): share of true B⁰ (B̄⁰) events in bin i | binomial |
-| Efficiency asymmetry | μᵢ = [εᵢ(B⁰) − εᵢ(B̄⁰)]/[εᵢ(B⁰) + εᵢ(B̄⁰)] | bootstrap |
-| Calibration error | C = Σᵢ fᵢ·abs(⟨r⟩ᵢ − Dᵢ)/ε_tag; also per bin, separately for q = +1 and q = −1 | bootstrap |
-| Calibration line | a, b from an unregularised logistic fit logit P(B⁰) = a + b·logit(p), with p clipped as for the log loss; ideal a = 0, b = 1; `null` if the fit does not converge | fit covariance |
-| AUC | probability that a random B⁰ has larger qr than a random B̄⁰, ties counting ½ | bootstrap |
-| Log loss | −mean[y ln p + (1 − y) ln(1 − p)], y = `qrCombined`, p clipped to [10⁻⁷, 1 − 10⁻⁷] | bootstrap |
+| Efficiency asymmetry | μᵢ = [εᵢ(B⁰) − εᵢ(B̄⁰)]/[εᵢ(B⁰) + εᵢ(B̄⁰)] | influence |
+| Calibration error | C = Σᵢ fᵢ·abs(⟨r⟩ᵢ − Dᵢ)/ε_tag; also per bin, separately for q = +1 and q = −1 | influence |
+| Calibration line | a, b from an unregularised logistic fit logit P(B⁰) = a + b·logit(p), with p clipped as for the log loss; ideal a = 0, b = 1; `null` if the two classes do not overlap in qr, so that no finite fit exists | fit covariance |
+| AUC | probability that a random B⁰ has larger qr than a random B̄⁰, ties counting ½ | influence |
+| Log loss | −mean[y ln p + (1 − y) ln(1 − p)], y = `qrCombined`, p limited to [10⁻⁷, 1 − 10⁻⁷]; computed as qr limited to ±0.9999998 | influence |
 | Equivalent luminosity | relative gain G in ε over the matched reference (section 9) | section 9 |
 | Reconstructed strata | ε, w and C in each stratum below | as above |
 | Parameters | trainable and non-trainable, summed over all networks used | exact |
@@ -261,7 +266,9 @@ The 0.9 cuts and count ranges are our choices.
 
 ## 8. Checker
 
-This section specifies `check.py`. The program is not written yet (section 14).
+`check.py` implements `SCORING.md`; commands are in `README.md`. A second, independent implementation in another language, written from `SCORING.md` alone, agreed on all cases at its first run with
+the present rules. That state had 116 event cases; three more were added afterwards, without a change of the rules. It agrees on all 119 after
+a correction of one condition in its report (which entries are listed with fewer than 3 reference files).
 
 It refuses a submission, without a score, if:
 
@@ -271,9 +278,24 @@ It refuses a submission, without a score, if:
 - all `qr` values are equal;
 - the manifest lists any file other than the training file as used to fit weights, or any file other than the validation
   file as used for early stopping, model choice or calibration;
-- fewer than 3 seeds are given, or the signed statement is missing.
+- fewer than 3 seeds are given;
+- the signed statement `statement.txt` is missing, lacks one of its four numbered answers, or has no real name after `Signed:`;
+- `manifest.json` is missing or malformed, or lists no file used to fit;
+- the SHA-256 of a prediction file is missing from the manifest or differs (`check.py <folder> --write-hashes` writes them);
+- the folder holds a `*.parquet` file with an unexpected name;
+- a submission file equals a reference file, or two submission files or two reference files are equal and the manifest does not explain it (`equal_runs_explained`).
 
-Without at least 3 matched-reference files the metrics are still computed, but no level above L1 is given.
+`SCORING.md` sections 2 and 3 give the exact rules. The checker also warns, without refusing, about signs of a mistake: ε near or below 0, AUC below 0.5, no negative `qr`,
+only two different values, or one seed far from the others.
+
+The metrics are still computed, but no level above L1 is given, if there are fewer than 3 matched-reference files, if the numbers of networks or the
+training budgets are missing or break the rule of section 9, if the result is declared a recipe improvement, if the single reference networks are not
+complete, are not averaged as declared or are too similar (section 9), or if a standard reference is given and they fail the check against it. Declared outside information gives no level at all. Missing cost figures
+are printed as `MISSING`. L1 is tested only when a standard reference is given (`--standard`). `improves_record` is always false, because the
+checker has no record list.
+
+The score and the level are given only for the official test file, which the checker recognises by its content. With any other file, such as the small
+sample, it computes everything and says "pipeline test, no score".
 
 It prints the full metric vector, then each condition of section 9 as pass or fail, and ends with the standard JSON line.
 `score` is the mean ε over the submitted seeds, and `milestone` is the highest level whose numerical conditions hold.
@@ -293,7 +315,7 @@ the same statistical precision.
 | **L3** | at least +10% | 10% | 4.7% smaller |
 | **L4 candidate** | at least +30% | 30% | 12.3% smaller |
 
-For L2 and above, G must reach the threshold as a **one-sided 95% lower bound**, so the measured gain has to be somewhat larger.
+A level computed from submitted files is a claim; L2 and above are verified by the rerun of section 12. For L2 and above, G must reach the threshold as a **one-sided 95% lower bound**, so the measured gain has to be somewhat larger.
 
 **Assumptions of the conversion.** The error scales as 1/√(N·ε). This holds for a measurement limited by statistics, with
 the same events selected, unchanged decay-time resolution and background, and wrong-tag fractions that are well calibrated on
@@ -329,7 +351,7 @@ give them at least as much training. For one seed of the submission, let M be it
 
 1. Train M networks exactly as in section 10, with early stopping, changing only the seeds.
 2. If each has processed at least B/M events, stop here.
-3. Otherwise train each again for S = B/(512·M) steps, rounded up, without early stopping or the 200-epoch limit, and with
+3. Train each network that has processed fewer events again, for S = B/(512·M) steps, rounded up to whole epochs, without early stopping or the 200-epoch limit, and with
    `decay_steps` = max(2,000,000, S). For each network keep the weights with the best validation loss from either run.
 4. Average the M predicted probabilities. This is one seed of the matched reference.
 
@@ -337,12 +359,21 @@ The submitter runs the matched reference and submits its predictions too. Publis
 
 **What shows that it was trained properly.** For every reference network the submitter reports the training and validation
 loss after each epoch, the step at which the best weights were taken, and the final validation loss and ε on
-the validation and test files. These are compared with the published standard reference (section 10):
+the validation file. Training and choosing never read the test labels; ε on the test file comes only from `check.py`. These are compared with the published standard reference (section 10):
 
 - The curves must show that training ended by early stopping, or that all S steps were run.
-- The single networks must not lie significantly below the standard reference in ε (the L1 test).
+- The single networks must pass the L1 test against the standard reference: not significantly below it in ε, and not more than 3% below it. If the reference has several networks per seed, this
+  limit is 1% instead of 3%, because the mean over more networks is known better.
+- With M > 1 networks per seed, the predictions of all M networks of every reference seed must be submitted, so M times the number of seeds. They must be the same networks whose average is the reference
+  file of that seed. Leaving out, adding, replacing or repeating a network makes a reference look better or worse than it is; a false statement about this breaks the rules that the submitter signs. A copy of a network with
+  small changes is a repeated network, not a new one, and is not allowed. If a file is missing or
+  surplus, two are equal, or for any event the reference qr differs from the average qr of the networks by more than 10⁻⁶, no level above L1 is given. Compute the reference from the same predictions that are
+  submitted as single files: a second inference run on a GPU may differ by more. 32-bit files are precise enough, 16-bit averages are not.
+- With M > 1 the RMS difference of qr over all test events between any two single networks, of the same or of different seeds, must be at least half of the mean RMS difference between the networks of the standard reference.
+  Otherwise no level above L1 is given, and the checker names the two. Networks trained in the declared way stay above it in our tests: for small dense networks trained on 67,000 events the smallest difference was 0.90 of the mean of
+  equally trained ones, for networks trained on half the data 1.05, and on twice the data 0.76. It has not been measured for the fully trained reference method.
 
-If either check fails, the matched reference is trained again or replaced by published runs with the same M and at least the same
+If one of these checks fails, the matched reference is trained again or replaced by published runs with the same M and at least the same
 budget. Until then no level above L1 is given. If no standard reference has been published yet, the step 1 networks of the first
 submission are checked by the evaluator and become it.
 
@@ -354,30 +385,48 @@ Submission (S) and matched reference (R) each have at least 3 seeds, scored on t
 run of the whole method, including all its networks. For a threshold g (0.03, 0.10 or 0.30):
 
 - d = mean ε_S − (1 + g)·mean ε_R
-- σ_d² = σ_stat² + s_S²/n_S + (1 + g)²·s_R²/n_R, where σ_stat is the paired bootstrap error of d (the same resampled
-  events for all runs), s the standard deviation over seeds and n the number of seeds
-- **passed if d ≥ t₀.₉₅(ν)·σ_d**, with the Welch number of degrees of freedom
+- σ_d² = σ_stat² + s_S²/n_S + (1 + g)²·s_R²/n_R, where σ_stat is the paired error of d over the test events (the same events for all runs;
+  closed form in `SCORING.md` section 7), s the standard deviation over seeds and n the number of seeds
+- **passed if d ≥ t₀.₉₅(ν)·σ_d** (with a numerical slack of 10⁻⁹), with the Welch number of degrees of freedom
   ν = σ_d⁴ / { (s_S²/n_S)²/(n_S − 1) + [(1 + g)²·s_R²/n_R]²/(n_R − 1) }
 
-If s_S = s_R = 0, use t = 1.645. G and its lower bound may be negative.
-Student's t is used because few seeds make a Gaussian limit too optimistic. More seeds may be run if all are disclosed.
+ν is at most 10⁶, also if s_S = s_R = 0. The mean ε of the reference must be above 10⁻⁹. G and its lower bound may be negative.
+Student's t is used because few seeds make a Gaussian limit too optimistic. The error σ_d counts part of the training noise twice
+and is about 1.4 times too large for independent seeds, so passing L2 to L4 is harder than the nominal 95% (`SCORING.md` section 7). More seeds may be run if all are disclosed.
+
+**Number of seeds.** If ε scatters between seeds by more than about 1% (relative), three seeds are often not enough, and more should be run. Simulated for 1,000,000 test events, three seeds in each group and one
+network per seed; the ranges cover three models of how the scatter arises:
+
+| Scatter of ε between seeds | True gain 5%: reaches L2 | Equally good method: fails a condition | Equally good method: fails L1 |
+|---|---|---|---|
+| 0.4% | 91–96% | 8–16% | 4% |
+| 1% | 56–69% | 15–39% | 4% |
+| 2% | 14–26% | 35–72% | 5–6% |
+
+A method with a true gain of 5% fails a condition in at most 5.4% of cases. In at most 2.2% it does so only against the standard reference.
+
+A reference with several networks per seed must also stay within 1% of the standard reference. With three seeds for that reference, an honest one is refused in about 5% of cases at a scatter of 0.43%, 9% at 1%, and 21–24% at 2%.
+
 G = mean ε_S/mean ε_R − 1 is reported with its lower bound, the largest g that passes.
 
 ### Conditions for L2 and above
 
-A higher ε must not hide a loss elsewhere. Compared with the matched reference, **all** must hold:
+A higher ε must not hide a loss elsewhere. Compared with the matched reference, **and separately with the standard reference** once there is one, **all** must hold. Tolerances are formed from the values
+of the reference that is compared, so a submitter cannot loosen a condition by shaping the matched reference:
 
 | Quantity | Must hold |
 |---|---|
 | Log loss | does not rise |
 | AUC | falls by no more than 0.001 |
-| Calibration error C | at most 0.01, or no larger than the reference's |
+| Calibration error C | rises by no more than max(0, 0.01 − C of that reference); so C ≤ 0.01, or no larger than the reference's |
 | B⁰/B̄⁰ differences | in every bin, abs(Δwᵢ) and abs(μᵢ) grow by no more than 0.01 |
 | Strata of section 7.3 | ε in each falls by no more than 1% of its reference value |
 
 Each quantity, including abs(Δwᵢ) and abs(μᵢ), is computed for each seed and then averaged over seeds. A condition fails if
-the change exceeds its tolerance and the change itself differs from zero at one-sided 95%, with uncertainties built as above. A bin
-in which a quantity is `null` for either side is skipped and named in the report.
+the change exceeds its tolerance and the change itself differs from zero at one-sided 95%, with uncertainties built as above. It also fails, whatever the
+uncertainty, if the change exceeds twice the tolerance. Where the tolerance is or can be 0, this hard limit is 1% of the reference value for the log loss and at least 0.01 for C.
+For abs(Δwᵢ) and abs(μᵢ) it applies only to bins that count, because these quantities are mostly noise in smaller bins. A bin counts if it has at least 1% of the events in every file of the standard reference (in
+every matched-reference file as long as no standard reference is given). In such a bin the condition also fails if the quantity is `null` for any submission or reference file, for example because the bin is empty there. In all other cases a condition with a `null` is skipped and named in the report.
 
 The thresholds 3% and 10% and these tolerances are our choices. The 30% threshold is our
 definition of a significant advance: the same precision as 30% more collision data.
@@ -396,6 +445,7 @@ Belle II documentation, INSPIRE and web searches, 2026-12-23). The baseline is t
 | Environment | Python 3.11.9, TensorFlow 2.21.0, Keras 3.14.1 (README) |
 | Seeds | at least 3 (1, 2, 3, …). **Our one change:** call `keras.utils.set_random_seed(seed)` before the model is built. The configuration has `seed: null`, and the public trainer never uses it |
 | Output | `qr = 2·model(x) − 1` in float64 on the test file, scored with section 7 |
+| Program | `reference/run_tflat.py` does all of this, including the matched reference of section 9 |
 
 | Quantity | Value |
 |---|---|
@@ -407,15 +457,16 @@ Belle II documentation, INSPIRE and web searches, 2026-12-23). The baseline is t
 
 GPU training may not be bit-reproducible even with fixed seeds, so the weights of the first accepted L1 runs are published
 with their hashes, training curves and scores, and become the common (standard) reference. A later result reaches L1 if its
-mean ε is not significantly below the common reference: with g = 0 in the test of section 9, d ≥ −t₀.₉₅(ν)·σ_d. A result that is better than the reference but does not
+mean ε is not significantly below the common reference (with g = 0 in the test of section 9, d ≥ −t₀.₉₅(ν)·σ_d) and not more than 3% below it (d ≥ −0.03 times
+the mean ε of the common reference). The second rule is needed because a large scatter between seeds makes the first one easy to pass. A leniency of up to 3% is intended: L1 means "reproduces the reference". A result that is better than the reference but does not
 reach L2 is therefore L1, and its gain G is published. If a rerun of the unchanged section 10 method lies significantly
 above the common reference, it is still L1, but the cause is looked for before either value is reused.
 
 The first L1 submission should also run one seed with twice the number of steps that this seed took before early stopping,
-using the rule for S in section 9. If ε rises by more than 0.3% (relative), the longer
+using the rule for S in section 9. If ε on the validation file rises by more than 0.3% (relative), the longer
 schedule becomes the reference.
 
-**Simple reference:** logistic regression on the 395 inputs, to be computed. **Freeze date:** 2026-12-23. TFlaT weights
+**Simple reference:** logistic regression on the 395 inputs (`example/logistic.py`), full-data value to be computed. **Freeze date:** 2026-12-23. TFlaT weights
 distributed with basf2 are not a valid reference or starting point: they were trained on 50 million events (slides), and
 whether those include the public test events is not verified.
 
@@ -433,14 +484,69 @@ whether those include the public test events is not verified.
 
 ## 12. Verification
 
+**A level computed from submitted files is a claim.** L2 and above become a verified result only after the evaluator has done step 2 below.
+
 | `verification` | What is done | Label |
 |---|---|---|
-| 0 | `check.py` is run on the predictions | Self-reported |
-| 1 | inference is rerun from the submitted weights, without the label and index columns | Inference-verified |
-| 2 | the evaluator retrains from the submitted code with new seeds; the levels are then judged on those runs | Reproduced |
+| 0 | `check.py` is run on the submitted files | Claim |
+| 1 | the evaluator reruns all submitted networks of S and R on the test inputs, without the label and index columns | Inference-verified |
+| 2 | step 1, and the evaluator retrains **at least one reference seed and at least one submission seed**, each with all its networks, from the declared code, settings and seeds. Only the training and validation files are available to this training | Verified |
 
-The evaluator may ask for either rerun before announcing a record. These numbers describe checking and are separate from
-levels L1–L4.
+The submission must be retrained too, because a network trained on the public test file would pass the rerun of step 1.
+
+**Random draw.** Both seeds are drawn after the submission is complete. The evaluator first publishes the SHA-256 of the final `manifest.json`, which fixes all prediction files, and names a public random value that does not exist yet, for
+example the NIST Randomness Beacon pulse of a stated later time. With that value as text v and the hash as text h, the index of the seed is the SHA-256 of the text `v:h:reference:1` (or `v:h:submission:1`), read as an
+integer, modulo the number of seeds in the group, counted from 0 in the order of the seed numbers. A second draw uses `:2` at the end and the seeds that remain. v, h and the seeds drawn are published with the result.
+Here h has 64 lower-case hexadecimal digits, v is the published text without blanks or line ends and with its letter case unchanged, the text `v:h:…` is encoded in UTF-8, and the SHA-256 is read as a hexadecimal number, most significant digit first.
+
+**Rerun files.** The evaluator writes the predictions of the rerun networks into a copy of the folder. If the reference has K > 1 networks per seed, the rerun single networks are averaged into the reference files. Then the evaluator updates the hashes
+with `check.py <folder> --write-hashes`. The same is done with retrained networks.
+
+**What must agree.** Points 2 and 3 are applied separately to the reference and to the submission.
+
+1. *Inference.* No qr may differ by more than 0.001 from the submitted one, and `check.py` must give the same level with the rerun files.
+2. *ε of a retrained seed.* Let ε′ be its ε, e the mean ε of the submitted files of its group (R or S) and n their number (n_R or n_S). Required: abs(ε′ − e) ≤ e·min(0.03, t₀.₉₇₅(ν)·s·√(1 + 1/n)), with one s for both groups:
+   - s² = [Σ over R of (ε/mean_R ε − 1)² + Σ over S of (ε/mean_S ε − 1)²]/(n_R + n_S − 2) and ν = n_R + n_S − 2, for every K, because files of R and S are of the same kind. For 3 + 3 files and s = 0.43% the limit is 1.4%.
+   - For K > 1 the same test is also made for ū, the mean ε of the K single networks of a reference seed: ε′ is the ū of the retrained seed, e the mean of the submitted ū of the n_R seeds, s² = Σ (ū/e − 1)²/(n_R − 1) and ν = n_R − 1.
+     It is made for the reference only, because a submission has no files of single networks.
+3. *Difference of the networks,* for the reference with K > 1. The mean RMS difference of qr (`SCORING.md` section 8) over the pairs of the K submitted networks of this seed, divided by that of the K retrained ones, must be at least 0.75.
+4. *Level.* `check.py` is run again on the rerun files, with every retrained seed (for the reference also its single networks) in place of the submitted one. The verified level is the lower of this and the claimed one.
+
+*Second try.* If point 2 or 3 fails for the reference or for the submission, a second seed of that group is drawn and retrained, and points 2 and 3 are repeated for that group. In point 2 the mean of the two retrained values takes the place of ε′, with
+√(1/2 + 1/n) in place of √(1 + 1/n); the limit of 3% stays. In point 3 the mean of the two ratios must be at least 0.75. In point 4 all retrained seeds replace the submitted ones. If this fails too, the result stays a claim, and the
+reason is published.
+
+**Published runs.** If the reference consists of published runs that the evaluator already has, because they were trained or verified by the evaluator before, they are not retrained, and points 2 and 3 are not applied to the reference. No file may be counted twice: the same run may not
+stand for two seeds of a group, and a retrained seed replaces the submitted one and is not added to it.
+
+**Cost for the evaluator:** the training of one reference seed plus one submission seed, twice that at most. One reference seed is K networks, about K days on one NVIDIA A100 (authors' figure for one network). The submission seed
+has at most the same number of training events, but each may take longer in a larger network.
+
+**How reliable this is.** Simulated for 3 submission and 3 reference seeds that scatter independently, a true gain of 5%, and all networks trained as declared. The scatter is that of single networks; for K = 4 the averages scatter half as much. The share of
+bad references caught is for point 2 alone, after both tries.
+
+| Networks per seed | Scatter of ε | Honest L2 claims: disagree in both tries | Honest L2 claims: confirmed at L2 or higher | Reference 1% / 2% / 3% too weak: caught | Reference of the two attacks below: caught |
+|---|---|---|---|---|---|
+| 1 | 0.43% | 5% | 95% | 32% / 86% / 99% | need K > 1 |
+| 1 | 1% | 7% | 72% | 8% / 28% / 61% | need K > 1 |
+| 1 | 2% | 22% | 47% | 12% / 24% / 43% | need K > 1 |
+| 4 | 0.43% | 8% | 92% | 86% / 100% / 100% | more than 99% for both |
+| 4 | 1% | 8% | 90% | 27% / 76% / 97% | more than 99% for both |
+| 4 | 2% | 10% | 69% | 11% / 31% / 62% | 99% and more than 99% |
+
+- **An honest claim close to a threshold may be lowered by chance**, because point 4 replaces files. More seeds make this rarer.
+- **A reference that is 1 to 3% too weak is not reliably caught.** A verified gain may therefore be too large by up to about 3%.
+
+**What files cannot prove.** The predictions do not show which runs were discarded, how much training was really done, or which networks form an average. These rest on the signed statement and on this rerun.
+
+**Known limits of `check.py`.** We attacked it with constructed files (4 networks per seed, simulated tagger with an honest gain of 0). These still get L2 from the files alone and are covered only by step 2:
+
+- *Networks that share most of their training*, for example branches of one run, declared as separate networks: the average gains less than a real one, so the reference is too weak. With RMS differences just above the limit an honest average of 4
+  networks appeared 5.6% better than it.
+- *Copies of one network with changed abs(qr)*, moved so that the bins and therefore ε stay almost the same: the average is worth no more than one network, and the honest average appeared 7.8% better.
+- The same can be combined with a reference that is slightly undertrained, up to the 1% or 3% that `refcheck` allows.
+
+In our simulation averaging 4 networks raises ε by 7%; for our real small network it was 1.1%, which would not be enough for L2 by itself. With so small a gain from averaging, point 2 does not reliably catch such a reference, and point 3 is the test that matters.
 
 ## 13. Limits of the task
 
@@ -449,13 +555,23 @@ levels L1–L4.
   network scattered by 0.43% of ε. With 3 + 3 such seeds, a measured gain of about 3.8% would be needed to pass L2.
 - The sample is simulation only, and we found no published information limit.
 
-## 14. Not yet available
+## 14. Package, and what is not yet available
 
-- **Checker:** `check.py` is specified in section 8 but not written.
-- **Split check:** `split_check.py` is not written. It should confirm the event counts, search for identical rows within and
-  between the files, and fail when one test row is planted in the training file.
-- **SHA-256:** not yet recorded. MD5 values are in section 3.
-- **Reference value:** the score of the section 10 method has not been measured.
+| File | Purpose |
+|---|---|
+| `README.md` | commands from an empty machine to a verdict |
+| `SCORING.md`, `conformance/` | normative scoring definition and test cases |
+| `check.py`, `tests/` | reference checker and its tests |
+| `download.py`, `split_check.py` | data with checksums, also as a small sample; checks of counts, repeats and overlap |
+| `example/`, `reference/` | a complete simple method; the section 10 method, which continues after an interruption |
+
+SHA-256 of the data files: test `4cc663c5c9db1380450587b3b77eb3d5bbc4d55dd5f8d1534cf46ede5220f36a`, validation
+`97e978e22fa8098b60f8ed7b0b8e764d97887aa36dbb0aa89ee3fd4e67622e2a`. Not recorded for the training file; its MD5 is in section 3.
+
+Not yet available:
+
+- **Reference value and standard reference:** the section 10 method has not been trained by us, so L1 cannot be tested yet.
+- **Split check on the training file:** `split_check.py` passed on the full test and validation files, but was not run on the full training file.
 - **Seed spread:** not known for the reference method.
 
 ## 15. References

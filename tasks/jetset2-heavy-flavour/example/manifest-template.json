@@ -1,0 +1,54 @@
+{
+ "files": {},
+ "training_files": [
+  "<name of each training file, as on the record>"
+ ],
+ "validation_files": [
+  "<name of each validation file>"
+ ],
+ "training_residues": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "input_fields": {
+  "jets": [
+   "pt_btagJes",
+   "eta_btagJes"
+  ],
+  "tracks": [],
+  "electrons": [],
+  "flows": []
+ },
+ "rescaling_constants": null,
+ "networks": 1,
+ "outside_material": [],
+ "test_evaluations": null,
+ "training": {
+  "unique_jets": null,
+  "jets_processed": null,
+  "gpu_hours": null,
+  "hardware": null
+ },
+ "cost": {
+  "parameters": null,
+  "model_bytes": null,
+  "flops_per_jet": null,
+  "throughput": null,
+  "latency": null,
+  "tool": null
+ },
+ "statement": {
+  "tried": "<all methods and settings that were tried, with the number of runs>",
+  "outside_material": "<none, or a list with sources>",
+  "artefact_checks": "<checks made for simulation artefacts and their results>",
+  "no_forbidden_shortcut": null,
+  "signed_by": "<name>",
+  "date": "<year-month-day>"
+ }
+}

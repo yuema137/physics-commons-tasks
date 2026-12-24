@@ -1,0 +1,7 @@
+mpmath==1.4.1
+numpy==2.4.6
+scipy==1.17.1
+h5py==3.16.0
+requests==2.34.2
+scikit-learn==1.9.1
+pytest==9.2.0

@@ -1,0 +1,15 @@
+{
+ "jets": ["pt_btagJes", "eta_btagJes", "absEta_btagJes"],
+ "tracks": ["valid", "pt", "deta", "dphi", "ptfrac", "qOverP", "theta", "qOverPUncertainty", "thetaUncertainty", "phiUncertainty",
+  "d0", "d0Uncertainty", "z0SinTheta", "z0SinThetaUncertainty", "d0RelativeToBeamspot", "d0RelativeToBeamspotUncertainty",
+  "z0RelativeToBeamspot", "z0RelativeToBeamspotUncertainty", "lifetimeSignedD0", "lifetimeSignedD0Significance",
+  "lifetimeSignedZ0SinTheta", "lifetimeSignedZ0SinThetaSignificance", "numberOfInnermostPixelLayerHits",
+  "numberOfNextToInnermostPixelLayerHits", "numberOfInnermostPixelLayerSharedHits", "numberOfInnermostPixelLayerSplitHits",
+  "numberOfPixelHits", "numberOfPixelSharedHits", "numberOfPixelSplitHits", "numberOfSCTHits", "numberOfSCTSharedHits", "leptonID",
+  "muon_quality", "muon_qOverPratio", "muon_momentumBalanceSignificance", "muon_scatteringNeighbourSignificance"],
+ "electrons": ["pt", "eta", "phi", "ftag_et", "ftag_ptVarCone30OverPt", "ftag_deltaPOverP", "deltaEta1", "deltaPhiRescaled2",
+  "ftag_energyOverP", "Rhad", "Rhad1", "Eratio", "weta2", "Rphi", "Reta", "wtots1", "f1", "f3", "ptfrac", "ptrel", "dr", "deta", "dphi",
+  "numberOfPixelHits", "qOverP", "eProbabilityHT", "abs_eta", "d0RelativeToBeamspot", "d0RelativeToBeamspotSignificance",
+  "numberOfSCTHitsInclDead", "valid"],
+ "flows": ["pt", "energy", "deta", "dphi", "isCharged", "valid"]
+}
