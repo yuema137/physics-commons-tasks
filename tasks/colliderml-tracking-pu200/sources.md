@@ -1,0 +1,125 @@
+# Sources for `task.md`
+
+Version 1.0, 2026-12-23. Sources were read on that day. "Paper" is arXiv:2612.25133v1
+(https://arxiv.org/pdf/2612.25133). "Repo" is https://github.com/OpenDataDetector/Track-And-Field-Public at tag
+`v1.2.1-paper`; raw files are under
+https://raw.githubusercontent.com/OpenDataDetector/Track-And-Field-Public/v1.2.1-paper/ . "Card" is the README of
+https://huggingface.co/datasets/CERN/ColliderML-Release-1 . "Derived" means our arithmetic on published numbers. "Own
+test" means our own pre-publication test on part of the released data, listed near the end.
+
+## Motivation
+
+| Statement | Place |
+|---|---|
+| Legacy tracking takes about 50% of the HLT computing budget | https://arxiv.org/pdf/2609.20135, paragraph on the "legacy" Phase-2 configuration, before Fig. 2 |
+| Pileup up to 200; about 248,000 hits per event | Paper, sections 1 and 3 |
+| About twice the hits of TrackML; more low-momentum and displaced particles | Paper, section 3 and Fig. 1 |
+| Level-1 accept rate up to 750 kHz at pileup 200 (500 kHz at 140; 100 kHz in Phase 1); high-level trigger analyses the full Level-1 output; high-level output 7.5 kHz; maximum Level-1 latency 12.5 µs, custom electronics | T. R. Fernandez Perez Tomei on behalf of the CMS Collaboration, PoS ICHEP2022 209, https://arxiv.org/pdf/2211.03684, section 1 and Table 1 (read in full text). It cites the CMS DAQ-HLT Technical Design Report, which we did not open |
+| GPUs needed: 750; 7,500; 75,000; 206,250 at 1, 10, 100, 275 ms | Derived: 750,000 per second × time per event. Assumes one event at a time and full use of each GPU |
+| (0.975/0.9331)^6 = 1.30 | Derived |
+
+## Data
+
+| Statement | Place |
+|---|---|
+| DOI, CC BY 4.0, sample table, event counts, pileup not reused | Card, "Available Data" and citation block |
+| Not gated; revision `85c02c11...` | https://huggingface.co/api/datasets/CERN/ColliderML-Release-1 and `/commits/main` |
+| Table sizes 0.709, 0.785, 0.014 TB; 1,000 files each | API `/tree/main/data/ttbar_pu200_<table>?limit=1000`, sum of `size` |
+| 100 events per file; column names and types | Parquet footers of `train-00000-of-01000.parquet` for the three tables, at the pinned revision |
+| `hit_id` is the list position | Repo `docs/predictions_schema.md`, "`hit_id` convention" |
+| 3 T field | Paper, section 3; arXiv:2512.15230, detector section |
+| Hits sorted by sensor and, within a sensor, by time (99.86% of pairs, 20 events) | Own test 1 |
+| Collisions of `pileup_only_pu0` that also occur in `ttbar_pu200`; no match among 1,800 `pu200` events, nor between 20,000 `ttbar_pu0` and 1,100 `ttbar_pu200` events | Own tests 3 and 4 |
+| `time` has no detector resolution: about 1.1 ps spread along a high-pT particle, 180 ps between particles | Own test 2; column described as "Hit time (ns)" in the Card |
+| 16.3% of barrel pixel hits on a 50 µm grid in z | Own test 5 |
+| ML methods read positions only; cluster shape not public | Paper, section 5 (opening) and Appendix A.1 |
+
+## Split
+
+| Statement | Place |
+|---|---|
+| 10,000 test ids; seed 44; exclusion of 31298 and 89521 | Repo `configs/events/ttbar_pu200_test.json` (59,296 bytes; hash computed by us) |
+| Test ids present in all 1,000 files; 1,049 ids in 90,000-99,999 | Derived from that file |
+| 80,000 training, 128 development, 10,000 test events | Paper, section 3 |
+| All 128 development events are among the scored events | Repo `AUDIT.md`, Gap 16; confirmed by us by intersecting `paper/results/hit-filter/graph-calibration.json.zst` (`per_event[].event_id`) with the test list |
+| Leaderboard range 90,000-100,000 (end excluded) | https://github.com/OpenDataDetector/ColliderML, `colliderml/tasks/tracking/task.py`, `eval_event_range` |
+| Validation list: 2,000 ids, 90000 to 92228, and its SHA-256 | computed by us from the test list; hash of the compact JSON array, `separators=(',',':')` |
+| No list of the 80,000 training ids | searched the file names of the Repo at the tag only; none found |
+
+## Definitions
+
+| Statement | Place |
+|---|---|
+| Purity, completeness, double matching, efficiency, fake rate, duplicate rate | Paper, section 4 |
+| Selections | Paper, Table 1; Repo `packages/tracking_core/src/tracking_core/eval.py`, `selection_cuts`; constants in `definitions.py` |
+| Matching algorithm, majority particle, inclusive (≥) thresholds | ACTS v48.5.0, `Examples/Algorithms/TruthTracking/ActsExamples/TruthTracking/TrackTruthMatcher.cpp` |
+| Lower edge included, upper edge excluded | ACTS v48.5.0, `ParticleSelector.cpp`, `within` |
+| Fakes matched against all particles | Paper, section 4; `eval.py`, `_add_matching_writers` |
+| Tracks need at least 7 hits; fit settings and cuts | Paper, section 4; Repo `definitions.py`, `eval.py` |
+| Resolution: three Gaussian fits, ±3σ, windows 1-2 and 5-15 GeV | Repo `packages/tracking_core/README.md`, "Residuals and saved results"; Paper, Table F4 |
+| pT bin edges | Repo `paper/results/pattern-recognition/logpt-pu200.json`, `edges` |
+
+Our own additions, not in the paper: fakes and duplicates per event, selection D and its ρ bins, end-to-end latency,
+event bootstrap, the seed-aware bounds, the duplicate clean-up, the validation set, and all levels,
+tolerances and limits.
+
+The duplicate rate in `task.md` is the paper's text definition, d / (d + matched). It reproduces the paper's Table 2.
+The `duplicate_rate` totals stored in the repository snapshot use a slightly larger denominator, which includes fakes.
+
+## Baseline numbers
+
+| Numbers | Place |
+|---|---|
+| ε at 0.5 and 0.9, fake and duplicate rates, selection T | Paper, Table 2 |
+| ε for P and H | Paper, Table F1 |
+| All counts in section 8 of `task.md` | Repo `paper/results/pattern-recognition/detailed-pu200.json.zst`, model "Published tracks", `rates` |
+| ε in pT bins | Paper, Table 3 (1-2.3, 8.1-15.2); others derived from `logpt-pu200.json` |
+| ε_high: 60,621, 57,926 and 62,160 of 66,689 | Derived from `logpt-pu200.json`, last four bins. The paper's text gives 90.89, 86.85 and 93.21 |
+| ε in \|η\| bins | Derived from `detailed-pu200.json.zst`, `proto@tight/trackeff_vs_eta`, 40 bins merged |
+| Fakes, duplicates, tracks per event | Derived: counts in `detailed-pu200.json.zst` divided by 9,998 |
+| Efficiency after the fit | Paper, Table 4 |
+| Resolutions | Paper, Table F4 |
+| Latency 100 and 275 ms; stage values; timing boundaries | Paper, Fig. 13, Table G1, Appendix G.1 |
+| Checkpoint sizes: 174,220,033; 45,847,757; 23,392,404 bytes; module map 210,747,147 + 14,349,292 bytes | Repo `models/manifest.json`, `size_bytes`. Files may hold more than the inference weights: not verified |
+| Training cost: about 250 A100 GPU-hours; 401.8 H100 GPU-hours | Paper, Appendix G.2 |
+| Seed standard deviation 0.49 and 0.32 points at pileup 0; one seed at pileup 200 | Paper, Appendix C.1 and section 7.1 |
+| CKF: 2 T seeding, about one point, 64 events; cluster-size uncertainties | Paper, section 5.1. No record of the test in the repository: `AUDIT.md`, Gap 15 |
+| Cluster features: +1.75 points overall (93.31 + 1.75 = 95.06, derived), 93.01% at high pT | Paper, Appendix A.1 |
+| Duplicate rate of GraphMF-kNN for hard-scatter particles: 3,474 / 425,326 = 0.82% | Repo `detailed-pu200.json.zst`, model "EdgeGeo + dynamic kNN", `physics_hs`, `duplicate_rate`. The total may include a few fakes |
+| Module map made from training statistics; path name `native_80k` | Repo `models/manifest.json`, entries `modulemap.newcuts.selected996-clean.*`; `paper/results/module-maps/provenance/selected_996_python_clean.resolved.yaml` |
+| 100 tuning and 200 confirmation events of the module map, none on the test list | Repo `paper/results/module-maps/inputs/pareto_counts.json.zst`, `selection`; compared by us with the test list |
+| Three hit filters took 64 A100 GPU-hours together, not included in the 250 | Paper, Appendix G.2 |
+| Digitisation never merges clusters | Paper, Appendix A.1 |
+| Leaderboard entry 0.957 | https://huggingface.co/datasets/CERN/colliderml-benchmark-results, `results/tracking/murnanedaniel/c32620fd3f30.json` |
+
+## Our own pre-publication tests
+
+All tests read released files at the pinned revision. No model was trained and no checkpoint was run.
+
+| # | Test | Sample | Result |
+|---|---|---|---|
+| 1 | Hit order: compare neighbouring hits within a sensor | 20 `ttbar_pu200` events, 5.18 million hits | 99.86% of neighbouring pairs in increasing time |
+| 2 | Hit time minus straight-line flight time, for high-pT particles | the same 20 events | median spread 1.1 ps along one particle, 180 ps between particles |
+| 3 | Shared collisions: exact float32 energies of primary particles, `pileup_only_pu0` files 500 and 42 against `ttbar_pu200` files 900 and 414 | 7,779 and 7,767 collisions | 4,924 and 3,706 also occur in `ttbar_pu200`, in 32 and 24 events; 5 of these are on the test list. A coarser search by particle counts, in every second file, found 121 such events among 50,000 of `ttbar_pu200`, 37 among 5,000 of `ggf_pu200` and 23 among 5,000 of `zee_pu200` |
+| 4 | Same comparison inside the `pu200` samples, and of hard scatters in `ttbar_pu0` and `ttbar_pu200` | 18 files with 1,800 `pu200` events; 20,000 and 1,100 events | no match in either. For `ggf`, one hard scatter occurs in both the `pu0` and the `pu200` sample (3,000 and 200 events read) |
+| 5 | z positions of barrel pixel hits on a 50 µm grid | within `ttbar_pu200` events 0 to 99 | 16.3% |
+| 6 | Separate short scorer on the released CKF tracks | 100 events | tight 82.72 ± 0.14, loose 96.28 ± 0.06, 806 particles in T per event; the duplicate clean-up changes no metric |
+| 7 | Hits grouped by sensor, or in file-order blocks of 12 | 20 events | efficiency 0.00 at both levels |
+
+Two values are derived from published files, not tested: choosing the better of the two checkpoints in each \|η\| bin
+gives 93.77% (Repo, counts per bin), and the published threshold scan of GraphMF-kNN on 100 events has a largest gain of
+0.28 pp (Repo).
+
+## Estimates
+
+- Bound below the mean with a seed spread of 0.49 pp: t·s/√n = 0.83, 0.47 and 0.28 pp for n = 3, 5 and 10 (derived).
+
+## Not verified
+
+- That the released checkpoints reproduce the published counts with our rules, and the effect of the clean-up on them.
+- That the `primary` column equals the ACTS secondary flag used in the paper.
+- The full overlap search of section 5.
+- Whether 97.5% is reachable from the public positions.
+- Which 80,000 events the module map was made from.
+- Seed spread at pileup 200.
+- Parameter counts, integrated purity and completeness, end-to-end latency, throughput: no published value found.

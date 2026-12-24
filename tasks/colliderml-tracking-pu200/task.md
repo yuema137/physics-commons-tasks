@@ -1,0 +1,611 @@
+# Track finding at pileup 200 on ColliderML: more complete tracks, or good tracks fast enough for a trigger
+
+Version 1.0, 2026-12-23. "Not yet computed" marks values that nobody has measured; the procedure is given. Section 14
+lists what is not yet available, including the checker. The place of every number is in `sources.md`. "Our own
+pre-publication test" means a check we made on part of the released data; method and sample are given.
+
+## 1. Summary
+
+| Field | Value |
+|---|---|
+| Task id | `colliderml-tracking-pu200` |
+| Title | Group the silicon hits of a simulated HL-LHC event into charged-particle tracks, more completely than the best published method, or fast enough for a high-level trigger |
+| Field | Charged-particle track reconstruction (pattern recognition) at high pileup |
+| Kind | `reconstruction` |
+| Data origin | `released simulation` (ColliderML Release 1, Geant4, used as released) |
+| Proposer(s) | Yue Ma &#124; Halıcıoğlu Data Science Institute, University of California San Diego &#124; &#124; yuema137 &#124; proposer |
+| Version | 1.0, 2026-12-23 |
+
+| Track | Ranked quantity | L1 | L2 | L3 | L4 |
+|---|---|---|---|---|---|
+| Accuracy | tight efficiency ε(T, 0.9) | 82.8% | match 93.31% | 94.3% | 97.5%, and 93.2% at high momentum |
+| Speed | events per second on one H100 NVL, hits to track list, at fixed quality | 3.6 | 10 | 100 | 1,000 |
+
+All are one-sided 95% bounds, except Accuracy L2, which uses the mean over training seeds. Section 9 has the full
+conditions.
+
+## Anti-reward-hacking rules
+
+**Intent.** The task is to find tracks from hits, in events the method has not seen. A result counts only if its score
+comes from doing that. The test data and their truth are public, so the shortcuts below are possible. **They are
+forbidden, and using one voids the result.**
+
+| Forbidden | Why |
+|---|---|
+| Training on test events or their truth, directly or through a teacher model or pseudo-labels | the method would recall those events instead of reconstructing them |
+| Storing test answers in code, weights or data files, including tables looked up by hit position | hit positions identify an event even after shuffling, so a small table can give a near-perfect score with no tracking at all |
+| Giving the method hit order, `time`, truth columns, event ids or file layout as input for validation or test events. Truth may be used to train on training events and to score validation events | the files are sorted by sensor and then by simulated time, and that time has no detector resolution; both reveal which hits belong together |
+| Training on samples that share collisions with test events, such as `pileup_only_pu0` | the same particles leave nearly the same hits |
+| Submitting several versions of one track | extra guesses raise the efficiency without better tracking |
+| Leaving steps out of the timing, or doing event-dependent work before the clock starts | the time would not be that of the full process |
+| Presenting public checkpoints as your own, or using them without saying so | credit and training cost would be wrong |
+
+**General clause.** Any gain that comes from an artefact of the data, the scorer or the simulation, and not from the
+physics of the hits, is void even if it is not listed here. If you find such an artefact, report it; a documented report
+is a useful contribution.
+
+**Signed statement.** Every submission includes a few signed sentences: what was tried, how often the test set was
+evaluated, which public weights were used, which artefact checks were run and what they showed, and that none of the
+shortcuts above was used. Suggested checks: shuffle the hits and see that the result does not change; remove one input
+at a time; compare validation with test results.
+
+## 2. Statement
+
+At the High-Luminosity LHC, each bunch crossing will produce up to about 200 simultaneous proton-proton collisions. In
+the simulation used here one such event leaves about 248,000 hits in the tracking detector. The task is to decide which
+hits were left by the same charged particle: for each event, return a list of tracks, each a set of hits.
+
+The task has two separate rankings, called tracks. **Accuracy** asks for the largest fraction of particles found with
+nearly all their hits. **Speed** asks for the most events per second on one GPU, for the full process from hits to track
+list, at the quality of a published method. In both, limits on fakes, duplicates and high-momentum particles must hold
+(section 9).
+
+**Terms.** *Pileup*: the extra collisions in the same crossing. *Hard scatter*: the one collision of interest. *Primary
+particle*: one made in a collision, not in detector material. *pT*: momentum across the beam; high-pT tracks are nearly
+straight. *η*: angle to the beam, 0 is perpendicular. *Fake*: a track that matches no particle. *Duplicate*: a second
+track for the same particle. *pp*: percentage points. *CKF*: the classical method, a Kalman filter that extends a track
+sensor by sensor. *GNN*: a graph network that classifies hit pairs. *GraphMF-kNN*: a transformer that predicts one hit
+mask per track, with attention limited to neighbouring hits; the best published method here. Section 7.3 needs tracking
+knowledge, but its code is public and can be run as it is.
+
+**Why it matters.** Tracks are the input to vertexing, b-jet identification and lepton reconstruction.
+
+- *Trigger.* CMS plans for its Phase-2 high-level trigger to analyse the full Level-1 output, up to 750,000 events per
+  second. One event per 275 ms, about the best published accuracy here, would need about 206,000 GPUs to track all of
+  them. One event per 1 ms would need about 750. In the CMS study we cite, the legacy tracking sequence takes about 50%
+  of the high-level trigger computing budget.
+- *Physics reach.* The best published method misses 6.7% of the target particles at the tight level. An analysis that
+  needs many tracks at once pays this loss once per track (section 9).
+
+This differs from the TrackML dataset. ColliderML uses full Geant4 simulation and has about twice as many hits per
+event, with many more low-momentum and displaced particles.
+
+## 3. Data
+
+| Field | Value |
+|---|---|
+| Source | Hugging Face, `CERN/ColliderML-Release-1`; no login needed |
+| Record and version | DOI 10.57967/hf/7269, revision `85c02c115f661ba9d9380e157319189fb3c0167b` (2026-12-22) |
+| Main sample | `ttbar_pu200`: 100,000 top-pair events at 14 TeV, mean pileup 200, event ids 0 to 99,999, 1,000 files per table, 100 events per file |
+| Tables used | `tracker_hits` (0.709 TB), `particles` (0.785 TB), `tracks` (0.014 TB) |
+| Other samples of the release | not used. Only the training samples named in section 5 are allowed |
+| Size to download | 1.51 TB for the three `ttbar_pu200` tables. The 10,000 test events are spread over all 1,000 files, so the full tables are needed |
+| License | CC BY 4.0 |
+| Required citations | dataset DOI; D. Elitez et al., arXiv:2512.15230; B. Huth and D. Murnane, arXiv:2612.25133 (split, evaluation, baselines) |
+| How results may be described | "using the simulated ColliderML Release 1 dataset". Not ATLAS or CMS performance |
+| Download command | `hf download CERN/ColliderML-Release-1 --repo-type dataset --revision 85c02c115f661ba9d9380e157319189fb3c0167b --include "data/ttbar_pu200_tracker_hits/*" "data/ttbar_pu200_particles/*" "data/ttbar_pu200_tracks/*"` |
+| Evaluation inputs | ODD geometry, material map and geometry-id map from `config/` of `OpenDataDetector/Track-And-Field-Public`, tag `v1.2.1-paper` |
+
+`data_manifest.json` will list path, size and SHA-256 of every file, taken from the Hugging Face file listing at the
+pinned revision, which publishes a SHA-256 per file.
+
+`hit_id` is not a column. It is the position (from 0) of a hit in the per-event lists, and `tracks.hit_ids` uses the
+same index.
+
+## 4. Inputs and outputs
+
+### Allowed inputs (whitelist)
+
+A public script, `make_inputs.py` (not yet available), will build an input file with only these fields. It puts the hits
+of each event in random order and replaces event ids by random labels. The file must not keep the original row number in
+any index or metadata. Evaluator reruns use a new order and new labels.
+
+| Field | Type | Notes |
+|---|---|---|
+| `x, y, z` | float32 per hit, mm | measured position. For long strips, one coordinate is only the strip centre |
+| `detector, volume_id, layer_id, surface_id` | integers per hit | which sensor was hit |
+| detector geometry | event independent | the public `config/` files above |
+| magnetic field | 3 T along the beam | constant, as in the published evaluation |
+
+For **training events** every column of the dataset may be used.
+
+### Forbidden inputs, for validation and test events
+
+| Field | Why forbidden |
+|---|---|
+| `tracker_hits.particle_id` | it is the answer |
+| `tracker_hits.true_x, true_y, true_z` | true position before digitisation |
+| `tracker_hits.time` | simulation time without detector resolution: corrected for flight time, it varies by about 1 ps along a high-pT particle and by about 180 ps between particles (our own pre-publication test, 20 events) |
+| `particles`, all columns | truth |
+| `tracks`, all columns | output of another track finder, with a truth label (`majority_particle_id`) |
+| `calo_hits`, all columns | carries truth ids; outside this task |
+| original hit order and event id | files are sorted by sensor and, within a sensor, by hit time (99.86% of neighbouring pairs in 20 events, our own pre-publication test), so the order carries the forbidden time |
+| regenerated cluster size or shape | not a column of the release. A result using it is a different task. It may not be used in training either, for example in a teacher model |
+
+Positions do carry part of the cluster information. In our own pre-publication test on released events, 16.3% of the
+barrel pixel hits have z on a 50 µm grid, as expected for clusters one pixel wide. Using this is allowed, because it
+comes from the measured positions.
+
+### Output
+
+`predictions.parquet`, one row per (hit, track) pair:
+
+| Column | Type | Meaning |
+|---|---|---|
+| `event_id` | uint64 | event label |
+| `hit_id` | uint64 | hit index as given in the input file |
+| `predicted_track_id` | int64 | track label, unique within the event; `-1` if the hit is on no track |
+| `track_rank` | int64 | order of preference within the event, 1 is best; unique per track; ignored for `-1` |
+
+A hit may be on several tracks (one row each). Every hit appears at least once. A repeated triple is an error. This is
+the schema of the published evaluation, with a rank in place of its optional score. One file is submitted per training
+seed. Each has about 2.5 billion rows, so write it event by event.
+
+## 5. Split
+
+The validation and test data and their truth are public, as is usual for machine-learning benchmarks. **Use training
+events to fit, validation events to choose, and test events only for the final reported result.** Report how many times
+the test set was evaluated.
+
+| Set | Events |
+|---|---|
+| **Test** | the published list of arXiv:2612.25133: `configs/events/ttbar_pu200_test.json`, tag `v1.2.1-paper`, SHA-256 `84e2a7c9eb15d8a89d53915d16e557a3b0be0c06a4ddee76e38b19a9521d620e`, 10,000 ids. **9,998 are scored**: events 31298 and 89521 have hits without a truth link and are excluded, as in the paper |
+| **Validation** | the 2,000 smallest `ttbar_pu200` ids from 90,000 upwards that are not on the test list. They run from 90000 to 92228. SHA-256 of the list written as compact JSON: `dd3a478d2c0a24ef43f1d828e14951bd2793bbb05b08bd892afe7dd17612d43d` |
+| **Training** | the other 88,000 `ttbar_pu200` events; and `ttbar_pu0` events once the overlap list below is published |
+
+A validation event in which any hit has a particle id missing from `particles` is skipped, and its id is reported.
+
+**No other sample may be used for training.** Some collisions occur in more than one sample of the release, and this
+decides which samples are allowed. `pileup_only_pu0` shares collisions with some `ttbar_pu200` events. In our own
+pre-publication test we compared the exact energies of the primary particles, collision by collision, for two pairs of
+files. 4,924 of 7,779 and 3,706 of 7,767 collisions of the pileup-only files also occur in `ttbar_pu200`, in 32 and 24
+events. Five of these are test events (41479, 41483, 41493, 90025, 90037). The dataset card says that pileup is not
+reused in other `pu200` events, and our partial reads agree with that. The remaining samples have not been checked in
+full, so they are not allowed either.
+
+**Overlap search.** It must finish before `ttbar_pu0` is opened for training, and it also tests the card's statement for
+`ttbar_pu200`:
+
+1. For each collision (`vertex_primary` value) of each event, take the energies of its particles with `primary` true, as
+   exact float32 values, sorted.
+2. Index every collision of all validation and test events. Compare with every collision of all other `ttbar_pu200`
+   events and all `ttbar_pu0` events, reading every file.
+3. Two collisions match if at least 5 energies are identical and these are at least half of the smaller list. Collisions
+   with fewer than 5 primary particles are skipped (our choice).
+4. Every training event with a match goes on a published forbidden list, `overlap_forbidden.json`.
+
+Status: not yet run in full. In our own pre-publication test (exact energies, part of the files) we found no repeated
+collision among 1,800 `pu200` events, and no shared hard scatter between 20,000 `ttbar_pu0` and 1,100 `ttbar_pu200`
+events. The second result still allows a randomly spread overlap of up to about 14% (95%).
+
+**What the published baselines did.** The 128 events that the paper used to compare checkpoints and set thresholds lie
+inside its test list. They are 1.3% of it, so any effect is small. The checker also reports results on the 9,870 scored
+events without them. Their ids are in `paper/results/hit-filter/graph-calibration.json.zst` of the same tag.
+
+**Released checkpoints and the validation set.** The paper trained on 80,000 events outside its test list, but we found
+no published list of their ids. The checkpoints have therefore probably seen most of our validation events, and their
+validation scores may be too good.
+
+**Leaderboard models.** The ColliderML leaderboard holds out ids 90,000 to 99,999, and only 1,049 of our test events are
+in that range. Models trained for it have normally trained on our test events and are not eligible.
+
+`split_check.py` (not yet available) will confirm the list hashes and sizes, check that training ids are disjoint from
+validation, test and forbidden ids, and must fail when one test id is planted in the training list.
+
+## 6. Ground truth
+
+- **Source:** simulation truth of the release: `tracker_hits.particle_id` and the `particles` table.
+- **Truth track** of particle p in an event: all hits with `particle_id = p`. Let n_p be their number.
+- **Known impurity:** each hit carries one particle id. The digitisation never merges clusters of different particles,
+  so the hits are cleaner than in a real detector.
+
+Kinematics use the particle's production values: pT = sqrt(px² + py²), η = asinh(pz / pT), ρ = sqrt(vx² + vy²).
+Intervals include their lower edge only.
+
+| Selection | Definition | Particles in the 9,998 events |
+|---|---|---|
+| **T, technical** (main) | charge ≠ 0, `primary` true, pT ≥ 1 GeV, \|η\| < 3, ρ < 2 mm, \|vz\| < 200 mm, n_p ≥ 7 | 8,084,608 |
+| P, physics | as T, but n_p ≥ 1 | 8,876,262 |
+| H, hard scatter | as P, and `vertex_primary` = 1 | 458,104 |
+| D, displaced | charge ≠ 0, pT ≥ 1 GeV, \|η\| < 3, n_p ≥ 7, any origin | not yet computed |
+
+T, P and H are the paper's selections. D is ours: T requires ρ < 2 mm, so it cannot show how efficiency depends on
+production radius.
+
+**Nuisance variables.** Sensor ids and hit order. Grouping hits by sensor, or by blocks of consecutive hits, must score
+near zero. Our own pre-publication test on 20 events gave an efficiency of 0.00 for both.
+
+## 7. Metrics
+
+Everything in this section is reported for every submission. Section 9 states which metrics decide an improvement.
+
+### 7.1 Matching
+
+Two steps come first, for submissions and references alike:
+
+1. Tracks with fewer than 7 hits are dropped.
+2. **Duplicate clean-up.** Go through the tracks of an event in the order of `track_rank`. Remove a track if more than
+   50% of its hits are on one single track already kept.
+
+All metrics use the kept tracks. For the references, the rank follows the method's own track score if it has one, and
+otherwise the number of hits, largest first. Ties go to the smaller track label. In our own pre-publication test on 100
+events of the CKF tracks, the clean-up changed no metric. Its effect on GraphMF-kNN, which has more duplicates, is not
+yet computed.
+
+For a track t with n_t hits, let p be the particle with most hits on t (ties: smaller `particle_id`), and m the number
+of its hits on t.
+
+- purity(t) = m / n_t
+- completeness(t) = m / n_p
+- t is **matched to p at level f** if purity ≥ f and completeness ≥ f. "Loose" is f = 0.5, "tight" is f = 0.9.
+
+### 7.2 Physics metrics
+
+Sums run over all scored events. S is a selection and f a matching level. A ratio with a zero
+denominator is reported as null, and a limit of section 9 on a null value fails.
+
+| Metric | Formula |
+|---|---|
+| Efficiency ε(S, f) | (particles in S with at least one track matched at f) / (particles in S) |
+| False-negative rate | 1 − ε(S, f) |
+| Fake rate F | (scored tracks not loosely matched to any particle, in or out of S) / (all scored tracks) |
+| Fakes per event F_ev | same numerator / number of events |
+| Duplicate rate U(S) | d / (d + M), where M = number of particles in S with at least one loosely matched track, and d = (tracks loosely matched to particles in S) − M |
+| Duplicates per event U_ev | d / number of events |
+| High-pT duplicate rate | U for the particles of ε_high (below) |
+| Mean purity, mean completeness | mean over tracks loosely matched to particles in S, duplicates included |
+| Efficiency after a track fit | ε(T, 0.5) for tracks that pass the fit of 7.3 |
+
+Fakes per event is needed as well as the fake rate. The rate is divided by all tracks, so adding many easy tracks that
+are not targets lowers it without removing a single fake.
+
+Reported for: ε at f = 0.5, 0.75, 0.9 and 1.0 for T, P and H; ε(T) at 0.5 and 0.9 in the bins below; ε(D) at 0.5 and
+0.9 in bins of ρ.
+
+| Variable | Bin edges |
+|---|---|
+| pT [GeV] | 1, 2.31, 4.33, 8.11, 15.2, 28.5, 53.4, 100. Exact edges are 0.1 × 1000^(k/11), k = 5 to 11; the first bin runs from 1 to the k = 5 edge |
+| \|η\| | 0, 0.6, 1.2, 1.8, 2.4, 3.0 |
+| ρ [mm], selection D | 0, 2, 10, 30, 60, 100, 200, ∞ (our choice) |
+
+**High-pT efficiency** ε_high is ε(T, 0.9) for 8.11 ≤ pT < 100 GeV (66,689 particles).
+
+### 7.3 Track-parameter resolution
+
+This can be defined from public files. Fit every scored track with the Kalman filter of the published evaluation
+(`tracking_core`, tag `v1.2.1-paper`, ACTS 48.5.0; 3 T field; χ² cut 100; triplet seed with 10 mm minimum transverse
+spacing). Keep fits with pT ≥ 0.9 GeV, at least 7 measurements, at most 2 holes and at most 2 outliers. For tracks
+loosely matched to T, histogram fitted minus true value for d0, z0, φ, θ, q/p and relative q/pT. The resolution is
+the width of a Gaussian fitted three times, the second and third time within ±3σ of the previous mean. Report it for
+true pT in [1, 2) and [5, 15) GeV, with the fraction of tracks inside ±3σ. The public data have no calibrated hit
+uncertainties, so these widths compare track finders and are not the detector's best resolution.
+
+### 7.4 Computing metrics
+
+The named card is one **NVIDIA H100 NVL**, the card of the published timings, with 16 CPU threads (our choice). Results
+on other cards are welcome and are listed, but levels are set on this card. CPU model, driver, power limit and software
+versions are reported.
+
+**The clock covers the full process.** It starts when the hit arrays are in CPU memory and stops when the final track
+lists are in CPU memory. Filtering, graph building, all networks, track building, clean-up and all transfers are inside.
+Disk access, model loading, warm-up and the track fit are outside. Nothing that depends on the timed events may be
+computed before the clock starts. All stages run in one program, one after another or overlapping.
+
+| Metric | Definition |
+|---|---|
+| **Throughput R** (ranked) | events per second and per GPU, over the first 1,000 scored test events in list order. Batching and overlapping stages are allowed and stated. Total events divided by total wall time; 10 passes |
+| Single-event latency | wall time for one event alone, no batching. Median, 16th, 84th and 99th percentiles over the same 1,000 events. Reported, not ranked |
+| Latency at the ranked setting | for each event, the time from the moment the program starts to read the hits of its batch from CPU memory to the moment its track list is in CPU memory, at the settings used for R; median and 99th percentile. Waiting for a batch to fill is not included |
+| Stage profile | time of each stage in the single-event run |
+| Peak memory | GPU memory reserved, and CPU memory |
+| Size | trained parameters; bytes of all inference files; bytes after quantisation, with the precision used |
+| FPGA results (optional) | device, clock, latency, throughput, resource use. Listed separately |
+| Compute | number of models trained and used, hardware, GPU-hours of the final trainings and of the whole development |
+
+Throughput and latency answer different questions. Throughput sets how many GPUs a trigger farm needs. Latency sets how
+long events must be buffered. Large batches can raise the first and worsen the second, so both are reported.
+
+### 7.5 Uncertainties, including training seeds
+
+A learned method is trained at least **3 times** with different seeds and otherwise identical settings. A run means the
+whole system: an ensemble retrains all its members for each run. All runs of the final setting are reported, and none
+may be left out.
+
+For n runs, let m be the mean of a metric over runs, s the standard deviation between runs, and b the bootstrap error of
+m from resampling events (1,000 resamples, seed 0, the same events for all runs). The one-sided 95% bound is
+
+    m − t · sqrt(s²/n + b²)    (plus sign for metrics where smaller is better)
+
+where t is the 95% point of Student's t with n − 1 degrees of freedom: 2.92 for n = 3, 2.13 for n = 5, 1.83 for n = 10.
+A method without training, or one that uses declared public weights unchanged, has a single run and uses m ∓ 1.645 b.
+
+**More seeds help.** The published seed spread is 0.49 pp for GraphMF at pileup 0; at pileup 200 it is
+unknown. With that spread the bound lies 0.83 pp below the mean for 3 runs, 0.47 pp for 5 and 0.28 pp for 10.
+
+The bound on R uses the 10 timing passes in the same way, with n = 10 and b = 0. Speed submissions are timed with one
+run and checked for quality with all runs. **The timed program must be the one that made the submitted predictions**,
+with the same weights, precision, thresholds and batch size. The track lists from the timing run are saved and scored,
+and every quality metric must agree within 0.1 pp with the submitted predictions on the same 1,000 events.
+
+## 8. Checker specification and validity
+
+**The checker is specified here but not yet written.** `check.py` reads the predictions, the event map and the truth,
+computes section 7, applies section 9 and prints the Commons JSON line. It refuses a submission, with a reason, when:
+
+- a file is missing or malformed, or an id or rank is not an integer;
+- an event or hit is missing or unknown, a (event, hit, track) triple is repeated, a track has two ranks, two tracks of
+  an event share a rank, or a hit has both a `-1` row and a track row;
+- fewer than 3 runs are given for a method that was trained or fine-tuned for the submission;
+- the training manifest is missing, lists a sample not allowed in section 5, or fails `split_check.py`;
+- the signed statement, the number of test evaluations or the compute report is missing.
+
+**The checker must first reproduce published counts.** This needs no GPU. Applied to the released `tracks` table on the
+9,998 events without the duplicate clean-up, it must give the published CKF counts:
+
+| Quantity | Count |
+|---|---|
+| Particles in T, P, H | 8,084,608; 8,876,262; 458,104 |
+| Matched particles in T, loose and tight | 7,791,804; 6,703,522 |
+| Scored tracks, fakes | 15,123,440; 496,600 |
+| Duplicates, T | 676 |
+
+Any difference must be explained before the checker is used, and the counts with the clean-up will be published next to
+these. In our own pre-publication test, a separate short scorer applied to the CKF tracks of 100 events gave 82.72 ±
+0.14 (tight) and 96.28 ± 0.06 (loose), against the published 82.92 and 96.38. Two places where our rules might differ
+from ACTS are ties for the majority particle, and `primary` for ACTS's own secondary flag. The number of particles in T
+agrees on those 100 events (806 against 808.6 per event); only the full count can prove it.
+
+```json
+{"valid": true, "level": null, "verification": 0, "milestone": null, "score": 0.0, "improves_record": false, "message": "track=accuracy; achieved=L2; full metric vector in metrics.json"}
+```
+
+`score` is the bound on ε(T, 0.9) or on R; the mean is reported next to it and decides Accuracy L2. `level` keeps its
+Commons meaning (evidence grade); the achievement level L1 to L4 goes into `message`. The full vector is written to
+`metrics.json` and always published.
+
+## 9. Levels
+
+No metrics are combined into one number. Every line of a level must hold. **Limits are one-sided 95% bounds of section
+7.5**: lower bounds for efficiencies and throughput, upper bounds for fakes and duplicates. The one exception is
+Accuracy L2, where every limit applies to the mean over the reported runs.
+
+### Accuracy track
+
+| Metric | L1 | L2 | L3 | L4 |
+|---|---|---|---|---|
+| **ε(T, 0.9)** at least [%] | 82.8 | 93.01 (mean) | 94.3 | 97.5 |
+| ε_high at least [%] | reported | 89.9 | 89.9 | **93.2** |
+| ε(T, 0.5) at least [%] | 95.9 | 98.4 | 98.4 | 98.4 |
+| ε(T, 0.5) after the fit at least [%] | reported | 96.8 | 96.8 | 96.8 |
+| Fake rate at most [%] | 3.4 | 0.475 | 0.475 | 0.475 |
+| Fakes per event at most | 52 | 4.33 | 4.33 | 4.33 |
+| Duplicate rate at most [%] | 0.606 | 0.606 | 0.606 | 0.606 |
+| Duplicates per event at most | 5.09 | 5.09 | 5.09 | 5.09 |
+| High-pT duplicate rate at most [%] | reported | 0.92 | 0.92 | 0.92 |
+| ε(T, 0.9) in each \|η\| bin, mean over runs, at least [%] | reported | 93.49 / 91.94 / 86.97 / 93.83 / 95.84 | same | same |
+
+- **Reference values.** The |η| limits are the published GraphMF-kNN values of section 10 minus 1.0 pp, in the same bin
+  order. They stay fixed. No high-pT duplicate rate is published. Until it is measured, the limit is 0.92%: the
+  published GraphMF-kNN rate for hard-scatter particles, 0.82%, plus 0.10 pp. Once measured after the clean-up, the
+  limit becomes that value plus 0.10 pp. A level given before then stays valid.
+- **L1** is the level of the released Kalman-filter (CKF) tracks. The limit is set slightly below their 82.92%, so that
+  they pass it themselves.
+- **L2** matches the best published method, GraphMF-kNN: the mean is at least 93.31% minus 0.3 pp.
+- **L3** is a clear step, about 1 pp above the best published value.
+- **L4** would be an important advance for collider physics. *Illustrative conversion:* if a final state needs six
+  tracks and each is found independently with the efficiency of section 7, going from 93.31% to 97.5% changes the
+  acceptance by (0.975/0.9331)⁶ = 1.30. That is 30% more signal events from the same collisions. It is not a physics
+  result: real analyses use other track requirements, losses are correlated, and background grows too.
+
+Whether L4 can be reached with the public hits is unknown. For comparison, with cluster features that are not public the
+paper's best model reaches about 95.1% overall and 93.0% at high momentum. The CKF tracks reach 93.2% at high momentum,
+with a non-public calibration by cluster size.
+
+### Speed track
+
+| Metric | L1 | L2 | L3 | L4 |
+|---|---|---|---|---|
+| **R** at least [events per second per H100 NVL] | 3.6 | 10 | **100** | **1,000** |
+| Average time per event | 275 ms | 100 ms | 10 ms | 1 ms |
+| GPUs for 750,000 events per second | 206,000 | 75,000 | 7,500 | 750 |
+| Quality reference | GNN | GNN | GraphMF-kNN | GraphMF-kNN |
+| ε(T, 0.9) at least [%] (reference − 1.0 pp) | 91.7 | 91.7 | 92.3 | 92.3 |
+| ε_high at least [%] (reference − 1.0 pp) | 85.9 | 85.9 | 89.9 | 89.9 |
+| ε(T, 0.5) at least [%] | 98.4 | 98.4 | 98.4 | 98.4 |
+| ε(T, 0.5) after the fit at least [%] | 96.4 | 96.4 | 96.8 | 96.8 |
+| Fake rate at most [%] | 1.4 | 1.4 | 0.475 | 0.475 |
+| Fakes per event at most | 22.9 | 22.9 | 4.33 | 4.33 |
+| Duplicate rate at most [%]; per event | 0.606; 5.09 | same | same | same |
+
+- **L1** is a complete, joined and reproducible program at a published quality, at the summed stage time of GraphMF-kNN.
+- **L2** matches the summed stage time of the fastest published method, the GNN.
+- **L3 and L4** need the better quality of GraphMF-kNN, at about 27 and 275 times its published speed.
+
+**Where the GPU numbers come from.** GPUs needed = event rate / R. CMS gives 750 kHz as the maximum Level-1 accept rate
+at pileup 200. We assume that every accepted event is tracked in full, that GPUs are always busy, and that this
+simulated detector stands in for the real one. So these are orders of magnitude, not a CMS estimate. CMS gives 12.5 µs
+as the maximum Level-1 latency. That limit is for the custom electronics *before* this step, and is not a time limit for
+this task.
+
+**Engineering counts.** A faster complete process is the goal, so better kernels, lower precision, quantisation and
+removed overhead are all valid gains.
+
+### Rules for both tracks
+
+- **Runs.** At least 3 runs with different seeds, unless public weights are used unchanged (7.5). The number of models
+  and the compute are disclosed.
+- **Public weights and outputs** must be declared. On the Speed track they are allowed at every level, because the goal
+  is a faster complete process. On the Accuracy track, a result that starts from, combines or re-ranks them can reach
+  L1, but not L2 or above. Training again from public code is fine on both.
+- **The public module map** (`modulemap_newcuts_selected996_clean`, a table of sensor triplets that particles connect,
+  from the same Zenodo record as the checkpoints) is allowed on both tracks at every level when declared. It does not
+  count as public weights. Its records say that it was made from training statistics, and a path name points to 80,000
+  events. The ids of those events are not published, so we could not check them against the test list. The 300 events
+  used to tune and confirm its cuts are listed, and none is a test event.
+- **Records.** Accuracy: a result at L2 or above whose bound on ε(T, 0.9) is above the record's mean. Speed: a result at
+  L2 or above whose bound on R is at least 1.2 times the record's R, or which reaches a higher level. Otherwise it is a
+  tie, and the earlier submission is listed first. Limits do not follow the record, so quality cannot drift down from
+  record to record.
+
+**Why these tolerances.** They are our choices. 1.0 pp is about twice the known seed spread, because the bounds include
+that spread. The limits on ε(T, 0.5), before and after the fit, are 0.5 pp below the published values; for the GNN
+columns the limit before the fit is that of GraphMF-kNN. Fake and duplicate limits are the published GraphMF-kNN values
+plus 0.10 pp, or times 1.25 per event. For the L1 and GNN columns they are the published values with a similar small
+allowance. Limits per event are needed as well as rates, because many easy extra tracks lower a rate without removing
+one fake.
+
+## 10. Baselines
+
+Published values, arXiv:2612.25133 and its repository, 9,998 events, before any track fit unless stated. Percent, except
+the per-event rows, which we derived from the published counts.
+
+| Metric | GraphMF-kNN | GNN | CKF tracks (context) |
+|---|---|---|---|
+| ε(T, 0.9) | **93.31** | 92.73 | 82.92 |
+| ε(T, 0.5) | 98.92 | 99.56 | 96.38 |
+| ε_high | **90.90** | 86.86 | 93.21 |
+| ε(P, 0.9); ε(H, 0.9) | 84.99; 85.83 | 84.46; 84.69 | 75.52; 80.24 |
+| ε(T, 0.9), \|η\| 0–0.6 / 0.6–1.2 / 1.2–1.8 / 1.8–2.4 / 2.4–3 | 94.49 / 92.94 / 87.97 / 94.83 / 96.84 | 92.54 / 90.48 / 89.75 / 95.30 / 96.44 | 85.39 / 82.35 / 76.96 / 83.39 / 86.86 |
+| Fake rate | 0.375 | 1.288 | 3.284 |
+| Duplicate rate, T | 0.506 | 0.018 | 0.009 |
+| Fakes; duplicates per event | 3.46; 4.07 | 18.32; 0.14 | 49.67; 0.07 |
+| Scored tracks per event | 922 | 1,422 | 1,513 |
+| ε(T, 0.5) after the fit | 97.30 | 96.94 | not given |
+| d0 width, pT 1–2 / 5–15 GeV [µm] | 61.3 / 24.3 | 61.8 / 24.3 | not given |
+| Relative q/pT width, same ranges [%] | 0.893 / 0.849 | 0.896 / 0.851 | not given |
+| Latency on one H100, sum of stage medians [ms] | about 275 | about 100 | not given |
+| Checkpoint files [MB] | 174 + 46 (hit filter) + 225 (module map) | 23 + 225 (module map) | none |
+
+Efficiency ε(T, 0.9) by pT bin:
+
+| pT [GeV] | 1–2.31 | 2.31–4.33 | 4.33–8.11 | 8.11–15.2 | 15.2–28.5 | 28.5–53.4 | 53.4–100 |
+|---|---|---|---|---|---|---|---|
+| GraphMF-kNN | 93.08 | 95.05 | 93.46 | 91.55 | 90.37 | 89.54 | 86.54 |
+| GNN | 92.67 | 93.73 | 91.83 | 88.31 | 85.17 | 83.43 | 81.46 |
+| CKF tracks | 81.89 | 88.07 | 91.16 | 93.27 | 93.75 | 92.13 | 91.37 |
+
+These are single trainings, scored without the duplicate clean-up of section 7.1. One seed was trained per method at
+pileup 200.
+
+**Not measured yet.** These values will come from running the released checkpoints (Zenodo
+10.5281/zenodo.25206338) and code through `check.py`:
+
+- all values after the clean-up, high-pT duplicate rates, and event-bootstrap errors;
+- throughput and end-to-end latency as defined in 7.4. The published times are sums of separately timed stages, some
+  with input already on the GPU, and the networks and the GNN track builder ran under different PyTorch versions. **No
+  end-to-end time of a joined program is published**;
+- integrated mean purity and completeness (published only as curves), selection D and parameter counts;
+- the merge below.
+
+**Published stage times**, H100 NVL medians [ms]:
+
+| Method | Graph building | Networks | Track building | Sum |
+|---|---|---|---|---|
+| GNN | 43 | 29 | 29 | 101 |
+| GraphMF-kNN | 43 | 88 (filter) + 144 | none listed | 275 |
+
+**Merge of the two public checkpoints: a reference not yet measured.** The two methods lose different particles.
+Choosing the better one in each |η| bin already gives 93.77%, against 93.31% (our calculation from the published counts
+per bin). Procedure:
+
+1. Run both released checkpoints on the scored test events. The merge has no free setting to tune, so one run is enough.
+   Validation events are not suitable here, because the checkpoints were probably trained on most of them (section 5).
+2. Take all tracks of both and fit each as in 7.3. Rank fitted tracks before failed ones, then by number of hits (more
+   first), then by χ² per degree of freedom (smaller first).
+3. Apply the clean-up of 7.1 and score. Publish the result next to both single methods on the same events.
+4. If the merge beats GraphMF-kNN within the L2 limits, list it as the best known reference. If this happens before the
+   first result at L2 or above is accepted, set L2 to its value minus 0.3 pp, and L3 to the larger of 94.3% and its
+   value plus 0.5 pp. L4 does not change. Otherwise all levels stay at the published numbers.
+
+**The CKF tracks set L1 only. They are not the line to beat.** They differ from the ML methods in two ways. They used
+uncertainties calibrated by cluster size, which are not public and help most at high pT. And their seeding assumed
+2 T instead of the true 3 T; the authors report about one point of efficiency lost, but say their repository holds no
+record of that test. They are also not an optimised Kalman filter, so a win over them is not a win over
+Kalman-filter tracking in general.
+
+**With non-public cluster features** the paper raises GraphMF-kNN to about 95.1% overall and 93.0% at high pT.
+
+**Changing thresholds is not enough.** In the published scan of GraphMF-kNN the best gain in ε(T, 0.9) is 0.28 pp, and
+it breaks the fake limit.
+
+**Other results.** The one entry of the ColliderML leaderboard (0.957 on its own score) uses other events and another
+metric, and cannot be compared.
+
+| Field | Value |
+|---|---|
+| Cost to train the references (published) | GraphMF-kNN about 250 A100 GPU-hours, without its hit filter (the three filters of the paper took 64 together); GNN about 402 H100 GPU-hours |
+| Pilot | none: we trained no model and ran no checkpoint |
+
+## 11. Submission
+
+- one prediction file per run, for the 9,998 events, and the chosen track;
+- code and commit, environment or container, inference files with hashes;
+- training manifest: every sample and event id used, and for what; seeds of all runs;
+- compute report (7.4): number of models, hardware, GPU-hours;
+- number of times the test set was evaluated;
+- declared public weights or outputs, if any;
+- the signed statement of the anti-reward-hacking rules;
+- for Speed, the timing script and its raw output.
+
+Interface for reruns: `init(artifact_dir)`, untimed, and `predict(events) -> tracks`, timed.
+
+## 12. Verification
+
+These stages say how far we checked a result. They are separate from the levels L1 to L4.
+
+| Verification | What we do | Label |
+|---|---|---|
+| 0 | run `check.py` on the submitted files; read the statement and the manifest | Self-reported |
+| 1 | read the code, and rerun one run on 1,000 test events in a new hit order with new labels. The metrics must agree within 0.1 pp. For Speed, repeat the timing on the named card | Inference-verified |
+| 2 | for a record, the evaluator may retrain from the submitted code. The new run is added to the submitted ones, and the level must still hold | Reproduced |
+
+A violation of the anti-reward-hacking rules, found at any time, voids the result. Resource class: GPU.
+
+## 13. How the definitions protect a fair comparison
+
+Deliberate shortcuts are banned at the top of this task. The points below could also mislead an honest participant, so
+the definitions handle them.
+
+| Risk | Rule |
+|---|---|
+| Training data that share collisions with test events | list of allowed samples and overlap search (section 5) |
+| Several versions of one track | duplicate clean-up (7.1), duplicate limits, high-pT duplicate rate |
+| A lucky training seed | at least 3 runs, and bounds that include the spread between runs (7.5) |
+| Incomplete timing | one clock for the full process on a named card (7.4) |
+| Many easy tracks that dilute the fake rate | fakes per event |
+| A gain on average that gives up a region | limits on ε_high and in each \|η\| bin |
+| Good hit lists that cannot be fitted | efficiency after the fit |
+| Large batches that raise throughput but delay events | latency at the ranked setting is reported |
+
+## 14. Not yet available
+
+- **Checker and scripts.** `check.py`, `split_check.py`, `make_inputs.py` and the files `data_manifest.json` and
+  `split.json` are specified above but not written. The checker must reproduce the CKF counts of section 8 before it is
+  used.
+- **Full overlap search** (section 5) and its list `overlap_forbidden.json`. Until it is published, `ttbar_pu0` may not
+  be used for training.
+- **End-to-end timings** of GraphMF-kNN and the GNN on the named card. Only sums of stage times are published.
+- **Checkpoint merge** (section 10), and the values of GraphMF-kNN and the GNN after the duplicate clean-up, including
+  the high-pT duplicate rate.
+
+## 15. Sources
+
+- ColliderML Release 1: https://huggingface.co/datasets/CERN/ColliderML-Release-1, doi:10.57967/hf/7269, CC BY 4.0
+- D. Elitez et al., arXiv:2512.15230
+- B. Huth, D. Murnane, "Training for Track & Field", arXiv:2612.25133
+- Code: https://github.com/OpenDataDetector/Track-And-Field-Public, tag `v1.2.1-paper` (GPL-3.0); models:
+  doi:10.5281/zenodo.25206338 (CC BY 4.0)
+- ACTS v48.5.0: https://github.com/acts-project/acts
+- CMS Phase-2 trigger tracking: arXiv:2609.20135
+- CMS Phase-2 trigger rates and latency: T. R. Fernandez Perez Tomei for CMS, PoS ICHEP2022 209, arXiv:2211.03684
+- Place of each number: `sources.md`
