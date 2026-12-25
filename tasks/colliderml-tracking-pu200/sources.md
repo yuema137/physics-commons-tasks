@@ -1,6 +1,6 @@
 # Sources for `task.md`
 
-Version 1.1, 2026-12-23. Sources were read on that day. "Paper" is arXiv:2612.25133v1
+Version 1.1.1, 2026-12-24. Sources were read on 2026-12-23 and 24. "Paper" is arXiv:2612.25133v1
 (https://arxiv.org/pdf/2612.25133). "Repo" is https://github.com/OpenDataDetector/Track-And-Field-Public at tag
 `v1.2.1-paper`; raw files are under
 https://raw.githubusercontent.com/OpenDataDetector/Track-And-Field-Public/v1.2.1-paper/ . "Card" is the README of
@@ -53,6 +53,9 @@ test" means our own pre-publication test on part of the released data, listed ne
 | Purity, completeness, double matching, efficiency, fake rate, duplicate rate | Paper, section 4 |
 | Selections | Paper, Table 1; Repo `packages/tracking_core/src/tracking_core/eval.py`, `selection_cuts`; constants in `definitions.py` |
 | Matching algorithm, majority particle, inclusive (≥) thresholds | ACTS v48.5.0, `Examples/Algorithms/TruthTracking/ActsExamples/TruthTracking/TrackTruthMatcher.cpp` |
+| ACTS has no rule for a tie of the majority particle: particles are listed in the order in which `trackStatesReversed()` meets them, then sorted by number of hits only, and the first is taken | ACTS v48.5.0, commit `d35415515312f54b1744afb4d7b1a8531fbad765`: `Examples/Framework/src/Validation/TrackClassification.cpp`, lines 24-42 and 96-125; `TrackTruthMatcher.cpp`, lines 83-84 |
+| For the released CKF tracks this is the particle of the first entry of `hit_ids`: the list is reversed once when it becomes a prototrack, and read backwards in the matching | Same commit: `Examples/Io/Arrow/src/ColliderMLRelease1InputConverter.cpp`, from line 632 (hits in file order); `TrajectoriesToProtoTracks.cpp`, lines 38-48; `ProtoTracksToTracks.cpp`, lines 66-75. Repo, commit `ff1d4b0b3cbf7a9556e617da5791cf3aee568318`: `eval.py`, lines 300, 307 and 461. The CKF is the `reference` sample there: `paper/results/highpt/README.md` |
+| The `primary` column decides which particles count as secondary in the published evaluation | Same commit: `ColliderMLRelease1InputConverter.cpp`, lines 353-358 |
 | Lower edge included, upper edge excluded | ACTS v48.5.0, `ParticleSelector.cpp`, `within` |
 | Fakes matched against all particles | Paper, section 4; `eval.py`, `_add_matching_writers` |
 | Tracks need at least 7 hits; fit settings and cuts | Paper, section 4; Repo `definitions.py`, `eval.py` |
@@ -74,7 +77,7 @@ The `duplicate_rate` totals stored in the repository snapshot use a slightly lar
 |---|---|
 | ε at 0.5 and 0.9, fake and duplicate rates, selection T | Paper, Table 2 |
 | ε for P and H | Paper, Table F1 |
-| All counts in section 8 of `task.md` | Repo `paper/results/pattern-recognition/detailed-pu200.json.zst`, model "Published tracks", `rates` |
+| The published counts in section 8 of `task.md` | Repo `paper/results/pattern-recognition/detailed-pu200.json.zst`, model "Published tracks", `rates` |
 | ε in pT bins | Paper, Table 3 (1-2.3, 8.1-15.2); others derived from `logpt-pu200.json` |
 | ε_high: 60,621, 57,926 and 62,160 of 66,689 | Derived from `logpt-pu200.json`, last four bins. The paper's text gives 90.89, 86.85 and 93.21 |
 | ε in \|η\| bins | Derived from `detailed-pu200.json.zst`, `proto@tight/trackeff_vs_eta`, 40 bins merged |
@@ -112,6 +115,7 @@ All tests read released files at the pinned revision. No model was trained and n
 | 10 | Track fit repeated, and with 1 and 3 threads, on one macOS arm64 machine | 7,461 CKF tracks, 5 events | identical bits |
 | 11 | The same fit on macOS arm64 and under emulated Linux x86-64 | the same tracks | the same tracks fitted and passed; largest relative difference 1.7e-6 (d0) |
 | 12 | Sample path of `README.md` in new environments | macOS arm64 and Linux arm64 | equal predictions and metrics |
+| 13 | All 15 published CKF counts, with the ACTS rule and with our rule for ties. Our rule: `verify_ckf.py` of version 1.1. ACTS rule: a separate program that finds every tied track. The one-pass `verify_ckf.py` of version 1.1.1 was compared with both on 10 files | all 9,998 scored events | ACTS rule: 15 of 15 equal. Our rule: 10 of 15 equal; ours minus published +83 (matched at 0.5 in T), +190 (P), +10 (H), -7 (fakes), +1 (duplicates in T). The clean-up changes none of the counts |
 
 Two values are derived from published files, not tested: choosing the better of the two checkpoints in each \|η\| bin
 gives 93.77% (Repo, counts per bin), and the published threshold scan of GraphMF-kNN on 100 events has a largest gain of
@@ -124,8 +128,7 @@ gives 93.77% (Repo, counts per bin), and the published threshold scan of GraphMF
 ## Not verified
 
 - That the released checkpoints reproduce the published counts with our rules, and the effect of the clean-up on them.
-- That the `primary` column equals the ACTS secondary flag used in the paper.
-- That all published CKF counts are reproduced on all 9,998 events.
+- The number of tied tracks of the learned methods, and so the effect of the tie rule on their published numbers.
 - The fit and the scoring on a native x86-64 machine.
 - The full overlap search of section 5.
 - Whether 97.5% is reachable from the public positions.

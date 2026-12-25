@@ -177,7 +177,7 @@ n_t is the full number of hits of t. A removed track is not in K and removes not
 The tracks of K are the **scored tracks**.
 
 *Counting without clean-up.* The published counts of section 8 of `task.md` were made without step 2. For that comparison, and for nothing else, a program may leave out step 2 but not step 1. The scored
-tracks are then all tracks with n_t ≥ 7. In the vectors this is `cleanup: false`. A verdict always uses both steps.
+tracks are then all tracks with n_t ≥ 7. In the vectors this is `cleanup: false`. A verdict always uses both steps. The published counts also need another rule for ties, see the note in section 5.
 
 ## 5. Matching and counts per event
 
@@ -193,6 +193,10 @@ known particle has m = 0 and matches nothing. With m, n_t and n_p of the majorit
 | 1.0 | m = n_t and m = n_p |
 
 Per event i these integers are counted, for each selection S:
+
+*Note on ties; it changes no rule.* The published evaluation (ACTS 48.5.0) has no rule for ties. It takes the particle that its loop over the hits meets first, for the released CKF tracks the particle of the first entry of `hit_ids`.
+Its result depends on the order of the hits; the rule above does not. A tie matters only if both particles have exactly half of the hits, so it can change counts at 0.5, fakes and duplicates, and nothing at 0.75, 0.9 or 1.0.
+`verify_ckf.py` counts with both rules, only to compare with the published counts. A verdict always uses the rule above. The numbers are in section 8 of `task.md`.
 
 - N(S): particles in S. M(S, f): particles in S that are the majority particle of at least one track matched at f.
 - L(S): scored tracks matched at 0.5 whose particle is in S. Several tracks of one particle all count.
@@ -416,3 +420,4 @@ For this reason the efficiency after the fit and the resolutions are **reported,
 | Version | Change |
 |---|---|
 | 1.1 | first strict definition; see `CHANGES-v1.1.md` for the differences from `task.md` 1.0 and their effect |
+| 1.1, note of 2026-12-24 | note on ties in section 5 (package version 1.1.1). No rule, limit or vector changed |

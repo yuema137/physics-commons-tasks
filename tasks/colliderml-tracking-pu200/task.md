@@ -1,6 +1,6 @@
 # Track finding at pileup 200 on ColliderML: more complete tracks, or good tracks fast enough for a trigger
 
-Version 1.1, 2026-12-23. "Not yet computed" marks values that nobody has measured; the procedure is given. Section 14
+Version 1.1.1, 2026-12-24. "Not yet computed" marks values that nobody has measured; the procedure is given. Section 14
 lists what is not yet available. `SCORING.md` defines the scoring exactly and decides in case of doubt; `README.md` gives
 the commands; `CHANGES-v1.1.md` lists the changes. The place of every number is in `sources.md`. "Our own
 pre-publication test" means a check we made on part of the released data; method and sample are given.
@@ -15,7 +15,7 @@ pre-publication test" means a check we made on part of the released data; method
 | Kind | `reconstruction` |
 | Data origin | `released simulation` (ColliderML Release 1, Geant4, used as released) |
 | Proposer(s) | Yue Ma &#124; Halıcıoğlu Data Science Institute, University of California San Diego &#124; &#124; yuema137 &#124; proposer |
-| Version | 1.1, 2026-12-23 |
+| Version | 1.1.1, 2026-12-24 (scoring version 1.1) |
 
 | Track | Ranked quantity | L1 | L2 | L3 | L4 |
 |---|---|---|---|---|---|
@@ -402,22 +402,35 @@ prints the verdict as one line of JSON, in the format of the physics-commons pla
 
 `SCORING.md` section 2 has the complete list.
 
-**The checker must first reproduce published counts.** This needs no GPU. `verify_ckf.py` does it file by file, but the
-full count has not been run yet. Applied to the released `tracks` table on the
-9,998 events without the duplicate clean-up, it must give the published CKF counts:
+**The scoring reproduces the published CKF counts.** `verify_ckf.py` applies it to the released `tracks` table, without the
+duplicate clean-up. This needs no GPU. **On all 9,998 events, all 15 published counts are reproduced exactly** when a tie
+for the majority particle is decided as in the published evaluation. With our own tie rule, 10 of the 15 are equal and 5
+differ slightly:
 
-| Quantity | Count |
-|---|---|
-| Particles in T, P, H | 8,084,608; 8,876,262; 458,104 |
-| Matched particles in T, loose and tight | 7,791,804; 6,703,522 |
-| Scored tracks, fakes | 15,123,440; 496,600 |
-| Duplicates, T | 676 |
+| Count | Published, and ours with the ACTS tie rule | Our tie rule | Ours minus published |
+|---|---|---|---|
+| Particles in T, P, H | 8,084,608; 8,876,262; 458,104 | the same | 0 |
+| Matched at 0.9 in T, P, H | 6,703,522; 6,703,522; 367,563 | the same | 0 |
+| Matched at 1.0 in P, H | 5,596,000; 315,870 | the same | 0 |
+| Scored tracks | 15,123,440 | the same | 0 |
+| Duplicates, H | 24 | the same | 0 |
+| Matched at 0.5 in T | 7,791,804 | 7,791,887 | +83 |
+| Matched at 0.5 in P | 7,844,483 | 7,844,673 | +190 |
+| Matched at 0.5 in H | 414,264 | 414,274 | +10 |
+| Fakes | 496,600 | 496,593 | -7 |
+| Duplicates, T | 676 | 677 | +1 |
 
-Any difference must be explained before the checker is used, and the counts with the clean-up will be published next to
-these. In our own test on 500 events of five files, `check.py`'s scoring gave 83.00 ± 0.07 (tight) and 96.39 ± 0.03 (loose),
-against the published 82.92 and 96.38. For the 100 of these events that are on the test list, the number of scored tracks
-was equal to the published number of each event. Two places where our rules might differ from ACTS are ties for the
-majority particle, and `primary` for ACTS's own secondary flag. Only the full count can prove that they agree.
+- **The tie.** A track can have exactly half of its hits from each of two particles, for example from a pion and from the
+  muon of its decay. Our rule takes the smaller particle id. ACTS has no rule for ties: it takes the particle that its
+  loop over the hits meets first, for the released tracks the particle of the first entry of `hit_ids`.
+- **Why we keep our rule.** Its result does not depend on the order of the rows. With the ACTS rule, the same tracks
+  written in another row order could get another score, and this task allows any row order.
+- **Effect.** Only the 0.5 level, fakes and duplicates can change, because the majority particle of such a track has
+  exactly half of its hits. For the CKF, ε(T, 0.5) changes by 0.001 pp and the fake rate by less than 0.0001 pp. The
+  limits of section 9 come from numbers published with the ACTS rule; for the learned methods the effect is not measured.
+
+With our rule the CKF has ε(T, 0.9) = 82.92 ± 0.02, ε(T, 0.5) = 96.38 ± 0.01 and a fake rate of 3.28 ± 0.01, in percent.
+The duplicate clean-up changes none of the 15 counts. The places in the ACTS source are in `sources.md`, "Definitions".
 
 ```json
 {"valid": true, "level": null, "verification": 0, "milestone": null, "score": 0.0, "improves_record": false, "message": "track=accuracy; achieved=L2; full metric vector in metrics.json"}
@@ -653,7 +666,6 @@ the definitions handle them.
 
 ## 14. Not yet available
 
-- **Full check of the checker.** The published CKF counts of section 8 have been compared on 500 events, not on all 9,998.
 - **Reference runs.** The scripts for the released checkpoints in `reference/` have never been run on a GPU.
 - **Full overlap search** (section 5) and its list `overlap_forbidden.json`. The program exists and is tested on a few
   real files and on planted overlaps. Until the list is published, `ttbar_pu0` may not be used for training.

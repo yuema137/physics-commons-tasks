@@ -4,7 +4,13 @@
   python verify_ckf.py --remote --shards 0-999 --out ckf   whole test list, file by file over HTTP (about 0.57 TB
                                                             transferred, no file kept); rerun the command to resume
 
-Each file gives one small JSON in --out; memory use does not grow with the number of files.
+Each file gives one small JSON in --out; memory use does not grow with the number of files. Several processes can share
+one --out if they work on different files; a last run over all files then adds the results.
+
+The published counts and our scoring treat one case differently: a track with exactly half of its hits from each of two
+particles. We take the smaller particle id. ACTS takes the particle that its loop over the hits meets first, for these
+tracks the particle of the first entry of `hit_ids` (sources.md, "Definitions"). This program counts with both rules.
+The ACTS rule is used here only, for the comparison; check.py never uses it.
 """
 import argparse
 import os
@@ -18,6 +24,42 @@ import scoring as S
 PUBLISHED = {"N_T": 8084608, "N_P": 8876262, "N_H": 458104, "M_T_50": 7791804, "M_T_90": 6703522,
              "tracks": 15123440, "fakes": 496600, "duplicates_T": 676, "M_P_50": 7844483, "M_P_90": 6703522,
              "M_P_100": 5596000, "M_H_50": 414264, "M_H_90": 367563, "M_H_100": 315870, "duplicates_H": 24}
+FORMAT = 2                                        # of the files in --out; version 1.1 wrote files without a number
+LOOSE = ["fakes"] + [f"{q}_{s}{x}" for s in S.SELECTIONS for q, x in (("M", "_50"), ("L", ""))]   # all that a tie can change
+
+
+def loose_counts(truth, hit_ids, first_wins):
+    """The counts LOOSE of one event without clean-up. `hit_ids`: one list per track, in the released order.
+    A tie for the majority goes to the particle met first (`first_wins`, ACTS) or to the smaller particle id (ours)."""
+    owner, n_p = truth["hit_particle"], truth["n_p"]          # particles are numbered in increasing particle id
+    c = dict.fromkeys(LOOSE, 0)
+    found = {}
+    for hits in hit_ids:
+        n_t = len(hits)
+        if n_t < S.MIN_HITS:
+            continue
+        m = {}                                                # keeps the order of first appearance
+        for p in owner[hits].tolist():
+            if p >= 0:
+                m[p] = m.get(p, 0) + 1
+        best = max(m.values(), default=0)
+        tied = [p for p in m if m[p] == best]
+        p = None if not tied else tied[0] if first_wins else min(tied)
+        if p is not None and 2 * best >= n_t and 2 * best >= n_p[p]:
+            found[p] = found.get(p, 0) + 1
+        else:
+            c["fakes"] += 1
+    for s in S.SELECTIONS:
+        inside = [k for p, k in found.items() if truth["sel"][s][p]]
+        c[f"M_{s}_50"], c[f"L_{s}"] = len(inside), sum(inside)
+    return c
+
+
+def released_tracks(hit_ids):
+    """The hit lists of one event; a hit listed twice on one track counts once, at its first place."""
+    flat, off = io_.to_np(hit_ids.values).astype(np.int64), io_.to_np(hit_ids.offsets).astype(np.int64)
+    out = [flat[a:b] for a, b in zip(off[:-1], off[1:])]
+    return [t if len(np.unique(t)) == len(t) else np.array(list(dict.fromkeys(t.tolist()))) for t in out]
 
 
 def ckf_prediction(hit_ids, track_id, n_hits):
@@ -52,7 +94,11 @@ def run_shard(shard, wanted, data, remote, near):
         h, t, r, rep = ckf_prediction(trk["hit_ids"], io_.to_np(trk["track_id"]), len(truth["hit_particle"]))
         raw, sums = S.score_event(truth, h, t, r, cleanup=False)
         cl, _ = S.score_event(truth, h, t, r)
-        rows[str(e)] = {"raw": raw.tolist(), "clean": cl.tolist(), "sums": sums.tolist(), "repeated_hits": rep}
+        tracks = released_tracks(trk["hit_ids"])
+        ours, acts = (loose_counts(truth, tracks, first_wins) for first_wins in (False, True))
+        assert all(ours[k] == raw[S.INDEX[k]] for k in LOOSE), "the two counts with our tie rule differ"
+        rows[str(e)] = {"raw": raw.tolist(), "clean": cl.tolist(), "acts": [acts[k] for k in LOOSE], "sums": sums.tolist(),
+                        "repeated_hits": rep}
         if near is not None:
             edge_distance(truth, near)
     return rows
@@ -70,6 +116,28 @@ def edge_distance(truth, near):
         a[0] = min(a[0], float(d.min()))
         a[1] += int((d < 1e-6).sum())
         a[2] += int((d < 2.0 ** -50).sum())
+
+
+def read_counts(path):
+    """The stored counts of one file, or None if they are missing or of another format."""
+    if not os.path.exists(path):
+        return None
+    d = io_.read_json(path)
+    if d.get("format") == FORMAT:
+        return d["events"]
+    print(f"{path} has another format; it is computed again", flush=True)
+    return None
+
+
+def totals(c):
+    t = dict(zip(S.COUNT_NAMES, c.sum(0).tolist()))
+    return with_duplicates(t)
+
+
+def with_duplicates(t):
+    for s in ("T", "H"):
+        t[f"duplicates_{s}"] = t[f"L_{s}"] - t[f"M_{s}_50"]
+    return t
 
 
 def main():
@@ -91,37 +159,50 @@ def main():
     excluded = set(split["test"]["excluded_from_results"])
     os.makedirs(a.out, exist_ok=True)
     near = {} if a.edges else None
-    raw, clean, ids, rep = [], [], [], 0
+    raw, clean, acts, ids, rep = [], [], [], [], 0
     for s in shards:
-        path = os.path.join(a.out, f"shard-{s:05d}{'-all' if a.all_events else ''}.json")
+        name = os.path.join(a.out, f"shard-{s:05d}{'-all' if a.all_events else ''}")
+        path = f"{name}.v{FORMAT}.json"
         wanted = [e for e in range(s * 100, s * 100 + 100) if (a.all_events and e not in excluded) or e in scored]
         t0 = time.time()
-        if a.edges or not os.path.exists(path):
-            io_.write_json(path, run_shard(s, wanted, a.data, a.remote, near) if wanted else {}, None)
-        rows = io_.read_json(path)
+        rows = None if a.edges else read_counts(path)
+        if rows is None:
+            if os.path.exists(name + ".json"):
+                print(f"{name}.json is from version 1.1 and has no counts with the ACTS tie rule; not used, computing again", flush=True)
+            rows = run_shard(s, wanted, a.data, a.remote, near) if wanted else {}
+            io_.write_json(path, {"format": FORMAT, "events": rows}, None)
         for e in rows:
             ids.append(int(e))
             raw.append(rows[e]["raw"])
             clean.append(rows[e]["clean"])
+            acts.append(rows[e]["acts"])
             rep += rows[e]["repeated_hits"]
         print(f"file {s}: {len(rows)} events, {time.time() - t0:.0f} s", flush=True)
+    if not ids:
+        print("RESULT: these files have no event to count")
+        return
     raw, clean = np.array(raw), np.array(clean)
     print(f"{len(ids)} events; repeated hits inside a released track: {rep}")
     complete = set(ids) == scored
-    ok = True
+    ours, cleaned = totals(raw), totals(clean)
+    theirs = with_duplicates({**ours, **dict(zip(LOOSE, np.array(acts).sum(0).tolist()))})
+    print("counts without clean-up. ACTS rule: a tie for the majority goes to the first hit's particle; our rule: to the smaller id")
+    print(f"  {'':13s} {'published':>10s} {'ACTS rule':>10s} {'':9s} {'our rule':>10s} {'ours - ACTS rule':>17s} {'with clean-up':>14s}")
+    for k, v in PUBLISHED.items():
+        word = "" if not complete else "EQUAL" if theirs[k] == v else "DIFFERENT"
+        print(f"  {k:13s} {v if complete else '-':>10} {theirs[k]:>10d} {word:9s} {ours[k]:>10d} {ours[k] - theirs[k]:>+17d} {cleaned[k]:>14d}")
+    ok = all(theirs[k] == v for k, v in PUBLISHED.items())
+    if complete:
+        print(f"with our rule, {sum(ours[k] == v for k, v in PUBLISHED.items())} of {len(PUBLISHED)} counts equal the published ones")
     for label, c in (("without clean-up", raw), ("with clean-up", clean)):
-        tot = dict(zip(S.COUNT_NAMES, c.sum(0).tolist()))
-        tot["duplicates_T"], tot["duplicates_H"] = tot["L_T"] - tot["M_T_50"], tot["L_H"] - tot["M_H_50"]
-        print(label)
-        for k, v in PUBLISHED.items():
-            line = f"  {k:13s} {tot[k]:>10d}   per event {tot[k] / len(ids):10.4f}   published {v / 9998:10.4f}"
-            if complete and label == "without clean-up":
-                ok &= tot[k] == v
-                line += f"   {'EQUAL' if tot[k] == v else 'DIFFERENT'} ({v})"
-            print(line)
+        print(f"our rule, {label}")
         for m in ("eff_T_90", "eff_T_50", "eff_high_pT_90", "fake_rate"):
             q = S.Metric(m, [c])
-            print(f"  {m:15s} {float(q.mean) * 100:.3f} +- {S.to_float(q.b2, 100):.3f} %")
+            if q.null:
+                print(f"  {m:15s} no value: nothing to count in these events")
+                continue
+            error = "no event error from one event" if q.b2 is None else f"+- {S.to_float(q.b2, 100):.3f} %"
+            print(f"  {m:15s} {float(q.mean) * 100:.3f} {error}")
     if a.per_event_tracks:
         pub = {int(k): v for k, v in io_.read_json(a.per_event_tracks).items()}
         both = [(raw[i][S.INDEX["tracks"]], pub[e]) for i, e in enumerate(ids) if e in pub]

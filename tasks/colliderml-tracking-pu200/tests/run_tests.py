@@ -1,7 +1,7 @@
 """Tests of the package on small invented events. No download, about a minute.   python tests/run_tests.py
 
 1. the conformance vectors;  2. the split lists with planted errors;  3. the overlap search with planted overlaps;  4. a small invented data set (12 events) that goes
-through make_inputs.py and check.py: a valid submission, every refusal of task.md section 8, and planted scoring errors.
+through make_inputs.py and check.py: a valid submission, every refusal of task.md section 8, and planted scoring errors;  5. verify_ckf.py on invented tracks.
 """
 import collections
 import contextlib
@@ -31,6 +31,7 @@ import oracle  # noqa: E402
 import overlap_search as ov  # noqa: E402
 import scoring as S  # noqa: E402
 import split_check  # noqa: E402
+import verify_ckf  # noqa: E402
 
 results = []
 
@@ -146,6 +147,7 @@ def main():
     try:
         overlap(tmp)
         cut_downloads(tmp)
+        ckf_count(tmp)
     finally:
         shutil.rmtree(tmp)
 
@@ -376,6 +378,72 @@ def cut_downloads(tmp):
             test(f"download: {name}", ok is done and len(calls) == n and len(waits) == n - 1, (ok, len(calls), waits))
     finally:
         io_.http_open, download.time.sleep = old
+
+
+def ckf_count(tmp):
+    """verify_ckf.py: ties in both hit orders, a file with one event, a file without events, files of version 1.1."""
+    # particle 5: a primary with 7 hits; particle 9: a secondary with 8 hits; particle 3: a primary with 20 hits
+    hit_pid = np.array([5] * 7 + [9] * 8 + [3] * 20, np.uint64)
+    five, nine, three = list(range(7)), list(range(7, 15)), list(range(15, 35))
+    f32 = lambda *v: np.array(v, np.float32)
+    part = {"particle_id": np.array([9, 5, 3], np.uint64), "charge": f32(1, 1, 1), "vx": f32(0, 0, 0), "vy": f32(0, 0, 0), "vz": f32(0, 0, 0),
+            "px": f32(2, 2, 2), "py": f32(0, 0, 0), "pz": f32(1, 1, 1), "vertex_primary": np.array([1, 1, 1], np.uint16),
+            "primary": np.array([False, True, True])}
+    truth = S.load_truth_arrays(hit_pid, *(part[c] for c in io_.PARTICLE_COLUMNS))
+    tie = five[:4] + nine[:4]
+    # name, tracks, (M_T, L_T, fakes) with the ACTS rule and with ours; worked out by hand
+    cases = [("smaller id first", [tie], (1, 1, 0), (1, 1, 0)), ("smaller id last", [tie[::-1]], (0, 0, 0), (1, 1, 0)),
+             ("mixed order, larger id first", [[7, 0, 1, 8, 2, 9, 3, 10]], (0, 0, 0), (1, 1, 0)),
+             ("first particle too long", [three[:4] + five[:4]], (0, 0, 1), (0, 0, 1)), ("first particle short", [five[:4] + three[:4]], (1, 1, 0), (0, 0, 1)),
+             ("tie and a second track of the particle", [tie[::-1], five], (1, 1, 0), (1, 2, 0)),
+             ("no tie", [five[:4] + nine[:3]], (1, 1, 0), (1, 1, 0)), ("tied track below 7 hits", [five[:3] + nine[:3]], (0, 0, 0), (0, 0, 0))]
+    for name, tracks, acts, ours in cases:
+        got = [verify_ckf.loose_counts(truth, [np.array(t) for t in tracks], w) for w in (True, False)]
+        test(f"ties: {name}", [tuple(g[k] for k in ("M_T_50", "L_T", "fakes")) for g in got] == [acts, ours], got)
+        flat = pa.array(tracks, pa.list_(pa.uint32()))
+        h, t, r, _ = verify_ckf.ckf_prediction(flat, np.arange(len(tracks)), len(hit_pid))
+        raw = dict(zip(S.COUNT_NAMES, S.score_event(truth, h, t, r, cleanup=False)[0].tolist()))
+        test(f"ties: {name}, scoring.py", tuple(raw[k] for k in ("M_T_50", "L_T", "fakes")) == ours, raw)
+
+    # the program on files: file 0 has two scored events, file 1 has one, file 2 has none
+    data, out = os.path.join(tmp, "ckf-data"), os.path.join(tmp, "ckf-out")
+    os.makedirs(out)
+    for shard, ids in ((0, [3, 4]), (1, [100])):
+        ev = pa.array(ids, pa.uint32())
+        for table, cols in (("tracker_hits", {"particle_id": [hit_pid] * len(ids)}), ("particles", {c: [part[c]] * len(ids) for c in part}),
+                            ("tracks", {"hit_ids": pa.array([[tie[::-1], three]] * len(ids), pa.list_(pa.list_(pa.uint32()))),
+                                        "track_id": pa.array([[0, 1]] * len(ids), pa.list_(pa.uint16()))})):
+            path = os.path.join(data, io_.shard_path(table, shard))
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            pq.write_table(pa.table({"event_id": ev, **{k: v if isinstance(v, pa.Array) else pa.array(v) for k, v in cols.items()}}), path)
+    published = dict(N_T=6, N_P=6, N_H=6, M_T_50=3, M_T_90=3, tracks=6, fakes=0, duplicates_T=0, M_P_50=3, M_P_90=3, M_P_100=3,
+                     M_H_50=3, M_H_90=3, M_H_100=3, duplicates_H=0)
+    real_read, real_published = io_.read_json, verify_ckf.PUBLISHED
+    io_.read_json = lambda p: ({"test": {"event_ids": [3, 4, 100], "excluded_from_results": []}, "validation": []}
+                               if os.path.basename(p) == "split.json" else real_read(p))
+    run = lambda shards: call(verify_ckf, ["--data", data, "--shards", shards, "--out", out])
+    try:
+        old = os.path.join(out, "shard-00000.json")
+        io_.write_json(old, {"3": {"raw": [0], "clean": [0], "sums": [0.0], "repeated_hits": 0}}, None)
+        before = io_.sha256_file(old)
+        verify_ckf.PUBLISHED = published
+        code, text = run("1")
+        test("CKF count: a file with one event", code == 0 and "no event error from one event" in text and "partial sample" in text, text)
+        code, text = run("2")
+        test("CKF count: a file without scored events", code == 0 and "no event to count" in text, text)
+        code, text = run("0-2")
+        test("CKF count: a file of version 1.1 is not used, with a message", "is from version 1.1" in text and io_.sha256_file(old) == before, text)
+        test("CKF count: equal with the ACTS rule, our counts next to it", text.rstrip().endswith("RESULT: all published counts reproduced")
+             and "with our rule, 12 of 15" in text and text.count(" EQUAL ") == 15, text)
+        test("CKF count: stored results are used again", run("0-2")[1].splitlines()[3:] == text.splitlines()[4:])
+        io_.write_json(os.path.join(out, "shard-00001.v2.json"), {"100": {}}, None)
+        text = run("0-2")[1]
+        test("CKF count: a stored file of another format is computed again", "another format" in text and text.rstrip().endswith("RESULT: all published counts reproduced"), text)
+        verify_ckf.PUBLISHED = dict(published, M_T_50=6)          # what our own rule gives must not pass as reproduced
+        text = run("0-2")[1]
+        test("CKF count: a difference is reported", "published counts NOT reproduced" in text and text.count("DIFFERENT") == 1, text)
+    finally:
+        io_.read_json, verify_ckf.PUBLISHED = real_read, real_published
 
 
 def whole_path(tmp):

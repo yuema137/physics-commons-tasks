@@ -1,3 +1,16 @@
+# Changes
+
+## Version 1.1.1, 2026-12-24
+
+No rule, limit, conformance vector or verdict changed; the scoring version stays 1.1.
+
+| Part | Change |
+|---|---|
+| Full CKF count | Done on all 9,998 events (own test 13 in `sources.md`). All 15 published counts are reproduced with the ACTS rule for ties of the majority particle. With our rule 10 are equal and 5 differ slightly. Version 1.1 said that our scoring must give the published counts; it did not know of this difference |
+| `verify_ckf.py` | counts with both rules in one pass. New format and names of the files in `--out`; files of version 1.1 are not used, with a message. No crash any more for one event or none |
+| `task.md` section 8, `SCORING.md` section 5 (a note), `README.md`, `sources.md`, issue text | both rules, the table of differences, the places in the ACTS source. The entry on this check in `task.md` section 14 is removed |
+| `tests/` | ties in both hit orders, files with one event and with none, files of version 1.1 |
+
 # Changes from version 1.0 to 1.1
 
 Prepared on 2026-12-23. Version 1.0 is the published one. No submission existed under 1.0, as far as this package knows.

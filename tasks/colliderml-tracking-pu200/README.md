@@ -22,7 +22,7 @@ pip install -r requirements.txt
 python tests/run_tests.py
 ```
 
-`python3 --version` must show 3.12 or newer. The tests need no data and take about a minute. The last line must be `266 of 266 tests passed`.
+`python3 --version` must show 3.12 or newer. The tests need no data and take about a minute. The last line must be `289 of 289 tests passed`.
 
 ## 2. Sample run: five events, from download to verdict (about 3 minutes)
 
@@ -103,10 +103,15 @@ that the checker could not run, for example because of a wrong path or because t
 python conformance/run.py                                # 925 of 925 conformance checks passed (646 cases; a case can hold several checks)
 python split_check.py                                    # split lists, with a planted error
 python verify_ckf.py --remote --shards 625 --out ckf     # 20 test events, about 0.6 GB of transfer
-python verify_ckf.py --remote --shards 0-999 --out ckf   # all 9,998 events, about 0.57 TB; resumes; NOT RUN YET
+python verify_ckf.py --remote --shards 0-999 --out ckf   # all 9,998 events, about 0.57 TB; resumes
 ```
 
-The last command must end with `all published counts reproduced`.
+The last command must end with `RESULT: all published counts reproduced`. Our own full count took about four hours with seven processes; it used version 1.1 of this program and a separate program for the ties. This version does both in one pass, and agrees with them on 10 files. To use several processes, give them
+different `--shards` and the same `--out`, then run the last command to add up the results. A result file written by version 1.1 is not used; its file is counted again, with a message.
+
+The program counts with two rules for one rare case, a track with exactly half of its hits from each of two particles. ACTS, which made the published counts, takes the particle that it meets
+first in the hit list. With this rule all 15 counts are equal. Our scoring takes the smaller particle id, so that the order of the rows has no effect; then 10 of the 15 counts are equal, and
+the other five differ by at most 190 (`task.md` section 8). Both are printed next to each other. `check.py` uses our rule only.
 
 ## 6. Published methods and the track fit
 
