@@ -20,7 +20,7 @@ import numpy as np
 import requests
 
 import tn25_rerun as T
-from remote import BASE, open_file
+from remote import add_options, limit, open_file, temporary
 
 FILES = {"TN25-86M.ckpt": (T.URL.replace(".onnx", ".ckpt"), "984dc8765cd0b97083a7b96c8d5596ff108564c635dac499b4278d09a7668974"),
          "salt_ml-0.13.0-py3-none-any.whl": ("https://files.pythonhosted.org/packages/03/89/7121f88eaeeefc8ef1f4dcb06a1c9f162b215256f6ae4b00546916f5bc55/"
@@ -167,9 +167,10 @@ def run(a):
                 q = torch.softmax(net(*batch(x, i, min(i + a.batch, e - s), a.device)).double(), -1)
                 out.append(torch.stack([q[:, 0], q[:, 1], q[:, CLASS_LIGHT].sum(1), q[:, CLASS_TAU]], 1).float().cpu().numpy())
         dt, j = time.time() - t, x["jets"]
-        np.savez(dst + ".tmp.npz", rerun=np.concatenate(out), released=rel[s - a0:e - a0], flav=j["flavour_label"], pt=j["pt_btagJes"], abseta=j["absEta_btagJes"],
+        tmp = temporary(dst, ".npz")
+        np.savez(tmp, rerun=np.concatenate(out), released=rel[s - a0:e - a0], flav=j["flavour_label"], pt=j["pt_btagJes"], abseta=j["absEta_btagJes"],
                  electrons=x["electrons"]["valid"].sum(1), seconds=dt)
-        os.replace(dst + ".tmp.npz", dst)
+        os.replace(tmp, dst)
         print(f"{os.path.basename(dst)}: {dt:.1f} s", flush=True)
 
 
@@ -180,7 +181,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("step", choices=["get", "run", "report"])
     ap.add_argument("--files", default="tn25", help="directory for the checkpoint and the wheel")
-    ap.add_argument("--source", default=BASE)
+    add_options(ap)
     ap.add_argument("--file", default="test/ttbar/pp_output_test_ttbar_0.h5")
     ap.add_argument("--rows", default="0:10000")
     ap.add_argument("--out", default="rerun_bf16")
@@ -188,4 +189,5 @@ if __name__ == "__main__":
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--precision", choices=["bfloat16", "float32"], default="bfloat16")
     a = ap.parse_args()
+    limit(a.connections)
     {"get": lambda x: get(x.files), "run": run, "report": T.report}[a.step](a)

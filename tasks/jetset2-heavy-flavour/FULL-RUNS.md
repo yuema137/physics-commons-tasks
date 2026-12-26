@@ -1,26 +1,25 @@
 # Runs on the full data
 
-These runs are still to be done. Every program below has been run on the sample (`README.md`, section 2) or, where stated, on a larger part of the data, but **none on
-all files**. Use `bash` or `zsh`. Install as in `README.md`, section 1, and first run its section 2 on your machine. Stop there if it does not end as described.
+Runs 2, 3, 4 and 6 have been done on all the data and run 5a on 1,000,000 jets, on NERSC Perlmutter with the programs of version 1.1. Their results are in the package. **Still to be done: run 7, which is needed before the first L3 result is accepted, and run 1**, which only records
+SHA-256 values. The commands of the finished runs are kept so that anyone can repeat them. Use `bash` or `zsh`. Install as in `README.md`, section 1, and first run its section 2 on your machine. Stop there if it does not end as described.
 
-All times, memory and disk sizes are **estimates**, scaled from small runs on a busy laptop, unless they are marked "measured". No command needs a GPU, except the preferred form of run 5.
+Times marked "measured" are from Perlmutter: one node with two AMD EPYC 7763, data read by XRootD, and one NVIDIA A100 for run 5a. All other times, and all memory and disk sizes, are **estimates**, scaled from small runs. No command needs a GPU, except the preferred form of run 5.
 Every command can be repeated after an interruption and continues, except `finish`, which starts again.
 
-| Run | Needs | Reads | Time | Memory | Disk |
-|---|---|---|---|---|---|
-| 1. Hash check | downloaded files | 1.59 TB test, 14.19 TB train | 1 core; 2 to 4 h test, 20 to 40 h train at 100 to 200 MB/s | 0.2 GB | the files |
-| 2. Scan and spectrum histograms | nothing | 145 GB | 4 h at 10 MB/s, plus less than 1 h for the histograms | 4 GB | 27 GB |
-| 3. Reference values | run 2 | output of run 2 | 2 to 4 h, 1 core | 8 GB | 35 GB scratch |
-| 4. Self-test on all jets | run 3 | output of run 2 | 3 to 4 h, 1 core | 8 GB | 53 GB, 35 GB scratch |
-| 5a. Rerun of TN25-86M in 16-bit precision (preferred) | GPU | about 2 GB for 1 million jets | less than 1 h on one A100 | 8 GB; GPU: 10 GB | 0.8 GB |
-| 5b. The same in `float32` | nothing | about 2 GB for 1 million jets | about 30 core hours (0.1 core seconds per jet, measured on 300 jets) | plan 2 GB per worker, so 64 GB for 32 (measured peak 0.6 GB for one) | 0.5 GB |
-| 6. Event split of the training files | nothing | about 1.25 TB (measured: 127 bytes per jet on the first 2 million rows) | 35 h at 10 MB/s, less from local files | 4 GB | small |
-| 7. Scatter of the guards | runs 2 and 3, training files | training data of your choice; test files 1.59 TB | three trainings: see run 7; scoring about 1 h per seed | 8 GB for scoring | 53 GB for predictions, 35 GB scratch |
+| Run | Status | Needs | Reads | Time | Memory | Disk |
+|---|---|---|---|---|---|---|
+| 1. Hash check | open | downloaded files | 1.59 TB test, 14.19 TB train | 1 core; 2 to 4 h test, 20 to 40 h train at 100 to 200 MB/s | 0.2 GB | the files |
+| 2. Scan and spectrum histograms | done | nothing | 145 GB (measured) | 24 min in 8 processes (measured); 4 h at 10 MB/s | 4 GB | 27 GB |
+| 3. Reference values | done | run 2 | output of run 2 | 1.8 h, 1 process (measured) | 8 GB | 35 GB scratch |
+| 4. Self-test on all jets | done | run 2 | output of run 2 | 1.8 h, 1 process (measured) | 8 GB | 53 GB, 35 GB scratch |
+| 5a. Rerun of TN25-86M in 16-bit precision (preferred) | done | GPU | about 2 GB for 1 million jets | inference 4 min with `bfloat16`, 19 min with `float32` (measured), plus reading | 8 GB; GPU: 10 GB | 0.8 GB |
+| 5b. The same in `float32` | not needed after 5a | nothing | about 2 GB for 1 million jets | about 30 core hours (0.1 core seconds per jet, measured on 300 jets) | plan 2 GB per worker, so 64 GB for 32 (measured peak 0.6 GB for one) | 0.5 GB |
+| 6. Event split of the training files | done | nothing | about 1.25 TB (127 bytes per jet on the first 2 million rows) | 2.2 h in 8 processes (measured); 35 h at 10 MB/s | 4 GB | small |
+| 7. Scatter of the guards | **open** | run 2, training files | training data of your choice; test files 1.59 TB | three trainings: see run 7; scoring about 40 min per seed | 8 GB for scoring | 53 GB for predictions, 35 GB scratch |
 
-Runs 2, 3 and 4 are the important ones: no level can be awarded without them. Run 7 must be done before the first L3 result is accepted. Runs 1, 5 and 6 are independent of the others.
-
-**Slow links.** All times above assume 10 MB/s. From CERN Open Data we also saw only 0.3 to 0.9 MB/s for one machine. At that rate run 2 takes 2 to 6 days and run 6 takes 16 to 48 days. Measure your rate with the first blocks (`scan` prints
-the time and size of each block). If it is slow, use local files or several machines on different links.
+**Slow links.** By HTTPS we also saw only 0.3 to 0.9 MB/s for one machine. At that rate run 2 takes 2 to 6 days and run 6 takes 16 to 48 days. Measure your rate with the first blocks (`scan` prints
+the time and size of each block). If it is slow, read by XRootD: `pip install -r requirements-xrootd.txt`, and add `--source xrootd` to runs 1 (`full`), 2, 5, 6 and 7 (`strip_inputs.py`). From one Perlmutter node HTTPS gave 0.14 to 1.82 MB/s and XRootD 22 to 358 MB/s (`README.md`, section 4).
+`--connections N` limits the simultaneous requests of one process.
 
 **If you already have the files.** Below, `data` is the directory with the files. It must have the layout of the record:
 
@@ -32,7 +31,7 @@ data/test/ttbar/pp_output_test_ttbar_0.h5                      ... 111 files in 
 `files.json` lists all names. If your files lie elsewhere, make this layout with symbolic links. Add `--source data` to runs 2, 5 and 6. Without it the programs read the needed columns from CERN Open Data. If a file is missing, a program stops with
 its name and `does not exist`; add the file and repeat the command. Finished blocks are kept.
 
-**Several machines.** Runs 2 and 6 take `--part I/N`: machine I of N does its share, and no block is read twice. Use the same N everywhere. Each run says below how to join the shares.
+**Several machines, or several processes on one.** Runs 2 and 6 take `--part I/N`: process I of N does its share, and no block is read twice. Containers may share one directory. Use the same N everywhere. Each run says below how to join the shares.
 
 ## Run 1: hash check
 
@@ -50,20 +49,23 @@ The same with `--what train` and `hashes_train.json` for the training files. `da
 
 ## Run 2: scan and spectrum histograms
 
+**Done:** 551 blocks, 1,096,231,479 rows, all event numbers end in 9, `codes_sha256` 07a5e6a4ad44e73fc04df48ac4037381aaf927317a78e158156aac8ea53c31c3. Whoever wants to score predictions repeats `scan`; `histograms` is not needed for that.
+
 ```sh
 python reference.py scan       --work work_full
 python reference.py histograms --work work_full
 ```
 
 - **Pass:** `scan` ends without an error, and a second call prints `0 of 551 blocks to do`. `histograms` prints `1096231479 rows`, and the b, c, light and tau jets of region M are all present (no zero
-  among the six flavours).
+  among the six flavours). `codes_sha256` must be the value above.
 - **If it fails:** after a network error, repeat the command. The messages `an event number does not end in 9` and `rows, expected` mean that the data differ from the task text: stop and return the message.
 - **On N machines:** run `python reference.py scan --work work_full --part 1/N` on the first, `--part 2/N` on the second, and so on. With a shared disk, use the same `--work` directory. Without one, copy all `work_full/blocks/*.npz` into one
   `work_full/blocks`; the names do not collide. Then run `scan` once **without** `--part` on the joined directory. It must print `0 of 551 blocks to do`; if not, it reads what is missing. Only then run `histograms`.
 - **Return:** `work_full/histograms.json` and the last printed line with `codes_sha256`. Keep `work_full`.
-- **Tested here:** on the sample, also in two shares with separate directories, and `scan` on 4.5 million jets from CERN Open Data.
 
 ## Run 3: reference values
+
+**Done:** the result is `reference/reference.json`. All criteria below were fulfilled. Repeat this run only to check it.
 
 ```sh
 set -o pipefail                    # otherwise tee hides a failure
@@ -71,17 +73,19 @@ mkdir -p scratch
 python reference.py finish --work work_full --scratch scratch | tee finish.log
 ```
 
-- **Pass:** the command ends with exit code 0 (`echo $?` right after it), and all of these hold in the printed summary.
-  1. E of TN25 is at least 77.000% and below 77.01% in region M, for `nat` and `com`.
+- **Pass:** the command ends with exit code 0 (`echo $?` right after it), and the last line is `same reference values as published`. All integers must be equal; the fitted NLL may differ by 1e-9. The ECE is not compared.
+  Before the values were published, these criteria were used, with numbers from partial samples. They still hold.
+  1. E of TN25 in region M is printed as 77.000% to 77.010%, for `nat` and `com` (the summary has three decimals).
   2. E of GN3 and GN2 in region M (`nat`) is within 1 point of 73.8% and 64.3%.
-  3. For TN25, `M:b70:c` is within 5% of 131.4, `M:b70:light` within 15% of 7,920, `M:b77:c` within 5% of 36.1 and `M:b77:light` within 10% of 1,954. These come from 3.85 million jets.
+  3. For TN25, `M:b70:c` is within 5% of 131.4, `M:b70:light` within 15% of 7,920, `M:b77:c` within 5% of 36.1 and `M:b77:light` within 10% of 1,954. These come from 3.85 million jets. The full values are 129.1, 7,577, 35.8 and 1,891.
   4. The number of guards is above zero.
-- **If it fails:** a full disk is the most likely cause; choose another `--scratch` and repeat. If a value is outside its range, do not adjust anything; return the files, and we compare them with our partial runs.
-- **Return:** `work_full/reference.json`, `finish.log`. A second run, on another kind of machine if possible, should give the same integers; return it too. The NLL, ECE and constants under `calibration` may differ in the last digits, even on the
-  same machine, so the files need not be equal byte for byte.
-- **Tested here:** on the sample and on 4.5 million jets.
+- **If it fails:** a full disk is the most likely cause; choose another `--scratch` and repeat. If it ends with `DIFFERENT from the published reference values`, do not adjust anything; return the files.
+- **Return:** `work_full/reference.json`, `finish.log`. The NLL, ECE and constants under `calibration` may differ in the last digits, even on the
+  same machine, so the files need not be equal byte for byte. The command prints what it is doing and the seconds since its start.
 
 ## Run 4: self-test on all jets
+
+**Done:** valid, L2, score 0.7700000007 (124885574/162189057), L3 not reached. TN25-86M misses 26 of the 70 guards of L3, all where GN3EPCLV01 is the reference.
 
 The released TN25-86M scores are put into the submission format and checked like any submission. This tests the checker; it is not an entry.
 
@@ -95,14 +99,21 @@ python check.py --reference work_full --submission self --scratch scratch --repo
 
 - **Pass:** the last line has `"valid": true`, `"milestone": "L2"` and a `score` from 0.770 to 0.7701, says that L3 is not reached, and says that some runs hold equal
   predictions, explained in the manifest (the three runs are the same scores on purpose).
-- **If it fails:** return `self_report.json` and the last line. Do not publish the reference values of run 3.
+- **If it fails:** return `self_report.json` and the last line.
 - **Return:** `self_report.json`, the last line.
-- **Tested here:** on the sample, where the last line says `pipeline test, no score`, and on 4.5 million jets, where the result was L2 with E = 77.002%.
 
 ## Run 5: rerun of TN25-86M
 
-This is a diagnosis and changes no reference value: the released scores define the reference. On 300 jets, a rerun in `float32` gives a D_b that differs from the released one with a standard deviation of 0.14. In the mixed 16-bit
-precision of the training configuration (`bfloat16` autocast) it is 0.036, on a CPU. Open questions: does a GPU, with larger batches, remove the rest, and how much does E change?
+**Done (5a):** on the first 1,000,000 jets of `ttbar_0`, on one A100 with batches of 1000.
+
+| Precision | Standard deviation of the difference in D_b | E_nat (released scores: 77.0007%) |
+|---|---|---|
+| `bfloat16` autocast | 0.0225 | 77.0094% |
+| `float32` | 0.1384 | 77.0424% |
+
+**16-bit arithmetic explains most of the difference, not all of it.** The cause of the rest is not known.
+
+This is a diagnosis and changes no reference value: the released scores define the reference. On a CPU, 300 jets gave 0.036 with `bfloat16` and 0.14 with `float32`.
 
 **5a, preferred: 16-bit autocast on a GPU.** Needs an NVIDIA GPU with native `bfloat16`, such as an A100. If your CUDA version needs another build of PyTorch, follow the instructions on pytorch.org; note the version.
 
@@ -131,10 +142,9 @@ Go back to the first environment (`. venv/bin/activate`) for all other runs.
   | above 0.01, at most 0.05 | 16-bit arithmetic explains most of the difference, as on the CPU |
   | above 0.05 | the CPU result does not hold on the GPU; return the files, and we look for the cause |
 
-  The limit 0.05 is the CPU value 0.036 with room for other jets; 0.01 is our choice. `rerun_f32` should give about 0.14 (0.12 to 0.16). `E_rerun` and `E_released` in `region_M_natural` give the effect on E. No limit is set for it, because nobody has measured it.
+  The limit 0.05 is the CPU value 0.036 with room for other jets; 0.01 is our choice. `rerun_f32` should give about 0.14 (0.12 to 0.16). `E_rerun` and `E_released` in `region_M_natural` give the effect on E. No limit was set for it.
 - **If it fails:** with a memory error on the GPU, use `--batch 250` and another `--out`. If `rerun_f32` is outside its range, there is probably an input or version error: return the report before you do more.
 - **Return:** both `report.json` files, the versions of PyTorch and CUDA, the GPU and the batch size.
-- **Tested here:** `get`, `run` and `report` on CPUs only, macOS and Linux (arm64), 300 jets in 16-bit precision (0.036) and in `float32` (0.14). Not on a GPU: its time and memory are estimates.
 
 **5b, without a GPU: the ONNX file in `float32`.** It shows the effect of `float32` on E, but cannot explain the released scores.
 
@@ -150,13 +160,15 @@ Set `--workers` to the number of cores, but not above the memory in GB divided b
 - **Pass:** `get` prints `SHA-256 matches`, all 1000 blocks are finished, and `report` prints a result. The first 300 jets alone (`--rows 0:300`, another `--out`) must give a standard deviation of 0.140 ± 0.005.
 - **If it fails:** a wrong SHA-256 means a broken download; delete the file and repeat. If the 300 jets give another value, return that report before you start the long run.
 - **Return:** `rerun/report.json`, the 300-jet report, the version of onnxruntime and the hardware.
-- **Tested here:** `get`, `run` on 300 jets and `report`.
+- **Tested here:** `get`, `run` on 300 jets and `report`. The long run was not done; 5a has answered the question with the checkpoint.
 
 ## Run 6: event split of the training files
 
 ```sh
 python split_check.py --state split_full.json --only train
 ```
+
+**Done:** `split check: passed` on all 9,859,015,723 rows. No event number ends in 9. Files 0 to 175 hold last digits 0 to 7, files 176 to 197 only 8.
 
 The test files are checked during run 2, which refuses any event number that does not end in 9.
 
@@ -167,7 +179,6 @@ The test files are checked during run 2, which refuses any event number that doe
   which reads no data and must end with `split check: passed`. If a share is missing or not finished, it says `blocks are missing in the merged files` and ends with exit code 1:
   `python split_check.py --state split_full.json --only train --merge split_1.json split_2.json`
 - **Return:** `split_full.json` and the printed output.
-- **Tested here:** on the sample, also in two shares.
 
 ## Run 7: scatter of the guards between trainings
 

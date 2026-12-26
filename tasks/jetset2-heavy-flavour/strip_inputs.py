@@ -9,7 +9,7 @@ import os
 import h5py
 import numpy as np
 
-from remote import BASE, open_file
+from remote import add_options, limit, open_file
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WHITELIST = json.load(open(os.path.join(HERE, "whitelist.json")))
@@ -42,12 +42,13 @@ def perturb(kind, obj, a, start):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--source", default=BASE)
+    add_options(ap)
     ap.add_argument("--index", default=os.path.join(HERE, "files.json"))
     ap.add_argument("--out", required=True)
     ap.add_argument("--match", default="")
     ap.add_argument("--perturb", choices=["P1", "P2", "P3"])
     a = ap.parse_args()
+    limit(a.connections)
     os.makedirs(a.out, exist_ok=True)
     for e in json.load(open(a.index))["test"]:
         dst = os.path.join(a.out, os.path.basename(e["name"]))

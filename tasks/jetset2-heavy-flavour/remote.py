@@ -1,34 +1,131 @@
-"""Read-only file objects over HTTPS byte ranges, with retries, for h5py. Memory use is bounded by `cache_blocks`."""
+"""Read-only file objects over HTTPS or XRootD byte ranges, with retries, for h5py. Memory use is bounded by `cache_blocks`."""
 import collections
 import concurrent.futures as cf
 import os
+import socket
 import threading
 import time
+import uuid
 import zlib
 
 import numpy as np
 import requests
 
 BASE = "https://opendata.cern.ch/eos/opendata/atlas/datascience/ATL-SOFT-PUB-2026-002/"
+XROOTD = "root://eospublic.cern.ch:1094//eos/opendata/atlas/datascience/ATL-SOFT-PUB-2026-002/"      # the same files, as listed in the record
 COUNTER = {"bytes": 0, "requests": 0}
 _lock = threading.Lock()
 _local = threading.local()
+_open = {}                                                     # open XRootD files of this process
+
+
+def is_remote(source):
+    return source.startswith(("http://", "https://", "root://"))
+
+
+def source(text):
+    """Value of --source: `xrootd`, a URL or a directory."""
+    if text == "xrootd":
+        return XROOTD
+    return text.rstrip("/") + "/" if is_remote(text) else text
+
+
+def add_options(ap):
+    ap.add_argument("--source", type=source, default=BASE, help="directory with the layout of the record, a URL, or `xrootd` for CERN Open Data by XRootD (default: by HTTPS)")
+    ap.add_argument("--connections", type=int, help="largest number of simultaneous requests of one process (default: 32)")
+
+
+def limit(connections):
+    """Bound for all later reads. Kept in the environment, so that worker processes have it too."""
+    if connections is not None:
+        if connections < 1:
+            raise SystemExit("--connections must be at least 1")
+        os.environ["JS2_CONNECTIONS"] = str(connections)
+
+
+def workers(n):
+    return min(n, int(os.environ.get("JS2_CONNECTIONS", n)))
+
+
+def temporary(path, ending=""):
+    """Name for a file in progress. Containers that share a directory can have equal process ids and host names, so it has a random part."""
+    return f"{path}.{socket.gethostname()}-{os.getpid()}-{uuid.uuid4().hex[:12]}.tmp{ending}"
+
+
+def xrootd_file(url):
+    """Open file of this process. The package `xrootd` (requirements-xrootd.txt) is needed only here."""
+    os.environ.setdefault("XRD_REQUESTTIMEOUT", "120")
+    os.environ.setdefault("XRD_STREAMTIMEOUT", "60")
+    try:
+        from XRootD import client
+    except ImportError:
+        raise SystemExit("reading by XRootD needs one more package: pip install -r requirements-xrootd.txt") from None
+    key = os.getpid(), url
+    with _lock:
+        if key not in _open:
+            for old in list(_open)[:-3]:                       # keep few files open
+                del _open[old]
+            f = client.File()
+            status, _ = f.open(url)
+            if not status.ok:
+                raise OSError(f"open: {status.message}")
+            _open[key] = f
+        return _open[key]
+
+
+def read_xrootd(url, start, end):
+    try:
+        status, data = xrootd_file(url).read(start, end - start)
+        if not status.ok:
+            raise OSError(status.message)
+        return bytes(data)
+    except OSError:
+        with _lock:
+            _open.pop((os.getpid(), url), None)                # the next attempt opens the file again
+        raise
+
+
+def read_https(url, start, end):
+    if not hasattr(_local, "s"):
+        _local.s = requests.Session()
+    r = _local.s.get(url, headers={"Range": f"bytes={start}-{end - 1}"}, timeout=60)
+    if r.status_code != 206:
+        raise OSError(f"HTTP {r.status_code}, {len(r.content)} bytes instead of {end - start}")
+    return r.content
+
+
+def size_of(url, tries=8):
+    """Size of a remote file in bytes."""
+    if not url.startswith("root://"):
+        r = requests.head(url, allow_redirects=True, timeout=60)
+        r.raise_for_status()
+        return int(r.headers["Content-Length"])
+    for k in range(tries):
+        try:
+            status, info = xrootd_file(url).stat()
+            if not status.ok:
+                raise OSError(status.message)
+            return int(info.size)
+        except OSError as e:
+            err = e
+            with _lock:
+                _open.pop((os.getpid(), url), None)
+            time.sleep(min(2 ** k, 30))
+    raise OSError(f"could not open {url}: {err}")
 
 
 def fetch(url, start, end, tries=8):
-    """Bytes [start, end) of url."""
-    err = None
+    """Bytes [start, end) of url. The same checks for both ways of reading: the length here, the checksum of every compressed chunk when it is unpacked."""
+    err, read = None, read_xrootd if url.startswith("root://") else read_https
     for k in range(tries):
         try:
-            if not hasattr(_local, "s"):
-                _local.s = requests.Session()
-            r = _local.s.get(url, headers={"Range": f"bytes={start}-{end - 1}"}, timeout=60)
-            if r.status_code != 206 or len(r.content) != end - start:
-                raise OSError(f"HTTP {r.status_code}, {len(r.content)} bytes instead of {end - start}")
+            data = read(url, start, end)
+            if len(data) != end - start:
+                raise OSError(f"{len(data)} bytes instead of {end - start}")
             with _lock:
                 COUNTER["bytes"] += end - start
                 COUNTER["requests"] += 1
-            return r.content
+            return data
         except (requests.RequestException, OSError) as e:
             err = e
             time.sleep(min(2 ** k, 30))
@@ -41,9 +138,7 @@ class HttpFile:
     def __init__(self, url, block=1 << 18, cache_blocks=2048, threads=8):
         self.url, self.block, self.cap, self.threads = url, block, cache_blocks, threads
         self.pos, self.cache = 0, collections.OrderedDict()
-        r = requests.head(url, allow_redirects=True, timeout=60)
-        r.raise_for_status()
-        self.size = int(r.headers["Content-Length"])
+        self.size = size_of(url)
 
     def _load(self, idx):
         miss = [i for i in dict.fromkeys(idx) if i not in self.cache]
@@ -61,7 +156,7 @@ class HttpFile:
             if len(runs) == 1:
                 got = [one(runs[0])]
             else:
-                with cf.ThreadPoolExecutor(self.threads) as ex:
+                with cf.ThreadPoolExecutor(workers(self.threads)) as ex:
                     got = list(ex.map(one, runs))
             for a, data in got:
                 for k in range(0, len(data), self.block):
@@ -147,7 +242,7 @@ class ChunkedDataset:
                     buf = f.read(r[1] - r[0])
             for i in r[2]:
                 out[i] = buf[ranges[i][0] - r[0]: ranges[i][0] - r[0] + ranges[i][1]]
-        with cf.ThreadPoolExecutor(self.threads) as ex:
+        with cf.ThreadPoolExecutor(workers(self.threads)) as ex:
             list(ex.map(one, runs))
         return out
 
@@ -256,11 +351,13 @@ def part(items, text):
     return items[len(items) * (i - 1) // n:len(items) * i // n]
 
 
-def open_file(source, name):
-    """source: a directory with the released layout, or a URL that ends with '/'. Returns (h5py.File, reader(dset name))."""
+def open_file(source, name, size=None):
+    """source: a directory with the released layout, or a URL that ends with '/'. size: expected bytes of a remote file. Returns (h5py.File, reader(dset name))."""
     import h5py
-    if source.startswith("http"):
+    if is_remote(source):
         src = HttpFile(source + name)
+        if size is not None and src.size != size:
+            raise SystemExit(f"{name}: {src.size} bytes, expected {size}")
         f = h5py.File(src, "r")
     else:
         src = f"{source.rstrip('/')}/{name}"

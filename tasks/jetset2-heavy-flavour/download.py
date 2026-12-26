@@ -3,6 +3,8 @@
   python download.py sample --out sample                  # about 160 MB: the first rows of 9 files, with the released layout
   python download.py full --what test --out data          # 1.59 TB (train: 14.19 TB); resumes, and checks Adler-32
 
+  python download.py full --what test --out data --source xrootd         # the same by XRootD, needs requirements-xrootd.txt
+
   python download.py verify --what test --out data --report hashes.json   # sizes, Adler-32 and SHA-256 of files already present
 
 Repeat the same command after an interruption."""
@@ -18,7 +20,7 @@ import h5py
 import numpy as np
 import requests
 
-from remote import BASE, COUNTER, ChunkedDataset, fetch, open_file
+from remote import COUNTER, ChunkedDataset, add_options, fetch, is_remote, limit, open_file
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SAMPLE = {"train": [("train/jetset2-release_v1.pp_output_train-full_0.h5", 50_000), ("train/jetset2-release_v1.pp_output_train-full_176.h5", 10_000)],
@@ -69,7 +71,7 @@ def sample(out, source):
                     for k in OBJECTS:
                         g.create_dataset(k, data=reader(k)(0, n), chunks=(1000,) + f[k].shape[1:], compression="gzip", compression_opts=1)
                     for k in SCORES if kind == "test" else ():
-                        x = head_of_chunk(source + name, f[k], f_src(source, name), n) if source.startswith("http") else f[k][:n]
+                        x = head_of_chunk(source + name, f[k], f_src(source, name), n) if is_remote(source) else f[k][:n]
                         g.create_dataset(k, data=x)
                 os.replace(dst + ".part", dst)
                 print(f"{name}: {n} rows, {time.time() - t:.0f} s, {COUNTER['bytes'] / 1e6:.0f} MB so far", flush=True)
@@ -144,6 +146,13 @@ def full(out, what, source, match):
             if have >= e["size"]:
                 break
             try:
+                if source.startswith("root://"):
+                    with open(part, "ab") as f:
+                        while have < e["size"]:
+                            b = fetch(source + e["name"], have, min(have + (1 << 24), e["size"]), tries=1)
+                            f.write(b)
+                            have += len(b)
+                    continue
                 with requests.get(source + e["name"], headers={"Range": f"bytes={have}-"}, stream=True, timeout=60) as r:
                     if r.status_code != 206:
                         raise OSError(f"HTTP {r.status_code}")
@@ -165,9 +174,10 @@ if __name__ == "__main__":
     ap.add_argument("--out", required=True)
     ap.add_argument("--what", choices=["train", "test", "all"], default="test")
     ap.add_argument("--match", default="", help="full and verify: only files whose name contains this text")
-    ap.add_argument("--source", default=BASE, help=argparse.SUPPRESS)
+    add_options(ap)
     ap.add_argument("--report", default="hashes.json", help="verify mode: result file")
     a = ap.parse_args()
+    limit(a.connections)
     if a.mode == "sample":
         sample(a.out, a.source)
     elif a.mode == "verify":

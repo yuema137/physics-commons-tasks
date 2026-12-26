@@ -1,6 +1,6 @@
 # Sources for `task.md`
 
-Version 1.1, 2026-12-24. All sources were read on 2026-12-23 or 2026-12-24.
+Version 1.2, 2026-12-25. All sources were read on 2026-12-23 or 2026-12-24.
 
 **"Pre-publication test"** marks our own calculations on part of the released files, mostly on the public score columns, in part with the public model files.
 
@@ -55,23 +55,39 @@ abstract, captions and figures.
 | 42.6 tokens per jet; training FLOPs = 6 × parameters × tokens | arXiv:2610.06784, Sec. 2 "Dataset", Eq. (1) |
 | 8.4 × 10²¹ FLOPs in 92k A100 GPU-hours | arXiv:2610.06784, Table 5 (p. 20) |
 
+## Runs on the full data
+
+Computed by us on NERSC Perlmutter on 2026-12-24 and 2026-12-25 with the programs of version 1.1. The data were read by XRootD; the programs were not changed otherwise.
+
+| Item | Result and place |
+|---|---|
+| Reference values | `reference/reference.json`, written by `reference.py finish`; 1,096,231,479 rows; `codes_sha256` 07a5e6a4ad44e73fc04df48ac4037381aaf927317a78e158156aac8ea53c31c3 |
+| Values of `task.md`, sections 1, 7.2, 9 and 10 | from that file; `python reference.py show` prints most of them. E, its errors, the weights, the choice of the better tagger, m, z and the limits of L1, L3 and L4 were calculated a second time from its integer counts with a separate script, with equal results |
+| Event numbers of the test files | `reference.py scan`: all end in 9 |
+| Event numbers of the training files | `split_check.py`, all 9,859,015,723 rows: last digits 0 to 8 occur 1,095,226,689; 1,095,427,154; 1,095,494,888; 1,095,487,236; 1,095,432,815; 1,095,471,849; 1,095,420,388; 1,095,337,339 and 1,095,717,365 times; 9 never. Digit 8 only in files 176 to 197, and no other digit there |
+| Self-test | released TN25-86M scores as three equal runs: valid, L2, score 124885574/162189057 = 0.7700000007; 26 of 70 guards of L3 missed |
+| Rerun of the TN25-86M checkpoint on one NVIDIA A100-SXM4-40GB, PyTorch 2.16.0 with CUDA 13.2, batches of 1000, first 1,000,000 jets of `ttbar_0` | D_b against the released scores: standard deviation 0.0225 with `bfloat16` autocast, 0.1384 with `float32`; mean −0.0001 and 0.0076. E_nat of 354,467 b-jets in region M: 77.0007% released, 77.0094% `bfloat16`, 77.0424% `float32`. Inference 0.26 and 1.14 ms per jet |
+| Reading speed from one Perlmutter node, 4 MB per request | HTTPS: 0.14, 0.62, 1.24 and 1.82 MB/s with 1, 4, 8 and 16 connections. XRootD: 22, 92, 182 and 358 MB/s with 1, 4, 8 and 16 clients |
+| The same bytes by both ways | 300 kB at a random place and the file size in 6 test files and 1 training file: equal. Sample read by XRootD: all hashes as with HTTPS |
+| Guards at a scatter of 3% to 10% (section 9) | simulation of `guard_scatter.py` with 70 guards, z = 3.193, three trainings, 20,000 trials per value |
+
 ## Pre-publication tests
 
 | Check | Result |
 |---|---|
 | First 50,000 rows of `pp_output_test_ttbar_0.h5` | all have `eventNumber % 10 == 9`; 42 fields in `jets`; labels b 17,986, c 4,950, s 4,013, u/d 11,069, g 10,531, tau 1,451; neighbouring rows share a label at the chance rate (24.2% against 24.0%) |
 | First 2,000,000 TN25-86M scores of the same file | all values exactly representable in `bfloat16`; sum of the four between 0.9968 and 1.0033 |
-| Rejections of TN25-86M and GN3 (section 10) | first 2,000,000 rows each of `ttbar_0` and `ttbar_23`; 3,851,761 jets in region M. Tagged jets at 70% for TN25-86M: 2,980 c, 244 light, 70 tau |
+| Rejections of TN25-86M and GN3 in a partial sample, now replaced by the full values | first 2,000,000 rows each of `ttbar_0` and `ttbar_23`; 3,851,761 jets in region M. Tagged jets at 70% for TN25-86M: 2,980 c, 244 light, 70 tau |
 | Where GN3 is better | same sample: R_c at 90% 1.048 ± 0.003, R_tau at 90% 1.45 ± 0.01, R_tau at ε_c = 30% 1.60 ± 0.02. Partial `Zprime` and `qcd` samples, R_c / R_light at 70%: `Zprime` 1500–2500 GeV 1.07 / 1.30; `qcd` 1000–1500 GeV 1.58 / 1.26; `qcd` 1500–2500 GeV 1.58 / 1.66 (errors 0.01 to 0.12) |
 | Spectrum only | log of the pT–η histogram per flavour. Alone, at 70%: R_c 1.6, R_light 2.1. Added to TN25-86M, R_light at 77% times 1.133 ± 0.021; with equal spectra times 0.91 ± 0.02 |
 | Location of the validation rows | sampled rows of training files 0, 1, 60, 120, 160, 174, 175 (residues 0–7) and 176, 180, 190, 196, 197 (residue 8) |
 | JetSet v1 overlap | of 435,659 test jets of sample 601589 matched to a truth jet, 26,565 share event number and truth-jet pT with a jet in a 1.2M-jet subset of JetSet v1. With shifted event numbers: none |
 | ONNX file in `float32` on 300 `ttbar` jets | D_b differs from the released scores with standard deviation 0.14. Input names, order and shapes were compared with the ATLAS instructions, and no error was found |
-| Checkpoint of TN25-86M on a CPU, first 300 jets of `ttbar_0`, two programs written separately | `bfloat16` autocast: standard deviation 0.036 in both. `float32`: 0.140 on 300 jets in one, 0.14 on 100 jets in the other. `tn25_autocast.py` on Linux, 300 jets: 0.0358 and 0.1395. In `float32` the checkpoint and the ONNX file agree within 1.4 × 10⁻⁵ per probability. Not tested: GPU, larger batches, effect on E |
+| Checkpoint of TN25-86M on a CPU, first 300 jets of `ttbar_0`, two programs written separately | `bfloat16` autocast: standard deviation 0.036 in both. `float32`: 0.140 on 300 jets in one, 0.14 on 100 jets in the other. `tn25_autocast.py` on Linux, 300 jets: 0.0358 and 0.1395. In `float32` the checkpoint and the ONNX file agree within 1.4 × 10⁻⁵ per probability. GPU, larger batches and effect on E: see the runs on the full data |
 | Averaging networks | 6 seeds of a small track-only network, about 58,000 training jets, far weaker than GN2: R_light 1.29 and 1.31 times the mean single seed at two working points. The size does not carry over to TN25-86M |
 | Loss difference visible with 10M jets per side | about 0.2%, estimated from the spread of loss(TN25-86M) − loss(GN3): 7.8M jets needed |
 
-### Efficiency at fixed rejection (sections 7.2 and 9)
+### Efficiency at fixed rejection in partial samples, now replaced by the full values
 
 Released scores only, read on 2026-12-23. `ttbar`: first 1,500,000 rows of `pp_output_test_ttbar_0.h5`, 1,444,329 jets in region M
 (531,603 b, 146,593 c, 723,613 light, 42,520 tau). `Zprime`: first 500,000 rows of `pp_output_test_Zprime_5.h5`, `DSID` 800030:
@@ -102,11 +118,11 @@ Released scores only, read on 2026-12-23. `ttbar`: first 1,500,000 rows of `pp_o
 
 - Inference FLOPs of TN25-86M: 2 × 86.2M × 42.6 ≈ 7.3 × 10⁹ per jet; times 1.096 × 10⁹ test jets ≈ 8 × 10¹⁸, or about 90 A100
   GPU-hours at the training rate below.
-- Simulation of the guards (section 9): 108 guards, z = 3.31, three trainings, 20,000 trials per value, normal statistical error of 0.3% or 1%, normal or log-normal scatter between trainings. In the table for a scatter of 3% to 10%, the scatter
+- Simulation of the guards (section 9): 108 guards, z = 3.31, three trainings, 20,000 trials per value, normal statistical error of 0.3% or 1%, normal or log-normal scatter between trainings. In the table for a scatter of 3% to 10% (repeated with the real 70 guards), the scatter
   is independent between guards or half of its variance is common to all. The errors and the scatter are assumptions, not measurements. A second simulation, written separately, with 60 guards gives the same picture.
 - Cost of run 7 in `FULL-RUNS.md`: 6 × 12M parameters × 42.6 tokens × 350M jets ≈ 1.1 × 10¹⁸ FLOPs per pass, about 12 A100 GPU-hours at the rate below. Inference: 2 × 12M × 42.6 × 1.096 × 10⁹ ≈ 1.1 × 10¹⁸.
-- About 110 guards: 20 in region M, 88 in pT bins and processes before merging, 1 for calibration. One-sided normal quantile for
-  5%/110: 3.3. With 10,000 tagged jets on each side the counting error of a ratio is at most 1.4%, and 3.3 × 1.4% ≈ 5%.
+- Guards: 20 candidates in region M and 88 in pT bins and processes before merging. On the full test set 70 remain, and 1 for calibration. One-sided normal quantile for
+  5%/71: 3.193. With 10,000 tagged jets on each side the counting error of a ratio is at most 1.4%, and 3.3 × 1.4% ≈ 5%.
 - 77% × 1.10^¼ = 78.86%; 77% × 1.30^¼ = 82.22%; (76.5/77)⁴ = 0.974.
 - If files 176–197 are the validation set, training files 0–175 hold 175 × 50M + 20.5M = 8.77B jets, which is 8/9 of the
   train-plus-validation total, as expected.
@@ -128,9 +144,6 @@ reweighting cap and the agreement limits of section 8.
 - Which `eventNumber` values TN25-86M was trained on.
 - Licence of the model files.
 - Published inference timing or FLOPs of TN25-86M: none found.
-- Exact rejections, and E, of any tagger on the full test set.
-- Residues of all rows in all training files.
-- Cause of the rest of the difference between released and recomputed TN25-86M scores (0.036 in D_b), and its effect on E.
+- Cause of the rest of the difference between released and recomputed TN25-86M scores (standard deviation 0.0225 in D_b on a GPU).
 - Scatter of the guards between trainings.
 - Discriminant constants ATLAS used for c-tagging with TN25-86M.
-- Number of jets in each high-pT bin.

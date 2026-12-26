@@ -11,7 +11,7 @@ import sys
 
 import numpy as np
 
-from remote import BASE, open_file, part
+from remote import add_options, limit, open_file, part, temporary
 
 BLOCK = 2_000_000
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -50,13 +50,14 @@ def report(index, state, kinds):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--index", default=os.path.join(HERE, "files.json"))
-    ap.add_argument("--source", default=BASE)
+    add_options(ap)
     ap.add_argument("--state", default="split_state.json")
     ap.add_argument("--only", choices=["train", "test"])
     ap.add_argument("--part", help="only share I of N of the blocks, written I/N")
     ap.add_argument("--merge", nargs="+", default=[], help="state files of other machines; nothing is read from the data")
     ap.add_argument("--max-blocks", type=int)
     a = ap.parse_args(argv)
+    limit(a.connections)
     index = json.load(open(a.index))
     state = json.load(open(a.state)) if os.path.exists(a.state) else {}
     kinds = [a.only] if a.only else ["train", "test"]
@@ -78,15 +79,16 @@ def main(argv=None):
     for e, s in todo[: a.max_blocks]:
         if e["name"] != name:
             name = e["name"]
-            f, reader = open_file(a.source, name)
+            f, reader = open_file(a.source, name, e.get("size"))
             if f["jets"].shape[0] != e["rows"]:
                 raise SystemExit(f"{name}: {f['jets'].shape[0]} rows, expected {e['rows']}")
             read = reader("jets")
         ev = read(s, min(s + BLOCK, e["rows"]), ["eventNumber"])["eventNumber"]
         state[f"{name}:{s}"] = np.bincount(ev % 10, minlength=10).tolist()
-        with open(a.state + ".tmp", "w") as h:
+        tmp = temporary(a.state)
+        with open(tmp, "w") as h:
             json.dump(state, h)
-        os.replace(a.state + ".tmp", a.state)
+        os.replace(tmp, a.state)
     return 0 if report(index, state, kinds)[0] else 1
 
 

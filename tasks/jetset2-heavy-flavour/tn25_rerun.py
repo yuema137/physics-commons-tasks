@@ -10,6 +10,7 @@ The ONNX file takes one jet per call. Use --workers for more processes. For a GP
 import argparse
 import hashlib
 import json
+import multiprocessing
 import os
 import time
 from concurrent.futures import ProcessPoolExecutor
@@ -17,7 +18,7 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 import requests
 
-from remote import BASE, open_file
+from remote import add_options, limit, open_file, temporary
 
 URL = "https://gitlab.cern.ch/atlas/open-data/jetset2-open-data/-/raw/b49a3f5d/models/TN25-86M.onnx"
 SHA256 = "2cf3f4ad5b03c479526f13fd550d199b6f51125ba95d9b1606d01f2cf7727d00"
@@ -84,9 +85,10 @@ def work(job):
         out[i] = [v.ravel()[0] for v in r]
     dt = time.time() - t
     j = x["jets"]
-    np.savez(dst + ".tmp.npz", rerun=out, released=rel, flav=j["flavour_label"], pt=j["pt_btagJes"], abseta=j["absEta_btagJes"],
+    tmp = temporary(dst, ".npz")
+    np.savez(tmp, rerun=out, released=rel, flav=j["flavour_label"], pt=j["pt_btagJes"], abseta=j["absEta_btagJes"],
              electrons=x["electrons"]["valid"].sum(1), seconds=dt)
-    os.replace(dst + ".tmp.npz", dst)
+    os.replace(tmp, dst)
     return dst, dt, t - t0
 
 
@@ -110,7 +112,8 @@ def run(a):
         _, reader = open_file(a.source, a.file)
         rel = np.stack([reader(f"TN25-86M_{c}")(a0, b0) for c in COLS], 1).astype(np.float32)
         jobs = [j + (rel[j[0] - a0:j[1] - a0],) for j in jobs]
-    with ProcessPoolExecutor(a.workers, initializer=init, initargs=(a.model, a.provider, a.threads, a.source, a.file)) as ex:
+    context = multiprocessing.get_context("spawn") if a.source.startswith("root://") else None      # an XRootD client does not survive a fork
+    with ProcessPoolExecutor(a.workers, mp_context=context, initializer=init, initargs=(a.model, a.provider, a.threads, a.source, a.file)) as ex:
         for dst, dt, rd in ex.map(work, jobs):
             print(f"{os.path.basename(dst)}: inference {dt:.1f} s, reading {rd:.1f} s", flush=True)
 
@@ -155,14 +158,14 @@ def report(a):
         out["region_M_natural"] = {"b": int(b.sum()), "c_tagged": tc, "light_tagged": tl, "E_released": eff_at(c["released"], tc, tl), "E_rerun": eff_at(c["rerun"], tc, tl)}
     json.dump(out, open(os.path.join(a.out, "report.json"), "w"), indent=1)
     print(json.dumps(out, indent=1))
-    print(f"standard deviation of the D_b difference: {out['all']['std']:.4f}; for comparison, 0.14 with float32 and 0.036 with bfloat16 autocast on a CPU (task.md, section 10)")
+    print(f"standard deviation of the D_b difference: {out['all']['std']:.4f}; for comparison, 1 million jets on an A100: 0.138 with float32, 0.0225 with bfloat16 autocast (task.md, section 10)")
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("step", choices=["get", "run", "report"])
     ap.add_argument("--model", default="TN25-86M.onnx")
-    ap.add_argument("--source", default=BASE)
+    add_options(ap)
     ap.add_argument("--file", default="test/ttbar/pp_output_test_ttbar_0.h5")
     ap.add_argument("--rows", default="0:1000")
     ap.add_argument("--out", default="rerun")
@@ -170,4 +173,5 @@ if __name__ == "__main__":
     ap.add_argument("--threads", type=int, default=1)
     ap.add_argument("--provider", default="CPUExecutionProvider")
     a = ap.parse_args()
+    limit(a.connections)
     get(a.model) if a.step == "get" else run(a) if a.step == "run" else report(a)

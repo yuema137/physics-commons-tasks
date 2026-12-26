@@ -1,4 +1,24 @@
-# Changes from task version 1.0 to 1.1
+# Changes
+
+## Version 1.1 to 1.2 (2026-12-25)
+
+Version 1.2 adds the reference values on the full test set. **No level, tolerance, guard or other rule has changed**, and no scoring result changes: the 348 conformance cases are the same, and both versions give the same reference values.
+No result had been submitted under version 1.1.
+
+| # | Version 1.1 | Version 1.2 | Can change a verdict |
+|---|---|---|---|
+| 1 | Reference values from partial samples; no level could be awarded | Values on all 1,096,231,479 test jets, in `reference/reference.json` with its SHA-256; targets, E, guard list and weights fixed | no; levels can now be awarded |
+| 2 | Limits of L1 (about 64%) and of L4 at high pT (about 82.2% and 83.8%) estimated | L1: 64.479%. L4 at high pT: 82.2199% and 82.2198% (250–1000 GeV, natural and common), 83.7618% and 83.7280% (1000–2500 GeV) | no; the definitions are the same |
+| 3 | "About 110 guards", z = 3.3 | 70 guards and the calibration, m = 71, z = 3.193, by the rule of version 1.1. The table on scatter between trainings is repeated with 70 guards | no |
+| 4 | `check.py` needs `scan` and `finish` | It needs `scan` only, takes the published values, and compares the SHA-256 of the jet codes with the published one. Values that differ from the published ones are an error | no |
+| 5 | Overlap of training and test events, and place of the validation rows, checked on samples | Checked on all rows: no training event number ends in 9; residue 8 is only in files 176 to 197 | no |
+| 6 | Difference between the released TN25-86M scores and a rerun: 300 jets on a CPU, effect on E not measured | 1,000,000 jets on an A100: standard deviation 0.0225 in D_b with `bfloat16`, 0.1384 with `float32`; E changes by 0.01 and 0.04 points. 16-bit arithmetic explains most of the difference, not all of it | no |
+| 7 | Data are read by HTTPS | HTTPS stays the default; `--source xrootd` reads the same files by XRootD, with the same checks. `--connections` limits the simultaneous requests | no |
+| 8 | Two processes with equal process ids, for example in two containers, could use the same temporary file | Temporary names have a random part | no |
+| 9 | `finish` is silent for long times | It prints its progress, and at the end compares its values with the published ones | no |
+| 10 | Run 3 asks for an E "below 77.01%", but E is printed with three decimals | "Printed as 77.000% to 77.010%"; the comparison of row 9 is the real test | no |
+
+## Version 1.0 to 1.1 (2026-12-24)
 
 Version 1.1 adds the programs and an exact scoring text. It also corrects or completes the points below. No result had been submitted under version 1.0.
 "Can change a verdict" means: in a case close to a limit.

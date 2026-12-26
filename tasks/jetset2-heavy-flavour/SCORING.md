@@ -1,6 +1,6 @@
 # Scoring definition of `jetset2-heavy-flavour`
 
-Scoring version 1.1, 2026-12-24. This text defines the verdict, from file bytes to level. Any program in any language that follows
+Scoring version 1.2, 2026-12-25; the rules are the same as in version 1.1. This text defines the verdict, from file bytes to level. Any program in any language that follows
 it gives the same verdict. `check.py` is one such program; if it differs from this text, the text decides and the program is
 corrected. `conformance/vectors.json` holds test values (section 12).
 
@@ -215,6 +215,11 @@ runs, s is **always** the spread of their E in region M, with the same spectrum,
 
 **Guards on rejections.** The guard list follows from TN25 and GN3 alone and is part of the published reference file.
 
+**Published reference values.** For the full test set the values of `reference/reference.json` count (SHA-256 `b77ff7b64f4ab55a86e0e8c44e1a4dc76150207d636bf6da8d8b108d462f33a4`): histograms, weights, targets,
+the counts of TN25, GN3 and GN2, the calibration of TN25 and the list of 70 guards, so m = 71. The integers follow from this text and the public files, so another program must find the same ones. The fitted calibration may differ within the tolerance given
+at the start. The key `version` in the file names the version of the program that wrote it, 1.1. `codes_sha256` is the SHA-256 of the per-jet codes `bin`, `spec`, `flav`, `group` and `flags` (half + 2 · run code) of `reference.py`, as uint8. The processes come in the order `ttbar`, `Zprime`, `qcd`, `VHbb`,
+`VHcc`, `VHtautau`, `Gammatautau`; within a process, the rows come in the order of `files.json`, in blocks of 2,000,000 rows that start again with each file. In each block the five arrays follow one another.
+
 - In region M, natural spectrum, 20 candidates: S_b at 70, 77, 85 and 90% against c and light; S_b at 70, 77 and 85% against tau; S_c at 20, 30 and 50% (signal c) against b, light and tau.
 - For each of the seven processes, for q = 70 and 77 and for the background classes c and light, one candidate for each pT bin (codes 0 to 21), with S_b and the cut set
   inside the bin. The four chains (q, class) are merged separately.
@@ -258,6 +263,13 @@ It is reported for each guard, as the spread of K_ref / max(K, 1) over the runs 
 | L4 | E in Z1 and in Z2, natural **and** common (four conditions) | ≥ | lower bound, each | 1.30^(1/4) · max(E of TN25, E of GN3) in the same region and spectrum, row 0 |
 
 Binary64 values, rounded to nearest from the real numbers: 0.77 · 1.10^(1/4) = 0.7885675405950228 (`0x1.93bf1feb15e6ap-1`); 0.77 · 1.30^(1/4) = 0.8221982787267794 (`0x1.a4f72c3beb036p-1`); 1.30^(1/4) = 1.0677899723724409 (`0x1.115aaf02561cdp+0`).
+
+From the published values: the limit of L1 is 104577479/162189057 = 0.6447875… The limits of L4 at high pT are
+
+| Region | Natural | Common |
+|---|---|---|
+| Z1 | 0.8221986474867817 | 0.8221983618401947 |
+| Z2 | 0.8376182387503232 | 0.8372802708051482 |
 
 - **A level needs all lower levels.** The numerical level is the highest level reached in the order L1, L2, L3, L4.
 - L4 is a candidate until the two non-numerical conditions of `task.md` are met.
@@ -412,5 +424,6 @@ Measured on the first 1,500,000 rows of `ttbar_0` (1,444,329 jets in region M) a
 | GN3 and GN2 scores rounded to `bfloat16` | 0.03 percentage points |
 | random relative noise of up to ±1/256 (half a `bfloat16` step) | 0.04 percentage points |
 
-So the binary32 output format is precise enough, and rounding the **output** to 16 bits stays inside the agreement limit of 0.1 points (section 10). This says nothing about 16-bit arithmetic **inside** a network, whose effect on E has not been measured.
-For TN25-86M such arithmetic changes D_b more than rounding of the output does (`task.md`, section 10). The statistical error of E is 0.2 to 1 points on this sample.
+So the binary32 output format is precise enough, and rounding the **output** to 16 bits stays inside the agreement limit of 0.1 points (section 10). This says nothing about 16-bit arithmetic **inside** a network.
+For TN25-86M such arithmetic changes D_b more than rounding of the output does. Its effect on E was measured for this model only, on 1,000,000 jets of `ttbar_0`: E changes by 0.04 points between the released scores and a rerun in `float32` (`task.md`, section 10).
+The statistical error of E is 0.2 to 1 points on the samples of this section; on the full test set it is 0.01 to 0.04 points in region M for GN3 and GN2.

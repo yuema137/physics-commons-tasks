@@ -694,6 +694,129 @@ def test_reader_matches_h5py(tmp_path):
         assert (reader("t")(lo, hi) == a[lo:hi]).all() and (reader("j")(lo, hi, ["b"])["b"] == a["b"][lo:hi, 0]).all()
 
 
+# ---------------------------------------------------------------- published reference values and ways of reading
+
+def test_published_reference_file():
+    ref = REF.published()
+    index = json.load(open(REF.INDEX))
+    rows = {}
+    for e in index["test"]:
+        rows[e["process"]] = rows.get(e["process"], 0) + e["rows"]
+    assert ref["rows"] == rows and sum(rows.values()) == 1096231479 and ref["sample"] is False and len(ref["guards"]) == 70
+    assert open(REF.PUBLISHED + ".sha256").read().split()[0] == REF.PUBLISHED_SHA256
+    for r, h in ref["histograms"].items():
+        assert S.integer_weights(np.array(h)).tolist() == ref["weights"][r]
+    assert {k: round(x, 6) for k, x in REF.limits(ref).items()} == {
+        "L1 natural": 0.644788, "L2": 0.765, "L3": 0.788568, "L4": 0.822198, "L4 Z1 natural": 0.822199, "L4 Z1 common": 0.822198,
+        "L4 Z2 natural": 0.837618, "L4 Z2 common": 0.837280}
+    T, runs = ref["taggers"], {}
+    for t in ("TN25", "GN3"):                                                          # the verdict can be computed from the published counts alone
+        v = check.verdict(ref, [T[t]] * 3)
+        runs[t] = v["milestone"], v["m"], sum(not g["passed"] for g in v["guards"] if g["level"] == "L3")
+    assert runs == {"TN25": ("L2", 71, 26), "GN3": ("L1", 71, runs["GN3"][2])}
+
+
+def test_checker_uses_the_published_values(world, tmp_path, capsys, monkeypatch):
+    """The synthetic data play the part of the full test set."""
+    root, work = world
+    raw = open(work + "/reference.json", "rb").read()
+    (tmp_path / "published.json").write_bytes(raw)
+    monkeypatch.setattr(REF, "INDEX", work + "/files.json")
+    monkeypatch.setattr(REF, "PUBLISHED", str(tmp_path / "published.json"))
+    monkeypatch.setattr(REF, "PUBLISHED_SHA256", REF.hashlib.sha256(raw).hexdigest())
+    w = str(tmp_path / "w")
+    args = ["--submission", root + "/sub_TN25", "--reference"]
+    want = last_line(capsys, args + [work])
+    REF.scan(A(index=work + "/files.json", source=root, work=w))
+    assert last_line(capsys, args + [w]) == want and want[0] == 0                       # only `scan` was run
+    REF.finish(A(work=w))
+    assert "same reference values as published" in capsys.readouterr().out
+    own = json.load(open(w + "/reference.json"))
+    own["taggers"]["TN25"]["calibration"]["nll_after"][3] += 1e-12
+    own["taggers"]["TN25"]["calibration"]["ece_after"] += 1e-3
+    own["version"] = "x"
+    json.dump(own, open(w + "/reference.json", "w"))
+    assert check.main(args + [w]) == 0
+    pub = REF.published()
+    bad = json.loads(json.dumps(pub))
+    bad["taggers"]["TN25"]["calibration"]["nll_after"][3] += 1e-6
+    assert REF.differences(bad, pub) == ["/taggers/TN25/calibration/nll_after/3"]
+    own["targets"]["M"]["nat"][5][0] += 1
+    json.dump(own, open(w + "/reference.json", "w"))
+    assert check.main(args + [w]) == 2 and "in 1 places, first /targets/M/nat/5/0" in capsys.readouterr().err
+    os.remove(w + "/reference.json")
+    block = sorted(f for f in os.listdir(w + "/blocks") if "ttbar" in f)[0]
+    with np.load(f"{w}/blocks/{block}") as z:
+        x = {k: z[k] for k in z}
+    x["flav"][0] ^= 1
+    np.savez(f"{w}/blocks/{block}", **x)
+    assert check.main(args + [w]) == 2 and "codes of the jets differ" in capsys.readouterr().err
+    os.remove(f"{w}/blocks/{block}")
+    assert check.main(args + [w]) == 2 and "1 blocks are missing" in capsys.readouterr().err
+    (tmp_path / "published.json").write_bytes(raw + b" ")
+    assert check.main(args + [w]) == 2 and "SHA-256 differs" in capsys.readouterr().err
+
+
+def test_xrootd_reads_the_same_bytes(world, tmp_path, monkeypatch, capsys):
+    """A stand-in for the XRootD client that reads local files, fails once, and once returns too few bytes."""
+    import types
+    root, work = world
+    trouble = ["error", "short"]
+
+    class File:
+        def open(self, url):
+            self.path = root + "/" + url.removeprefix("root://test:1094/")
+            return types.SimpleNamespace(ok=True, message=""), None
+
+        def stat(self):
+            return types.SimpleNamespace(ok=True, message=""), types.SimpleNamespace(size=os.path.getsize(self.path))
+
+        def read(self, start, n):
+            t = trouble.pop() if trouble else ""
+            with open(self.path, "rb") as f:
+                f.seek(start)
+                b = f.read(n)
+            return types.SimpleNamespace(ok=t != "error", message=t), None if t == "error" else b[:-1] if t else b
+    mod = types.ModuleType("XRootD")
+    mod.client = types.SimpleNamespace(File=File)
+    monkeypatch.setitem(sys.modules, "XRootD", mod)
+    monkeypatch.setattr(remote.time, "sleep", lambda s: None)
+    monkeypatch.setenv("JS2_CONNECTIONS", "3")
+    w = str(tmp_path / "w")
+    REF.scan(A(index=root + "/files.json", source=remote.source("root://test:1094/"), work=w))
+    assert not trouble
+    for b in os.listdir(work + "/blocks"):
+        with np.load(f"{work}/blocks/{b}") as x, np.load(f"{w}/blocks/{b}") as y:
+            assert set(x) == set(y) and all(x[k].dtype == y[k].dtype and (x[k] == y[k]).all() for k in x)
+    name = json.load(open(root + "/files.json"))["test"][0]["name"]
+    with pytest.raises(SystemExit, match="expected 5"):
+        remote.open_file("root://test:1094//", name, 5)
+    import download as D
+    raw = open(f"{root}/{name}", "rb").read()                                          # a whole file, resumed, with one failed read
+    (tmp_path / "pkg").mkdir()
+    (tmp_path / "pkg/files.json").write_text(json.dumps({"train": [], "test": [{"name": name, "size": len(raw), "adler32": f"{D.zlib.adler32(raw):08x}"}]}))
+    monkeypatch.setattr(D, "HERE", str(tmp_path / "pkg"))
+    part = tmp_path / "data" / (name + ".part")
+    part.parent.mkdir(parents=True)
+    part.write_bytes(raw[:1000])
+    trouble.append("short")
+    D.full(str(tmp_path / "data"), "test", "root://test:1094/", "")
+    assert (tmp_path / "data" / name).read_bytes() == raw and not trouble
+    assert remote.source("xrootd") == remote.XROOTD and remote.source("dir/") == "dir/" and remote.source("https://a/b") == "https://a/b/"
+
+
+def test_temporary_names_and_connection_limit(monkeypatch):
+    monkeypatch.setattr(os, "getpid", lambda: 1)                                       # as in two containers
+    assert len({remote.temporary("x", ".npz") for _ in range(100)}) == 100 and remote.temporary("x", ".npz").endswith(".tmp.npz")
+    monkeypatch.setenv("JS2_CONNECTIONS", "32")
+    remote.limit(None)
+    assert remote.workers(32) == 32 and remote.workers(8) == 8
+    remote.limit(4)
+    assert remote.workers(32) == remote.workers(8) == 4 and remote.workers(2) == 2
+    with pytest.raises(SystemExit):
+        remote.limit(0)
+
+
 # ---------------------------------------------------------------- programs for the full data
 
 def test_download_full_resume_and_verify(tmp_path, monkeypatch, capsys):

@@ -1,4 +1,4 @@
-"""Checker for the JetSet2 heavy-flavour task (SCORING.md, task version 1.1).
+"""Checker for the JetSet2 heavy-flavour task (SCORING.md, task version 1.2).
 
   python check.py --reference WORK --submission DIR [--verification 0|1|2] [--preview DIR] [--stress DIR] [--record E] [--report out.json]
 
@@ -598,7 +598,7 @@ def fraction(x):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--reference", required=True, help="WORK directory of reference.py")
+    ap.add_argument("--reference", required=True, help="WORK directory of reference.py, after `scan`; the reference values for the full test set are in the package")
     ap.add_argument("--submission", required=True)
     ap.add_argument("--verification", type=int, choices=[0, 1, 2], default=0)
     ap.add_argument("--preview", help="another set of predictions to compare with (the submitter's own, shuffled rows, other batch size)")
@@ -610,8 +610,7 @@ def main(argv=None):
     line = {"valid": False, "level": GRADE[a.verification], "verification": a.verification, "milestone": None, "score": None,
             "improves_record": False, "rule": None, "message": ""}
     try:
-        ref = json.load(open(os.path.join(a.reference, "reference.json")))
-        index = json.load(open(os.path.join(a.reference, "files.json")))
+        ref, index = REF.load(a.reference)
     except (OSError, ValueError) as e:
         print(f"no usable reference in {a.reference}: {e}", file=sys.stderr)
         return 2

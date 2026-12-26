@@ -1,9 +1,9 @@
 # JetSet2 heavy-flavour tagging: how to run it
 
-`task.md` describes the task. `SCORING.md` is the exact definition of the scoring. This page gives the commands. Run everything from the directory that holds this file.
+Version 1.2, 2026-12-25. Physics Commons problem PC-90822 (issue #6308). `task.md` describes the task. `SCORING.md` is the exact definition of the scoring. This page gives the commands. Run everything from the directory that holds this file.
 
-It is made for Linux and macOS. Sections 2 and 3 have been run on macOS (arm64) and on Linux (arm64, Debian in a container). On Linux with amd64 only the conformance vectors and
-`mutate.py` have been run, in an emulator and with an earlier state of this package. No program has been run on a GPU.
+It is made for Linux and macOS. Sections 2 and 3 have been run on macOS (arm64) and on Linux (arm64, Debian in a container). On Linux with amd64 (NERSC Perlmutter),
+version 1.2 has run the tests, `finish` and `check.py` on the full test set, and part of the scan by XRootD. The sample path and `tn25_autocast.py` (NVIDIA A100) ran there with version 1.1.
 
 ## 1. Install
 
@@ -73,7 +73,7 @@ A second implementation, a C++ program written from `SCORING.md`, reproduced all
 
 ## 4. Full data
 
-`FULL-RUNS.md` lists the runs on all files that are still to be done, with commands, cost, pass criteria and the files to return.
+`FULL-RUNS.md` lists the runs on all files, with commands, measured cost, pass criteria and what is still to be done.
 
 ```sh
 python download.py full --what test  --out data        # 1.59 TB
@@ -84,20 +84,45 @@ python download.py full --what train --out data --match full_0.h5      # one tra
 Repeat a command after an interruption; it resumes. Each file is checked against its Adler-32 value from the record. `python download.py verify --what test --out data` checks files that
 you already have and records their SHA-256 values.
 
-**Reference values.** They need only the public score columns, so the test files need not be downloaded:
+**HTTPS or XRootD.** The programs read CERN Open Data by HTTPS. If that is slow, install one more package and add `--source xrootd`, which reads the same files at `root://eospublic.cern.ch:1094`, the address in the record:
+
+```sh
+pip install -r requirements-xrootd.txt
+python reference.py scan --work work_full --source xrootd
+```
+
+It works with all programs that read the data: `download.py`, `reference.py scan`, `split_check.py`, `strip_inputs.py`, `tn25_rerun.py` and `tn25_autocast.py`. The checks are the same for both ways: the length of every answer, the checksum of every compressed
+chunk, the file size, the Adler-32 of whole files, and the SHA-256 of the per-jet codes. Port 1094 must be open for outgoing connections. Measured speeds in MB/s:
+
+| Place | Simultaneous connections or clients | HTTPS | XRootD |
+|---|---|---|---|
+| one node of NERSC Perlmutter | 1 / 4 / 8 / 16 | 0.14 / 0.62 / 1.24 / 1.82 | 22 / 92 / 182 / 358 |
+| laptop, one block of `scan` (225 MB), one trial each | up to 32 (HTTPS), 8 (XRootD) | 1.2 | 3.9 |
+
+`--connections N` limits the simultaneous requests of one process (default 32). Use it if a firewall or the server objects to many connections.
+
+**Reference values.** They are in `reference/reference.json`, with its SHA-256 in `reference/reference.json.sha256`. This command checks the hash and prints the values and the limits of all levels. It needs no data:
+
+```sh
+python reference.py show
+```
+
+To score predictions on the full test set, `check.py` also needs label, pT, η and event group of each jet. One scan of the public files collects them; the test files need not be downloaded:
 
 ```sh
 python reference.py scan --work work_full              # reads from CERN Open Data; or --source data
-python reference.py finish --work work_full
 ```
+
+`check.py --reference work_full` then uses the published values, after it has compared the SHA-256 of the jet codes in `work_full` with the published one. `python reference.py finish --work work_full` computes the reference values again. That is not needed for scoring; it ends
+with `same reference values as published`, or with an error.
 
 The directory given with `--source` must have the layout of the record: `train/<file>` and `test/<process>/<file>`. Files that you already have can be linked into this layout.
 
-The scan reads about 145 GB and keeps 27 GB (measured: 132 to 156 bytes per jet on 4.5 million jets, times 1.096 billion jets). The time is set by the network: about
-4 hours at 10 MB/s, 29 hours at the 1.4 MB/s of our test, 2 to 6 days at the 0.3 to 0.9 MB/s that we also saw from CERN. It works in 551 blocks, resumes after an interruption, and can be split
+The scan reads 145 GB (measured) and keeps about 27 GB. The time is set by the network: 24 minutes in 8 processes by XRootD on a Perlmutter node (measured), about
+4 hours at 10 MB/s, 2 to 6 days at the 0.3 to 0.9 MB/s that we also saw by HTTPS. It works in 551 blocks, resumes after an interruption, and can be split
 between machines with `--part I/N` (`FULL-RUNS.md`). `finish` needs about 35 GB of free scratch space
-(`--scratch`), a few GB of memory and, by our estimate from 4.5 million jets, 2 to 4 hours on one CPU core. **We have not run it on all files.** `check.py` needs about one hour per
-seed, by the same estimate. No GPU is used.
+(`--scratch`), a few GB of memory and 1.8 hours in one process (measured on all files). `check.py` needs about 40 minutes per
+seed (measured: 1.8 hours for three, including the export of the scores). No GPU is used.
 
 **A submission.** Train on `eventNumber % 10` from 0 to 7, choose on 8. Copy `example/manifest-template.json` to
 `my_submission/manifest.json` and replace every `<...>` and every `null` by your answer. Then, for each seed, and with `make_manifest.py` last:
@@ -129,7 +154,7 @@ look for shifted, shuffled or exchanged predictions before you go on.
 `run_model.py` and `strip_inputs.py` keep finished files when a command is repeated, and lose at most the file in progress after an interruption. They stop if a finished file was made with another model, seed,
 input or setting. So predictions of a test run on the sample are never taken for real ones.
 
-**What needs a GPU.** Nothing in this package. A competitive model does: see section 10 of `task.md` for the scale.
+**What needs a GPU.** Nothing in this package, except the diagnosis `tn25_autocast.py` with many jets. A competitive model does: see section 10 of `task.md` for the scale.
 
 ## 5. Model interface
 
@@ -153,13 +178,14 @@ Only run models you trust: `model.py` is executed, and weights stored with `pick
 | `SCORING.md`, `conformance/` | definition of the scoring, and test vectors for any implementation |
 | `scoring.py`, `evaluate.py`, `check.py` | reference implementation |
 | `conformance/oracle.py` | independent calibration fit with 40 digits; gives the expected values of the calibration vectors |
-| `reference.py` | reference values from the public scores |
-| `FULL-RUNS.md` | the runs on the full data that are still to be done |
+| `reference/reference.json` | published reference values on the full test set |
+| `reference.py` | shows them, or computes them again from the public scores |
+| `FULL-RUNS.md` | the runs on the full data: results, commands and what is still to be done |
 | `tn25_autocast.py`, `requirements-autocast.txt` | rerun of the public TN25-86M checkpoint in 16-bit precision, as a diagnosis |
 | `tn25_rerun.py`, `requirements-rerun.txt` | the same with the ONNX file in `float32` |
 | `guard_scatter.py` | scatter of the guards between trainings, from a report of `check.py` (`FULL-RUNS.md`, run 7) |
 | `split_check.py` | residues of the event numbers in every file |
-| `download.py`, `remote.py`, `files.json`, `sample_sha256.json`, `make_index.py` | data access; list of files with sizes, rows and checksums |
+| `download.py`, `remote.py`, `requirements-xrootd.txt`, `files.json`, `sample_sha256.json`, `make_index.py` | data access; list of files with sizes, rows and checksums |
 | `strip_inputs.py`, `whitelist.json`, `run_model.py`, `timing.py` | evaluation of a model |
 | `make_manifest.py` | writes the SHA-256 of all submitted files into the manifest |
 | `example/` | complete example; `manifest-template.json` is the template for a submission |

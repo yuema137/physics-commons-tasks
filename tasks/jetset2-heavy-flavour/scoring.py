@@ -1,4 +1,4 @@
-"""Reference implementation of SCORING.md (task version 1.1). Section numbers below refer to that file.
+"""Reference implementation of SCORING.md (task version 1.2). Section numbers below refer to that file.
 
 All selections, cuts and counts are integers. binary64 appears only in the score (one division, section 2) and after the counts.
 """
@@ -12,7 +12,7 @@ from fractions import Fraction
 import numpy as np
 from scipy import special
 
-VERSION = "1.1"
+VERSION = "1.2"
 NG = 100                      # event groups
 WONE = 1 << 20                # integer weight that stands for 1
 WCAP = 20 * WONE
