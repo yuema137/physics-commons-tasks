@@ -1,6 +1,6 @@
 # The Schmid transition is at R = h/4e^2, for every ratio E_J/E_C (PC-90877)
 
-First version, 26 December 2026. **Written proofs made by AI systems. Checked by AI referees only: no human expert has read them, and there is no formal verification yet.** A Lean 4 formalisation has been started; it is not part of this version.
+First version, 26 December 2026; the real-frequency corollary was added later. **Written proofs made by AI systems. Checked by AI referees only: no human expert has read them, and there is no formal verification yet.** A Lean 4 formalisation has been started; it is not part of this version.
 
 ## Result
 Caldeira-Leggett model of a Josephson junction with a shunt R: extended phase, imaginary time, alpha = R_Q/R, R_Q = h/4e^2, bath cut-off 0 < w_c <= infinity. Z(iw) is the impedance at the Matsubara frequency w.
@@ -11,10 +11,13 @@ Caldeira-Leggett model of a Josephson junction with a shunt R: extended phase, i
 
 This is statement (P) of PC-90877, and also its version with a finite bath cut-off (Beyond (b)). The critical line R = R_Q itself (Beyond (a)) is not covered.
 
+**Corollary (real frequencies).** At temperature T let m_T(W) be the mean of Re Z/R over the real frequencies between 0 and W, read off from the spectral measure of Z(iw). As W -> 0 after T -> 0, m_T(W) -> 0 for R < R_Q and m_T(W) -> 1 for R > R_Q. The spectral formula and the method are Canli's (his Theorem 3.5, for R <= R_Q/2 and R >= 2R_Q); only R_Q/2 < R < 2R_Q, R != R_Q, is new, and it follows from the theorem above. That the measure is the real-frequency impedance is the standard Kubo reading, not proved here.
+
 | File | Content |
 |---|---|
 | `proofs/main-theorem.md` | proof of the theorem |
 | `proofs/second-proof.md` | proof by another method of a weaker statement (logarithmic averages over frequency), for more general potentials when R > R_Q |
+| `proofs/real-frequency-corollary.md` | corollary: averages of Re Z over real frequencies |
 | `reviews/` | reports of the AI referees |
 | `checks/` | small numerical tests of single estimates; they do not verify the proof |
 
@@ -26,7 +29,7 @@ This is statement (P) of PC-90877, and also its version with a finite bath cut-o
 - Further literature, including papers with other conclusions, is discussed in the two texts. We found no earlier proof for R_Q/2 < R < 2R_Q; the search was not exhaustive.
 
 ## Not proved
-R = R_Q; rates of convergence; a bounded phase spread for every R < R_Q; a compact phase; pointwise statements at real frequencies; the dc resistance at positive temperature. The theorem therefore does not settle the dispute about the experiments.
+R = R_Q; rates of convergence; a bounded phase spread for every R < R_Q; a compact phase; values of Re Z at a single real frequency; the dc resistance at positive temperature. The theorem therefore does not settle the dispute about the experiments.
 
 ## Who did what
 - Yue Ma: posed PC-90877 (with AI help), set the direction; has not verified the proofs.
