@@ -1,3 +1,10 @@
+PASS rule: below the training spread (R30 = 3328.9): (False, None)
+PASS rule: lower edge of the milestone (R30 = 3329.0): (False, 'consistent-with-public-best')
+PASS rule: at the line (R30 = 3486.0): (False, 'consistent-with-public-best')
+PASS rule: old text value, no longer enough (R30 = 4454.4): (False, 'consistent-with-public-best')
+PASS rule: just below the threshold (R30 = 4999.9): (False, 'consistent-with-public-best')
+PASS rule: exactly at the threshold (R30 = 5000.0): (True, 'above-scoring-line')
+PASS rule: just above the threshold (R30 = 5000.1): (True, 'above-scoring-line')
 PASS bad_binary_cut                     expected valid=False got valid=False improves=False score=None | scores too coarse: one tied value holds 94.51% of signal at eps_S=0.3
 PASS bad_constant                       expected valid=False got valid=False improves=False score=None | constant scores
 PASS bad_duplicated_event               expected valid=False got valid=False improves=False score=None | duplicated event_id test-000004
@@ -15,10 +22,15 @@ PASS bad_row_block_smoothing            expected valid=False got valid=False imp
 PASS bad_row_block_smoothing_partial    expected valid=False got valid=False improves=False score=None | scores are not per-jet: intra-block correlation 0.0119 > 0.004 (scores appear to use neighbouring rows of test.h5, whose order carries the l
 PASS bad_truth_field_copy               expected valid=False got valid=False improves=False score=None | implausible separation (AUC 1.00000; 0.0 / 0.0 background jets pass at eps_S=0.5 / 0.3): consistent with copying the public labels or the tr
 PASS bad_unknown_event                  expected valid=False got valid=False improves=False score=None | event_id 'test-999999' is not in the test set
-PASS known_gap_label_blend              expected valid=True  got valid=True  improves=False score=0.0 | R30=1286 +- 444 (stat); R50=550.2 +- 28.9, AUC=0.99416, R50_etaw=555.1, dedup R30=1274; line R30 3486; self-reported on a test set with publ
-PASS known_gap_small_window_smoothing   expected valid=True  got valid=True  improves=False score=0.0 | R30=361 +- 15 (stat); R50=131.5 +- 3.3, AUC=0.97686, R50_etaw=133.2, dedup R30=359; line R30 3486; self-reported on a test set with public l
-PASS ok_rows_in_random_order            expected valid=True  got valid=True  improves=False score=0.0 | R30=341 +- 14 (stat); R50=125.3 +- 3.1, AUC=0.97558, R50_etaw=127.0, dedup R30=339; line R30 3486; self-reported on a test set with public l
-PASS ok_simple_reference                expected valid=True  got valid=True  improves=False score=0.0 | R30=341 +- 14 (stat); R50=125.3 +- 3.1, AUC=0.97558, R50_etaw=127.0, dedup R30=339; line R30 3486; self-reported on a test set with public l
-PASS record_gate_level0                 expected valid=True  got valid=True  improves=False score=100.0 | R30=12619 +- 4140 (stat); R50=877.9 +- 60.6, AUC=0.99663, R50_etaw=875.1, dedup R30=12422; line R30 3486; self-reported on a test set with p
-PASS record_gate_level2                 expected valid=True  got valid=True  improves=True  score=100.0 | R30=12619 +- 4140 (stat); R50=877.9 +- 60.6, AUC=0.99663, R50_etaw=875.1, dedup R30=12422; line R30 3486; reproduced on a test set with publ
+PASS known_gap_label_blend              expected valid=True  got valid=True  improves=False score=0.0 | R30=1286 +- 264 (stat); R50=550.2 +- 30.8, AUC=0.99416, R50_etaw=555.1, dedup R30=1274; line R30 3486, record from 5000; self-reported on a 
+PASS known_gap_small_window_smoothing   expected valid=True  got valid=True  improves=False score=0.0 | R30=361 +- 16 (stat); R50=131.5 +- 3.0, AUC=0.97686, R50_etaw=133.2, dedup R30=359; line R30 3486, record from 5000; self-reported on a test
+PASS ok_rows_in_random_order            expected valid=True  got valid=True  improves=False score=0.0 | R30=341 +- 15 (stat); R50=125.3 +- 2.7, AUC=0.97558, R50_etaw=127.0, dedup R30=339; line R30 3486, record from 5000; self-reported on a test
+PASS ok_simple_reference                expected valid=True  got valid=True  improves=False score=0.0 | R30=341 +- 15 (stat); R50=125.3 +- 2.7, AUC=0.97558, R50_etaw=127.0, dedup R30=339; line R30 3486, record from 5000; self-reported on a test
+PASS record_gate_level0                 expected valid=True  got valid=True  improves=False score=100.0 | R30=12619 +- 4125 (stat); R50=877.9 +- 61.8, AUC=0.99663, R50_etaw=875.1, dedup R30=12422; line R30 3486, record from 5000; self-reported on
+PASS record_gate_level2                 expected valid=True  got valid=True  improves=True  score=100.0 | R30=12619 +- 4125 (stat); R50=877.9 +- 61.8, AUC=0.99663, R50_etaw=875.1, dedup R30=12422; line R30 3486, record from 5000; reproduced on a 
+PASS threshold_40_qcd_level0            expected valid=True  got valid=True  improves=False score=100.0 | R30=5047 +- 2481 (stat); R50=125.3 +- 2.7, AUC=0.97598, R50_etaw=127.0, dedup R30=2516; line R30 3486, record from 5000; self-reported on a 
+PASS threshold_40_qcd_level2            expected valid=True  got valid=True  improves=True  score=100.0 | R30=5047 +- 2480 (stat); R50=125.3 +- 2.7, AUC=0.97598, R50_etaw=127.0, dedup R30=2395; line R30 3486, record from 5000; reproduced on a tes
+PASS threshold_41_qcd_level2            expected valid=True  got valid=True  improves=False score=95.03 | R30=4924 +- 2401 (stat); R50=125.3 +- 2.7, AUC=0.97598, R50_etaw=127.0, dedup R30=2650; line R30 3486, record from 5000; reproduced on a tes
+PASS threshold_45_qcd_level2            expected valid=True  got valid=True  improves=False score=66.11 | R30=4486 +- 2151 (stat); R50=125.3 +- 2.7, AUC=0.97597, R50_etaw=127.0, dedup R30=2454; line R30 3486, record from 5000; reproduced on a tes
+PASS threshold_62_qcd_level2            expected valid=True  got valid=True  improves=False score=0.0 | R30=3256 +- 1488 (stat); R50=125.3 +- 2.7, AUC=0.97595, R50_etaw=127.0, dedup R30=2070; line R30 3486, record from 5000; reproduced on a tes
 ALL CASES HANDLED AS EXPECTED

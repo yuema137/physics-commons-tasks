@@ -20,7 +20,8 @@ N = 404000
 MANIFEST = {"training": ["train:0-400000"], "selection": ["train:0-400000"], "external_data": [], "seeds": [0]}
 
 
-def write_case(name, scores=None, ids=None, valid=True, why="", manifest=MANIFEST, raw=None, args=None, improves=None):
+def write_case(name, scores=None, ids=None, valid=True, why="", manifest=MANIFEST, raw=None, args=None, improves=None,
+               r30=None, milestone="unchecked"):
     d = os.path.join(HERE, "cases", name)
     os.makedirs(d, exist_ok=True)
     with open(os.path.join(d, "predictions.csv"), "w") as f:
@@ -38,6 +39,10 @@ def write_case(name, scores=None, ids=None, valid=True, why="", manifest=MANIFES
         exp["args"] = args
     if improves is not None:
         exp["improves_record"] = improves
+    if r30 is not None:
+        exp["r30"] = r30
+    if milestone != "unchecked":
+        exp["milestone"] = milestone
     json.dump(exp, open(os.path.join(d, "expected.json"), "w"))
 
 
@@ -107,6 +112,22 @@ def main():
     write_case("record_gate_level2", above, valid=True, improves=True, args=["--verification", "2"],
                why="same numbers asserted at level 2 by the evaluator: improves_record true (level 2 retraining would "
                    "have failed for this label blend; this case only tests the gate)")
+    # Record threshold (task.md section 9): files with an exact number of QCD jets above the eps_S = 0.3 cut. The
+    # QCD jets that rank lower are moved just below the cut; the public labels are used on purpose, to build the file.
+    cut = np.quantile(u[y == 1], 0.7, method="lower")
+    qcd = np.flatnonzero(y == 0)
+    qcd = qcd[np.argsort(-u[qcd])]
+    n_above = int((u[qcd] >= cut).sum())
+    for n_pass, lev, imp, ms, why in (
+            (62, 2, False, None, "R30 = 3257: below the line by more than its training spread"),
+            (45, 2, False, "consistent-with-public-best", "R30 = 4487: above the line, below the record threshold 5000"),
+            (41, 2, False, "consistent-with-public-best", "R30 = 4925: just below the record threshold 5000"),
+            (40, 2, True, "above-scoring-line", "R30 = 5048: just above the record threshold 5000, full points"),
+            (40, 0, False, None, "R30 = 5048 at level 0: no record, no milestone")):
+        s = u.copy()
+        s[qcd[n_pass:n_above]] = cut - 1e-4 * (1 + rng.random(n_above - n_pass))
+        write_case(f"threshold_{n_pass}_qcd_level{lev}", s, valid=True, improves=imp, milestone=ms, why=why,
+                   r30=len(qcd) / n_pass, args=["--verification", str(lev)])
     print("cases written:", len(os.listdir(os.path.join(HERE, "cases"))))
 
 

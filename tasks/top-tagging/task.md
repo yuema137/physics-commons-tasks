@@ -1,6 +1,6 @@
 # Top-quark jet tagging on the Top Quark Tagging Reference Dataset
 
-Draft for review, version 0.1 (2026-12-18). Folder: `research/data-track/tasks/top-tagging/`.
+Version 0.2 (2026-12-27; change note at the end). Folder: `research/data-track/tasks/top-tagging/`.
 
 ## 1. Summary
 
@@ -12,7 +12,7 @@ Draft for review, version 0.1 (2026-12-18). Folder: `research/data-track/tasks/t
 | Kind | `classification` |
 | Data origin | `released simulation` (Pythia8 + Delphes sample published by its authors as a benchmark, used as released) |
 | Proposer(s) | Yue Ma &#124; Halıcıoğlu Data Science Institute, University of California San Diego &#124; &#124; yuema137 &#124; proposer |
-| Version | 0.1, 2026-12-18 (freeze date of the scoring line: 2026-12-18) |
+| Version | 0.2, 2026-12-27 (freeze date of the scoring line: 2026-12-18) |
 
 ## 2. Statement
 
@@ -114,7 +114,10 @@ The duplicates stay in the scored set, because every published result includes t
 training jets could score these rows perfectly. That is excluded by the level 2 inference-code audit (section 12:
 no stored per-event table, no lookup keyed on jet content), not by changing the scored set. `check.py` reports R30
 and R50 on the 397,704 non-duplicated jets as secondary information. For honest taggers the two sets agree within
-1 % (e.g. LorentzNet rerun: R30 2040 on all jets, 2028 deduplicated).
+1 % (e.g. LorentzNet rerun: R30 2040 on all jets, 2028 deduplicated). The possible effect is small: 3,154 of the
+duplicates are QCD jets, so about 1 of the 58 that pass at the line. A model that scored every duplicate perfectly
+from memory would gain 7 to 10 % in R30 (LorentzNet rerun 2040 → 2219, pilot 547 → 599), less than the +43 % needed
+for a record.
 
 **Finding: file order carries the labels.** Jets are stored in runs of the same class: 99.99 % of aligned 10-row
 blocks of `test.h5` (and of `train.h5`) are pure, the label lag-1 autocorrelation is 0.90, and the stored `index`
@@ -167,7 +170,7 @@ The published protocol (arXiv:1902.09914 and all later papers in section 10) is 
 |---|---|
 | Name | `R30`: background rejection at 30 % signal efficiency |
 | Direction | `higher` |
-| Definition | ROC from the scores, with ties grouped; εB at εS = 0.3 by linear interpolation between ROC points; R30 = 1/εB. Our ROC code reproduces LorentzNet's own printed test numbers exactly from its released scores (REPORT.md). |
+| Definition | ROC from the scores, with ties grouped; εB at εS = 0.3 by linear interpolation between ROC points; R30 = 1/εB. Our ROC code reproduces LorentzNet's own printed test numbers exactly from its released scores (`reference/runs/lorentznet/compare.json`). |
 | Computed on | all 404,000 jets of `test.h5` (202,086 top, 201,914 QCD) |
 | Statistical uncertainty | Poisson bootstrap over test jets, 1000 resamples, seed 20261218; the standard deviation is quoted |
 | Reported precision | integer, rounded down |
@@ -176,7 +179,7 @@ The published protocol (arXiv:1902.09914 and all later papers in section 10) is 
 jets pass the cut, so R30 carries about 13 % test-sample noise (1/√58). We measured this directly. For the rerun
 LorentzNet, R30 = 2040 ± 209 (10.2 %, 99 QCD jets passing), matching the 1/√N expectation. The ± values printed in
 the literature are spreads over training seeds on the same fixed test set. They do not include this noise and are
-about three times smaller. The improvement threshold (section 9) includes both.
+about three times smaller. The record threshold (section 9) allows for both.
 
 Secondary quantities, reported for information only and never used for the score or ranking:
 - R50 (1/εB at εS = 0.5; public best 693 ± 17, arXiv:2608.02735v1 Table 4), with its bootstrap uncertainty
@@ -232,8 +235,32 @@ level.
 | Field | Value |
 |---|---|
 | Points | 0 at the scoring line R30 = 3486, 100 at the strong target R30 = 5000, linear in R30, clipped to [0, 100] |
-| Improvement threshold | an improvement counts only if R30 − 3486 > 2 × √(σ_boot² + 157²). σ_boot is the submission's test-sample bootstrap uncertainty, about 13 % (≈ 450) at R30 ≈ 3500 (section 7). 157 is the training-seed spread printed with the line. A record therefore needs R30 ≳ 4450 (about +28 %). Milestones and records are given only at verification level 2 (sections 8, 12). |
-| Ties | differences within the threshold are ties; the earlier submission is listed first |
+| Improvement threshold | a record needs **R30 ≥ 5000** (+43 %; at most 40 QCD jets pass the cut, against 58 at the line). The threshold is fixed and equals the strong target, so full points and a record coincide. The bootstrap error of the submission is reported but does not enter the rule. Milestones and records are given only at verification level 2 (sections 8, 12). |
+| Milestone `consistent-with-public-best` | 3329 ≤ R30 < 5000, i.e. not below the line by more than its printed training spread (157). The printed values of all other models in section 10 are below 3329. |
+| Training spread | the scored value is one trained model. Give the R30 of at least 5 trainings with different seeds, with mean and standard deviation, and say how the submitted one was chosen. The line is a mean of 5 trainings. |
+| Ties | results that differ by less than 2σ (bootstrap over test jets) are ties; the earlier submission is listed first |
+
+**How often would the rule give a false record?** Take a model whose true rejection equals that of the line model.
+Both values come from the same test jets, so their errors are correlated. For small pass rates the correlation is
+about the shared fraction of QCD jets that pass both cuts, ρ = n_common/√(n₁n₂). The chance of R30 ≥ 5000 was
+simulated with Poisson counts (single training; line = mean of 5 trainings; seed spread as printed):
+
+| True R30 of the model | ρ = 0 | 0.3 | 0.5 | 0.7 |
+|---|---|---|---|---|
+| 3486, equal to the line (false record) | 4 % | 2 % | 0.5 % | < 0.1 % |
+| 4180 (+20 %) | 20 % | 16 % | 12 % | 7 % |
+| 5000 (+43 %) | 52 % | 52 % | 52 % | 52 % |
+| 5580 (+60 %) | 73 % | 75 % | 77 % | 80 % |
+| 6270 (+80 %) | 88 % | 91 % | 93 % | 95 % |
+
+The value of ρ for two models at the line is not known, since no per-jet scores of the line model are public. For the
+LorentzNet rerun and our pilot, which differ much in quality, ρ is 0.2 to 0.4. Trainings of one architecture share
+much more: a printed spread of 157 against a test noise of 458 (3486/√57.9) implies ρ ≈ 0.9. So the chance of a false
+record is about 2 % or less for ρ ≥ 0.3, similar to a usual one-sided 2σ test (2.3 %), and 4 % in the worst case. The
+price is power: a model with a true R30 of exactly 5000 passes only about half of the time. A lower threshold, 4454,
+would give a false record in 4 to 7 % of cases for ρ of 0.5 to 0.3. A paired comparison on the same jets would be a
+sharper test. If per-jet scores of a model at the line become public, a record claim should include one (QCD jets that
+pass one cut and not the other).
 
 ## 10. Baselines
 
@@ -245,6 +272,7 @@ only by the literature sub-agent.
 | Baseline | R30 | R50 | AUC | Source |
 |---|---|---|---|---|
 | **Best public result as of 2026-12-18 (scoring line)** | **3486 ± 157** (std of 5 trainings) | 688 ± 9 | 0.9880 | OmniLearned-L (423M parameters, pre-trained on >1B jets from JetClass, JetClass2, AspenOpenJets, ATLAS top tagging, H1, CMS; this dataset not listed), Bhimji, Harris, Mikuni, Nachman, arXiv:2510.24066v2 (26 Mar 2026), Table 2; verified |
+| OmniLearned-L, fine-tuned by another group | 3365 (one value, no spread) | 645 | 0.9880 | arXiv:2609.26899v1, table of teacher and student models; independent result, within 1σ of the line; verified |
 | OmniLearned-M | 3208 ± 176 | 656 ± 12 | 0.9880 | arXiv:2510.24066v2, Table 2; verified |
 | OmniX Jets-only | 3079 ± 49 | 641 ± 14 | 0.9879 | arXiv:2611.31403v1 (23 Nov 2026), Table 6; sub-agent |
 | L-GATr-slim-f.t. 48M | 3062 ± 84 | **693 ± 17** (best public R50) | 0.9880 | arXiv:2608.02735v1 (3 Aug 2026), Table 4; verified |
@@ -252,12 +280,12 @@ only by the literature sub-agent.
 | ParT-f.t. (JetClass pre-training) | 2766 ± 130 | 691 ± 15 | 0.9877 | arXiv:2202.03772, Table 5, as printed in arXiv:2510.24066v2 Table 2 |
 | Best public without external data | 2264 ± 93 (L-GATr-slim); PELICAN 2250 ± 75 (arXiv:2307.16506v4 Table 1, sub-agent) or 2289 ± 204 as printed in arXiv:2510.24066v2 Table 2 | 546 ± 7 | 0.9869 | arXiv:2512.17011, as printed in arXiv:2608.02735v1 Table 4 |
 | LorentzNet (paper) | 2195 ± 173 (6 runs) | 498 ± 18 | 0.9868 | arXiv:2201.08187, Table 1, as printed in arXiv:2510.24066v2 Table 2 |
-| **Public model rerun through `check.py`** | **2040 ± 209** (bootstrap) | 497.3 ± 25.5 | 0.9864 | LorentzNet released weights (sdogsq/LorentzNet-release @ 14bbe78, GPL-3.0), forward pass re-implemented in `reference/lorentznet_rerun.py`. The authors' released `score.npy` gives R30 2193, but it is not a one-to-one scoring of `test.h5` (REPORT.md). 20 min wall time on 8 shared CPU threads. |
+| **Public model rerun through `check.py`** | **2040 ± 209** (bootstrap) | 497.3 ± 25.5 | 0.9864 | LorentzNet released weights (sdogsq/LorentzNet-release @ 14bbe78, GPL-3.0), forward pass re-implemented in `reference/lorentznet_rerun.py`. The authors' released `score.npy` gives R30 2193, but it is not a one-to-one scoring of `test.h5`. Our re-implementation gives a slightly lower AUC than the authors' scores (0.9864 against 0.9870); the cause is not known. 20 min wall time on 8 shared CPU threads. |
 | Internal pilot | 547 ± 30 | 171.7 ± 5.2 | 0.9789 | `reference/pilot_part_mini.py`: 172k-parameter particle transformer with pairwise-interaction bias, 40 constituents, 2,807 steps × 512 (1.2 epochs) in 55 min on 7 threads of a heavily shared 10-core Apple M5; inference 1.6 min |
 | Simple reference | 341 ± 14 | 125.3 ± 3.1 | 0.9756 | `reference/simple_reference.py` (hl_bdt): gradient-boosted trees on 10 jet observables, 400k training jets; 4 min features + 14 s fit |
 | Mass window only | 44.4 ± 0.7 | 23.9 ± 0.3 | 0.9305 | score = −\|m_jet − 175 GeV\| |
 | Nuisance-only (jet pT, η, φ) | 4.2 | 2.4 | 0.5601 | random scores give R30 = 3.3 |
-| Strong target | 5000 | | | +43 % over the line, above the record threshold (≈ 4450). That is more than the whole gain from ParT-f.t. (2022, 2766) to OmniLearned-L (2026, 3486). |
+| Strong target | 5000 | | | +43 % over the line; this is also the record threshold. That is more than the whole gain from ParT-f.t. (2022, 2766) to OmniLearned-L (2026, 3486). |
 
 Our own rows are check.py output with 1000 bootstrap resamples (`reference/runs/check_outputs_r30.txt`). The
 LorentzNet rerun's printed ± (173) and our bootstrap ± (209) measure different things: training seeds versus test
@@ -269,9 +297,8 @@ sample.
 | Scoring line | R30 = 3486 ± 157 (public). The internal pilot (547) is far below. |
 | Cost to retrain the reference model | simple reference: about 5 CPU-minutes, < 4 GB RAM. Pilot: 55 min wall time on CPU; peak RAM not measured, about 8 GB estimated from array sizes (CPU-small). The line model (423M parameters, pre-trained on >1B jets) needs GPUs. |
 
-**Constrained variant not posed here.** The dataset catalogue lists top tagging as "constrained variant only". As
-instructed for this worked example, the task is posed as the original benchmark against the best public result.
-REPORT.md discusses this choice.
+**No resource limit.** The task is the original benchmark, compared with the best public result. Model size and
+declared public pre-training data are not limited.
 
 ## 11. Submission
 
@@ -327,12 +354,12 @@ GPU class for training.
 - [x] Data downloaded from the public entry and checksums match `data_manifest.json` (md5 from the record, SHA-256
   computed).
 - [x] `split_check.py` passes (with the 6,296 documented duplicate rows), and fails on a planted leak.
-- [x] Best public result as of the freeze date found (REPORT.md table). It could not be rerun: no weights for the
-  line model are public. A public model (LorentzNet) was rerun through `check.py`.
+- [x] Best public result as of the freeze date found (section 10). It was not rerun: the pre-trained
+  checkpoints are public, but we found no weights fine-tuned on this dataset. A public model (LorentzNet) was rerun through `check.py`.
 - [x] Internal pilot done (55 min) and its value entered.
 - [x] Cost to retrain the reference model measured and entered in section 10.
 - [x] SHA-256 of the level 1 secret published with the task (section 12).
-- [x] `tests/` contains, and `check.py` handles correctly (`tests/run_tests.py`, 23 cases, all as expected):
+- [x] `tests/` contains, and `check.py` handles correctly (`tests/run_tests.py`, 28 files and 7 direct tests of the record rule, all as expected):
   - [x] the reference submission (accepted), also with rows in random order;
   - [x] a malformed file, a wrong header, a missing event, a duplicated event, an unknown event, NaN and inf
     (refused);
@@ -343,10 +370,15 @@ GPU class for training.
   - [x] two documented known gaps that are accepted at level 0: a label blend with plausible numbers, and a 2 %
     neighbour-window admixture (R50 +5 %, R30 341 → 361);
   - [x] the record gate: the same above-line file gives `improves_record: false` and `milestone: null` at
-    `--verification 0`, and `improves_record: true` only at `--verification 2`.
+    `--verification 0`, and `improves_record: true` only at `--verification 2`;
+  - [x] the record threshold: files with 45, 41 and 40 QCD jets above the cut (R30 = 4487, 4925 and 5048) give no
+    record, no record and a record at level 2; the last has full points. R30 of exactly 5000 is a record.
 - [x] Nuisance-only test: R30 = 4.2 (AUC 0.560), below the simple reference (341).
 - [ ] Measurement and fit tasks: not applicable.
-- [x] Shortcut review: see REPORT.md, "Shortcut review".
+- [x] Shortcut review. Refused by `check.py`: copies of the labels or of `truthE`, labels with jitter, constant or
+  two-valued scores, averages over neighbouring rows, declared training or selection on test jets. Not detectable from
+  the predictions, and therefore left to level 1 or 2: a small neighbour-window admixture, a blend with the public
+  labels, memorised duplicate jets, undeclared use of test jets.
 - [x] Every required citation of the data record appears in the task.
 - [x] Download size and compute in section 3 are measured.
 
@@ -366,5 +398,21 @@ GPU class for training.
 - arXiv:2607.23377v2 (25 Aug 2026), Table 3: independent compilation naming the same best R30 and AUC.
 - S. Gong et al., An Efficient Lorentz Equivariant Graph Neural Network for Jet Tagging (LorentzNet),
   arXiv:2201.08187, Table 1; code and weights at github.com/sdogsq/LorentzNet-release (GPL-3.0).
+- arXiv:2609.26899v1 (independent fine-tuning of OmniLearned-L).
 - The fundamental limit of jet tagging, arXiv:2411.02628 (context: a different, generated sample; no numbers on this
   test set).
+
+## 15. Change note
+
+**0.2 (2026-12-27).** Correction of the record rule.
+- The text of version 0.1 said that a record needs R30 of about 4450. The checker in effect asked for about 5170,
+  because it used the bootstrap error of the submission, which grows with R30. The strong target of 5000 gave
+  100 points and no record.
+- The threshold is now fixed: a record needs R30 ≥ 5000, the same value as the strong target. Text and checker agree.
+- The lower edge of the milestone `consistent-with-public-best` is now fixed at 3329. It was about 2,770, which almost
+  included a result from 2022.
+- Added: chance of a false record and of a missed one, training spread, an independent value for the line model, a note on the AUC of our
+  LorentzNet rerun.
+- Recounted from the three files: the 6,296 duplicate rows are confirmed. Their largest possible effect is now stated.
+- References to a report that is not in this package are replaced by the information itself.
+- Data, split, metric, scoring line and points are unchanged.

@@ -35,7 +35,10 @@ EPS_S = 0.3
 LINE_R30 = 3486.0         # OmniLearned-L, arXiv:2510.24066v2, Table 2 (mean of 5 trainings)
 LINE_SIGMA = 157.0        # std over 5 trainings quoted with the line
 STRONG_R30 = 5000.0       # strong target (task.md section 9)
-K_THRESHOLD = 2.0
+# Record rule (task.md section 9): fixed and inclusive, R30 >= 5000. It equals the strong target, so full points and
+# the record coincide. It does not depend on the submission's own bootstrap error.
+RECORD_R30 = STRONG_R30
+NEAR_LINE_R30 = LINE_R30 - LINE_SIGMA  # 3329: within one printed training spread of the line
 # Secondary reference values (information only)
 BEST_R50 = 693.0          # L-GATr-slim-f.t. 48M, arXiv:2608.02735v1, Table 4
 BEST_AUC = 0.9880         # OmniLearned-M/L, arXiv:2510.24066v2, Table 2
@@ -49,6 +52,15 @@ BOOT_SEED = 20261218
 
 
 VERIFICATION = 0  # set from --verification in main()
+
+
+def decide(r30):
+    """(is_record, milestone) for an R30 value, before the verification gate."""
+    if r30 >= RECORD_R30:
+        return True, "above-scoring-line"
+    if r30 >= NEAR_LINE_R30:
+        return False, "consistent-with-public-best"
+    return False, None
 
 
 def verdict(valid, score=None, improves=False, milestone=None, message=""):
@@ -298,16 +310,9 @@ def main():
     sig50 = float(np.std(boot50[np.isfinite(boot50)], ddof=1)) if a.boot > 1 else float("nan")
     sig30 = float(np.std(boot30[np.isfinite(boot30)], ddof=1)) if a.boot > 1 else float("nan")
 
-    comb = math.sqrt(sig30**2 + LINE_SIGMA**2)
-    improves = (r30 - LINE_R30) > K_THRESHOLD * comb
+    improves, milestone = decide(r30)
     points = float(np.clip(100.0 * (r30 - LINE_R30) / (STRONG_R30 - LINE_R30), 0, 100))
     r30_rep = math.floor(r30)  # conservative rounding (down)
-    if improves:
-        milestone = "above-scoring-line"
-    elif r30 >= LINE_R30 - K_THRESHOLD * comb:
-        milestone = "consistent-with-public-best"
-    else:
-        milestone = None
     would = milestone
     if VERIFICATION < 2:  # public labels, test jets identifiable by content: no milestone or record below level 2
         milestone, improves = None, False
@@ -317,11 +322,11 @@ def main():
     print(f"R50 with QCD reweighted to the top |eta| distribution = {r50_etaw:.1f} (secondary; R50/R50_etaw = {r50 / r50_etaw:.3f})")
     print(f"deduplicated set ({int(keep.sum())} jets not identical to a train/val jet): R30 = {r30_dedup:.1f}, R50 = {r50_dedup:.1f} (secondary)")
     print(f"intra-block score correlation (file-order test) = {icc:.5f} (refused above {MAX_BLOCK_ICC})")
-    print(f"scoring line R30 = {LINE_R30:.0f} +- {LINE_SIGMA:.0f}; record threshold = {K_THRESHOLD} x sqrt({sig30:.0f}^2 + {LINE_SIGMA:.0f}^2) = {K_THRESHOLD * comb:.0f}")
+    print(f"scoring line R30 = {LINE_R30:.0f} +- {LINE_SIGMA:.0f}; a record needs R30 >= {RECORD_R30:.0f}")
     print(f"external data declared: {manifest['external_data']}")
     label = {0: "self-reported", 1: "inference-verified", 2: "reproduced"}[VERIFICATION]
     msg = (f"R30={r30_rep} +- {sig30:.0f} (stat); R50={r50:.1f} +- {sig50:.1f}, AUC={auc:.5f}, R50_etaw={r50_etaw:.1f}, "
-           f"dedup R30={r30_dedup:.0f}; line R30 {LINE_R30:.0f}; {label} on a test set with public labels")
+           f"dedup R30={r30_dedup:.0f}; line R30 {LINE_R30:.0f}, record from {RECORD_R30:.0f}; {label} on a test set with public labels")
     if VERIFICATION < 2 and would:
         msg += f"; would be '{would}' but milestones and records require verification level 2"
     verdict(True, score=round(points, 2), improves=improves, milestone=milestone, message=msg)

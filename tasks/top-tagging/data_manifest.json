@@ -10,7 +10,7 @@
   ],
   "auxiliary_not_task_data": [
     {"name": "lorentznet_release/best-val-model.pt", "source": "github.com/sdogsq/LorentzNet-release @ 14bbe783767a7ff73c4afc15e3e9557414088439, logs/top/pretrained/", "license": "GPL-3.0", "bytes": 947891, "sha256": "fd96288d5a59347c19dfc65e79bc4db95379d3b9d286907dd01b3dd5f8b385c4", "use": "rerun of a public model (reference/lorentznet_rerun.py)"},
-    {"name": "lorentznet_release/score.npy", "source": "same commit", "bytes": 4848128, "sha256": "02b22f166b871fd61ac7bf72564033ddb9bc008fc3efa80f2d77f0f24f9294d6", "use": "released test scores, compared in REPORT.md"},
+    {"name": "lorentznet_release/score.npy", "source": "same commit", "bytes": 4848128, "sha256": "02b22f166b871fd61ac7bf72564033ddb9bc008fc3efa80f2d77f0f24f9294d6", "use": "released test scores, compared in reference/runs/lorentznet/compare.json"},
     {"name": "lorentznet_release/osf/test_c.h5", "source": "https://osf.io/7u3fk (view-only link in the LorentzNet README), converted copy of test.h5", "bytes": 469504660, "sha256": "c4e5a18650a40f4f9fe95a0dd5ca31a10327fcbcec47e64ee7cafd32815e47b3", "use": "checked to be identical in order, labels and four-vectors to test.h5; not needed by the task"}
   ]
 }
