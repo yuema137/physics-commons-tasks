@@ -1,8 +1,12 @@
 #!/usr/bin/env bash
 # Run the two public methods of arXiv:2612.25133 on the events of an input directory, merge them, and score all three.
 #
-#   NEVER RUN ON A GPU. The order of the steps, the options, the restart after a crash and the second run in the same WORK
-#   were tested with stand-ins for the GPU programs. convert_published.py, fit_tracks.py, merge.py and check.py were run for real.
+#   Run on 1,000 test events on 2026-12-27 (one A100; task.md section 10). There the image ran through ACORN_BOX; the branches for
+#   Apptainer and Docker, and the full test set, have not been run. The restart after a crash was tested with stand-ins.
+#
+#   NOT ONLY ALLOWED INPUTS. The public code reads the hits in file order: by sensor, then by simulated time. The task forbids hit order
+#   and time as input. This script reproduces the published numbers; it is not a valid way to make a submission. GraphMF-kNN is
+#   lower without this order (task.md section 10). reference/joined/ runs both methods on the input files of the task.
 #
 # Needs: Linux x86_64, an NVIDIA GPU with CUDA 12, gcc 13, CVMFS (ROOT, Boost, TBB), uv, git, and Apptainer or Docker.
 # See docs/graph_building.md of the public code for these requirements.
@@ -21,7 +25,8 @@
 # Docker of the machine, so prepare on the GPU machine itself.
 #   bash reference/run_references.sh prepare
 #   INPUTS=inputs-val8 DATA=data bash reference/run_references.sh run
-# Without an argument, both stages follow each other.
+# Without an argument, both stages follow each other. "run" can be split: "gpu" ends after the last GPU step, and "cpu" does the rest (track building
+# of the GNN, fit, merge, scores), for example on a cheaper machine.
 #
 # Restart: run the same command again. Finished steps are skipped; an unfinished step starts again from nothing, except the graphs, which
 # continue after the last complete event. Everything that belongs to one input set is in WORK/run-<name of INPUTS>; delete that
@@ -38,10 +43,17 @@
 #   PYTHON    Python 3.12 with requirements.txt and reference/requirements-fit.txt, default python3
 #   THREADS   CPU threads of the track fit, default all. The fit takes about 22 s per event and thread: for the 9,998 test events
 #             about 61 hours per method on one thread
+#   FIT_JOBS  processes of the track fit, default 1. A trimmed test file has about 10 events, and one process uses at most one thread
+#             per event of a file. On 128 cores, 52 processes took 7 minutes per method for 1,000 events
+#   WORKERS   processes of the GNN track building, default 32
+#   ACORN_BOX program that runs its arguments in the Acorn image, for machines without Apptainer and Docker. It must show WORK
+#             at the same path and give access to the GPU. It must exist before "prepare"
+#   SANDBOX   command put in front of the programs that open downloaded checkpoints and maps, for example a bubblewrap script
 #   SIGNED_BY your name. Without it statement.json keeps the example text, and check.py refuses a scored (full test) run
 set -euo pipefail
 STAGE="${1:-all}"
-case "$STAGE" in prepare|run|all) ;; *) echo "usage: run_references.sh [prepare|run|all]" >&2; exit 2;; esac
+case "$STAGE" in prepare|run|gpu|cpu|all) ;; *) echo "usage: run_references.sh [prepare|run|gpu|cpu|all]" >&2; exit 2;; esac
+read -r -a BOX <<< "${SANDBOX:-}"
 HERE="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 if [ "$STAGE" != prepare ]; then
     INPUTS="$(cd -- "${INPUTS:?directory made by make_inputs.py}" && pwd)"
@@ -87,6 +99,8 @@ prepare() {
             apptainer pull --force "$WORK/acorn.part.sif" "docker://$IMAGE"
             mv "$WORK/acorn.part.sif" "$WORK/acorn.sif"
         fi
+    elif [ -n "${ACORN_BOX:-}" ]; then
+        "$ACORN_BOX" /usr/bin/env true || { echo "ACORN_BOX=$ACORN_BOX cannot run a program in $IMAGE" >&2; exit 2; }
     else
         docker image inspect "$IMAGE" >/dev/null 2>&1 || docker pull "$IMAGE"
     fi
@@ -96,7 +110,7 @@ prepare() {
     touch "$WORK/prepared"
     echo "prepared: $WORK"
 }
-if [ "$STAGE" != run ]; then prepare; fi
+case "$STAGE" in prepare|all) prepare;; esac
 if [ "$STAGE" = prepare ]; then exit 0; fi
 [ -f "$WORK/prepared" ] || { echo "$WORK is not prepared; first: bash reference/run_references.sh prepare" >&2; exit 2; }
 
@@ -152,17 +166,19 @@ graphs_ok() { [ -s "$RUN/graphs/manifest.json" ] && covers "$RUN/graphs/testset"
 if ! finished graphs graphs_ok; then
     begin graphs graphs/manifest.json
     ( source scripts/pymmg_env.sh
-      mltr-build-graphs --module-map "$MAP" --events-file "$RUN/events.json" --out "$RUN/graphs" )
+      ${BOX[@]+"${BOX[@]}"} mltr-build-graphs --module-map "$MAP" --events-file "$RUN/events.json" --out "$RUN/graphs" )
     end graphs graphs_ok
 fi
 
 # 2. GraphMF-kNN
 if ! finished knn covers "$RUN/pred/knn" /predictions.parquet; then
-    begin knn pred/knn filter
+    begin knn pred/knn filter local-knn
+    LOCAL=()                                                                    # mltr-infer refuses to run outside Slurm without mltr-local
+    [ -n "${SLURM_JOB_ID:-}" ] || LOCAL=(mltr-local --out "$RUN/local-knn" --minutes 100000 --phase infer --)
     F="$RUN/filter"; mkdir -p "$F"
     ln -s "$(realpath "$(asset calibration.hitfilter.pu200_edgeaware_newgraphs.r97)")" "$F/calibration.json"
     ln -s "$(realpath "$(asset checkpoint.hitfilter.pu200_edgeaware_newgraphs.step023000)")" "$F/source_checkpoint.pt"
-    mltr-infer --checkpoint "$(asset "$KNN")" --manifest "$RUN/graphs/manifest.json" --split test --events "$N" \
+    ${BOX[@]+"${BOX[@]}"} ${LOCAL[@]+"${LOCAL[@]}"} mltr-infer --checkpoint "$(asset "$KNN")" --manifest "$RUN/graphs/manifest.json" --split test --events "$N" \
         --calibration "$F" --object-threshold 0.2 --mask-threshold 0.5 --out "$RUN/pred/knn"
     end knn covers "$RUN/pred/knn" /predictions.parquet
 fi
@@ -173,6 +189,8 @@ acorn() {   # acorn SOURCE_DIR SCRIPT ARGS...
     local env=(/usr/bin/env "PYTHONPATH=$src:$WORK/taf/baselines/acorn:$WORK/taf/packages/tracking_core/src" PYTHONUTF8=1)
     if command -v apptainer >/dev/null; then
         apptainer exec --nv --bind "$WORK" "$WORK/acorn.sif" "${env[@]}" /opt/conda/bin/python "$script" "$@"
+    elif [ -n "${ACORN_BOX:-}" ]; then                                          # a program that runs its arguments in the image
+        "$ACORN_BOX" "${env[@]}" /opt/conda/bin/python "$script" "$@"
     else                                                                        # as this user, so that the files can be deleted again
         docker run --rm --gpus all --pull never --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$WORK:$WORK" -w "$WORK" "$IMAGE" \
             "${env[@]}" /opt/conda/bin/python "$script" "$@"
@@ -185,11 +203,12 @@ if ! finished gnn-cc covers "$RUN/pred/gnn-cc" /edge_scores.pt; then
         --checkpoint "$RUN/gnn.ckpt" --manifest "$RUN/graphs/manifest.json" --split test --events "$N" --out "$RUN/pred/gnn-cc"
     end gnn-cc covers "$RUN/pred/gnn-cc" /edge_scores.pt
 fi
+if [ "$STAGE" = gpu ]; then echo "GPU steps finished: $RUN"; exit 0; fi
 if ! finished gnn covers "$RUN/pred/gnn" /predictions.parquet; then
     begin gnn pred/gnn
     acorn "$WORK/acorn-tracks" "$WORK/taf/baselines/acorn/adapter/rebuild_tracks.py" --manifest "$RUN/graphs/manifest.json" \
         --graph-root "$RUN/graphs" --scores-from "$RUN/pred/gnn-cc" --out "$RUN/pred/gnn" --builder fastwalk \
-        --split test --events "$N" --score-cut-cc 0.075 --walk-min 0.2 --walk-add 0.6
+        --split test --events "$N" --workers "${WORKERS:-32}" --score-cut-cc 0.075 --walk-min 0.2 --walk-add 0.6
     end gnn covers "$RUN/pred/gnn" /predictions.parquet
 fi
 deactivate
@@ -220,7 +239,7 @@ done
 for m in knn gnn; do
     if ! finished "fit-$m" rows_cover "$RUN/fits-$m.parquet"; then
         begin "fit-$m" "fits-$m.parquet"
-        "$PY" reference/fit_tracks.py --taf "$WORK/taf" --data "$DATA" --inputs "$INPUTS" --no-cleanup --threads "$THREADS" \
+        "$PY" reference/fit_parallel.py --jobs "${FIT_JOBS:-1}" --taf "$WORK/taf" --data "$DATA" --inputs "$INPUTS" --no-cleanup --threads "$THREADS" \
             --predictions "$RUN/sub-$m/run0.parquet" --out "$RUN/fits-$m.parquet"
         end "fit-$m" rows_cover "$RUN/fits-$m.parquet"
     fi

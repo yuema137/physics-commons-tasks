@@ -562,8 +562,8 @@ def whole_path(tmp):
          and "achieved=none" in v["message"], v)
     code, v = submit(timing={})
     test("speed: L4", v["valid"] and "achieved=L4" in v["message"] and abs(v["score"] - 10000) < 1, v)
-    code, v = submit(timing={"pass_ns": [10 ** 11] * 10})
-    test("speed: exactly 10 per second is L2", "achieved=L2" in v["message"] and v["score"] == 10.0, v)
+    code, v = submit(timing={"pass_ns": [125 * 10 ** 9] * 10})
+    test("speed: exactly 8 per second is L2", "achieved=L2" in v["message"] and v["score"] == 8.0, v)
     code, v = submit(timing={"card": "other"})
     test("speed: no level on another card", v["valid"] and "achieved=none" in v["message"] and v["score"] is None, v)
     rec = os.path.join(tmp, "record.json")
@@ -713,7 +713,7 @@ def whole_path(tmp):
                        ("binary32 arithmetic", "dtype=np.float32).astype(np.float64)[order]", "dtype=np.float32)[order]"),
                        ("spread divided by n", "/ (self.n - 1) if self.n > 1", "/ self.n if self.n > 1"),
                        ("no N/(N-1)", "Fraction(self.N, self.N - 1) * tot", "tot"),
-                       ("L2 limit of eff_T_90", '"93.01"', '"93.00"'), ("a limit off by little", '"0.475", "0.475", "0.475"', '"0.475", "0.476", "0.475"'),
+                       ("L2 limit of eff_T_90", '"92.55"', '"92.54"'), ("a limit off by little", '"0.475", "0.475", "0.475"', '"0.475", "0.476", "0.475"'),
                        ("NaN charge is a charge", "((c < 0.0) | (c > 0.0))", "(c != 0.0)"),
                        ("eta < 3 includes 3", "(pz2 < SINH2_ETA[5] * pt2)", "(pz2 <= SINH2_ETA[5] * pt2)"),
                        ("ids as int64", "    pid = np.asarray(particle_id, dtype=np.uint64)", "    hit_pid = hit_pid.astype(np.int64)\n    pid = np.asarray(particle_id, dtype=np.uint64).astype(np.int64)"),

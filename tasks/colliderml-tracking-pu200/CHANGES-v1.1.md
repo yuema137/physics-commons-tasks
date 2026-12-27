@@ -1,5 +1,29 @@
 # Changes
 
+## Version 1.1.2, 2026-12-27
+
+Limits changed in four places; the scoring version is 1.1.2. No other rule, limit or formula changed.
+
+| Limit | 1.1.1 | 1.1.2 | Reason |
+|---|---|---|---|
+| Accuracy L2, ε(T, 0.9), mean | 93.01% | **92.55%** | L2 means: matches the best reproducible public method. The published 93.31% of GraphMF-kNN uses the hit order of the files, which this task forbids as input. With allowed inputs and the clean-up the released model reaches 92.85 ± 0.05% on 1,000 test events. The rule "minus 0.3 points" is unchanged |
+| Accuracy L2 to L4, high-pT duplicate rate | 0.92% | **0.20%** | The old value came from numbers without the clean-up, until a measurement existed. Now: 95% upper limit of our measurement plus 0.10 points, rounded up |
+| Accuracy L2 to L4, ε(T, 0.9) in the five \|η\| bins, mean | 93.49 / 91.94 / 86.97 / 93.83 / 95.84% | **93.03 / 91.52 / 86.16 / 93.39 / 95.65%** | Same reason as for L2. The rule "minus 1.0 points" is unchanged, but the reference is now GraphMF-kNN with allowed inputs on 1,000 test events: 94.03 / 92.52 / 87.16 / 94.39 / 96.65 |
+| Speed L2, R | 10 per second | **8 per second** | 10 was slightly faster than the published sum of stage times of the GNN, with nothing for joining the stages. Now: 100.3 ms published + 13.4 ms for joining + 10% margin = 125 ms |
+
+Effect: L2 is easier to reach on both tracks. The \|η\| limits are looser and the high-pT duplicate limit is stricter, for Accuracy L2, L3 and L4. All other limits of L3 and L4, and all limits of L1, are unchanged.
+
+| Part | Other change |
+|---|---|
+| `task.md` section 1 | meaning of the four levels, the same for both tracks |
+| `task.md` section 10 | first results of the released checkpoints on 1,000 test events, on an A100: the published values are reproduced; effect of the hit order and of the clean-up; the merge; joined programs timed on the A100 as an example |
+| Speed track | states that the speed depends on the card. The card for ranked results is still one H100 NVL |
+| `reference/joined/` | new: both published methods as one program from hits to tracks, with allowed inputs only |
+| `reference/run_references.sh` | works outside Slurm; separate stages `gpu` and `cpu`; parallel fits; warning that it uses the hit order |
+| `reference/fit_parallel.py` | new: runs the track fit in several processes |
+| Statements that no checkpoint had been run | corrected |
+| Conformance vectors | made again. Only values that depend on the changed limits changed |
+
 ## Version 1.1.1, 2026-12-24
 
 No rule, limit, conformance vector or verdict changed; the scoring version stays 1.1.

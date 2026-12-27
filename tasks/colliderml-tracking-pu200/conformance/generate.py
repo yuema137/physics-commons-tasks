@@ -420,7 +420,8 @@ def throughputs():
     out = []
     for lev, r in O.RATE.items():
         base = int(1000 * 10 ** 9 / O.Fraction(r))
-        noise = [rng.randint(-base // 100, base // 100) for _ in range(10)]
+        span = 10 ** 9 if lev == "L2" else base // 100          # L2: as in scoring version 1.1, so that the other cases keep their random numbers
+        noise = [rng.randint(-span, span) for _ in range(10)]
         lo, hi = 0, base // 2                                   # smallest speed-up in ns that reaches the level
         f = lambda d: O.throughput([base + z - d for z in noise], 1000)
         while hi - lo > 1:
@@ -431,8 +432,8 @@ def throughputs():
             out.append({"note": f"{lev} {'reached' if d == hi else 'missed by one nanosecond per pass'}", "events": 1000,
                         "pass_ns": [base + z - d for z in noise], "R": num(q["mean"]), "lower": num(O.bounds(q)[0]),
                         "holds": {v: O.holds(q, ">=", x) for v, x in O.RATE.items()}})
-    q = O.throughput([10 ** 11] * 10, 1000)
-    out.append({"note": "exactly 10 events per second", "events": 1000, "pass_ns": [10 ** 11] * 10, "R": num(q["mean"]),
+    q = O.throughput([125 * 10 ** 9] * 10, 1000)
+    out.append({"note": "exactly 8 events per second", "events": 1000, "pass_ns": [125 * 10 ** 9] * 10, "R": num(q["mean"]),
                 "lower": num(O.bounds(q)[0]), "holds": {v: O.holds(q, ">=", x) for v, x in O.RATE.items()}})
     return out
 
@@ -615,7 +616,7 @@ def generator():
 
 
 def main():
-    v = {"scoring_version": "1.1", "constants": constants(), "limits": limits(), "selection": selection(), "rows": rows_cases(),
+    v = {"scoring_version": "1.1.2", "constants": constants(), "limits": limits(), "selection": selection(), "rows": rows_cases(),
          "files": files(), "events": events(), "metrics": metrics(), "levels": levels(), "verdicts": verdicts(),
          "throughput": throughputs(), "agreement": agreements(), "quantiles": quantiles(), "documents": documents(), "generator": generator()}
     with open(os.path.join(HERE, "vectors.json"), "w", encoding="utf-8") as f:

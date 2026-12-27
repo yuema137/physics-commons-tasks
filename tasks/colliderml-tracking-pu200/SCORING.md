@@ -1,6 +1,6 @@
 # Scoring definition of `colliderml-tracking-pu200`
 
-Scoring version 1.1, 2026-12-23. This text defines the verdict, from file bytes to level. Any program in any language that
+Scoring version 1.1.2, 2026-12-27. This text defines the verdict, from file bytes to level. Any program in any language that
 follows it gives the same verdict. `check.py` is one such program; if it differs from this text, the text decides and the
 program is corrected. `conformance/vectors.json` holds test values (section 11).
 
@@ -278,7 +278,7 @@ Integers and texts are as in section 2. Everything else is a refusal (rule 15). 
 The limit L on R is met if R ≥ L and (R − L)² ≥ q²·V, in exact arithmetic. The times are measured, so another machine gives other times. What is
 fixed is the procedure:
 
-1. Card: one NVIDIA H100 NVL, name as printed by `nvidia-smi` (`NVIDIA H100 NVL`). Its default power limit. No other program on the card or on the CPU threads used.
+1. Card: one NVIDIA H100 NVL, name as printed by `nvidia-smi` (`NVIDIA H100 NVL`), because speed depends on the card. Submissions are timed on the same card so that they can be compared; no rate is converted from another card. The A100 times in `task.md` section 10 are a worked example and carry no level. Its default power limit. No other program on the card or on the CPU threads used.
    The process is limited to 16 CPU threads. Other cards are listed without a level and without a score.
 2. Before timing: load the program and the weights; put the hit arrays of the first 1,000 scored test events, in increasing event id, in CPU memory; run
    100 other events as warm-up.
@@ -334,20 +334,20 @@ All 77 limits. They are exact decimals, in percent for efficiencies and rates, p
 
 | Track | Metric | Side | L1 | L2 | L3 | L4 |
 |---|---|---|---|---|---|---|
-| accuracy | `eff_T_90` | at least | 82.8 bound | 93.01 mean | 94.3 bound | 97.5 bound |
+| accuracy | `eff_T_90` | at least | 82.8 bound | 92.55 mean | 94.3 bound | 97.5 bound |
 | accuracy | `eff_high_pT_90` | at least | none | 89.9 mean | 89.9 bound | 93.2 bound |
 | accuracy | `eff_T_50` | at least | 95.9 bound | 98.4 mean | 98.4 bound | 98.4 bound |
 | accuracy | `fake_rate` | at most | 3.4 bound | 0.475 mean | 0.475 bound | 0.475 bound |
 | accuracy | `fakes_per_event` | at most | 52 bound | 4.33 mean | 4.33 bound | 4.33 bound |
 | accuracy | `duplicate_rate_T` | at most | 0.606 bound | 0.606 mean | 0.606 bound | 0.606 bound |
 | accuracy | `duplicates_per_event_T` | at most | 5.09 bound | 5.09 mean | 5.09 bound | 5.09 bound |
-| accuracy | `duplicate_rate_high_pT` | at most | none | 0.92 mean | 0.92 bound | 0.92 bound |
-| accuracy | `eff_eta0_90` | at least | none | 93.49 mean | 93.49 mean | 93.49 mean |
-| accuracy | `eff_eta1_90` | at least | none | 91.94 mean | 91.94 mean | 91.94 mean |
-| accuracy | `eff_eta2_90` | at least | none | 86.97 mean | 86.97 mean | 86.97 mean |
-| accuracy | `eff_eta3_90` | at least | none | 93.83 mean | 93.83 mean | 93.83 mean |
-| accuracy | `eff_eta4_90` | at least | none | 95.84 mean | 95.84 mean | 95.84 mean |
-| speed | `R` | at least | 3.6 bound | 10 bound | 100 bound | 1000 bound |
+| accuracy | `duplicate_rate_high_pT` | at most | none | 0.20 mean | 0.20 bound | 0.20 bound |
+| accuracy | `eff_eta0_90` | at least | none | 93.03 mean | 93.03 mean | 93.03 mean |
+| accuracy | `eff_eta1_90` | at least | none | 91.52 mean | 91.52 mean | 91.52 mean |
+| accuracy | `eff_eta2_90` | at least | none | 86.16 mean | 86.16 mean | 86.16 mean |
+| accuracy | `eff_eta3_90` | at least | none | 93.39 mean | 93.39 mean | 93.39 mean |
+| accuracy | `eff_eta4_90` | at least | none | 95.65 mean | 95.65 mean | 95.65 mean |
+| speed | `R` | at least | 3.6 bound | 8 bound | 100 bound | 1000 bound |
 | speed | `eff_T_90` | at least | 91.7 bound | 91.7 bound | 92.3 bound | 92.3 bound |
 | speed | `eff_high_pT_90` | at least | 85.9 bound | 85.9 bound | 89.9 bound | 89.9 bound |
 | speed | `eff_T_50` | at least | 98.4 bound | 98.4 bound | 98.4 bound | 98.4 bound |
@@ -405,7 +405,7 @@ Names of counts, per event: `events` = 1; `tracks` = K_ev; `fakes` = F_ev; `N_S`
 
 A program conforms if it gives every exact value, and every reported value within its tolerance. `python conformance/run.py` does this for `check.py`.
 
-**Status of a second program.** A Rust program written by another author from an earlier state of this text, without seeing `check.py`, passes all vectors except 9 of the 174 `documents` cases, which test refusal rules that were added after it was written.
+**Status of a second program.** A Rust program written by another author from an earlier state of this text, without seeing `check.py`, passed all vectors of scoring version 1.1 except 9 of the 174 `documents` cases, which test refusal rules that were added after it was written. It has not been run with the new limits of version 1.1.2.
 
 ## 12. The track fit
 
@@ -421,3 +421,4 @@ For this reason the efficiency after the fit and the resolutions are **reported,
 |---|---|
 | 1.1 | first strict definition; see `CHANGES-v1.1.md` for the differences from `task.md` 1.0 and their effect |
 | 1.1, note of 2026-12-24 | note on ties in section 5 (package version 1.1.1). No rule, limit or vector changed |
+| 1.1.2 | four groups of limits of section 10: Accuracy L2 of `eff_T_90` from 93.01 to 92.55; Speed L2 of `R` from 10 to 8; `duplicate_rate_high_pT` of Accuracy L2 to L4 from 0.92 to 0.20; `eff_eta0_90` to `eff_eta4_90` of Accuracy L2 to L4 from 93.49 / 91.94 / 86.97 / 93.83 / 95.84 to 93.03 / 91.52 / 86.16 / 93.39 / 95.65. No other rule or limit changed. The vectors that depend on these limits were made again |

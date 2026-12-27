@@ -10,7 +10,7 @@ import math
 
 import numpy as np
 
-SCORING_VERSION = "1.1"
+SCORING_VERSION = "1.1.2"
 
 # --- constants (SCORING.md section 3); binary64 values given in hexadecimal --------------------------------------
 SINH2_ETA = [0.0] + [float.fromhex(h) for h in (
@@ -361,15 +361,15 @@ def _table(rows):
 
 
 ACCURACY = _table([
-    ("eff_T_90", ">=", ("82.8", "93.01", "94.3", "97.5")),
+    ("eff_T_90", ">=", ("82.8", "92.55", "94.3", "97.5")),
     ("eff_high_pT_90", ">=", (None, "89.9", "89.9", "93.2")),
     ("eff_T_50", ">=", ("95.9", "98.4", "98.4", "98.4")),
     ("fake_rate", "<=", ("3.4", "0.475", "0.475", "0.475")),
     ("fakes_per_event", "<=", ("52", "4.33", "4.33", "4.33")),
     ("duplicate_rate_T", "<=", ("0.606",) * 4),
     ("duplicates_per_event_T", "<=", ("5.09",) * 4),
-    ("duplicate_rate_high_pT", "<=", (None, "0.92", "0.92", "0.92"))])
-ETA_LIMITS = ("93.49", "91.94", "86.97", "93.83", "95.84")      # Accuracy L2 to L4, mean over runs
+    ("duplicate_rate_high_pT", "<=", (None, "0.20", "0.20", "0.20"))])
+ETA_LIMITS = ("93.03", "91.52", "86.16", "93.39", "95.65")      # Accuracy L2 to L4, mean over runs
 SPEED = _table([
     ("eff_T_90", ">=", ("91.7", "91.7", "92.3", "92.3")),
     ("eff_high_pT_90", ">=", ("85.9", "85.9", "89.9", "89.9")),
@@ -378,7 +378,7 @@ SPEED = _table([
     ("fakes_per_event", "<=", ("22.9", "22.9", "4.33", "4.33")),
     ("duplicate_rate_T", "<=", ("0.606",) * 4),
     ("duplicates_per_event_T", "<=", ("5.09",) * 4)])
-SPEED_R = {"L1": "3.6", "L2": "10", "L3": "100", "L4": "1000"}
+SPEED_R = {"L1": "3.6", "L2": "8", "L3": "100", "L4": "1000"}
 AGREE_METRICS = ("eff_T_90", "eff_high_pT_90", "eff_T_50", "fake_rate", "duplicate_rate_T")
 AGREE_PP = Fraction("0.1")
 

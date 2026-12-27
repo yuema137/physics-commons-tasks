@@ -8,9 +8,9 @@
 | `check.py`, `split_check.py` | score a submission; check the training manifest |
 | `verify_ckf.py` | compare the scoring with published counts, using the released tracks |
 | `example/` | a weak but complete CPU track finder, submission templates, timing script |
-| `reference/` | published methods, track fit, merge |
+| `reference/` | published methods, track fit, merge; `reference/joined/`: both published methods as one program from hits to tracks |
 
-You need Python 3.12 or newer on Linux or macOS. No login, no GPU for anything on this page except `reference/run_references.sh` and
+You need Python 3.12 or newer on Linux or macOS. No login, no GPU for anything on this page except the published methods (section 6) and
 a result on the Speed track. Run all commands from this directory.
 
 ## 1. Install (1 minute, 0.4 GB)
@@ -44,7 +44,7 @@ Expected:
 - `{"valid": true, ... "score": null, ... "message": "pipeline test, no score; ..."}`
 
 Sections 1 and 2 were run in new environments (Python 3.12) on macOS arm64, Linux arm64 and emulated Linux x86-64 on 2026-12-23: same predictions and same metrics.
-The final programs were run again on both Linux platforms with these results, using the sample already downloaded, and the tests on all three. A native x86-64 machine has not been tried. On a busy machine the timing step can take several minutes.
+The final programs were run again on both Linux platforms with these results, using the sample already downloaded, and the tests on all three. Version 1.1.2 also gave the same results, and passed all tests, on a native Linux x86-64 machine (Python 3.12, 2026-12-27). On a busy machine the timing step can take several minutes.
 
 **This is a pipeline test and gives no score.** To see good tracks go through the same path, score the released Kalman-filter tracks
 (`eff_T_50` 95.8, `eff_T_90` 83.4):
@@ -86,12 +86,16 @@ python download.py full --shards 0-9        # 1,000 events, 15 GB; checksums, an
 | Test inputs | `python make_inputs.py --data data --split test --out inputs-test` | 40 GB of disk |
 | Score | `python check.py my-submission --inputs inputs-test --data data --jobs 3` | about 15 minutes per run and process, 1 to 2 GB of memory per process |
 
-These numbers are estimates from small samples; **the full scoring has not been run**. For Speed, first run on the named card:
+These numbers are estimates from small samples; **the full scoring has not been run**. The largest test is 1,000 of the 9,998 events, with the released checkpoints (section 6). For Speed, first run on the named card:
 
 ```bash
 python example/time_it.py --module my_module --artifacts weights --inputs inputs-test --warmup inputs-val \
     --submission my-submission --batch 8 --card "NVIDIA H100 NVL"
 ```
+
+**The speed depends on the card.** Submissions are timed on one NVIDIA H100 NVL, so that they can be compared; we do not convert rates between cards. A worked reference
+example: joined programs of the published methods reached 4.37 (GNN) and 1.78 (GraphMF-kNN) events per second on one A100 with 80 GB, at batch size 1, on 1,000 test
+events and on a shared node (`task.md` section 10). These numbers carry no level.
 
 The submission must have `"track": "speed"` before you time it. The verdict is the last line, one JSON object. The level is `achieved=` in its `message`, and `achieved_level`
 in the file of `--out` (default `metrics.json`). `level` and `milestone` in the verdict line are always null; they belong to the format of the physics-commons platform. Exit code 1 means refused, with the reason in `message`; exit code 2 means
@@ -127,7 +131,9 @@ python reference/fit_tracks.py --taf work/taf --data sample-data --inputs inputs
 This takes about two minutes and prints `7461 tracks, 7461 fitted, 4815 passed`; the efficiency after the fit is 94.02%.
 
 `reference/run_references.sh` gets the public code and checkpoints of arXiv:2612.25133, runs GraphMF-kNN and the GNN on a GPU, converts their output,
-fits and merges the tracks, and scores all three. It declares the released checkpoints as public weights, so level 1 is the most it can reach. It reads the files of `download.py`.
+fits and merges the tracks, and scores all three. **It builds its graphs from the original files, so the methods see the hit order, which this task
+forbids as input.** Use it to compare with the published numbers. For results with allowed inputs only, use `reference/joined/`: it reads the shuffled inputs of this task.
+GraphMF-kNN loses 0.3 to 0.5 points of ε(T, 0.9) that way, and the GNN 0.06 (`task.md` section 10). The script declares the released checkpoints as public weights, so level 1 is the most it can reach. It reads the files of `download.py`.
 It needs Linux x86-64, an NVIDIA GPU, CVMFS and a container program; see its first lines. Start with eight validation events:
 
 ```bash
@@ -137,10 +143,10 @@ bash reference/run_references.sh prepare                 # needs the internet, n
 INPUTS=inputs-val8 DATA=data bash reference/run_references.sh run      # needs the GPU, no internet
 ```
 
-The full test set runs in the same way with `INPUTS=inputs-test` and needs up to 240 GB for graphs, scores and fits and 20 GB for clones and the container image. With the trimmed test and validation data (240 GB)
-and the input files (48 GB), plan 800 GB of disk (estimates). After a crash, run the same command again; finished steps are skipped.
-**It has never been run on a GPU.** The order of the steps, a trial followed by a full run, and a crash in every step were tested with stand-ins for the GPU programs; conversion, fit, merge and scoring
-were run for real on a CPU with the released Kalman-filter tracks.
+The full test set runs in the same way with `INPUTS=inputs-test`. From our run on 1,000 events we estimate 0.5 TB of disk (trimmed data 0.22, graphs, scores and fits 0.22, inputs 0.04, software 0.03),
+about 10 GPU-hours on an A100 and about 4.5 hours on a node with 128 CPU cores, mostly for the track fit. Set `FIT_JOBS` to run several fits at once. After a crash, run the same command again; finished steps are skipped.
+**Tested on 1,000 test events with one A100**, before the last edits of the script: it reproduces the published values of both methods (`task.md` section 10). This version adds the separate stages `gpu` and `cpu`, the call
+outside Slurm that the public tool needs, and parallel fits. The version in this package has not been run again from start to end, and the full test set has not been run.
 `paper_split.py` (needs PyTorch) rebuilds the paper's training list.
 
 ## 7. Overlap search: opens `ttbar_pu0` for training

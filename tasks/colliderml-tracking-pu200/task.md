@@ -1,6 +1,6 @@
 # Track finding at pileup 200 on ColliderML: more complete tracks, or good tracks fast enough for a trigger
 
-Version 1.1.1, 2026-12-24. "Not yet computed" marks values that nobody has measured; the procedure is given. Section 14
+Version 1.1.2, 2026-12-27. "Not yet computed" marks values that nobody has measured; the procedure is given. Section 14
 lists what is not yet available. `SCORING.md` defines the scoring exactly and decides in case of doubt; `README.md` gives
 the commands; `CHANGES-v1.1.md` lists the changes. The place of every number is in `sources.md`. "Our own
 pre-publication test" means a check we made on part of the released data; method and sample are given.
@@ -15,15 +15,16 @@ pre-publication test" means a check we made on part of the released data; method
 | Kind | `reconstruction` |
 | Data origin | `released simulation` (ColliderML Release 1, Geant4, used as released) |
 | Proposer(s) | Yue Ma &#124; Halıcıoğlu Data Science Institute, University of California San Diego &#124; &#124; yuema137 &#124; proposer |
-| Version | 1.1.1, 2026-12-24 (scoring version 1.1) |
+| Version | 1.1.2, 2026-12-27 (scoring version 1.1.2) |
 
 | Track | Ranked quantity | L1 | L2 | L3 | L4 |
 |---|---|---|---|---|---|
-| Accuracy | tight efficiency ε(T, 0.9) | 82.8% | match 93.31% | 94.3% | 97.5%, and 93.2% at high momentum |
-| Speed | events per second on one H100 NVL, hits to track list, at fixed quality | 3.6 | 10 | 100 | 1,000 |
+| Accuracy | tight efficiency ε(T, 0.9) | 82.8% | 92.55% | 94.3% | 97.5%, and 93.2% at high momentum |
+| Speed | events per second, hits to track list, at fixed quality. Measured on one H100 NVL, because speed depends on the card | 3.6 | 8 | 100 | 1,000 |
 
-All are one-sided 95% bounds, except Accuracy L2, which uses the mean over training seeds. Section 9 has the full
-conditions.
+**The levels mean the same on both tracks.** L1: a complete result at the level of an established weaker or slower method. L2: matches the best
+reproducible public method. L3: clearly better. L4: a major breakthrough. All are one-sided 95% bounds, except Accuracy L2, which uses
+the mean over training seeds. Section 9 has the full conditions.
 
 ## Anti-reward-hacking rules
 
@@ -259,8 +260,8 @@ Two steps come first, for submissions and references alike:
 
 All metrics use the kept tracks. For the references, the rank is the number of hits, largest first (the public code
 does not write out a score per track). Ties go to the smaller track label. In our own test on 500
-events of the CKF tracks, the clean-up changed no count. Its effect on GraphMF-kNN, which has more duplicates, is not
-yet computed.
+events of the CKF tracks, the clean-up changed no count. On 1,000 events it lowers ε(T, 0.9) of GraphMF-kNN by
+0.14 pp (section 10).
 
 For a track t with n_t hits, let p be the particle with most hits on t (ties: smaller `particle_id`), and m the number
 of its hits on t.
@@ -321,6 +322,9 @@ uncertainties, so these widths compare track finders and are not the detector's 
 The named card is one **NVIDIA H100 NVL**, the card of the published timings, with 16 CPU threads (our choice). Results
 on other cards are welcome and are listed, but levels are set on this card. CPU model, driver, power limit and software
 versions are reported.
+
+**The speed depends on the card.** We do not convert a rate from one card to another. Submissions are timed on one
+H100 NVL, so that they can be compared. Section 10 has a worked reference example on an A100; it carries no level.
 
 **The clock covers the full process.** It starts when the hit arrays are in CPU memory and stops when the final track
 lists are in CPU memory. Filtering, graph building, all networks, track building, clean-up and all transfers are inside.
@@ -453,24 +457,27 @@ Accuracy L2, where every limit applies to the mean over the reported runs.
 
 | Metric | L1 | L2 | L3 | L4 |
 |---|---|---|---|---|
-| **ε(T, 0.9)** at least [%] | 82.8 | 93.01 (mean) | 94.3 | 97.5 |
+| **ε(T, 0.9)** at least [%] | 82.8 | 92.55 (mean) | 94.3 | 97.5 |
 | ε_high at least [%] | reported | 89.9 | 89.9 | **93.2** |
 | ε(T, 0.5) at least [%] | 95.9 | 98.4 | 98.4 | 98.4 |
 | Fake rate at most [%] | 3.4 | 0.475 | 0.475 | 0.475 |
 | Fakes per event at most | 52 | 4.33 | 4.33 | 4.33 |
 | Duplicate rate at most [%] | 0.606 | 0.606 | 0.606 | 0.606 |
 | Duplicates per event at most | 5.09 | 5.09 | 5.09 | 5.09 |
-| High-pT duplicate rate at most [%] | reported | 0.92 | 0.92 | 0.92 |
-| ε(T, 0.9) in each \|η\| bin, mean over runs, at least [%] | reported | 93.49 / 91.94 / 86.97 / 93.83 / 95.84 | same | same |
+| High-pT duplicate rate at most [%] | reported | 0.20 | 0.20 | 0.20 |
+| ε(T, 0.9) in each \|η\| bin, mean over runs, at least [%] | reported | 93.03 / 91.52 / 86.16 / 93.39 / 95.65 | same | same |
 
-- **Reference values.** The |η| limits are the published GraphMF-kNN values of section 10 minus 1.0 pp, in the same bin
-  order. They stay fixed. No high-pT duplicate rate is published. Until it is measured, the limit is 0.92%: the
-  published GraphMF-kNN rate for hard-scatter particles, 0.82%, plus 0.10 pp. Once measured after the clean-up, the
-  limit becomes that value plus 0.10 pp. A level given before then stays valid.
+- **Reference values.** The |η| limits are our measured values of GraphMF-kNN with allowed inputs (94.03 / 92.52 / 87.16 / 94.39 / 96.65 on
+  1,000 test events, section 10) minus 1.0 pp, in the bin order of section 10. They stay fixed. Before version 1.1.2 they were the published values minus 1.0 pp, that is
+  93.49 / 91.94 / 86.97 / 93.83 / 95.84. The published values use the forbidden hit order. The new limits also make these lines easier for L3 and L4. The high-pT duplicate rate is not published. With allowed inputs and after the
+  clean-up, GraphMF-kNN has 1 duplicate among 6,425 tracks of high-pT particles in our 1,000 events. So small a count can be chance. We therefore
+  use its 95% upper limit, 0.074%, plus 0.10 pp, rounded up: **0.20%**. Before version 1.1.2 the limit was 0.92%, from values without the clean-up.
 - **L1** is the level of the released Kalman-filter (CKF) tracks. The limit is set slightly below their 82.92%, so that
   they pass it themselves.
-- **L2** matches the best published method, GraphMF-kNN: the mean is at least 93.31% minus 0.3 pp.
-- **L3** is a clear step, about 1 pp above the best published value.
+- **L2** matches the best public method when it gets only allowed inputs: GraphMF-kNN with 92.85%, minus 0.3 pp, is 92.55%. The
+  92.85% are our measurement on 1,000 test events (section 10). Before version 1.1.2 the limit was 93.01%, from the published
+  93.31%. That number includes the hit order of the files, which this task forbids as input, and has no clean-up.
+- **L3** is a clear step, about 1 pp above the best published value and 1.5 pp above the reference of L2. This limit has not been changed.
 - **L4** would be an important advance for collider physics. *Illustrative conversion:* if a final state needs six
   tracks and each is found independently with the efficiency of section 7, going from 93.31% to 97.5% changes the
   acceptance by (0.975/0.9331)⁶ = 1.30. That is 30% more signal events from the same collisions. It is not a physics
@@ -484,9 +491,9 @@ with a non-public calibration by cluster size.
 
 | Metric | L1 | L2 | L3 | L4 |
 |---|---|---|---|---|
-| **R** at least [events per second per H100 NVL] | 3.6 | 10 | **100** | **1,000** |
-| Average time per event | 275 ms | 100 ms | 10 ms | 1 ms |
-| GPUs for 750,000 events per second | 206,000 | 75,000 | 7,500 | 750 |
+| **R** at least [events per second per H100 NVL] | 3.6 | 8 | **100** | **1,000** |
+| Average time per event | 275 ms | 125 ms | 10 ms | 1 ms |
+| GPUs for 750,000 events per second | 206,000 | 94,000 | 7,500 | 750 |
 | Quality reference | GNN | GNN | GraphMF-kNN | GraphMF-kNN |
 | ε(T, 0.9) at least [%] (reference − 1.0 pp) | 91.7 | 91.7 | 92.3 | 92.3 |
 | ε_high at least [%] (reference − 1.0 pp) | 85.9 | 85.9 | 89.9 | 89.9 |
@@ -496,8 +503,19 @@ with a non-public calibration by cluster size.
 | Duplicate rate at most [%]; per event | 0.606; 5.09 | same | same | same |
 
 - **L1** is a complete, joined and reproducible program at a published quality, at the summed stage time of GraphMF-kNN.
-- **L2** matches the summed stage time of the fastest published method, the GNN.
-- **L3 and L4** need the better quality of GraphMF-kNN, at about 27 and 275 times its published speed.
+- **L2** matches the fastest reproducible public method, the GNN, as one complete program. The limit is lenient on purpose:
+
+  | Step | Time per event |
+  |---|---|
+  | Published H100 medians of the GNN: graph 42.9, network 28.8, track building 28.6 ms | 100.3 ms |
+  | Joining: on our A100 the complete program needs 13.4 ms more than the sum of the same three stages (228.9 against 215.5 ms, means against medians) | + 13.4 ms |
+  | Margin of 10% (our choice), for differences between machines and because a mean is larger than a median | + 11.4 ms |
+  | Sum, and limit | 125 ms, **8 events per second** |
+
+  Only this extra time is taken from the A100. No A100 time was scaled to the H100. Before version 1.1.2 the limit was 10 events per second,
+  slightly faster than the published sum, with nothing for joining. In our 1,000 events the GNN with allowed inputs passes all quality limits of L1 and L2.
+- **L3 and L4** need the better quality of GraphMF-kNN, at about 27 and 275 times its published speed. The quality limits come from the
+  published values and have not been changed. With allowed inputs GraphMF-kNN has 92.85 ± 0.05 and ε_high 90.6 ± 0.4 on our 1,000 events.
 
 **Where the GPU numbers come from.** GPUs needed = event rate / R. CMS gives 750 kHz as the maximum Level-1 accept rate
 at pileup 200. We assume that every accepted event is tracked in full, that GPUs are always busy, and that this
@@ -569,12 +587,47 @@ pileup 200.
 **Not measured yet.** These values will come from running the released checkpoints (Zenodo
 10.5281/zenodo.25206338) and code through `check.py`:
 
-- all values after the clean-up, high-pT duplicate rates, and event errors;
-- throughput and end-to-end latency as defined in 7.4. The published times are sums of separately timed stages, some
-  with input already on the GPU, and the networks and the GNN track builder ran under different PyTorch versions. **No
-  end-to-end time of a joined program is published**;
+- all values after the clean-up, high-pT duplicate rates, and event errors on the full test set. Values on 1,000 events are below;
 - integrated mean purity and completeness (published only as curves), selection D and parameter counts;
-- the merge below.
+- the merge below on the full test set.
+
+### Measured on a subset: hit order, clean-up and merge
+
+We ran the two released checkpoints on **1,000 of the 9,998 scored test events**, on an NVIDIA A100. The events were fixed before any
+result: all scored test events of files 5, 15, ..., 995 and 29 more. These are public weights on a subset, so they have **no
+official level**. Errors are one standard deviation from the scatter between events. They contain no training-seed spread.
+
+**The published numbers are reproduced.** Counted without the clean-up, as published, ε(T, 0.9) is 93.33 ± 0.04 for GraphMF-kNN (published 93.31),
+92.75 ± 0.04 for the GNN (92.73) and 82.84 ± 0.05 for the CKF tracks (82.92).
+
+**GraphMF-kNN uses the hit order, which this task forbids as input.** The public code reads the hits in file order: by sensor, then by
+simulated time. With the shuffled hits of our input files, ε(T, 0.9) is 92.65 instead of 93.19 (difference −0.54 ± 0.02). An order made from
+allowed inputs recovers part of this. We compared seven such orders on 450 validation events, chose one (by sensor, then by azimuth), and ran it once on
+the 1,000 test events. It gives **92.85**, still −0.34 ± 0.02 against the file order. The GNN changes by only −0.06 ± 0.01 when shuffled.
+
+All values below include the clean-up of section 7.1.
+
+| Metric | GraphMF-kNN, file order (forbidden input) | GraphMF-kNN, allowed inputs | GNN, allowed inputs | Merge, allowed inputs |
+|---|---|---|---|---|
+| ε(T, 0.9) | 93.19 ± 0.04 | 92.85 ± 0.05 | 92.69 ± 0.04 | 93.88 ± 0.03 |
+| ε(T, 0.5) | 98.92 ± 0.01 | 98.92 ± 0.01 | 99.58 ± 0.01 | 99.64 ± 0.01 |
+| ε_high | 91.0 ± 0.4 | 90.6 ± 0.4 | 87.5 ± 0.5 | 91.3 ± 0.4 |
+| Fake rate | 0.334 ± 0.006 | 0.343 ± 0.007 | 1.278 ± 0.010 | 1.366 ± 0.010 |
+| Fakes per event | 3.05 ± 0.06 | 3.13 ± 0.07 | 18.15 ± 0.16 | 19.45 ± 0.18 |
+| Duplicate rate, T | 0.004 ± 0.001 | 0.005 ± 0.001 | 0.018 ± 0.001 | 0.010 ± 0.001 |
+| ε(T, 0.9), \|η\| 0–0.6 / 0.6–1.2 / 1.2–1.8 / 1.8–2.4 / 2.4–3 | 94.31 / 92.78 / 87.79 / 94.81 / 96.76 | 94.03 / 92.52 / 87.16 / 94.39 / 96.65 | 92.49 / 90.57 / 89.68 / 95.15 / 96.36 | 93.97 / 92.68 / 90.92 / 95.69 / 96.71 |
+| High-pT duplicate rate | 0 (none of 6,431) | 0.016 ± 0.016 | 0.031 ± 0.022 | 0.046 ± 0.027 |
+
+- **GraphMF-kNN with allowed inputs meets every limit of Accuracy L2** on these events. With shuffled hits it also meets them (ε(T, 0.9) = 92.65 ± 0.05).
+- *Reason.* The network picks 16 neighbours for each hit by a similarity in 16-bit precision. In three events that we looked at, 96 to 97% of the hits
+  had a tie for the last place at the first such step, and ties are resolved by the position in the list. With 32 bits (a check on the 450 validation events only), shuffled hits gain 0.29 points
+  and a sorted order adds nothing more. The file order is still 0.15 better. So ties explain about half of the loss, and the rest is
+  unexplained. The public training code keeps the file order too, so the network was probably trained with it.
+- The clean-up lowers ε(T, 0.9) of GraphMF-kNN by 0.14 pp and removes nearly all its duplicates. It changes no count of the GNN and the CKF tracks.
+- *Limit of the choice of order.* Most validation events were probably training events of the checkpoint (section 5), so validation scores are too high. They can rank the orders;
+  they do not predict the test value.
+
+### Speed
 
 **Published stage times**, H100 NVL medians [ms]:
 
@@ -583,19 +636,39 @@ pileup 200.
 | GNN | 43 | 29 | 29 | 101 |
 | GraphMF-kNN | 43 | 88 (filter) + 144 | none listed | 275 |
 
-**Merge of the two public checkpoints: a reference not yet measured.** The two methods lose different particles.
+**Worked reference example on an A100. It carries no level.** We joined the public stages of each method into one
+program (`reference/joined/`) and timed it with `example/time_it.py`. Conditions: one NVIDIA A100-SXM4 with 80 GB, 500 W;
+batch size 1; 10 passes over our subset of 1,000 test events, not the first 1,000 of the list; 85 warm-up events; 16 CPU
+threads of a shared node, with other users' jobs on its other cards; no overlap of stages and no tuning for speed.
+
+| A100, 80 GB | GNN | GraphMF-kNN |
+|---|---|---|
+| Events per second | 4.37 | 1.78 |
+| Average time per event [ms] | 229 | 563 |
+| Single event, 16th / 50th / 84th / 99th percentile [ms] | 172 / 224 / 285 / 381 | 393 / 531 / 729 / 1,093 |
+| Median stage times [ms]: graph / filter / network / track building / other | 69 / none / 116 / 31 / 7 | 71 / 194 / 263 / none / 5 |
+
+The speed depends on the card, so these numbers cannot be compared with the H100 times above. Submissions are timed on one
+H100 NVL. The Speed levels L1 and L2 come from the published H100 sums; L2 also allows for joining (section 9). The sums are published times of separate stages, some
+with input already on the GPU and under different PyTorch versions; they are not measurements by us.
+
+**Merge of the two public checkpoints.** The two methods lose different particles.
 Choosing the better one in each |η| bin already gives 93.77%, against 93.31% (our calculation from the published counts
 per bin). Procedure:
 
 1. Run both released checkpoints on the scored test events. The merge has no free setting to tune, so one run is enough.
    Validation events are not suitable here, because the checkpoints were probably trained on most of them (section 5).
-   `reference/run_references.sh` is a script for this; it has never been run, because it needs a GPU.
+   `reference/run_references.sh` does this with the file order. `reference/joined/`, `reference/fit_tracks.py` and `reference/merge.py` do it
+   with allowed inputs.
 2. Take all tracks of both and fit each as in 7.3. Rank tracks whose fit returned a result before the others, then by number of hits (more
    first), then by χ² per degree of freedom (smaller first), then GraphMF-kNN before GNN, then by smaller label.
 3. Apply the clean-up of 7.1 and score. Publish the result next to both single methods on the same events.
 4. If the merge beats GraphMF-kNN within the L2 limits, list it as the best known reference. If this happens before the
    first result at L2 or above is accepted, set L2 to its value minus 0.3 pp, and L3 to the larger of 94.3% and its
-   value plus 0.5 pp. L4 does not change. Otherwise all levels stay at the published numbers.
+   value plus 0.5 pp. L4 does not change. Otherwise the merge changes no level.
+
+**Result on 1,000 events: the merge changes no level.** With allowed inputs it reaches 93.88 ± 0.03, which is +1.03 ± 0.03 against GraphMF-kNN alone. But its fake
+rate is 1.37% with a limit of 0.475%, and it has 19.5 fakes per event with a limit of 4.33.
 
 **The CKF tracks set L1 only. They are not the line to beat.** They differ from the ML methods in two ways. They used
 uncertainties calibrated by cluster size, which are not public and help most at high pT. And their seeding assumed
@@ -614,7 +687,7 @@ metric, and cannot be compared.
 | Field | Value |
 |---|---|
 | Cost to train the references (published) | GraphMF-kNN about 250 A100 GPU-hours, without its hit filter (the three filters of the paper took 64 together); GNN about 402 H100 GPU-hours |
-| Pilot | none: we trained no model and ran no checkpoint |
+| Pilot | we trained no model. We ran the two released checkpoints on 1,000 test events, on an A100 (section 10) |
 
 ## 11. Submission
 
@@ -666,12 +739,12 @@ the definitions handle them.
 
 ## 14. Not yet available
 
-- **Reference runs.** The scripts for the released checkpoints in `reference/` have never been run on a GPU.
+- **Reference runs on the full test set.** The released checkpoints were run on 1,000 of the 9,998 scored events
+  (section 10).
 - **Full overlap search** (section 5) and its list `overlap_forbidden.json`. The program exists and is tested on a few
   real files and on planted overlaps. Until the list is published, `ttbar_pu0` may not be used for training.
-- **End-to-end timings** of GraphMF-kNN and the GNN on the named card. Only sums of stage times are published.
-- **Checkpoint merge** (section 10), and the values of GraphMF-kNN and the GNN after the duplicate clean-up, including
-  the high-pT duplicate rate.
+- **Values on the full test set** for GraphMF-kNN, the GNN and their merge after the duplicate clean-up, including the
+  high-pT duplicate rate.
 
 ## 15. Sources
 

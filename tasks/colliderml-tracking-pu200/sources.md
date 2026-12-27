@@ -1,6 +1,6 @@
 # Sources for `task.md`
 
-Version 1.1.1, 2026-12-24. Sources were read on 2026-12-23 and 24. "Paper" is arXiv:2612.25133v1
+Version 1.1.2, 2026-12-27. Sources were read on 2026-12-23 to 27. "Paper" is arXiv:2612.25133v1
 (https://arxiv.org/pdf/2612.25133). "Repo" is https://github.com/OpenDataDetector/Track-And-Field-Public at tag
 `v1.2.1-paper`; raw files are under
 https://raw.githubusercontent.com/OpenDataDetector/Track-And-Field-Public/v1.2.1-paper/ . "Card" is the README of
@@ -15,7 +15,7 @@ test" means our own pre-publication test on part of the released data, listed ne
 | Pileup up to 200; about 248,000 hits per event | Paper, sections 1 and 3 |
 | About twice the hits of TrackML; more low-momentum and displaced particles | Paper, section 3 and Fig. 1 |
 | Level-1 accept rate up to 750 kHz at pileup 200 (500 kHz at 140; 100 kHz in Phase 1); high-level trigger analyses the full Level-1 output; high-level output 7.5 kHz; maximum Level-1 latency 12.5 µs, custom electronics | T. R. Fernandez Perez Tomei on behalf of the CMS Collaboration, PoS ICHEP2022 209, https://arxiv.org/pdf/2211.03684, section 1 and Table 1 (read in full text). It cites the CMS DAQ-HLT Technical Design Report, which we did not open |
-| GPUs needed: 750; 7,500; 75,000; 206,250 at 1, 10, 100, 275 ms | Derived: 750,000 per second × time per event. Assumes one event at a time and full use of each GPU |
+| GPUs needed: 750; 7,500; 93,750; 206,250 at 1, 10, 125, 275 ms | Derived: 750,000 per second × time per event. Assumes one event at a time and full use of each GPU |
 | (0.975/0.9331)^6 = 1.30 | Derived |
 
 ## Data
@@ -85,6 +85,8 @@ The `duplicate_rate` totals stored in the repository snapshot use a slightly lar
 | Efficiency after the fit | Paper, Table 4 |
 | Resolutions | Paper, Table F4 |
 | Latency 100 and 275 ms; stage values; timing boundaries | Paper, Fig. 13, Table G1, Appendix G.1 |
+| GNN stage medians 42.916, 28.781 and 28.638 ms, sum 100.3 ms (Speed L2) | Repo `paper/results/compute-performance/latency-h100-nvl.csv`, rows `modulemap`, `gnn128`, `fastwalk` |
+| The public code sorts the hits by their row number, computes the neighbour search under 16-bit autocast, and has no step that shuffles the hits | Repo, read by us: graph builder, `adapt_graph`, training loops, dynamic kNN encoder. The training caches are not public |
 | Checkpoint sizes: 174,220,033; 45,847,757; 23,392,404 bytes; module map 210,747,147 + 14,349,292 bytes | Repo `models/manifest.json`, `size_bytes`. Files may hold more than the inference weights: not verified |
 | Training cost: about 250 A100 GPU-hours; 401.8 H100 GPU-hours | Paper, Appendix G.2 |
 | Seed standard deviation 0.49 and 0.32 points at pileup 0; one seed at pileup 200 | Paper, Appendix C.1 and section 7.1 |
@@ -99,7 +101,7 @@ The `duplicate_rate` totals stored in the repository snapshot use a slightly lar
 
 ## Our own pre-publication tests
 
-All tests read released files at the pinned revision. No model was trained and no checkpoint was run.
+All tests read released files at the pinned revision. No model was trained. Tests 14 to 18 ran the two released checkpoints.
 
 | # | Test | Sample | Result |
 |---|---|---|---|
@@ -116,6 +118,11 @@ All tests read released files at the pinned revision. No model was trained and n
 | 11 | The same fit on macOS arm64 and under emulated Linux x86-64 | the same tracks | the same tracks fitted and passed; largest relative difference 1.7e-6 (d0) |
 | 12 | Sample path of `README.md` in new environments | macOS arm64 and Linux arm64 | equal predictions and metrics |
 | 13 | All 15 published CKF counts, with the ACTS rule and with our rule for ties. Our rule: `verify_ckf.py` of version 1.1. ACTS rule: a separate program that finds every tied track. The one-pass `verify_ckf.py` of version 1.1.1 was compared with both on 10 files | all 9,998 scored events | ACTS rule: 15 of 15 equal. Our rule: 10 of 15 equal; ours minus published +83 (matched at 0.5 in T), +190 (P), +10 (H), -7 (fakes), +1 (duplicates in T). The clean-up changes none of the counts |
+| 14 | Released checkpoints in file order, with the public tools; counts with and without the clean-up. Bootstrap over events for the errors | 1,000 scored test events: all of files 5, 15, ..., 995 and 29 of files 0, 250 and 500; NVIDIA A100 | without clean-up 93.33 ± 0.04 (GraphMF-kNN) and 92.75 ± 0.04 (GNN); published 93.31 and 92.73 |
+| 15 | Joined program, shuffled hits and allowed inputs | the same events | 92.65 ± 0.05 (GraphMF-kNN), 92.69 ± 0.04 (GNN), after the clean-up |
+| 16 | Seven orders of the hits made from allowed inputs; the list was written down first, and the best was run once on test events | 450 validation events of files 900 to 904; then the 1,000 test events | validation: 92.996 shuffled, 93.211 to 93.256 for the six sorted orders, 93.542 in file order. Test, by sensor and azimuth (the reference of the L2 and \|η\| limits): 92.85 ± 0.05 |
+| 17 | The neighbour search in 32 bits instead of 16; number of ties | the 450 validation events; ties in 3 events | 93.289 shuffled, 93.276 by sensor, 93.441 in file order. At the first search 96 to 97% of the hits have a tie at the last place |
+| 18 | `example/time_it.py` with the joined programs, batch size 1, 10 passes | the 1,000 test events; A100 with 80 GB, a quarter of a shared node | 4.37 (GNN) and 1.78 (GraphMF-kNN) events per second. GNN: 228.9 ms per event; medians of graph, network and track building 68.6 + 115.5 + 31.4 = 215.5 ms |
 
 Two values are derived from published files, not tested: choosing the better of the two checkpoints in each \|η\| bin
 gives 93.77% (Repo, counts per bin), and the published threshold scan of GraphMF-kNN on 100 events has a largest gain of
@@ -127,11 +134,12 @@ gives 93.77% (Repo, counts per bin), and the published threshold scan of GraphMF
 
 ## Not verified
 
-- That the released checkpoints reproduce the published counts with our rules, and the effect of the clean-up on them.
+- The released checkpoints on the full test set. We ran 1,000 of the 9,998 events.
+- Why GraphMF-kNN still depends on the hit order when the neighbour search has 32 bits.
 - The number of tied tracks of the learned methods, and so the effect of the tie rule on their published numbers.
-- The fit and the scoring on a native x86-64 machine.
+- The numbers of the track fit on a native x86-64 machine against those of the other platforms. The fit ran there, but we did not compare.
 - The full overlap search of section 5.
 - Whether 97.5% is reachable from the public positions.
 - Which 80,000 events the module map was made from (probably the paper's training events).
 - Seed spread at pileup 200.
-- Parameter counts, integrated purity and completeness, end-to-end latency, throughput: no published value found.
+- Parameter counts, integrated purity and completeness, end-to-end latency, throughput: no published value found. Our own A100 values are in test 18.
