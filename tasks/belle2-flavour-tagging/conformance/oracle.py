@@ -270,6 +270,17 @@ class Pair:
         return d, mp.sqrt(max(var, mpf(0))), quantile(nu)
 
 
+def rerun(y, a, b):
+    """SCORING.md section 11 for one file: RMS change, largest change, relative change of eps, and whether all are within the limits (None if undecided)."""
+    NEAR.clear()
+    none = [0] * len(y)
+    d = [abs(mpf(float(v)) - mpf(float(u))) for u, v in zip(a, b)]
+    rms = mp.sqrt(mp.fsum(x * x for x in d) / len(d))
+    old, new = (File(y, none, none, q).both("eps")[0] for q in (a, b))
+    ok = [ge(x, -SLACK, "rerun") for x in (mpf(0.001) - rms, mpf(0.02) - max(d), mpf(0.0005) * old - abs(new - old))]
+    return rms, max(d), new / old - 1, None if NEAR else all(ok)
+
+
 def whole(x):
     return type(x) is int and x > 0
 

@@ -92,6 +92,26 @@ def main(stop=False):
         if rep["status"] != x["status"] or rep.get("warnings") != x.get("warnings"):
             bad.append(f"{name}: {rep['status']} {rep.get('warnings')}, expected {x}")
     result("folders", bad)
+    v = load_json("rerun.json")
+    truth, groups, man = read_case(os.path.join(HERE, "cases", v["case"]))
+    a, bad = groups[0][int(v["file"][1:]) - 1], []
+    for x in v["variants"]:
+        b = a.copy()
+        for i, new in x["changes"]:
+            b[i] = float.fromhex(new)
+        try:
+            *got, ok = check.rerun_change(a, b, truth[0])
+        except check.Undecided:
+            got, ok = None, "undecided"
+        if ok != x["pass"] or got and any(abs(g - float.fromhex(x[k])) > 1e-11 for g, k in zip(got, ("rms", "max", "eps_change"))):
+            bad.append(f"{x['name']}: {ok} {got}, expected {x}")
+    result("rerun.json", bad)
+    bad = []
+    for sub, again, want in load_json("folders", "rerun.json"):
+        rep = check.compare_rerun(os.path.join(base, sub), os.path.join(base, again), os.path.join(base, "truth.parquet"))
+        if rep["rerun.status"] != want:
+            bad.append(f"{sub}, {again}: {rep['rerun.status']} ({rep['rerun.message']}), expected {want}")
+    result("reruns of folders", bad)
     print("all conform" if not failed else f"{failed} failed")
     return bool(failed)
 

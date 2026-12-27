@@ -1,11 +1,11 @@
 # B-flavour tagging at Belle II on the FlavorClass dataset
 
-Version 1.1, 2026-12-23. The changes from 1.0 and their effects are listed in `CHANGELOG.md`. "Not verified" marks anything we could not confirm. "To be computed" marks a number that no source
+Version 1.2, 2026-12-26. The changes from earlier versions and their effects are listed in `CHANGELOG.md`. "Not verified" marks anything we could not confirm. "To be computed" marks a number that no source
 gives and that has not been measured. Every number is traced in `sources.md`.
 
 "Our own pre-publication test" always means the same check. A small transformer (2 blocks, width 96, first 10 clusters only) was
 trained for 2 epochs on 450,000 validation events and scored on 300,000 test events. It reaches ε ≈ 0.32 and is undertrained. It
-shows how the rules behave; it is not a prediction for the reference model, which we have not trained.
+shows how the rules behave; it is not a prediction for the reference model.
 
 ## 1. Summary
 
@@ -17,7 +17,7 @@ shows how the rules behave; it is not a prediction for the reference model, whic
 | Kind | `classification` |
 | Data origin | `released simulation` (Belle II full detector simulation, used as released) |
 | Proposer(s) | Yue Ma \| Halıcıoğlu Data Science Institute, University of California San Diego \| \| yuema137 \| proposer |
-| Version | 1.1, 2026-12-23 |
+| Version | 1.2, 2026-12-26 |
 
 ## 2. Statement
 
@@ -89,7 +89,7 @@ physics, is void even if it is not listed above. If you find such an artefact, r
 | `TFlaT_test_samples.parquet` | 982,118,185 | `a3f5861c37a5192e61d60264a88346bf` | 1,000,000 |
 
 Event counts were read from the file footers. The record text says 10 million training events; the file has 2% fewer.
-The MD5 values of the test and validation files were confirmed on full downloads.
+The MD5 values of all three files were confirmed on full downloads.
 
 The record describes the sample as follows: basf2 simulation, campaign MC16rd, conditions of Run 1 (2019–2022). One B
 decays to two neutrinos (invisible), so everything detected belongs to the tag-side B or to background; the tag-side B
@@ -153,8 +153,7 @@ evaluated.
 A teacher model or self-supervised pre-training is allowed if it uses only the public training file. It counts towards
 the training budget (section 9).
 
-In our own checks, no exact repeat was found within or between the test and validation files (all track and cluster columns), nor between
-either file and the training file (leading-track kinematics and summed pT). About 13 test events share their leading
+`split_check.py` passed on the three full files (2026-12-25): no repeated event within a file, and no event in common between any two of them. About 13 test events share their leading
 cluster with a training event, which is too few to matter.
 
 ## 6. Ground truth and comparability
@@ -371,7 +370,7 @@ the validation file. Training and choosing never read the test labels; ε on the
   submitted as single files: a second inference run on a GPU may differ by more. 32-bit files are precise enough, 16-bit averages are not.
 - With M > 1 the RMS difference of qr over all test events between any two single networks, of the same or of different seeds, must be at least half of the mean RMS difference between the networks of the standard reference.
   Otherwise no level above L1 is given, and the checker names the two. Networks trained in the declared way stay above it in our tests: for small dense networks trained on 67,000 events the smallest difference was 0.90 of the mean of
-  equally trained ones, for networks trained on half the data 1.05, and on twice the data 0.76. It has not been measured for the fully trained reference method.
+  equally trained ones, for networks trained on half the data 1.05, and on twice the data 0.76. For the three fully trained networks of the standard reference the RMS differences are 0.1467, 0.1462 and 0.1462, so the limit is 0.0732.
 
 If one of these checks fails, the matched reference is trained again or replaced by published runs with the same M and at least the same
 budget. Until then no level above L1 is given. If no standard reference has been published yet, the step 1 networks of the first
@@ -434,26 +433,29 @@ definition of a significant advance: the same precision as 30% more collision da
 ## 10. Baseline
 
 **No score on the public test file has been published, as far as we could find** (Zenodo record, repository,
-Belle II documentation, INSPIRE and web searches, 2026-12-23). The baseline is therefore a method, and
-**its value has not been measured**.
+Belle II documentation, INSPIRE and web searches, 2026-12-23). The baseline is therefore a method, which we have trained and scored ourselves.
+
+**ε = 0.4304**, the mean of three seeds (measured 2026-12-26). The three networks are the **provisional standard reference**, in `reference/standard/`. It is provisional until the check with a longer training (below) is done.
 
 | Item | Setting |
 |---|---|
 | Code | github.com/BenjaminSchwenker/tflat (MIT), commit `e11fa078193fd9b695d179bbf32685bb31b8bbf9` |
 | Data | full training file for fitting, validation file for early stopping |
 | Configuration | the repository's `config.yaml`, unchanged: 6 transformer blocks, 4 heads, embedding 128, dropout 0.1, AdamW, learning rate 10⁻⁴ with cosine decay to 10⁻⁵ over 2,000,000 steps, weight decay 10⁻⁴, batch 512, at most 200 epochs, patience 20 on validation loss |
-| Environment | Python 3.11.9, TensorFlow 2.21.0, Keras 3.14.1 (README) |
+| Environment | TensorFlow 2.21.0, Keras 3.14.1 and Python 3.11. The authors' README names Python 3.11.9; the image of our guide has 3.11.18 |
 | Seeds | at least 3 (1, 2, 3, …). **Our one change:** call `keras.utils.set_random_seed(seed)` before the model is built. The configuration has `seed: null`, and the public trainer never uses it |
 | Output | `qr = 2·model(x) − 1` in float64 on the test file, scored with section 7 |
 | Program | `reference/run_tflat.py` does all of this, including the matched reference of section 9 |
 
 | Quantity | Value |
 |---|---|
-| ε and all accuracy metrics | to be computed by this procedure |
+| ε and all accuracy metrics | seed 1: 0.43075, seed 2: 0.42996, seed 3: 0.43061; mean 0.43044. Error of each from the test events 0.00075, largely common to the three because they share the events. All other metrics are in `reference/standard/report.json` |
+| Spread between seeds | standard deviation 0.00042, which is 0.10% of ε. From three seeds this is only a rough value |
+| Some other metrics (seeds 1, 2, 3) | AUC 0.8788, 0.8786, 0.8788; log loss 0.4261, 0.4267, 0.4261; calibration error C 0.0173, 0.0203, 0.0151 |
 | Parameters | 2,302,741, of which 2,301,131 trainable (our count from `model.py`; the slides say about 2 million) |
 | MACs per event | about 73.6 million for a full event; 23.6 million on average with padding skipped, because an event has 10.4 of 31 real tokens on average (counted in 300,000 test events; our count of dense and attention products from `model.py`) |
-| Latency, throughput | to be computed by this procedure |
-| Training cost | about 1 day on one NVIDIA A100 per run (README) |
+| Latency, throughput | not measured |
+| Training cost | about 1 day on one NVIDIA A100 per run (README). Ours took 9.1, 9.3 and 10.1 hours on one A100 with 40 GB: 73, 74 and 81 epochs of about 447 s, all stopped early; best epochs 53, 54 and 61 |
 
 GPU training may not be bit-reproducible even with fixed seeds, so the weights of the first accepted L1 runs are published
 with their hashes, training curves and scores, and become the common (standard) reference. A later result reaches L1 if its
@@ -464,9 +466,9 @@ above the common reference, it is still L1, but the cause is looked for before e
 
 The first L1 submission should also run one seed with twice the number of steps that this seed took before early stopping,
 using the rule for S in section 9. If ε on the validation file rises by more than 0.3% (relative), the longer
-schedule becomes the reference.
+schedule becomes the reference. **This check has not been done yet.** For seed 1 it means 2,793,126 steps. If it changes the reference, the new values will be published as a new version, and a level measured against the present one is tested again.
 
-**Simple reference:** logistic regression on the 395 inputs (`example/logistic.py`), full-data value to be computed. **Freeze date:** 2026-12-23. TFlaT weights
+**Simple reference:** logistic regression on the 395 inputs (`example/logistic.py`), trained on the full training file: ε = 0.05794 on the full test file, the mean of three seeds (0.05788, 0.05800, 0.05795; error of each from the test events 0.0005). **Freeze date:** 2026-12-23. TFlaT weights
 distributed with basf2 are not a valid reference or starting point: they were trained on 50 million events (slides), and
 whether those include the public test events is not verified.
 
@@ -504,7 +506,11 @@ with `check.py <folder> --write-hashes`. The same is done with retrained network
 
 **What must agree.** Points 2 and 3 are applied separately to the reference and to the submission.
 
-1. *Inference.* No qr may differ by more than 0.001 from the submitted one, and `check.py` must give the same level with the rerun files.
+1. *Inference.* In every prediction file, also in those of single networks, the rerun may change qr by at most 0.001 in the RMS over all test events and by at most 0.02 in any event, and ε by at most 0.05% of its value. `check.py` must also give the same level with the
+   rerun files. `check.py <submitted folder> --rerun <copy with the rerun files>` tests this (`SCORING.md` section 11). The published score is the lower of the two mean values of ε.
+   - *Why not equal numbers:* the same network gives slightly different numbers on another computer. Rerunning the three networks of the standard reference changed qr by up to 0.0004 (RMS) and 0.012 (largest of 10⁶ events), and ε by up to 0.005% (`reference/standard/README.md`).
+   - *No level can be gained with it,* because the level must also be reached by the rerun files. The limit on ε is needed as well: with the first two limits alone, someone who knows the labels could raise ε of a file by about 2.5% or lower it by about 2.3%, together nearly 5% in
+     the ratio of S to R. With it, at most 0.05% per file and 0.1% in the ratio can be hidden; L2 needs 3%.
 2. *ε of a retrained seed.* Let ε′ be its ε, e the mean ε of the submitted files of its group (R or S) and n their number (n_R or n_S). Required: abs(ε′ − e) ≤ e·min(0.03, t₀.₉₇₅(ν)·s·√(1 + 1/n)), with one s for both groups:
    - s² = [Σ over R of (ε/mean_R ε − 1)² + Σ over S of (ε/mean_S ε − 1)²]/(n_R + n_S − 2) and ν = n_R + n_S − 2, for every K, because files of R and S are of the same kind. For 3 + 3 files and s = 0.43% the limit is 1.4%.
    - For K > 1 the same test is also made for ū, the mean ε of the K single networks of a reference seed: ε′ is the ū of the retrained seed, e the mean of the submitted ū of the n_R seeds, s² = Σ (ū/e − 1)²/(n_R − 1) and ν = n_R − 1.
@@ -551,7 +557,7 @@ In our simulation averaging 4 networks raises ε by 7%; for our real small netwo
 ## 13. Limits of the task
 
 - Accuracy may be limited more by the number of public events than by the model.
-- The size of the seed spread is unknown for TFlaT. In our own pre-publication test, 5 seeds of the small
+- The seed spread of the reference, 0.10% of ε, comes from three seeds only. In our own pre-publication test, 5 seeds of the small
   network scattered by 0.43% of ε. With 3 + 3 such seeds, a measured gain of about 3.8% would be needed to pass L2.
 - The sample is simulation only, and we found no published information limit.
 
@@ -564,15 +570,15 @@ In our simulation averaging 4 networks raises ε by 7%; for our real small netwo
 | `check.py`, `tests/` | reference checker and its tests |
 | `download.py`, `split_check.py` | data with checksums, also as a small sample; checks of counts, repeats and overlap |
 | `example/`, `reference/` | a complete simple method; the section 10 method, which continues after an interruption |
+| `reference/standard/` | the provisional standard reference: predictions for the test file, scores, training curves, SHA-256 of the weights. The weights are at https://huggingface.co/datasets/OpenPhysics-Bench/data-track-signature-task/tree/main/belle2-flavour-tagging-weights |
 
 SHA-256 of the data files: test `4cc663c5c9db1380450587b3b77eb3d5bbc4d55dd5f8d1534cf46ede5220f36a`, validation
-`97e978e22fa8098b60f8ed7b0b8e764d97887aa36dbb0aa89ee3fd4e67622e2a`. Not recorded for the training file; its MD5 is in section 3.
+`97e978e22fa8098b60f8ed7b0b8e764d97887aa36dbb0aa89ee3fd4e67622e2a`. Training: `208d36a75f515a6e9c1a3b864b0fa5b0bcbdc79813c00e27984ce2099898e1bf`.
 
 Not yet available:
 
-- **Reference value and standard reference:** the section 10 method has not been trained by us, so L1 cannot be tested yet.
-- **Split check on the training file:** `split_check.py` passed on the full test and validation files, but was not run on the full training file.
-- **Seed spread:** not known for the reference method.
+- **Longer training of the reference** (section 10): not done yet, so the standard reference is provisional.
+- **Latency and throughput of the reference:** not measured.
 
 ## 15. References
 

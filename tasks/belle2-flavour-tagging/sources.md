@@ -1,13 +1,13 @@
 # Sources for `task.md`
 
-Version 1.1, 2026-12-23. All sources were read on that date.
+Version 1.2, 2026-12-26. The outside sources were read on 2026-12-23.
 
 - **"Own"** marks our own calculation or reading of the files.
 - **"Pre-publication test"** marks checks we ran before publishing. The test and validation files were read in full; of the
   training file, all rows but only 14 of 397 columns.
 - **"Small network"** is the model trained in that test: a transformer with 2 blocks and width 96, using the first 10 clusters, trained for 2
-  epochs on 450,000 validation events and scored on 300,000 test events. It reaches ε ≈ 0.32 and is undertrained. The reference model
-  was not trained.
+  epochs on 450,000 validation events and scored on 300,000 test events. It reaches ε ≈ 0.32 and is undertrained. It is not
+  the reference model.
 
 ## Dataset: https://zenodo.org/records/19632131
 
@@ -77,7 +77,6 @@ Version 1.1, 2026-12-23. All sources were read on that date.
 
 ## Not verified
 
-- Duplicates between the training file and the other files in the 383 training columns that were not read.
 - Whether the 50-million-event collaboration sample contains the public test events.
 - Agreement between published values and the FlavorClass sample; size of the seed spread; any information ceiling.
 - A TFlaT value of 44.3% appears in search summaries of a student talk (Siegen, 2026). We could not open the PDF, so
@@ -93,3 +92,25 @@ Version 1.1, 2026-12-23. All sources were read on that date.
 | `eps_public` agrees with the public program | public `evaluate.py` at the pinned commit against `check.py`, last 78,400 test events, random predictions with and without values on bin edges |
 | Closed-form against bootstrap errors | our test, `CHANGELOG.md`; a small version is in `tests/test_check.py` |
 | 2,302,741 parameters, 2,301,131 trainable | also printed by the public trainer in the smoke test of `reference/run_tflat.py` |
+
+## Added in version 1.2
+
+"NERSC run" is our run of this package, version 1.1, on Perlmutter (NERSC) on 2026-12-25 and 26, with podman-hpc. The files of the reference are in `reference/standard/`.
+
+| Statement | Source |
+|---|---|
+| SHA-256 of the training file; MD5 equal to the Zenodo value | NERSC run, `download.py`; the SHA-256 again with `sha256sum` |
+| No repeated events and none in common; label sum of the training file 4,897,068 | NERSC run, `split_check.py` on the three full files: `all checks passed` |
+| Simple reference: 0.05794 (seeds 0.057876, 0.057997, 0.057953) | NERSC run, `example/logistic.py` on all data (343 s), then `check.py` |
+| ε of the reference: 0.430752, 0.429958, 0.430607; mean 0.430439 | NERSC run, `reference/run_tflat.py` with seeds 1, 2, 3, then `check.py` on the full test file. A separate short program gave the same values |
+| Spread between seeds 0.00042 | own arithmetic: standard deviation of the three values (n − 1) |
+| ε on the validation file 0.43218, 0.43173, 0.43178; epochs, best epochs, losses, steps | `predictions_training.json` and the curves |
+| About 447 s per epoch; 9.1, 9.3 and 10.1 hours per network | training logs on NVIDIA A100-SXM4-40GB with 32 hardware threads: median 447, 449 and 444 s; first epoch 512 to 515 s with compilation. The hours are those of the whole batch jobs |
+| RMS differences between the networks 0.1467, 0.1462, 0.1462 | own calculation from the three prediction files, formula of `SCORING.md` |
+| GPU use 83% on average over each whole training; idle in 0.9% of the samples | `nvidia-smi` every 30 s in all three trainings; every 0.2 s for 90 s in that of seed 1 |
+| 17 GB of memory, 38.9 GB of GPU memory | the same runs, largest values. TensorFlow reserves most of the card, so the second number is not what the training needs |
+| `libcusolver.so.11` not found by TensorFlow | NERSC run, image of the guide, search log of the dynamic loader; with the folders in `LD_LIBRARY_PATH` the GPU was listed and the smoke test ran on it |
+| The cause is in the TensorFlow package | own reading of the x86-64 package: `libtensorflow_framework.so.2` loads the CUDA libraries, but its search path (RUNPATH) has no `nvidia/cusolver/lib`. In Docker without a GPU, a test library with the same search path found cuBLAS and cuSPARSE but not cuSOLVER, and all three with `LD_LIBRARY_PATH` |
+| Changes of `qr` and ε when the reference networks are rerun | NERSC runs on 2026-12-26, all test events, A100 with 40 GB (with and without TF32), A100 with 80 GB, x86-64 CPU |
+| Limits for a rerun: 0.001, 0.02, 0.05% | own choice: about 2.6, 1.7 and 10 times the largest values in these runs |
+| ε can be raised by 2.5% or lowered by 2.3%, S/R by nearly 5%, if only the RMS and the largest change are limited | own search on the three reference files with known labels: events are moved over the nearest bin edge, those with the largest gain per squared distance first. A better search could find more; the limit on ε holds in any case |

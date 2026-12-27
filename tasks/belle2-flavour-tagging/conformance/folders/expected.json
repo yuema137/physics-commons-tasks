@@ -526,5 +526,74 @@
    "R2:seed_far",
    "R3:seed_far"
   ]
+ },
+ "rerun_good": {
+  "truth": "truth.parquet",
+  "status": "scored",
+  "warnings": [
+   "S1:seed_far",
+   "S2:seed_far",
+   "R2:seed_far",
+   "R3:seed_far"
+  ]
+ },
+ "rerun_other_row_order": {
+  "truth": "truth.parquet",
+  "status": "scored",
+  "warnings": [
+   "S1:seed_far",
+   "S2:seed_far",
+   "R2:seed_far",
+   "R3:seed_far"
+  ]
+ },
+ "rerun_reference_differs": {
+  "truth": "truth.parquet",
+  "status": "scored",
+  "warnings": [
+   "S1:seed_far",
+   "S2:seed_far",
+   "R2:seed_far",
+   "R3:seed_far"
+  ]
+ },
+ "rerun_one_file_more": {
+  "truth": "truth.parquet",
+  "status": "scored",
+  "warnings": [
+   "S2:seed_far",
+   "R2:seed_far",
+   "R3:seed_far"
+  ]
+ },
+ "rerun_other_declaration": {
+  "truth": "truth.parquet",
+  "status": "scored",
+  "warnings": [
+   "S1:seed_far",
+   "S2:seed_far",
+   "R2:seed_far",
+   "R3:seed_far"
+  ]
+ },
+ "rerun_single_network_differs": {
+  "truth": "truth.parquet",
+  "status": "scored",
+  "warnings": [
+   "S1:seed_far",
+   "S2:seed_far",
+   "R2:seed_far",
+   "R3:seed_far"
+  ]
+ },
+ "level": {
+  "truth": "truth.parquet",
+  "status": "scored",
+  "warnings": []
+ },
+ "rerun_level": {
+  "truth": "truth.parquet",
+  "status": "scored",
+  "warnings": []
  }
 }

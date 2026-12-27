@@ -8,7 +8,9 @@ manifest.json and statement.txt; if the reference averages M > 1 networks, also 
 predictions of each of the M networks of every reference seed k. --standard is a folder with the predictions_seed<k>.parquet files of the published
 standard reference; level L1 is tested against it. The last line of output is the JSON verdict line.
   python -I check.py SUBMISSION_DIR --write-hashes      put the SHA-256 of the prediction files into manifest.json, then stop
-Exit code: 0 accepted, 3 refused, 4 undecided (SCORING.md section 9), 2 wrong usage, 1 any other error.
+  python -I check.py SUBMISSION_DIR --truth ... --standard DIR --rerun RERUN_DIR
+RERUN_DIR is a copy of the submission folder in which the predictions come from a rerun of the saved networks (SCORING.md section 11).
+Exit code: 0 accepted, 3 refused, 4 undecided (SCORING.md section 9), 5 the rerun does not agree, 2 wrong usage, 1 any other error.
 """
 import argparse
 import hashlib
@@ -38,6 +40,7 @@ FLOOR = 0.03  # L1, and refcheck of a reference with one network per seed
 SPREAD = 0.5  # smallest allowed RMS difference of two single networks, in units of that between the standard networks
 AVERAGE = 1e-6  # largest allowed difference between a reference file and the average of its single networks
 FLOOR_SINGLES = 0.01  # refcheck of the single networks of a reference with several
+RERUN_RMS, RERUN_MAX, RERUN_EPS = 0.001, 0.02, 0.0005  # largest changes in a rerun: RMS and maximum of the change of qr, relative change of eps
 BLANK = "\t\n\v\f\r \x85\xa0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u2028\u2029\u202f\u205f\u3000"  # Unicode White_Space
 LEVELS = [("L2", 0.03), ("L3", 0.10), ("L4 candidate", 0.30)]
 STRATA = ["lepton", "kaon", "other", "tracks1-3", "tracks4-6", "tracks7+"]
@@ -855,6 +858,52 @@ def score_folder(folder, truth, standard=None, show=False):
     return out, rep
 
 
+def rerun_change(a, b, y):
+    """Submitted and rerun qr of one file: (RMS change, largest change, relative change of eps, whether all are within the limits), SCORING.md section 11."""
+    d = b - a
+    rms, top = math.sqrt(math.fsum((d * d).tolist()) / len(d)), float(np.abs(d).max())
+    none = np.zeros(len(y), np.uint8)
+    old, new = (Run(q, y, none, none).value("eps") for q in (a, b))
+    ok = [at_least(x, -TAU) for x in (RERUN_RMS - rms, RERUN_MAX - top, RERUN_EPS * old - abs(new - old))]
+    return rms, top, div(new - old, old), all(ok)
+
+
+def compare_rerun(folder, rerun, truth, standard=None):
+    """The rerun test of SCORING.md section 11, for a submission that was scored. Returns the entries for the report."""
+    rep = {}
+    try:
+        man = [{k: v for k, v in load_manifest(f).items() if k != "sha256"} for f in (folder, rerun)]
+        if man[0] != man[1]:
+            raise Refused("manifest.json differs in more than sha256")
+        files = [{os.path.basename(p): p for g in prediction_files(f).values() for p in g} for f in (folder, rerun)]
+        if set(files[0]) != set(files[1]):
+            raise Refused("only one of the two folders has " + ", ".join(sorted(set(files[0]) ^ set(files[1]))))
+        levels = []
+        for f in (folder, rerun):
+            out, r = score_folder(f, truth, standard)
+            if r["status"] != "scored":
+                rep["rerun.status"], rep["rerun.message"] = r["status"], out["message"].split(": ", 1)[1]
+                return rep
+            levels.append(r["milestone"])
+        rep["rerun.score"], rep["rerun.milestone"] = r["score"], levels[1]
+        y = load_truth(truth)[0]
+        bad = []
+        for name in files[0]:
+            rms, top, eps, ok = rerun_change(*(load_predictions(f[name], len(y)) for f in files), y)
+            rep.update({f"rerun.{name}.rms": rms, f"rerun.{name}.max": top, f"rerun.{name}.eps_change": eps, f"rerun.{name}.pass": ok})
+            if not ok:
+                bad.append(f"{name}: RMS change of qr {rms:.3g}, largest {top:.3g}, relative change of eps {0 if eps is None else eps:.3g}; "
+                           f"allowed are {RERUN_RMS:g}, {RERUN_MAX:g} and {RERUN_EPS:g}")
+        if levels[0] != levels[1]:
+            bad.append(f"the level is {levels[0]} with the submitted files and {levels[1]} with the rerun files")
+        rep["rerun.status"], rep["rerun.message"] = "differs" if bad else "agrees", "; ".join(bad)
+    except Refused as e:
+        rep["rerun.status"], rep["rerun.message"] = "refused", str(e)
+    except Undecided as e:
+        rep["rerun.status"], rep["rerun.message"] = "undecided", str(e)
+    return rep
+
+
 def write_hashes(folder):
     try:
         man = load_manifest(folder)
@@ -877,19 +926,35 @@ def main():
     ap.add_argument("--write-hashes", action="store_true", help="write the SHA-256 of the prediction files into manifest.json and stop")
     ap.add_argument("--standard", help="folder with the published standard reference predictions")
     ap.add_argument("--report", help="write all computed values to this JSON file")
-    ap.add_argument("--verification", type=int, choices=(0, 1, 2), default=0)
+    ap.add_argument("--rerun", metavar="DIR", help="copy of the submission folder with the predictions of the rerun networks; compared with the submission")
+    ap.add_argument("--verification", type=int, choices=(0, 1, 2), help="written into the verdict line; with --rerun the program sets it")
     a = ap.parse_args()
     if a.write_hashes:
         return write_hashes(a.submission)
     if not a.truth:
         ap.error("--truth is required")
+    if a.rerun and a.verification is not None:
+        ap.error("--rerun sets the verification itself")
     out, rep = score_folder(a.submission, a.truth, a.standard, show=True)
-    out["verification"] = a.verification
+    out["verification"] = a.verification or 0
+    code = {"scored": 0, "refused": 3, "undecided": 4}[rep["status"]]
+    if a.rerun and not code:
+        again = compare_rerun(a.submission, a.rerun, a.truth, a.standard)
+        rep.update(again)
+        for k, v in again.items():
+            print(f"{k} = {'null' if v is None else v}")
+        status = again["rerun.status"]
+        code = {"agrees": 0, "refused": 3, "undecided": 4, "differs": 5}[status]
+        if status == "agrees":
+            out["verification"] = 1
+            if out["score"] is not None:
+                out["score"] = min(out["score"], again["rerun.score"])
+        out["message"] = f"rerun {status}" + (f" ({again['rerun.message']})" if again["rerun.message"] else "") + (f"; {out['message']}" if out["message"] else "")
     if a.report:
         with open(a.report, "w", encoding="utf-8") as f:
             json.dump(rep, f, indent=0)
     print(json.dumps(out))
-    return {"scored": 0, "refused": 3, "undecided": 4}[rep["status"]]
+    return code
 
 
 if __name__ == "__main__":

@@ -1,0 +1,26 @@
+{
+ "fit_files": [
+  "TFlaT_training_samples.parquet"
+ ],
+ "choose_files": [
+  "TFlaT_validation_samples.parquet"
+ ],
+ "outside_information": [],
+ "recipe_only": false,
+ "test_evaluations": 1,
+ "submission": {
+  "networks_per_seed": 1,
+  "training_events_per_seed": 793400832
+ },
+ "reference": null,
+ "eps_without_id_columns": null,
+ "cost": {
+  "parameters_trainable": 2301131,
+  "parameters_non_trainable": 1610
+ },
+ "sha256": {
+  "predictions_seed1.parquet": "dc44aa1456015ca431c37f59d198525cfd0a3c91cab911048049b5a375555ee4",
+  "predictions_seed2.parquet": "b82faf70d2e83036efe8292d451641e2f1284e6353b9f62abf5fadf7a656b2a9",
+  "predictions_seed3.parquet": "2eae90054076f8773af4a58f84061a8f63f85ff5e70b9125d0992fb64d6b5637"
+ }
+}

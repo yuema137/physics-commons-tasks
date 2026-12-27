@@ -1,4 +1,6 @@
 """Tests of check.py and split_check.py on synthetic data.  Usage: python tests/test_check.py   (about a minute, no downloads)"""
+import contextlib
+import io
 import json
 import os
 import shutil
@@ -47,6 +49,38 @@ class CommandLine(unittest.TestCase):
 
     def test_warning(self):
         self.assertIn("WARNING", self.call("warning_sign_swapped")[1]["message"])
+
+    def test_rerun(self):
+        base = os.path.join(ROOT, "conformance", "folders")
+        with tempfile.TemporaryDirectory() as d:
+            rep = os.path.join(d, "report.json")
+            for sub, again, code, verification, words in (("good", "rerun_good", 0, 1, "rerun agrees; pipeline test"), ("good", "rerun_reference_differs", 5, 0, "reference_seed2.parquet: RMS"),
+                                                          ("level", "rerun_level", 5, 0, "the level is L4 candidate with the submitted files and None with the rerun files"),
+                                                          ("good", "rerun_one_file_more", 3, 0, "predictions_seed4.parquet"), ("good", "changed_after_hashing", 3, 0, "SHA-256")):
+                got, out = self.call(sub, "--rerun", os.path.join(base, again), "--report", rep)
+                self.assertEqual((got, out["valid"], out["verification"]), (code, True, verification))
+                self.assertIn(words, out["message"])
+                with open(rep) as f:
+                    self.assertIn("rerun.status", json.load(f))
+            self.assertEqual(self.call("two_seeds", "--rerun", os.path.join(base, "good"))[0], 3)
+
+    def test_rerun_score(self):
+        """With the official file the lower of the two scores is given."""
+        base = os.path.join(ROOT, "conformance", "folders")
+        old = check.OFFICIAL_ROWS, check.OFFICIAL_TRUTH_SHA256, check.compare_rerun, sys.argv
+        truth = os.path.join(base, "truth.parquet")
+        check.OFFICIAL_ROWS, check.OFFICIAL_TRUTH_SHA256 = 40, check.truth_digest(*check.load_truth(truth))
+        try:
+            own = check.score_folder(os.path.join(base, "good"), truth)[0]["score"]
+            for change in (-1e-4, 1e-4):
+                check.compare_rerun = lambda *a: {"rerun.status": "agrees", "rerun.message": "", "rerun.score": own + change}
+                sys.argv = ["check.py", os.path.join(base, "good"), "--truth", truth, "--rerun", "x"]
+                text = io.StringIO()
+                with contextlib.redirect_stdout(text):
+                    self.assertEqual(check.main(), 0)
+                self.assertEqual(json.loads(text.getvalue().strip().split("\n")[-1])["score"], own + min(change, 0))
+        finally:
+            check.OFFICIAL_ROWS, check.OFFICIAL_TRUTH_SHA256, check.compare_rerun, sys.argv = old
 
     def test_single_networks(self):
         """The seed of a single network comes from its file name; the message names the seed that lacks files, or the two files that are too similar."""
