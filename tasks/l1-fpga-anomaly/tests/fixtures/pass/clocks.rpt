@@ -1,0 +1,4 @@
+HAND-WRITTEN FIXTURE
+Clock  Period(ns)  Waveform(ns)   Attributes  Sources
+clk    5.000       {0.000 2.500}  P           {clk}
+

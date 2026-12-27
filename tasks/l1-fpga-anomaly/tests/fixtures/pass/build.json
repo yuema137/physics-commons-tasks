@@ -1,0 +1,1 @@
+{"vivado": "2025.1", "part": "xcu250-figd2104-2-e", "package": {"l1_top.v": "TOP", "build.tcl": "TCL", "clock.xdc": "XDC"}, "core": {"l1_core.v": "CORE"}}

@@ -1,0 +1,63 @@
+{
+ "unit": "2^-24 events",
+ "mixed_weight": {
+  "UL16_preVFP_B": 455109,
+  "UL16_preVFP_C": 665802,
+  "UL16_preVFP_D": 455020,
+  "UL16_preVFP_E": 431436,
+  "UL17_C": 855784,
+  "UL17_D": 849032,
+  "UL17_E": 1079911,
+  "UL17_F": 815923,
+  "UL18_A": 662509,
+  "UL18_B": 669818,
+  "UL18_C": 663218,
+  "UL18_D": 670413,
+  "UL16_postVFP_F": 425003,
+  "UL16_postVFP_G": 425003,
+  "UL16_postVFP_H": 425003
+ },
+ "totals": {
+  "threetag": 652922410997,
+  "top": 47043758778,
+  "signal": 434055085,
+  "mixed": 652921846958
+ },
+ "counts": {
+  "train": {
+   "threetag": 588243,
+   "top": 35231,
+   "signal": 38102,
+   "mixed": 0
+  },
+  "val": {
+   "threetag": 146900,
+   "top": 8886,
+   "signal": 9517,
+   "mixed": 0
+  },
+  "test": {
+   "threetag": 245082,
+   "top": 14486,
+   "signal": 15766,
+   "mixed": 266712
+  }
+ },
+ "sha256": {
+  "public/train_jets": "450dd336b35f39621435c574e5d37a50d20aecdb3a92d492433159eff0a7405f",
+  "public/train_njet": "a4c423efa2921c86c84231b386b03b6c8862bf0e1df7086187fb674b698d1fa9",
+  "public/train_label": "b9b8bcabc2e97bd07055d36fa59ab1ed5aa4507dc25bdc8a6c5669ef5e97f567",
+  "public/train_weight": "7ec6a8df7a9f4746b5e391e6b5e35e0626de8804b0ca0f71308886634bef00e1",
+  "public/val_jets": "703b84b1879bf9c5232157e17db79ef8f03b5da817cd2fdd7d32852407a796f7",
+  "public/val_njet": "90a17afb2566a7b74d3afc85db057e62eb5a391a9cabfda6a2ffdd6166f6f17b",
+  "public/val_label": "c6b8318d7f89d45067f6d035cd6591b6ea007f91ba1f2880af24c184b15836fa",
+  "public/val_weight": "f3a22f5552db050f09f995a218e0ada96f7c741966b2c76998a3613aac0d9462",
+  "truth/val_label": "c6b8318d7f89d45067f6d035cd6591b6ea007f91ba1f2880af24c184b15836fa",
+  "truth/val_weight": "f3a22f5552db050f09f995a218e0ada96f7c741966b2c76998a3613aac0d9462",
+  "public/test_jets": "9a028de026d70564da5293c4d44f992e1791616a58898f4f7f6499daaa29c079",
+  "public/test_njet": "9b8ac138a5c297d0fb1f64a9180b8b11b97a8f1430a3b35018d7fd23a67f68cd",
+  "truth/test_label": "f9639eb0def0423a37526ff6cf054ae9683a04cbd5f10ff582190194e2281991",
+  "truth/test_weight": "bfac9ff4a1f35b79f73dba8ba4c8ea5af1c5b410d2655bf559605cc698596a55",
+  "truth/test_group": "fafc4fa65cc263ca4c849d6cd41eaa7a54edfd9176d24eddc6801f42b4c17bf6"
+ }
+}

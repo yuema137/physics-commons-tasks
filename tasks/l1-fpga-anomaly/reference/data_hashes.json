@@ -1,0 +1,296 @@
+{
+ "definition": "SCORING.md section 2",
+ "full": {
+  "test/GluGluHTo2B_Par-MH-125": {
+   "menu": 194874,
+   "rows": 195736,
+   "sha256": "581d3d232679dac29dd567d730bc9ee19b682d7e1b182161e39cf2cc59470068"
+  },
+  "test/GluGluHto2G_Par-MH-125": {
+   "menu": 351867,
+   "rows": 399132,
+   "sha256": "98780c640490d579cd34ff2b95394bf7a51acadf387c8923fde33474a035c982"
+  },
+  "test/GluGluHto2G_Par-MH-90": {
+   "menu": 235356,
+   "rows": 295444,
+   "sha256": "90996ba8dbdb993ec4e50fb7fec04ef68720217b209875f16f462558e93ed7bc"
+  },
+  "test/GluGluHto2Tau_Par-MH-125": {
+   "menu": 9543,
+   "rows": 23805,
+   "sha256": "3338692d66425b9d900eed817cc8efabd1cb7540d72bb70a60a5b83b2ad7791c"
+  },
+  "test/GluGlutoHHto2B2WtoLNu2Q_Par-c2-0-kl-1-kt-1": {
+   "menu": 104305,
+   "rows": 119714,
+   "sha256": "6f7d2ccad0a084eca60bcdd52678d78cb0508b244b3e46e2e1ed04ac8d35f918"
+  },
+  "test/HHHto4B2Tau_Par-c3-0-d4-0": {
+   "menu": 771055,
+   "rows": 800123,
+   "sha256": "edbdf99a7b243afb446adfdf02c2a7a31b70aaa92a810345738c988510c4303e"
+  },
+  "test/HHHto6B_Par-c3-0-d4-0": {
+   "menu": 244253,
+   "rows": 255858,
+   "sha256": "bca38f0cb27fcfa66a060b68b8d9f3ff7e32d666c74c2c6cf992af70066a46df"
+  },
+  "test/SUSYGluGluToBBHTo2B_Par-M-1200": {
+   "menu": 14810,
+   "rows": 19676,
+   "sha256": "de7506773204f2c5d3361913bf59ec3f0d9924fe4c96b11f9e4d08a801571380"
+  },
+  "test/SUSYGluGluToBBHToBB_Par-M-120": {
+   "menu": 29916,
+   "rows": 200004,
+   "sha256": "55c738c4602ff3dee622d4c0f7ab10255655f8bc20d852162824e27e8bf8ed97"
+  },
+  "test/SUSYGluGluToBBHToBB_Par-M-350": {
+   "menu": 63814,
+   "rows": 80029,
+   "sha256": "32411cbfe282fd67cb2117a89b52c4b31a654a86cce647d36fb06f6ce90e824a"
+  },
+  "test/SUSYGluGluToBBHToBB_Par-M-600": {
+   "menu": 17773,
+   "rows": 20000,
+   "sha256": "b4409fc7b0514eb660c96df8005e834a10f3f8f3b671e983cc5e093a802fdbca"
+  },
+  "test/SingleNeutrino_E-10-gun": {
+   "menu": 3448,
+   "pileup_sha256": "3bdea31ae395b27bc2918e63e9d0b404a17e63ea97e8f7eceee68289728e7965",
+   "rows": 799998,
+   "sha256": "3a68e43bff9f6a7efe6ca8d5b28a50258bd2d2c9f9e7a49a237c0cfb0957d8ca"
+  },
+  "test/TTHTo2C_Par-MH-125": {
+   "menu": 775830,
+   "rows": 800464,
+   "sha256": "a6a27966818138154dee9c11fcad2715494b68666bdf07f557bd5ad7d9645e69"
+  },
+  "test/TTHto2B_Par-MH-125": {
+   "menu": 773853,
+   "rows": 800225,
+   "sha256": "6a48a27aabecdc3d5d1727bd9f519080e6e9acc6383b22ed037b2e95fe68dea0"
+  },
+  "test/VBFHTo2C_Par-MH-125": {
+   "menu": 105935,
+   "rows": 199720,
+   "sha256": "6de4eaae6bc6eee4281e41abe09a84cd2b648cf8f47231d8701fe60dbf85a458"
+  },
+  "test/VBFHto2B_Par-MH-125": {
+   "menu": 105587,
+   "rows": 199733,
+   "sha256": "b35c4137c7f2a958c30f20d138b9ce82090102fcb8b6f347c25e09ecb2147ace"
+  },
+  "test/VBFHto2Tau_Par-MH-125": {
+   "menu": 417794,
+   "rows": 636965,
+   "sha256": "d01429d90a4b889d3296cbbbdef8d8987c03db460e90a8cf32cec02884c6ea00"
+  },
+  "test/WtoTauto3Mu": {
+   "menu": 22009,
+   "rows": 39998,
+   "sha256": "ac2a3ec514a1b80add3f1990ce400b68ffb717b32fb13735af44d25f348f83fa"
+  },
+  "test/ZB_run396102": {
+   "menu": 7894,
+   "rows": 2072007,
+   "sha256": "f46e67fa77bd1d2603492f404a6584af44f8a134973de6942fdf22d4b63f5085"
+  },
+  "test/ZB_run398183": {
+   "menu": 8264,
+   "rows": 2105523,
+   "sha256": "e3ef6d52abbf39e606db476658a5661156cc065de2aab527c87b7e3ce63f428a"
+  },
+  "test/ggH-suep-decay": {
+   "menu": 193,
+   "rows": 39760,
+   "sha256": "f76495402164323256d8cb6b9f3c8b85f8c42d4f8ef90fad521ef205a2e56e1e"
+  },
+  "test/smj-case-A": {
+   "menu": 19807,
+   "rows": 39642,
+   "sha256": "c74da8115151eb04dfffaeb13749e3c80ac5aefec9af0c39e8a00d31833a1fc1"
+  },
+  "train/ZB_run396102": {
+   "menu": 23755,
+   "rows": 6220470,
+   "sha256": "3632660f20014dd9d8f6e41e9f69ea431285da0abe4081c61b2e3f0cf2822cd9"
+  },
+  "train/ZB_run398183": {
+   "menu": 24674,
+   "rows": 6312116,
+   "sha256": "3340253b29d760debb008a72b43389a455f7727f1002b8fc9b86857129055eba"
+  },
+  "valid/GluGluHto2Tau_Par-MH-125": {
+   "menu": 14309,
+   "rows": 35706,
+   "sha256": "a8293ae95364961de8d2f5c17756cecd335334133eea5cb6f00e5a4f70baf3c8"
+  },
+  "valid/SUSYGluGluToBBHToBB_Par-M-120": {
+   "menu": 44666,
+   "rows": 299996,
+   "sha256": "0f7dd53b8f87a63022f86b2364ad4036c3ae567a6d32121d4ebfb80b4abbe169"
+  },
+  "valid/SingleNeutrino_E-10-gun": {
+   "menu": 5317,
+   "pileup_sha256": "86bd4e94bc895ca4640956750cbbcdc4dce0c184fa0565b8dc32bb2f1925be64",
+   "rows": 1200002,
+   "sha256": "5264cb41b112a14c05e4c9620a931cc4e9b82718890ad1471ab674c9c2cde71b"
+  },
+  "valid/VBFHTo2C_Par-MH-125": {
+   "menu": 158765,
+   "rows": 299566,
+   "sha256": "4faeab8b7d39efa26857d386c67fe378ae2d5d034baf8cfe1bd5707e00f13458"
+  },
+  "valid/VBFHto2B_Par-MH-125": {
+   "menu": 158684,
+   "rows": 299564,
+   "sha256": "244fee0f58e5e9ecb6f6cc1a5ba88e6efda158414ef1038f90de824ef49a82ff"
+  },
+  "valid/VBFHto2Tau_Par-MH-125": {
+   "menu": 627698,
+   "rows": 955535,
+   "sha256": "ffb33a46cda39f22fdace07a064702d99084b72dac9196019cc1eefe8a3f47ae"
+  },
+  "valid/WtoTauto3Mu": {
+   "menu": 32763,
+   "rows": 60002,
+   "sha256": "63347a77e21f9cb6052df792445a68033bf50663b4c3681017cb578acb813938"
+  },
+  "valid/ZB_run396102": {
+   "menu": 7911,
+   "rows": 2071292,
+   "sha256": "f95a521c7e03b2c05eeb7a6749cf6f26ca69dc20a079afb6cc013c23e3feae10"
+  },
+  "valid/ZB_run398183": {
+   "menu": 8131,
+   "rows": 2106228,
+   "sha256": "83087f88434b82f99c04d97a97c447ba704eb3340984f902c177924c0fbcb09d"
+  },
+  "valid/ggH-suep-decay": {
+   "menu": 315,
+   "rows": 59640,
+   "sha256": "2284d66a66cbf5ee1f3c4be917ebabf411f9430bc04a0968d6815a7e69fc5504"
+  },
+  "valid/smj-case-A": {
+   "menu": 29853,
+   "rows": 59458,
+   "sha256": "615669ac017e929aebaa98e0b27c6ee47fb58d0392877cdc790688d8f184cf0d"
+  }
+ },
+ "sample": {
+  "test/GluGluHto2Tau_Par-MH-125": {
+   "menu": 464,
+   "rows": 1191,
+   "sha256": "18cfdf2e43cb577a2645c39eeab4ac15df2d5642b9e3bdd8d0f905148ea02d65"
+  },
+  "test/SUSYGluGluToBBHToBB_Par-M-120": {
+   "menu": 1529,
+   "rows": 10001,
+   "sha256": "a6804bb0910f952467702566d916e429a925bfd4b2954cf23dfd76044e0f79e6"
+  },
+  "test/SingleNeutrino_E-10-gun": {
+   "menu": 180,
+   "pileup_sha256": "a0749ff5fc449da0157b750823ef2c87c0c54f77126c08eba7cf425fc6320f2e",
+   "rows": 40000,
+   "sha256": "e8ef1eb11ad8663da183b39e19ed01d3a9ce0f9b82a388d8ce7f11ff6eea4ab3"
+  },
+  "test/VBFHTo2C_Par-MH-125": {
+   "menu": 5305,
+   "rows": 9986,
+   "sha256": "2cdb7501f122b78e0bb6b20c0d424ff5f74081ec82de53d31344f31e96a33aa2"
+  },
+  "test/VBFHto2B_Par-MH-125": {
+   "menu": 5303,
+   "rows": 9987,
+   "sha256": "553388317ba1b07614dd59f659da95cf17388f05dff9b3242691612bf2091afc"
+  },
+  "test/VBFHto2Tau_Par-MH-125": {
+   "menu": 20927,
+   "rows": 31849,
+   "sha256": "bc9ee1cccba850267fcdfdbe0b2cf5b95fce9a16bb2007c2be406285a6397092"
+  },
+  "test/WtoTauto3Mu": {
+   "menu": 1095,
+   "rows": 2000,
+   "sha256": "d3df852df78351905f36f1f1f12c2cd4851d5b406c2adc72266ca46e969a2890"
+  },
+  "test/ZB_run396102": {
+   "menu": 358,
+   "rows": 103601,
+   "sha256": "35c73a2058da363cb193d50310f2d28ba13f331100b0fdcf2f60a325790da7bf"
+  },
+  "test/ZB_run398183": {
+   "menu": 392,
+   "rows": 105277,
+   "sha256": "9a4a4f86ef199812606727870932def67bca75baac5fe4ea768ff393499c05a5"
+  },
+  "test/ggH-suep-decay": {
+   "menu": 11,
+   "rows": 1988,
+   "sha256": "b3a7989e7eb32d4ad476765de73e972aecd04690b3d86ebd667abe7fab2bbdd6"
+  },
+  "test/smj-case-A": {
+   "menu": 977,
+   "rows": 1983,
+   "sha256": "9d36064480bf10483addf6e9fb24616cc59060fd837736e0d0f11162455b5cf4"
+  },
+  "valid/GluGluHto2Tau_Par-MH-125": {
+   "menu": 696,
+   "rows": 1786,
+   "sha256": "77098baae234d19fc9f4819a39e97b5dc5439c44430292a7f91dd2a23b54c920"
+  },
+  "valid/SUSYGluGluToBBHToBB_Par-M-120": {
+   "menu": 2218,
+   "rows": 15000,
+   "sha256": "2ac2c842500dd6f1713bef9a5f36e0f96ae1d80ed78f55ca562deb1cad562946"
+  },
+  "valid/SingleNeutrino_E-10-gun": {
+   "menu": 268,
+   "pileup_sha256": "304cedaf7fcdfd49f45f561d0c92e38f678ad51ec4cf2aab32ecf0b416348af3",
+   "rows": 60001,
+   "sha256": "d510e65a92ec7db4df3652fb9322292417b18ed6531c895a944d5cefb4f0b2a7"
+  },
+  "valid/VBFHTo2C_Par-MH-125": {
+   "menu": 7923,
+   "rows": 14979,
+   "sha256": "482f451eace5b446d799244a680af03e2d22a42f34a0e1a90756d9668e2c1ead"
+  },
+  "valid/VBFHto2B_Par-MH-125": {
+   "menu": 7915,
+   "rows": 14979,
+   "sha256": "8ebe693a435348d094a92fee7f1085fa6f3caedf75828c3be9f5ee3d9e7be62a"
+  },
+  "valid/VBFHto2Tau_Par-MH-125": {
+   "menu": 31328,
+   "rows": 47777,
+   "sha256": "316346443d97ef29a7a02f678204e72646687ceb3a3914c3a591dc629d69f967"
+  },
+  "valid/WtoTauto3Mu": {
+   "menu": 1627,
+   "rows": 3001,
+   "sha256": "0b57e57859e940fd090fee9675045f3da5147c65501b2adbfa42b5e000596ec6"
+  },
+  "valid/ZB_run396102": {
+   "menu": 379,
+   "rows": 103565,
+   "sha256": "72abe812e5895e5227642924a7c7e04aa7f0c303f7d7131f588bd4c3eeb9c5e7"
+  },
+  "valid/ZB_run398183": {
+   "menu": 389,
+   "rows": 105312,
+   "sha256": "f0cf1e31b3df7779a068d7ce2dd1217770ffb513231f733a16c101b177bb6654"
+  },
+  "valid/ggH-suep-decay": {
+   "menu": 16,
+   "rows": 2982,
+   "sha256": "8ea51e4360053bfbb623609cb0d877ed52280c39852006a9c8d58051d5d31d44"
+  },
+  "valid/smj-case-A": {
+   "menu": 1483,
+   "rows": 2973,
+   "sha256": "071cd46be84331dac85e1020d4f4c0f01ac07d2060ddd1f6e0349dc3121d582b"
+  }
+ }
+}

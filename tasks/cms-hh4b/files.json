@@ -1,0 +1,709 @@
+{
+ "record": "cms-93965",
+ "doi": "10.7483/OPENDATA.CMS.WWHU.D4ON",
+ "base_url": "https://opendata.cern.ch/eos/opendata/cms/HH4b_mixeddatasets/",
+ "files": [
+  {
+   "sample": "signal",
+   "path": "GluGluToHHTo4B_cHHH1/part_UL16_postVFP.parquet",
+   "size": 48111311,
+   "adler32": "8d03ef1c"
+  },
+  {
+   "sample": "signal",
+   "path": "GluGluToHHTo4B_cHHH1/part_UL16_preVFP.parquet",
+   "size": 48638297,
+   "adler32": "ff7a5cad"
+  },
+  {
+   "sample": "signal",
+   "path": "GluGluToHHTo4B_cHHH1/part_UL17_0.parquet",
+   "size": 4098603,
+   "adler32": "2b96a029"
+  },
+  {
+   "sample": "signal",
+   "path": "GluGluToHHTo4B_cHHH1/part_UL17_1.parquet",
+   "size": 55501663,
+   "adler32": "b3a71e2c"
+  },
+  {
+   "sample": "signal",
+   "path": "GluGluToHHTo4B_cHHH1/part_UL17_2.parquet",
+   "size": 55419204,
+   "adler32": "34a16006"
+  },
+  {
+   "sample": "signal",
+   "path": "GluGluToHHTo4B_cHHH1/part_UL18_0.parquet",
+   "size": 57806992,
+   "adler32": "b60cc195"
+  },
+  {
+   "sample": "top",
+   "path": "ttbar/4b/part_TTTo2L2Nu_part_UL16_postVFP.parquet",
+   "size": 1122790,
+   "adler32": "8ebd5166"
+  },
+  {
+   "sample": "top",
+   "path": "ttbar/4b/part_TTTo2L2Nu_part_UL16_preVFP.parquet",
+   "size": 1477169,
+   "adler32": "95faba37"
+  },
+  {
+   "sample": "top",
+   "path": "ttbar/4b/part_TTTo2L2Nu_part_UL17.parquet",
+   "size": 3935969,
+   "adler32": "e93983e8"
+  },
+  {
+   "sample": "top",
+   "path": "ttbar/4b/part_TTTo2L2Nu_part_UL18.parquet",
+   "size": 5314408,
+   "adler32": "b9e4e6ac"
+  },
+  {
+   "sample": "top",
+   "path": "ttbar/4b/part_TTToHadronic_part_UL16_postVFP.parquet",
+   "size": 6826826,
+   "adler32": "4a918e17"
+  },
+  {
+   "sample": "top",
+   "path": "ttbar/4b/part_TTToHadronic_part_UL16_preVFP.parquet",
+   "size": 5405598,
+   "adler32": "8efe1f4e"
+  },
+  {
+   "sample": "top",
+   "path": "ttbar/4b/part_TTToHadronic_part_UL17.parquet",
+   "size": 20840717,
+   "adler32": "95487741"
+  },
+  {
+   "sample": "top",
+   "path": "ttbar/4b/part_TTToHadronic_part_UL18.parquet",
+   "size": 25962967,
+   "adler32": "ef3e4921"
+  },
+  {
+   "sample": "top",
+   "path": "ttbar/4b/part_TTToSemiLeptonic_part_UL16_postVFP.parquet",
+   "size": 4424823,
+   "adler32": "695b7a9b"
+  },
+  {
+   "sample": "top",
+   "path": "ttbar/4b/part_TTToSemiLeptonic_part_UL16_preVFP.parquet",
+   "size": 5806862,
+   "adler32": "6345041b"
+  },
+  {
+   "sample": "top",
+   "path": "ttbar/4b/part_TTToSemiLeptonic_part_UL17.parquet",
+   "size": 17049527,
+   "adler32": "6b0fb03f"
+  },
+  {
+   "sample": "top",
+   "path": "ttbar/4b/part_TTToSemiLeptonic_part_UL18.parquet",
+   "size": 21817604,
+   "adler32": "c25ac4d4"
+  },
+  {
+   "sample": "threetag",
+   "path": "data/3b/part_UL16_postVFP_F.parquet",
+   "size": 54836200,
+   "adler32": "78a2da57"
+  },
+  {
+   "sample": "threetag",
+   "path": "data/3b/part_UL16_postVFP_G.parquet",
+   "size": 2498895,
+   "adler32": "3a4a9406"
+  },
+  {
+   "sample": "threetag",
+   "path": "data/3b/part_UL16_postVFP_H.parquet",
+   "size": 144077546,
+   "adler32": "ce621ce4"
+  },
+  {
+   "sample": "threetag",
+   "path": "data/3b/part_UL16_preVFP_B.parquet",
+   "size": 96663897,
+   "adler32": "5d163959"
+  },
+  {
+   "sample": "threetag",
+   "path": "data/3b/part_UL16_preVFP_C.parquet",
+   "size": 45367763,
+   "adler32": "ca6b6e66"
+  },
+  {
+   "sample": "threetag",
+   "path": "data/3b/part_UL16_preVFP_D.parquet",
+   "size": 72248012,
+   "adler32": "7d199211"
+  },
+  {
+   "sample": "threetag",
+   "path": "data/3b/part_UL16_preVFP_E.parquet",
+   "size": 67680034,
+   "adler32": "447bb413"
+  },
+  {
+   "sample": "threetag",
+   "path": "data/3b/part_UL17_C.parquet",
+   "size": 71269430,
+   "adler32": "7d9d28ca"
+  },
+  {
+   "sample": "threetag",
+   "path": "data/3b/part_UL17_D.parquet",
+   "size": 35945080,
+   "adler32": "1137a716"
+  },
+  {
+   "sample": "threetag",
+   "path": "data/3b/part_UL17_E.parquet",
+   "size": 78972794,
+   "adler32": "7974782d"
+  },
+  {
+   "sample": "threetag",
+   "path": "data/3b/part_UL17_F.parquet",
+   "size": 96851190,
+   "adler32": "83e428c5"
+  },
+  {
+   "sample": "threetag",
+   "path": "data/3b/part_UL18_A.parquet",
+   "size": 117991351,
+   "adler32": "ce985145"
+  },
+  {
+   "sample": "threetag",
+   "path": "data/3b/part_UL18_B.parquet",
+   "size": 60999421,
+   "adler32": "0c519582"
+  },
+  {
+   "sample": "threetag",
+   "path": "data/3b/part_UL18_C.parquet",
+   "size": 57021637,
+   "adler32": "b950bebf"
+  },
+  {
+   "sample": "threetag",
+   "path": "data/3b/part_UL18_D.parquet",
+   "size": 215899152,
+   "adler32": "329e02c9"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL16_postVFP_F_0.parquet",
+   "size": 15460934,
+   "adler32": "b72f1450"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL16_postVFP_F_1.parquet",
+   "size": 25976590,
+   "adler32": "402ea0a0"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL16_postVFP_F_2.parquet",
+   "size": 26074066,
+   "adler32": "093e7f8c"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL16_postVFP_G_0.parquet",
+   "size": 13644287,
+   "adler32": "71bf65ce"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL16_postVFP_G_1.parquet",
+   "size": 25896799,
+   "adler32": "40ade841"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL16_postVFP_G_2.parquet",
+   "size": 25774880,
+   "adler32": "83aa7596"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL16_postVFP_G_3.parquet",
+   "size": 25809943,
+   "adler32": "de03d870"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL16_postVFP_G_4.parquet",
+   "size": 25854768,
+   "adler32": "0516655a"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL16_postVFP_G_5.parquet",
+   "size": 25904585,
+   "adler32": "11ff5fca"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL16_postVFP_G_6.parquet",
+   "size": 25733344,
+   "adler32": "f027017b"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL16_postVFP_G_7.parquet",
+   "size": 25747308,
+   "adler32": "2b05abc1"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL16_postVFP_H_0.parquet",
+   "size": 17466511,
+   "adler32": "6ea330cd"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL16_postVFP_H_1.parquet",
+   "size": 25912141,
+   "adler32": "d9fd604d"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL16_postVFP_H_2.parquet",
+   "size": 25806040,
+   "adler32": "4797bd7e"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL16_postVFP_H_3.parquet",
+   "size": 25822530,
+   "adler32": "3a9e2aed"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL16_postVFP_H_4.parquet",
+   "size": 25828182,
+   "adler32": "a29172b5"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL16_postVFP_H_5.parquet",
+   "size": 25778137,
+   "adler32": "fed237eb"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL16_postVFP_H_6.parquet",
+   "size": 25818387,
+   "adler32": "ff125be0"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL16_postVFP_H_7.parquet",
+   "size": 25944555,
+   "adler32": "8395b86c"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL16_preVFP_B_0.parquet",
+   "size": 238568,
+   "adler32": "85e53f13"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL16_preVFP_B_1.parquet",
+   "size": 24915911,
+   "adler32": "9b6aefe8"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL16_preVFP_B_2.parquet",
+   "size": 24868102,
+   "adler32": "87623a4b"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL16_preVFP_B_3.parquet",
+   "size": 24823648,
+   "adler32": "521ba38c"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL16_preVFP_B_4.parquet",
+   "size": 24916612,
+   "adler32": "d6b1122d"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL16_preVFP_B_5.parquet",
+   "size": 24865119,
+   "adler32": "e1e0b2ea"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL16_preVFP_C_0.parquet",
+   "size": 3880159,
+   "adler32": "ce34751e"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL16_preVFP_C_1.parquet",
+   "size": 25185557,
+   "adler32": "1c8987ac"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL16_preVFP_C_2.parquet",
+   "size": 25187610,
+   "adler32": "96d47bf8"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL16_preVFP_D_0.parquet",
+   "size": 14339183,
+   "adler32": "575f0e09"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL16_preVFP_D_1.parquet",
+   "size": 25244462,
+   "adler32": "d4162b5c"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL16_preVFP_D_2.parquet",
+   "size": 25130834,
+   "adler32": "48a91400"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL16_preVFP_D_3.parquet",
+   "size": 24958381,
+   "adler32": "5de6a810"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL16_preVFP_E_0.parquet",
+   "size": 8306718,
+   "adler32": "953bb42e"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL16_preVFP_E_1.parquet",
+   "size": 25530880,
+   "adler32": "617e7c9b"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL16_preVFP_E_2.parquet",
+   "size": 25606684,
+   "adler32": "0bbe5dd0"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL16_preVFP_E_3.parquet",
+   "size": 25500145,
+   "adler32": "c33742e1"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL17_C_0.parquet",
+   "size": 20430540,
+   "adler32": "1de40e94"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL17_C_1.parquet",
+   "size": 22251679,
+   "adler32": "887d2a21"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL17_C_2.parquet",
+   "size": 22235278,
+   "adler32": "4319108b"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL17_C_3.parquet",
+   "size": 22340857,
+   "adler32": "ef4d0a7e"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL17_D_0.parquet",
+   "size": 19044688,
+   "adler32": "7a2c8d48"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL17_D_1.parquet",
+   "size": 22610218,
+   "adler32": "8ff8ed85"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL17_E_0.parquet",
+   "size": 8423827,
+   "adler32": "9c9c3a69"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL17_E_1.parquet",
+   "size": 23083224,
+   "adler32": "77708060"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL17_E_2.parquet",
+   "size": 23358313,
+   "adler32": "b65924b2"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL17_E_3.parquet",
+   "size": 23202387,
+   "adler32": "a6acb07e"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL17_E_4.parquet",
+   "size": 23146176,
+   "adler32": "dba55a03"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL17_F_0.parquet",
+   "size": 14691262,
+   "adler32": "523bad15"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL17_F_1.parquet",
+   "size": 23174738,
+   "adler32": "63c5d372"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL17_F_2.parquet",
+   "size": 22992074,
+   "adler32": "17ff2f7a"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL17_F_3.parquet",
+   "size": 23089509,
+   "adler32": "2d53e568"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL17_F_4.parquet",
+   "size": 23328473,
+   "adler32": "2415d4ae"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL17_F_5.parquet",
+   "size": 23105886,
+   "adler32": "e2e6d7ed"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL18_A_0.parquet",
+   "size": 12050212,
+   "adler32": "b0141eb8"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL18_A_1.parquet",
+   "size": 21377200,
+   "adler32": "ae12a1e9"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL18_A_2.parquet",
+   "size": 21474118,
+   "adler32": "ae50d188"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL18_A_3.parquet",
+   "size": 21564008,
+   "adler32": "66bc71ac"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL18_A_4.parquet",
+   "size": 21210259,
+   "adler32": "705daddb"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL18_A_5.parquet",
+   "size": 21463592,
+   "adler32": "99a45aba"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL18_A_6.parquet",
+   "size": 21530361,
+   "adler32": "04c21d25"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL18_A_7.parquet",
+   "size": 21381080,
+   "adler32": "6b5a9a88"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL18_B_0.parquet",
+   "size": 13480959,
+   "adler32": "047fd30e"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL18_B_1.parquet",
+   "size": 21367853,
+   "adler32": "9b404b40"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL18_B_2.parquet",
+   "size": 21269781,
+   "adler32": "3c3aa9d4"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL18_B_3.parquet",
+   "size": 21083858,
+   "adler32": "f3d1d985"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL18_C_0.parquet",
+   "size": 8118771,
+   "adler32": "9bb98a44"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL18_C_1.parquet",
+   "size": 21515270,
+   "adler32": "a4dc1222"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL18_C_2.parquet",
+   "size": 21244730,
+   "adler32": "c91641f0"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL18_C_3.parquet",
+   "size": 21535183,
+   "adler32": "724c64ad"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL18_D_0.parquet",
+   "size": 21200421,
+   "adler32": "f2d73c0b"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL18_D_1.parquet",
+   "size": 21080403,
+   "adler32": "28021d0c"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL18_D_10.parquet",
+   "size": 21028840,
+   "adler32": "bb7e62b5"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL18_D_11.parquet",
+   "size": 21042913,
+   "adler32": "21ceddbf"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL18_D_12.parquet",
+   "size": 20765906,
+   "adler32": "0a8bf806"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL18_D_13.parquet",
+   "size": 20984310,
+   "adler32": "ea5daa30"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL18_D_14.parquet",
+   "size": 20900578,
+   "adler32": "ca97a2e4"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL18_D_2.parquet",
+   "size": 20970719,
+   "adler32": "abf542ff"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL18_D_3.parquet",
+   "size": 20905253,
+   "adler32": "709ec0c5"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL18_D_4.parquet",
+   "size": 21080750,
+   "adler32": "7bc0d04d"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL18_D_5.parquet",
+   "size": 21276732,
+   "adler32": "574745a4"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL18_D_6.parquet",
+   "size": 21123457,
+   "adler32": "bbc08b51"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL18_D_7.parquet",
+   "size": 21138698,
+   "adler32": "115ad006"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL18_D_8.parquet",
+   "size": 17383815,
+   "adler32": "16c42080"
+  },
+  {
+   "sample": "mixed",
+   "path": "mixeddata_all/4b/part_UL18_D_9.parquet",
+   "size": 20925822,
+   "adler32": "c4f93631"
+  }
+ ]
+}

@@ -1,6 +1,26 @@
 # Changes of the task
 
-## 1.1 (2026-12-23), not yet published
+## 1.2 (2026-12-26)
+
+**One rule changed: how far a rerun of the submitted networks may differ from the submitted files (change 1).** The score and the levels computed from submitted files, the data, the allowed inputs and the training settings of the reference are the same as in 1.1. All conformance cases of 1.1 still
+hold with the same expected answers. New is a standard reference, so L1 can now be tested.
+
+**The reference method has been trained and scored: ε = 0.4304** (three seeds: 0.43075, 0.42996, 0.43061). Predictions, scores, curves and hashes of the weights are in `reference/standard/`. It is provisional until one network has been trained for twice as many steps (`task.md` section 10). The statement in this folder comes from an automated run and is not signed by a person.
+
+| # | Change | Why |
+|---|---|---|
+| 1 | **Rerun rule** (`task.md` section 12, `SCORING.md` section 11). In 1.1 no qr could change by more than 0.001. Now, in each file, the RMS change of qr may be at most 0.001, the largest change at most 0.02 and the change of ε at most 0.05% of its value. The level must be the same with the rerun files, as before. The published score is the lower of the two. `check.py --rerun` tests it | Honest reruns failed the old rule: rerunning the reference on another A100 changed up to 0.6% of the events by more than 0.001, and on a CPU 2 to 3%. **Effect on a verdict:** reruns that failed only for such rounding now pass. No level can be gained, because the rerun files must reach it too |
+| 2 | `reference/run_tflat.py` gives TensorFlow the folders of the CUDA libraries that pip installed; the guide sets them in the image too | TensorFlow 2.21.0 did not find `libcusolver.so.11` in our image and ran on the CPU |
+| 3 | Without a GPU the smoke test and the new `reference/gpu.py`, which lists the GPUs, stop with exit code 1. `--allow-cpu` permits the CPU | In 1.1 both ended with exit code 0 on the CPU, so the test of the installation passed although the GPU was not used |
+| 4 | Each run writes its temporary files under its own names | Parallel seeds wrote the same temporary file. If two finished together, one could stop with `FileNotFoundError`. The networks were safe, and the last command of the step repaired the record |
+| 5 | `tests/test_run_tflat.py` tests points 2 to 4 | |
+| 6 | `download.py` also checks the SHA-256 of the training file | The value was not known before |
+| 7 | More measured values: full split check passed; simple reference ε = 0.05794; time, GPU use and memory of the reference training; differences between its networks | They were open in 1.1 |
+| 8 | The text on the Python version names both versions: 3.11.9 of the authors, 3.11.18 in our image | The text gave only the first |
+
+**The loader of the public code was not changed.** It waits in steps of 5 s if the next block of data is not ready. On an A100 with 32 hardware threads this hardly matters: the GPU was idle in 0.9% of the samples.
+
+## 1.1 (2026-12-24)
 
 The metric, the gains required for L2, L3 and L4, the data and the allowed inputs are the same as in 1.0. L1, the conditions and the rules for the matched reference became stricter (9, 14, 15, 21, 24, 25). Every change that can alter a verdict is marked.
 

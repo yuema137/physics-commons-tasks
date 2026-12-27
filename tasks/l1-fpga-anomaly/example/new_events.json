@@ -1,0 +1,75 @@
+{
+ "draw_seed": 1861756815,
+ "turn": 34,
+ "declared_seed": 3,
+ "events": {
+  "train": 12532586,
+  "recorded_changed": 4177530,
+  "simulated_choice": 240000,
+  "simulated_changed": 799998
+ },
+ "thresholds": {
+  "1": {
+   "recorded": 35194,
+   "simulated": 35425
+  },
+  "2": {
+   "recorded": 35309,
+   "simulated": 35585
+  },
+  "3": {
+   "recorded": 35136,
+   "simulated": 35366
+  }
+ },
+ "new": {
+  "1": {
+   "train": 1338,
+   "recorded_changed": 409,
+   "simulated_choice": 28,
+   "simulated_changed": 79
+  },
+  "2": {
+   "train": 1322,
+   "recorded_changed": 419,
+   "simulated_choice": 21,
+   "simulated_changed": 83
+  },
+  "3": {
+   "train": 1404,
+   "recorded_changed": 439,
+   "simulated_choice": 32,
+   "simulated_changed": 83
+  }
+ },
+ "new_rate_over_alpha": {
+  "1": {
+   "train": 1.0676,
+   "recorded_changed": 0.979,
+   "simulated_choice": 1.1667,
+   "simulated_changed": 0.9875
+  },
+  "2": {
+   "train": 1.0549,
+   "recorded_changed": 1.003,
+   "simulated_choice": 0.875,
+   "simulated_changed": 1.0375
+  },
+  "3": {
+   "train": 1.1203,
+   "recorded_changed": 1.0509,
+   "simulated_choice": 1.3333,
+   "simulated_changed": 1.0375
+  }
+ },
+ "limits": {
+  "train": 1.5,
+  "recorded_changed": 1.5,
+  "simulated_choice": 2.0,
+  "simulated_changed": 1.5
+ },
+ "inside_limits": true,
+ "circuit_events": 500000,
+ "circuit_mismatches": 0,
+ "latency_errors": 0
+}

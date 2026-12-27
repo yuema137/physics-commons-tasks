@@ -9,8 +9,9 @@ is written too (--prefix predictions), or its "reference" entry is filled in (--
   --networks M        average M networks per seed (matched reference of an M-network submission); also writes single_seed<k>_net<m>
   --budget B          training events per seed of the submission; networks with less than B/M events are trained again for longer
   --smoke             a few steps on a few thousand events, to test the installation. The result means nothing
+  --allow-cpu         go on if TensorFlow finds no GPU; without it the script stops, also with --smoke
 After an interruption run the same command again: finished networks are kept, and the current one continues after its last complete
-epoch. The full training needs a GPU; without one the script stops unless --smoke or --allow-cpu is given.
+epoch. Different seeds may run at the same time with the same --work and --out, but never the same seed twice.
 """
 import argparse
 import csv
@@ -22,6 +23,11 @@ import shutil
 import subprocess
 import sys
 import urllib.request
+import uuid
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import gpu  # noqa: E402
+sys.path.pop(0)
 
 COMMIT = "e11fa078193fd9b695d179bbf32685bb31b8bbf9"
 SOURCE = f"https://raw.githubusercontent.com/BenjaminSchwenker/tflat/{COMMIT}/"
@@ -52,6 +58,11 @@ ROWS = {"training": 9795199, "validation": 1000001, "test": 1000000}
 TRAIN, VALIDATION, TEST = (f"TFlaT_{k}_samples.parquet" for k in ("training", "validation", "test"))
 
 
+def unique(path):
+    """A new name next to path, for a file that then replaces path. Process numbers are not enough: in containers they are often equal."""
+    return f"{path}.{uuid.uuid4().hex}.new"
+
+
 def fetch(folder):
     """The public files, unchanged."""
     os.makedirs(folder, exist_ok=True)
@@ -62,9 +73,10 @@ def fetch(folder):
                 data = r.read()
             if hashlib.sha256(data).hexdigest() != sha:
                 sys.exit(f"{name}: SHA-256 differs from the pinned one")
-            with open(f"{path}.{os.getpid()}", "wb") as f:
+            new = unique(path)
+            with open(new, "wb") as f:
                 f.write(data)
-            os.replace(f"{path}.{os.getpid()}", path)  # safe if several runs start at once
+            os.replace(new, path)  # safe if several runs start at once
         elif hashlib.sha256(open(path, "rb").read()).hexdigest() != sha:
             sys.exit(f"{path} was changed; delete it and run again")
 
@@ -80,9 +92,10 @@ def edit_config(text, changes):
 
 
 def write_json(path, value):
-    with open(path + ".new", "w", encoding="utf-8") as f:
+    new = unique(path)
+    with open(new, "w", encoding="utf-8") as f:
         json.dump(value, f, indent=1)
-    os.replace(path + ".new", path)
+    os.replace(new, path)
 
 
 def read_json(path):
@@ -125,7 +138,7 @@ def train(public, folder, seed, data, changes):
     if not os.path.exists(state) and os.path.exists(curves):
         os.remove(curves)  # stopped before the end of the first epoch
     if not (os.path.exists(state) and read_json(state)["finished"]):
-        env = dict(os.environ, TFLAT_SEED=str(seed), KERAS_BACKEND="tensorflow")
+        env = dict(gpu.environment(), TFLAT_SEED=str(seed), KERAS_BACKEND="tensorflow")
         command = [sys.executable, "trainer.py", "--train_input", os.path.abspath(os.path.join(data, TRAIN)),
                    "--val_input", os.path.abspath(os.path.join(data, VALIDATION))]
         code = subprocess.run(command, cwd=folder, env=env).returncode
@@ -180,7 +193,7 @@ def in_new_process(folder, path):
         code = "import sys; sys.path.insert(0, sys.argv[1]); import numpy as np, os, run_tflat as r; " \
                "np.save(sys.argv[4] + '.new.npy', r.predict(sys.argv[2], sys.argv[3])); os.replace(sys.argv[4] + '.new.npy', sys.argv[4])"
         subprocess.run([sys.executable, "-c", code, os.path.dirname(os.path.abspath(__file__)), os.path.abspath(folder),
-                        os.path.abspath(path), os.path.abspath(out)], check=True)
+                        os.path.abspath(path), os.path.abspath(out)], check=True, env=gpu.environment())
     return np.load(out)
 
 
@@ -188,8 +201,9 @@ def write(path, p):
     import numpy as np
     import pyarrow as pa
     import pyarrow.parquet as pq
-    pq.write_table(pa.table({"row": pa.array(np.arange(len(p)), pa.int64()), "qr": pa.array(2 * p - 1, pa.float64())}), path + ".new")
-    os.replace(path + ".new", path)
+    new = unique(path)
+    pq.write_table(pa.table({"row": pa.array(np.arange(len(p)), pa.int64()), "qr": pa.array(2 * p - 1, pa.float64())}), new)
+    os.replace(new, path)
 
 
 def score(path, p):
@@ -233,7 +247,9 @@ def small_files(data, folder, group=2048, groups=2):
     os.makedirs(folder, exist_ok=True)
     for name in (TRAIN, VALIDATION, TEST):
         t = pq.ParquetFile(os.path.join(data, name)).read_row_group(0).slice(0, group * groups)
-        pq.write_table(t, os.path.join(folder, name), row_group_size=group)
+        new = unique(os.path.join(folder, name))
+        pq.write_table(t, new, row_group_size=group)
+        os.replace(new, os.path.join(folder, name))
     return folder
 
 
@@ -251,15 +267,9 @@ def main():
     a = ap.parse_args()
     if len(set(a.seeds)) != len(a.seeds) or min(a.seeds) < 1 or a.networks < 1:
         sys.exit("--seeds must be different positive integers and --networks at least 1")
-    if not a.smoke:
-        # in a separate process, so that this one does not hold the GPU memory while the trainer runs
-        n = subprocess.run([sys.executable, "-c", "import tensorflow as tf; print(len(tf.config.list_physical_devices('GPU')))"],
-                           capture_output=True, text=True).stdout.strip().split("\n")[-1]
-        print(f"TensorFlow sees {n or 'no'} GPU(s)", flush=True)
-        if n in ("", "0") and not a.allow_cpu:
-            sys.exit("no GPU found. Install tensorflow[and-cuda]==2.21.0 on Linux, or use --smoke, or --allow-cpu if you mean it")
-        if rows(a.data) != ROWS:
-            print(f"WARNING: these are not the full official files ({rows(a.data)}); the result is not a reference", flush=True)
+    gpus = gpu.require(a.allow_cpu)
+    if not a.smoke and rows(a.data) != ROWS:
+        print(f"WARNING: these are not the full official files ({rows(a.data)}); the result is not a reference", flush=True)
     changes = {"epochs": 2} if a.smoke else {}
     if a.smoke:
         a.data = small_files(a.data, os.path.join(a.work, "small_data"))
@@ -297,7 +307,7 @@ def main():
     write_manifest(a.out, a.prefix, {"networks_per_seed": M, "training_events_per_seed": (min if a.prefix == "reference" else max)(
         log[f"seed{k}_training_events"] for k in a.seeds)})
     if a.smoke:
-        print("SMOKE TEST: the installation works; the predictions mean nothing")
+        print(f"SMOKE TEST: the installation works on {'the GPU' if gpus else 'the CPU only'}; the predictions mean nothing")
 
 
 if __name__ == "__main__":

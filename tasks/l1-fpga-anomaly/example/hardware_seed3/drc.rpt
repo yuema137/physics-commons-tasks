@@ -1,0 +1,43 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.1 (lin64) Build 6140274 Wed May 21 22:58:25 MDT 2025
+| Date         : Sun Dec 27 09:39:02 2026
+| Host         : 099ef9e741b8 running 64-bit unknown
+| Command      : report_drc -file /w/subB/seed3/hardware/drc.rpt
+| Design       : l1_top
+| Device       : xcu250-figd2104-2-e
+| Speed File   : -2
+| Design State : Fully Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Report DRC
+
+Table of Contents
+-----------------
+1. REPORT SUMMARY
+2. REPORT DETAILS
+
+1. REPORT SUMMARY
+-----------------
+            Netlist: l1_top
+          Floorplan: design_1
+      Design limits: <entire design considered>
+           Ruledeck: default
+             Max checks: <unlimited>
+             Checks found: 1
++-----------+----------+-------------------+--------+
+| Rule      | Severity | Description       | Checks |
++-----------+----------+-------------------+--------+
+| RTSTAT-10 | Warning  | No routable loads | 1      |
++-----------+----------+-------------------+--------+
+
+2. REPORT DETAILS
+-----------------
+RTSTAT-10#1 Warning
+No routable loads  
+910 net(s) have no routable loads. The problem bus(es) and/or net(s) are ov_r, score_r[15:0], x_r[100], x_r[101], x_r[102], x_r[103], x_r[104],
+x_r[105], x_r[41], x_r[73], x_r[96], x_r[97], x_r[98], x_r[99], x_r[9]
+ (the first 15 of 895 listed nets/buses).
+Related violations: <none>
+
+

@@ -18,12 +18,12 @@ import urllib.error
 import urllib.request
 
 URL = "https://zenodo.org/api/records/19632131/files/{}/content"
-# name: bytes, MD5 (from Zenodo), SHA-256 (ours; None = not recorded), rows of the last row group, SHA-256 of its values
+# name: bytes, MD5 (from Zenodo), SHA-256 (ours), rows of the last row group, SHA-256 of its values
 FILES = {
     "TFlaT_test_samples.parquet": (982118185, "a3f5861c37a5192e61d60264a88346bf",
                                    "4cc663c5c9db1380450587b3b77eb3d5bbc4d55dd5f8d1534cf46ede5220f36a", 78400, "b332cf75f58f19dcb9762cfe81611e8fdec4b2c5019088381322e7badb404aec"),
     "TFlaT_validation_samples.parquet": (982550473, "db8bdd1ec40b8d17256e581c053dd57d", "97e978e22fa8098b60f8ed7b0b8e764d97887aa36dbb0aa89ee3fd4e67622e2a", 78401, "b80ffde85a5201959442df9cf3c9be33b686ae36cb3c213de80894e2fa4fa782"),
-    "TFlaT_training_samples.parquet": (9621846497, "4664d637946cdc7d39292d22f82db405", None, 67199, "f493f01d80868bd8faeceddc6fd11c956739f16530c8e8fb78dad8409259af8f"),
+    "TFlaT_training_samples.parquet": (9621846497, "4664d637946cdc7d39292d22f82db405", "208d36a75f515a6e9c1a3b864b0fa5b0bcbdc79813c00e27984ce2099898e1bf", 67199, "f493f01d80868bd8faeceddc6fd11c956739f16530c8e8fb78dad8409259af8f"),
 }
 PIECE = 8 << 20
 
@@ -80,8 +80,8 @@ def full(name, folder):
         for b in iter(lambda: f.read(1 << 22), b""):
             m.update(b)
             s.update(b)
-    if m.hexdigest() != md5 or (sha and s.hexdigest() != sha):
-        sys.exit(f"{name}: wrong checksum (MD5 {m.hexdigest()}). Delete {source} and run again.")
+    if m.hexdigest() != md5 or s.hexdigest() != sha:
+        sys.exit(f"{name}: wrong checksum (MD5 {m.hexdigest()}, SHA-256 {s.hexdigest()}). Delete {source} and run again.")
     if source == part:
         os.replace(part, path)
     print(f"{name}: ok, SHA-256 {s.hexdigest()}")

@@ -1,0 +1,1 @@
+{"latency_edges": 10, "ii": 5, "latency_errors": 0, "events": 252000, "mismatches_released": 0, "mismatches_canonical": 0, "mismatches_shuffled": 0, "icarus_events": 5000, "mismatches_icarus": 0, "scores_sha256": "SHA", "core": {"l1_core.v": "CORE"}}

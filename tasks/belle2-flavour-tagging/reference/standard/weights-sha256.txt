@@ -1,0 +1,3 @@
+7928fa1b3d7a0313b552c45b2366bd1cc619f86a3e9d816a0143345297fe63c8  net1/ckpt/checkpoint.model.keras
+e01b9faee96346ce6e9ddebc59fcce46181a062f1aeefe7243e6dbbacb264a9a  net2/ckpt/checkpoint.model.keras
+0a66ed0e8db7e4e45151fc7ea75290ca669252013a5b66aac2209d386220c30a  net3/ckpt/checkpoint.model.keras

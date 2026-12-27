@@ -278,7 +278,7 @@ mean_R ε ≤ 10⁻⁹; `G.lower` is also `null` if g = −1 does not pass. The 
 `level` is `null`, `verification` is 0 when only the predictions were checked, and `improves_record` is always false, because the program has no record
 list. For a refused submission `valid` is false, `milestone` and `score` are `null`, and `message` starts with `refused`. In the undecided case of section 9 `valid` is true, `milestone` and `score` are `null`, and `message`
 starts with `undecided`. If the truth file is not the official one, `valid` is true,
-`milestone` and `score` are `null`, and `message` starts with `pipeline test, no score`. The program ends with exit code 0 (accepted), 3 (refused) or 4 (undecided); other codes mean that it did not run properly.
+`milestone` and `score` are `null`, and `message` starts with `pipeline test, no score`. The program ends with exit code 0 (accepted), 3 (refused), 4 (undecided) or, only with a rerun folder, 5 (the rerun does not agree, section 11); other codes mean that it did not run properly.
 
 ## 9. Tolerances
 
@@ -304,6 +304,7 @@ mean is good to 10⁻¹⁴. C is a sum of numbers below 2 with the same property
 - δₖ, compared with 10⁻⁶ (each reference seed, if there are at least 3 R files, K > 1 and the single networks are complete);
 - ρ_min − 0.5·ρ_T, compared with −10⁻⁹ (if there are at least 3 R files, K > 1, the single networks are complete and a standard reference is given);
 - change − tolerance, change − t·σ and, if there is one, change − hard limit, compared with 10⁻⁹ (each condition, against R and against T);
+- with a rerun folder, for each file, the three differences of section 11, compared with −10⁻⁹;
 - each sum Aᵢ whose sgn⁺ enters a number of the report, compared with −10⁻⁹. This includes the sums that serve only reported errors: C and calibᵢ (for all events, q = 1 and q = 0) of every S, R and T file, and C of the
   six strata.
 
@@ -354,6 +355,8 @@ Other files:
 
 - `manifests.json`: changes to the manifest of one case, with the expected `milestone`, and whether `refcheck` is made;
 - `folders/`: small complete submission folders with 40 events. `expected.json` gives for each the truth file, the `status` and, if scored, the `warnings`. They test sections 2 and 3;
+- `folders/rerun.json`: pairs of these folders, submitted and rerun, with the result of section 11 (`agrees`, `differs` or `refused`);
+- `rerun.json`: section 11 for one file. Each variant changes some `qr` values of the named file of the named case: `changes` lists the row and the new value. `rms`, `max` and `eps_change` are hexadecimal, `pass` is true, false or `"undecided"`;
 - `strata.csv`: section 1 (30 identification values, scaled count, expected classes; `nan` is NaN);
 - `t_quantile.csv`: the quantile.
 
@@ -361,3 +364,20 @@ The committed files are authoritative. The expected answers were computed with `
 
 `python -I conformance/compare.py <your report>.json conformance/cases/<name>/expected.json` compares a report with the same names, numbers as plain JSON
 numbers, within the tolerances of section 9. `python conformance/run.py` runs everything on `check.py`.
+
+## 11. Rerun of the networks
+
+This tests point 1 of task.md section 12. The submitted folder is compared with a *rerun folder*: a copy of it in which the prediction files hold the numbers from the rerun, with new hashes. The test is made if the submitted folder was scored.
+
+**Refused** if the two manifests differ in anything but `sha256`, if one folder has a prediction file that the other lacks, or if the rerun folder is refused by section 3. If the rerun folder is undecided (section 9), so is the test.
+
+For every prediction file, of S, of R and of the single networks, let a be the submitted and b the rerun `qr`, matched by `row`, over all N test events, tagged or not. The file agrees if
+
+- 0.001 − √[(1/N) Σ (b − a)²] ≥ −10⁻⁹,
+- 0.02 − max |b − a| ≥ −10⁻⁹, and
+- 0.0005·ε(a) − |ε(b) − ε(a)| ≥ −10⁻⁹.
+
+The rerun **agrees** if every file agrees and `milestone` is the same for both folders, computed with the same truth file and the same standard reference. Otherwise it **differs**.
+
+If it agrees, the last output line has `verification` 1 and `score` is the lower of the two mean values of ε. Otherwise `verification` is 0 and the line holds the result of the submitted folder. `message` starts with `rerun` and the result: `agrees`, `differs`, `refused` or `undecided`.
+The report also has `rerun.status`, `rerun.message`, `rerun.score`, `rerun.milestone` (both of the rerun folder) and, for each file, `rerun.<file name>.rms`, `.max`, `.eps_change` (ε(b)/ε(a) − 1, `null` if ε(a) = 0) and `.pass`. If the test was refused or undecided, only `rerun.status` and `rerun.message` count.

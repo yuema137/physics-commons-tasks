@@ -1,0 +1,6 @@
+1. What was tried: the unchanged public reference method, seeds 1 2 3.
+2. Artefact checks: none.
+3. Outside data, weights or model outputs: none.
+4. None of the forbidden shortcuts was used.
+
+Signed: automated run on NERSC Perlmutter, not signed by a person

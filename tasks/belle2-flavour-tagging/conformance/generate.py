@@ -766,6 +766,7 @@ def main():
     print(len(jobs), "cases")
     if not wanted:
         tables()
+        reruns()
         folders()
 
 
@@ -815,6 +816,61 @@ def tables():
 
 
 ANSWERS = "1. One method.\n2. None needed.\n3. None.\n4. No forbidden shortcut was used.\n"
+
+
+def reruns():
+    """rerun.json: changes of single qr values in file S1 of a case, for the limits of SCORING.md section 11."""
+    from run import read_case
+    case = "L3_just_above"
+    (y, _, _), groups, _ = read_case(os.path.join(HERE, "cases", case))
+    q = groups[0][0]
+    r, sg = np.abs(q), np.where(q < 0, -1., 1.)
+    edges = np.array([0, *check.EDGES, 1])
+    b = np.searchsorted(edges, r, side="right") - 1
+    # events that can move by 0.021 towards 0 and stay in their bin
+    free = np.flatnonzero(r - edges[b] > .021)
+    out = []
+
+    def add(name, rows, values, want):
+        x = q.copy()
+        x[rows] = values
+        rms, top, eps, ok = oracle.rerun(y, q, x)
+        assert ok is want, (name, rms, top, eps, ok)
+        out.append({"name": name, "changes": [[int(i), float(x[i]).hex()] for i in rows], "pass": "undecided" if ok is None else ok,
+                    **{k: float(v).hex() for k, v in (("rms", rms), ("max", top), ("eps_change", eps))}})
+
+    def shift(rows, d):
+        return q[rows] - sg[rows] * d
+    add("no_change", [], [], True)
+    for name, rms, want in (("just_inside", .0009995, True), ("just_outside", .0010005, False), ("inside_the_slack", .001 + 5e-10, True),
+                            ("beyond_the_slack", .001 + 5e-9, False), ("undecided", .001 + 1e-9 + 3e-12, None)):
+        add("rms_" + name, free[:20], shift(free[:20], rms * math.sqrt(N / 20)), want)
+    for name, top, want in (("just_inside", .01999, True), ("just_outside", .02001, False), ("inside_the_slack", .02 + 5e-10, True),
+                            ("beyond_the_slack", .02 + 5e-9, False), ("undecided", .02 + 1e-9 + 3e-12, None)):
+        add("max_" + name, free[:1], shift(free[:1], top), want)
+    up = free[q[free] < 0][:1]
+    add("max_just_outside_upwards", up, q[up] + .02001, False)
+    # eps: events less than 0.012 above an edge move below it, or the other way; the pairs whose change of eps is nearest to the limit
+    zero = np.zeros(N, np.uint8)
+    old = check.Run(q, y, zero, zero).value("eps")
+    down = [(i, sg[i] * (edges[b[i]] - 1e-4)) for i in np.flatnonzero((b > 0) & (r - edges[b] < .012))]
+    rise = [(i, sg[i] * (edges[b[i] + 1] + 1e-4)) for i in np.flatnonzero((b < 6) & (edges[b + 1] - r < .012))]
+    moves = down + rise
+    found = []
+    for i in range(len(moves)):
+        for j in range(i):
+            if moves[i][0] != moves[j][0]:
+                x = q.copy()
+                for k, v in (moves[i], moves[j]):
+                    x[k] = v
+                found.append((check.Run(x, y, zero, zero).value("eps") / old - 1, i, j))
+    for name, want, chosen in (("eps_up_just_inside", True, max(f for f in found if f[0] < .0005 - 1e-8)), ("eps_up_just_outside", False, min(f for f in found if f[0] > .0005 + 1e-8)),
+                               ("eps_down_just_inside", True, min(f for f in found if f[0] > -.0005 + 1e-8)), ("eps_down_just_outside", False, max(f for f in found if f[0] < -.0005 - 1e-8))):
+        pair = [moves[k] for k in chosen[1:]]
+        add(name, [k for k, _ in pair], [v for _, v in pair], want)
+    with open(os.path.join(HERE, "rerun.json"), "w") as f:
+        json.dump({"case": case, "file": "S1", "variants": out}, f, indent=1)
+    print(len(out), "reruns")
 
 
 def folders():
@@ -976,6 +1032,30 @@ def folders():
     folder("good_blanks_before_lines", "scored", statement="".join("\t\u00a0 " + x + "\n" for x in ANSWERS.split("\n") if x) + "  Signed: Test Person\n")
     folder("good_answers_without_space", "scored", statement=ANSWERS.replace(". ", ".", 1) + "Signed:Test Person\n")
     folder("good_carriage_returns", "scored", statement=(ANSWERS + "Signed: Test Person\n").replace("\n", "\r"))
+    # reruns of a folder: (submission, rerun, result)
+    near = {f"{g}_seed{k + 1}.parquet": table(x * (1 - 1e-4)) for g, d in (("predictions", 0), ("reference", 3)) for k, x in enumerate(q[d:d + 3])}
+    folder("rerun_good", "scored", files=near)
+    folder("rerun_other_row_order", "scored", files={p1: table(q[0][::-1], rows[::-1])})
+    folder("rerun_reference_differs", "scored", files={"reference_seed2.parquet": table(q[4] - np.sign(q[4]) * .03 * (rows == np.argmax(np.abs(q[4]))))})
+    folder("rerun_one_file_more", "scored", files={"predictions_seed4.parquet": table(q[0] * .99)})
+    folder("rerun_other_declaration", "scored", change={"recipe_only": True})
+    folder("rerun_single_network_differs", "scored", files={**nets, "single_seed2_net1.parquet": table(q[4] * .95 - np.sign(q[4]) * .03 * (rows == np.argmax(np.abs(q[4]))))}, change=pair)
+    # four wrong events close to 1: their loss crosses the hard limit of the condition on the log loss, while eps stays the same
+    strong = [np.where(rows < 4, 1 - 2 * y, 2 * y - 1) * (.9 + .001 * k + .0001 * rows) for k in range(3)]
+    weak = [np.where(rows % 5 < 2, -1, 1) * (2 * y - 1) * (.9 + .002 * k + .0001 * rows) for k in range(3)]
+    for name, x in (("level", .9999), ("rerun_level", .9999999)):
+        folder(name, "scored", files={**{f"predictions_seed{k + 1}.parquet": table(np.where(rows < 4, x * np.sign(v), v)) for k, v in enumerate(strong)},
+                                      **{f"reference_seed{k + 1}.parquet": table(v) for k, v in enumerate(weak)}})
+    pairs = [["good", "good", "agrees"], ["good", "rerun_good", "agrees"], ["good", "rerun_other_row_order", "agrees"], ["good", "rerun_reference_differs", "differs"],
+             ["good", "rerun_one_file_more", "refused"], ["rerun_one_file_more", "good", "refused"], ["good", "rerun_other_declaration", "refused"], ["good", "changed_after_hashing", "refused"],
+             ["good_with_single_networks", "good_with_single_networks", "agrees"], ["good_with_single_networks", "rerun_single_network_differs", "differs"],
+             ["level", "level", "agrees"], ["level", "rerun_level", "differs"], ["rerun_level", "level", "differs"]]
+    with open(os.path.join(base, "rerun.json"), "w") as f:
+        json.dump(pairs, f, indent=1)
+    truth = os.path.join(base, "truth.parquet")
+    level = [check.score_folder(os.path.join(base, x), truth)[1] for x in ("level", "rerun_level")]
+    print("levels", [x["milestone"] for x in level], [x["cond.loss.d"] for x in level], [x["cond.loss.hard"] for x in level])
+    assert level[0]["milestone"] and not level[1]["milestone"] and level[0]["score"] == level[1]["score"]
     good = check.score_folder(os.path.join(base, "good"), os.path.join(base, "truth.parquet"))[1]
     for name, x in expected.items():
         if x["status"] == "scored" and not name.startswith("warning_"):
