@@ -28,6 +28,7 @@ notes under `tasks/`.
 | Weakly supervised resonance search on the LHC Olympics 2020 R&D dataset | [Package](tasks/lhco-weak-supervision/) · [Statement](tasks/lhco-weak-supervision/task.md) | [#3306](https://github.com/OpenRSI-Foundation/physics-commons/issues/3306) |
 | Top tagging under a simulation shift: JetNet labels, JetClass test | [Package](tasks/jet-domain-shift/) · [Statement](tasks/jet-domain-shift/task.md) | [#3393](https://github.com/OpenRSI-Foundation/physics-commons/issues/3393) |
 | Interaction position at unseen source positions in a SuperCDMS prototype detector | [Package](tasks/supercdms-position/) · [Statement](tasks/supercdms-position/task.md) | [#3395](https://github.com/OpenRSI-Foundation/physics-commons/issues/3395) |
+| Higgs boson pairs in four b-jets: a better expected limit from CMS Run 2 open data | [Package](tasks/cms-hh4b/) · [Statement](tasks/cms-hh4b/task.md) | [Issue search](https://github.com/OpenRSI-Foundation/physics-commons/issues?q=%22cms-hh4b%22) |
 
 The Lean proof tasks share the pinned environment in `container/`; build it as
 explained in [container/README.md](container/README.md), then follow each task README.

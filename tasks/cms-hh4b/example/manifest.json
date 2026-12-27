@@ -1,0 +1,8 @@
+{
+ "files": {},
+ "networks_per_run": 1,
+ "test_evaluations": 1,
+ "outside_material": "none",
+ "training": {"command": "python example/training/train.py --public prep/public --out submission", "hardware": "laptop CPU, 4 threads", "hours": 0.2, "seeds": [1, 2, 3], "training_events": 661576, "choices_made_on": "validation", "final_runs": 3},
+ "statement": {"tried": "boosted trees with one setting, 3 runs; validation events only for the number of trees", "artefact_checks": "none beyond those of the task", "no_test_events_used": true, "no_mixed_events_used": true, "no_validation_events_in_fit": true, "no_forbidden_shortcut": true, "signed_by": "task package example", "date": "2026-12-26"}
+}
