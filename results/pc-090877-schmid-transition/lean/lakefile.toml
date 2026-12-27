@@ -1,0 +1,16 @@
+name = "schmid"
+version = "0.1.0"
+defaultTargets = ["Schmid"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.34.0-rc1"
+
+[[lean_lib]]
+name = "Schmid"

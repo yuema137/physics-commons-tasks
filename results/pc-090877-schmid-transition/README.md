@@ -1,6 +1,6 @@
 # The Schmid transition is at R = h/4e^2, for every ratio E_J/E_C (PC-90877)
 
-First version, 26 December 2026; the real-frequency corollary was added later. **Written proofs made by AI systems. Checked by AI referees only: no human expert has read them, and there is no formal verification yet.** A Lean 4 formalisation has been started; it is not part of this version.
+First version, 26 December 2026; the real-frequency corollary and the Lean formalisation were added later. **Proofs made by AI systems. The theorem below is also proved in Lean 4 (`lean/`). The written texts were checked by AI referees only, and no human expert has read them or the Lean definitions.** The corollary and the second proof are not formalised.
 
 ## Result
 Caldeira-Leggett model of a Josephson junction with a shunt R: extended phase, imaginary time, alpha = R_Q/R, R_Q = h/4e^2, bath cut-off 0 < w_c <= infinity. Z(iw) is the impedance at the Matsubara frequency w.
@@ -18,6 +18,7 @@ This is statement (P) of PC-90877, and also its version with a finite bath cut-o
 | `proofs/main-theorem.md` | proof of the theorem |
 | `proofs/second-proof.md` | proof by another method of a weaker statement (logarithmic averages over frequency), for more general potentials when R > R_Q |
 | `proofs/real-frequency-corollary.md` | corollary: averages of Re Z over real frequencies |
+| `lean/` | Lean 4 proof of the theorem; `lean/README.md` says what is and is not formalised |
 | `reviews/` | reports of the AI referees |
 | `checks/` | small numerical tests of single estimates; they do not verify the proof |
 
@@ -33,7 +34,7 @@ R = R_Q; rates of convergence; a bounded phase spread for every R < R_Q; a compa
 
 ## Who did what
 - Yue Ma: posed PC-90877 (with AI help), set the direction; has not verified the proofs.
-- Claude Opus 5.6 (several agents): proofs, part of the refereeing, literature search.
+- Claude Opus 5.6 (several agents): proofs, Lean formalisation, part of the refereeing, literature search.
 - Gemini 4 Neon: refereeing. Gemini Helium: numerical search for counterexamples.
 
 The problem was posed by the same person who submits this solution.

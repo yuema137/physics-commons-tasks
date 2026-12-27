@@ -13,7 +13,7 @@ g = E_J > 0, M = 1/(8E_C) > 0, 0 < w_c <= infinity, w in (2pi/L)Z, phi_w = int p
 
 The bound is uniform over all beta with w in (2pi/beta)Z, the lowest Matsubara frequency included. No rate is given. **alpha = 1 is not covered.**
 
-**Status.** The proofs were written by AI systems (see ../README.md for who did and checked what). They have been refereed by other AI systems only; no human expert has checked them, and nothing is formally verified yet.
+**Status.** The proofs were written by AI systems (see ../README.md for who did and checked what). They have been refereed by other AI systems only; no human expert has checked them. The Main Theorem is also proved in Lean 4 (../lean/); that proof follows this text in outline but not step by step (../lean/GAPS.md).
 
 **Credits.** A. Canli, "The resistively shunted Josephson junction at every Josephson energy: no superconductor above the resistance quantum, no insulator below it", version 1, 24 December 2026, https://github.com/arhancanli/physics-papers/tree/main/schmid-transition (unrefereed; its author states that the proofs were made by AI systems and not checked by a specialist).
 - *Taken from it,* in the numbering of the present text: the charge representation (1.1)-(1.2); Lemma 1.1 and the Hilbert inequality after it; the form of Lemma 2.1 for covariances and Villain functions; the order (2.1) and Lemma 2.2; Lemmas 3.1-3.4; the reduction in Proposition 4.1; Lemmas 9.1(a), (c), 9.2, 9.3 and the kernel estimates in 9.1(b); the comparison step of Theorem 9.4; steps 1 and 2 of Theorem 9.5, that is the pins and the reading of the winding numbers as charges at 1/alpha; the use of the monotonicity of P to pass from averages to single frequencies; the duality in 10(c). (His Lemmas 5.1, 5.2, 6.2, 7.1, 10.1-10.3, 14.1, Corollary 10.4, Proposition 15.1(i) and Sections 5, 8, 9, 12, 13.)
@@ -304,7 +304,7 @@ by Abel summation. **L >= 2t is used here:** sin(th/2) >= th/pi = 2t/L, so for w
 ## 12. For the referee
 **Read first:** Section 3; 9.1(b), cells at distance <= 1; and 9.1(c) with the one-ring criterion in 10(b), the first bullet on averages in 10(c), and the pinning limit in 9.5 step 1.
 **Not claimed:** alpha = 1; rates; uniformity in alpha, E_J, E_C, w_c; bounded phase spread for alpha > 1; real-frequency or dc transport.
-**Not done:** formal verification; reading by a human expert.
+**Not done:** reading by a human expert; formal verification of this text step by step (the theorem itself is proved in ../lean/).
 
 **Machine checks (scripts/, NUMERICAL; they test estimates, not the theorem).**
 | Check | Result |
