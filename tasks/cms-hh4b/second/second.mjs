@@ -1,4 +1,4 @@
-// Independent scorer written from sections 4-7 and 9 of SCORING.md only.
+// Independent scorer written from SCORING.md 1.2.2 only (sections 4-7 and 9).
 // usage: node second.mjs vectors.json answers.json
 import { readFileSync, writeFileSync } from 'node:fs';
 const Z = 1.959963984540054, NG = 50, UNIT = 1n << 24n;
@@ -34,7 +34,46 @@ function collect(part, score, edges) {
   }
   return { W, V };
 }
-function join(items, d, js, T) { // items: lists of cells; js: background samples
+const full = (o, n = 60n) => o.s > 0n && o.B > 0n && o.B * o.B >= n * o.V;
+const add = (o, x) => ({ s: o.s + x.s, B: o.B + x.B, V: o.V + x.V }), NIL = { s: 0n, B: 0n, V: 0n };
+function rest(out, cur, s) { // an open bin left at the end joins the last closed bin only if it has signal
+  if (!cur.length) return;
+  if (s > 0n && out.length) out[out.length - 1] = out.at(-1).concat(cur);
+  else { out.push(cur); diag.push('rest stays a bin'); }
+}
+function cut(part, score, first, T) { // step 2: bins as lists of new cell numbers, and all edges
+  const w = part.weight.map(BigInt), l = part.label, Y = [0n, 0n];
+  w.forEach((x, i) => { if (l[i] < 2) Y[l[i]] += x; });
+  if (Y[0] <= 0n || Y[1] <= 0n) diag.push('Y<=0 in step 2');
+  const f = [T[0] * Y[1], T[1] * Y[0]]; // B and V in units of 1/(Y0 Y1) and its square
+  // cells: lists of the different scores in falling order, each with the sums of its events
+  const todo = Array.from({ length: first.length + 1 }, () => []); let c = 0, last;
+  for (const i of score.map((_, i) => i).sort((x, y) => score[y] - score[x])) {
+    while (c < first.length && score[i] < first[c].t) c++;
+    if (!last || last.t !== score[i]) todo[c].push(last = { t: score[i], text: part.score[i], ...NIL });
+    if (l[i] === 2) last.s += w[i];
+    else if (l[i] < 2) { const x = w[i] * f[l[i]]; last.B += x; last.V += x * x; }
+  }
+  const edges = [], bins = []; let cur = [], open = NIL, id = 0;
+  const close = () => { bins.push(cur); cur = []; open = NIL; };
+  for (let k = 0; k < todo.length; k++) {
+    for (let cell = todo[k]; cell;) {
+      const all = cell.reduce(add, open), n = cur.length + 1; let low = null;
+      if (full(all) && (n > 2 || (n === 2 && all.B * all.B > 240n * all.V))) { // too wide
+        let o = open; const j = cell.findIndex(x => full(o = add(o, x), 80n));
+        if (j >= 0 && j < cell.length - 1) { edges.push(cell[j]); low = cell.slice(j + 1); }
+        diag.push(low ? 'cut' : j < 0 ? 'no cut found' : 'cut at smallest score');
+      }
+      cur.push(id++); open = all;
+      if (full(all)) close();
+      cell = low;
+    }
+    if (k < first.length) edges.push(first[k]);
+  }
+  rest(bins, cur, open.s);
+  return { bins, edges };
+}
+function join(items, d, js, T) { // step 3; items: lists of cells; js: background samples
   const cw = l => d.W[l].map(sum), W = {}, V = {}, Y = {};
   for (const l of [2, ...js]) { W[l] = cw(l); V[l] = d.V[l].map(sum); Y[l] = sum(W[l]); }
   const [a, b] = js; 
@@ -48,9 +87,9 @@ function join(items, d, js, T) { // items: lists of cells; js: background sample
       B += sg * (W[a][c] * ca + W[b][c] * cb);
       VV += V[a][c] * ca * ca + V[b][c] * cb * cb;
     }
-    if (s > 0n && B > 0n && B * B >= 60n * VV) { out.push(cur); cur = []; s = B = VV = 0n; }
+    if (full({ s, B, V: VV })) { out.push(cur); cur = []; s = B = VV = 0n; }
   }
-  if (cur.length) { if (out.length) out[out.length - 1] = out.at(-1).concat(cur); else out.push(cur); }
+  rest(out, cur, s);
   return out;
 }
 function solve(use) {
@@ -91,16 +130,16 @@ function run(c) {
   const S = sum(sig.map(x => x[1])); if (S <= 0n) diag.push('S<=0 in step 1');
   const cum = []; let run = 0n;
   for (let i = 0; i < sig.length; i++) { run += sig[i][1]; if (i + 1 === sig.length || sig[i + 1][0] !== sig[i][0]) cum.push([sig[i][0], run, sig[i][2]]); }
-  const edges = [], text = [];
+  const first = [];
   for (let k = 1n; k < 20n; k++) {
     const e = cum.find(x => 20n * x[1] >= k * S);
-    if (!edges.length || edges.at(-1) !== e[0]) { edges.push(e[0]); text.push(e[0] === 0 ? "0x0.0p+0" : e[2]); }
+    if (first.at(-1)?.t !== e[0]) first.push({ t: e[0], text: e[2] });
   }
-  if (edges.length < 19) diag.push('repeated edges: ' + edges.length + ' different');
+  if (first.length < 19) diag.push('repeated edges: ' + first.length + ' different');
+  const { bins: step2, edges: all } = cut(c.val, vs, first, T), edges = all.map(x => x.t);
   if (edges.includes(0)) diag.push('edge is zero');
-  const dv = collect(c.val, vs, edges), dt = collect(c.test, ts, edges);
-  const step2 = join(edges.concat(0).map((_, i) => [i]), dv, [0, 1], T);
-  const res = { edges: text };
+  const dt = collect(c.test, ts, edges);
+  const res = { edges: all.map(x => x.t === 0 ? '0x0.0p+0' : x.text) };
   for (const [name, js] of [['primary', [0, 1]], ['mixed', [3, 1]]]) {
     const cells = join(step2, dt, js, T);
     const at = omit => { // sums with one group left out (-1: none)

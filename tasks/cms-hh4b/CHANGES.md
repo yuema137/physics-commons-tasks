@@ -1,5 +1,8 @@
 # Changes
 
+**1.2.2, 2026-12-27.** Repair of the bins for very good scores. With the old rule a perfect score got 15.5, worse than Entry, because all bins were joined into one. A bin that would need three or more cells, or get more than 240 effective background events, is now closed inside a cell as soon as it has 80. The rule of 60 on the test events is unchanged. A rest without signal at the end no longer joins the last bin. A perfect score now gets about 0.61.
+All published results (example, reference, shipped score) are the same in every digit, and all levels are unchanged. Scores better than the reference can get a lower limit than with 1.2.1: between L3 and L4 by 0.5% in the middle of our artificial scores, and by up to 14% if 5 to 15% of the signal is put above everything else. We know of no entry scored with 1.2.1. Data and arrays are unchanged.
+
 **1.2.1, 2026-12-26.** Texts only: version and date in place of a status line. Data, score and levels are those of 1.2.
 
 **1.2, 2026-12-26.** New: a fourth level, L4 candidate (upper 95% bound of A at most 3.1), and a table that says what the levels are worth in data. `check.py` prints the data equivalent. Data, arrays, score and all other levels are unchanged, so results of version 1.1 stay valid.

@@ -1,6 +1,6 @@
 # CMS Higgs pairs to four b quarks: how to run it
 
-Version 1.2.1, 2026-12-26. `task.md` describes the task, `SCORING.md` is the exact definition of the scoring. This page gives the commands. Run everything from the directory that holds this file.
+Version 1.2.2, 2026-12-27. `task.md` describes the task, `SCORING.md` is the exact definition of the scoring. This page gives the commands. Run everything from the directory that holds this file.
 Tested on macOS (arm64) and in the container below on Linux (arm64 for everything, amd64 only in an emulator and without the training). Not yet tested on a real amd64 machine.
 
 ## 1. Install
@@ -22,13 +22,13 @@ docker run --rm --network none --user "$(id -u):$(id -g)" -v "$PWD:/package:ro" 
 ## 2. Tests (no data needed)
 
 ```sh
-python -m pytest -q tests          # 74 passed, 2 skipped; with HH4B_PREP=/path/to/prep: 76 passed
-python conformance/run.py          # 85 of 85 cases passed
-python conformance/mutate.py       # 65 of 65 mutations noticed
+python -m pytest -q tests          # 78 passed, 2 skipped; with HH4B_PREP=/path/to/prep: 80 passed
+python conformance/run.py          # 93 of 93 cases passed
+python conformance/mutate.py       # 81 of 81 mutations noticed
 ```
 
 `mutate.py` changes one rule of the code at a time and checks that the test vectors notice it. A second implementation, written by another author from `SCORING.md` alone, is in `second/`. It agreed with
-all expected values and all array hashes at its first run, also after the changes of version 1.1. For version 1.2 it was extended by level 4 from the text alone and agrees again. Its author listed unclear places in the text; they are corrected.
+all expected values and all array hashes at its first run, also after the changes of version 1.1. For version 1.2 it was extended by level 4, and for version 1.2.2 by the cuts of section 4, from the text alone; it agrees again. Its author listed unclear places in the text; they are corrected.
 
 ```sh
 node second/second.mjs conformance/vectors.json answers.json && python conformance/run.py answers.json     # needs Node.js

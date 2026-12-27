@@ -23,7 +23,17 @@ def case(seed, nb=1500, ns=300, nv=None, sep=1.5, quant=None, neg=0.0, spread=0.
     if special == 'exact60':      # equal weights: the top cells hold 59, then 60 background events in validation
         c['val'] = {'score': np.concatenate([np.repeat(np.arange(20, 0, -1), 5), np.repeat([20, 19, 18, 17, 3, 2, 1, 0], [59, 1, 60, 60, 100, 200, 400, 800]), [0]]).astype(np.float32), 'label': np.concatenate([np.full(100, 2), np.full(1680, 0), [1]]), 'weight': np.concatenate([np.full(100, 7), np.full(1680, 1000), [1000]])}; c['totals'][1] = 0
         a = c['val']; k = a['label'] == 0; c['test'] = {'score': np.concatenate([a['score'], a['score'][k]]), 'label': np.concatenate([a['label'], np.full(k.sum(), 3)]), 'weight': np.concatenate([a['weight'], a['weight'][k]])}; c['test']['group'] = np.arange(len(c['test']['score'])) % 50
-    if special == 'gap': m = (c['test']['label'] == 2) & (c['test']['score'] > 1.2) & (c['test']['score'] < 1.6); c['test']['label'][m] = 3
+    if special == 'cuts':         # equal weights; borders of the rules for cutting: 240 and 241 in two cells, three cells, 80 reached at the lowest score, 80 not reached
+        n = {20: 30, 19: 210, 18: 59, 17: 182, 16: 10, 15: 10, 14: 100, 13: 10, 12: 10, 11: 45, 10: 5, 9: 5, 8: 70, 7: 100, 6: 30, 5: 215, 4: 100, 3: 100, 2: 100, 1: 900}
+        b = np.concatenate([np.full(z, 8.) if q == 8 else q + (np.arange(z) + 1) / (z + 2) for q, z in n.items()]); c['val'] = {'score': np.concatenate([np.repeat(np.arange(20, 0, -1), 5), b, [0]]).astype(np.float32), 'label': np.concatenate([np.full(100, 2), np.full(len(b), 0), [1]]), 'weight': np.concatenate([np.full(100, 7), np.full(len(b), 1000), [1000]])}; c['totals'][1] = 0
+        a = c['val']; k = a['label'] == 0; c['test'] = {'score': np.concatenate([a['score'], a['score'][k]]), 'label': np.concatenate([a['label'], np.full(k.sum(), 3)]), 'weight': np.concatenate([a['weight'], a['weight'][k]])}; c['test']['group'] = np.arange(len(c['test']['score'])) % 50
+    if special in ('perfect', 'negative rest', 'tied signal', 'tied background'):
+        for q in ('val', 'test'):
+            s = c[q]['label'] == 2; x = c[q]['score']; x[s] += 100
+            if special == 'tied signal': x[s] = 100
+            if special == 'tied background': x[~s] = 0
+            if special == 'negative rest': i = np.flatnonzero(s)[0]; x[i] = -50; c[q]['weight'][i] = -1
+    if special == 'gap': m = (c['test']['label'] == 2) & (c['test']['score'] > 1.2) & (c['test']['score'] < (1.6 if nb < 2000 else 2.2)); c['test']['label'][m] = 3
     if special == 'big': c['val']['weight'][:5] = 2 ** 31 - 7; c['test']['weight'][:5] = 2 ** 31 - 5
     return {k: ({q: [float(z).hex() for z in a] if q == 'score' else [int(z) for z in a] for q, a in x.items()} if k != 'totals' else [int(z) for z in x]) for k, x in c.items()}
 
@@ -42,7 +52,8 @@ def write_set(c): return {**{k: {q: num(c[k][q]) for q in ('mean', 'stat', 'seed
 
 RUNS = [dict(seed=1), dict(seed=2, sep=2.5), dict(seed=3, sep=3.2, spread=.6), dict(seed=4, neg=.05, spread=.3), dict(seed=5, quant=2), dict(seed=6, quant=5), dict(seed=7, nb=250, ns=60), dict(seed=8, nb=70, ns=40), dict(seed=9, nb=40, ns=25),
         dict(seed=10, special='ulp'), dict(seed=11, special='zero'), dict(seed=12, special='onevalue'), dict(seed=13, special='exact60'), dict(seed=14, special='gap'), dict(seed=15, special='big'), dict(seed=16, spread=1.5), dict(seed=17, nv=300), dict(seed=18, totals=[123456789012, 987654321, 55555555, 111111111111]),
-        dict(seed=19, groups=7), dict(seed=20, sep=0), dict(seed=21, sep=4, nb=2500), dict(seed=22, sep=2.51), dict(seed=23, sep=2.52), dict(seed=24, sep=2.9), dict(seed=25, sep=3.0), dict(seed=26, sep=3.1), dict(seed=27, neg=.3, spread=.5, nb=600), dict(seed=28, scale=2 ** 14, spread=.2)]
+        dict(seed=19, groups=7), dict(seed=20, sep=0), dict(seed=21, sep=4, nb=2500), dict(seed=22, sep=2.51), dict(seed=23, sep=2.52), dict(seed=24, sep=2.9), dict(seed=25, sep=3.0), dict(seed=26, sep=3.1), dict(seed=27, neg=.3, spread=.5, nb=600), dict(seed=28, scale=2 ** 14, spread=.2),
+        dict(seed=29, special='cuts'), dict(seed=30, special='perfect'), dict(seed=31, special='negative rest', spread=.3), dict(seed=32, special='tied signal'), dict(seed=33, special='tied background'), dict(seed=34, sep=3.5, neg=.05, spread=.5, nb=2500), dict(seed=35, sep=4.5, quant=20, nb=2500), dict(seed=36, special='gap', nb=2500)]
 
 
 def main():

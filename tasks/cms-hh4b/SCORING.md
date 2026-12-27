@@ -1,6 +1,6 @@
 # Scoring definition of `cms-hh4b`
 
-Scoring version 1.2.1, 2026-12-26. This text defines the verdict, from file bytes to level. Any program that follows it gives the same verdict.
+Scoring version 1.2.2, 2026-12-27. This text defines the verdict, from file bytes to level. Any program that follows it gives the same verdict.
 `check.py` is one such program; if it differs from this text, the text decides and the program is corrected. `conformance/vectors.json` holds test values (section 9).
 
 Two kinds of result:
@@ -85,17 +85,27 @@ Bins are made for each run separately. **Their edges come from validation events
 **Step 1: cells of equal signal.** Take the validation events with label 2. S(t) is the sum of W of those with score ≥ t, S the sum of all. For k = 1 to 19, T_k is the largest score t among these events with 20 · S(t) ≥ k · S. Equal values count
 once. With m different values there are m + 1 cells: cell 0 is score ≥ the largest value, the last cell is score < the smallest value. A score equal to an edge belongs to the cell above it.
 
-**Step 2: joining cells on validation events.** For a set of cells and a background sample j (0 and 1), let W_j be the sum of W, V_j the sum of W², and Y_j the sum of W over all validation events of the sample. Define
+**Step 2: joining and cutting cells on validation events.** For a set of events and a background sample j (0 and 1), let W_j be the sum of W, V_j the sum of W², and Y_j the sum of W over all validation events of the sample. Define
 
 B = Σ_j W_j T_j / Y_j and V = Σ_j V_j (T_j / Y_j)².
 
-Start at the top cell and add cells one by one. As soon as the signal sum is above 0, B > 0 and **B² ≥ 60 · V**, close the bin and start a new one. Cells left at the end join the last closed bin; if no bin was closed, all cells form one bin. The
-comparison is exact.
+A set of events is **full** if its signal sum is above 0, B > 0 and **B² ≥ 60 · V**. Start with an empty open bin and go through the cells from the top:
 
-**Step 3: joining again on test events.** Repeat step 2 with the bins of step 2 in the place of cells, with test events, and with Y_j the sums over test events. This is done once with three-tag data and top (the **primary** background), and once with mixed data in
+1. If the open bin together with the whole cell is not full, add the cell to the open bin and go to the next cell.
+2. If it is full, look at the bin that this would give. It is **too wide** if it consists of three or more cells (a lower part left by a cut, see 4, counts as one cell), or of two cells and has B² > 240 · V. A bin of one cell is never too wide.
+3. If it is not too wide, add the cell, close the bin, start a new open bin and go to the next cell.
+4. If it is too wide, cut the cell. The cut t is the largest score (the first from the top; the sums need not rise steadily) among the validation events of the cell (all labels) for which the open bin together with the events of the cell with score ≥ t has a signal sum above 0, B > 0 and **B² ≥ 80 · V**. If there is no such t, or if it is the smallest score in the cell, do as in 3. Otherwise t becomes a new edge. The upper
+   part, score ≥ t, is a cell of its own; add it to the open bin and close the bin. The lower part is a cell of its own as well. Start a new open bin and treat the lower part as the next cell, from 1.
+
+An open bin that is left at the end joins the last closed bin if its own signal sum is above 0. If the sum is not above 0, or if no bin was closed, it stays a bin of its own. All comparisons are exact. After this step the edges are the T_k and all cuts, in falling order, and the cells are numbered again from the top, starting at 0.
+
+**Step 3: joining again on test events.** Go through the bins of step 2 from the top, with sums over test events, also in Y_j. Add each to the open bin; as soon as the open bin is full, close it. For a rest at the end the same rule holds as in step 2, with sums over test events. Nothing is cut here. This is done once with three-tag data and top (the **primary** background), and once with mixed data in
 place of three-tag data (the **mixed** background: samples 3 and 1).
 
-A sample whose Y_j is not positive cannot occur in the prepared data and has no defined result; the same holds in step 2, and in step 1 for S ≤ 0. B²/V is the effective number of background events. The rule keeps the statistical error of the background in every bin below 13%, so an almost empty bin cannot produce a low limit.
+**Why cells are cut.** Without cuts a very good score was punished: with hardly any background among the signal, one bin had to swallow whole cells until it was full, in the end the last cell with all the background. Now such a bin takes only the next events in the order of the score, up to an effective number of 80. It is 80 and not 60, so that the bin almost never falls below 60 on the test events, which would join it to the rest again. Events with equal scores cannot be cut apart.
+So give scores with fine steps, for example the logarithm of the odds, and not probabilities rounded to 0 and 1.
+
+A sample whose Y_j is not positive cannot occur in the prepared data and has no defined result; the same holds in step 2, and in step 1 for S ≤ 0. B²/V is the effective number of background events. The rule keeps the statistical error of the background in every bin that counts below 13%, so an almost empty bin cannot produce a low limit.
 
 ## 5. Expected limit of one run
 
@@ -163,8 +173,8 @@ Otherwise, and always for L3, L4 and for records, the evaluator trains three run
 
 `conformance/vectors.json` holds `levels`, with keys `entry`, `L1`, `L2`, `L3`, `L4`, `reference` and `network`, and two lists. These are test values for the constants of section 7, not the real ones.
 
-- `runs`: each case has `totals` [T₀, T₁, T₂, T₃], `val` and `test`. `val` has `score`, `label`, `weight`; `test` has these and `group`. Scores are binary32 values as C-style hexadecimal text (`float.hex` of Python), weights are integers. `expect` has `edges` (the m different values T_k,
-  falling, hexadecimal; zero may have either sign), and for `primary` and `mixed`: `cells` (for each final bin, the list of its cell numbers of step 1), `limit`, `limit_flat5`, `signal`, `background` (b, without correction), `variance` and `jackknife` (50 limits).
+- `runs`: each case has `totals` [T₀, T₁, T₂, T₃], `val` and `test`. `val` has `score`, `label`, `weight`; `test` has these and `group`. Scores are binary32 values as C-style hexadecimal text (`float.hex` of Python), weights are integers. `expect` has `edges` (all edges after step 2: the m different values T_k and the cuts,
+  falling, hexadecimal; zero may have either sign), and for `primary` and `mixed`: `cells` (for each final bin, the list of its cell numbers after step 2), `limit`, `limit_flat5`, `signal`, `background` (b, without correction), `variance` and `jackknife` (50 limits).
   Lists follow the order of the bins from the top.
 - `sets`: each case has `runs`, a list of positions in the first list, and optionally `outside` (true or false, default false; true means declared outside material), `note` (a comment) and `levels`, which then replaces the global `levels`. `levels.reference` holds A_ref (`primary`) and M_ref (`mixed`), `levels.network` holds A_net and M_net.
   `milestone` is `Entry`, `L1`, `L2`, `L3`, `L4` or null; `transfer` and `transfer_network` (the two conditions of section 7) are given for any n. `expect` has `mean`, `stat`, `seed_sd`, `upper95` for both backgrounds (null if undefined), `transfer`, `transfer_network` and `milestone`.

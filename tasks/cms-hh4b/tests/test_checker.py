@@ -94,6 +94,27 @@ def test_edges_ignore_test_events():
     v, t, T = arrays(); a = S.score_run(v, t, T)['edges']; assert S.score_run(v, t[::-1].copy(), T)['edges'] == a
 
 
+def truth(nb, ns, seed):
+    g = np.random.default_rng(seed); T = {'totals': [40000 << 24, 2800 << 24, 26 << 24, 40000 << 24]}; x = {}
+    for q, mix in (('val', 0), ('test', nb)):
+        l = np.concatenate([np.full(nb, 0), np.full(nb // 8, 1), np.full(ns, 2), np.full(mix, 3)]).astype(np.int8); T[q + '_label'] = l; T[q + '_weight'] = np.full(len(l), 1 << 20); x[q] = g.normal(size=len(l)) + 1.5 * (l == 2)
+    T['test_group'] = g.integers(0, 50, len(l)); return T, x
+
+
+@pytest.mark.parametrize('seed', range(3))
+def test_better_score_is_not_punished(seed):                 # signal moved up, to a perfect score: no rise beyond a few per cent, and the end is far below the start
+    T, x = truth(20000, 3000, seed); best = np.inf
+    for d in (0, .25, .5, .75, 1, 1.5, 2, 2.5, 3, 4, 6, 10, 100):
+        r = S.score_run(*[(x[q] + d * (T[q + '_label'] == 2)).astype('f4') for q in ('val', 'test')], T)
+        for k in ('primary', 'mixed'): assert min(b * b / v for b, v in zip(r[k]['background'], r[k]['variance'])) >= 60
+        a = r['primary']['limit']; assert a < 1.08 * best; best = min(a, best)
+    assert best < 2
+
+
+def test_cut_keeps_ties_together():                          # equal scores are never separated
+    s = np.array([5.] * 20 + [1.] * 300 + [0.] * 300, 'f4'); l = np.array([2] * 20 + [0] * 599 + [1]); e, g = S.make_bins(s, l, np.full(620, 1000), [1, 0, 1, 1]); assert e.tolist() == [5., 1.] and g == [[0, 1], [2]]
+
+
 def test_exact_large_sums():
     w = np.array([2 ** 31 - 1] * 1000 + [-(2 ** 31 - 1)] * 3, np.int64); a, q = S.isum(np.zeros(1003, int), w, 1); assert a[0] == 997 * (2 ** 31 - 1) and q[0] == 1003 * (2 ** 31 - 1) ** 2
 

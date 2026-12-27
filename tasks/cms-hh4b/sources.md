@@ -47,7 +47,8 @@
 | Run periods: 0.65 to 0.73 | trees on all inputs, three-tag data, one period against the others; half of the events for training | private study script |
 | 0.2% from the true period | independent test with averaged boosted trees; not repeated by us | – |
 | Data equivalents 0.82, 1.34, 2.00 (formula 0.81, 1.35, 2.03) | mean limit of runs 1 to 3 of the reference with s, b and v scaled to another luminosity | private study script |
-| 3,200, 2,600, 1,900 and 1,250 fb⁻¹ for A = 1 | the same scaling: 3,197, 2,585, 1,884 to 1,901, 1,241 to 1,263. For L1: noise added to the scores of run 1; for L3 and L4: signal moved up, or part of the background moved down, until the limit is 4.9, 3.8 or 3.1 | private study script |
-| One third and 60% less background; cost of the rule of 60 at A = 3.0; lowest limit 0.9 | the same artificial scores: 33% for 3.67 and 59% for 2.98; the signal moved up by up to three standard deviations | private study script |
+| 3,200, 2,600, 1,900 and 1,250 fb⁻¹ for A = 1 | the same scaling: 3,197, 2,585, 1,884 to 1,901, 1,241 to 1,260. For L1: noise added to the scores of run 1; for L3 and L4: signal moved up, or part of the background moved down, until the limit is 4.9, 3.8 or 3.1 | private study script |
+| One third and 60% less background; cost of the rule of 60 at A = 3.0 | the same artificial scores: 33% for 3.67 and 59% for 2.98; limits with and without the rule, runs 1 to 3 of the reference | private study script |
+| Perfect scores: 15.5 before 1.2.2, now 0.61 to 0.62; lowest limit 0.4 to 0.7; no rise down to A = 1.5, up to 5% below 1.2 | scores of runs 1 to 3 of the reference; signal moved up by up to 20 standard deviations, a growing part of the signal put above all other events, or a growing part of the background below all others. Also 1,200 perfect scores with random order or added noise for the background: no main limit above 0.64 | private study script |
 | 4.20 for the earlier study | 5.35 · 20.3/25.9 | calculated |
 | Results in section 9 | `reference/results.json` | package for the trees; the code of the attention networks is held back and can be given to the platform's maintainers |

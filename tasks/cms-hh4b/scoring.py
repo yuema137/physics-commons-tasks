@@ -7,6 +7,7 @@ Z95 = 1.644854                 # one-sided 95%
 T95 = {2: 6.313752, 3: 2.919986, 4: 2.353363, 5: 2.131847, 6: 2.015048, 7: 1.943180, 8: 1.894579, 9: 1.859548, 10: 1.833113}
 REPEAT = 0.03                  # a repeated training may be this much worse than the mean of the submitted runs
 NCELL, NEFF, NGROUP, UNIT, TIE = 20, 60, 50, 2 ** 24, 1e-9
+WIDE, LONG, FILL = 240, 3, 80  # a joined bin above WIDE effective events, or of LONG or more cells, is cut at FILL events
 THREE, TOP, SIG, MIXED = 0, 1, 2, 3
 
 
@@ -43,18 +44,59 @@ def table(cell, label, w, n, kinds):
     return {k: isum(cell[label == k], w[label == k], n) for k in kinds}
 
 
-def merge(sig, bkg, tot):
-    """Join cells from the top until S > 0, B > 0 and B^2 >= 60 V. bkg: list of (W, V, total over all events)."""
-    Y = [sum(W) for W, _, _ in bkg]; n = len(sig); group = []; cur = []
-    f = [T * math.prod(y for j, y in enumerate(Y) if j != i) for i, (_, _, T) in enumerate(bkg)]        # common denominator removed
-    for c in range(n):
+def enough(S, B, V, need=None): return S > 0 and B > 0 and B * B >= (need or NEFF) * V
+
+
+def factors(bkg):
+    """T_j / Y_j for each background sample, times a common denominator. bkg: list of (W, V, total over all events)."""
+    Y = [sum(W) for W, _, _ in bkg]
+    return [T * math.prod(y for j, y in enumerate(Y) if j != i) for i, (_, _, T) in enumerate(bkg)]
+
+
+def close(group, cur, S):
+    """Cells left at the end: they join the last bin, but stay alone if they hold no signal."""
+    if cur:
+        if group and S > 0: group[-1] += cur
+        else: group.append(cur)
+    return group
+
+
+def merge(sig, bkg):
+    """Join bins from the top until S > 0, B > 0 and B^2 >= 60 V."""
+    f = factors(bkg); group = []; cur = []; S = 0
+    for c in range(len(sig)):
         cur.append(c); S = sum(sig[i] for i in cur)
         B = sum(g * sum(W[i] for i in cur) for g, (W, _, _) in zip(f, bkg)); V = sum(g * g * sum(q[i] for i in cur) for g, (_, q, _) in zip(f, bkg))
-        if S > 0 and B > 0 and B * B >= NEFF * V: group.append(cur); cur = []
-    if cur:
-        if group: group[-1] += cur
-        else: group = [cur]
-    return group
+        if enough(S, B, V): group.append(cur); cur = []
+    return close(group, cur, S)
+
+
+def cut(score, label, w, f, start):
+    """Walk down the events of one cell, starting from the sums (S, B, V) of the open bin, until the bin holds FILL effective events. Returns the edge, the sums and what is left."""
+    o = np.argsort(-score, kind='stable'); x = score[o]; S, B, V = start; i = 0
+    while i < len(o):
+        t = x[i]
+        while i < len(o) and x[i] == t:
+            l, y = int(label[o[i]]), int(w[o[i]]); i += 1
+            if l == SIG: S += y
+            else: B += f[l] * y; V += f[l] * f[l] * y * y
+        if enough(S, B, V, FILL): break
+    return t, (S, B, V), o[i:]
+
+
+def make_bins(score, label, w, totals):
+    """Edges and bins from validation events (SCORING.md, section 4, steps 1 and 2). A bin is a list of cell numbers; every cut adds one edge and one cell."""
+    first = thresholds(score, label, w); n = len(first) + 1; cell = cells(score, first); t = table(cell, label, w, n, (THREE, TOP, SIG))
+    f = factors([(*t[THREE], totals[THREE]), (*t[TOP], totals[TOP])]); edges, group, cur, k = [], [], [], 0; S = B = V = 0
+    for c in range(n):
+        s, b, v = t[SIG][0][c], sum(g * t[j][0][c] for j, g in enumerate(f)), sum(g * g * t[j][1][c] for j, g in enumerate(f))
+        if cur and enough(S + s, B + b, V + v) and (len(cur) + 1 >= LONG or (B + b) ** 2 > WIDE * (V + v)):
+            m = cell == c; e, (S1, B1, V1), left = cut(score[m], label[m], w[m], f, (S, B, V))
+            if len(left): s, b, v = S + s - S1, B + b - B1, V + v - V1; edges.append(e); group.append(cur + [k]); k += 1; cur = []; S = B = V = 0
+        S, B, V = S + s, B + b, V + v; cur.append(k); k += 1
+        if c < n - 1: edges.append(first[c])
+        if enough(S, B, V): group.append(cur); cur = []; S = B = V = 0
+    return np.array(edges, score.dtype), close(group, cur, S)
 
 
 def yields(sig, bkg, tot_sig, group):
@@ -87,9 +129,7 @@ def limit(r, flat=0.0):
 
 def score_run(val, test, truth):
     """One run. Returns the limits on both backgrounds, bins, and jackknife limits."""
-    T = truth['totals']; e = thresholds(val, truth['val_label'], truth['val_weight']); n = len(e) + 1
-    t = table(cells(val, e), truth['val_label'], truth['val_weight'], n, (THREE, TOP, SIG))
-    pre = merge(t[SIG][0], [(*t[THREE], T[THREE]), (*t[TOP], T[TOP])], None)
+    T = truth['totals']; e, pre = make_bins(val, truth['val_label'], truth['val_weight'], T); n = len(e) + 1
     cell = cells(test, e); lab, w, grp = truth['test_label'], truth['test_weight'], truth['test_group']
     full = {k: isum(cell[lab == k] * NGROUP + grp[lab == k], w[lab == k], n * NGROUP) for k in range(4)}
     def pick(k, leave=None):
@@ -98,7 +138,7 @@ def score_run(val, test, truth):
     out = {'edges': [float(x) for x in e]}; allv = {k: pick(k) for k in range(4)}; sub = [{k: pick(k, g) for k in range(4)} for g in range(NGROUP)]
     for name, mj in (('primary', THREE), ('mixed', MIXED)):
         def parts(a): return pool(a[SIG][0], pre), [(pool(a[mj][0], pre), pool(a[mj][1], pre), T[mj]), (pool(a[TOP][0], pre), pool(a[TOP][1], pre), T[TOP])]
-        sig, bkg = parts(allv); group = merge(sig, bkg, None); r = yields(sig, bkg, T[SIG], group)
+        sig, bkg = parts(allv); group = merge(sig, bkg); r = yields(sig, bkg, T[SIG], group)
         jk = []
         for a in sub: sj, bj = parts(a); jk.append(limit(yields(sj, bj, T[SIG], group)))
         out[name] = {'limit': limit(r), 'limit_flat5': limit(r, 0.05), 'cells': [[c for i in g for c in pre[i]] for g in group],

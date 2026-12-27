@@ -1,6 +1,6 @@
 # Higgs boson pairs in four b-jets: a better expected limit from CMS Run 2 open data
 
-Version 1.2.1, 2026-12-26. `SCORING.md` is the exact definition of the scoring; if this page and `SCORING.md` differ, `SCORING.md` decides. Every number is traced in `sources.md`.
+Version 1.2.2, 2026-12-27. `SCORING.md` is the exact definition of the scoring; if this page and `SCORING.md` differ, `SCORING.md` decides. Every number is traced in `sources.md`.
 **P**: published; **M**: measured by us; **C**: calculated by us; **choice**: set by this task.
 
 ## 1. Summary
@@ -13,7 +13,7 @@ Version 1.2.1, 2026-12-26. `SCORING.md` is the exact definition of the scoring; 
 | Kind | classification, scored by an expected limit |
 | Data origin | real collision data (background), official simulation (signal and top quarks), synthetic events (cross-check) |
 | Proposer(s) | Yue Ma \| Halıcıoğlu Data Science Institute, University of California San Diego \| \| yuema137 \| proposer |
-| Version | 1.2.1, 2026-12-26 |
+| Version | 1.2.2, 2026-12-27 |
 
 **Ranked quantity:** A, the median expected 95% upper limit on the rate of Higgs pairs, in units of the Standard Model rate, with statistical uncertainties only. **Lower is better.** It is the mean over exactly three training runs.
 
@@ -151,7 +151,7 @@ The set follows from a hash of run, block and event number, so equal event ident
 
 ## 6. Score
 
-1. **Bins** are made from validation events: 20 cells with equal signal, joined from the top until each bin has an effective number of at least 60 background events. Test events cannot influence the edges. On the test events the same rule is applied once more, and it can only join bins.
+1. **Bins** are made from validation events: 20 cells with equal signal, joined from the top until each bin has an effective number of at least 60 background events. If a bin would need three or more cells, or get more than 240, it is closed inside a cell as soon as it has 80. Test events cannot influence the edges. On the test events the same rule is applied once more, and it can only join bins.
 2. **Expected events** in each bin come from the test events, scaled to the full luminosity. A small addition to the background removes the bias from its finite sample.
 3. **Limit:** the standard asymptotic formula for the median expected 95% CLs limit, with statistical uncertainties only.
 4. **Uncertainty:** 50 groups of test events are left out one at a time, and the scatter of the runs is added.
@@ -161,9 +161,9 @@ background gets nothing for it. The reason: neither sample is the true backgroun
 
 **For L3, L4 and records the same rule holds once more, with our network reference in place of the example trees.** Otherwise a model could use up the gain that the reference already has on the mixed background, and improve only on the three-tag model. Honest models do not suffer from this. From the trees to one network, from one network to the average of three, and from the average of three to that of 27, the gain on the mixed background was 1.11, 0.97 and 0.81 times the gain on the main one (M); 0.5 is needed. At A = 3.67 the rule asks for a mixed limit of at most 4.48; our reference has 4.89. At A = 2.98 it asks for at most 4.09. For gains below about 1% the rule is decided by noise, but such gains reach neither a level above L2 nor a record.
 
-**What the rule of 60 costs.** For our reference it raises the limit by 0.4 to 2.1%. For a much better model it costs more, because its best bin would hold little background. A nearly perfect classifier would not get its full credit. We accept this, because the data cannot prove an almost empty bin.
+**What the rule of 60 costs.** For our reference it raises the limit by 0.4 to 2.1%. For a much better model it costs more, because its best bin would hold little background. The limit cannot fall below about 0.4 to 0.7, so a nearly perfect classifier does not get its full credit. We accept this, because the data cannot prove an almost empty bin. But a better score is not punished: up to version 1.2.1 a perfect score got 15.5, because all bins were joined into one; now it gets about 0.61 (M). Give scores with fine steps: events with equal scores cannot be separated, so a score of only 0 and 1 still gets 15.5.
 
-**The rule does not block L4.** We improved the scores of our reference artificially, in two ways: by moving the signal up, and by moving a random part of the background down. At A = 3.0 the rule costs 3 to 10%, and 15 to 17 bins remain. The limit can fall to about 0.9 before the rule stops it (M).
+**The rule does not block L4.** We improved the scores of our reference artificially, in two ways: by moving the signal up, and by moving a random part of the background down. At A = 3.0 the rule costs 2 to 16%, and 17 or 18 bins remain. We then went on to nearly perfect and perfect scores. Down to A = 1.5 the limit never rose when the scores got better. Below A = 1.2 joining and cutting made it rise by up to 5% in places. For a nearly perfect score the lowest limit depends on the weights of the background events that fill the top bin (0.4 to 0.7), so there it can rise again (M). All this is far below L4.
 
 **Not included:** systematic uncertainties. In the CMS result they matter (section 8). `check.py` also reports the limit with a 5% error in each bin.
 
