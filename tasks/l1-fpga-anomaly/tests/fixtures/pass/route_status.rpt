@@ -1,0 +1,7 @@
+HAND-WRITTEN FIXTURE
+Design Route Status
+                                               :      # nets :
+   # of logical nets.......................... :       30000 :
+       # of routable nets..................... :       20000 :
+           # of fully routed nets............. :       20000 :
+       # of nets with routing errors.......... :           0 :

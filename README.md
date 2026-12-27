@@ -30,6 +30,7 @@ notes under `tasks/`.
 | Interaction position at unseen source positions in a SuperCDMS prototype detector | [Package](tasks/supercdms-position/) · [Statement](tasks/supercdms-position/task.md) | [#3395](https://github.com/OpenRSI-Foundation/physics-commons/issues/3395) |
 | B-flavour tagging on the Belle II FlavorClass dataset (version 1.2, with a trained reference) | [Package](tasks/belle2-flavour-tagging/) · [Statement](tasks/belle2-flavour-tagging/task.md) | [#6297](https://github.com/OpenRSI-Foundation/physics-commons/issues/6297) |
 | Higgs boson pairs in four b-jets: a better expected limit from CMS Run 2 open data | [Package](tasks/cms-hh4b/) · [Statement](tasks/cms-hh4b/task.md) | [Issue search](https://github.com/OpenRSI-Foundation/physics-commons/issues?q=%22cms-hh4b%22) |
+| One extra CMS Level-1 trigger algorithm in 50 ns FPGA firmware (version 1.0.1) | [Package](tasks/l1-fpga-anomaly/) · [Statement](tasks/l1-fpga-anomaly/task.md) | [Issue search](https://github.com/OpenRSI-Foundation/physics-commons/issues?q=%22l1-fpga-anomaly%22) |
 
 The Lean proof tasks share the pinned environment in `container/`; build it as
 explained in [container/README.md](container/README.md), then follow each task README.

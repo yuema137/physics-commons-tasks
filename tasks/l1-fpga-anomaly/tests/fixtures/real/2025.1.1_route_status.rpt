@@ -1,0 +1,13 @@
+EXCERPT of github.com/KaidenHsu/DLab lab09/lab9.runs/impl_1/lab9_route_status.rpt (public repository; host, date and command lines removed)
+Design Route Status
+                                               :      # nets :
+   ------------------------------------------- : ----------- :
+   # of logical nets.......................... :        3523 :
+       # of nets not needing routing.......... :        1700 :
+           # of internally routed nets........ :        1700 :
+       # of routable nets..................... :        1823 :
+           # of fully routed nets............. :        1823 :
+       # of nets with routing errors.......... :           0 :
+   ------------------------------------------- : ----------- :
+
+
