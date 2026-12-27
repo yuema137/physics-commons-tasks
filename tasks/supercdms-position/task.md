@@ -10,7 +10,7 @@
 | Kind | `regression` |
 | Data origin | `experimental`: real test-facility data. An Am-241 source on a movable stage was scanned along one radius of a SuperCDMS SNOLAB HV prototype germanium detector at the University of Minnesota; five phonon channels (A, B, C, D, F; channel E not operational) were read out. The released file holds 19 pulse-timing and pulse-shape features per event, already extracted and cleaned by the authors (arXiv:2404.10971v1 Sec. 3.1-3.3). No simulation is used. |
 | Proposer(s) | Yue Ma &#124; Halıcıoğlu Data Science Institute, University of California San Diego &#124; &#124; yuema137 &#124; proposer |
-| Version | 1.0, 2026-12-18 |
+| Version | 1.1, 2026-12-27 (statement about the scoring line corrected, 1.772 mm withdrawn; scoring line, split, metric, checker and scores unchanged; section 15); 1.0, 2026-12-18 |
 
 ## 2. Statement
 
@@ -22,9 +22,10 @@ in millimetres. Note that the target is one coordinate (position along the scan 
 
 **Why it matters.** SuperCDMS rejects surface and edge backgrounds and corrects position-dependent energy response by
 reconstructing where each interaction happened from pulse timing and shape. A calibration source can only be placed at
-a few points, so the reconstruction must interpolate between calibration positions. This dataset is the public test
-case for exactly that: generalization to source positions absent from training. A lower error at unseen positions means
-less reliance on dense calibration scans.
+a few points, so the reconstruction must work between calibration positions, and slightly outside them. This dataset is
+a public test case for that: generalization to source positions absent from training. Two of the three test positions lie
+between training positions; the third, -41.9 mm, lies 0.89 mm outside the training range. A lower error at unseen
+positions means less reliance on dense calibration scans.
 
 ## 3. Data
 
@@ -187,7 +188,7 @@ does not grade evidence); `verification` is the `--verification` value set by th
 Condition (ii) is our addition for honesty given 3 units; it is not part of the published protocol and does not change
 the published metric. Example: OLS on the 3-feature subset printed in arXiv:2404.10971 (Cstart, Arise, Fstart) scores
 1.292 mm, 0.10 mm (about 4 sigma_paired) below the line, but is worse than the line at -29.5 mm (1.438 vs 1.188), and
-that subset was chosen by correlation computed on all 13 positions (see REPORT); it would not count as a record.
+that subset was chosen by correlation computed on all 13 positions (section 10); it would not count as a record.
 
 ## 10. Baselines
 
@@ -195,7 +196,7 @@ All numbers on this split (MLS train, HOS test) and the 19-feature reduced datas
 
 | Baseline | HOS RMSE [mm] | Source |
 |---|---|---|
-| Best printed result, reduced dataset (scoring line) | **1.393** | arXiv:2404.10971v1 (2024-04-17), Table 4 (4 inputs Bstart, Cstart, Dstart, Fwidth: Val. RMSE 1.767, HOS RMSE 1.393) and Table 5 ("Symbolic Regression, 4-Param. Fit", 1.393); formula Eq. (12). Rerun here: 1.3952 ± 0.032, see note |
+| Best printed result, reduced dataset (scoring line) | **1.393** | arXiv:2404.10971v1 (2024-04-17), Table 4 (4 inputs Bstart, Cstart, Dstart, Fwidth: Val. RMSE 1.767, HOS RMSE 1.393) and Table 5 ("Symbolic Regression, 4-Param. Fit", 1.393); formula Eq. (12). Rerun here: 1.3952 ± 0.032, with features standardized over all 7,151 events, see note |
 | Printed, reduced dataset, L1ES LargeDNN | 1.440 ± 0.120 (mean ± sd over 50 initializations) | arXiv:2404.10971v1 Table 5 |
 | Printed, reduced dataset, SR 3 inputs (Cstart, Arise, Fstart) | 1.393 | arXiv:2404.10971v1 Table 4 |
 | Printed, FAIR document, DNN-2 / DNN-5 / DNN-10 | 1.741 / 5.179 / 7.072 (single runs) | FAIR document (2021-10-03) Table 2 (text table in the PDF, not an image) |
@@ -204,23 +205,41 @@ All numbers on this split (MLS train, HOS test) and the 19-feature reduced datas
 | Context only: X-nA dropout DNN-2 | 1.555 ± 0.252 | arXiv:2404.10971v1 Table 5 |
 | Simple reference: OLS on 19 standardized features (scaler on MLS) | 1.996 ± 0.038 | `reference/pilot.py`, `reference/simple_reference/` |
 | Internal pilot (selection by leave-one-position-out on MLS, 13 configurations) | 2.232 ± 0.027 (selected: degree-2 polynomial ridge on the 4 start times) | `reference/pilot.py`, `reference/attempt_log.json`, `reference/pilot/` |
+| Eq. (12) with its 3 additive constants refitted on MLS, scaler on MLS | 1.496 | `reference/eq12_refit.py`, see note |
+| Eq. (12) with 6 constants refitted on MLS, scaler on MLS | 1.406 (1.40 to 1.93 for other choices of the 6 constants) | `reference/eq12_refit.py`, see note |
 | Strong target | 1.0 | about 0.4 mm below the line and below the best extended-feature number (1.296), still above the 0.47 mm truth floor |
 
-**Note on the line (read this before competing).** The printed 1.393 mm appears to depend on preprocessing that used
-the held-out positions: (a) the features entering Eq. (12) are standardized over all 7,151 events, HOS included; (b) the
-paper's input subset (Cstart, Arise, Fstart) matches the top-3 |correlation| with position computed over all 13
-positions, whereas over MLS alone the third feature is Frise; (c) the published CNN notebook keeps the model with the best
-test (HOS) RMSE. Our rerun of the same formula with a scaler fitted on MLS only gives **1.772 mm**. The line is kept at
-the printed value as project rules require, but it may be hard to reach with a clean, MLS-only pipeline: our best clean
-configuration reached 1.609 mm. Details: Eq. (12) evaluated on HOS reproduces the printed 1.393 (we get 1.3952; the residual comes from
-3-decimal constants) only when the features are standardized with mean and standard deviation over all 7,151 events,
-HOS included; with an MLS-only scaler the same formula gives 1.772. The published CNN/L1ES notebook
-(`Exercises/09-CDMS-CNN-FAIR.ipynb`) also fits its `StandardScaler` on the full dataset and saves the model with the
-lowest test RMSE. So the printed line used HOS features (not labels) for scaling. Per project rules the printed number
-stands as the line; this caveat is disclosed, and participants may not do the same (section 4).
+**Note on the line (corrected in v1.1).** The features entering Eq. (12) were standardized over all 7,151 events, HOS
+included. The paper does not say so; we infer it, because only this choice reproduces the printed 1.393 (we get 1.3952; the
+residual comes from 3-decimal constants). So the printed line used HOS features, not HOS labels, for scaling.
 
-**Pilot vs line.** No MLS-only configuration we tried beats 1.393 on HOS: best clean HOS value among the 13 was 1.609
-(OLS on the 4 start times), and the LOPO-selected pilot gives 2.232. The pilot does not raise the line.
+Version 1.0 said that the line may be hard to reach with an MLS-only pipeline, because the printed formula gives 1.772 mm
+with a scaler fitted on MLS. **That value is withdrawn.** It came from using the printed constants with a scaler they were not
+fitted for, which breaks the formula: its error on the *training* positions rises as well, from 1.772 to 2.916 mm. It says
+nothing about leakage. The fair comparison refits the constants on MLS for each scaler (`reference/eq12_refit.py`):
+
+| Constants of Eq. (12) | Scaler on all events: MLS / HOS RMSE [mm] | Scaler on MLS only: MLS / HOS RMSE [mm] |
+|---|---|---|
+| as printed | 1.772 / 1.395 | 2.916 / 1.772 (withdrawn as a baseline) |
+| 3 additive constants refitted | 1.696 / 1.501 | 1.710 / 1.496 |
+| 6 constants refitted: the 3 above and a, b, w in a sin(b Bstart + w Fwidth) | 1.607 / 1.423 | 1.623 / 1.406 |
+
+- For these refits the choice of scaler changes the HOS RMSE by less than 0.02 mm. We have no evidence that the scaling
+  made the line better than an MLS-only pipeline could be.
+- 1.406 is level with the line (event error about 0.03 mm), but it is not a clean result. The formula has seven possible
+  multipliers, and freeing three of them can be done in 35 ways. These give 1.40 to 1.93 mm on HOS (median 1.55), none below
+  1.393, and the choice with the lowest MLS error gives 1.74. The value 1.406 is among the best only as seen on HOS.
+- Whether an MLS-only pipeline can beat the line is open.
+
+Two further observations of v1.0 concern other models, not Eq. (12). (a) The input subset (Cstart, Arise, Fstart) of the
+three-input formula (Eq. 11), also printed with 1.393, matches the top-3 |correlation| with position over all 13 positions;
+over MLS alone the third feature is Frise. (b) The published CNN/L1ES notebook (`Exercises/09-CDMS-CNN-FAIR.ipynb`) fits its
+`StandardScaler` on the full dataset and keeps the model with the lowest test RMSE.
+
+The line stays at the printed value. Participants must fit every scaler on MLS (section 4).
+
+**Pilot vs line.** The best HOS value among our 13 pilot configurations was 1.609 (OLS on the 4 start times), and the
+LOPO-selected pilot gives 2.232. The pilot does not raise the line.
 
 | Field | Value |
 |---|---|
@@ -295,7 +314,7 @@ Shortcut attempts:
 | Cluster HOS predictions into 3 groups | warning; level-1 rerun on one position changes the clusters | warning + level 1/2 |
 | `Row` only | 13.59 | worse than simple reference |
 | Feature subset chosen with HOS labels (paper subset 1, OLS) | 1.292 | fails the per-position condition; level-2 audit of feature-selection code |
-| Scaler fit on all data (as in the printed line) | Eq. 12: 1.395 vs 1.772 MLS-only | refused if declared; otherwise level-2 audit |
+| Scaler fit on all data (as in the printed line) | Eq. 12 refitted on MLS: 1.501 vs 1.496 with an MLS scaler (3 constants), 1.423 vs 1.406 (6 constants); no gain | refused if declared; otherwise level-2 audit |
 | Train on a HOS position | refused (manifest) | `check.py` |
 
 ## 14. Sources
@@ -304,3 +323,13 @@ Shortcut attempts:
 - P. B. Cushman et al., arXiv:2404.10971v1 (2024-04-17): Sec. 3.2 (0.47 mm spread), Sec. 3.3 (MLS/HOS), Tables 1, 4, 5, Eq. (12).
 - FAIR-UMN, "FAIR Document - Identifying Interaction Location in SuperCDMS Detectors" (PDF 2021-10-03), Sec. 3.1, Table 1, Table 2; github.com/FAIR-UMN/FAIR-UMN-CDMS commit 3502132236e70d2e73be17f6029e6645ef1793a1 (MIT). Code read as text only, never executed.
 - OSTI 2281643 (dataset entry listing T. Li, P. Cushman, M. Fritts), per our catalogue; not re-checked here.
+
+## 15. Change note, v1.1 (2026-12-27)
+
+- **Corrected.** The statement that the scoring line may be hard to reach with an MLS-only pipeline, and the value 1.772 mm
+  given as evidence for it, are withdrawn (section 10). Two of the three signs of leakage listed in v1.0 belong to other
+  models of the same work, not to Eq. (12).
+- **Added.** `reference/eq12_refit.py` with its output: Eq. (12) refitted on the training positions for both scalers.
+- **Wording.** One test position lies 0.89 mm outside the training range, so the task is not pure interpolation. The dataset
+  is described as a public test case, not the public test case.
+- **Unchanged.** Scoring line (1.393 mm), split, metric, checker, thresholds and all reference scores.

@@ -10,7 +10,7 @@
 | Kind | `triggering` |
 | Data origin | `released simulation` (the ADC2021 Delphes samples, used as released; no events generated for this task) |
 | Proposer(s) | Yue Ma &#124; Halıcıoğlu Data Science Institute, University of California San Diego &#124; &#124; yuema137 &#124; proposer |
-| Version | 1.0, 2026-12-18 |
+| Version | 1.1, 2026-12-27 (change note in section 15) |
 
 ## 2. Statement
 
@@ -23,8 +23,10 @@ is the fraction of each signal accepted at that background rate, reported separa
 compared with the best printed result for each. An optional secondary track limits the model to 10,000 stored
 numbers, the scale of autoencoders deployed on FPGAs.
 
-**Why it matters.** At 40 MHz a background acceptance of 1e-5 corresponds to about 400 Hz, a realistic budget for
-an anomaly trigger path. A higher signal efficiency at this rate, for a model that L1 firmware can run, means
+**Why it matters.** An anomaly trigger path has a small rate budget, so the background acceptance must be very low.
+The background sample is already pre-selected (an electron or muon above 23 GeV), so 1e-5 of it is not 1e-5 of the
+40 MHz collision rate. The benchmark's authors quote about 1000 background events per month at this working point
+(arXiv:2108.03986, results section). A higher signal efficiency at this rate, for a model that L1 firmware can run, means
 more unanticipated new-physics events reach offline analysis. CMS already runs such triggers (AXOL1TL, CICADA);
 this dataset is the public benchmark on which their design choices can be compared openly.
 
@@ -44,7 +46,10 @@ this dataset is the public benchmark on which their design choices can be compar
 
 Record ids in the literature are inconsistent: the dataset paper cites the v1 records (5046389, 5046446, 5055454,
 5061633, 5061688), later papers cite v2 or concept ids (5046445, 5055453, 5061632, 5061687 resolve to the v2
-records). The v1 background file has 144 MB; the v2 file has 13,451,915 events (646 MB). The Black Box records
+records). The two versions of the background are different samples. The v1 file has 4,000,000 events (144 MB); the v2
+file has 13,451,915 events (646 MB), and about twice as many jets per event (1.17 against 0.53 on average, first 1M
+v2 events against all of v1). The signal files have the same event counts in both versions. **This task uses v2 only.
+Results on v1 are not comparable** (section 10). The Black Box records
 (5070455 v1, 5072068 v2: 1,001,000 events with `EvtId`) carry no truth labels, and we found none published in the
 challenge repositories (mpp-hep/ADC2021-results holds only two submissions); they are not used.
 
@@ -73,8 +78,9 @@ is refused. It also removes the label-copy shortcut (section 13): the submitter 
 
 Model rules: only whitelisted standard ONNX operators (no control flow, no custom domains, no model-local functions).
 Primary track `open`: at most 50,000,000 stored numbers (initializers plus constants), a resource cap only, since
-the printed results that set the line (section 10) assume no size budget. Optional secondary track `budget10k`
-(`check.py --track budget10k`): at most 10,000 stored numbers, with its own printed lines.
+published models have no common size budget. Optional secondary track `budget10k`
+(`check.py --track budget10k`): at most 10,000 stored numbers. The lines are the same, because the
+line models fit in this budget (section 10).
 
 ## 5. Split
 
@@ -94,7 +100,8 @@ disjointness, checks that `cache/` equals the recomputed sets, and fails on two 
 unit, a signal event moved into train). Output: `reference/split_check_output.txt` (PASS; both leaks detected).
 
 The challenge defines no test split (its example code draws a random 20 % per user), so this split is ours. The test background is large enough for the working point: 1e-5 × 6,728,420 = 67 background events above
-threshold (relative Poisson error 12 %), compared with 10–32 in the published evaluations that set the lines.
+threshold (relative Poisson error 12 %). The published evaluations that set the lines have about 20 (2611.30896) and
+about 67 (2608.19912).
 
 ## 6. Ground truth
 
@@ -112,7 +119,10 @@ threshold (relative Poisson error 12 %), compared with 10–32 in the published 
 - **Can a model reach the truth without the physics?** A gradient-boosted classifier trained (supervised, on half
   the signals) on nuisance-only features (cos/sin φ_MET; float16-exactness, low-8-bit and low-bit flags of MET pT, MET
   φ and the leading object's pT, η, φ) reaches AUC 0.499–0.500 and TPR@1e-5 of 0.000 (A→4ℓ, LQ) and 0.0003 % (h⁰,
-  h±), below the simple reference on every signal. Two earlier feature sets that seemed nuisance-only leaked physics (see REPORT).
+  h±), below the simple reference on every signal. Two earlier feature
+  sets that seemed nuisance-only leaked physics: fractions over all objects encoded the object multiplicity (AUC up to
+  0.89), and the azimuth of the leading object together with φ_MET gave their physical difference (AUC 0.63 on A→4ℓ).
+  See `reference/shortcuts/shortcut_probes.py`.
 
 ## 7. Metric
 
@@ -157,72 +167,88 @@ grade. `verification` is 0 for a local check and is set by the evaluator (`--ver
 
 | Field | Value |
 |---|---|
-| Record | at least one signal **other than h±→τν** with TPR_s − line_s > 2 σ_s, and no signal with line_s − TPR_s > 2 σ_s (σ_s = the submission's bootstrap uncertainty; the printed lines carry none), at verification level 2. A gain on h±→τν counts only together with a gain on another signal |
-| Milestones | `record`; else `at_or_above_line_on_<n>_signal(s)` (not granted when h± is the only such signal); else `above_simple_reference_on_all_signals`; level 2 only |
+| Record | at least one signal **other than h±→τν** with a significant gain, and no signal with line_s − TPR_s > 2 σ_s, at verification level 2. σ_s is the submission's bootstrap uncertainty. A gain is significant if TPR_s exceeds both (a) the printed line and (b) the best untrained score of section 10, each by more than 2 √(σ_s² + σ_ref²), where σ_ref is the printed training spread for (a) and the bootstrap error for (b). A gain on h±→τν counts only together with a gain on another signal |
+| Milestones | `record`; else `at_or_above_line_on_<n>_signal(s)` (TPR_s at least the line and the untrained score; not granted when h± is the only such signal); else `above_simple_reference_on_all_signals`; level 2 only |
 | Ties | within 2 σ_s on every signal; earlier submission listed first |
 
 **Why h±→τν cannot carry a record alone.** On our split the untrained scalar sum of all object pT, a one-line
-reference with no learning, reaches TPR(h±) = 0.124 ± 0.017 %, within one σ of the printed h± lines (0.11 here,
-0.14 if the 2603.26604 table labels are right). A gain on h± alone therefore says nothing about a better anomaly
+reference with no learning, reaches TPR(h±) = 0.124 ± 0.017 %, about twice the printed h± line (0.063). A gain on h± alone therefore says nothing about a better anomaly
 detector, and `check.py` (`NOT_ALONE`) does not grant a record for it.
+
+**Why a gain must also beat untrained scores.** Counting leptons alone gives TPR(h⁰) = 0.130 ± 0.012 %, above the
+printed h⁰ line (0.10). Section 10 lists the best of 153 untrained formulas for each signal (`UNTRAINED` in
+`check.py`). None of these formulas passes the loss test, because all of them are too weak on A→4ℓ.
+
+**Training spread.** One trained model is scored. State the four TPRs for at least 3 training seeds, and choose the
+submitted seed in advance or by a background-only quantity. For our pilot, A→4ℓ varies from 3.18 to 4.20 over 3 seeds,
+more than the bootstrap error (0.27).
 
 ## 10. Baselines
 
-Scoring lines are the best per-signal TPR@1e-5 **printed in a table or text** of a paper on these samples as of the
-freeze date (figure legends are not used). We read every cell below ourselves from the arXiv PDFs (pdftotext
--layout, downloaded 2026-12-18).
+Scoring lines are the best per-signal TPR@1e-5 **printed in a table** of a paper whose background sample is
+version 2, as of the freeze date. We read every cell below in the arXiv PDFs (2026-12-27).
 
-**Verified cells.**
-
-- arXiv:2108.03986v2 (Govorkova et al., Nat. Mach. Intell. 2022), Table I, "TPR @ FPR 10−5 [%]", column order
-  LQ → bτ, A → 4ℓ, h± → τν, h0 → ττ:
-  - "CNN AE IO 0.09 6.29 0.10 0.13";
-  - "CNN VAE DKL 0.05 2.85 0.07 0.14";
-  - "CNN VAE IO 0.06 3.28 0.10 0.09".
-  The best h± value in Tables I and II is 0.10. Data and split: "the background sample consists of 8 million events.
-  Of these, 50% are used for training, 40% for testing and 10% for validation". Cited records: v1 (5046389,
-  5046446, 5055454, 5061633, 5061688). Model sizes are not stated.
-- arXiv:2603.26604v1 (tensor networks), Table 1, columns AUC [%] and TPR [%], "considering the best model in the
-  ensemble":
-  - SMPO: "A → 4ℓ 0.90 6.35"; "h± → τν 0.88 0.10"; "h0 → ττ 0.80 0.11"; "LQ→ bτ 0.86 0.10".
-  - CSMPO19→7→1: "A → 4ℓ 0.89 2.94"; "h± → τν 0.86 0.14"; "h0 → ττ 0.76 0.11"; "LQ→ bτ 0.81 0.12".
-  - CSMPO19→2→1: "A → 4ℓ 0.78 1.23"; "h± → τν 0.81 0.14"; "h0 → ττ 0.67 0.08"; "LQ→ bτ 0.71 0.04".
-
-  Parameter counts, Table 2: "# Parameters 936 456 264". Selection: "The model with the highest TPR is chosen as the
-  standard". Split: "2.8 million training events, 200,000 validation events, and 1 million test events". Cited
-  records: 5046389, 5046446, 5061633 (v1) and 7152617 (v2).
-
-**The h⁰/h± swap in 2603.26604 cannot be resolved from the paper.**
-
-- Fig. 5 legend (SMPO) reads "h0 (AUC = 0.88; TPR … = 0.10%)" and "h± (AUC = 0.80; TPR … = 0.11%)".
-- Fig. 6 legend (CSMPO) reads "h0 (AUC = 0.86; … 0.14%)" and "h± (AUC = 0.76; … 0.11%)".
-
-Both legends carry the Table 1 (AUC, TPR) pairs with the h⁰ and h± labels exchanged. The only text statement,
-"improving marginally over the SMPO for the h0 → τ ν and LQ → bτ signals", mixes the two names and does not decide
-it. Outside evidence favours the table: in 2108.03986 and in all our models, h± has the higher AUC (95–96 vs 71–88
-in 2108.03986 Table I; 0.87 vs 0.73 for our pilot). That is our inference, not the paper's statement.
-
-For h⁰ and h±, we therefore use only what holds under both readings:
-
-- **Open track.** h⁰: 0.14 from 2108.03986 Table I, which is unambiguous. h±: 0.11. Under the table reading the
-  best printed h± in 2603.26604 is 0.14, under the legend reading 0.11, so 0.11 holds either way. It is above the
-  unambiguous 0.10 of 2108.03986.
-- **Budget track** (all 2603.26604 models have ≤ 936 parameters): h⁰ 0.11, the table reading's best (the legend
-  reading's best is 0.14); h± 0.11 as above.
-
-A→4ℓ and LQ→bτ are unaffected: the Table 1 and legend values agree.
-
-| Signal | Open-track line (%) | Cell | `budget10k` line (%) | Cell |
+| Signal | Line (%), both tracks | Printed training spread | Source | Background data |
 |---|---|---|---|---|
-| A→4ℓ | 6.35 | 2603.26604v1 Table 1, SMPO (936 params; best of 10 seeds by TPR) | 6.35 | same |
-| LQ→bτ | 0.12 | 2603.26604v1 Table 1, CSMPO19→7→1 (456 params) | 0.12 | same |
-| h⁰→ττ | 0.14 | 2108.03986v2 Table I, CNN VAE D_KL (size not stated) | 0.11 | 2603.26604v1 Table 1 SMPO / CSMPO19→7→1 under the table reading; lower bound across both readings |
-| h±→τν | 0.11 | 2603.26604v1 Table 1 / Fig. 5–6; lower bound across both readings (0.14 if the table labels are right) | 0.11 | same |
+| A→4ℓ | 5.691 | ± 1.431 | arXiv:2611.30896, Table 4, symbolic student | v2 |
+| LQ→bτ | 0.073 | ± 0.012 | same | v2 |
+| h⁰→ττ | 0.10 | none printed | arXiv:2608.19912, Table 1, flow; the distilled BDT also has 0.10 | v2 by event count |
+| h±→τν | 0.063 | ± 0.006 | arXiv:2611.30896, Table 4, symbolic student | v2 |
 
-None of these is on our split, and none has a printed uncertainty. The 2603.26604 values are selected on signal
-(best seed or best of the ensemble). All come from test sets with only 10–40 background events above threshold
-(1M × 1e-5 = 10; 3.2M × 1e-5 = 32). They are the lines because they are the best printed numbers, not because they
-can be reproduced here; see REPORT.
+**Which data version each paper used.**
+
+| Paper | Background record cited | Events stated | Version |
+|---|---|---|---|
+| 2611.30896 (symbolic student) and 2609.15295 (its teacher and MLP student) | 5046428 (v2) | 2.8M + 0.7M + 2M; 2611.30896 also uses 7.95M further events, in total 13.45M | v2, by record and by count |
+| 2608.19912 (flow, BDT, DNN) | 5046389 (v1) | 13.5M | v2 by count: the v1 file has 4.0M events |
+| 2508.11594 (continuous flow) | v1 records | 3.5M + 2M | more than v1 has, so v2 by count |
+| 2603.26604 (tensor networks) | 5046389 (v1) | 2.8M + 0.2M + 1M = 4.0M | v1 |
+| 2607.20302 (quantum autoencoder) | 5046389 (v1) | 4M | v1 |
+| 2108.03986 (autoencoders on FPGAs) | 5046389 (v1) | 8M, which fits neither file | not v2: the paper is from August 2021, v2 from October 2022 |
+
+**Conditions of the lines.** All use the same metric (TPR at background rate 1e-5) and the four signals of this task.
+- 2611.30896: 2M test events (20 above threshold). The value is the nominal training, not the best of several; the ±
+  is the RMS deviation of four other seeds from it. All training, checkpoint and size choices use background only.
+- 2608.19912: split 40-10-50, so about 6.7M test events. One value, two decimals, no uncertainty; how the training was
+  chosen is not stated. The students are trained without signal events.
+- Neither is on our split, and neither was rerun here.
+
+**Size of the line models.** Both fit in 10,000 stored numbers, so `budget10k` has the same lines.
+- Symbolic student: 577 operations on 30 of the 57 inputs. With at most two constants per operation and 114 numbers for
+  the input scaling, it stores fewer than 1,300 numbers.
+- BDT of 2608.19912 (h⁰ 0.10): at most 100 trees of depth 3, so at most about 2,200 numbers (7 thresholds, 7 feature
+  indices and 8 leaves per tree). The flow itself has 1.3M parameters.
+
+**Other v2 results** (A→4ℓ / LQ / h⁰ / h±, none above the lines): RealNVP teacher 4.07 / 0.054 / 0.068 / 0.051 and its
+MLP student 3.10 / 0.037 / 0.054 / 0.050 (2609.15295, 2611.30896 Table 4); 8-bit MLP student 4.03 / 0.06 / 0.05 / 0.04
+(2609.15295 Table 5); continuous flow 3.8 / 0.04 / 0.06 / 0.05, best of its versions (2508.11594).
+
+**Data version not stated.** arXiv:2606.14857 shows ROC curves for the same signals. It does not state the data
+version, and its test sample has only 2 background events above the 1e-5 threshold. Its values are therefore not used
+(best h± about 0.31 %, read from the figure).
+
+**Results on v1, not comparable with this task.** These were the lines of version 1.0, or are higher:
+
+| Source | A→4ℓ | LQ→bτ | h⁰→ττ | h±→τν | Note |
+|---|---|---|---|---|---|
+| 2603.26604v1, Table 1, best per signal | 6.35 | 0.12 | 0.11 | 0.14 | best of 10 seeds by TPR, with the loss parameters tuned on TPR; the figure legends exchange the h⁰ and h± labels of the table |
+| 2108.03986v2, Table I, best per signal | 6.29 | 0.09 | 0.14 | 0.10 | |
+| 2607.20302, Fig. 5 legends, best per signal | 7.19 | 0.11 | 0.12 | 0.11 | values printed only in the figure |
+| Our pilot (same ONNX file, trained on v2) scored on all of v1 | 5.99 | 0.095 | 0.106 | 0.084 | seeds 2 and 3: A→4ℓ 4.68 and 5.26 |
+| Our pilot scored on v2 (test set of this task) | 4.20 | 0.055 | 0.053 | 0.042 | |
+
+The same model scores 1.4 to 2 times higher on v1, so most of the gap between the pilot and the old lines came from the
+data version.
+
+**Best untrained scores on our split** (`reference/untrained_scores.py`; nothing is trained, but the formula is chosen
+with the signals visible, so these are not valid submissions):
+
+| Signal | TPR (%) | Formula |
+|---|---|---|
+| A→4ℓ | 4.10 ± 0.60 | number of muons, ties by muon pT |
+| LQ→bτ | 0.078 ± 0.012 | n_μ + 0.7 n_e + 0.1 n_jet |
+| h⁰→ττ | 0.197 ± 0.016 | n_μ + n_e + 0.25 n_jet + 0.2 [log(1+pT,μ) + log(1+pT,e)] |
+| h±→τν | 0.400 ± 0.060 | missing transverse energy × number of leptons |
 
 On our split (all with 67 background events above threshold):
 
@@ -235,7 +261,7 @@ On our split (all with 67 background events above threshold):
 | Field | Value |
 |---|---|
 | Freeze date | 2026-12-18 |
-| Scoring line | per signal, the better of the printed line and the pilot: the printed lines above on every signal |
+| Scoring line | per signal, the better of the printed v2 line and the pilot: the printed lines above on every signal |
 | Cost to retrain the reference model | pilot ~1 min on 1.8M events, Apple M5 CPU (8 threads), < 6 GB RAM; scoring 8 s, 4.2 GB peak RAM; class CPU-small |
 
 ## 11. Submission
@@ -262,18 +288,20 @@ arranged case by case.
 
 - [x] Data downloaded; md5 equal to Zenodo, SHA-256 in `data_manifest.json`.
 - [x] `split_check.py` passes and fails on both planted leaks.
-- [x] Best printed per-signal results found, every cell re-read by us from the PDFs and quoted (section 10); not rerun (weights only published as HLS headers).
+- [x] Best printed per-signal results found, every cell re-read by us from the PDFs and quoted (section 10); not rerun here.
 - [x] Internal pilot done (~1 h) and entered.
 - [x] Retraining cost measured.
 - [ ] SHA-256 of the level-1 secret: not needed (level 1 uses 100 % of units); stated here instead.
-- [x] `tests/` (20 submission runs plus 4 direct tests of the record rule, 24/24 as expected, `tests/run_tests.py`, all as expected): reference accepted; malformed model, missing
+- [x] `tests/` (22 submission runs plus 10 direct tests of the record rule, 32/32 as expected, `tests/run_tests.py`): reference accepted; malformed model, missing
   json, missing event, duplicated event, constant, NaN refused; over-budget lookup table, custom op refused;
   manifests listing test sets and key lists with a test unit or a signal event refused; the 23,602-number model
   accepted on `open` and refused on `budget10k`; supervised cheat with a false manifest accepted at level 0 without
-  milestone (its h± TPR 0.219 % is above the h± line, which alone grants nothing), the hole being closed only by
-  level-2 retraining; the simple reference at level 2 gets no milestone.
+  milestone (its h± TPR 0.219 % is above the printed h± line but below the untrained score), the hole being closed only by
+  level-2 retraining; the simple reference, the pilot and an untrained lepton count get no milestone at level 2.
 - [x] Nuisance-only test: TPR 0.000–0.0003 % on every signal, below the simple reference on each.
-- [x] Shortcut review recorded in REPORT.
+- [x] Shortcut review. Stopped by `check.py`: label copies (no prediction file is accepted), a lookup table over the
+  size limit, constant or NaN output, wrong output length, custom operators, manifests that name test or signal events.
+  Not detectable from the model: supervised training on the signal files; only level 2 stops it (section 12).
 - [x] Citations and wording follow CC-BY-4.0 and the record descriptions.
 - [x] Download size and compute measured.
 
@@ -285,4 +313,18 @@ arranged case by case.
 - Challenge page https://mpp-hep.github.io/ADC2021/; github.com/mpp-hep/ADC2021-examplecode; github.com/mpp-hep/ADC2021-results.
 - E. Govorkova et al., Nat. Mach. Intell. 4, 154 (2022), arXiv:2108.03986.
 - arXiv:2603.26604 (tensor networks), arXiv:2607.20302 (quantum AE), arXiv:2609.15295 (flow distillation),
-  arXiv:2611.30896 (symbolic student), arXiv:2508.11594 (flows), arXiv:2608.19912 (flow / BDT).
+  arXiv:2611.30896 (symbolic student), arXiv:2508.11594 (flows), arXiv:2608.19912 (flow / BDT),
+  arXiv:2606.14857 (chopped and distilled autoencoders).
+
+## 15. Change note
+
+**1.1 (2026-12-27).** Correction of the scoring lines.
+- The lines of version 1.0 (6.35 / 0.12 / 0.14 / 0.11 for A→4ℓ / LQ→bτ / h⁰→ττ / h±→τν; 0.11 for h⁰ in `budget10k`)
+  came from papers that used version 1 of the background file. The task scores version 2, which is a different sample.
+  The lines are now the best printed values on version 2: 5.691 / 0.073 / 0.10 / 0.063, for both tracks.
+- The record rule now includes the printed training spread of the lines. A gain must also exceed the best untrained
+  score, because some untrained scores are above the printed lines.
+- The statement that 1e-5 corresponds to about 400 Hz was wrong and is replaced.
+- References to a report that is not in this package are replaced by the information itself.
+- Data, split, metric and all TPR values are unchanged. No submission in the package changes its milestone or record
+  status.

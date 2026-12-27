@@ -10,7 +10,7 @@
 | Kind | `reconstruction` (calibration) |
 | Data origin | `experimental` (real CMS detector data; no simulation is used) |
 | Proposer(s) | Yue Ma &#124; Halıcıoğlu Data Science Institute, University of California San Diego &#124; &#124; yuema137 &#124; proposer |
-| Version | 1.2, 2026-12-21 (unit-response guard, fixed-tail scoring fit, impact parameters relative to the primary vertex removed; after the first solution, physics-commons#3801, and the notes on it in #3276); 1.1, 2026-12-19 (fixed scored pair set, tail-aware fit, retention/fit-quality/correction-size guards after review of physics-commons#3276); 1.0, 2026-12-18 |
+| Version | 1.2.1, 2026-12-27 (portable pair mass in `skim.py`, test files completed; digest, scores and rules unchanged; section 15); 1.2, 2026-12-21 (unit-response guard, fixed-tail scoring fit, impact parameters relative to the primary vertex removed; after the first solution, physics-commons#3801, and the notes on it in #3276); 1.1, 2026-12-19 (fixed scored pair set, tail-aware fit, retention/fit-quality/correction-size guards after review of physics-commons#3276); 1.0, 2026-12-18 |
 
 ## 2. Statement
 
@@ -39,7 +39,7 @@ narrower peak without new detectors. The physics truth is the resonance line sha
 | Required citations | the dataset DOI: CMS Collaboration (2024). DoubleMuon primary dataset in NANOAOD format from RunG of 2016 (/DoubleMuon/Run2016G-UL2016_MiniAODv2_NanoAODv9-v2/NANOAOD). CERN Open Data Portal. DOI:10.7483/OPENDATA.CMS.ZQS3.LGLP. Also the validated-runs record 14220 |
 | How results may be described | see below |
 | Download command | `reference/download.sh` (HTTPS from `eospublic.cern.ch` with the CERN Grid CA bundle `reference/cern_ca_bundle.pem`); equivalently `cernopendata-client download-files --recid 30522` restricted to the 9 file names |
-| Reference reader | `skim.py` (uproot) writes `work/skim.npz`; its content digest is pinned in `check.py` |
+| Reference reader | `skim.py` (uproot) writes `work/skim.npz`; its content digest is pinned in `check.py`. Since v1.2.1 `sinh` is computed in float64 and rounded to float32, so the digest no longer depends on the system math library. An arm64 CPU, or an x86-64 CPU with AVX2 and FMA3, is needed (section 15) |
 
 **How results may be described (verified 2026-12-17/18).** The record page states: "These open data are released under
 the Creative Commons Zero v1.0 Universal license", "Neither the experiment(s) ( CMS ) nor CERN endorse any works,
@@ -215,7 +215,7 @@ skim produced by `skim.py` from the 9 pinned files; runs are only partly contain
     on **train** runs with the public Rochester correction applied (91.079 GeV), and fixed M_Z_TARGET = 91.08 GeV,
     an offset of -0.108 GeV. This makes the published CMS calibration the reference for the absolute Z scale; the
     J/psi and Upsilon guards are pure PDG checks. A simulation-based offset from released CMS Drell-Yan open-data
-    simulation would remove this dependence and is listed as open in REPORT.md.
+    simulation would remove this dependence; this is open.
 - **Known impurity:** the Z window holds a few percent of non-resonant Drell-Yan and other background (fitted
   background fraction 1-5 % per category). The J/psi and Upsilon windows hold continuum and, for the J/psi,
   non-prompt decays, reduced but not removed by the prompt cut. The Upsilon(2S, 3S) peaks are outside the fit window.
@@ -302,7 +302,7 @@ most about 0.08 % from a global factor) and above the difference between the two
 
 ## 10. Baselines
 
-All values on the test runs, computed by `check.py` v1.2 (fixed-tail fit, 100 bootstrap resamples). Values of v1.1
+All values on the test runs, computed by `check.py` v1.2 and unchanged in v1.2.1 (fixed-tail fit, 100 bootstrap resamples). Values of v1.1
 (free tails) are given in brackets for comparison with earlier results.
 
 | Baseline | S (GeV) ± stat | Source |
@@ -466,7 +466,9 @@ CPU checking).
     1.1794 GeV (v1.1: 1.1817), tracking-only control 1.1980 GeV (v1.1: 1.2037; 0.56 % below the line). Under v1.2
     both are refused because they use `dxy`; the main table also fails the response guard (-0.010; -0.042 for
     42-50 GeV), the control passes it (+2e-5; largest bin 5.1e-4).
-- [x] Shortcut review: see REPORT.md. **Not blocked at level 0:** fitting the table on the public test runs and
+- [x] v1.2.1: `tests/make_cases.py` rebuilds all 33 cases from the package alone, and `tests/check_portable_mass.py` checks
+  the pair mass on a fixed grid and on four pairs at the window edge. 33/33 cases as expected.
+- [x] Shortcut review. **Not blocked at level 0:** fitting the table on the public test runs and
   declaring only train runs. For the pilot's model class this gains only 0.0005 ± 0.0010 GeV (S = 1.2042, v1.2), but a higher-capacity table could gain more. Only level 2 reproduction catches it.
 - [x] Required citation and wording follow the release's terms (section 3).
 - [x] Download size and compute measured.
@@ -485,3 +487,19 @@ CPU checking).
 - CMS Collaboration, Performance of the reconstruction and identification of high-momentum muons in proton-proton collisions at sqrt(s) = 13 TeV, arXiv:1912.03516 (context; journal reference not verified here).
 - CMS Collaboration, High-precision measurement of the W boson mass with the CMS experiment, arXiv:2412.13872, Nature (2026), doi:10.1038/s41586-026-10168-5 (context).
 - Particle Data Group, Review of Particle Physics, 2026 edition, Int. J. Mod. Phys. A 41 (2026) 2630011 (pdglive: Z, J/psi(1S), Upsilon(1S)).
+
+## 15. Change note, v1.2.1 (2026-12-27)
+
+- **Fault.** Up to v1.2, `skim.py` computed the pair mass with the float32 `sinh` of the system math library. Its last bit
+  differs between platforms. On x86-64 Linux the skim could hold 1,492,073 pairs instead of 1,492,071, and `check.py` then
+  refused every submission because the digest did not match (reported in physics-commons#3276). We reproduced this with
+  numpy 2.2.6 and glibc 2.36: three pairs next to 2.5 GeV were added and one was lost.
+- **Repair.** `sinh` is computed in float64 and rounded to float32, in `skim.py` and in `dimuon.py`. The pinned digest is
+  unchanged. The scores are unchanged too: `check.py` has always computed the scored masses in float64.
+- **Checked** by building the skim from the 9 pinned files on macOS arm64 (numpy 2.5.5), Linux arm64 (glibc 2.41, numpy
+  2.2.6) and Linux x86-64 under emulation (glibc 2.36 and 2.41, numpy 2.2.6). All give 1,492,071 pairs and the pinned
+  digest.
+- **Remaining limit.** The float32 `sin` and `cos` of numpy also enter the mass. They need AVX2 and FMA3 on x86-64; with
+  both switched off the skim has 1,492,072 pairs and is refused.
+- **Tests.** The two fitted tables needed by `tests/make_cases.py` are now in `reference/`. New:
+  `tests/check_portable_mass.py`.

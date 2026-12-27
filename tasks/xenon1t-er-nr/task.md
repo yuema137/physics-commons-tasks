@@ -10,7 +10,7 @@
 | Kind | `classification` |
 | Data origin | `released simulation` (Zenodo 12103135, used as released; no events are generated for this task) |
 | Proposer(s) | Yue Ma &#124; Halıcıoğlu Data Science Institute, University of California San Diego &#124; &#124; yuema137 &#124; proposer |
-| Version | 1.0, 2026-12-18 |
+| Version | 1.1, 2026-12-27 (the plausibility floor no longer blocks a verified result; wording; scores and scoring line unchanged; section 15); 1.0, 2026-12-18 |
 
 ## 2. Statement
 
@@ -162,8 +162,9 @@ Verification gating: `check.py --verification N` takes the level already passed 
 At N < 2 it computes the leakage but always returns `milestone: null` and `improves_record: false`, and says in
 `message` what the result would reach once verified. Milestones and records are given only at N = 2.
 
-Recorded but not refusing: leakage below the plausibility floor 0.001 gives a WARNING, withholds `milestone` and
-`improves_record`, and requires level-2 verification.
+Recorded but not refusing: leakage below the plausibility floor 0.001 gives a WARNING, because public labels make such a
+result suspicious. It counts for milestones and records once level 2 has been passed, like any other result (v1.1;
+in v1.0 `check.py` withheld both at every level, against this section).
 
 Output: last line `{"valid", "level", "verification", "milestone", "score", "improves_record", "message"}`. `level`
 (evidence grade) is `null` (this checker does not grade); `verification` echoes `--verification` (0 for a local check).
@@ -180,10 +181,10 @@ Output: last line `{"valid", "level", "verification", "milestone", "score", "imp
 
 | Baseline | Metric value ± uncertainty | Source |
 |---|---|---|
-| Best public result as of the freeze date | none on this metric. Published numbers on this record are AUCs (WIMP 500 GeV vs all backgrounds, random 25 % test): best 0.982 ± 0.002 (TabTransformer, C2/C3), 0.980 ± 0.001 (XGBoost, D = cS1,cS2; C2), arXiv:2406.10372v2 Table 2 (2025-01-16). Context only (different metric, background mix and split). Rerun of the published XGBoost-C2 recipe on our split: **0.00463 ± 0.00069** (AUC 0.9812, ER only). | `reference/public_rerun.py c2` |
+| Best public result as of the freeze date | none on this metric. Published numbers on this record are AUCs (WIMP 500 GeV vs all backgrounds, random 25 % test): best 0.982 ± 0.002 (TabTransformer, C2/C3), 0.980 ± 0.001 (XGBoost, D = cS1,cS2; C2), arXiv:2406.10372v2 Table 2 (2025-01-16). Context only (different metric, background mix and split). Its XGBoost-C2 recipe, retrained by us on our split against electronic recoils only (50 % of the events for training; the paper trains against all backgrounds on 60 %): **0.00463 ± 0.00069** (AUC 0.9812). Hyperparameters are those of the authors' notebook (learning rate 0.1, 1500 trees, L2 0); with those printed in the paper (0.01, 2500, 0.01) we get 0.00473 ± 0.00069, or 0.00493 ± 0.00074 without early stopping. | `reference/public_rerun.py c2` |
 | Simple reference | **0.00503 ± 0.00075** (lifetime-corrected log10(S2/S1) band; fitted lifetime 430 µs on training ER). Uncorrected log10(S2/S1): 0.04654 ± 0.00278 | `reference/ref_s2s1.py dt` / `plain` |
 | Internal pilot | **0.00365 ± 0.00063** (XGBoost on C2 + corrected log10(S2/S1) + normalized hit patterns, NR reweighted to the ER S1 spectrum); paired Δ vs band 0.00138 ± 0.00062 (2.2σ), vs public rerun 0.00099 ± 0.00063 (1.6σ) | `reference/pilot.py final C` |
-| Strong target | 0.0025 (leakage below half the simple reference, i.e. half the ER background in the NR median region) | |
+| Strong target | 0.0025 (leakage below half the simple reference, i.e. half the ER background in the NR median region). We have no evidence that it can be reached | |
 
 | Field | Value |
 |---|---|
@@ -216,13 +217,13 @@ inference-code audit above). Levels 0 and 1 are checks of a submission, not list
 
 - [x] Data downloaded from Zenodo; md5 of all four used archives match the record; SHA-256 in `data_manifest.json`.
 - [x] `split_check.py` passes and fails on the planted leak.
-- [x] Best public result searched (section 10, REPORT.md); none on this metric; the published XGBoost recipe rerun.
+- [x] Best public result searched (section 10, REPORT.md); none on this metric; the published XGBoost recipe retrained on our split.
 - [x] Internal pilot (~1 h including the CV) entered.
 - [x] Retrain cost measured (CPU-small).
 - [x] SHA-256 of level-1 secret above.
 - [x] `tests/` (run `python -I tests/run_tests.py`; also checks that the reference gets no milestone at
   verification 0 and 1 and gets `below-simple-reference` at verification 2): reference accepted with expected score; malformed, bad header,
-  missing, duplicated, unknown, NaN refused; constant refused; copied labels (exact, and with 1e-6 noise) refused;
+  missing, duplicated, unknown, NaN refused; leakage just below, at and above the 0.001 floor at verification 1 and 2; constant refused; copied labels (exact, and with 1e-6 noise) refused;
   manifest with a test unit refused; missing manifest refused; copied labels with large noise accepted **with
   warning**, milestone and record withheld (not blockable at level 0).
 - [x] Nuisance-only test: 0.419 (nuisance set) and 0.467 (S1 only), far worse than 0.00503.
@@ -244,3 +245,14 @@ inference-code audit above). Levels 0 and 1 are checks of a submission, not list
 - Not found: any leaderboard or other paper reporting ER leakage or AUC on this record (search: Semantic Scholar
   citations, web search, 2026-12-17). Semantic Scholar coverage is incomplete; Google Scholar was not queried.
 - PaX: https://github.com/XENON1T/pax.
+
+## 15. Change note, v1.1 (2026-12-27)
+
+- **Fault.** Section 8 says that a leakage below 0.001 requires level 2 verification. `check.py` v1.0 instead gave it no
+  milestone and no record at any level, so a verified result below 0.001 could never have counted.
+- **Repair.** The floor now only adds a warning. Milestones and records need level 2 for every result, as before.
+- **Effect.** No reference score, milestone or threshold changes. No submission has been made to this task so far.
+- **Tests.** Two new submissions, with 10 and 11 leaking events (0.00099 and 0.00108), at verification 1 and 2, and the rule
+  itself just below, at and just above 0.001.
+- **Wording.** The rerun of the published XGBoost recipe is described with its differences from the paper, and the strong
+  target is stated to be without evidence that it can be reached.

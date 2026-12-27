@@ -5,5 +5,27 @@
   "leptoquark": 0.004111069347866943,
   "hToTauTau": 0.022711393163147367,
   "hChToTauNu": 0.12363996043521265
+ },
+ "untrained_best_tpr_percent": {
+  "Ato4l": {
+   "tpr": 4.1005,
+   "sigma": 0.5957,
+   "score": "n_muon"
+  },
+  "leptoquark": {
+   "tpr": 0.0784,
+   "sigma": 0.0118,
+   "score": "counts(1, 0.7, 0.1, 0, 0)"
+  },
+  "hToTauTau": {
+   "tpr": 0.1973,
+   "sigma": 0.0163,
+   "score": "counts(1, 1, 0.25, 0, 0.2)"
+  },
+  "hChToTauNu": {
+   "tpr": 0.4001,
+   "sigma": 0.0602,
+   "score": "met_x_n_lepton"
+  }
  }
 }

@@ -54,6 +54,14 @@ def main():
         nboot, args = args[1], args[2:]
     names = args or sorted(os.listdir(os.path.join(HERE, "cases")))
     fails = 0
+    portable = True
+    if not args:
+        if sorted(EXPECTED) != names:
+            print("FAIL tests/cases does not hold exactly the expected cases")
+            sys.exit(1)
+        r = subprocess.run([PY, "-I", os.path.join(HERE, "check_portable_mass.py")], capture_output=True, text=True)
+        portable = r.returncode == 0
+        print(r.stdout.strip() + ("" if portable else r.stderr[-500:]), flush=True)
     for name in names:
         cmd = [PY, "-I", os.path.join(TASK, "check.py"), os.path.join(HERE, "cases", name), "--n-boot", nboot]
         rep = os.path.join(HERE, "cases", name, "reproduced")
@@ -74,7 +82,7 @@ def main():
         print(f"{'PASS' if ok else 'FAIL'} {name}: valid={v['valid']} score={v['score']} "
               f"verification={v['verification']} milestone={v['milestone']} improves={v['improves_record']} | {v['message'][:400]}", flush=True)
     print(f"{len(names) - fails}/{len(names)} cases behave as expected")
-    sys.exit(1 if fails else 0)
+    sys.exit(1 if fails or not portable else 0)
 
 
 if __name__ == "__main__":

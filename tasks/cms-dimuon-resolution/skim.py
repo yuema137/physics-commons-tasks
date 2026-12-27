@@ -12,6 +12,11 @@ Selection (fixed by the task, see task.md section 6):
   * pair mass (uncorrected) in [2.5, 4.5] or [8.0, 12.0] or [60, 120] GeV.
 Every stored muon field is an allowed input (task.md section 4) except run/luminosityBlock/event,
 which are kept only as keys.
+
+Portability (v1.2.1): the pair mass is computed in float32, with sinh computed in float64 and rounded, so that the
+selection does not depend on the system math library. The float32 sin and cos are numpy's own vector code, which is the
+same on arm64 and on x86-64 with AVX2 and FMA3. Without FMA3 one pair at a window edge differs and the digest of
+check.py does not match.
 """
 import json
 import sys
@@ -49,9 +54,16 @@ def in_golden(run, lumi, golden):
     return ok
 
 
+def sinh(x):
+    """sinh computed in float64 and rounded to the dtype of x. The float32 sinh of the system math library differs
+    between platforms in the last bit, which moved two pairs across the mass window edges on x86 Linux (v1.2.1)."""
+    x = np.asarray(x)
+    return np.sinh(x.astype(np.float64)).astype(x.dtype)
+
+
 def mass(pt1, eta1, phi1, pt2, eta2, phi2):
     def p4(pt, eta, phi):
-        px, py, pz = pt * np.cos(phi), pt * np.sin(phi), pt * np.sinh(eta)
+        px, py, pz = pt * np.cos(phi), pt * np.sin(phi), pt * sinh(eta)
         e = np.sqrt(px**2 + py**2 + pz**2 + MMU**2)
         return e, px, py, pz
     e1, x1, y1, z1 = p4(pt1, eta1, phi1)

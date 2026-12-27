@@ -51,7 +51,7 @@ def nuis(x):
     phi of the leading non-MET object), so that object multiplicity cannot leak in through a count or a fraction.
     (A first version used occupancy-normalised fractions and max phi over all objects; those encode the multiplicity
     and gave AUC up to 0.89; a second version also had the leading-object phi, from which the trees rebuilt the
-    physical MET-object azimuthal difference (AUC 0.63 on Ato4l) - see REPORT.md. Only one absolute angle is kept.)"""
+    physical MET-object azimuthal difference (AUC 0.63 on Ato4l). Only one absolute angle is kept.)"""
     pt = x[:, 3::3]
     lead = np.argmax(pt, axis=1)
     r = np.arange(len(x))

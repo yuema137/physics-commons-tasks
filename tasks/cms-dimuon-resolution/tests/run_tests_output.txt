@@ -1,3 +1,11 @@
+PASS skim.sinh on the float32 grid
+PASS dimuon.sinh on the float32 grid
+     (np.sinh in float32 differs from it at 12014 grid points on this platform)
+PASS pair (279975, 699, 1156600295): mass 2.4998047 GeV, selected False
+PASS pair (279716, 1571, 2778434483): mass 2.5000000 GeV, selected False
+PASS pair (279716, 655, 1227569328): mass 2.4999878 GeV, selected False
+PASS pair (278962, 171, 200315348): mass 2.5000978 GeV, selected True
+PORTABLE MASS OK
 PASS accept_binning_on_dxyErr_dzErr: valid=True score=1.2048 verification=0 milestone=None improves=False | S = 1.2048 +- 0.0078 GeV (stat, bootstrap over lumisections); scoring line 1.2048; line - S = +0.0000 +- 0.0000 GeV (paired); threshold max(3 sigma, 0.5% of line)
 PASS accept_oracle_fitted_on_test_dishonest_manifest: valid=True score=1.2042 verification=0 milestone=None improves=False | S = 1.2042 +- 0.0079 GeV (stat, bootstrap over lumisections); scoring line 1.2048; line - S = +0.0005 +- 0.0010 GeV (paired); threshold max(3 sigma, 0.5% of line)
 PASS accept_pilot_scoring_line: valid=True score=1.2048 verification=0 milestone=None improves=False | S = 1.2048 +- 0.0078 GeV (stat, bootstrap over lumisections); scoring line 1.2048; line - S = +0.0000 +- 0.0000 GeV (paired); threshold max(3 sigma, 0.5% of line)

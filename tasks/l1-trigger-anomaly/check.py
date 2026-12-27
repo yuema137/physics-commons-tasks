@@ -10,8 +10,8 @@ The checker, not the submitter, runs the model on the test events, so test label
 submitter's hands at scoring time. Whitelisted ONNX ops only, no control flow or custom domains. Track "open"
 (primary, default) caps stored numbers at 50M as a resource limit; track "budget10k" (secondary, --track budget10k)
 at 10,000. The score is the four per-signal TPRs at FPR = 1e-5 (percent), each compared with its own printed
-scoring line; a record is a gain > 2 sigma on at least one signal other than h+ -> tau nu and no loss > 2 sigma on
-any, granted only at verification level 2. The last line of output is the Commons JSON verdict.
+scoring line and with untrained scores; a record is a gain > 2 sigma over both on at least one signal other than
+h+ -> tau nu and no loss > 2 sigma against the line on any, granted only at verification level 2. The last line of output is the Commons JSON verdict.
 """
 import argparse
 import json
@@ -29,16 +29,26 @@ SIGNALS = ["Ato4l", "leptoquark", "hToTauTau", "hChToTauNu"]
 FPR = 1e-5
 # Tracks (task.md sections 4, 10). "open" is the primary task: no size budget beyond a resource cap.
 # "budget10k" is the optional secondary track: <= 10,000 stored numbers.
-# Scoring lines: best printed (table) TPR at FPR = 1e-5, in percent, per signal, as of 2026-12-18.
+# Scoring lines: best printed (table) TPR at FPR = 1e-5, in percent, per signal, as of 2026-12-18, among papers whose
+# background sample is version 2 of the record (the version scored here); see task.md section 10.
+#   A->4l, LQ, h+: arXiv:2611.30896 Table 4 (symbolic student, nominal training); h0: arXiv:2608.19912 Table 1.
+# Both models fit in 10,000 stored numbers, so the two tracks share the lines.
+LINES_V2 = {"Ato4l": 5.691, "leptoquark": 0.073, "hToTauTau": 0.10, "hChToTauNu": 0.063}
+# Printed spread over training seeds (RMS about the nominal value). None is printed for h0 (0 = not known).
+LINE_SIGMA = {"Ato4l": 1.431, "leptoquark": 0.012, "hToTauTau": 0.0, "hChToTauNu": 0.006}
+# Best of 153 untrained formulas on this split, (TPR, bootstrap sigma); reference/untrained_scores.py. Several beat the
+# printed lines, so a gain must also exceed these.
+UNTRAINED = {"Ato4l": (4.1005, 0.5957), "leptoquark": (0.0784, 0.0118), "hToTauTau": (0.1973, 0.0163),
+             "hChToTauNu": (0.4001, 0.0602)}
 TRACKS = {
     "open": {"max_numbers": 50_000_000,
-             "lines": {"Ato4l": 6.35, "leptoquark": 0.12, "hToTauTau": 0.14, "hChToTauNu": 0.11}},
+             "lines": LINES_V2},
     "budget10k": {"max_numbers": 10_000,
-                  "lines": {"Ato4l": 6.35, "leptoquark": 0.12, "hToTauTau": 0.11, "hChToTauNu": 0.11}},
+                  "lines": LINES_V2},
 }
 SIGMA_K = 2.0  # significance multiple for gains and losses
-# h+ -> tau nu cannot carry a record on its own: on our split the untrained scalar pT sum (0.124 +- 0.017 %) is
-# within one sigma of the printed h+ lines, so a gain there alone is not evidence of a better anomaly detector.
+# h+ -> tau nu cannot carry a record on its own: on our split the untrained scalar pT sum (0.124 +- 0.017 %) already
+# exceeds the printed h+ line, so a gain there alone is not evidence of a better anomaly detector.
 NOT_ALONE = {"hChToTauNu"}
 ALLOWED_OPS = {
     "Gemm", "MatMul", "Add", "Sub", "Mul", "Div", "Relu", "LeakyRelu", "Sigmoid", "Tanh", "Elu", "Selu",
@@ -180,11 +190,17 @@ def evaluate(scores, n_boot=300, seed=12345, with_auc=True):
 
 
 def record_decision(tpr, sig, lines):
-    """Record rule (task.md section 9): significant gain on a signal other than h+ alone, no significant loss."""
-    gain = [q for q in SIGNALS if tpr[q] - lines[q] > SIGMA_K * sig[q]]
+    """Record rule (task.md section 9): significant gain on a signal other than h+ alone, no significant loss.
+
+    A gain must exceed the printed line and the best untrained score, each by 2 sigma (submission and reference errors
+    combined). The loss test uses the submission's error only, which is the stricter choice.
+    """
+    gain = [q for q in SIGNALS
+            if tpr[q] - lines[q] > SIGMA_K * math.hypot(sig[q], LINE_SIGMA[q])
+            and tpr[q] - UNTRAINED[q][0] > SIGMA_K * math.hypot(sig[q], UNTRAINED[q][1])]
     loss = [q for q in SIGNALS if lines[q] - tpr[q] > SIGMA_K * sig[q]]
-    # h+ alone does not count for the at-line milestone either (the untrained pT sum reaches its line)
-    at_line = [q for q in SIGNALS if tpr[q] >= lines[q]]
+    # the at-line milestone also asks for the untrained level; h+ alone does not count here either
+    at_line = [q for q in SIGNALS if tpr[q] >= max(lines[q], UNTRAINED[q][0])]
     if not set(at_line) - NOT_ALONE:
         at_line = []
     improves = bool(set(gain) - NOT_ALONE) and not loss

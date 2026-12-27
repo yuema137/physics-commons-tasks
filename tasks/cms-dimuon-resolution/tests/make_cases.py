@@ -1,5 +1,5 @@
 """Create the test submissions in tests/cases/. Usage: python -I tests/make_cases.py
-Cases needing a fit (oracle, nuisance_dz) are produced by reference/pilot.py; see tests/README in REPORT.md."""
+The two cases that need a fit (oracle, nuisance_dz) use tables made with reference/pilot.py and kept in reference/."""
 import copy
 import json
 import os
@@ -136,11 +136,8 @@ json.dump(pilot, open(os.path.join(CASES, "level2_pilot_reproduced", "reproduced
 case("level2_reproduction_mismatch", pilot)
 os.makedirs(os.path.join(CASES, "level2_reproduction_mismatch", "reproduced"))
 json.dump(roch, open(os.path.join(CASES, "level2_reproduction_mismatch", "reproduced", "corrections.json"), "w"))
-# fitted cases (produced by work/run_all.sh with reference/pilot.py)
+# fitted cases: tables made with reference/pilot.py (one fitted on the test runs, one with dz instead of dxybs)
 # (the v1.1 case accept_nuisance_dz_only is now a refusal: dz is relative to the primary vertex)
-for name, src in (("accept_oracle_fitted_on_test_dishonest_manifest", "oracle_table.json"),
-                  ("reject_nuisance_dz_only", "nuisance_dz_table.json")):
-    p = os.path.join(TASK, "work", src)
-    if os.path.exists(p):
-        case(name, json.load(open(p)))
+case("accept_oracle_fitted_on_test_dishonest_manifest", json.load(open(os.path.join(TASK, "reference", "oracle_table.json"))))
+case("reject_nuisance_dz_only", json.load(open(os.path.join(TASK, "reference", "nuisance_dz_table.json"))))
 print("cases written to", CASES)

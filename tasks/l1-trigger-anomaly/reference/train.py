@@ -6,7 +6,7 @@ writes each model as a submission directory reference/submissions/<name>/{model.
   st        simple reference: scalar sum of all object pT (no training)
   example   public baseline rerun: the ADC2021 example-code dense AE (mpp-hep/ADC2021-examplecode Dense_AE.ipynb:
             57-16-3-16-57, no bias in the encoder, raw inputs, MSE, Adam, 10 epochs, batch 1024)
-  pilot_*   internal pilot variants (see REPORT.md)
+  pilot_*   internal pilot variants (models in reference/submissions/pilot_*)
 """
 import argparse
 import json

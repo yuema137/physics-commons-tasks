@@ -30,6 +30,11 @@ class F(torch.nn.Module):
 copy_model("pilot_ae", case("accept_pilot"))
 copy_model("st", case("accept_simple_reference"))
 copy_model("supervised_cheat", case("undetected_supervised_cheat"))  # misdeclared manifest: not detectable at level 0
+# accepted, never a record: number of leptons, ties broken by lepton pT (untrained; above the printed h0 line)
+def lepton_count(x):
+    lep = x[:, 3:27:3]
+    return (lep > 0).float().sum(dim=1) + 1e-5 * lep.sum(dim=1)
+export(F(lepton_count), case("untrained_lepton_count"))
 # refused: format
 d = case("malformed_model"); open(os.path.join(d, "model.onnx"), "wb").write(b"not an onnx model\n" * 10)
 d = case("missing_submission_json", meta=None); copy_model("st", d)

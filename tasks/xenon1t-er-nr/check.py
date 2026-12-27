@@ -5,7 +5,8 @@ Usage: python -I check.py predictions.csv training_manifest.txt [--verification 
 --verification N : verification level already passed by this submission (section 12 of task.md), default 0.
                    It is set by the evaluator, never by the submitter. Because the event ids reveal the class,
                    a level-0 result is computed locally but is not listable: milestone is null and
-                   improves_record is false unless N >= 1.
+                   improves_record is false unless N = 2. A leakage below the plausibility floor of
+                   task_config.json is flagged; it counts like any other result once N = 2 (v1.1).
 
 predictions.csv : header "event_id,score"; one row per event in split.json["test"] (scored ER + NR events)
                   and split.json["test_aux"] (radiogenic-neutron events, reported only). Higher score = more NR-like.
@@ -76,6 +77,27 @@ def read_predictions(path, wanted):
     if missing:
         return None, f"{missing} test event(s) missing"
     return pred, None
+
+
+def gate(L, better, cfg, verification):
+    """(milestone, improves_record, notes) of a leakage L; `better` = the paired test against the record passed.
+    Milestones and records need verification level 2, whatever the leakage."""
+    milestone = None
+    for name, thr in cfg["milestones"]:
+        if L < thr:
+            milestone = name
+    note = ""
+    if L < cfg["plausibility_floor"]:
+        note += (f"; WARNING: leakage below the plausibility floor {cfg['plausibility_floor']}: test labels are public, "
+                 "so this result needs extra scrutiny"
+                 + (" and counts only after level-2 verification" if verification < 2 else "; level 2 has been passed"))
+    if verification < 2:
+        if milestone is not None or better:
+            note += f"; would reach milestone {milestone} / improves_record {better} once verified at level 2"
+        milestone, better = None, False
+        note += (f"; verification {verification}: milestone and record are given only at level 2 "
+                 "(retraining plus inference-code audit), because test labels are public")
+    return milestone, better, note
 
 
 VERIFICATION = 0
@@ -159,20 +181,8 @@ def main():
         acc = float(np.mean(a_s[m] > th[a_b[m]]))
         msg += f"; secondary: radiogenic-neutron acceptance at the same thresholds = {acc:.3f}"
 
-    if L < cfg["plausibility_floor"]:
-        msg += (f"; WARNING: leakage below the plausibility floor {cfg['plausibility_floor']}: test labels are public, "
-                "so this result is listed only after level-2 verification; improves_record withheld")
-        improves = False
-    milestone = None
-    for name, thr in cfg["milestones"]:
-        if L < thr and L >= cfg["plausibility_floor"]:
-            milestone = name
-    if VERIFICATION < 2:
-        if milestone is not None or improves:
-            msg += (f"; would reach milestone {milestone} / improves_record {improves} once verified at level 2")
-        milestone, improves = None, False
-        msg += (f"; verification {VERIFICATION}: milestone and record are given only at level 2 "
-                "(retraining plus inference-code audit), because test labels are public")
+    milestone, improves, note = gate(L, improves, cfg, VERIFICATION)
+    msg += note
     verdict(True, score=round(math.ceil(L * 1e5) / 1e5, 5), improves=improves, message=msg, milestone=milestone)
 
 

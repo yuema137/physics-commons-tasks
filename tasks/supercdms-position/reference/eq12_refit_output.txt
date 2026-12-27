@@ -1,0 +1,11 @@
+scaler on all events
+  printed constants                 train 1.772  HOS 1.395
+  refit 3 constants k1 k2 k3        train 1.696  HOS 1.501  constants [1.823, 14.236, -3.371]
+  refit 6 constants k1 k2 k3 a b w  train 1.607  HOS 1.423  constants [2.07, 14.596, -7.587, 1.903, 0.685, 0.512]
+scaler on training events
+  printed constants                 train 2.916  HOS 1.772
+  refit 3 constants k1 k2 k3        train 1.710  HOS 1.496  constants [1.651, 14.669, -3.576]
+  refit 6 constants k1 k2 k3 a b w  train 1.623  HOS 1.406  constants [1.709, 14.92, -4.87, 1.795, 0.773, 0.48]
+all 35 choices of 6 constants (k1 k2 k3 and three multipliers), scaler on training events
+  HOS from 1.399 to 1.932, median 1.552; below 1.393: 0
+  lowest training error 1.392 (cS w cB): HOS 1.742

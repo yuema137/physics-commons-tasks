@@ -36,4 +36,4 @@
  "gm_tpr_sigma_percent": 0.004503588729772627,
  "params": 2051
 }
-{"valid": true, "level": null, "verification": 0, "milestone": null, "score": {"Ato4l": 0.012, "leptoquark": 0.002, "hToTauTau": 0.036, "hChToTauNu": 0.104}, "improves_record": false, "message": "track open; TPR@FPR=1e-5 in %: Ato4l 0.013 +- 0.007 (line 6.35); leptoquark 0.002 +- 0.001 (line 0.12); hToTauTau 0.036 +- 0.006 (line 0.14); hChToTauNu 0.104 +- 0.019 (line 0.14); significant gains none, losses ['Ato4l', 'leptoquark', 'hToTauTau']; secondary GM 0.018 +- 0.005 %; stored numbers 2051"}
+{"valid": true, "level": null, "verification": 0, "milestone": null, "score": {"Ato4l": 0.012, "leptoquark": 0.002, "hToTauTau": 0.036, "hChToTauNu": 0.104}, "improves_record": false, "message": "track open; TPR@FPR=1e-5 in %: Ato4l 0.013 +- 0.007 (line 5.691); leptoquark 0.002 +- 0.001 (line 0.073); hToTauTau 0.036 +- 0.006 (line 0.1); hChToTauNu 0.104 +- 0.019 (line 0.063); significant gains none, losses ['Ato4l', 'leptoquark', 'hToTauTau']; secondary GM 0.018 +- 0.005 %; stored numbers 2051"}

@@ -135,9 +135,16 @@ def identity_doc():
         {"features": [{"name": "eta", "edges": [-2.4, 2.4]}], "a": [1.0], "b": [0.0]}]}
 
 
+def sinh(x):
+    """sinh computed in float64 and rounded to the dtype of x (v1.2.1; see skim.py). For float64 input, which is what
+    corrected_mass passes for every score, this is np.sinh itself."""
+    x = np.asarray(x)
+    return np.sinh(x.astype(np.float64)).astype(x.dtype)
+
+
 def pair_mass(pt1, eta1, phi1, pt2, eta2, phi2):
     def p4(pt, eta, phi):
-        px, py, pz = pt * np.cos(phi), pt * np.sin(phi), pt * np.sinh(eta)
+        px, py, pz = pt * np.cos(phi), pt * np.sin(phi), pt * sinh(eta)
         return np.sqrt(px**2 + py**2 + pz**2 + MMU**2), px, py, pz
     e1, x1, y1, z1 = p4(pt1, eta1, phi1)
     e2, x2, y2, z2 = p4(pt2, eta2, phi2)
