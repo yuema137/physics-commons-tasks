@@ -101,7 +101,7 @@ python check.py submission/mine --write-hashes      # after the last change of a
 python check.py submission/mine --truth data/full/TFlaT_test_samples.parquet --standard reference/standard --report report.json
 ```
 
-`reference/standard` is the provisional standard reference (ε = 0.4304; `task.md` section 10). Do not use its predictions for the test file in any training. Its networks can be downloaded from the address in its README. L2 and above from this command are a claim; `task.md` section 12 says how they are verified. Keep the weights, seeds and settings of all networks, of the submission and of the reference, for this.
+`reference/standard` is the standard reference (ε = 0.4304; `task.md` section 10). It is our own training of the public TFlaT code and stands at L2 ("matches the best reproducible method"). L2 needs a mean ε of at least 0.97 times this value, 0.4175 at present; `check.py` takes the unrounded mean from these files. Always give this folder to `--standard`, not your own reference: with other files, or without `--standard`, no level above L1 is given on the official test file. Do not use its predictions for the test file in any training. Its networks can be downloaded from the address in its README. A level from this command is a claim; `task.md` section 12 says how they are verified. Keep the weights, seeds and settings of all networks, of the submission and of the reference, for this.
 
 To compare a rerun of the saved networks with the submission, copy the folder, put the rerun predictions into the copy, write its hashes, and add `--rerun <copy>` to the second command. Exit code 0 means that the rerun agrees, 5 that it does not (`SCORING.md` section 11).
 
@@ -122,7 +122,9 @@ We ran all three steps on 2026-12-25 and 26. The table says what each step must 
 To use one GPU per seed, start the command of section 3 once per GPU with `CUDA_VISIBLE_DEVICES=0 ... --seeds 1`, `CUDA_VISIBLE_DEVICES=1 ... --seeds 2`, and so on, and the same `--work` and `--out`. When all have
 finished, run it once more with `--seeds 1 2 3`; this trains nothing and writes the complete manifest. Do not start the same seed twice at the same time.
 
-With `--standard reference/standard`, `check.py` tests your own networks of step 3 for L1. Copies of our three files prove nothing.
+With `--standard reference/standard`, `check.py` tests your own networks of step 3 for L2. Copies of our three files prove nothing.
+
+`example/baselines.py` holds the two simple methods behind the value of L1, boosted trees and a dense network. It needs `lightgbm==4.6.0` or `torch==2.9.1` in addition and about 35 GB of memory for the full data; its first lines give the commands. On the full data we got ε = 0.3407 and 0.3369.
 
 ## 6. Another implementation of the scoring
 

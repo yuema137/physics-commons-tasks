@@ -1,6 +1,53 @@
 # Changes of the task
 
+## 1.3 (2026-12-27)
+
+**The levels have new meanings, the same as in the other tasks of this data track.** L2 is now "matches the best reproducible method", which was L1 before. L1 is a new, simpler step. The score, the data, the allowed inputs, the reference and the tests of L3 and L4 on the submitted files are unchanged. The verification after a claim has changed (rows 10 and 15). It is stricter about lucky seeds, because the submission is trained with a new seed number. Three things became easier: the new seed fails only if it is too low, a second new seed is allowed also if only the level fails, and after the exchange of seeds the lower bound for L3 and L4 may miss the threshold by 1% (for L1 and L2 the mean ε may miss it by 0.5%). This version contains everything of 1.2.1, which was not published.
+
+| Level | Until 1.2 | From 1.3 |
+|---|---|---|
+| L1 | matches the reference: not significantly below it, at most 3% below | a simpler step: mean ε ≥ 0.33, about what boosted trees reach |
+| L2 | gain of at least +3% | matches the best reproducible method: mean ε at least 0.97 times that of the reference (0.4175 at present), and wide limits for the other quantities |
+| L3 | gain of at least +10% | clearly better: the same rule |
+| L4 candidate | gain of at least +30% | a major breakthrough: the same rule |
+
+| # | Change | Effect on a verdict |
+|---|---|---|
+| 1 | L2 takes the place of the old L1, with one simple ε rule: at least 0.97 times the unrounded mean ε of the standard reference. The second condition of the old L1, "not significantly below", is dropped. The difference and its bounds are still reported | **A method up to 3% worse now always passes the ε rule, also if its seeds scatter little. A match gets L2 instead of L1.** Our reference, our own training of the public TFlaT code, stands at L2 |
+| 2 | L2 also has limits for log loss, AUC, C, the B⁰/B̄⁰ differences and the event types (`task.md` section 9). They are wide: honest reproductions keep them in our tests | A file that matches in ε but is, for example, badly calibrated does not get L2, only the new L1 |
+| 3 | L1 is a fixed value, 0.33. It comes from boosted trees (ε = 0.3407) with the same 3% leniency as in L2; a dense network reaches 0.3369 | L1 needs no standard reference |
+| 4 | The step of +3% is dropped. The gain G and its lower bound are still reported | **A gain between 3% and 10% gets L2, as before** |
+| 5 | Results without a proper matched reference, and recipe improvements, get no level above L2 (before: L1) | The same results as before, one number higher |
+| 6 | The conditions, unchanged, apply to L3 and L4 | None for L3 and L4 |
+| 7 | New entries in the report: `L1.d`, `L1.pass`, `match.*`. The old entries `L1.*` are now `L2.*`, with `L2.threshold`, `L2.margin`, `L2.lower` and `L2.upper` in place of `L1.floor`; the old `L2.*` (+3%) are gone | |
+| 8 | New: `example/baselines.py` with the two simple methods. The conformance files now have 152 cases (127 in 1.2.1), and their expected levels follow the new rules | |
+| 9 | The tables on the number of seeds and on verification are computed for L3 instead of the old L2 | |
+| 10 | Verification of L1 and L2 fits the new rule (`task.md` section 12). A rerun keeps the submitted level if all files agree. The method is trained with a **new seed number** that follows from a public random value, not with a submitted one. The new seed is tested only for being too low, and the level is tested with a tolerance of 0.5% in ε and 10% of the other limits | An honest result close to a threshold is not refused because of small changes in a rerun. A lucky choice of submitted seeds can fail. The training program must accept any seed number from 1 to 2,147,483,647. See row 15 for L3 and L4 |
+| 11 | The check of the reference networks keeps its stricter rule (not significantly below the standard reference, and at most 3% below) | None |
+| 12 | Leaving out seeds that were run is now named in the list of what is forbidden (`task.md`, anti-reward-hacking rules). Before, section 11 only asked for all seeds | None from files. A result with hidden seeds is void |
+| 13 | On the official test file `check.py` gives a level above L1 only if `--standard` is the published `reference/standard`, recognised by its hashes | With one's own reference as the standard, or without a standard, a file can no longer get L2 or more |
+| 14 | The message says which mean or which limit is missed if L1 or L2 is not reached | None |
+| 15 | For L3 and L4 too, the submission is trained again with a new seed number, derived in the same way. The matched reference is retrained with a submitted seed as before. The new seed is tested only for being too low, a second new seed is allowed also if only the level fails, and after the exchange the lower bound may miss the threshold by 1%. The submitted files must pass the full test as before | A lucky choice of submitted seeds can fail also if the training is reproducible. Honest claims are confirmed more often, for example in 96% instead of 71% of cases at a true gain of 12%, a scatter of the submission of 1% and one of the reference of 0.10% |
+| 16 | The reference is no longer provisional. Seed 1, the only one tested, was trained for twice as many steps and gave no better network (`task.md` section 10) | None: ε = 0.4304 stays |
+
+Nobody had submitted an entry before this change.
+
+## 1.2.1 (not published; contained in 1.3)
+
+The level names in this entry are the old ones.
+
+**One change, for taggers far above L4.** All published numbers stay the same, and so does the verdict of every submission that has a file with ε below 0.8. All conformance cases of 1.2 hold with the same expected answers.
+
+| # | Change | Why |
+|---|---|---|
+| 1 | If every submission file has ε ≥ 0.8, bins with less than 1% of the events in every submission file are not tested for abs(Δwᵢ) and abs(μᵢ) (`task.md` section 9, `SCORING.md` section 8) | A perfect tagger leaves six of the seven bins empty. In 1.2 an empty bin failed a condition, so a perfect tagger got no level above L1. Honest taggers that we simulated from the reference were hit by this rule from ε of about 0.92 on, in 2 of 5 cases at 0.96, and never at 0.5 to 0.7 |
+| 2 | Eight new conformance cases | Perfect tagger; ε just above, just below and at 0.8; bins with just under and exactly 1% |
+
+**Can the exception be misused?** A submission below ε = 0.8 cannot use it. We put a flavour difference into one bin of strong simulated taggers and then emptied that bin. At ε = 0.86 and 0.92 the test still failed, now in the neighbouring bins. At ε = 0.99 it no longer sees the difference: that is the price, and it concerns bins with less than 1% of the events each. The earlier attacks gave the same results as with 1.2.
+
 ## 1.2 (2026-12-26)
+
+In this and all earlier entries the levels have their old meanings.
 
 **One rule changed: how far a rerun of the submitted networks may differ from the submitted files (change 1).** The score and the levels computed from submitted files, the data, the allowed inputs and the training settings of the reference are the same as in 1.1. All conformance cases of 1.1 still
 hold with the same expected answers. New is a standard reference, so L1 can now be tested.

@@ -6,7 +6,7 @@ Usage:
 SUBMISSION_DIR holds predictions_seed<k>.parquet (at least 3), reference_seed<k>.parquet (the matched reference),
 manifest.json and statement.txt; if the reference averages M > 1 networks, also single_seed<k>_net<m>.parquet with the
 predictions of each of the M networks of every reference seed k. --standard is a folder with the predictions_seed<k>.parquet files of the published
-standard reference; level L1 is tested against it. The last line of output is the JSON verdict line.
+standard reference; level L2 is tested against it. The last line of output is the JSON verdict line.
   python -I check.py SUBMISSION_DIR --write-hashes      put the SHA-256 of the prediction files into manifest.json, then stop
   python -I check.py SUBMISSION_DIR --truth ... --standard DIR --rerun RERUN_DIR
 RERUN_DIR is a copy of the submission folder in which the predictions come from a rerun of the saved networks (SCORING.md section 11).
@@ -28,6 +28,9 @@ TRAIN = "TFlaT_training_samples.parquet"
 VALIDATION = "TFlaT_validation_samples.parquet"
 OFFICIAL_ROWS = 1_000_000
 OFFICIAL_TRUTH_SHA256 = "469d028368301ecf4bed1cd7010cd4114a89ab734d8349df4eeec16dc4169af0"  # of the canonical truth bytes, SCORING.md section 2
+STANDARD_SHA256 = {"dc44aa1456015ca431c37f59d198525cfd0a3c91cab911048049b5a375555ee4",   # of the three prediction files in reference/standard; they change only in a new version
+                   "b82faf70d2e83036efe8292d451641e2f1284e6353b9f62abf5fadf7a656b2a9",
+                   "2eae90054076f8773af4a58f84061a8f63f85ff5e70b9125d0992fb64d6b5637"}
 
 EDGES = [0.1, 0.25, 0.45, 0.6, 0.725, 0.875]  # inner edges, binary64
 NB = 7
@@ -36,13 +39,16 @@ CUT = 0.9
 TAU = 1e-9
 NU_MAX = 1e6
 M_MIN = 1e-9
-FLOOR = 0.03  # L1, and refcheck of a reference with one network per seed
+L1_VALUE = 0.33  # L1: smallest mean eps, reached by boosted trees (task.md section 9)
+MATCH = 0.97  # L2: smallest mean eps in units of the mean eps of the standard reference
+FLOOR = 0.03  # refcheck of a reference with one network per seed
 SPREAD = 0.5  # smallest allowed RMS difference of two single networks, in units of that between the standard networks
+STRONG = 0.8  # a submission with at least this eps in every file is not tested for flavour differences in bins that it nearly empties
 AVERAGE = 1e-6  # largest allowed difference between a reference file and the average of its single networks
 FLOOR_SINGLES = 0.01  # refcheck of the single networks of a reference with several
 RERUN_RMS, RERUN_MAX, RERUN_EPS = 0.001, 0.02, 0.0005  # largest changes in a rerun: RMS and maximum of the change of qr, relative change of eps
 BLANK = "\t\n\v\f\r \x85\xa0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u2028\u2029\u202f\u205f\u3000"  # Unicode White_Space
-LEVELS = [("L2", 0.03), ("L3", 0.10), ("L4 candidate", 0.30)]
+LEVELS = [("L3", 0.10), ("L4 candidate", 0.30)]
 STRATA = ["lepton", "kaon", "other", "tracks1-3", "tracks4-6", "tracks7+"]
 TRK = "getVariableByRank(pi+:tflat, p, {}, {})"
 COUNT = TRK.format("countInList(pi+:tflat)/6", 1)
@@ -59,7 +65,7 @@ class Undecided(Exception):
 # ------------------------------------------------------------------ input
 
 def strata(electron, muon, kaon, scaled_count):
-    """content 0 lepton-like, 1 kaon-like, 2 other; tracks 0, 1, 2 for 1-3, 4-6, 7 or more (SCORING.md section 2)."""
+    """content 0 lepton-like, 1 kaon-like, 2 other; tracks 0, 1, 2 for 1-3, 4-6, 7 or more (SCORING.md section 1)."""
     lep = (electron > CUT).any(1) | (muon > CUT).any(1)
     content = np.where(lep, 0, np.where((kaon > CUT).any(1), 1, 2))
     x = 6.0 * scaled_count
@@ -86,7 +92,7 @@ def truth_digest(y, content, tracks):
 
 
 def check_values(name, n, row, qr):
-    """The refusals of SCORING.md section 3 on the decoded columns. Returns qr in the order of the test file."""
+    """The refusals of SCORING.md sections 2 and 3 on the decoded columns. Returns qr in the order of the test file."""
     if len(row) and (row.min() < 0 or row.max() >= n):
         raise Refused(f"{name}: a row is out of range 0 to {n - 1}")
     seen = np.bincount(row, minlength=n) if len(row) else np.zeros(n, int)
@@ -439,7 +445,7 @@ def eps_public(qr, y):
 
 
 def calibration_line(qc, y):
-    """Maximum-likelihood fit (SCORING.md section 5). Returns a, b and their errors, or None."""
+    """Maximum-likelihood fit (SCORING.md section 4). Returns a, b and their errors, or None."""
     q1, q0 = qc[y == 1], qc[y == 0]
     if not len(q1) or not len(q0) or q0.max() <= q1.min() or q1.max() <= q0.min():
         return None
@@ -545,12 +551,19 @@ class Compare:
 
 
 def condition_list():
-    """(name, direction in which the quantity gets worse, tolerance and hard limit as functions of the reference mean)"""
+    """L3 and L4: (name, direction in which the quantity gets worse, tolerance and hard limit as functions of the reference mean)"""
     out = [("loss", 1, lambda m: 0.0, lambda m: 0.01 * m), ("auc", -1, lambda m: 0.001, lambda m: 0.002),
            ("C", 1, lambda m: max(0.0, 0.01 - m), lambda m: max(0.01, 0.02 - 2 * m))]
     out += [(f"adw:{i}", 1, lambda m: 0.01, lambda m: 0.02) for i in range(NB)]
     out += [(f"amu:{i}", 1, lambda m: 0.01, lambda m: 0.02) for i in range(NB)]
     return out + [(f"eps:{j}", -1, lambda m: 0.01 * abs(m), lambda m: 0.02 * abs(m)) for j in range(6)]
+
+
+def match_list():
+    """L2: (name, direction in which the quantity gets worse, largest change for the worse of the mean, as a function of the standard mean)"""
+    out = [("loss", 1, lambda m: 0.03 * m), ("auc", -1, lambda m: 0.01), ("C", 1, lambda m: 0.03)]
+    out += [(f"{x}:{i}", 1, lambda m: 0.1) for x in ("adw", "amu") for i in range(NB)]
+    return out + [(f"eps:{j}", -1, lambda m: 0.1 * abs(m)) for j in range(6)]
 
 
 # ------------------------------------------------------------------ evaluation
@@ -645,6 +658,11 @@ def counts(T, R, i):
     return all(100 * x.subset(None)["n"][i] >= x.N for x in T or R)
 
 
+def nearly_empty(S, i):
+    """Bin i has less than 1% of the events in every submission file, and every file has eps >= 0.8: |dw| and |mu| of this bin are not tested."""
+    return all(100 * x.subset(None)["n"][i] < x.N for x in S) and at_least(min(x.value("eps") for x in S) - STRONG, -TAU)
+
+
 def singles_problem(networks, reference_seeds, single_seeds, equal):
     """The single-network files must be complete: as many as declared for every reference seed, no others, no two equal. None if so."""
     out = []
@@ -674,7 +692,7 @@ def rms_differences(runs):
     return {(j, k): rms(runs[j].qr, runs[k].qr) for k in range(len(runs)) for j in range(k)}
 
 
-def evaluate(y, content, tracks, S, R, T, man, U=(), reference_seeds=(), single_seeds=()):
+def evaluate(y, content, tracks, S, R, T, man, U=(), reference_seeds=(), single_seeds=(), published=True):
     """S, R, T, U: lists of qr arrays (submission, matched reference, standard reference, single reference networks when the
     reference averages more than one). reference_seeds, single_seeds: the seed number of each R and U file (default: R 1, 2, ...). Returns the flat report."""
     if len(S) < 3:
@@ -696,18 +714,50 @@ def evaluate(y, content, tracks, S, R, T, man, U=(), reference_seeds=(), single_
         return d, s, t
 
     def not_below(key, group, share):
-        """The L1 test: not significantly below the standard reference, and not more than the given share below it."""
+        """The test of refcheck: not significantly below the standard reference, and not more than the given share below it."""
         c = Compare(group, T, "eps")
         d, s, t = record(key, c, 0.0)
         rep[key + ".floor"] = d + share * c.mq
         near, floor = at_least(d + t * s, -TAU), at_least(rep[key + ".floor"], -TAU)
         rep[key + ".pass"] = near and floor
 
-    if T:
-        not_below("L1", S, FLOOR)
-        milestone = "L1" if rep["L1.pass"] else None
+    rep["L1.d"] = rep["score"] - L1_VALUE
+    rep["L1.pass"] = at_least(rep["L1.d"], -TAU)
+    if rep["L1.pass"]:
+        milestone = "L1"
     else:
-        notes.append("L1 not tested, no standard reference given")
+        notes.append(f"L1 not reached: the mean eps {rep['score']:.6f} is below {L1_VALUE}")
+    if T:
+        c = Compare(S, T, "eps")
+        d, s, t = record("L2", c, 0.0)   # for information, with the one-sided 95% bounds of the difference
+        rep["L2.lower"], rep["L2.upper"] = d - t * s, d + t * s
+        rep["L2.threshold"] = MATCH * c.mq
+        rep["L2.margin"] = c.mp - rep["L2.threshold"]
+        rep["L2.pass"] = at_least(rep["L2.margin"], -TAU)
+        alike = True
+        for name, worse, limit in match_list():
+            key, i = "match." + name, int(name[4:]) if name[:3] in ("adw", "amu") else None
+            if i is not None and (not counts(T, R, i) or nearly_empty(S, i)):
+                rep[key + ".pass"] = None
+                continue
+            p, q = ([x.value(name) for x in g] for g in (S, T))
+            if None in p + q:   # in a bin that counts this fails; any other undefined quantity is skipped
+                rep[key + ".pass"] = None if i is None else False
+                alike &= i is None
+                continue
+            mean = math.fsum(q) / len(q)
+            rep[key + ".d"], rep[key + ".limit"] = math.fsum(p) / len(p) - mean, limit(mean)
+            rep[key + ".pass"] = at_least(TAU, worse * rep[key + ".d"] - rep[key + ".limit"])
+            alike &= rep[key + ".pass"]
+        rep["match.pass"] = alike
+        if rep["L2.pass"] and alike:
+            milestone = "L2"
+        if not rep["L2.pass"]:
+            notes.append(f"L2 not reached: the mean eps {rep['score']:.6f} is below the threshold {rep['L2.threshold']:.6f}")
+        if not alike:
+            notes.append("L2 not reached: outside its limits: " + ", ".join(k[6:-5] for k, v in rep.items() if k.startswith("match.") and k != "match.pass" and v is False))
+    else:
+        notes.append("L2 not tested, no standard reference given")
 
     cap = None
     if len(R) < 3:
@@ -751,6 +801,9 @@ def evaluate(y, content, tracks, S, R, T, man, U=(), reference_seeds=(), single_
         good = {}
         for (prefix, Q), (name, worse, tol, hard) in itertools.product((("cond.", R), ("condT.", T)) if T else (("cond.", R),), condition_list()):
             good.setdefault(prefix, True)
+            if name[:3] in ("adw", "amu") and nearly_empty(S, int(name[4:])):
+                rep[prefix + name + ".pass"] = None
+                continue
             c = Compare(S, Q, name)
             key = prefix + name
             if not c.ok:
@@ -783,13 +836,17 @@ def evaluate(y, content, tracks, S, R, T, man, U=(), reference_seeds=(), single_
                 milestone = name
         for prefix, text in (("cond.", "matched"), ("condT.", "standard")):
             if not good.get(prefix, True):
-                notes.append(f"a condition for L2 and above fails against the {text} reference")
+                notes.append(f"a condition for L3 and above fails against the {text} reference")
     if cap:
-        notes.append("no level above L1: " + cap)
+        notes.append("no level above L2: " + cap)
+    if not published:   # the official test file, but the folder of --standard is missing or is not the published one
+        milestone = "L1" if rep["L1.pass"] else None
+        notes.append("no level above L1: " + ("the files given with --standard are not the published standard reference (their SHA-256 differ from those in check.py)"
+                                              if T else "the published standard reference was not given (--standard reference/standard)"))
     if man.get("outside_information"):
         milestone = None
         notes.append("no level: outside information is declared")
-    if milestone not in (None, "L1"):
+    if milestone is not None:
         notes.append("computed from submitted files this level is a claim; task.md section 12 says how it is verified")
     if milestone == "L4 candidate":
         notes.append("L4 also needs the physics conversion and confirmation on data")
@@ -832,14 +889,16 @@ def score_folder(folder, truth, standard=None, show=False):
         n = len(y)
         S, R, U = ([load_predictions(p, n) for p in files[g]] for g in ("predictions", "reference", "single"))
         try:
-            T = [load_predictions(p, n) for p in prediction_files(standard)["predictions"]] if standard else []
+            paths = prediction_files(standard)["predictions"] if standard else []
+            T = [load_predictions(p, n) for p in paths]
         except Refused as e:
             raise SystemExit(f"the standard reference cannot be used: {e}")
         if standard and len(T) < 3:
             raise SystemExit("--standard needs at least 3 predictions_seed<k>.parquet files")
-        rep = evaluate(y, content, tracks, S, R, T, man, U, *([seed_of(p) for p in files[g]] for g in ("reference", "single")))
         official = n == OFFICIAL_ROWS and truth_digest(y, content, tracks) == OFFICIAL_TRUTH_SHA256
-        rep["official_truth"] = official
+        published = len(paths) == len(STANDARD_SHA256) and {sha256(p) for p in paths} == STANDARD_SHA256
+        rep = evaluate(y, content, tracks, S, R, T, man, U, *([seed_of(p) for p in files[g]] for g in ("reference", "single")), published=published or not official)
+        rep["official_truth"], rep["published_standard"] = official, published if standard else None
         if show:
             print_report(rep, man)
         out["valid"] = True
@@ -894,7 +953,7 @@ def compare_rerun(folder, rerun, truth, standard=None):
             if not ok:
                 bad.append(f"{name}: RMS change of qr {rms:.3g}, largest {top:.3g}, relative change of eps {0 if eps is None else eps:.3g}; "
                            f"allowed are {RERUN_RMS:g}, {RERUN_MAX:g} and {RERUN_EPS:g}")
-        if levels[0] != levels[1]:
+        if levels[0] != levels[1] and levels[0] in [name for name, _ in LEVELS]:   # up to L2 the submitted level stands if the files agree
             bad.append(f"the level is {levels[0]} with the submitted files and {levels[1]} with the rerun files")
         rep["rerun.status"], rep["rerun.message"] = "differs" if bad else "agrees", "; ".join(bad)
     except Refused as e:

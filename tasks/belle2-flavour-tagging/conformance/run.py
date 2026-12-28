@@ -44,7 +44,8 @@ def evaluate(truth, groups, man):
         for g, tag in zip(groups, "SRTU"):
             for k, q in enumerate(g):
                 check.check_values(f"{tag}{k + 1}", len(q), np.arange(len(q)), q)
-        return json.loads(json.dumps(check.evaluate(*truth, *groups[:3], man, groups[3], man.get("reference_seeds", ()), man.get("single_seeds", ()))))
+        return json.loads(json.dumps(check.evaluate(*truth, *groups[:3], man, groups[3], man.get("reference_seeds", ()), man.get("single_seeds", ()),
+                                                    man.get("published_standard", True))))
     except check.Undecided:
         return {"status": "undecided"}
     except check.Refused:

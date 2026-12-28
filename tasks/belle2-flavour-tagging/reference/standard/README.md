@@ -1,4 +1,6 @@
-# Provisional standard reference
+# Standard reference
+
+**This is our own training of the public TFlaT code.** It is not a result published by its authors or by Belle II. It stands at L2, "matches the best reproducible method". L2 needs a mean ε of at least 0.97 times the unrounded mean of the three files here, 0.4175 at present (`task.md` section 9).
 
 Three networks of the reference method (`task.md` section 10), trained with `reference/run_tflat.py` of version 1.1 on the full training file, on 2026-12-25 and 26. Each used one NVIDIA A100 with 40 GB at NERSC. Version 1.2 has the same training settings.
 
@@ -11,13 +13,14 @@ Three networks of the reference method (`task.md` section 10), trained with `ref
 
 The standard deviation between seeds is 0.00042, or 0.10% of ε. The test file was used once, for this table.
 
-It is provisional: the training of one network for twice as many steps, which section 10 asks for, has not been done.
+Seed 1 was also trained for twice as many steps (2026-12-27), as section 10 asks. The best validation loss was not better (0.42548 against 0.42521), so the reference stays as it is.
 
 | File | Content |
 |---|---|
 | `predictions_seed<k>.parquet` | predictions for the test file; this folder is the argument of `check.py --standard` |
-| `report.json` | all metrics from `check.py` |
+| `report.json` | all metrics from `check.py`. It was made without `--standard`, so it shows L1; with this folder as the standard the result is L2 |
 | `predictions_training.json`, `curves/` | training records and curves |
+| `longer-training/` | training curve and summary of seed 1 with twice as many steps. This network is not part of the reference |
 | `weights-sha256.txt` | hashes of the weights |
 | `manifest.json`, `statement.txt`, `pip-freeze.txt` | declarations and Python packages |
 

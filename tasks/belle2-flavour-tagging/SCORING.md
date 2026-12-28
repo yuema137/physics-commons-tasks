@@ -102,7 +102,7 @@ A JSON object. It is refused if a key is repeated in any object of it, or if it 
 | `fit_files` | non-empty list; every entry must be `TFlaT_training_samples.parquet` | refused otherwise |
 | `choose_files` | list, may be empty; every entry must be `TFlaT_validation_samples.parquet` | refused otherwise |
 | `outside_information` | list of non-blank texts, `[]` if none was used. An entry `none`, `no`, `n/a` or `nothing` (any capitalisation, blanks at both ends ignored) is not allowed. Other texts, such as `none.` with a full stop, count as declared information | refused otherwise; if not empty, no level |
-| `recipe_only` | true if the result is a recipe improvement (task.md section 9); false if absent | refused if neither true nor false; if true, no level above L1 |
+| `recipe_only` | true if the result is a recipe improvement (task.md section 9); false if absent | refused if neither true nor false; if true, no level above L2 |
 | `sha256` | object: file name → SHA-256 of the file in lower-case hexadecimal, for every prediction file | refused otherwise |
 | `equal_runs_explained` | text, needed only if two files of a group are equal | section 2, refusal 10 |
 | `submission`, `reference` | objects with `networks_per_seed` and `training_events_per_seed` (task.md section 9) | budget rule, section 8. If one of them is missing or is not an object, its numbers are missing; this is not a refusal |
@@ -193,21 +193,21 @@ If X is `null` for any file of P or Q, the comparison is undefined.
 **σ is conservative.** Training noise differs from event to event, so it appears both in σ_stat and in the scatter between seeds, and is counted twice. If the seeds are independent and
 this noise dominates, σ is about 1.4 times the true spread of d; it is larger still if S and R share noise, for example the same starting weights. Consequences:
 
-- *L2 to L4*: the test is stricter than its nominal 95%. A method whose true gain is exactly at the threshold passes in about 1% of cases, not 5%, when σ is 1.4 times too large. More seeds help.
-- *L1 and `refcheck`*: these tests pass when a difference is not significant, so a larger σ makes them more lenient. Section 8 limits this: whatever the scatter, a mean more
-  than 3% below the standard reference fails (1% for the single networks of a reference with several networks per seed). For L1 a leniency of up to 3% is intended: it means "reproduces the reference", and with scattered
-  seeds a method up to 3% worse can pass.
+- *L3 and L4*: the test is stricter than its nominal 95%. A method whose true gain is exactly at the threshold passes in about 1% of cases, not 5%, when σ is 1.4 times too large. More seeds help.
+- *`refcheck`*: this test passes when a difference is not significant, so a larger σ makes it more lenient. Section 8 limits this: whatever the scatter, a mean more
+  than 3% below the standard reference fails (1% for the single networks of a reference with several networks per seed).
+- *L2* does not use σ. It compares the mean with a fixed threshold; d, σ, t and the bounds d ± tσ are reported for information.
 
 ## 8. Verdict
 
-All limits are in this table and in the table of conditions. mean_G ε is the mean over the files of group G.
+All limits are in this table, in the table of L2 limits and in the table of conditions. mean_G ε is the mean over the files of group G.
 
 | Test | P | Q | g | Passed if all hold |
 |---|---|---|---|---|
-| L1 | S | T | 0 | d + tσ ≥ −0.000000001, and d + 0.03·mean_T ε ≥ −0.000000001 |
-| `refcheck`, one network per seed | R | T | 0 | the same two |
+| L1 | S | – | – | mean_S ε − 0.33 ≥ −0.000000001 |
+| L2 | S | T | – | mean_S ε − 0.97·mean_T ε ≥ −0.000000001, with the unrounded mean_T ε. The L2 limits below must hold too |
+| `refcheck`, one network per seed | R | T | 0 | d + tσ ≥ −0.000000001, and d + 0.03·mean_T ε ≥ −0.000000001 |
 | `refcheck`, several networks per seed | U | T | 0 | d + tσ ≥ −0.000000001, and d + 0.01·mean_T ε ≥ −0.000000001 |
-| L2 | S | R | 0.03 | d − tσ ≥ −0.000000001, and mean_R ε > 0.000000001 |
 | L3 | S | R | 0.10 | d − tσ ≥ −0.000000001, and mean_R ε > 0.000000001 |
 | L4 candidate | S | R | 0.30 | d − tσ ≥ −0.000000001, and mean_R ε > 0.000000001 |
 
@@ -215,7 +215,7 @@ X = ε in all. The limit is 1% for several networks because there are more files
 
 **Score**: mean ε over the submission files.
 
-**When a test is made.** L1: if a standard reference is given. L2 to L4 and the conditions: if there are at least 3 R files, also if a level is excluded for another reason. `refcheck`: if there are at
+**When a test is made.** L1: always. L2 and its limits: if a standard reference is given. L3, L4 and the conditions: if there are at least 3 R files, also if a level is excluded for another reason. `refcheck`: if there are at
 least 3 R files, a standard reference is given, K = `networks_per_seed` of the reference is a positive integer, and, if K > 1, the single networks are complete, their average is the reference and they are different enough. If K = 1, the R files are the single networks and U files play no role.
 
 **Single networks**, for K > 1. They are the networks whose average is the reference file of the same seed. They are *complete* if
@@ -235,7 +235,20 @@ qr, which is the same as averaging the probabilities p, since qr = 2p − 1. The
 
 If K = 1 this is not tested. The rule makes it harder to submit copies of one network as K networks. It cannot exclude it (task.md section 12).
 
-**No level above L1** is given in any of these cases:
+**L2 limits.** They keep a file with a good ε but, for example, a wrong calibration from counting as a match. They are wide, and they use mean values only: no σ and no t. m is mean_T X, and the change is
+mean_S X − m if a larger X is worse, m − mean_S X if a smaller X is worse. A limit holds if change − limit ≤ 10⁻⁹.
+
+| X | Worse | Limit |
+|---|---|---|
+| loss | larger | 0.03·m |
+| AUC | smaller | 0.01 |
+| C | larger | 0.03 |
+| \|Δwᵢ\|, \|μᵢ\|, i = 1 … 7 | larger | 0.1, only if bin i counts (below) and is not nearly emptied by a strong submission (below) |
+| ε of each of the six strata | smaller | 0.1·\|m\| |
+
+If X is `null` for a file of S or T: for |Δwᵢ| and |μᵢ| of a bin that is tested the limit fails; for any other X it is skipped and reported as `null`.
+
+**No level above L2** is given in any of these cases:
 
 1. fewer than 3 matched-reference files;
 2. budget: the four numbers `networks_per_seed` and `training_events_per_seed` of `submission` and `reference` are not all positive JSON integers (written without fraction or exponent; `1.0`, `1.5`, `true`, `"1"` and a
@@ -245,7 +258,14 @@ If K = 1 this is not tested. The rule makes it harder to submit copies of one ne
 5. a standard reference is given, and `refcheck` was not made or failed;
 6. a condition fails, against R or, if a standard reference is given, against T.
 
-**Conditions**, P = S, g = 0. Every condition is tested against Q = R, and if a standard reference is given also against Q = T. The two tests are separate: each has its own d, σ and t, and m is the mean of X over the files of Q, so the
+**The published standard reference.** If the truth file is the official one (section 1), a level above L1 needs the published standard reference: the prediction files of the folder given with `--standard` must be exactly three, and the set of their SHA-256 must be the one below.
+Otherwise, also if no standard is given, no level above L1 is given: `milestone` is `"L1"` if L1 is passed and `null` if not. All other entries are computed as usual, and the message names the reason. With any other truth file every standard is accepted, but there is no verdict (last output line below).
+
+- `dc44aa1456015ca431c37f59d198525cfd0a3c91cab911048049b5a375555ee4`
+- `b82faf70d2e83036efe8292d451641e2f1284e6353b9f62abf5fadf7a656b2a9`
+- `2eae90054076f8773af4a58f84061a8f63f85ff5e70b9125d0992fb64d6b5637`
+
+**Conditions** for L3 and L4, P = S, g = 0. Every condition is tested against Q = R, and if a standard reference is given also against Q = T. The two tests are separate: each has its own d, σ and t, and m is the mean of X over the files of Q, so the
 tolerances and hard limits against T are formed from the values of T and not from those of R. For several networks per seed S is compared with the single-network files of T as they are. "Change" is d if a larger X is worse, −d if a smaller X is worse.
 
 | X | Worse | Tolerance | Hard limit |
@@ -258,6 +278,9 @@ tolerances and hard limits against T are formed from the values of T and not fro
 
 **Bins that count.** A bin i *counts* if 100·nᵢ ≥ N in every file of T, or, if no standard reference is given, in every file of R. It is the same for the tests against R and against T. The files of S never matter for this, and the files of R only without a standard reference.
 
+**Bins that a strong submission nearly empties.** If 100·nᵢ < N in every file of S, and min_S ε − 0.8 ≥ −10⁻⁹ with min_S ε the smallest ε of the files of S, then |Δwᵢ| and |μᵢ| of this bin are **not tested**, against R and against T, whether they are defined or not and whether the bin counts or not.
+They are reported as `null`, without d, σ and t, and do not make a level fail. This goes before all rules below.
+
 A condition fails if
 
 - change − tolerance > 10⁻⁹ **and** change − t·σ > 10⁻⁹, or
@@ -268,8 +291,8 @@ Otherwise it passes. If the comparison is undefined:
 - X is |Δwᵢ| or |μᵢ| and bin i counts: the condition **fails**, whether the `null` is in a file of S or of Q. Otherwise a submitter could avoid a condition by emptying a bin in one file.
 - In all other cases the condition is skipped and reported as `null`; it does not make a level fail.
 
-**`milestone`**: the highest level passed among L1 and, unless excluded above, L2, L3 and L4 candidate; `null` if none, or if
-`outside_information` is not empty. A level computed from submitted files is a **claim**; task.md section 12 says how L2 and above become a verified result. Its value is one of the texts `"L1"`, `"L2"`, `"L3"`, `"L4 candidate"`, or `null`. There is no record comparison in this task version.
+**`milestone`**: the highest level passed among L1, L2 (its test and all its limits) and, unless excluded above, L3 and L4 candidate; not above L1 without the published standard reference; `null` if none, or if
+`outside_information` is not empty. A level computed from submitted files is a **claim**; task.md section 12 says how it becomes a verified result. Its value is one of the texts `"L1"`, `"L2"`, `"L3"`, `"L4 candidate"`, or `null`. There is no record comparison in this task version.
 
 **Reported only**: G = mean_S ε/mean_R ε − 1; and `G.lower`, found by bisection between −1 and G on d(g) − t(g)σ(g) ≥ 0 until the interval is shorter than 10⁻¹³ (either end may be reported). Both are `null` if
 mean_R ε ≤ 10⁻⁹; `G.lower` is also `null` if g = −1 does not pass. The levels are decided by the tests above and not by `G.lower`.
@@ -287,7 +310,7 @@ starts with `undecided`. If the truth file is not the official one, `valid` is t
 | Output | Tolerance |
 |---|---|
 | all integers, `null`s, passes, `milestone` | exact |
-| values, d, `floor`, δₖ, ρ_min, 0.5·ρ_T, `m`, tolerances and hard limits of conditions, G | 10⁻¹¹ absolute |
+| values, d, `floor`, `threshold`, `margin`, L2 limits, δₖ, ρ_min, 0.5·ρ_T, `m`, tolerances and hard limits of conditions, G | 10⁻¹¹ absolute |
 | errors, σ, t | 10⁻⁹ relative or 10⁻¹² absolute, whichever is larger |
 | a, b and their errors | 10⁻⁸ absolute or relative, whichever is larger |
 | `G.lower` | 10⁻⁹ absolute |
@@ -299,12 +322,16 @@ mean is good to 10⁻¹⁴. C is a sum of numbers below 2 with the same property
 
 **For decisions.** The decisive numbers are, where the test is made:
 
-- d + tσ and d + 0.03·mean_T ε (0.01 for `refcheck` with several networks per seed), compared with −10⁻⁹ (L1, `refcheck`);
-- d − tσ compared with −10⁻⁹, and mean_R ε compared with 10⁻⁹ (L2, L3, L4);
+- mean_S ε − 0.33, compared with −10⁻⁹ (L1);
+- mean_S ε − 0.97·mean_T ε, compared with −10⁻⁹ (L2);
+- d + tσ and d + 0.03·mean_T ε (0.01 with several networks per seed), compared with −10⁻⁹ (`refcheck`);
+- change − limit, compared with 10⁻⁹ (each L2 limit that is tested);
+- d − tσ compared with −10⁻⁹, and mean_R ε compared with 10⁻⁹ (L3, L4);
 - δₖ, compared with 10⁻⁶ (each reference seed, if there are at least 3 R files, K > 1 and the single networks are complete);
 - ρ_min − 0.5·ρ_T, compared with −10⁻⁹ (if there are at least 3 R files, K > 1, the single networks are complete and a standard reference is given);
 - change − tolerance, change − t·σ and, if there is one, change − hard limit, compared with 10⁻⁹ (each condition, against R and against T);
 - with a rerun folder, for each file, the three differences of section 11, compared with −10⁻⁹;
+- min_S ε − 0.8, compared with −10⁻⁹ (if a bin has 100·nᵢ < N in every file of S and either there are at least 3 R files, or a standard reference is given and the bin counts);
 - each sum Aᵢ whose sgn⁺ enters a number of the report, compared with −10⁻⁹. This includes the sums that serve only reported errors: C and calibᵢ (for all events, q = 1 and q = 0) of every S, R and T file, and C of the
   six strata.
 
@@ -312,7 +339,7 @@ They are the exact real numbers defined by the formulas. An implementation compu
 computed decisive number is at most 2·10⁻¹¹ away from its limit, binary64 does not decide, and the result is *undecided* until the number is computed with at least 30 decimal digits. This holds
 for every decisive number, also if it could not change the milestone. Warnings are not decisions and have no such rule. `check.py` then gives no verdict.
 
-**Exact ties.** If d = 0 and σ = 0, as for groups with equal numbers, the decisive numbers are 0 up to rounding, and 0 is 10⁻⁹ away from the limits: such a tie passes L1 and does not fail a condition. The limit
+**Exact ties.** If d = 0 and σ = 0, as for groups with equal numbers, the decisive numbers are 0 up to rounding, and 0 is 10⁻⁹ away from the limits: such a tie passes `refcheck` and does not fail a condition. A mean that is exactly 0.97·mean_T ε passes L2 for the same reason. The limit
 10⁻⁹ for mean_R ε has the same purpose: a mean that is exactly 0 may come out as 3·10⁻¹⁷ in binary64.
 
 ## 10. Conformance files
@@ -321,7 +348,7 @@ for every decisive number, also if it could not change the milestone. Warnings a
 
 - `events.csv`: one line per event: `row`, `y`, `content`, `tracks`, then the qr columns S1, S2, …, R1, …, T1, …, U1, … in hexadecimal;
 - `case.json`: the manifest entries that affect the level. If the reference has several networks per seed, also `reference_seeds` and `single_seeds`: the seed numbers k of the files R1, R2, … and U1, U2, …, which in a
-  submission folder are in the file names. Without them, R1, R2, … have the seeds 1, 2, … and there are no U files;
+  submission folder are in the file names. `published_standard` = false means: score this case as if the truth file were the official one and the standard not the published one. Without these entries, R1, R2, … have the seeds 1, 2, … and there are no U files;
 - `expected.json`: all outputs. Integers are plain; other numbers have `dec` and `hex`. `count` lists count[i][q][y] with i slowest and y fastest.
 
 The first line of `events.csv` names the columns. `case.json` leaves out `fit_files` and `choose_files`, which play no role here. `expected.json` is one flat object without
@@ -340,13 +367,19 @@ The names are:
 | `status` | `scored`, `refused` or `undecided`. In the last two cases the report has no other entry |
 | `score`, `milestone` | section 8. Always there, also if the truth file is not the official one (the `null` rule for other files applies to the last output line only) |
 | `m`, `G`, `G.lower` | mean_R ε; section 8. Absent with fewer than 3 R files |
+| `official_truth`, `published_standard` | true or false: the truth file is the official one; the files given with `--standard` are the published ones (`null` if none is given). Not in the event cases of section 10 |
 | `equal_runs` | list of pairs of equal files, such as `S1=S2`, ordered by group (S, R, U), then by the second and the first number |
 | `warnings` | list of `<file>:<code>`, files in the order S1, S2, …, R1, …, codes in the order of section 2 |
-| `L1`, `L2`, `L3`, `L4`, `refcheck` + `.d`, `.sigma`, `.t`, `.pass` | section 8. Absent if the test is not made. `.pass` is the result of the test alone, also if the level is excluded |
-| `L1.floor`, `refcheck.floor` | d + 0.03·mean_T ε; for `refcheck` with several networks per seed d + 0.01·mean_T ε |
+| `L1` + `.d`, `.pass` | mean_S ε − 0.33, and whether L1 is passed |
+| `L2`, `L3`, `L4`, `refcheck` + `.d`, `.sigma`, `.t`, `.pass` | section 8. Absent if the test is not made. `.pass` is the result of the test alone, also if the level is excluded |
+| `match.<X>` + `.d`, `.limit`, `.pass` | the L2 limits, X as in `cond.<X>` below. d = mean_S X − mean_T X keeps its sign. If undefined or not tested, only `.pass` is given: `false` or `null`. Absent without a standard reference |
+| `match.pass` | true if no L2 limit fails |
+| `L2.threshold`, `L2.margin` | 0.97·mean_T ε; mean_S ε − 0.97·mean_T ε, which decides `L2.pass` |
+| `L2.lower`, `L2.upper` | d − tσ and d + tσ for g = 0, the one-sided 95% bounds of the difference to the standard reference. For information, like `L2.d`, `L2.sigma` and `L2.t` |
+| `refcheck.floor` | d + 0.03·mean_T ε; with several networks per seed d + 0.01·mean_T ε |
 | `R<j>.average_difference` | δₖ of the seed of file Rj (section 8). Given only if there are at least 3 R files, K > 1 and the single networks are complete |
 | `singles.rms_min`, `singles.rms_limit` | ρ_min and 0.5·ρ_T (section 8). Given only if there are at least 3 R files, K > 1, the single networks are complete and a standard reference is given |
-| `cond.<X>` + `.d`, `.sigma`, `.t`, `.tolerance`, `.hard`, `.pass` | X is `loss`, `auc`, `C`, `adw:<k>` and `amu:<k>` (**k = i − 1**, 0 … 6), `eps:<j>` (j = 0 … 5, strata in the order above). d keeps its sign. `.hard` is `null` if there is no hard limit. If undefined, only `.pass` is given: `false` or `null` (section 8) |
+| `cond.<X>` + `.d`, `.sigma`, `.t`, `.tolerance`, `.hard`, `.pass` | X is `loss`, `auc`, `C`, `adw:<k>` and `amu:<k>` (**k = i − 1**, 0 … 6), `eps:<j>` (j = 0 … 5, strata in the order above). d keeps its sign. `.hard` is `null` if there is no hard limit. If undefined or not tested, only `.pass` is given: `false` or `null` (section 8) |
 | `condT.<X>` + the same | the same against T. Absent without a standard reference or with fewer than 3 R files |
 | `conditions.pass`, `conditionsT.pass` | true if no condition fails against R; against T |
 | `notes`, `official_truth` | not compared |
@@ -369,7 +402,7 @@ numbers, within the tolerances of section 9. `python conformance/run.py` runs ev
 
 This tests point 1 of task.md section 12. The submitted folder is compared with a *rerun folder*: a copy of it in which the prediction files hold the numbers from the rerun, with new hashes. The test is made if the submitted folder was scored.
 
-**Refused** if the two manifests differ in anything but `sha256`, if one folder has a prediction file that the other lacks, or if the rerun folder is refused by section 3. If the rerun folder is undecided (section 9), so is the test.
+**Refused** if the two manifests differ in anything but `sha256`, if one folder has a prediction file that the other lacks, or if the rerun folder is refused by sections 2 and 3. If the rerun folder is undecided (section 9), so is the test.
 
 For every prediction file, of S, of R and of the single networks, let a be the submitted and b the rerun `qr`, matched by `row`, over all N test events, tagged or not. The file agrees if
 
@@ -377,7 +410,8 @@ For every prediction file, of S, of R and of the single networks, let a be the s
 - 0.02 − max |b − a| ≥ −10⁻⁹, and
 - 0.0005·ε(a) − |ε(b) − ε(a)| ≥ −10⁻⁹.
 
-The rerun **agrees** if every file agrees and `milestone` is the same for both folders, computed with the same truth file and the same standard reference. Otherwise it **differs**.
+The rerun **agrees** if every file agrees and, only if the `milestone` of the submitted folder is `"L3"` or `"L4 candidate"`, the `milestone` of the rerun folder is the same, computed with the same truth file and the same standard reference. Otherwise it **differs**.
+If the submitted `milestone` is `"L1"`, `"L2"` or `null`, it stands when the files agree, also if the rerun folder alone gives another one.
 
 If it agrees, the last output line has `verification` 1 and `score` is the lower of the two mean values of ε. Otherwise `verification` is 0 and the line holds the result of the submitted folder. `message` starts with `rerun` and the result: `agrees`, `differs`, `refused` or `undecided`.
 The report also has `rerun.status`, `rerun.message`, `rerun.score`, `rerun.milestone` (both of the rerun folder) and, for each file, `rerun.<file name>.rms`, `.max`, `.eps_change` (ε(b)/ε(a) − 1, `null` if ε(a) = 0) and `.pass`. If the test was refused or undecided, only `rerun.status` and `rerun.message` count.

@@ -23,7 +23,7 @@
      "training_events_per_seed": 1001
     }
    },
-   "milestone": "L1",
+   "milestone": "L2",
    "refcheck": true
   },
   {
@@ -43,21 +43,21 @@
      "training_events_per_seed": 999
     }
    },
-   "milestone": "L1",
+   "milestone": "L2",
    "refcheck": true
   },
   {
    "change": {
     "reference": null
    },
-   "milestone": "L1",
+   "milestone": "L2",
    "refcheck": false
   },
   {
    "change": {
     "submission": null
    },
-   "milestone": "L1",
+   "milestone": "L2",
    "refcheck": true
   },
   {
@@ -66,7 +66,7 @@
      "networks_per_seed": 1
     }
    },
-   "milestone": "L1",
+   "milestone": "L2",
    "refcheck": true
   },
   {
@@ -75,7 +75,7 @@
      "training_events_per_seed": 1000
     }
    },
-   "milestone": "L1",
+   "milestone": "L2",
    "refcheck": true
   },
   {
@@ -84,7 +84,7 @@
      "networks_per_seed": 1
     }
    },
-   "milestone": "L1",
+   "milestone": "L2",
    "refcheck": true
   },
   {
@@ -93,7 +93,7 @@
      "training_events_per_seed": 1000
     }
    },
-   "milestone": "L1",
+   "milestone": "L2",
    "refcheck": false
   },
   {
@@ -103,7 +103,7 @@
      "training_events_per_seed": 1000
     }
    },
-   "milestone": "L1",
+   "milestone": "L2",
    "refcheck": true
   },
   {
@@ -113,7 +113,7 @@
      "training_events_per_seed": 1000
     }
    },
-   "milestone": "L1",
+   "milestone": "L2",
    "refcheck": false
   },
   {
@@ -127,7 +127,7 @@
    "change": {
     "recipe_only": true
    },
-   "milestone": "L1",
+   "milestone": "L2",
    "refcheck": true
   },
   {
@@ -150,7 +150,7 @@
      "training_events_per_seed": 1000
     }
    },
-   "milestone": "L1",
+   "milestone": "L2",
    "refcheck": false
   },
   {
@@ -164,7 +164,7 @@
      "training_events_per_seed": 0
     }
    },
-   "milestone": "L1",
+   "milestone": "L2",
    "refcheck": true
   },
   {
@@ -178,7 +178,7 @@
      "training_events_per_seed": 1000
     }
    },
-   "milestone": "L1",
+   "milestone": "L2",
    "refcheck": false
   },
   {
@@ -192,7 +192,7 @@
      "training_events_per_seed": -1
     }
    },
-   "milestone": "L1",
+   "milestone": "L2",
    "refcheck": true
   },
   {
@@ -206,7 +206,7 @@
      "training_events_per_seed": 1000
     }
    },
-   "milestone": "L1",
+   "milestone": "L2",
    "refcheck": false
   },
   {
@@ -220,7 +220,7 @@
      "training_events_per_seed": 1.5
     }
    },
-   "milestone": "L1",
+   "milestone": "L2",
    "refcheck": true
   },
   {
@@ -234,7 +234,7 @@
      "training_events_per_seed": 1000
     }
    },
-   "milestone": "L1",
+   "milestone": "L2",
    "refcheck": false
   },
   {
@@ -248,7 +248,7 @@
      "training_events_per_seed": 1.0
     }
    },
-   "milestone": "L1",
+   "milestone": "L2",
    "refcheck": true
   },
   {
@@ -262,7 +262,7 @@
      "training_events_per_seed": 1000
     }
    },
-   "milestone": "L1",
+   "milestone": "L2",
    "refcheck": false
   },
   {
@@ -276,7 +276,7 @@
      "training_events_per_seed": true
     }
    },
-   "milestone": "L1",
+   "milestone": "L2",
    "refcheck": true
   },
   {
@@ -290,7 +290,7 @@
      "training_events_per_seed": 1000
     }
    },
-   "milestone": "L1",
+   "milestone": "L2",
    "refcheck": false
   },
   {
@@ -304,7 +304,7 @@
      "training_events_per_seed": "1"
     }
    },
-   "milestone": "L1",
+   "milestone": "L2",
    "refcheck": true
   },
   {
@@ -318,7 +318,7 @@
      "training_events_per_seed": 1000
     }
    },
-   "milestone": "L1",
+   "milestone": "L2",
    "refcheck": false
   },
   {
@@ -332,7 +332,7 @@
      "training_events_per_seed": null
     }
    },
-   "milestone": "L1",
+   "milestone": "L2",
    "refcheck": true
   }
  ]

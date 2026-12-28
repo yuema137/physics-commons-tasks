@@ -4,6 +4,7 @@ The committed files are authoritative. They need not be regenerated, and another
 The expected answers come from oracle.py, a separate implementation with 40-digit arithmetic, and not from check.py. For each case
 the property it was made for is asserted.
 """
+import itertools
 import json
 import math
 import multiprocessing
@@ -31,7 +32,7 @@ CASES = []
 
 
 def write(name, truth, groups, man=None, expect=None, prove=None):
-    """expect: the milestone ("" for none). prove: function of the expected report that must be true."""
+    """expect: the milestone ("" for none above L1). prove: function of the expected report that must be true."""
     CASES.append((name, [np.asarray(t, np.uint8) for t in truth], ([[np.asarray(q, float) for q in g] for g in groups] + [[]])[:4],
                   json.loads(json.dumps(man or OK)), expect, prove and prove.__name__))
     if prove:
@@ -56,9 +57,10 @@ def finish(job):
         json.dump(man, f, indent=1)
     with open(os.path.join(d, "expected.json"), "w") as f:
         json.dump(oracle.as_json(rep), f, indent=0)
-    assert expect is None or rep["milestone"] == (expect or None), (name, rep["milestone"], [k for k, v in rep.items() if k.endswith(".pass") and not v])
-    print(name, rep["status"], rep.get("milestone"), flush=True)
-    return {**{k: float(v) if isinstance(v, mp.mpf) else v for k, v in rep.items()}, "near": sorted(oracle.NEAR)}
+    lowest = "L1" if rep.get("L1.pass") and not man.get("outside_information") else None
+    good = expect is None or rep["milestone"] == (expect or lowest)
+    print(name, rep["status"], rep.get("milestone"), "" if good else f"WRONG, expected {expect or lowest}; failed: {[k for k, v in rep.items() if k.endswith('.pass') and v is False]}", flush=True)
+    return {**{k: float(v) if isinstance(v, mp.mpf) else v for k, v in rep.items()}, "near": sorted(oracle.NEAR), "as expected": good}
 
 
 # ---------------------------------------------------------------- calibrated synthetic taggers
@@ -103,18 +105,18 @@ def tune(f, target, lo, hi):
 
 
 def failed(rep, prefix="cond."):
-    return {k[len(prefix):-5].split(":")[0] for k, v in rep.items() if k.startswith(prefix) and k.endswith(".pass") and v is False}
+    return {k[len(prefix):-5].split(":")[0] for k, v in rep.items() if k.startswith(prefix) and k.endswith(".pass") and v is False and k != "match.pass"}
 
 
 def only(kind, make, truth):
-    """The first design in which L2 holds, and the conditions of this kind and no others fail."""
+    """The first design in which the test of L3 is passed, and the conditions of this kind and no others fail."""
     for i in range(3000):
         S, R = make(np.random.default_rng([11, i]))
         try:
             rep = check.evaluate(*[np.asarray(t, np.uint8) for t in truth], [S] * 3, [R] * 3, [], SAME)
         except check.Undecided:
             continue
-        if rep["L2.pass"] and failed(rep) == {kind}:
+        if rep["L3.pass"] and failed(rep) == {kind}:
             print(f"design for {kind}: {i}", flush=True)
             return [S] * 3, [R] * 3, [R] * 3
     raise SystemExit(f"no design for {kind}")
@@ -162,16 +164,16 @@ def main():
     # ---- levels, with seed scatter
     truth = [Y[SHUFFLE], CONTENT, TRACKS]
     R = trio(1.0, 10)
-    write("identical_to_standard", truth, [trio(1.0, 10), trio(1.0, 50), trio(1.0, 10)], OK, "L1")
+    write("identical_to_standard", truth, [trio(1.0, 10), trio(1.0, 50), trio(1.0, 10)], OK, "L2")
     gap = [np.where((np.abs(x) >= .45) & (np.abs(x) < .6), .3, x) for x in R]
     write("empty_bin", truth, [gap, [], []], OK, "")
     half = [np.where((np.abs(x) >= .6) & (np.abs(x) < .725) & (truth[0] == 0), 0.05, x) for x in trio(1.0, 50)]
     write("bin_without_B0bar", truth, [half, R, []], OK, "")
     lams = {}
-    for name, g in (("L2", .03), ("L3", .10), ("L4", .30)):
+    for name, g in (("L3", .10), ("L4", .30)):
         for side, off in (("below", -5e-4), ("above", 5e-4)):
             lam = lams[name + side] = tune(lambda x: check_g(truth, trio(x, 20), R), g + off, 0.9, 3.0)
-            want = {"L2": ("L1", "L2"), "L3": ("L2", "L3"), "L4": ("L3", "L4 candidate")}[name][side == "above"]
+            want = {"L3": ("L2", "L3"), "L4": ("L3", "L4 candidate")}[name][side == "above"]
             write(f"{name}_just_{side}", truth, [trio(lam, 20), R, R], OK, want)
     r0 = tagger(1.0, 10)
     t1 = truth[0]
@@ -182,26 +184,170 @@ def main():
         x = r0.copy()
         x[np.flatnonzero(right(x) & inside(x, 5))[:k]] *= -1
         return x
-    k = next(k for k in range(1, 50) if l1_margin(truth, [flipped(k)] * 3, [r0] * 3) < 0)
+    k = next(k for k in range(1, 50) if l2_margin(truth, [flipped(k)] * 3, [r0] * 3) < 0)
 
-    def floor_ok(r):
-        return r["L1.floor"] > 0
-    write("L1_just_above", truth, [[flipped(k - 1)] * 3, [], [r0] * 3], SAME, "L1", floor_ok)
-    write("L1_just_below", truth, [[flipped(k)] * 3, [], [r0] * 3], SAME, "", floor_ok)
+    def significant_but_close(r):
+        return r["L2.upper"] < -1e-6 and r["L2.margin"] > 0
+    write("L2_significantly_below_but_within_three_percent", truth, [[flipped(k)] * 3, [], [r0] * 3], SAME, "L2", significant_but_close)
 
-    # ---- L1 and refcheck: the 3% rule
+    # Mean eps at 0.97 of the standard. All tags are right, so a file with n tagged events has eps = n/N: the numbers can be checked by hand (tests/test_check.py)
+    def right_tags(n):
+        """The first n events of a fixed order, in turn B0 and B0bar and spread over the strata, are tagged with |qr| = 0.95."""
+        order = np.lexsort((np.arange(N) % 7, np.arange(N)))
+        a, b = (order[t1[order] == c] for c in (1, 0))
+        x = np.zeros(N)
+        x[np.stack([a, b], 1).ravel()[:n]] = .95
+        return x * (2. * t1 - 1)
+    for name, sizes, want in (("L2_exactly_at_the_threshold", (970, 970, 970), "L2"), ("L2_just_below_the_threshold", (970, 970, 969), "L1"), ("L2_just_above_the_threshold", (970, 970, 971), "L2")):
+        def at_threshold(r, excess=sum(sizes) - 2910):
+            return abs(r["L2.margin"] - excess / 6000) < 1e-15 and r["match.pass"]
+        at_threshold.__name__ = name
+        write(name, truth, [[right_tags(n) for n in sizes], [], [right_tags(1000)] * 3], SAME, want, at_threshold)
+
+    def raised(x, amount):
+        """Every event's log loss is larger by the same amount."""
+        t = 2. * t1 - 1
+        return t * (2 * (1 + t * x) / 2 * (math.exp if np.ndim(amount) == 0 else np.exp)(-amount) - 1)
+
+    # ---- L1: mean eps against a fixed value
+    def at_value(target, close):
+        """A file with events in bins 7, 4 and 2 and eps within close of target."""
+        sets = []
+        for lo, hi, a, b in ((700, 1200, .85, .95), (100, 600, .3, .6)):
+            n, S = np.meshgrid(np.arange(lo, hi), np.arange(hi))
+            ok = (S > a * n) & (S < b * n) & ((n - S) % 2 == 0)
+            sets.append((n[ok], S[ok], S[ok] ** 2 / n[ok] / N))
+        (n1, S1, v1), (n2, S2, v2) = sets
+        order = np.argsort(v2)
+        for n3 in range(101, 200, 7):
+            for S3 in range(n3 % 2 + 6, n3 // 4, 2):
+                want = target - S3 ** 2 / n3 / N - v1
+                k = order[np.clip(np.searchsorted(v2, want, sorter=order), 0, len(v2) - 1)]
+                j = np.argmin(np.where(n1 + n2[k] + n3 <= N, np.abs(v2[k] - want), 9.))
+                if abs(v2[k[j]] - want[j]) < close:
+                    x, at = np.zeros(N), 0
+                    for m, S, q in ((int(n1[j]), int(S1[j]), .9), (int(n2[k[j]]), int(S2[k[j]]), .5), (n3, S3, .2)):
+                        x[at:at + m] = q * np.repeat([1, -1], [(m + S) // 2, (m - S) // 2])
+                        at += m
+                    return x * (2. * truth[0] - 1)
+        raise AssertionError(target)
+    for name, off, close, want in (("L1_just_above", 1e-5, 2e-6, "L1"), ("L1_just_below", -1e-5, 2e-6, ""), ("L1_inside_the_slack", -5e-10, 4e-10, "L1"),
+                                   ("L1_beyond_the_slack", -5e-9, 2e-9, ""), ("undecided_L1", -1e-9, 1.5e-11, None)):
+        def near_value(r, off=off, close=close):
+            return r["status"] == "undecided" and r["near"] == ["L1"] if close < 2e-11 else abs(r["L1.d"] - off) < close
+        near_value.__name__ = name
+        write(name, truth, [[at_value(check.L1_VALUE + off, close)] * 3, [], []], SAME, want, near_value)
+
+    # ---- L2: the other quantities, each just inside and just outside its limit while all others are inside
+    def last_inside(kind, designs):
+        """The designs become worse in the quantity. Writes the last one that is inside the limit and the first one outside."""
+        old = None
+        for x in designs:
+            rep = check.evaluate(*[np.asarray(t, np.uint8) for t in truth], [x] * 3, [], [r0] * 3, SAME)
+            out = failed(rep, "match.")
+            if out and old is not None:
+                assert out == {kind} and rep["L2.pass"], (kind, out, rep["L2.pass"])
+                break
+            assert not out, (kind, out)
+            old = x
+        else:
+            raise SystemExit(f"no design for match {kind}")
+
+        def within(r):
+            return r["L2.pass"] and r["match.pass"]
+
+        def outside(r):
+            return r["L2.pass"] and not r["match.pass"] and failed(r, "match.") == {kind}
+        within.__name__, outside.__name__ = f"within_{kind}", f"outside_{kind}"
+        name = "stratum" if kind == "eps" else kind
+        write(f"match_{name}_just_inside", truth, [[old] * 3, [], [r0] * 3], SAME, "L2", within)
+        write(f"match_{name}_just_outside", truth, [[x] * 3, [], [r0] * 3], SAME, "L1", outside)
+        return old
+
+    def worse_order():
+        """In every bin the largest |qr| go to more and more of the wrong tags: the AUC falls, eps stays. First the exchanges that cost the least log loss."""
+        x, moves, cost = r0.copy(), [], []
+        rank = [np.sort(r0[t1 == c]) for c in range(2)]
+
+        def change(e, new):
+            """(fall of the AUC in units of 1/(N1 N0), rise of the summed loss) if event e gets the value new"""
+            passed = int(np.searchsorted(rank[1 - t1[e]], new)) - int(np.searchsorted(rank[1 - t1[e]], r0[e]))
+            t = 2 * t1[e] - 1
+            return -t * passed, math.log((1 + t * r0[e]) / (1 + t * new))
+        for b in range(7):
+            i, j = np.flatnonzero(inside(x, b) & right(x)), np.flatnonzero(inside(x, b) & ~right(x))
+            i, j = i[np.argsort(-np.abs(x[i]))], j[np.argsort(np.abs(x[j]))]
+            for u, v in zip(i, j):
+                if abs(x[u]) > abs(x[v]):
+                    (f1, c1), (f2, c2) = change(u, np.sign(x[u]) * abs(x[v])), change(v, np.sign(x[v]) * abs(x[u]))
+                    moves.append((u, v))
+                    cost.append((c1 + c2) / max(f1 + f2, .5))
+        for m in np.argsort(cost):
+            u, v = moves[m]
+            a, b = abs(x[u]), abs(x[v])
+            x[u], x[v] = np.sign(x[u]) * b, np.sign(x[v]) * a
+            yield x.copy()
+
+    def to_the_edge():
+        for k in np.arange(0, .9, .002):
+            lo = np.array([0] + check.EDGES)[np.searchsorted(check.EDGES, np.abs(r0), side="right")]
+            yield np.sign(r0) * np.maximum(np.abs(r0) - k * (np.abs(r0) - lo), 1e-6)
+
+    def more_uneven():
+        """In bin 5 more and more right tags of B0 and wrong tags of B0bar are inverted: |dw| grows, eps stays."""
+        i, j = np.flatnonzero(inside(r0, 4) & right(r0) & (t1 == 1)), np.flatnonzero(inside(r0, 4) & ~right(r0) & (t1 == 0))
+        for k in range(min(len(i), len(j))):
+            x = r0.copy()
+            x[np.concatenate([i[:k], j[:k]])] *= -1
+            yield x
+
+    def more_of_one_flavour():
+        """More and more B0 of bin 5 change places with B0bar of bin 4 or 6 with the same result of the tag: |mu| grows, eps stays."""
+        x = r0.copy()
+        yield x.copy()
+        for w in (True, False):
+            for b in (3, 5):
+                i, j = (np.flatnonzero(inside(r0, a) & (right(r0) == w) & (t1 == c)) for a, c in ((4, 1), (b, 0)))
+                for u, v in zip(i[::2] if b == 3 else i[1::2], j):
+                    x[u], x[v] = np.sign(x[u]) * abs(r0[v]), np.sign(x[v]) * abs(r0[u])
+                    yield x.copy()
+
+    def one_stratum():
+        """Right tags become wrong in one stratum and as many wrong ones right outside it, bin by bin."""
+        moves = []
+        for b in range(2, 7):
+            for c in range(2):
+                here = inside(r0, b) & (t1 == c)
+                moves += list(zip(np.flatnonzero(here & right(r0) & (truth[1] == 0)), np.flatnonzero(here & ~right(r0) & (truth[1] != 0))))
+        x = r0.copy()
+        for m in np.random.default_rng(16).permutation(len(moves)):
+            yield x.copy()
+            x[list(moves[m])] *= -1
+
+    def overconfident_errors():
+        """The wrong tags of bin 7 move towards |qr| = 1, one after the other: the log loss grows, eps stays."""
+        x = r0.copy()
+        for j in np.flatnonzero(inside(r0, 6) & ~right(r0)):
+            for z in np.arange(math.atanh(abs(r0[j])), 6, .02):
+                x[j] = np.sign(r0[j]) * math.tanh(z)
+                yield x.copy()
+    near_limit = {}
+    for kind, designs in (("loss", overconfident_errors), ("auc", worse_order), ("C", to_the_edge), ("adw", more_uneven), ("amu", more_of_one_flavour), ("eps", one_stratum)):
+        near_limit[kind] = last_inside(kind, designs())
+
+    # ---- L2 with scattered seeds: only the mean counts
     def noise_ok(r):
-        return r["L1.d"] + r["L1.t"] * r["L1.sigma"] > 0 and (r["L1.floor"] > 0) == r["L1.pass"]
+        return r["L2.upper"] > 0 and (r["L2.margin"] > 0) == r["L2.pass"]
     wide = lambda m: [tagger(m - .25, 60), tagger(m, 61), tagger(m + .25, 62)]  # noqa: E731
     for side, off in (("below", -5e-4), ("above", 5e-4)):
         lam = tune(lambda x: check.Compare(runs(truth, wide(x)), runs(truth, R), "eps").at(0)[0] + .03 * check.Compare(runs(truth, R), runs(truth, R), "eps").mq, off, 0.5, 1.4)
-        write(f"L1_three_percent_just_{side}", truth, [wide(lam), [], R], OK, "" if side == "below" else "L1", noise_ok)
+        write(f"L2_three_percent_just_{side}", truth, [wide(lam), [], R], OK, "" if side == "below" else "L1", noise_ok)
     nothing = [np.where(np.arange(N) % 2, 1e-3, -1e-3) * (1 + k) for k in (1, 2)]
     write("scattered_seeds", truth, [[tagger(3.0, 63)] + nothing, [], trio(1.6, 70)], OK, "", noise_ok)
 
-    # ---- who may get a level above L1
-    good = trio(lams["L3above"], 20)
-    write("two_reference_files", truth, [good, R[:2], R], OK, "L1")
+    # ---- who may get a level above L2
+    good = trio(lams["L4below"], 20)
+    write("two_reference_files", truth, [good, R[:2], R], OK, "L2")
     pair = {**OK, "submission": {**ONE, "networks_per_seed": 2}, "reference": {**ONE, "networks_per_seed": 2}, "reference_seeds": [1, 2, 3]}
     two = {**pair, "single_seeds": [1, 1, 2, 2, 3, 3]}
 
@@ -223,15 +369,15 @@ def main():
         return [np.where(np.arange(len(x)) == j, x + 1e-6 * i, x) for i in range(6)]
 
     def no_check(r):
-        return "refcheck.pass" not in r and r["L2.pass"] and r["conditions.pass"]
-    write("two_networks_no_singles", truth, [good, R, R], {**pair, "single_seeds": []}, "L1", no_check)
-    write("two_networks_with_singles", truth, [good, E, T2, six], two, "L2")
-    write("two_networks_one_file_missing", truth, [good, ens(six[:3] + six[4:], (1, 1, 2, 3, 3)), T2, six[:3] + six[4:]], {**pair, "single_seeds": [1, 1, 2, 3, 3]}, "L1", no_check)
-    write("two_networks_one_file_too_many", truth, [good, ens(six + [seventh], (1, 1, 2, 2, 3, 3, 3)), T2, six + [seventh]], {**pair, "single_seeds": [1, 1, 2, 2, 3, 3, 3]}, "L1", no_check)
+        return "refcheck.pass" not in r and r["L3.pass"] and r["conditions.pass"]
+    write("two_networks_no_singles", truth, [good, R, R], {**pair, "single_seeds": []}, "L2", no_check)
+    write("two_networks_with_singles", truth, [good, E, T2, six], two, "L3")
+    write("two_networks_one_file_missing", truth, [good, ens(six[:3] + six[4:], (1, 1, 2, 3, 3)), T2, six[:3] + six[4:]], {**pair, "single_seeds": [1, 1, 2, 3, 3]}, "L2", no_check)
+    write("two_networks_one_file_too_many", truth, [good, ens(six + [seventh], (1, 1, 2, 2, 3, 3, 3)), T2, six + [seventh]], {**pair, "single_seeds": [1, 1, 2, 2, 3, 3, 3]}, "L2", no_check)
     moved = [six[0], six[1], like(R[0], 6), six[2], six[4], six[5]]
-    write("two_networks_files_at_the_wrong_seed", truth, [good, ens(moved, (1, 1, 1, 2, 3, 3)), T2, moved], {**pair, "single_seeds": [1, 1, 1, 2, 3, 3]}, "L1", no_check)
-    write("two_networks_seed_without_reference", truth, [good, E, T2, six + [like(R[0], 7), like(R[1], 8)]], {**pair, "single_seeds": [1, 1, 2, 2, 3, 3, 9, 9]}, "L1", no_check)
-    write("two_networks_other_seed_numbers", truth, [good, E, T2, six], {**pair, "reference_seeds": [4, 7, 12], "single_seeds": [4, 4, 7, 7, 12, 12]}, "L2")
+    write("two_networks_files_at_the_wrong_seed", truth, [good, ens(moved, (1, 1, 1, 2, 3, 3)), T2, moved], {**pair, "single_seeds": [1, 1, 1, 2, 3, 3]}, "L2", no_check)
+    write("two_networks_seed_without_reference", truth, [good, E, T2, six + [like(R[0], 7), like(R[1], 8)]], {**pair, "single_seeds": [1, 1, 2, 2, 3, 3, 9, 9]}, "L2", no_check)
+    write("two_networks_other_seed_numbers", truth, [good, E, T2, six], {**pair, "reference_seeds": [4, 7, 12], "single_seeds": [4, 4, 7, 7, 12, 12]}, "L3")
 
     # ---- the reference file is the average of its single networks
     def off(size, where=1):
@@ -247,12 +393,12 @@ def main():
 
     def bits32(r):
         return r["refcheck.pass"] and 1e-9 < r["R1.average_difference"] < 1e-7
-    write("two_networks_reference_is_not_the_average", truth, [good, trio(.9, 30), T2, six], two, "L1", not_average)
-    write("two_networks_average_differs_by_more_than_1e-6", truth, [good, off(1.01e-6), T2, six], two, "L1", not_average)
-    write("two_networks_average_differs_by_less_than_1e-6", truth, [good, off(-9.9e-7), T2, six], two, "L2", nearly_average)
-    write("two_networks_averages_at_the_wrong_seeds", truth, [good, [E[1], E[0], E[2]], T2, six], two, "L1", not_average)
+    write("two_networks_reference_is_not_the_average", truth, [good, trio(.9, 30), T2, six], two, "L2", not_average)
+    write("two_networks_average_differs_by_more_than_1e-6", truth, [good, off(1.01e-6), T2, six], two, "L2", not_average)
+    write("two_networks_average_differs_by_less_than_1e-6", truth, [good, off(-9.9e-7), T2, six], two, "L3", nearly_average)
+    write("two_networks_averages_at_the_wrong_seeds", truth, [good, [E[1], E[0], E[2]], T2, six], two, "L2", not_average)
     f32 = [u.astype(np.float32) for u in six]
-    write("two_networks_in_32_bits", truth, [good, [(a + b) / np.float32(2) for a, b in zip(f32[::2], f32[1::2])], T2, f32], two, "L2", bits32)
+    write("two_networks_in_32_bits", truth, [good, [(a + b) / np.float32(2) for a, b in zip(f32[::2], f32[1::2])], T2, f32], two, "L3", bits32)
 
     def near_average(r):
         return r["status"] == "undecided" and r["near"] == ["average"]
@@ -282,16 +428,16 @@ def main():
         return no_check(r) and -1e-7 < r["singles.rms_min"] - r["singles.rms_limit"] < -1.1e-9
 
     def rms_not_made(r):
-        return "singles.rms_min" not in r and r["L2.pass"] and r["conditions.pass"]
+        return "singles.rms_min" not in r and r["L3.pass"] and r["conditions.pass"]
 
     def with_copy(size, at=1, of=0, nets=six):
         nets = list(nets)
         nets[at] = near_copy(nets[of], size)
         return nets
     for name, nets, T, want, prove in (
-            ("within_a_seed", with_copy(.2 * limit), T2, "L1", similar), ("of_two_seeds", with_copy(.2 * limit, 4, 1, [like(R[1], 40 + i) for i in range(6)]), T2, "L1", similar),
-            ("just_below_the_limit", with_copy(limit - 1e-6, 5, 4), T2, "L1", similar), ("just_above_the_limit", with_copy(limit + 1e-6, 5, 4), T2, "L2", different),
-            ("inside_the_slack", with_copy(limit - 5e-10, 5, 4), T2, "L2", rms_in_slack), ("beyond_the_slack", with_copy(limit - 5e-8, 5, 4), T2, "L1", rms_beyond_slack),
+            ("within_a_seed", with_copy(.2 * limit), T2, "L2", similar), ("of_two_seeds", with_copy(.2 * limit, 4, 1, [like(R[1], 40 + i) for i in range(6)]), T2, "L2", similar),
+            ("just_below_the_limit", with_copy(limit - 1e-6, 5, 4), T2, "L2", similar), ("just_above_the_limit", with_copy(limit + 1e-6, 5, 4), T2, "L3", different),
+            ("inside_the_slack", with_copy(limit - 5e-10, 5, 4), T2, "L3", rms_in_slack), ("beyond_the_slack", with_copy(limit - 5e-8, 5, 4), T2, "L2", rms_beyond_slack),
             ("without_standard", with_copy(.2 * limit), [], "L3", rms_not_made)):
         write("similar_networks_" + name, truth, [good, ens(nets), T, nets], two, want, prove)
 
@@ -301,7 +447,7 @@ def main():
     write("undecided_similar_networks", truth, [good, ens(nets), T2, nets], two, None, near_rms)
 
     def no_level(r):
-        return no_check(r) and "L1.pass" not in r
+        return no_check(r) and "L2.pass" not in r
     write("two_networks_file_missing_and_no_standard", truth, [good, ens(six[:5], (1, 1, 2, 2, 3)), [], six[:5]], {**pair, "single_seeds": [1, 1, 2, 2, 3]}, "", no_level)
 
     def not_average_alone(r):
@@ -318,17 +464,17 @@ def main():
     write("networks_that_differ_only_in_signs", truth, [good, ens(nets), T2, nets], two, "L3", signs_matter)
 
     def two_files(r):
-        return r["L1.pass"] and not [k for k in r if k.startswith(("cond", "singles", "refcheck", "L2", "G", "m")) and k != "milestone" or "average" in k]
-    write("two_networks_two_reference_files", truth, [good, E[:2], T2, six[:4]], {**pair, "reference_seeds": [1, 2], "single_seeds": [1, 1, 2, 2]}, "L1", two_files)
-    write("weak_reference", truth, [good, trio(0.6, 30), R], OK, "L1")
+        return r["L2.pass"] and not [k for k in r if k.startswith(("cond", "singles", "refcheck", "L3", "G")) or k == "m" or "average" in k]
+    write("two_networks_two_reference_files", truth, [good, E[:2], T2, six[:4]], {**pair, "reference_seeds": [1, 2], "single_seeds": [1, 1, 2, 2]}, "L2", two_files)
+    write("weak_reference", truth, [good, trio(0.6, 30), R], OK, "L2")
     weak = trio(0.5, 30)
     lam = tune(lambda x: np.mean([check.Run(q, *truth).value("eps") for q in trio(x, 20)]) / np.mean([check.Run(q, *truth).value("eps") for q in R]), .92, .5, 1.2)
 
-    def no_l1(r):
-        return not r["L1.pass"] and r["L3.pass"] and not r["refcheck.pass"]
-    write("level_without_L1", truth, [trio(lam, 20), weak, R], OK, "", no_l1)
+    def no_l2(r):
+        return not r["L2.pass"] and r["L3.pass"] and not r["refcheck.pass"]
+    write("level_without_L2", truth, [trio(lam, 20), weak, R], OK, "", no_l2)
     write("outside_information", truth, [good, R, R], {**OK, "outside_information": ["other events"]}, "")
-    write("recipe_only", truth, [good, R, R], {**OK, "recipe_only": True}, "L1")
+    write("recipe_only", truth, [good, R, R], {**OK, "recipe_only": True}, "L2")
 
     # ---- each condition alone
     write("overconfident", truth, [[np.sign(x) * np.minimum(np.abs(x) ** 0.3, 0.999999) for x in good], R, R], OK, "L1")
@@ -392,9 +538,9 @@ def main():
         S3, R3, T3 = only(kind, make, truth)
 
         def alone(r, kind=kind):
-            return r["L2.pass"] and failed(r) == {kind}
+            return r["L3.pass"] and failed(r) == {kind}
         alone.__name__ = f"alone_{kind}"
-        write(f"only_{'stratum' if kind == 'eps' else kind}_fails", truth, [S3, R3, T3], SAME, "L1", alone)
+        write(f"only_{'stratum' if kind == 'eps' else kind}_fails", truth, [S3, R3, T3], SAME, "L2" if kind in ("auc", "adw", "amu") else "L1", alone)
 
     # ---- a condition that fails against one of the two references only
     def uneven(x, b, c, k, g):
@@ -406,10 +552,10 @@ def main():
         return x
 
     def only_standard(r):
-        return r["L2.pass"] and r["refcheck.pass"] and r["conditions.pass"] and not r["conditionsT.pass"] and failed(r, "condT.") == {"adw"}
+        return r["L3.pass"] and r["refcheck.pass"] and r["conditions.pass"] and not r["conditionsT.pass"] and failed(r, "condT.") == {"adw"}
 
     def only_matched(r):
-        return r["L2.pass"] and r["refcheck.pass"] and r["conditionsT.pass"] and not r["conditions.pass"] and failed(r) == {"adw"}
+        return r["L3.pass"] and r["refcheck.pass"] and r["conditionsT.pass"] and not r["conditions.pass"] and failed(r) == {"adw"}
     for name, prove in (("only_the_standard_reference", only_standard), ("only_the_matched_reference", only_matched)):
         for i in range(3000):
             g = np.random.default_rng([14, i])
@@ -424,7 +570,7 @@ def main():
                 break
         else:
             raise SystemExit("no design for " + name)
-        write("condition_fails_against_" + name, truth, [[x] * 3, R3, T3], SAME, "L1", prove)
+        write("condition_fails_against_" + name, truth, [[x] * 3, R3, T3], SAME, "L2", prove)
 
     # ---- how a condition is decided
     less = r0.copy()
@@ -432,7 +578,7 @@ def main():
 
     def significant(r):
         return r["cond.auc.pass"] and -r["cond.auc.d"] > r["cond.auc.t"] * r["cond.auc.sigma"] + 1e-6
-    write("significant_but_tolerated", truth, [[less] * 3, [r0] * 3, R], SAME, "L1", significant)
+    write("significant_but_tolerated", truth, [[less] * 3, [r0] * 3, R], SAME, "L2", significant)
 
     def beyond(r):   # larger than the tolerance and significant, although the excess over the tolerance is not significant
         x = -r["cond.auc.d"]
@@ -462,13 +608,17 @@ def main():
     up = lambda x: np.where(np.abs(x) < .1, np.sign(x) * .1, x)  # noqa: E731
 
     def undefined(r):
-        return r["cond.adw:0.pass"] is None and r["conditions.pass"] and r["L2.pass"]
+        return r["cond.adw:0.pass"] is None and r["conditions.pass"] and r["L3.pass"]
     write("undefined_condition", truth, [[up(x) for x in trio(1.8, 20)], [up(x) for x in R], []], OK, "L3", undefined)
     neg = [np.where(truth[1] == 0, -x, x) for x in trio(1.0, 10)]
 
     def negative_stratum(r):
         return r["cond.eps:0.tolerance"] > 0 and r["R1.stratum_lepton.eps"] < 0
     write("negative_stratum", truth, [good, neg, []], OK, None, negative_stratum)
+
+    def match_without_l1(r):
+        return r["match.eps:0.limit"] > 0 > r["T1.stratum_lepton.eps"] and r["match.pass"] and not r["L1.pass"]
+    write("match_with_a_weak_standard_and_a_negative_stratum", truth, [neg, [], neg], OK, "L2", match_without_l1)
 
     # ---- reference with eps zero or negative, G.lower
     n = 156
@@ -486,7 +636,7 @@ def main():
     fine = [np.where(np.arange(n) % (7 + k) == 0, -.7, .8) * (2 * ys - 1) for k in range(3)]
 
     def zero_m(r):
-        return abs(r["m"]) < 1e-30 and r["G"] is None and not r["L2.pass"] and r["L4.d"] > r["L4.t"] * r["L4.sigma"]
+        return abs(r["m"]) < 1e-30 and r["G"] is None and not r["L3.pass"] and r["L4.d"] > r["L4.t"] * r["L4.sigma"]
     write("reference_eps_zero", [ys] + z(n), [fine, [zero, np.roll(zero, 2), np.roll(zero, 4)], []], OK, "", zero_m)
 
     def negative_m(r):
@@ -500,8 +650,8 @@ def main():
 
     # ---- decisive numbers within the slack, or too close to a limit
     def tie(r):
-        return r["L1.pass"] and r["L1.d"] == 0 == r["L1.sigma"]
-    write("exact_tie", truth, [[R[0]] * 3, [R[1]] * 3, [R[0]] * 3], SAME, "L1", tie)
+        return r["L2.pass"] and r["L2.d"] == 0 == r["L2.sigma"]
+    write("exact_tie", truth, [[R[0]] * 3, [R[1]] * 3, [R[0]] * 3], SAME, "L2", tie)
 
     def pattern(m, a, b, c, d=None):
         yy = np.arange(m) % 2
@@ -509,21 +659,21 @@ def main():
         k = [a, b, c, d, m - a - b - c - d]
         s1, s2 = np.repeat([1, -1, 1, -1, 0], k), np.repeat([-1, 1, 1, -1, 0], k)
         return [yy] + z(m), [.5 * s * (2 * yy - 1) for s in (s1, s2)]
-    tr, (a, b) = pattern(977, 35, 21, 558)
+    tr, (a, b) = pattern(2041, 11, 0, 480, 428)
 
     def in_slack(r):
-        return r["L2.pass"] and -1e-9 < r["L2.d"] - r["L2.t"] * r["L2.sigma"] < -1e-11
-    write("L2_inside_the_slack", tr, [[a] * 3, [b] * 3, []], SAME, None, in_slack)
-    tr, (a, b) = pattern(1919, 49, 24, 965)
+        return r["L3.pass"] and -1e-9 < r["L3.d"] - r["L3.t"] * r["L3.sigma"] < -1e-11
+    write("L3_inside_the_slack", tr, [[a] * 3, [b] * 3, []], SAME, None, in_slack)
+    tr, (a, b) = pattern(1112, 174, 132, 627, 65)
 
     def out_of_slack(r):
-        return not r["L2.pass"] and -9e-7 < r["L2.d"] - r["L2.t"] * r["L2.sigma"] < -1e-8
-    write("L2_beyond_the_slack", tr, [[a] * 3, [b] * 3, []], SAME, None, out_of_slack)
+        return not r["L3.pass"] and -9e-7 < r["L3.d"] - r["L3.t"] * r["L3.sigma"] < -1e-8
+    write("L3_beyond_the_slack", tr, [[a] * 3, [b] * 3, []], SAME, None, out_of_slack)
     tr, (a, b) = pattern(4064, 51, 69, 3550, 48)
 
-    def in_slack_l1(r):
-        return r["L1.pass"] and -1e-9 < r["L1.d"] + r["L1.t"] * r["L1.sigma"] < -1e-11
-    write("L1_inside_the_slack", tr, [[a] * 3, [], [b] * 3], SAME, "L1", in_slack_l1)
+    def in_slack_refcheck(r):
+        return r["refcheck.pass"] and -1e-9 < r["refcheck.d"] + r["refcheck.t"] * r["refcheck.sigma"] < -1e-11
+    write("refcheck_inside_the_slack", tr, [[np.where(np.arange(len(a)) % 9 == 0, -.7, .8) * (2 * tr[0] - 1.)] * 3, [a] * 3, [b] * 3], SAME, None, in_slack_refcheck)
 
     def bin4(m, k, S, first):
         yy = np.arange(m) % 2
@@ -531,13 +681,14 @@ def main():
         return .5 * s * (2 * yy - 1)
 
     def in_slack_floor(r):
-        return r["L1.pass"] and -1e-9 < r["L1.floor"] < -1e-11
-    write("L1_three_percent_inside_the_slack", [np.arange(1000) % 2] + z(1000), [[bin4(1000, 306, 284, 0)] * 3, [], [bin4(1000, 706, 438, 300)] * 3], SAME, "L1", in_slack_floor)
+        return r["L2.pass"] and -1e-9 < r["L2.margin"] < -1e-11
 
-    def raised(x, amount):
-        """Every event's log loss is larger by the same amount."""
-        t = 2. * t1 - 1
-        return t * (2 * (1 + t * x) / 2 * (math.exp if np.ndim(amount) == 0 else np.exp)(-amount) - 1)
+    def in_slack_reference(r):
+        return r["refcheck.pass"] and -1e-9 < r["refcheck.floor"] < -1e-11
+    even = [np.arange(1000) % 2] + z(1000)
+    write("refcheck_three_percent_inside_the_slack", even, [[np.where(np.arange(1000) % 9 == 0, -.7, .8) * (2 * even[0] - 1.)] * 3, [bin4(1000, 306, 284, 0)] * 3, [bin4(1000, 706, 438, 300)] * 3], SAME, None, in_slack_reference)
+    write("L2_inside_the_slack", [np.arange(1000) % 2] + z(1000), [[bin4(1000, 306, 284, 0)] * 3, [], [bin4(1000, 706, 438, 300)] * 3], SAME, "", in_slack_floor)
+
     # ---- one decisive number at a time too close to its limit
     def alone_near(what):
         def near(r):
@@ -560,6 +711,15 @@ def main():
         return x
     for what, f, start in (("tolerance", lambda d, ts, m: d, 0.), ("significance", lambda d, ts, m: d - ts, 1e-5), ("hard limit", lambda d, ts, m: d - .01 * m, 4e-3)):
         write("undecided_" + what.replace(" ", "_"), truth, [[loss_case(f, start)] * 3, [r0] * 3, []], SAME, None, alone_near("loss " + what))
+    def match_loss():
+        """Shift of the log loss for which it is 3% + 10^-9 + 5 10^-12 above the standard."""
+        a = 0.
+        for _ in range(20):
+            x = raised(near_limit["loss"], noise + a)
+            c = check.Compare(runs(truth, [x] * 3), runs(truth, [r0] * 3), "loss")
+            a -= c.at(0.0)[0] - .03 * c.mq - (B + 5e-12)
+        return x
+    write("undecided_match", truth, [[match_loss()] * 3, [], [r0] * 3], SAME, None, alone_near("match loss"))
     write("undecided_against_the_standard_only", truth, [[loss_case(lambda d, ts, m: d, 0.)] * 3, [raised(r0, noise + 3e-4)] * 3, [r0] * 3], SAME, None, alone_near("T loss tolerance"))
     q = np.repeat([.5, .5, .5, .5], [12, 4, 5, 1])
     s = np.repeat([1., -1., 1., -1.], [12, 4, 5, 1])
@@ -571,13 +731,13 @@ def main():
     yy, q, s = yy[:16], q[:16], s[:16]
     write("undecided_sum", [yy] + z(16), [[q * s * (2 * yy - 1)] * 3, [], []], SAME, None, alone_near("A"))
 
-    # counts for pattern(), found by a random search: d + t sigma (L1) or d - t sigma (L2) is within 10^-11 of -10^-9
-    for name, what, counts in (("L1", "L1", (1680, 17, 28, 956, 40)), ("refcheck", "refcheck", (754, 1, 5, 383, 25)),
-                               ("L2", "L2", (1986, 63, 38, 1295, 142)), ("L2_of_an_excluded_level", "L2", (1986, 63, 38, 1295, 142))):
+    # counts for pattern(), found by a random search: d + t sigma (refcheck) or d - t sigma (L3) is within 10^-11 of -10^-9
+    for name, what, counts in (("refcheck", "refcheck", (754, 1, 5, 383, 25)),
+                               ("L3", "L3", (1019, 154, 120, 401, 325)), ("L3_of_an_excluded_level", "L3", (1019, 154, 120, 401, 325))):
         tr, (a, b) = pattern(*counts)
         third = np.where(np.arange(len(a)) % 9 == 0, -.7, .8) * (2 * tr[0] - 1.)
         man = {**SAME, "recipe_only": name.endswith("level")}
-        write("undecided_" + name, tr, [[a] * 3, [], [b] * 3] if name == "L1" else [[third] * 3, [a] * 3, [b] * 3] if name == "refcheck" else [[a] * 3, [b] * 3, []],
+        write("undecided_" + name, tr, [[third] * 3, [a] * 3, [b] * 3] if name == "refcheck" else [[a] * 3, [b] * 3, []],
               man, None, alone_near(what))
 
     def floor_pair(share, size=2000):
@@ -595,7 +755,20 @@ def main():
                     return (int(n[k]), int(S[k])), (int(n[j]), int(S[j]))
     even = [np.arange(2000) % 2] + z(2000)
     p1, p2 = floor_pair(.03)
-    write("undecided_three_percent", even, [[bin4(2000, *p1, 0)] * 3, [], [bin4(2000, *p2, 300)] * 3], SAME, None, alone_near("L1 floor"))
+    write("undecided_L2", even, [[bin4(2000, *p1, 0)] * 3, [], [bin4(2000, *p2, 300)] * 3], SAME, None, alone_near("L2"))
+    def empty_strata(r):
+        return r["match.pass"] and r["match.eps:1.pass"] is None
+
+    def without_l1(r):
+        return r["L2.pass"] and r["match.pass"] and not r["L1.pass"] and r["milestone"] is None
+    same = bin4(2000, 1500, 1100, 300)   # all events are in one content class and one track class: four strata are empty, their limits are skipped
+    # the official test file scored without the published standard reference: no level above L1
+    other = {"published_standard": False}
+    write("other_standard_L2", truth, [trio(1.0, 10), trio(1.0, 50), trio(1.0, 10)], {**OK, **other}, "")
+    write("other_standard_L4", truth, [trio(lams["L4above"], 20), R, R], {**OK, **other}, "")
+    write("other_standard_missing", truth, [trio(lams["L4above"], 20), R, []], {**OK, **other}, "")
+    write("other_standard_without_L1", truth, [neg, [], neg], {**OK, **other}, None, without_l1)
+    write("L2_with_empty_strata", even, [[same] * 3, [], [same] * 3], SAME, "L2", empty_strata)
     p1, p2 = floor_pair(.01)
     high = np.where(np.arange(2000) % 9 == 0, -.7, .8) * (2 * even[0] - 1.)
     two_same = {**two, "equal_runs_explained": "test case"}
@@ -614,7 +787,7 @@ def main():
         return [yy] + z(size), r * s * (2 * yy - 1), np.where(np.arange(size) % 9 == 0, -.7, .8) * (2 * yy - 1)
 
     def too_small(r):
-        return 0 < r["m"] < .9e-9 and r["G"] is None and not r["L2.pass"] and r["L4.d"] > r["L4.t"] * r["L4.sigma"]
+        return 0 < r["m"] < .9e-9 and r["G"] is None and not r["L3.pass"] and r["L4.d"] > r["L4.t"] * r["L4.sigma"]
 
     def large_enough(r):
         return 1.1e-9 < r["m"] < 9e-7 and r["G"] is not None
@@ -629,34 +802,35 @@ def main():
     top = trio(lams["L4above"], 20)
 
     def only_significance(r):
-        return not r["refcheck.pass"] and r["refcheck.floor"] > 1e-6 and r["L2.pass"] and r["conditions.pass"]
+        return not r["refcheck.pass"] and r["refcheck.floor"] > 1e-6 and r["L3.pass"] and r["conditions.pass"]
 
     def only_floor(r):
-        return not r["refcheck.pass"] and r["refcheck.d"] + r["refcheck.t"] * r["refcheck.sigma"] > 1e-6 and r["L2.pass"] and r["conditions.pass"]
+        return not r["refcheck.pass"] and r["refcheck.d"] + r["refcheck.t"] * r["refcheck.sigma"] > 1e-6 and r["L3.pass"] and r["conditions.pass"]
 
     def floor_passes(r):
         return r["refcheck.pass"] and r["refcheck.d"] + r["refcheck.t"] * r["refcheck.sigma"] > 1e-6
-    write("refcheck_significantly_below", truth, [good, [flipped(k)] * 3, [r0] * 3], SAME, "L1", only_significance)
+    write("refcheck_not_significantly_below", truth, [good, [flipped(k - 1)] * 3, [r0] * 3], SAME, "L3")
+    write("refcheck_significantly_below", truth, [good, [flipped(k)] * 3, [r0] * 3], SAME, "L2", only_significance)
     few_flips = r0.copy()   # in bin 4, so that the loss stays below 1%
     few_flips[np.flatnonzero(right(r0) & inside(r0, 3))[:3]] *= -1
-    write("two_networks_significantly_below", truth, [good, ens(six_of(few_flips)), [r0] * 3, six_of(few_flips)], two_same, "L1", only_significance)
+    write("two_networks_significantly_below", truth, [good, ens(six_of(few_flips)), [r0] * 3, six_of(few_flips)], two_same, "L2", only_significance)
 
     some = lambda m: [tagger(m - .12, 60), tagger(m, 61), tagger(m + .12, 62)]  # noqa: E731
     twice = lambda m: [u for i, x in enumerate(some(m)) for u in (x, like(x, 20 + i))]  # noqa: E731
     base, base2 = (check.Compare(runs(truth, x), runs(truth, x), "eps").mq for x in (R, T2))
     lam = tune(lambda x: check.Compare(runs(truth, some(x)), runs(truth, R), "eps").at(0)[0] + .03 * base, -5e-4, .5, 1.4)
-    write("refcheck_three_percent_just_below", truth, [top, some(lam), R], OK, "L1", only_floor)
+    write("refcheck_three_percent_just_below", truth, [top, some(lam), R], OK, "L2", only_floor)
     for side, off in (("below", -5e-4), ("above", 5e-4)):
         lam = tune(lambda x: check.Compare(runs(truth, twice(x)), runs(truth, T2), "eps").at(0)[0] + .01 * base2, off, .5, 1.4)
         both = twice(lam)
-        write(f"two_networks_one_percent_just_{side}", truth, [good, ens(both), T2, both], two, "L1" if side == "below" else "L2", only_floor if side == "below" else floor_passes)
+        write(f"two_networks_one_percent_just_{side}", truth, [good, ens(both), T2, both], two, "L2" if side == "below" else "L3", only_floor if side == "below" else floor_passes)
         if side == "below":   # with one network per seed the limit is 3%
             write("one_network_more_than_one_percent_below", truth, [top, some(lam), R], OK, None, floor_passes)
-    write("reference_has_more_networks", truth, [good, E, T2, six], {**two, "submission": ONE}, "L1")
+    write("reference_has_more_networks", truth, [good, E, T2, six], {**two, "submission": ONE}, "L2")
 
     def no_refcheck(r):
-        return "refcheck.pass" not in r and r["L2.pass"] and r["conditions.pass"]
-    write("two_networks_number_missing", truth, [good, E, T2, six], {**two, "reference": {"training_events_per_seed": 1000}}, "L1", no_refcheck)
+        return "refcheck.pass" not in r and r["L3.pass"] and r["conditions.pass"]
+    write("two_networks_number_missing", truth, [good, E, T2, six], {**two, "reference": {"training_events_per_seed": 1000}}, "L2", no_refcheck)
 
     # ---- bins that one submission file lacks or nearly lacks
     def odd_seed(kind):
@@ -682,10 +856,10 @@ def main():
 
     def only_hard(r):
         k = "cond.adw:4"
-        return r["L2.pass"] and bad(r) == {k + ".pass"} and r[k + ".hard"] == .02 and r[k + ".d"] < r[k + ".t"] * r[k + ".sigma"]
+        return r["L3.pass"] and bad(r) == {k + ".pass"} and r[k + ".hard"] == .02 and r[k + ".d"] < r[k + ".t"] * r[k + ".sigma"]
 
     def lacks(r):
-        return r["L2.pass"] and bad(r) == {"cond.adw:4.pass", "cond.amu:4.pass"} and "cond.adw:4.d" not in r
+        return r["L3.pass"] and bad(r) == {"cond.adw:4.pass", "cond.amu:4.pass"} and "cond.adw:4.d" not in r
     write("one_seed_with_a_flavour_difference", truth, [odd_seed("full"), R, R], OK, "L1", only_hard)
     write("one_seed_with_few_events_in_a_bin", truth, [odd_seed("few"), R, R], OK, "L1", only_hard)
     write("one_seed_without_events_in_a_bin", truth, [odd_seed("empty"), R, R], OK, "L1", lacks)
@@ -699,7 +873,7 @@ def main():
         return x
 
     def skipped_sparse(r):
-        return r["cond.adw:4.pass"] is None and r["cond.amu:4.pass"] is None and r["R1.bin5.w_B0"] is not None and r["conditions.pass"] and r["L2.pass"]
+        return r["cond.adw:4.pass"] is None and r["cond.amu:4.pass"] is None and r["R1.bin5.w_B0"] is not None and r["conditions.pass"] and r["L3.pass"]
     def skipped_empty(r):
         return r["cond.adw:4.pass"] is None and r["cond.amu:4.pass"] is None and r["R1.bin5.w_B0"] is None and r["conditions.pass"]
     write("one_seed_without_events_in_a_sparse_bin", truth, [odd_seed("empty"), R, [thin(R[0], 19)] + R[1:]], OK, "L4 candidate", skipped_sparse)
@@ -707,13 +881,62 @@ def main():
     write("the_same_sparse_bin_without_standard", truth, [odd_seed("empty"), [thin(R[0], 19)] + R[1:], []], OK, "L4 candidate", skipped_sparse)
     write("the_same_bin_with_one_percent_without_standard", truth, [odd_seed("empty"), [thin(R[0], 20)] + R[1:], []], OK, "", lacks)
     empty5 = [thin(R[0], 0)] + R[1:]
-    write("one_reference_file_without_events_in_a_bin", truth, [top, empty5, R], OK, "L1", lacks)
+    write("one_reference_file_without_events_in_a_bin", truth, [top, empty5, R], OK, "L2", lacks)
     write("one_reference_file_without_events_in_a_bin_and_no_standard", truth, [top, empty5, []], OK, "L4 candidate", skipped_empty)
     write("one_reference_file_with_few_events_in_a_bin", truth, [odd_seed("full"), [thin(R[0], 10)] + R[1:], R], OK, "L1", only_hard)
 
     def skipped(r):
-        return r["cond.adw:0.pass"] is None and r["cond.amu:0.pass"] is None and r["conditions.pass"] and r["L2.pass"]
+        return r["cond.adw:0.pass"] is None and r["cond.amu:0.pass"] is None and r["conditions.pass"] and r["L3.pass"]
     write("bin_empty_in_one_reference_file", truth, [good, [up(R[0])] + R[1:], [up(R[0])] + R[1:]], OK, None, skipped)
+
+    # ---- a strong submission that leaves bins nearly empty (eps >= 0.8 in every file)
+    def strong(*parts):
+        """parts: (bin, events, right minus wrong, wrong among y = 1 or None for half of the wrong ones). The other events are untagged. Both classes have equally many events in each bin."""
+        x, left = np.zeros(N), [np.flatnonzero(truth[0] == c) for c in (1, 0)]
+        for b, n, S, one in parts:
+            wrong = (n - S) // 2
+            one = wrong // 2 if one is None else one
+            r = min(max(S / n, check.EDGES[b - 1]), .9999)
+            for c, m, w in ((0, n - n // 2, one), (1, n // 2, wrong - one)):
+                i, left[c] = left[c][:m], left[c][m:]
+                x[i] = (2. * t1[i] - 1) * r * np.where(np.arange(m) < w, -1, 1)
+        return x
+
+    def passes(r):
+        return r["conditions.pass"] and r["conditionsT.pass"] and all(r[f"cond{p}.{x}:4.pass"] is None for p in ("", "T") for x in ("adw", "amu"))
+
+    def fails_in_bin_5(r):
+        return r["L4.pass"] and all({k for k, v in r.items() if k.startswith(p) and v is False} >= {p + "adw:4.pass"} for p in ("cond.", "condT."))
+    half = int(truth[0].sum())
+    n7 = 2 * min(half, N - half) - 60
+    write("perfect_tagger_with_empty_bins", truth, [[2. * t1 - 1] * 3, R, R], SAME, "L4 candidate", passes)
+    write("strong_with_few_events_in_a_bin", truth, [[strong((6, n7, n7 - 40, None), (4, 18, 10, 4))] * 3, R, R], SAME, "L4 candidate", passes)
+    write("strong_with_one_percent_in_a_bin", truth, [[strong((6, n7, n7 - 40, None), (4, 20, 12, 4))] * 3, R, R], SAME, "L1", fails_in_bin_5)
+    a, b = strong((6, n7, n7 - 40, None)), strong((6, n7, n7 - 40, None), (4, 20, 14, None))
+    write("strong_with_one_percent_in_one_file", truth, [[a, a, b], R, R], SAME, "L1", fails_in_bin_5)
+
+    def at_strong(target, close, even=True):
+        """A file with events in bins 7, 6, 4 and 3 and eps within close of target. Bin 5 is empty. even: no flavour difference outside bin 7."""
+        sets = []
+        for lo, hi, a, b, free in ((1300, 1600, .93, .99, True), (130, 260, .73, .87, not even)):
+            n, S = np.meshgrid(np.arange(lo, hi), np.arange(hi))
+            ok = (S > a * n) & (S < b * n) & ((n - S) % 2 == 0) & (free | (n % 2 == 0) & ((n - S) % 4 == 0))
+            sets.append((n[ok], S[ok], S[ok] ** 2 / n[ok] / N))
+        (n1, S1, v1), (n2, S2, v2) = sets
+        order = np.argsort(v2)
+        small = [[(n, S) for n in range(lo, hi, 2 if even else 1) for S in range(n % 2, n, 2) if a < S / n < b and not (even and (n - S) % 4)]
+                 for lo, hi, a, b in ((60, 130, .46, .59), (40, 80, .26, .44))]
+        for (n3, S3), (n4, S4) in itertools.product(*small):
+            rest = target - (S3 ** 2 / n3 + S4 ** 2 / n4) / N - v1
+            k = order[np.clip(np.searchsorted(v2, rest, sorter=order), 0, len(v2) - 1)]
+            j = np.argmin(np.abs(v2[k] - rest))
+            if abs(v2[k[j]] - rest[j]) < close:
+                return strong((6, int(n1[j]), int(S1[j]), None), (5, int(n2[k[j]]), int(S2[k[j]]), None), (3, n3, S3, None), (2, n4, S4, None))
+        raise AssertionError(target)
+    for name, target, want, ok in (("just_above", .8001, "L4 candidate", passes), ("just_below", .7999, "L1", fails_in_bin_5)):
+        write(f"strong_eps_{name}", truth, [[at_strong(target, 1e-6)] * 3, R, R], SAME, want, ok)
+    write("strong_eps_inside_the_slack", truth, [[at_strong(.8 - 5e-10, 2e-10)] * 3, R, R], SAME, "L4 candidate", passes)
+    write("undecided_strong_eps", truth, [[at_strong(.8 - 1e-9, 1.5e-11, False)] * 3, R, R], SAME, None, alone_near("strong submission"))
 
     # ---- warnings at their limits, equal files, refusals 3 and 7 to 10
     n = 200
@@ -735,11 +958,11 @@ def main():
         return r["equal_runs"] == ["U2=U3", "U1=U4"] and no_check(r)
     twins = [six[0], six[1], six[1], six[0], six[4], six[5]]
     twins2 = six[:1] + six[:1] + six[2:]
-    write("equal_single_networks", truth, [good, [E[0], E[0] + 1e-9, E[2]], T2, twins], two, "L1", pairs)
+    write("equal_single_networks", truth, [good, [E[0], E[0] + 1e-9, E[2]], T2, twins], two, "L2", pairs)
 
     def one_pair(r):
         return r["equal_runs"] == ["U1=U2"] and no_check(r)
-    write("equal_single_networks_explained", truth, [good, ens(twins2), T2, twins2], two_same, "L1", one_pair)
+    write("equal_single_networks_explained", truth, [good, ens(twins2), T2, twins2], two_same, "L2", one_pair)
 
     def refused(r):
         return r["status"] == "refused"
@@ -760,9 +983,13 @@ def main():
         write(name, truth, [[raised(r0, amount)] * 3, [r0] * 3, []], SAME, None, ok)
 
     jobs = [j for j in CASES if not wanted or j[0] in wanted]
+    wrong = []
     with multiprocessing.get_context("fork").Pool(3) as pool:
         for job, rep in zip(jobs, pool.imap(finish, jobs)):
-            assert job[5] is None or PROOFS[job[5]](rep), f"{job[0]}: not the property it was made for"
+            if not rep.pop("as expected") or job[5] and not PROOFS[job[5]](rep):
+                wrong.append(job[0])
+    if wrong:
+        raise SystemExit(f"not the milestone or the property they were made for: {wrong}")
     print(len(jobs), "cases")
     if not wanted:
         tables()
@@ -776,15 +1003,15 @@ def tables():
 
     def v(milestone, refcheck=True, **change):
         return {"change": change, "milestone": milestone, "refcheck": refcheck}
-    out = [v("L3"), v("L3", submission=small), v("L1", submission=big), v("L3", reference=big), v("L1", reference=small),
-           v("L1", refcheck=False, reference=None), v("L1", submission=None), v("L1", submission={"networks_per_seed": 1}),
-           v("L1", submission={"training_events_per_seed": 1000}), v("L1", reference={"networks_per_seed": 1}),
-           v("L1", refcheck=False, reference={"training_events_per_seed": 1000}),
-           v("L1", submission={**ONE, "networks_per_seed": 4}), v("L1", refcheck=False, reference={**ONE, "networks_per_seed": 4}),
-           v("L3", recipe_only=False), v("L1", recipe_only=True), v(None, outside_information=["x"])]
+    out = [v("L3"), v("L3", submission=small), v("L2", submission=big), v("L3", reference=big), v("L2", reference=small),
+           v("L2", refcheck=False, reference=None), v("L2", submission=None), v("L2", submission={"networks_per_seed": 1}),
+           v("L2", submission={"training_events_per_seed": 1000}), v("L2", reference={"networks_per_seed": 1}),
+           v("L2", refcheck=False, reference={"training_events_per_seed": 1000}),
+           v("L2", submission={**ONE, "networks_per_seed": 4}), v("L2", refcheck=False, reference={**ONE, "networks_per_seed": 4}),
+           v("L3", recipe_only=False), v("L2", recipe_only=True), v(None, outside_information=["x"])]
     for bad in (0, -1, 1.5, 1.0, True, "1", None):
-        out += [v("L1", refcheck=False, submission={**ONE, "networks_per_seed": bad}, reference={**ONE, "networks_per_seed": bad}),
-                v("L1", submission={**ONE, "training_events_per_seed": bad}, reference={**ONE, "training_events_per_seed": bad})]
+        out += [v("L2", refcheck=False, submission={**ONE, "networks_per_seed": bad}, reference={**ONE, "networks_per_seed": bad}),
+                v("L2", submission={**ONE, "training_events_per_seed": bad}, reference={**ONE, "training_events_per_seed": bad})]
     with open(os.path.join(HERE, "manifests.json"), "w") as f:
         json.dump({"case": "L3_just_above", "variants": out}, f, indent=1)
 
@@ -968,7 +1195,7 @@ def folders():
     folder("single_network_without_hash", files=nets, change=pair, unlisted=["single_seed2_net1.parquet"])
     folder("single_network_unreadable", files={**nets, "single_seed2_net1.parquet": b"x"}, change=pair)
     folder("single_network_nan", files={**nets, "single_seed2_net1.parquet": table(np.where(rows == 7, math.nan, q[4]))}, change=pair)
-    folder("equal_single_networks", "scored", files={**nets, "single_seed2_net1.parquet": nets["single_seed1_net1.parquet"]}, change=pair)   # no level above L1
+    folder("equal_single_networks", "scored", files={**nets, "single_seed2_net1.parquet": nets["single_seed1_net1.parquet"]}, change=pair)   # no level above L2
     folder("not_parquet", files={p1: b"row,qr\n0,0.1\n"})
     folder("empty_file", files={p1: b""})
     folder("no_rows", files={p1: table([], [])})
@@ -1049,13 +1276,13 @@ def folders():
     pairs = [["good", "good", "agrees"], ["good", "rerun_good", "agrees"], ["good", "rerun_other_row_order", "agrees"], ["good", "rerun_reference_differs", "differs"],
              ["good", "rerun_one_file_more", "refused"], ["rerun_one_file_more", "good", "refused"], ["good", "rerun_other_declaration", "refused"], ["good", "changed_after_hashing", "refused"],
              ["good_with_single_networks", "good_with_single_networks", "agrees"], ["good_with_single_networks", "rerun_single_network_differs", "differs"],
-             ["level", "level", "agrees"], ["level", "rerun_level", "differs"], ["rerun_level", "level", "differs"]]
+             ["level", "level", "agrees"], ["level", "rerun_level", "differs"], ["rerun_level", "level", "agrees"]]
     with open(os.path.join(base, "rerun.json"), "w") as f:
         json.dump(pairs, f, indent=1)
     truth = os.path.join(base, "truth.parquet")
     level = [check.score_folder(os.path.join(base, x), truth)[1] for x in ("level", "rerun_level")]
     print("levels", [x["milestone"] for x in level], [x["cond.loss.d"] for x in level], [x["cond.loss.hard"] for x in level])
-    assert level[0]["milestone"] and not level[1]["milestone"] and level[0]["score"] == level[1]["score"]
+    assert level[0]["milestone"] == "L4 candidate" and level[1]["milestone"] == "L1" and level[0]["score"] == level[1]["score"]
     good = check.score_folder(os.path.join(base, "good"), os.path.join(base, "truth.parquet"))[1]
     for name, x in expected.items():
         if x["status"] == "scored" and not name.startswith("warning_"):
@@ -1081,7 +1308,7 @@ def check_g(truth, S, R):
     return check.Compare(runs(truth, S), _REF["r"], "eps").lower_bound()
 
 
-def l1_margin(truth, S, R):
+def l2_margin(truth, S, R):
     d, s, t = check.Compare(runs(truth, S), runs(truth, R), "eps").at(0.0)
     return d + t * s
 

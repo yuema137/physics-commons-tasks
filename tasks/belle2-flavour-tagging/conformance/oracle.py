@@ -10,6 +10,7 @@ mp.dps = 40
 EDGE = [mpf(x) for x in (0.1, 0.25, 0.45, 0.6, 0.725, 0.875)]  # the binary64 values, exactly
 QM = mpf(0.9999998)
 SLACK = mpf("1e-9")
+L1_VALUE = mpf(0.33)
 STRATA = ("lepton", "kaon", "other", "tracks1-3", "tracks4-6", "tracks7+")
 
 
@@ -330,7 +331,37 @@ def _report(truth, groups, man):
         rep[key + ".pass"] = all(both)
         return all(both)
 
-    level = "L1" if T and not_below("L1", S, 3) else None
+    rep["L1.d"] = rep["score"] - L1_VALUE
+    rep["L1.pass"] = ge(rep["L1.d"], -SLACK, "L1")
+    level = "L1" if rep["L1.pass"] else None
+    if T:
+        c = Pair(S, T, "eps")
+        d, s, t = put("L2", c.at(0))
+        rep["L2.lower"], rep["L2.upper"] = d - t * s, d + t * s
+        rep["L2.threshold"] = 97 * c.mean[1] / 100
+        rep["L2.margin"] = c.mean[0] - rep["L2.threshold"]
+        rep["L2.pass"] = ge(rep["L2.margin"], -SLACK, "L2")
+        fine = [rep["L2.pass"]]
+        few = lambda g, i: [100 * f.binned(0)[0][i] < f.n for f in g]  # noqa: E731
+        alike = []
+        for name in ["loss", "auc", "C"] + [f"{x}:{i}" for x in ("adw", "amu") for i in range(7)] + [f"eps:{j}" for j in range(6)]:
+            kind, _, i = name.partition(":")
+            flavour = kind in ("adw", "amu")
+            if flavour and (any(few(T, int(i))) or all(few(S, int(i))) and ge(min(f.both("eps")[0] for f in S) - mpf(8) / 10, -SLACK, "strong submission")):
+                rep[f"match.{name}.pass"] = None
+                continue
+            c = Pair(S, T, name)
+            if not c.defined:
+                rep[f"match.{name}.pass"] = False if flavour else None
+                alike.append(not flavour)
+                continue
+            now, old = c.mean
+            limit = {"loss": 3 * old / 100, "auc": mpf(1) / 100, "C": mpf(3) / 100, "eps": abs(old) / 10}.get(kind, mpf(1) / 10)
+            rep[f"match.{name}.d"], rep[f"match.{name}.limit"] = now - old, limit
+            alike.append(ge(SLACK, (old - now if kind in ("auc", "eps") else now - old) - limit, "match " + name))
+            rep[f"match.{name}.pass"] = alike[-1]
+        rep["match.pass"] = all(alike)
+        level = "L2" if all(fine + alike) else level
     sub, ref = man.get("submission"), man.get("reference")
     num = [x.get(k) if isinstance(x, dict) else None for x in (sub, ref) for k in ("networks_per_seed", "training_events_per_seed")]
     allowed = len(R) >= 3 and all(map(whole, num)) and num[0] == num[2] and num[3] >= num[1] and man.get("recipe_only", False) is False
@@ -356,11 +387,15 @@ def _report(truth, groups, man):
         if T and complete:
             allowed = not_below("refcheck", R if num[2] == 1 else U, 3 if num[2] == 1 else 1) and allowed
         names = [("loss", 1), ("auc", -1), ("C", 1)] + [(f"adw:{i}", 1) for i in range(7)] + [(f"amu:{i}", 1) for i in range(7)] + [(f"eps:{j}", -1) for j in range(6)]
-        results = {}
+        results, hundredth = {}, mpf(1) / 100
         for prefix, Q in [("cond.", R)] + ([("condT.", T)] if T else []):
             good, label = True, "T " if prefix == "condT." else ""
             for name, worse in names:
                 c, key = Pair(S, Q, name), prefix + name
+                if name[:3] in ("adw", "amu") and max(mpf(f.binned(0)[0][int(name[4:])]) / f.n for f in S) < hundredth:
+                    if ge(min(f.both("eps")[0] for f in S) - mpf(8) / 10, -SLACK, "strong submission"):
+                        rep[key + ".pass"] = None
+                        continue
                 if not c.defined:
                     skipped = not (name[:3] in ("adw", "amu") and all(100 * f.binned(0)[0][int(name[4:])] >= f.n for f in T or R))
                     rep[key + ".pass"] = None if skipped else False
@@ -368,7 +403,6 @@ def _report(truth, groups, man):
                     continue
                 d, s, t = put(key, c.at(0))
                 m = c.mean[1]
-                hundredth = mpf(1) / 100
                 tol, hard = {"loss": (mpf(0), hundredth * m), "auc": (mpf(1) / 1000, mpf(1) / 500), "C": (max(mpf(0), hundredth - m), max(hundredth, 2 * (hundredth - m))),
                              "eps": (abs(m) / 100, abs(m) / 50)}.get(name.split(":")[0], (hundredth, 2 * hundredth))
                 if name[:3] in ("adw", "amu") and any(100 * f.binned(0)[0][int(name[4:])] < f.n for f in T or R):
@@ -398,11 +432,13 @@ def _report(truth, groups, man):
                 mid = (lo + hi) / 2
                 lo, hi = (mid, hi) if margin(mid) >= 0 else (lo, mid)
             rep["G.lower"] = lo
-        for key, name, g in (("L2", "L2", 3), ("L3", "L3", 10), ("L4", "L4 candidate", 30)):
+        for key, name, g in (("L3", "L3", 10), ("L4", "L4 candidate", 30)):
             d, s, t = put(key, c.at(mpf(g) / 100))
             rep[key + ".pass"] = ge(d - t * s, -SLACK, key) and positive
             if rep[key + ".pass"] and good and allowed:
                 level = name
+    if man.get("published_standard", True) is False:
+        level = "L1" if rep["L1.pass"] else None
     rep["milestone"] = None if man.get("outside_information") else level
     return rep
 
