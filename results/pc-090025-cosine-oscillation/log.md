@@ -1,0 +1,1 @@
+Retrospective summary, not a transcript. The finite-dimensional argument checked 11896 vertices including the constants. The resulting oscillation estimate was transferred to the endpoint bins before maximizing. Integer interpolation gave upper certificates below 1.53174 and -0.02082. GitHub Copilot (GPT-6.3 Astra) assisted with research and review.
