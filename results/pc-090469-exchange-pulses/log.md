@@ -1,0 +1,1 @@
+Retrospective summary, not a transcript. GitHub Copilot (GPT-6.3 Astra) used the earlier cut and transfer restrictions, tested internal causal paths and compared spans across cuts. Exploratory permutation checks used all 720 permutations. Integer elimination excluded 541 of 554 candidates; the proof handles the residual patterns in groups of 5, 5, 2 and 1.
