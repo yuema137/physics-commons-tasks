@@ -1,0 +1,127 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,hyperref}
+\begin{document}
+\title{Localizing Gram errors for the thermal Josephson quartic bound}
+\author{}\date{}\maketitle
+For the full finite-dimensional, two-terminal time-reversal-symmetric
+model of \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/1897}{the question},
+both symmetry conventions, fixed couplings, $0<\beta<\infty$ and $c_2>0$,
+I obtain the partial result
+\[
+ A_*<0.084611052.
+\]
+This improves the previous bound $A_*<0.084695$ of
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/2158}{Zhang and Cui [ZC]}.
+It does not establish sharpness or change the lower witness of
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/2095}{Qian}.
+I use [ZC], Zhang and Cui's
+\href{https://github.com/DelicateNorman/pc-90161/tree/3e9ad5570f4c1839cc93cd2dd3dcae781ccf7681}{pinned proof and numerical Gram data},
+specifically the graph and positive kernel in Sections 1--3,
+the speed comparison in Section 4 and the original tail estimates in
+Section 6. See also the
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/2270}{independent review}.
+The two changes are to localize the trace losses before summation
+and to strengthen the scalar comparison by $3\cdot10^{-5}$.
+
+\paragraph{Local charges.}
+Use [ZC]'s notation, $D_r=\operatorname{Tr}Y(r)^2$,
+$D_0=\sum_{r\ {\rm odd}>0}D_r=2M_1>0$ (the subscript zero denotes the total).
+Retain their seven Gram rows and their upward-rounded pure coefficients
+$b_{ip}$, with row index suppressed. Before summing instances, expand
+the nonnegative trace expression of a row with the signed zero relations
+as in [ZC, Section 3]. Write $c_w$ for each remaining mixed coefficient
+after removal of pure powers. If $w$ contains $k_i$ copies of $Y(r_i)$
+and $k=\sum k_i\ge2$, then
+\[
+ |\operatorname{Re}\operatorname{Tr}w|\le \sum_i (k_i/k)D_{r_i}.
+\]
+Indeed select any two distinct occurrences, cyclically split the word
+into two factors each starting with a selected letter, and use
+Hilbert--Schmidt Cauchy--Schwarz and operator contractivity for all
+other letters. The geometric mean of the two corresponding $D$'s is
+at most their arithmetic mean. Average over all pairs.
+Thus, putting $e_i=\sum_w |c_w|k_i/k$ in each row, we have
+\[
+ \sum_{\rm instances}\sum_{i,p} b_{ip}\operatorname{Tr}Y(r_i)^{2p}
+ \ge -\sum_{r>0\ {\rm odd}} E_r D_r,\qquad
+ E_r=\sum_{\rm instances}\sum_{i:r_i=r}e_i .
+\]
+Absolute convergence follows from the same estimate and finite overlap.
+The first six triples end at 41; the seventh contributes on progressions
+$1+14s+2sn$ for $s=1,2,4$, $n\ge0$. Hence $E_r$ is periodic modulo
+eight from 57 onward. Exact expansion in \texttt{localize.py} gives
+\[
+ \max E_r=E_{21}=
+ \frac{5726376778620239851020679}{1419488056394367981952274792448}
+ <0.0000040342 .
+\]
+
+\paragraph{Tighter scalar comparison.}
+Replace each original [ZC] density $P_r(t)$ by
+$P_r(t)+\epsilon t$ with $\epsilon=0.00003$, i.e. start from
+$t^2-0.72307t$ before adding the identical pure coefficients.
+Since $\epsilon>0$ and $t\ge0$, proving nonpositivity of the new
+sum is a stronger comparison: the added term is $+\epsilon M_1$.
+Below $f_r,g_r$ refer to these new densities evaluated at
+$t=u^2$, $u=(1-x^2)/(1+x^2)$ and their derivatives $-x\partial_x$,
+respectively, extended by zero beyond $x=1$.
+We require $\sum_{r\ge1} f_r(r/a)\le0$ and
+$\sum_{r\ge l} g_r(r/a)\le0$ for every odd $l\ge3$, all sums on odd
+frequencies. For $1\le a\le3$ this follows from $t(1/a)\le16/25$
+and no corrections at $r=1$.
+
+For $3\le a\le2001$ the exact test in \texttt{chords.py} gives
+1490 accepted subintervals, maximum depth seven. In detail, for each
+odd cell $[s,s+2]$ count the terms $r\le s$ in the relevant sum,
+say $m$. On a subinterval $[A,B]$ round each endpoint summand up to
+a multiple of $10^{-12}$ and add $Km(B-A)^2/(8A^2)$ to the larger
+endpoint sum. Bisect unless all such bounds are nonpositive.
+Here $K=4,11$ respectively: writing $D=(1-u^2)\partial_u$, the
+second derivative in $a$ of a summand $p(u)$ is
+$(D^2-D)p/a^2$. The code bounds its numerator by the largest absolute
+Bernstein coefficient on $[0,1]$; the interpolation remainder gives
+the stated test. Activation contributes zero at the endpoint.
+Convexity in $t$ and derivative signs at $0.55,0.02$ are checked for
+every density, so $g_r\ge0$ for $x\le0.38$ and $g_r\le0$ for
+$x\ge0.9$. Thus suffixes with $l\ge0.9B$ need no test.
+
+For $a\ge2001$ use the old estimates directly, not a rounded
+numerical evaluation of the new mean. By [ZC, Section 6] the original
+full sum and derivative suffix from 3 are each bounded above by
+$-0.013-8\cdot10^{-6}(a-2001)$: their constant is nonpositive,
+the leading term is at most $-8\cdot10^{-6}a$, and the remaining
+positive errors decrease. The perturbations add at most
+\[
+ \epsilon(0.43a/2+2)
+\]
+to either sum. Indeed $t$ and $-xt'=2u(1-u^2)$ are nonnegative with
+common integral $2-\pi/2<0.43$ on $[0,1]$ and total variation at most
+two (the second is unimodal with maximum below one). On the grid of
+midpoints of cells of width $2/a$, the discrepancy from the integral
+divided by cell width is at most total variation by comparison with
+each cell average, using the zero extension. This leaves a negative
+bound at 2001 with negative slope.
+Deleting terms with $r/a<0.38$ only decreases the new derivative sum.
+For a suffix starting in $[0.38,0.9]$, [ZC, Section 6] gives the old
+bound $3.23-0.00344a/2$ by their variation and integral estimates.
+There are at most $a/2$ active terms in a suffix from $l\ge3$, so
+the increase is at most $\epsilon a/2$, leaving a negative result.
+Later suffixes are nonpositive termwise.
+
+Finally, for each sorted channel the speed bound makes
+$a_r=r\exp(\operatorname{artanh}\sqrt{T_i(r)})$ nondecreasing.
+The derivative suffix signs mean the tail after $r$ at $a_r$ is
+at least that at $a_{r+2}$. Subtract these tails as in [ZC, Section 4]
+to telescope; the endpoint vanishes by summability of the actual
+transmissions, which dominate the comparison transmissions there.
+Thus the sum of the new densities is nonpositive. By the graph
+moment identity $\operatorname{Tr}Y(r)^{2p}=2\sum_i T_i(r)^p$ and
+the local charges,
+\[
+ A_*\le -1+\tfrac32(0.72307+E_{21})<0.084611052 .
+\]
+Reproduction: put [ZC]'s \texttt{grams.json} (Git blob
+\texttt{286ee0362c859b54700eaffd4628ceaccb79fb2a}) next to both
+scripts and run \texttt{python3 -B chords.py} with assertions enabled.
+All sign decisions use integers or rational arithmetic.
+\end{document}
