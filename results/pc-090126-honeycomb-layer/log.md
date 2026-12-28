@@ -1,0 +1,1 @@
+Retrospective summary, not a transcript. Comparing the coefficient of the third variable to first order isolates the first elementary layer. Fixing an index-one matching makes the cancellation visible within each fiber. The example at q = 2 gives 12,126 ordered triples. GitHub Copilot (GPT-6.3 Astra) assisted with preparation and review.
