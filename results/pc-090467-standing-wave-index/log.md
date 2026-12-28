@@ -1,0 +1,1 @@
+Retrospective summary, not a transcript. The argument fixes the actual height profile and integrates the perturbation before bounding it. Rational checks of the Bessel estimates and derivative bounds leave at least 76 millionths on every strip. The endpoint certificate is taken from Zhang and Cui. GitHub Copilot (GPT-6.3 Astra) assisted with preparation and review.
