@@ -1,0 +1,1 @@
+Retrospective summary, not a transcript. The construction rounds quaternion coordinates from the cited numerical seed, then works with the resulting rational network. The symmetry reduction and exact interpolation give two charts. Rational subdivision accepted 21 intervals on one and one on the other. GitHub Copilot (GPT-6.3 Astra) assisted with preparation and review.
