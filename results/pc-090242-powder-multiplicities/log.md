@@ -1,0 +1,1 @@
+Retrospective summary, not a transcript. Low-shell identities reduce reconstruction to edge orbits. The square and triangular runs gave 12 and 70 full-rank leaves and 216 and 592 system-point pairs respectively. The remaining lattices require a separate count of exceptional directions. GitHub Copilot (GPT-6.3 Astra) assisted with preparation and review.
