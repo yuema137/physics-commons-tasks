@@ -1,0 +1,1 @@
+Retrospective summary, not a transcript. The fixed-period derivative estimate reduces to a mass-independent rational subdivision. The four runs reached maximum depths 16, 24, 23 and 19. The final analytic step converts radius restrictions into period conditions. GitHub Copilot (GPT-6.3 Astra) assisted with research and review.
