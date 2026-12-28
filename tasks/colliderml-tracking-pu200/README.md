@@ -22,7 +22,7 @@ pip install -r requirements.txt
 python tests/run_tests.py
 ```
 
-`python3 --version` must show 3.12 or newer. The tests need no data and take about a minute. The last line must be `289 of 289 tests passed`.
+`python3 --version` must show 3.12 or newer. The tests need no data and take about a minute. The last line must be `298 of 298 tests passed`.
 
 ## 2. Sample run: five events, from download to verdict (about 3 minutes)
 
@@ -44,7 +44,7 @@ Expected:
 - `{"valid": true, ... "score": null, ... "message": "pipeline test, no score; ..."}`
 
 Sections 1 and 2 were run in new environments (Python 3.12) on macOS arm64, Linux arm64 and emulated Linux x86-64 on 2026-12-23: same predictions and same metrics.
-The final programs were run again on both Linux platforms with these results, using the sample already downloaded, and the tests on all three. Version 1.1.2 also gave the same results, and passed all tests, on a native Linux x86-64 machine (Python 3.12, 2026-12-27). On a busy machine the timing step can take several minutes.
+The final programs were run again on both Linux platforms with these results, using the sample already downloaded, and the tests on all three. Version 1.1.3 also gave the same results, and passed all tests, on a native Linux x86-64 machine (Python 3.12, 2026-12-27). On a busy machine the timing step can take several minutes.
 
 **This is a pipeline test and gives no score.** To see good tracks go through the same path, score the released Kalman-filter tracks
 (`eff_T_50` 95.8, `eff_T_90` 83.4):
@@ -149,30 +149,30 @@ about 10 GPU-hours on an A100 and about 4.5 hours on a node with 128 CPU cores, 
 outside Slurm that the public tool needs, and parallel fits. The version in this package has not been run again from start to end, and the full test set has not been run.
 `paper_split.py` (needs PyTorch) rebuilds the paper's training list.
 
-## 7. Overlap search: opens `ttbar_pu0` for training
+## 7. Overlap search: how the forbidden training events were found
 
-`ttbar_pu0` is closed for training until `overlap_forbidden.json` exists (`task.md` section 5). `overlap_search.py` makes it. First the control, then the search:
+You do not need to run this. `overlap_forbidden.json` in this package is the result of the complete search (`task.md` section 5): 444 `ttbar_pu200` events may not be used for training, and all `ttbar_pu0` events may. To repeat it, first the control, then the search:
 
 ```bash
 python overlap_search.py --control --out overlap-control   # must end with CONTROL PASSED
 python overlap_search.py --out overlap --jobs 8            # all 2,000 files; the same command resumes
-cp overlap/overlap_forbidden.json .                        # only after a complete search
+cmp overlap/overlap_forbidden.json overlap_forbidden.json   # must be equal
 ```
 
 | | Control | Full search |
 |---|---|---|
-| Transfer | 0.22 GB | about 95 GB (four columns of the `particles` files: 73 MB per `ttbar_pu200` file, 22 MB per `ttbar_pu0` file) |
-| Disk in `--out` | 0.3 GB | about 25 GB |
+| Transfer | 0.22 GB | 94 GB (four columns of the `particles` files: 73 MB per `ttbar_pu200` file, 22 MB per `ttbar_pu0` file) |
+| Disk in `--out` | 0.3 GB | 19 GB |
 | Memory | 1.3 GB per process | 3.5 GB, or 1.7 GB + 1.3 GB per process if that is more: 12 GB with 8 processes |
-| Time | about 1 minute | about 4 core-hours, plus the transfer: 2 to 3 hours with 8 processes at 50 MB/s |
+| Time | about 1 minute | about 40 core-hours for the comparison, plus the transfer: about 6 hours with 8 processes (estimate) |
 
-The figures for the full search are extrapolated from single files and from an index of full size; **it has not been run**. No GPU is needed. More processes make the transfer faster, if the network allows it.
+We ran the full search with 48 processes on a node with 128 CPU cores; the comparison took 50 minutes. No GPU is needed. With 48 processes Hugging Face refused some downloads (HTTP 429, too many requests); 6 processes worked. Files that failed are read again by the next call.
 
 - The control compares two files of `pileup_only_pu0`, which is known to share collisions with `ttbar_pu200`, with two files of `ttbar_pu200`. It expects 4,926 of 7,738 collisions in 32 events for files 500 and 900, and 3,707 of 7,725 in 24 events for files 42 and 414.
   These numbers come from `tests/overlap_brute_force.py`, a literal program that shares no code with the search (same author). `task.md` section 5 has the rule, the files and the events.
 - Every finished file is kept. After an interruption or a network error, run the same command again. Exit code 0 means complete, 1 means run again, 3 means that only a part was asked for (`--pu200 0-9 --pu0 0-9`) and that no list was written.
 - Files that are already on disk are used with `--data DATA`; the program looks for `DATA/data/ttbar_pu200_particles/train-00000-of-01000.parquet` and so on. It does not compute their checksums; `download.py` does. Files trimmed by `download.py --trim` are not used, because they lack the other events.
-- `overlap_report.txt` has the counts, `overlap_report.json` also every matching pair. Please send both with the list. Check that the report says `COMPLETE`, 12000 of 12000 validation and test events, 100000 events of `ttbar_pu200` and 1000000 of `ttbar_pu0`.
+- `overlap_report.txt` has the counts, `overlap_report.json` also every matching pair. Check that the report says `COMPLETE`, 12000 of 12000 validation and test events, 100000 events of `ttbar_pu200` and 1000000 of `ttbar_pu0`.
 
 ## Data and citation
 

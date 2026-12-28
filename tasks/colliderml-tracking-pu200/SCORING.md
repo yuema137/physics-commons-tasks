@@ -1,6 +1,6 @@
 # Scoring definition of `colliderml-tracking-pu200`
 
-Scoring version 1.1.2, 2026-12-27. This text defines the verdict, from file bytes to level. Any program in any language that
+Scoring version 1.1.3, 2026-12-27. This text defines the verdict, from file bytes to level. Any program in any language that
 follows it gives the same verdict. `check.py` is one such program; if it differs from this text, the text decides and the
 program is corrected. `conformance/vectors.json` holds test values (section 11).
 
@@ -89,8 +89,9 @@ Every field is required unless the table says otherwise. Fields that are not in 
 
 `timing.json` (Speed only) is described in section 7.
 
-`overlap_forbidden.json` is a file of this package, not of a submission. It does not exist yet. It will be one object with a data set name as key and a list of integers, the forbidden event ids of that data set, as value:
-`{"ttbar_pu0": [2, 17], "ttbar_pu200": []}`. A data set without a key has no forbidden event.
+`overlap_forbidden.json` is a file of this package, not of a submission. It is one object with a data set name as key and a list of integers, the forbidden event ids of that data set, as value, for example
+`{"ttbar_pu0": [2, 17], "ttbar_pu200": []}`. A data set without a key has no forbidden event. The published file has 444 events of `ttbar_pu200` and none of `ttbar_pu0`; its SHA-256 is
+`e0c918e12baf33a76a39cc6ad2a3446ebc5c4fe6582481b3dec12a6a33a5dfa3`. If the file is missing or has another hash, there is no verdict. The list applies to `training_manifest.json`, not to the training of declared public weights or of the public module map.
 
 **When is `trained` true?** If any number that the method uses was chosen by a program that used data. This includes a fit and a grid search, not only a neural network. Cuts set by hand do not count, but `what_was_tried` must describe
 them. Public weights and the public module map do not count if they are declared and used unchanged. The validation events are there for tuning: a grid search or the choice of a threshold on them is `choose`, also if it is
@@ -106,7 +107,7 @@ The submission is refused if:
 11. `statement.json` is not as in the table;
 12. `compute.json` is not as in the table;
 13. the text of one of these four files contains `EXAMPLE TEXT` or `EXAMPLE NAME`, in capitals, anywhere: also inside a longer text, and also in a field that is not in the tables. In a pipeline test this gives only a note;
-14. `training_manifest.json` is not as in the table; or a listed number is not in 0 .. 10⁷ − 1, or first > last; or `ttbar_pu0` is used while `overlap_forbidden.json` does not exist; or an event is on the list of its own data set in
+14. `training_manifest.json` is not as in the table; or a listed number is not in 0 .. 10⁷ − 1, or first > last; or `ttbar_pu0` is used without a list (this occurs only in the conformance vectors, where the list can be null); or an event is on the list of its own data set in
     `overlap_forbidden.json`; or an event of `ttbar_pu200` is above 99,999, is one of the 10,000 test events (also 31298 and 89521), or is a validation event with `use` = `fit`. The test and validation lists are lists of `ttbar_pu200` events. The same number in `ttbar_pu0` is another event;
 15. for Speed, `timing.json` is missing, is not such a JSON object, or breaks the table of section 7. On the Accuracy track it is not read.
 
@@ -422,3 +423,4 @@ For this reason the efficiency after the fit and the resolutions are **reported,
 | 1.1 | first strict definition; see `CHANGES-v1.1.md` for the differences from `task.md` 1.0 and their effect |
 | 1.1, note of 2026-12-24 | note on ties in section 5 (package version 1.1.1). No rule, limit or vector changed |
 | 1.1.2 | four groups of limits of section 10: Accuracy L2 of `eff_T_90` from 93.01 to 92.55; Speed L2 of `R` from 10 to 8; `duplicate_rate_high_pT` of Accuracy L2 to L4 from 0.92 to 0.20; `eff_eta0_90` to `eff_eta4_90` of Accuracy L2 to L4 from 93.49 / 91.94 / 86.97 / 93.83 / 95.84 to 93.03 / 91.52 / 86.16 / 93.39 / 95.65. No other rule or limit changed. The vectors that depend on these limits were made again |
+| 1.1.3 | the forbidden list of rule 14 is published: 444 training events of `ttbar_pu200` are refused, and `ttbar_pu0` is open. No limit or formula changed. In the vectors only the version changed |

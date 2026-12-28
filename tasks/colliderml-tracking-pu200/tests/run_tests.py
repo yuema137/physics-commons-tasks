@@ -124,7 +124,24 @@ def main():
 
     # --- lists and manifests, with the real split
     split_check.check_lists(REAL_SPLIT)
-    split_check.self_test(REAL_SPLIT)
+    listed = split_check.load_forbidden()
+    test("self-test with the published list", split_check.self_test(REAL_SPLIT, listed) == 87556)
+    test("published list: sizes", {k: len(v) for k, v in listed.items()} == {"ttbar_pu200": 444, "ttbar_pu0": 0})
+    test("published list: sorted, different, no validation or test event", listed["ttbar_pu200"] == sorted(set(listed["ttbar_pu200"]) - set(REAL_SPLIT["test"]["event_ids"]) - set(REAL_SPLIT["validation"])))
+    for use in ("fit", "choose"):
+        test(f"every published forbidden event is refused: {use}", all(refuses(split_check.check_manifest, {"samples": [{"sample": "ttbar_pu200", "use": use, "events": [e]}]}, REAL_SPLIT, listed)
+                                                                       for e in listed["ttbar_pu200"]))
+    test("ttbar_pu0 is open with the published list", not refuses(split_check.check_manifest, {"samples": [{"sample": "ttbar_pu0", "use": "fit", "events": [[0, 999999]]}]}, REAL_SPLIT, listed))
+    keep, folder = split_check.FORBIDDEN_FILE, tempfile.mkdtemp(prefix="cml_list_")
+    try:
+        split_check.FORBIDDEN_FILE = os.path.join(folder, "overlap_forbidden.json")
+        test("missing forbidden list: refused", refuses(split_check.load_forbidden))
+        with open(split_check.FORBIDDEN_FILE, "w", encoding="utf-8") as f:
+            json.dump({"ttbar_pu200": listed["ttbar_pu200"][1:], "ttbar_pu0": []}, f)
+        test("changed forbidden list: refused", refuses(split_check.load_forbidden))
+    finally:
+        split_check.FORBIDDEN_FILE = keep
+        shutil.rmtree(folder)
     for name, edit in (("test", lambda s: s["test"]["event_ids"].__setitem__(0, 1)), ("validation", lambda s: s["validation"].pop())):
         s = copy.deepcopy(REAL_SPLIT)
         edit(s)
@@ -674,6 +691,13 @@ def whole_path(tmp):
     pq.write_table(pa.table(t.columns + [t["hit_id"]], names=t.column_names + ["hit_id"]), os.path.join(sub, "run0.parquet"))
     code, out = call(check, [sub, "--inputs", inputs, "--data", data, "--out", os.path.join(tmp, "m.json")])
     test("refused: column twice", code == 1 and "more than one column hit_id" in out, out)
+    keep, split_check.FORBIDDEN_FILE = split_check.FORBIDDEN_FILE, os.path.join(tmp, "none.json")
+    try:
+        with contextlib.redirect_stderr(io.StringIO()):
+            code, out = call(check, [sub, "--inputs", inputs, "--data", data, "--out", os.path.join(tmp, "m.json")])
+    finally:
+        split_check.FORBIDDEN_FILE = keep
+    test("missing forbidden list: exit code 2, no verdict", code == 2 and '"valid"' not in out, (code, out))
     for name, i, d in (("inputs", tmp, data), ("data", inputs, tmp)):
         r = subprocess.run([sys.executable, os.path.join(ROOT, "check.py"), sub, "--inputs", i, "--data", d], capture_output=True, text=True)
         test(f"wrong --{name}: one sentence, exit code 2", r.returncode == 2 and r.stdout == "" and len(r.stderr.splitlines()) == 1

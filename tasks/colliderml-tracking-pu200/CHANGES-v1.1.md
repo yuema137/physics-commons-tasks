@@ -1,5 +1,21 @@
 # Changes
 
+## Version 1.1.3, 2026-12-27
+
+Some training events contain pileup collisions that also occur in test events. They are now forbidden for training. No limit, formula or test event changed; the scoring version is 1.1.3 because manifests with these events are now refused.
+
+| Part | Change |
+|---|---|
+| `task.md` section 5 | The statement that pileup is not reused is removed. It came from the dataset card, which was corrected on 2026-12-24 (revision `a922d4f3196247a5c57a562d2b38f68c5efade68`). Result of the full overlap search added |
+| `overlap_forbidden.json` | new: 444 events of `ttbar_pu200`, none of `ttbar_pu0`. 87,556 `ttbar_pu200` events stay free for training |
+| `ttbar_pu0` | open for training. It was closed until this search was complete |
+| `split_check.py`, `check.py` | enforce the list. They do not run if the file is missing or changed. The self-test also plants forbidden events |
+| Released checkpoints and the public module map | may still be used as before. The checkpoints were trained on 390 of the 444 events; no effect is seen |
+| `task.md` section 9, meaning of Accuracy L4 | "30% more signal events" replaced by "up to about 8% more events with six well-measured tracks". The old number counted every particle without a tight match as lost, but 98.9% are found at the loose match. The limits of L4 are unchanged |
+| `task.md` section 9, Speed | new: comparison with the trigger software that CMS plans (arXiv:2609.20135). The limits are unchanged |
+| `README.md` section 7 | measured cost of the search instead of the estimate |
+| Conformance vectors | only the version changed |
+
 ## Version 1.1.2, 2026-12-27
 
 Limits changed in four places; the scoring version is 1.1.2. No other rule, limit or formula changed.

@@ -10,7 +10,7 @@ import math
 
 import numpy as np
 
-SCORING_VERSION = "1.1.2"
+SCORING_VERSION = "1.1.3"
 
 # --- constants (SCORING.md section 3); binary64 values given in hexadecimal --------------------------------------
 SINH2_ETA = [0.0] + [float.fromhex(h) for h in (

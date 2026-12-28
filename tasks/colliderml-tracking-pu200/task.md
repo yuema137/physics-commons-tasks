@@ -1,6 +1,6 @@
 # Track finding at pileup 200 on ColliderML: more complete tracks, or good tracks fast enough for a trigger
 
-Version 1.1.2, 2026-12-27. "Not yet computed" marks values that nobody has measured; the procedure is given. Section 14
+Version 1.1.3, 2026-12-27. "Not yet computed" marks values that nobody has measured; the procedure is given. Section 14
 lists what is not yet available. `SCORING.md` defines the scoring exactly and decides in case of doubt; `README.md` gives
 the commands; `CHANGES-v1.1.md` lists the changes. The place of every number is in `sources.md`. "Our own
 pre-publication test" means a check we made on part of the released data; method and sample are given.
@@ -15,7 +15,7 @@ pre-publication test" means a check we made on part of the released data; method
 | Kind | `reconstruction` |
 | Data origin | `released simulation` (ColliderML Release 1, Geant4, used as released) |
 | Proposer(s) | Yue Ma &#124; Halıcıoğlu Data Science Institute, University of California San Diego &#124; &#124; yuema137 &#124; proposer |
-| Version | 1.1.2, 2026-12-27 (scoring version 1.1.2) |
+| Version | 1.1.3, 2026-12-27 (scoring version 1.1.3) |
 
 | Track | Ranked quantity | L1 | L2 | L3 | L4 |
 |---|---|---|---|---|---|
@@ -74,10 +74,11 @@ knowledge, but its code is public and can be run as it is.
 
 - *Trigger.* CMS plans for its Phase-2 high-level trigger to analyse the full Level-1 output, up to 750,000 events per
   second. One event per 275 ms, about the best published accuracy here, would need about 206,000 GPUs to track all of
-  them. One event per 1 ms would need about 750. In the CMS study we cite, the legacy tracking sequence takes about 50%
-  of the high-level trigger computing budget.
-- *Physics reach.* The best published method misses 6.7% of the target particles at the tight level. An analysis that
-  needs many tracks at once pays this loss once per track (section 9).
+  them. One event per 1 ms would need about 750. CMS already plans much faster software than the research models here;
+  section 9 compares the Speed levels with that plan.
+- *Physics reach.* With allowed inputs the best published method misses 7.15% of the target particles at the tight level, but
+  only 1.1% at the loose level (1,000 events, section 10). Most of the tight losses are tracks with missing or wrong hits. Their momentum and
+  origin are measured less well. An analysis that needs many well-measured tracks pays this once per track (section 9).
 
 This differs from the TrackML dataset. ColliderML uses full Geant4 simulation and has about twice as many hits per
 event, with many more low-momentum and displaced particles.
@@ -87,7 +88,7 @@ event, with many more low-momentum and displaced particles.
 | Field | Value |
 |---|---|
 | Source | Hugging Face, `CERN/ColliderML-Release-1`; no login needed |
-| Record and version | DOI 10.57967/hf/7269, revision `85c02c115f661ba9d9380e157319189fb3c0167b` (2026-12-22) |
+| Record and version | DOI 10.57967/hf/7269, revision `85c02c115f661ba9d9380e157319189fb3c0167b` (2026-12-22). The dataset card was corrected later, in revision `a922d4f3196247a5c57a562d2b38f68c5efade68` (2026-12-24), without a change of the data (section 5) |
 | Main sample | `ttbar_pu200`: 100,000 top-pair events at 14 TeV, mean pileup 200, event ids 0 to 99,999, 1,000 files per table, 100 events per file |
 | Tables used | `tracker_hits` (0.709 TB), `particles` (0.785 TB), `tracks` (0.014 TB) |
 | Other samples of the release | not used. Only the training samples named in section 5 are allowed |
@@ -164,7 +165,7 @@ the test set was evaluated.
 |---|---|
 | **Test** | the published list of arXiv:2612.25133: `configs/events/ttbar_pu200_test.json`, tag `v1.2.1-paper`, SHA-256 `84e2a7c9eb15d8a89d53915d16e557a3b0be0c06a4ddee76e38b19a9521d620e`, 10,000 ids. **9,998 are scored**: events 31298 and 89521 are excluded, as in the paper, which names measurements without truth associations as the reason |
 | **Validation** | the 2,000 smallest `ttbar_pu200` ids from 90,000 upwards that are not on the test list. They run from 90000 to 92228. SHA-256 of the list written as compact JSON: `dd3a478d2c0a24ef43f1d828e14951bd2793bbb05b08bd892afe7dd17612d43d` |
-| **Training** | the other 88,000 `ttbar_pu200` events; and `ttbar_pu0` events once the overlap list below is published |
+| **Training** | the other 88,000 `ttbar_pu200` events without the 444 of `overlap_forbidden.json`, so 87,556 events; and all `ttbar_pu0` events. SHA-256 of the file: `e0c918e12baf33a76a39cc6ad2a3446ebc5c4fe6582481b3dec12a6a33a5dfa3` |
 
 **Hits without a particle.** In 5 of 500 events of our own test, 1 to 16 hits have a particle id that is missing from
 `particles`; one of the 5 is a scored test event. Such events stay in the test and validation sets. The hits belong to no
@@ -181,12 +182,14 @@ two pairs of files:
 | 42 (420,000 to 429,999) | 414 (41,400 to 41,499) | 7,725 | 3,707 | 24 between 41,473 and 41,499 |
 
 File k is `train-<k, five digits>-of-01000.parquet` in `data/pileup_only_pu0_particles` or `data/ttbar_pu200_particles`, at the revision
-of section 3. Five of these events are test events (41479, 41483, 41493, 90025, 90037). The dataset card says that pileup is not
-reused in other `pu200` events, and our partial reads agree with that. The remaining samples have not been checked in
+of section 3. Five of these events are test events (41479, 41483, 41493, 90025, 90037). The remaining samples have not been checked in
 full, so they are not allowed either.
 
-**Overlap search.** It must finish before `ttbar_pu0` is opened for training, and it also tests the card's statement for
-`ttbar_pu200`:
+**Some pileup collisions occur in two `ttbar_pu200` events.** Up to version 1.1.2 this section quoted the dataset card, which said that
+pileup is not reused, and called our partial reads consistent with that. The card was corrected on 2026-12-24 (revision
+`a922d4f3196247a5c57a562d2b38f68c5efade68`): the random seeds of some production runs overlap, so about 1.3% of the pileup
+interactions in `ttbar_pu200` also occur in another event of the sample, and some events share most of their pileup. We therefore
+searched all `ttbar_pu200` and `ttbar_pu0` events for collisions of the validation and test events:
 
 1. For each collision (`vertex_primary` value) of each event, take the energies of its particles with `primary` true, as
    exact float32 values, sorted.
@@ -196,16 +199,35 @@ full, so they are not allowed either.
    means the same 32 bits; there is no tolerance for rounding. A value that occurs several times counts as often as it
    occurs in both lists. The order, the event number and the number of the collision do not matter. Collisions with fewer
    than 5 primary particles are skipped (our choice).
-4. Every training event with a match goes on a published forbidden list, `overlap_forbidden.json`.
+4. Every training event with a match is on the forbidden list, `overlap_forbidden.json`. It may be used neither to fit nor to choose.
 
 The program is `overlap_search.py`; section 7 of `README.md` has the commands. It writes the list only after a complete
 search. A copy whose energies were all recomputed or rounded would not be found.
 
-Status: not yet run in full. In our own pre-publication test on part of the files we found no repeated
-collision among 1,800 `pu200` events, and no shared hard scatter between 20,000 `ttbar_pu0` and 1,100 `ttbar_pu200`
-events. The second result still allows a randomly spread overlap of up to about 14% (95%).
-This early test compared only the two largest energies and the number of primary particles of each collision, not the rule
-of step 3. In the two file pairs above, that short key missed 3 of 8,633 matches.
+**Result of the full search** (all 100,000 `ttbar_pu200` and 1,000,000 `ttbar_pu0` events, against all 12,000 validation and test events):
+
+| | Events with a match | Share of the event's collisions that match: over 1% | over 10% | over 50% | over 90% |
+|---|---|---|---|---|---|
+| `ttbar_pu200` training events, of 88,000 | **444** | 443 | 398 | 245 | 70 |
+| Scored test events that match a training event, of 9,998 | **258** | 258 | 258 | 245 | 218 |
+| Scored test events that match another test event, of 9,998 | 49 | 49 | 42 | 15 | 2 |
+| Validation events, of 2,000 | 0 | 0 | 0 | 0 | 0 |
+| `ttbar_pu0` events, of 1,000,000 | 0 | 0 | 0 | 0 | 0 |
+
+The share is counted over collisions with at least 5 primary particles. No hard scatter of a validation or test event occurs in another event; all matches are pileup.
+
+**The generated particles are repeated, not the hits.** We compared ten pairs of events in detail, eight of them a training and a test event.
+98.3% of the primary particles in their matching collisions have exactly the same energy and momentum in both events. But each collision was placed at another point along the beam, typically
+50 mm away, and the detector simulation ran separately. Of 48,119 such particles with at least 7 hits, none has the same hits in both events.
+So a model cannot copy the hits of a test event from training. It could at most learn which particles a collision contains.
+The matching collisions are 2.4% of all collisions in the scored test events. Even if a model found every particle in them, ε(T, 0.9) would rise by
+about 0.17 pp (2.4% of the 7.15% that GraphMF-kNN misses with allowed inputs; our estimate). We forbid the 444 events all the same, because this costs only 0.5% of the training data.
+The test set is unchanged. Test events that match each other only make the events slightly less independent: 0.2% of the collisions, with different hits.
+
+**The released checkpoints** were trained before this list existed, on 390 of the 444 events (by our rebuild of the training list, see below). They and the public module map
+may still be used as section 9 says; the list applies to training done for a submission. We see no effect: in our 1,000 test events (section 10), 19 match a training event of the paper.
+Without these 19, ε(T, 0.9) changes by −0.008 ± 0.006 pp for GraphMF-kNN and by −0.005 ± 0.005 pp for the GNN, with allowed inputs. In the matching collisions both models find as many
+particles as in the other collisions of the same events: the difference is +0.5 ± 0.6 pp for GraphMF-kNN and −0.1 ± 0.7 pp for the GNN, also with allowed inputs. No limit of section 9 changes.
 
 **What the published baselines did.** The 128 events that the paper used to compare checkpoints and set thresholds lie
 inside its test list. They are 1.3% of it, so any effect is small. The checker also reports results on the 9,870 scored
@@ -220,8 +242,8 @@ of the released checkpoints are therefore probably too good, except on those 235
 **Leaderboard models.** The ColliderML leaderboard holds out ids 90,000 to 99,999, and only 1,049 of our test events are
 in that range. Models trained for it have normally trained on our test events and are not eligible.
 
-`split_check.py` confirms the list hashes and sizes, checks that training ids are disjoint from validation, test and
-forbidden ids, and tests itself with a planted test id.
+`split_check.py` confirms the hashes of the three lists and the sizes of the split, checks that training ids are disjoint from validation, test
+and forbidden ids, and tests itself with a planted test id and a planted forbidden id. `check.py` does not run without the published `overlap_forbidden.json`.
 
 ## 6. Ground truth
 
@@ -478,10 +500,12 @@ Accuracy L2, where every limit applies to the mean over the reported runs.
   92.85% are our measurement on 1,000 test events (section 10). Before version 1.1.2 the limit was 93.01%, from the published
   93.31%. That number includes the hit order of the files, which this task forbids as input, and has no clean-up.
 - **L3** is a clear step, about 1 pp above the best published value and 1.5 pp above the reference of L2. This limit has not been changed.
-- **L4** would be an important advance for collider physics. *Illustrative conversion:* if a final state needs six
-  tracks and each is found independently with the efficiency of section 7, going from 93.31% to 97.5% changes the
-  acceptance by (0.975/0.9331)⁶ = 1.30. That is 30% more signal events from the same collisions. It is not a physics
-  result: real analyses use other track requirements, losses are correlated, and background grows too.
+- **L4** would remove about two thirds of the present losses at the tight match, from 7.15% to 2.5%. Its main effect is on the quality of the tracks, not on the number of
+  particles found: at the loose match GraphMF-kNN already finds 98.9%. *Illustrative conversion from our 1,000 events:* we fitted all its tracks. At 1 to 2 GeV, tracks
+  that pass only the loose match have a 1.6 times wider pT error, and their d0 is off by more than three widths three times as often (14.6% against 4.7%). We call a particle
+  well measured if its track passes the fit and d0, z0 and pT are within three widths of the tight tracks (our definition). Now 87.3% of the target particles are well measured; with
+  97.5% at the tight match it would be 88.5%. If a final state needs six well-measured tracks, that is up to about 8% more signal events from the same collisions, (0.885/0.873)⁶ = 1.08. This is an upper estimate and not a
+  physics result: it assumes that the additional tight tracks are measured as well as the present ones, and that the tracks are independent. Before version 1.1.3 this text said 30%. That number counted every particle without a tight match as lost.
 
 Whether L4 can be reached with the public hits is unknown. For comparison, with cluster features that are not public the
 paper's best model reaches about 95.1% overall and 93.0% at high momentum. The CKF tracks reach 93.2% at high momentum,
@@ -522,6 +546,23 @@ at pileup 200. We assume that every accepted event is tracked in full, that GPUs
 simulated detector stands in for the real one. So these are orders of magnitude, not a CMS estimate. CMS gives 12.5 µs
 as the maximum Level-1 latency. That limit is for the custom electronics *before* this step, and is not a time limit for
 this task.
+
+**Comparison with the CMS plan.** The CMS Phase-2 trigger software is a fairer reference than a research model. arXiv:2609.20135 (Fig. 6) gives the time of one logical CPU core for a
+simulated top-pair event at 14 TeV and pileup 200, measured on a node with 128 logical cores (AMD EPYC 7763) and two NVIDIA T4 cards. The nodes are our own estimate:
+
+| CMS configuration | Whole trigger reconstruction | Pixel and tracking steps, read off the figure by us | Nodes for the pixel and tracking steps at 750,000 events per second |
+|---|---|---|---|
+| Legacy tracking, CPU only | 8.5 s | about 3.9 s | about 23,000 |
+| New tracking, CPU only | 7.7 s | about 3.1 s | about 18,000 |
+| New tracking, with GPUs | 5.6 s | about 0.86 s of CPU time | about 5,000, each with two T4 |
+
+Against this, L2 (94,000 H100 cards) is not competitive for a trigger, L3 (7,500 cards) has about the size of the CMS plan, and L4 (750 cards) would be clearly smaller. Only the order of magnitude has meaning:
+
+- *The same:* top-pair events at 14 TeV with a mean pileup of 200, in simulation; the assumed event rate; machines that do nothing else.
+- *Hardware:* an H100 is a much larger card than a T4. We compare numbers of machines, not cost or power. CMS does not give the GPU time separately, so the 5,000 nodes count only CPU time.
+- *Detector:* the CMS tracker is another detector. Its outer modules pair hits and so remove low-momentum particles early. ColliderML has no such pairs.
+- *Scope:* the CMS steps go from seeds to fitted tracks with track parameters. Here the clock runs from hits to hit lists, without a track fit.
+- *Quality:* CMS shows efficiencies for hard-scatter particles above 0.9 GeV and counts a track as matched above 75% of its hits. The definitions here are stricter, and count pileup particles too.
 
 **Engineering counts.** A faster complete process is the goal, so better kernels, lower precision, quantisation and
 removed overhead are all valid gains.
@@ -728,7 +769,7 @@ the definitions handle them.
 
 | Risk | Rule |
 |---|---|
-| Training data that share collisions with test events | list of allowed samples and overlap search (section 5) |
+| Training data that share collisions with test events | list of allowed samples, and a list of 444 forbidden training events from a full search (section 5) |
 | Several versions of one track | duplicate clean-up (7.1), duplicate limits, high-pT duplicate rate |
 | A lucky training seed | at least 3 runs, and bounds that include the spread between runs (7.5) |
 | Incomplete timing | one clock for the full process on a named card (7.4) |
@@ -741,8 +782,6 @@ the definitions handle them.
 
 - **Reference runs on the full test set.** The released checkpoints were run on 1,000 of the 9,998 scored events
   (section 10).
-- **Full overlap search** (section 5) and its list `overlap_forbidden.json`. The program exists and is tested on a few
-  real files and on planted overlaps. Until the list is published, `ttbar_pu0` may not be used for training.
 - **Values on the full test set** for GraphMF-kNN, the GNN and their merge after the duplicate clean-up, including the
   high-pT duplicate rate.
 

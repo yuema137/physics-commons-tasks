@@ -616,7 +616,7 @@ def generator():
 
 
 def main():
-    v = {"scoring_version": "1.1.2", "constants": constants(), "limits": limits(), "selection": selection(), "rows": rows_cases(),
+    v = {"scoring_version": "1.1.3", "constants": constants(), "limits": limits(), "selection": selection(), "rows": rows_cases(),
          "files": files(), "events": events(), "metrics": metrics(), "levels": levels(), "verdicts": verdicts(),
          "throughput": throughputs(), "agreement": agreements(), "quantiles": quantiles(), "documents": documents(), "generator": generator()}
     with open(os.path.join(HERE, "vectors.json"), "w", encoding="utf-8") as f:

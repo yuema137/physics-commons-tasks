@@ -266,7 +266,11 @@ def run(a):
     full = {x["event_id"] for x in emap["events"]} == test
     if emap["split"] == "test" and not full:
         print("note: the inputs do not cover the whole test list")
-    s, compute, timing = check_documents(read_texts(a.submission), split, split_check.load_forbidden(), full)
+    try:
+        forbidden = split_check.load_forbidden()
+    except Refusal as why:                                        # a fault of this copy of the package, not of the submission
+        raise CannotRun(str(why))
+    s, compute, timing = check_documents(read_texts(a.submission), split, forbidden, full)
     paths = [os.path.join(a.submission, r["predictions"]) for r in s["runs"]]
     subsets = [None] * len(paths)
     if timing:

@@ -26,7 +26,7 @@ def main():
     io_.write_json("split.json", {
         "sample": io_.SAMPLE, "dataset": io_.REPO, "revision": io_.REVISION, "test_sha256": TEST_SHA,
         "validation_sha256": VALIDATION_SHA, "test": test, "validation": val,
-        "training": "every other event id of ttbar_pu200 from 0 to 99999 (88,000 ids)"}, None)
+        "training": "every other event id of ttbar_pu200 from 0 to 99999 (88,000 ids), without those of overlap_forbidden.json"}, None)
     print("split.json written:", len(ids), "test,", len(val), "validation")
 
 

@@ -1,6 +1,6 @@
 # Sources for `task.md`
 
-Version 1.1.2, 2026-12-27. Sources were read on 2026-12-23 to 27. "Paper" is arXiv:2612.25133v1
+Version 1.1.3, 2026-12-27. Sources were read on 2026-12-23 to 27. "Paper" is arXiv:2612.25133v1
 (https://arxiv.org/pdf/2612.25133). "Repo" is https://github.com/OpenDataDetector/Track-And-Field-Public at tag
 `v1.2.1-paper`; raw files are under
 https://raw.githubusercontent.com/OpenDataDetector/Track-And-Field-Public/v1.2.1-paper/ . "Card" is the README of
@@ -16,13 +16,17 @@ test" means our own pre-publication test on part of the released data, listed ne
 | About twice the hits of TrackML; more low-momentum and displaced particles | Paper, section 3 and Fig. 1 |
 | Level-1 accept rate up to 750 kHz at pileup 200 (500 kHz at 140; 100 kHz in Phase 1); high-level trigger analyses the full Level-1 output; high-level output 7.5 kHz; maximum Level-1 latency 12.5 µs, custom electronics | T. R. Fernandez Perez Tomei on behalf of the CMS Collaboration, PoS ICHEP2022 209, https://arxiv.org/pdf/2211.03684, section 1 and Table 1 (read in full text). It cites the CMS DAQ-HLT Technical Design Report, which we did not open |
 | GPUs needed: 750; 7,500; 93,750; 206,250 at 1, 10, 125, 275 ms | Derived: 750,000 per second × time per event. Assumes one event at a time and full use of each GPU |
-| (0.975/0.9331)^6 = 1.30 | Derived |
+| CMS trigger: 8,482, 7,674 and 5,598 ms per event and logical core; node with 128 logical cores and two T4; matching above 75% of the hits; hard-scatter particles above 0.9 GeV | arXiv:2609.20135, Fig. 6 (printed totals), section 3.4, start of section 3, labels of Figs. 3 to 5 |
+| Pixel and tracking steps about 3.9, 3.1 and 0.86 s | Read by us off the bars of Fig. 6. Consistent with Table 1 (pixels -6% and -93%, tracking -35% and -64%) |
+| About 23,000, 18,000 and 5,000 nodes | Derived: 750,000 per second × time / 128 cores |
+| (0.885/0.873)^6 = 1.08 | Derived from own test 24, with unrounded 0.8847 and 0.8734 |
 
 ## Data
 
 | Statement | Place |
 |---|---|
-| DOI, CC BY 4.0, sample table, event counts, pileup not reused | Card, "Available Data" and citation block |
+| DOI, CC BY 4.0, sample table, event counts | Card, "Available Data" and citation block |
+| Some pileup occurs in two events: 1.3% of the interactions of `ttbar_pu200`; overlapping random seeds | Card at revision `a922d4f3196247a5c57a562d2b38f68c5efade68` (2026-12-24), text after the sample table. It replaces the statement that pileup is not reused. That revision changes only the card |
 | Not gated; revision `85c02c11...` | https://huggingface.co/api/datasets/CERN/ColliderML-Release-1 and `/commits/main` |
 | Table sizes 0.709, 0.785, 0.014 TB; 1,000 files each | API `/tree/main/data/ttbar_pu200_<table>?limit=1000`, sum of `size` |
 | 100 events per file; column names and types | Parquet footers of `train-00000-of-01000.parquet` for the three tables, at the pinned revision |
@@ -123,6 +127,12 @@ All tests read released files at the pinned revision. No model was trained. Test
 | 16 | Seven orders of the hits made from allowed inputs; the list was written down first, and the best was run once on test events | 450 validation events of files 900 to 904; then the 1,000 test events | validation: 92.996 shuffled, 93.211 to 93.256 for the six sorted orders, 93.542 in file order. Test, by sensor and azimuth (the reference of the L2 and \|η\| limits): 92.85 ± 0.05 |
 | 17 | The neighbour search in 32 bits instead of 16; number of ties | the 450 validation events; ties in 3 events | 93.289 shuffled, 93.276 by sensor, 93.441 in file order. At the first search 96 to 97% of the hits have a tie at the last place |
 | 18 | `example/time_it.py` with the joined programs, batch size 1, 10 passes | the 1,000 test events; A100 with 80 GB, a quarter of a shared node | 4.37 (GNN) and 1.78 (GraphMF-kNN) events per second. GNN: 228.9 ms per event; medians of graph, network and track building 68.6 + 115.5 + 31.4 = 215.5 ms |
+| 19 | `overlap_search.py`, complete | 100,000 `ttbar_pu200` and 1,000,000 `ttbar_pu0` events against 12,000 validation and test events; 1,867,083 collisions in the index | 40,197 matching pairs of collisions, all in `ttbar_pu200`; 444 training events; 258 scored test events that match a training event, with 36,907 of their 1,556,498 collisions; 26 pairs of test events. One pair with 5 or more equal energies fails the rule of half |
+| 20 | Literal count with the functions of `tests/overlap_brute_force.py` | `ttbar_pu200` files 142 and 819, and 337 and 543, all pairs with a validation or test event | 1,948 and 1,311 matching pairs of collisions; the same pairs and the same numbers of equal energies as in test 19 |
+| 21 | Repeated collisions in the whole sample, by a short key (two neighbouring values among the four largest energies) | all 15,562,033 collisions with at least 5 primary particles | 2.7%, with some matches by chance. Over 10% of the collisions repeated: 2.7% of all events and 2.6% of the test events. If only one of the two copies is counted, the share is about 1.3%; this may be how the card counts |
+| 22 | Particles and hits of matching collisions | eight pairs of a training and a test event, drawn at random among pairs with at least 60 matching collisions, and two pairs of test events | 284,689 of 289,568 primary particles have the same energy and momentum. Median distance of the two vertices along the beam 44 to 61 mm, depending on the pair. Of 48,119 of these particles with at least 7 hits in one of the two events, none has the same set of hit positions in both |
+| 23 | Results of tests 14 and 15 without the events that match a training event of the paper | 981 of the 1,000 events | change of the tight efficiency: -0.008 ± 0.006 (GraphMF-kNN), -0.005 ± 0.005 (GNN), allowed inputs |
+| 24 | Fits of the GraphMF-kNN tracks with allowed inputs, compared with the true parameters. Width: half of the central 68% after cuts at three widths. "Well measured": fit passed, and d0, z0 and pT/true pT within three widths of the tight tracks in the same of 20 bins of pT and \|η\| | the 1,000 test events of test 15, particles in T | loose match 98.92%. At 1 to 2 GeV, tight against loose only: fit passed 98.5% and 92.6%; d0 beyond three widths 4.7% and 14.6%; 68% half width of the pT error 0.93% and 1.46%. Well measured: 87.34 ± 0.04% of T; 89.79% with a tight match, 65.45% with a loose match only. At 97.5% tight and unchanged loose efficiency: 0.975 × 0.8979 + 0.0142 × 0.6545 = 88.47% |
 
 Two values are derived from published files, not tested: choosing the better of the two checkpoints in each \|η\| bin
 gives 93.77% (Repo, counts per bin), and the published threshold scan of GraphMF-kNN on 100 events has a largest gain of
@@ -138,7 +148,8 @@ gives 93.77% (Repo, counts per bin), and the published threshold scan of GraphMF
 - Why GraphMF-kNN still depends on the hit order when the neighbour search has 32 bits.
 - The number of tied tracks of the learned methods, and so the effect of the tie rule on their published numbers.
 - The numbers of the track fit on a native x86-64 machine against those of the other platforms. The fit ran there, but we did not compare.
-- The full overlap search of section 5.
+- Whether hits differ in every matching collision. We compared ten pairs of events.
+- Matches among training events. The search covers only pairs with a validation or test event.
 - Whether 97.5% is reachable from the public positions.
 - Which 80,000 events the module map was made from (probably the paper's training events).
 - Seed spread at pileup 200.

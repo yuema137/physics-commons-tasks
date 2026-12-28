@@ -15,7 +15,7 @@ Energies are equal if their binary32 values are the same; a value that occurs se
 Collisions with fewer than 5 primary particles are skipped. No rounding: an energy that differs in the last bit is another energy.
 
 The directory --out gets overlap_report.txt and overlap_report.json. Only a complete search (all files of both data sets) also
-writes overlap_forbidden.json = {data set: [event ids]}. Copy that file next to check.py: this opens ttbar_pu0 for training.
+writes overlap_forbidden.json = {data set: [event ids]}. The package holds the result of the complete search.
 Memory: at most 3.5 GB while an index is built; else 1.7 GB for the index, shared by all processes, and 1.3 GB per process.
 Exit code: 0 complete or control passed; 1 failed, run again; 3 partial search as asked, no list written.
 """
