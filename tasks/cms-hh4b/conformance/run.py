@@ -2,7 +2,7 @@
 Without a file the reference implementation is tested. answers.json: {"runs": [expect, ...], "sets": [expect, ...]} from another program."""
 import json, math, os, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H + '/..'); sys.path.insert(0, H)
-EXACT = {'edges', 'cells', 'transfer', 'transfer_network', 'milestone'}
+EXACT = {'edges', 'cells', 'transfer', 'transfer_network', 'frozen', 'all_regions', 'milestone'}
 
 
 def same(a, b, key=''):

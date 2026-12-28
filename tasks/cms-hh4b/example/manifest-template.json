@@ -3,6 +3,7 @@
  "networks_per_run": null,
  "test_evaluations": null,
  "outside_material": "<none, or a list with sources>",
+ "l3_evidence": {"ablation": "<only for L3 and L4: limit without each new part of the method>", "cost": "<time and hardware for training and for prediction>", "compared_methods": "<other methods tried on validation events, with results>"},
  "training": {"command": "<exact command>", "hardware": "<CPU, GPU, memory>", "hours": null, "seeds": [1, 2, 3], "training_events": null, "choices_made_on": "validation", "final_runs": null},
  "statement": {"tried": "<all methods and settings tried, with the number of runs>", "artefact_checks": "<checks made and results>", "no_test_events_used": null, "no_mixed_events_used": null, "no_validation_events_in_fit": null, "no_forbidden_shortcut": null, "signed_by": "<name>", "date": "<year-month-day>"}
 }

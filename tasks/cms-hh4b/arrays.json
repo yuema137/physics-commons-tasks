@@ -41,6 +41,16 @@
    "top": 14486,
    "signal": 15766,
    "mixed": 266712
+  },
+  "shift": {
+   "top scale": 14286,
+   "top resolution": 14159,
+   "top softjets": 14486,
+   "signal scale": 15597,
+   "signal resolution": 15582,
+   "signal softjets": 15766,
+   "copies of validation events": 165303,
+   "copies of test events": 245082
   }
  },
  "sha256": {
@@ -54,10 +64,17 @@
   "public/val_weight": "f3a22f5552db050f09f995a218e0ada96f7c741966b2c76998a3613aac0d9462",
   "truth/val_label": "c6b8318d7f89d45067f6d035cd6591b6ea007f91ba1f2880af24c184b15836fa",
   "truth/val_weight": "f3a22f5552db050f09f995a218e0ada96f7c741966b2c76998a3613aac0d9462",
-  "public/test_jets": "9a028de026d70564da5293c4d44f992e1791616a58898f4f7f6499daaa29c079",
-  "public/test_njet": "9b8ac138a5c297d0fb1f64a9180b8b11b97a8f1430a3b35018d7fd23a67f68cd",
+  "predict/test_jets": "9a028de026d70564da5293c4d44f992e1791616a58898f4f7f6499daaa29c079",
+  "predict/test_njet": "9b8ac138a5c297d0fb1f64a9180b8b11b97a8f1430a3b35018d7fd23a67f68cd",
   "truth/test_label": "f9639eb0def0423a37526ff6cf054ae9683a04cbd5f10ff582190194e2281991",
   "truth/test_weight": "bfac9ff4a1f35b79f73dba8ba4c8ea5af1c5b410d2655bf559605cc698596a55",
-  "truth/test_group": "fafc4fa65cc263ca4c849d6cd41eaa7a54edfd9176d24eddc6801f42b4c17bf6"
+  "truth/test_group": "fafc4fa65cc263ca4c849d6cd41eaa7a54edfd9176d24eddc6801f42b4c17bf6",
+  "truth/test_region": "cba596a5ee92d738613bdb1482694be2485c3e22f5ae02f5fec5eb08adfb813d",
+  "predict/shift_jets": "b200172696f6100f224fdd40b2df01d2106765de0b96d800330929caca2a0ec6",
+  "predict/shift_njet": "8da149ad56aebaeceddadbb17327e1147fd5130d4497c37be42e0ce9867c46ee",
+  "truth/shift_label": "05e703d256f509f15959b78d42750ceabf55cf90c9b6bca5ce393be76ddb3b4b",
+  "truth/shift_weight": "a7dee6a14678aa9d35ad4f6e2087f3194b54aff5f566a34eec4825d3c3c48df1",
+  "truth/shift_kind": "0671fba2e0a68ed2547c6a628c2c0688db6581e8d69862940455260b0172c0f4",
+  "truth/shift_origin": "5437eb2f7f76936be8b3ceab49548054b1037aa16399b990b64cd462e67222e1"
  }
 }
