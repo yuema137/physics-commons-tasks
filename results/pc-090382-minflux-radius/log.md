@@ -1,0 +1,1 @@
+Retrospective summary, not a transcript. The calculation separates residual frequencies and bounds the denominator pointwise. Both closed radius ranges were covered with Arb on two charts. The proof lists the counts by exclusion test. The earlier upper bound was not improved. GitHub Copilot (GPT-6.3 Astra) assisted with research and review.
