@@ -1,0 +1,131 @@
+Spectral smoothing and reoptimization of a two-glide stirring protocol
+
+Result
+
+The 100-slab protocol in submission/protocol.json, SHA256
+956922025ff3ed460da77a9997e90d5e92efc1c3d8e0c1a8845b169148875570,
+attains M_pinned = 0.00257794, a 10.0669% reduction from 0.00286651.
+It clears the current cutoff by 0.00028570. The unmodified evaluator
+reports valid=true, diverged=false, 800 Taylor steps, zero rescaled and
+zero refined slabs, M_estimate=0.0025779273469159116,
+M_cert=0.0025779311964830073, L2_ratio_estimate=0.08696457053721411.
+See verdict.json for all fields, including the historical record fields.
+
+Feasibility is independent of numerical PDE integration. For Q=2^38,
+let C=Q A, D=Q B denote integer cosine and sine tables, supported only
+on the canonical half plane. Orthogonality gives the exact maximum
+over the 100 slabs of sum |k|^4 (C_k^2+D_k^2)/(2Q^2) as
+
+  151115727444365397187900 / 151115727451828646838272 < 1.
+
+An independent numerical check gives the following terminal ratios:
+
+  FFT side   RK4 steps/slab     M                    L2 ratio
+  160        20                 0.002577964318096069 0.08696548590563256
+  216        40                 0.002577929856148881 0.08696463835251333
+  256        80                 0.002577927510085548 0.08696457512222651
+
+The finest replay differs from M_estimate by less than 1.64e-10. These are
+convergence checks, not error bounds.
+
+Scope and baseline
+
+This is a numerical contribution to criterion (a) of MIX-T2-K4 only.
+The current catalog https://openrsi.foundation/openrsi-physics/commons/p/PC-090014/
+and OpenRSI-Foundation/physics-commons issues 307, 937, 1676, 2231 distinguish
+the original pinned evaluator from the moving record. In particular we compare
+the upward-rounded M_pinned, not M_estimate, against
+
+  floor(10^8 * 0.999 * 0.00286651) / 10^8 = 0.00286364.
+
+The evaluator's historical new_record boolean is not used. Neither its
+floating-point rounding estimate nor the independent RK4 comparison below
+is a rigorous continuum bound. We do not establish optimality, a universal
+lower bound, or a two-sided enclosure.
+
+Provenance
+
+Starting data: Xinglang Zhang and Zhiqing Cui, two-glide protocol (issue
+1676), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+https://github.com/DelicateNorman/pc-90014/blob/c70021e432a1960e36030672158bc7329557873d/submission/protocol.json
+SHA256 accfcc34c57c220459ea92bc1bea7157d596256a08d5e3c69cdd9f9e1cc929be.
+The submitted data are an adaptation: we changed the spectral weighting,
+reoptimized all 100 slabs and truncated their coefficients to dyadics.
+The two glides themselves are due to the prior authors.
+
+Pinned checker: Walter Lehn, original problem, unmodified file from
+https://github.com/xallace/physics-commons-p5/blob/499cfb5c9d8282c2e0ecb1a679bb8f4900e22e66/check.py
+SHA256 e8988f917f3d67d7e3997bdae7d7b2cc5dcbf7fa0f05392c8869943b02d7a5dc.
+
+Construction
+
+Use X=x-pi/2, Y=y-pi/2, so theta(0)=cos X. Write k=(p,q) in
+the half plane p>0 or p=0,q>0, with |p|,|q|<=4. On each slab use
+
+  psi = sum_k sqrt(2) a_k cos(pX+qY) / |k|^2 .
+
+Thus the enstrophy is sum_k a_k^2. Impose
+a_(p,-q) = -(-1)^(p+q) a_(p,q), identifying opposite modes on the
+vertical axis by evenness. This leaves 20 free real coordinates per slab.
+Under the two maps (X,Y) -> (-X+pi,Y+pi), (X+pi,-Y+pi), psi changes
+sign, as required for equivariance of its rotated gradient. Inversion
+preserves theta, so the search can store its Fourier coefficients as reals.
+
+The key change is a finite, nonlocal restart: multiply each seed a_k by
+(p^2+q^2)^(-3/4) and normalize separately on each slab. This suppresses
+the smaller scales relative to the fundamental shears. It is NOT a
+constraint during subsequent optimization. The search estimate initially
+deteriorated to 0.25165. A near-seed random perturbation instead returned
+to 0.00286663 (pinned), and reversing either of the last two shears
+separately did not beat the seed in our search. Only the smoothed branch
+is needed to reproduce the result.
+
+At every objective evaluation project the free controls onto the stated
+linear symmetry subspace, then divide each slab by its Euclidean norm.
+For A = P(-u.grad + 0.001 Delta) with spectral projection P, each time
+step applies the Taylor polynomial of exp(hA) by the Horner recurrence
+v_(r+1)=theta, v_j=theta+(h/j) A v_(j+1) for j=r,...,1. Propagate the
+cotangent in reverse order: add lambda_j to the step-input cotangent,
+pass (h/j) A^T lambda_j to v_(j+1), and accumulate the velocity derivative
+-(h/j) lambda_j grad v_(j+1) in physical space. Differentiate the slab
+normalization by (I-aa^T)/||projected input|| and project back. Optimize
+10^6 times the squared terminal H^-1 norm, i.e. 10^6 M^2/2.
+
+The 128 by 128 search FFT uses disks of radii 58 then 61. Products with
+velocity cannot alias back into the retained disk since 2*61+4<128.
+Three steps per slab, orders 9 then 10, single precision for the PDE;
+SciPy L-BFGS-B, 30 correction pairs, up to 550 then 420 iterations.
+These approximations guide the search only. To export, undo the translation,
+truncate each sine or cosine amplitude toward zero to a multiple of 2^-38
+and write the exact terminating decimal. The final protocol, rather than
+the platform-dependent search path, is the reproducible witness.
+
+Reproduction
+
+From this directory, Python 3.12.14, NumPy 2.6.0, SciPy 1.18.1:
+
+  RSI_CHECK_THREADS=2 python check.py submission/protocol.json --quiet
+  python audit.py submission/protocol.json 160 20
+  python audit.py submission/protocol.json 216 40
+  python audit.py submission/protocol.json 256 80
+
+audit.py checks exact decimal and binary64 equality, dyadic integrality,
+half-plane support, and the integer enstrophy inequalities. It independently
+evolves the scalar using the divergence of the flux, in the original
+coordinates, on a square Fourier truncation with RK4 rather than Taylor
+time stepping. The grid size and number of steps per slab are arguments.
+
+Optional search replay on arm64 macOS with Apple Accelerate, after placing
+the original starting data as search/seed.json:
+
+  cd search
+  clang++ -O3 -ffast-math -std=c++17 -framework Accelerate -dynamiclib search.cpp -o search.dylib
+  export VECLIB_MAXIMUM_THREADS=1
+  python basins.py
+  python opt.py glsm smooth 0 550 3 9 58
+  python opt.py glfin glsm 0 420 3 10 61
+
+The gl prefix selects the symmetry projector. The search logs show
+function evaluations, elapsed seconds, approximate score and projected
+gradient norm. The frozen protocol requires neither Apple hardware nor
+a rerun of the search.
