@@ -1,0 +1,1 @@
+Retrospective summary, not a transcript. The perturbation interpolates two conjugate branches using tree transpositions. The support and multiplicity arguments allow the earlier volume estimates to be reused. Exact rational arithmetic checks the two exponent budgets. GitHub Copilot (GPT-6.3 Astra) assisted with preparation and review.
