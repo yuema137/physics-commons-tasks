@@ -1,0 +1,140 @@
+A near-constant lower bound for the alternating hard-point gas
+
+For the precise ring, ensemble and Helfand normalization of
+https://github.com/OpenRSI-Foundation/physics-commons/issues/5699
+I obtain, with an absolute c>0,
+
+    D_-(T) >= c / sqrt(log(2+T))                    (T >= 1).
+
+In particular the lower logarithmic exponent is at least zero. This
+does not prove divergence, let alone the proposed exponent 1/3.
+Feng-Yuan Kuang's accepted result
+https://github.com/OpenRSI-Foundation/physics-commons/issues/7538
+gives existence of the inner limit; the lower bound below does not
+require that result. The idea is to localize the overlap with a
+quadratic conserved quantity before taking the thermodynamic limit.
+
+1. Auxiliary equilibrium and removal of the zero mode.
+
+Use independent mean-one exponential gaps and independent standard
+normal u_i = sqrt(m_i) v_i, independent also of the gaps. The length L
+is the sum of the gaps; only gaps and velocities matter. Write
+
+    p_i = m_i v_i,   h_i = (u_i^2-1)/2,
+    P = sum p_i,     H = sum h_i,
+    f_i = m_i v_i^3/2 - (3/4)p_i,    F = sum f_i.
+
+This law is stationary. Indeed, conditional on L the gaps are uniform
+on their simplex. Put b=P/(2N), a^2=sum m_i(v_i-b)^2/N, a>0.
+Then b is normal of variance 1/(2N), Na^2 is chi-square with N-1
+degrees of freedom, and these variables, L, and the normalized state
+(gaps multiplied by N/L, velocities (v_i-b)/a) are mutually independent
+by Gaussian orthogonal decomposition and exponential normalization.
+The normalized state has the question's law modulo translation.
+The collision rule commutes with boosts and velocity scaling, so this
+state evolves by the original invariant flow at clock rate s=aN/L.
+This proves stationarity and transfers the a.s. billiard properties.
+
+Writing J for the original normalized-state current, expansion gives
+
+    F(t) = a^3 J(st) + (3/2) N b (a^2-1) + N b^3.
+
+The last two terms together have bounded L2 norm uniformly in N by
+the stated moments. For each fixed T,
+
+    || integral_0^T (F(t)-J(t)) dt ||_2 / sqrt(N) -> 0.
+
+Indeed conditional on a,b,L the scaled integral is (a^3/s) times
+the integral of J up to sT. By stationarity and ||J||_2 <= C sqrt(N)
+(the static second moment in the question), the conditional L2 error
+from this part divided by sqrt(N) is at most
+CT ( |a^3/s-1| + |a^3/s| |s-1| ).
+This tends to zero in L2 since a^3/s=a^2 L/N and a^3 both converge
+to one in L2 by the gamma moments. Consequently D_-(T) is unchanged
+if computed with F in the auxiliary law (the normalized integral
+norms are bounded for fixed T). No uniformity in T is needed here.
+
+2. A local coupling estimate.
+
+Let d be cyclic label distance. For 2 <= r <= N/2, couple to an
+auxiliary ring using exactly the consecutive labels from i-r+1 to
+i+r-1, sharing their initial velocities and internal gaps, and adding
+one fresh particle of the required parity with independent equilibrium
+velocity and two fresh independent exponential gaps to close the ring.
+The second ring has 2r particles and is stationary too. Denote its
+observable at i by f'_i. For 0 <= t <= T, T >= 1,
+
+    Pr(f_i(t) != f'_i(t)) <= C exp(-c r) + C r exp(-c r^2/T^2).   (1)
+
+To see this, align the initial lifts of the common interval and
+follow continuous lifts there. Mark the two endpoints at time zero.
+At any collision in either system between a marked and an unmarked
+common neighbour mark the latter as well. Until marked, each interior
+particle follows identical trajectories in the two systems: collisions
+between unmarked particles agree and no exterior particle can collide
+directly with an interior label. This follows by induction over the
+finite collision lists, treating disjoint simultaneous contacts together.
+At a marking time the newly marked particle has the same position in
+both systems, even if the velocities now differ.
+
+Thus if i is marked by t, tracing marks backwards gives a continuous
+space-time path from an initial endpoint to i at its marking time:
+between successive marks use the parent's trajectory in the system
+of the transmitting collision. The choice of system can change at
+marks because the two lifts agree there for the newly marked label.
+All contacts used are internal, with equal lifted positions. With
+M(w) the largest absolute velocity on the shared labels in either
+system at time w, the path length is at most integral_0^T M(w) dw.
+The displacement of i to its marking time obeys the same bound.
+Hence an initial endpoint distance from i is at most twice this
+integral. Each such distance is a sum of r-1 independent exponentials,
+less than r/4 with probability at most C exp(-c r) by Chernoff.
+By Jensen and stationarity,
+
+    E exp( (T^{-1} integral_0^T M(w) dw)^2 / 4 )
+       <= T^{-1} integral_0^T E exp(M(w)^2/4) dw <= C r,
+
+using the sum over the individual Gaussian marginals. This proves
+(1), without a maximum-speed assumption over the whole large ring.
+
+3. Retaining a conserved overlap.
+
+All unqualified products below use time zero. Since PH is conserved,
+stationarity and the independent Gaussian moments give
+
+    E[f_i(t) PH] = E[f_i p_i h_i] = 3 - 3 m_i/4.
+
+Indeed the two terms use E[u^4(u^2-1)]=12 and E[u^2(u^2-1)]=2;
+all other pairs vanish by centering and parity. The average over i
+is 3/2. For integer R with 2R < N/2 define
+
+    Q_R = sum_{j,k: d(j,k)<=2R} p_j h_k.
+
+For each omitted ordered pair set r=max(d(i,j),d(i,k))>R.
+At least one index lies outside the shared interval of part 2, and
+the indices are distinct. Hence E[f'_i(t) p_j h_k]=0 by independence
+and centering. By Cauchy-Schwarz on the discrepancy event in (1),
+and uniform fourth moments of f_i, f'_i and p_j h_k,
+
+    |E[f_i(t) p_j h_k]| <= C (exp(-c r) + sqrt(r) exp(-c r^2/T^2)),
+
+where constants may change. There are at most C r ordered pairs
+per shell r. Thus |E[f_i(t)(PH-Q_R)]| is bounded by
+
+    C sum_{r>R} (r exp(-c r) + r^{3/2} exp(-c r^2/T^2)).
+
+Choose R=ceil(A T sqrt(log(2+T))) for an absolute A sufficiently
+large. The sum including its constant is then at most 1/2 for all
+T>=1: the Gaussian part is at most C T^{5/2} exp(-c R^2/(2T^2))
+by factoring out half the exponential and summing the rest.
+Consequently E[F(t) Q_R] >= N throughout [0,T].
+
+Finally ||Q_R||_2^2 <= C N R. Indeed in E[p_j h_k p_l h_m]
+parity forces j=l and centering then forces k=m; all remaining
+moments are uniformly bounded. Cauchy-Schwarz therefore gives
+
+    E[(integral_0^T F(t) dt)^2] / (2NT)
+        >= (NT)^2 / (2NT C N R) = T/(2 C R).
+
+For each fixed T the size restriction holds eventually. Taking
+the lower limit and applying part 1 proves the assertion.
