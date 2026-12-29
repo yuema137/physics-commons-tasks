@@ -1,0 +1,273 @@
+\documentclass{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,d}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\re}{\operatorname{Re}}
+\title{Testing the hard core against a filled pair: energy, magnetisation and density waves}
+\author{}\date{}
+\begin{document}
+\maketitle
+For the all-channel Dirichlet hard spheres of the
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/7198}{question},
+write $x=k_Fa$. I obtain, for every $0<\delta<1$ as $x\downarrow0$,
+\[
+ \frac{m^*(\rho)}\rho+\sup_{k\ne0}\frac{\Omega_k(\rho)}\rho
+ \le C_\delta x^{1-\delta}.                                      \tag{1}
+\]
+In fact the density estimate also controls arbitrary bounded
+zero-mean probes in a sense specified below. The main input is a
+hard-core lower bound with error of the order of the Huang--Yang
+term, retaining a positive fraction of the hole energy. In particular,
+uniformly in polarisation,
+\[
+ e(\rho,m)\ge e_{\rm free}(\rho,m)+8\pi a\rho_\uparrow\rho_\downarrow
+ -C\rho k_F^2 x^2 .                                               \tag{2}
+\]
+This is not an evaluation of the Huang--Yang coefficient.
+
+The question derives $O(x^{7/13})$ for the first ratio from
+\href{https://arxiv.org/abs/math-ph/0412080}{Lieb, Seiringer and Solovej}.
+The explicit \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/9548}{bound of Kuang}
+excludes polarisation at least $0.98$ for $x\le1/4$; I do not give
+an explicit endpoint. The
+\href{https://arxiv.org/abs/2410.08904v2}{optimal-order lower bound of Giacomelli}
+assumes an integrable interaction (see in particular Remark 2.3 on
+loss of optimality for hard cores); the
+\href{https://arxiv.org/abs/2505.22340}{Huang--Yang theorem} for
+square-integrable potentials does not apply directly either.
+Here the zero trace itself pays the leading scattering energy, with
+no soft-potential approximation. In particular along dilute sequences
+neither order parameter can have relative size bounded below by a
+positive multiple of $x^\gamma$ for any fixed $\gamma<1$.
+Smaller order, including arbitrarily weak ferromagnetism in a fluid,
+remains possible; neither milestone is settled.
+
+\section{Reference seas and the estimate to prove}
+Rescale to $k_F=1$, so density $n=1/(3\pi^2)$ and hard-core
+distance $x$. Extend Dirichlet states by zero to a periodic cube
+of side $L+2x$, volume $V$, so the periodic hard core holds too.
+Use momentum spacing $2\pi/V^{1/3}$. We may first use smooth
+compactly supported allowed states by the Friedrichs definition.
+Write $\Psi$ for a unit vector, $N/V\to n$. Choose reference
+balls $P_\sigma=\{p:p^2\le\mu_\sigma\}$ with radii at most 2,
+and $d_\sigma=|P_\sigma|/V$. Write $n_{p\sigma}$ for the expected
+occupation. Relative to filling these balls put
+\[
+ \mathcal E=\frac1V\sum_{p,\sigma}|p^2-\mu_\sigma|
+ |n_{p\sigma}-\mathbf1_{P_\sigma}(p)|.
+\]
+Here $\mathcal E$ denotes excitation energy density.
+It equals the kinetic energy density minus the reference kinetic
+energy density minus $\sum_\sigma\mu_\sigma(N_\sigma/V-d_\sigma)$,
+with expected counts. For (2) take the radii $(6\pi^2 n_\sigma)^{1/3}$
+of the limiting spin densities; for (1) we will use both radii one
+regardless of spin. Define
+\[
+ A=\frac1V\sum_{\sigma,|p|>5}(p^2-\mu_\sigma-1)n_{p\sigma},
+ \qquad B=\mathcal E-A\ge0 .
+\]
+Thus $B$ retains the full hole energy, all bounded-momentum
+particle energy up to radius 5, and one unit per particle above 5.
+We prove, as $V\to\infty$ at fixed small $x$,
+\[
+ \mathcal E\ge 8\pi x d_\uparrow d_\downarrow+\tfrac12 B-Cx^2-o(1).
+                                                                    \tag{3}
+\]
+This implies (2) by Riemann sums and scaling. We can assume $B\le1$,
+since otherwise (3) is immediate. In particular the hole count per
+volume is $O(\sqrt B)+o(1)$: inside an energy strip of width $s$
+use $Cs+O(V^{-1/3})$ by covering lattice points with cubes, and
+outside use $B/s$. This works uniformly also for small radii.
+
+\section{A pairing identity}
+Write $u(r),d(r)$ for the up and down annihilation fields, with
+plane waves $V^{-1/2}e^{ip\cdot r}$, and subscript $0$ for restriction
+to the corresponding reference ball. Set
+$C(r,t)=d_0(t)u_0(r)$, $D=d_\uparrow d_\downarrow$.
+Let $\nu$ be probability surface measure on the sphere of radius $x$.
+The following expression is zero, with $t=r+s$:
+\[
+ \frac1V\int\dd r\int\dd\nu(s)\,
+ \av{C(r,t)\Psi,d(t)u(r)\Psi}=0 .                                  \tag{4}
+\]
+Indeed each opposite-spin pair vanishes there. We use the identity
+first on the smooth core, so Fourier computations can also be made
+by rapid convergence of annihilations on the state.
+
+Choose a smooth radial $0\le\chi\le1$ zero up to radius 5 and one
+from radius 6 on. On the two annihilated momenta $p,q$ split unity as
+\[
+ \tfrac12\chi(p)+\tfrac12\chi(q)
+ +\tfrac12(1-\chi(p))+\tfrac12(1-\chi(q)).
+\]
+Call the first two contributions together $H$ and the others $J$.
+In each term of $J$ both incoming momenta can be cut to radius 10:
+integration over $r$ enforces $p+q$ equal to the sum of the two
+reference momenta. In particular the multipliers remain products
+of bounded one-leg multipliers. We claim
+\[
+ \re J\ge D-C_1\sqrt B-o(1),\qquad
+ |H|\le\sqrt{A\left(\frac{D}{8\pi x}+C_2\right)} .                  \tag{5}
+\]
+Here $\re$ denotes real part.
+
+\subsection*{Bounded momenta}
+If both incoming legs are in the seas, the integrand is
+$\|C(r,t)\Psi\|^2$. At each point the corresponding occupied
+operators $u_0^*u_0,d_0^*d_0$ commute, are bounded by the respective
+$d_\sigma$, and differ from these scalars by the hole operators
+$u_0u_0^*,d_0d_0^*$. The integrated deficit from $D$ is therefore
+bounded by a constant times the hole count per volume.
+
+For the other terms use particle annihilators outside the balls
+and hole annihilators (original creators) inside. If one incoming
+leg is inside, normal order its hole creator to the left. The single
+possible contraction is zero after spatial integration: equality
+on that leg forces equality of the other incoming and reference
+momentum, impossible across the ball. The remaining monomial has
+one hole creator on the left and three excitation annihilators on
+the right. With two incoming legs outside there are four excitation
+annihilators. In either case all four factors are bounded band fields.
+
+For precision, split each leg according to distance $|p^2-\mu_\sigma|$
+from its own surface. Group products by the largest dyadic shell
+$(s/2,s]$ present, breaking ties by first leg in a fixed order;
+the other three legs then have upper cutoffs $s$ or $s/2$.
+Start at $s=128$ and stop with all distances $\le\tau$ for a
+fixed dyadic $\tau>0$. Each field restricted to distances $\le s$
+has operator norm at most $(Cs+O(V^{-1/3}))^{1/2}$ by the CAR.
+The selected leg can act directly on the ket if an annihilator
+(anticommute through the other annihilators), or by adjunction
+on the bra if a creator. Its mean squared norm on the state under
+$V^{-1}\int\dd r$ is at most $C B/s$ by Parseval, since even above
+radius 5 the distances used are at most 128 and $B$ counts particles
+there. Thus each group costs at most $Cs\sqrt B+o(1)$ for fixed $s$,
+uniformly in the displacement. Sum the geometric series; the last
+all-small term costs $O(\tau^2)+o(1)$ by operator norms. Taking
+$V\to\infty$ then $\tau\downarrow0$ gives the first part of (5).
+
+\subsection*{The high leg and the capacity constant}
+Consider the up leg without the factor $1/2$. Set
+\[
+ b_p=V^{-1/2}\int\dd r\int\dd\nu(s)\,
+ e^{-ip\cdot r}d^*(r+s)C(r,r+s)\Psi,\qquad
+ w(p)=\frac{\chi(p)^2}{p^2-\mu_\uparrow-1}
+\]
+with $w=0$ on the excluded ball. Its contribution is
+$V^{-1}\sum_p\chi(p)\av{b_p,a_{p\uparrow}\Psi}$.
+The creation distribution here is smeared: for fixed $s$,
+$C(r,r+s)$ is a finite Fourier sum and integration selects a
+single creation mode per summand. We show
+\[
+ \frac1V\sum_p w(p)\|b_p\|^2\le\frac{D}{4\pi x}+C .                 \tag{6}
+\]
+Insert a heat factor $e^{-\eta p^2}$, $\eta>0$, in this nonnegative
+sum. Write $K_\eta$ for the periodic kernel of this multiplier
+times $w$, with Fourier sum normalized by $1/V$. Uniformly for
+$0<\eta\le1$ and large boxes,
+\[
+ \|K_\eta\|_1\le C,\qquad
+ |K_\eta(r)|\le(4\pi|r|)^{-1}+C\quad(0<|r|\le2x).
+\]
+Indeed subtract $(1+p^2)^{-1}$ before heat smoothing. The difference
+is smooth with derivatives of order $j$ bounded by
+$C_j(1+|p|)^{-4-j}$, so its inverse transform is bounded and
+decays at least as $(1+|r|)^{-4}$ by integration by parts.
+Periodization and heat convolution preserve uniform bounds in
+$L^1$ and $L^\infty$. The remaining Yukawa kernel has unit mass
+and its heat smoothing on $\R^3$ is
+$\int_0^\infty e^{-t}(4\pi(t+\eta))^{-3/2}
+e^{-|r|^2/(4(t+\eta))}\dd t$, bounded by the Newton kernel by
+dropping $e^{-t}$ and extending the integration in $t+\eta$ to zero.
+The other periodic images are uniformly summable by exponential
+decay (split off half the Gaussian and half the time exponential).
+
+In the squared norm use $d(t)d^*(t')=\delta(t-t')-d^*(t')d(t)$.
+The contraction sets $r+s=r'+s'$; the product of the two $C\Psi$
+norms is at most $D$. Thus its absolute contribution is bounded by
+\[
+ D\iint |K_\eta(s-s')|\dd\nu(s)\dd\nu(s')
+ \le D/(4\pi x)+O(1)
+\]
+by the elementary spherical average of $1/|s-s'|$.
+For the other term the scalar product is between
+$d(t')C(r,t)\Psi$ and $d(t)C(r',t')\Psi$. Move each annihilator
+through the two annihilators in $C$ and bound the latter in norm.
+For fixed $s,s'$ the absolute contribution is at most
+\[
+ \frac D V\iint |K_\eta(r-r')|
+ \|d(r'+s')\Psi\|\,\|d(r+s)\Psi\|\dd r\dd r'
+ \le D\|K_\eta\|_1 N/V
+\]
+by Young's inequality. These distributional CAR identities also
+follow by integrating first at fixed $s,s'$ against the smooth
+kernel and the finite Fourier factors. Let $\eta\downarrow0$ by
+monotone convergence. This proves (6), and the same argument applies
+with spins interchanged using $t$ as integration variable. Cauchy--Schwarz
+over both legs and momenta gives the second inequality of (5),
+including the factor $2(1/2)^2$ in the squared dual norm.
+
+Now $D\le C\sqrt B+o(1)+\sqrt{A(D/(8\pi x)+C)}$.
+Multiply by $16\pi x$ and use $2ab\le a^2+b^2$ on the last term
+to get $8\pi xD\le A+Cx^2+Cx\sqrt B+o(1)$.
+Absorbing the mixed term gives (3). All estimates on the resulting
+energy and occupations pass by form approximation at fixed volume.
+
+\section{Order parameters}
+Use the balanced balls of radius one. For any state of energy
+density at most $e(n,0)+\zeta+o(1)$ in scaled units, the hard-core
+upper bound of \href{https://arxiv.org/abs/2301.08005v2}{Lauritsen}
+at balance and (3) give, for every $0<\delta<1$,
+\[
+ B\le C_\delta x^{2-\delta}+2\zeta+o(1).
+\]
+Indeed the upper bound has the same free and $8\pi xD$ terms
+with remainder $O_\delta(x^{2-\delta})$. The hole count per volume
+is $O(\sqrt B)+o(1)$ and the particle count outside is the same
+up to $o(1)$ by total number. This bounds the absolute spin imbalance
+per volume, proving the first assertion in (1) by taking $\zeta=0$
+for each spin density on the energy plateau.
+
+For any one-body contraction $U$ on space and spin let $\gamma$
+be the one-body density matrix and $P$ the balanced projection.
+The diagonal blocks of $\gamma-P$ cost $O(\sqrt B)+o(1)$ in
+trace norm per volume. For the off-diagonal block split the inside
+ball into dyadic shells $P_s$ as above. Since $0\le\gamma\le1$,
+$P\gamma(1-P)\gamma P\le P-P\gamma P$. By rank times
+Hilbert--Schmidt norm squared,
+\[
+ V^{-1}\|P_s\gamma(1-P)\|_1
+ \le \sqrt{(Cs+o(1))\,2B/s}.
+\]
+Stop at distance $x$, where the remaining rank per volume is
+$O(x)+o(1)$. Consequently
+\[
+ V^{-1}|\Tr U(\gamma-P)|
+ \le C[x+(1+|\log x|)\sqrt B]+o(1).
+\]
+For multiplication by any bounded probe of norm at most one with
+vanishing spatial mean in the limit (scalar on spin), the reference
+trace per volume tends to zero by constant diagonal. This includes
+each fixed nonzero cosine, without any commensurability condition.
+The zero-field energy density over spins tends to the balanced
+value by spin symmetry (each multiplet includes minimal absolute
+spin projection). Write $E_\lambda$ for the finite-box ground energy
+of $H-\lambda W$, where $W=\sum_i U(x_i)$ and $\|W\|\le N$, and
+$\langle\cdot\rangle_\lambda$ for a ground-state expectation. By
+the variational principle, without assuming a sign for
+$\langle W\rangle_0$,
+\[
+ E_0\le\langle H\rangle_\lambda
+ =E_\lambda+\lambda\langle W\rangle_\lambda
+ \le E_\lambda+\lambda N\le E_0+2\lambda N .
+\]
+Thus the unperturbed excess energy density is at most $2\lambda N/V$,
+and $(E_0-E_\lambda)/(\lambda V)\le\langle W\rangle_\lambda/V$.
+Take volume to infinity
+first and then $\lambda\downarrow0$; the logarithm is absorbed by
+the spare $x^{\delta/2}$. Returning to original units gives (1)
+with constants independent of the fixed nonzero wave vector.
+\end{document}
