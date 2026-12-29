@@ -1,0 +1,15 @@
+{
+ "task": "microboone-nue-selection",
+ "version": "1.1",
+ "name": "example: boosted trees on hit features of one slice",
+ "statement": {
+  "tried": "One configuration, taken from an earlier pilot study.",
+  "artefact_checks": "None in this example.",
+  "no_shortcuts": "None of the forbidden shortcuts was used. No test label was used for training, choice or tuning."
+ },
+ "signed_by": "example of the package",
+ "test_evaluations": 1,
+ "outside_material": [],
+ "cost": {"parameters": 0, "gpu_hours": 0, "hardware": "CPU"},
+ "files": {}
+}

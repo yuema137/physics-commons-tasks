@@ -1,0 +1,240 @@
+{
+ "verdict": {
+  "valid": true,
+  "conditions_met": "L2",
+  "level": "Self-reported",
+  "verification": 0,
+  "milestone": "L2",
+  "score": 0.25224000571318855,
+  "F": 0.17913753879870867,
+  "exposure": 0.14601895027899625,
+  "improves_record": false,
+  "rule": null,
+  "message": "L3, run 1: M; L3, run 1: F; L3, run 2: M; L3, run 2: F"
+ },
+ "runs": {
+  "run_1": {
+   "efficiency": 0.3351445820425445,
+   "purity": 0.7329111027735377,
+   "M": 0.24563118521337765,
+   "F": 0.10486920409596256,
+   "S": 5.355621999683466,
+   "N": 11.104377066618959,
+   "T_low": 16.246833089126984,
+   "b": 60,
+   "b_low": 1,
+   "c": 0,
+   "c_low": 0,
+   "F_f0": 0.0890864395212933,
+   "F_f0.1": 0.11748235040642713,
+   "sigma_M": 0.002552873949744488,
+   "down_M": 0.014060039842943517,
+   "bound_M": 0.2309574946557411,
+   "sigma_F": 0.030592420557619963,
+   "down_F": 0.03839648749313966,
+   "bound_F": 0.04157308985930783,
+   "exposure": 0.08407487430865024,
+   "beam_off_per_cosmic": 72.70614476573938,
+   "threshold": 3.428578031265518,
+   "sample": {
+    "k1": 8755,
+    "n1": 25455,
+    "k2": 150,
+    "n2": 468,
+    "z": 1.0575628993833548
+   },
+   "validation": {
+    "efficiency": 0.3281364274554206,
+    "purity": 0.6638362254699156,
+    "M": 0.2178288474411892,
+    "F": 0.15167608626139825,
+    "b": 32,
+    "c": 0
+   },
+   "selected_background": {
+    "no deposit": 0,
+    "vertex outside": 11,
+    "neutral current": 26,
+    "muon neutrino": 23,
+    "other": 0
+   },
+   "energy_closure_200_600": [
+    0.995,
+    1.195,
+    1.423
+   ],
+   "energy_closure_600_1500": [
+    0.894,
+    1.06,
+    1.235
+   ]
+  },
+  "run_2": {
+   "efficiency": 0.35944832381559855,
+   "purity": 0.7176381117169615,
+   "M": 0.25795381636285303,
+   "F": 0.11488992461883499,
+   "S": 5.559657516219625,
+   "N": 13.100132023926598,
+   "T_low": 16.000132023926597,
+   "b": 70,
+   "b_low": 0,
+   "c": 0,
+   "c_low": 0,
+   "F_f0": 0.0974839232736968,
+   "F_f0.1": 0.12882990025196916,
+   "sigma_M": 0.0027145353098714854,
+   "down_M": 0.014449707851604349,
+   "bound_M": 0.24282998085995341,
+   "sigma_F": 0.03668521667527875,
+   "down_F": 0.03649450703321443,
+   "bound_F": 0.0443705422952627,
+   "exposure": 0.09231351926211871,
+   "beam_off_per_cosmic": 72.70614476573938,
+   "threshold": 3.259128020537197,
+   "sample": {
+    "k1": 9383,
+    "n1": 25455,
+    "k2": 169,
+    "n2": 468,
+    "z": 0.3333021290058563
+   },
+   "validation": {
+    "efficiency": 0.35038675915171297,
+    "purity": 0.6654499663191735,
+    "M": 0.23316485707619175,
+    "F": 0.13627016034139736,
+    "b": 34,
+    "c": 0
+   },
+   "selected_background": {
+    "no deposit": 0,
+    "vertex outside": 10,
+    "neutral current": 31,
+    "muon neutrino": 29,
+    "other": 0
+   },
+   "energy_closure_200_600": [
+    1.044,
+    1.226,
+    1.52
+   ],
+   "energy_closure_600_1500": [
+    0.896,
+    1.067,
+    1.256
+   ]
+  },
+  "run_3": {
+   "efficiency": 0.3824284768572026,
+   "purity": 0.6595743282145122,
+   "M": 0.25224000571318855,
+   "F": 0.17913753879870867,
+   "S": 7.459203535928905,
+   "N": 15.372931956108955,
+   "T_low": 18.272931956108955,
+   "b": 99,
+   "b_low": 0,
+   "c": 0,
+   "c_low": 0,
+   "F_f0": 0.15365162776446883,
+   "F_f0.1": 0.1991562578750838,
+   "sigma_M": 0.002516775025833096,
+   "down_M": 0.014252912951829982,
+   "bound_M": 0.23739807648039749,
+   "sigma_F": 0.044745762107872004,
+   "down_F": 0.05219257530766394,
+   "bound_F": 0.0889097235757296,
+   "exposure": 0.14601895027899625,
+   "beam_off_per_cosmic": 72.70614476573938,
+   "threshold": 3.0669411206235213,
+   "sample": {
+    "k1": 9977,
+    "n1": 25455,
+    "k2": 181,
+    "n2": 468,
+    "z": 0.22810740516225728
+   },
+   "validation": {
+    "efficiency": 0.37605640486826863,
+    "purity": 0.6093639400283657,
+    "M": 0.22915521254343046,
+    "F": 0.3633554023439309,
+    "b": 47,
+    "c": 0
+   },
+   "selected_background": {
+    "no deposit": 0,
+    "vertex outside": 12,
+    "neutral current": 38,
+    "muon neutrino": 49,
+    "other": 0
+   },
+   "energy_closure_200_600": [
+    1.006,
+    1.215,
+    1.463
+   ],
+   "energy_closure_600_1500": [
+    0.886,
+    1.07,
+    1.249
+   ]
+  }
+ },
+ "manifest": {
+  "task": "microboone-nue-selection",
+  "version": "1.1",
+  "name": "Frozen two-stage reference, seeds 1, 2, 3",
+  "signed_by": "OpenPhysics benchmark reference evaluation",
+  "statement": {
+   "tried": "The training schedule and stacking were developed on training and validation only. All three corrected runs are reported.",
+   "artefact_checks": "Validation sample and run-period discrimination, cosmic-only counts and repeated slice ID checks.",
+   "no_shortcuts": "No test labels used for training, threshold selection or tuning."
+  },
+  "test_evaluations": 1,
+  "outside_material": [],
+  "files": {
+   "run_3/test.csv": "842aedf03e2a26440511715887d2b1e67770fa27ca98f54cafd5b82954fd7800",
+   "run_3/val.csv": "5ff7f26ee0d77335f76e9a8ace0bb0c927e47f1b678c4240a627482db0ea8d5e",
+   "model/arrays.py": "d737ca139522a58597182d2d32ff102c7a87506a47d1bec0c40e33005578f146",
+   "model/data.py": "729c7a4d51b16d71414ff287aeb1aa6337b5c62eee863eaca9e8211d17570469",
+   "model/features.py": "7ab5aa6b64f2382606ac3543c05fb4a35706b18f2ba273f528f754bb2ad7e93c",
+   "model/flat.py": "3872622fa71788e6057b686836dc12df4a7479306bd60af9bee030bd78b4b2e2",
+   "model/hit_classes.py": "0d039a52ec0b8e6b913cf8223c12e45a967a400066a85ada9ea18411402991f6",
+   "model/make_features.py": "070849bde54e2bf468476e56760ad613593c0832bef305d7b76bd9c52edf59ad",
+   "model/model.py": "8cc8e206fa76b5b798df20f26e83b6c9d7ca005e3d13da79f91fac80d58c33fa",
+   "model/net.py": "dd70462e2bc54b0b97de935e1603f5e388c10b72c27774f0455d3ccf0e0e92e4",
+   "model/net_1.pt": "3c7687d1e145fb0d48432ce26e077ed69a4158297ecbf610fd8c95223a42e24d",
+   "model/net_2.pt": "685bd563853a6b1ec76a10ca5730a522afeb4fd1a57f5c495ad0c6e83cd33831",
+   "model/net_3.pt": "1472d79b82bac5576ce0f2dcb05e246ec11e57dc509d5c317d9020fffb207b58",
+   "model/pack.py": "6de7bbf2bbad239e60502774e512d78154f67886eaec1b85fac633947b3263d8",
+   "model/predict.py": "a9a8e505a9346d061dfcc008ee1b1bb9f80a5e273006cd495cedaef5bf674c62",
+   "model/requirements.txt": "6b537d1fa2be15cd4fbcec3bc11c801ec28b2a5e411c65db2039668599521a45",
+   "model/stage2.py": "9a61808153833515d563032065482fa39988635a0a74ce4b8c2516c49c518590",
+   "model/train.sh": "76212adf0fc5e8d1e8ccc16668b055b5b36a90b9f7fa5d1cd6da73cfce88b23f",
+   "model/train_net.py": "ce9d817124f6ec4185fe8686459a10555f26507e80ccbac6a7f53e5ed20027a1",
+   "model/trees1_1.txt": "e72712c4debb9d9801fe78aa72b7b060d4b4a89da3f0183c51cb67a6c343bb92",
+   "model/trees1_2.txt": "612b1ebd7a03f06706edc9dd90b464b6369643f6848a8929205f53b49eca186d",
+   "model/trees1_3.txt": "f61c04a0ebcaf39ee8574052fd921be4968596f6d2b50147dd770003fe498073",
+   "model/trees2_1_0.txt": "aca19769e51c0153581fb72cdeb498d02d9ef36553aa8b4aed39ddb727151f01",
+   "model/trees2_1_1.txt": "43fc1cfc1a77165d7fe53950d4e7369805bd0d6299e0707380ca4da234655e4e",
+   "model/trees2_1_2.txt": "2b8fc1b115824e21c6643babcc0c633efba2413e2e2ab77be043ae12ff63d468",
+   "model/trees2_2_0.txt": "a70212ce6a62e90e59dc04d4ded8ae87e2fd349d76992ef263c62734bf29b3e2",
+   "model/trees2_2_1.txt": "4821eb34b153448dd743e4b9b747397774e93eb58767a9d45eb8fff60de2651b",
+   "model/trees2_2_2.txt": "4b0a7acc78b3cc1ce87479694a2dc81095a06ff45a501a06f9d50ea8d15d8e2c",
+   "model/trees2_3_0.txt": "047222071c74c7e1b8d697e184e5de76468dbc89497c47e0a207ca6bc34964f5",
+   "model/trees2_3_1.txt": "d4bb1217e3b211ebb3c27030011e3111e42643ca63e01dd7dc07906ecf769fe3",
+   "model/trees2_3_2.txt": "b1b20d928da016afb1d82de2be93e920c281f6fcdd79daa68e9f2134611a41b1",
+   "run_2/test.csv": "759c49642fe20893433baa1bff0f942a0af1b7ae9081a33c7cfd7884615fec5c",
+   "run_2/val.csv": "b99c935409556e98f26fbf43a9f1e18a3e783d0c940500bafac8f7cfa95a4724",
+   "run_1/test.csv": "b8fd7d420a2d43bd77677daa7248eb3a3f2a5491e39c8e52dc74ca70a6957be9",
+   "run_1/val.csv": "780cbdecca1538dd7c1dee92e0ac31410f865cc93ada6c6c27c2b0bf73cb8c43"
+  },
+  "cost": {
+   "parameters": 7683089,
+   "gpu_hours": 6.569166666666667,
+   "hardware": "A100; neural parameters per seed, total training hours for three frozen runs"
+  }
+ }
+}

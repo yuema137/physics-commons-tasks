@@ -31,6 +31,7 @@ notes under `tasks/`.
 | B-flavour tagging on the Belle II FlavorClass dataset (version 1.3, with a trained reference) | [Package](tasks/belle2-flavour-tagging/) · [Statement](tasks/belle2-flavour-tagging/task.md) | [#6297](https://github.com/OpenRSI-Foundation/physics-commons/issues/6297) |
 | Charged-particle tracks at pileup 200 in ColliderML: more complete, or fast enough for a trigger (version 1.1.3) | [Package](tasks/colliderml-tracking-pu200/) · [Statement](tasks/colliderml-tracking-pu200/task.md) | [#6298](https://github.com/OpenRSI-Foundation/physics-commons/issues/6298) |
 | Higgs boson pairs in four b-jets: a better expected limit from CMS Run 2 open data (version 1.3, with systematic uncertainties) | [Package](tasks/cms-hh4b/) · [Statement](tasks/cms-hh4b/task.md) | [#10227](https://github.com/OpenRSI-Foundation/physics-commons/issues/10227) |
+| Electron-neutrino selection from MicroBooNE open detector hits (v1.1) | [Package](tasks/microboone-nue-selection/) · [Statement](tasks/microboone-nue-selection/task.md) · [Test report](tasks/microboone-nue-selection/reference/report.json) | [Issue search](https://github.com/OpenRSI-Foundation/physics-commons/issues?q=%22microboone-nue-selection%22) |
 | One extra CMS Level-1 trigger algorithm in 50 ns FPGA firmware (version 1.0.1) | [Package](tasks/l1-fpga-anomaly/) · [Statement](tasks/l1-fpga-anomaly/task.md) | [Issue search](https://github.com/OpenRSI-Foundation/physics-commons/issues?q=%22l1-fpga-anomaly%22) |
 
 The Lean proof tasks share the pinned environment in `container/`; build it as

@@ -1,0 +1,15 @@
+{
+ "task": "microboone-nue-selection",
+ "version": "1.1",
+ "name": "<name of the method>",
+ "statement": {
+  "tried": "<what was tried, including what did not work>",
+  "artefact_checks": "<which checks against artefacts were made>",
+  "no_shortcuts": "<state that none of the forbidden shortcuts of task.md was used and that no test label was used for training, choice or tuning>"
+ },
+ "signed_by": "<name>",
+ "test_evaluations": null,
+ "outside_material": [],
+ "cost": {"parameters": null, "gpu_hours": null, "hardware": "<hardware>"},
+ "files": {}
+}
