@@ -1,0 +1,206 @@
+Two-degree uniqueness near constant buoyancy without a difference cone
+PC-91252, partial result, version 1
+
+[1] Problem: https://github.com/OpenRSI-Foundation/physics-commons/issues/11214
+    Baseline proof, especially sections 3 and 5:
+https://github.com/DelicateNorman/two-degree-buoyancy/blob/bf1f25a28c046aea74766889bc2db89cd24f947b/proof.md
+[2] Related submission: https://github.com/OpenRSI-Foundation/physics-commons/issues/12142
+https://github.com/DavetheSlayer/physics-commons-solutions/blob/4f24db03ceff01f0088ab8d12cc72df568f4ed52/pc-91252/proof.md
+
+Theorem. Fix M,m>0. Let two profiles in [1] be c(1+e f_i),
+i=0,1, with the same c>0, ||f_i||_{C^5}<=M and -f_i'>=m.
+For 0<e<e0(M,m), equality of the two labelled spectra implies
+equality of the profiles. There is NO bound on any ratio of norms
+of their difference. They need not belong to any common matched
+family. This is a small-amplitude theorem, not global injectivity.
+
+The positive folded kernel is from [1]; compare the stability
+estimate and difference-cone hypothesis of [2, Theorems 3-4].
+Here the individual shapes have a uniform smoothness bound, but
+their difference can concentrate or oscillate arbitrarily relative
+to its size. We interpolate inverse travel maps. This keeps all
+leading phases fixed, and using the logarithm of each eigenvalue
+avoids taking high derivatives of the difference. A second term
+in a uniform eigenfunction expansion is needed for summability.
+
+1. Coordinates and exact identities.
+
+Write x for physical log radius, t for travel distance divided by
+T=int_0^1 sqrt(rho) dx, X(t) for the inverse map and p=X'.
+Thus rho(X)=T^2/p^2. Under the Liouville substitution u proportional
+to rho^(1/4)y the problem becomes, on the unit Dirichlet interval,
+
+ -u''+V_a u=T^2 lambda u,
+ V_a= -p''/(2p)+3(p'/p)^2/4 + a^2 p^2,   a=3/2,5/2.
+
+The eigenvalue asymptotic (n pi)^2+int V_a+o(1) determines T and,
+by subtraction, int p^2 (also [1, section 3]). It follows for
+example by treating the bounded potential as a perturbation of
+the sine basis: the complement of the nth sine has resolvent
+O(1/n) near (n pi)^2, and the diagonal element tends to int V_a.
+The two maps therefore share T and int p^2. Write p_i=1+e b_i.
+These b_i have mean zero, uniformly bounded C^5 norms and b_i'
+uniformly positive, with constants depending only on M,m. Indeed
+p_i=(int sqrt(1+e f_i))/sqrt(1+e f_i(X_i)), and differentiation
+gives b_i'= -p_i^2 f_i'(X_i)/(2(1+e f_i(X_i))).
+
+Let C=X_1-X_0, vanishing at both ends. Interpolate X_r=X_0+r C,
+0<=r<=1, with p_r=1+e b_r and b=(b_0+b_1)/2. Equality of int p^2
+gives the important anchor
+
+                         int b' C=0.                           (1)
+
+Let u_{a,n,r} be L^2-normalized, and G_{a,n,r}=(u_{a,n,r}^2)'.
+Simple eigenvalue differentiation along rho_r(X_r)=T^2/p_r^2
+gives d_r log lambda=2 int (C/p_r)' u^2: at fixed x,
+d_r log rho_r=-2(C/p_r)' evaluated at t=X_r^{-1}(x), and
+rho_r y^2 dx normalizes to u^2 dt. Integrating in r gives
+
+             int C(t) int_0^1 G_{a,n,r}(t)/p_r(t) dr dt=0.     (2)
+
+No intermediate spectra are assumed observed or equal. Set
+D=int_0^1 1/p_r dr, F=D C. Write F=E+O for its symmetric and
+antisymmetric parts under t -> 1-t. Below d(t)=t(1-t) and
+
+             B=||F||_2 + ||d F'||_2.
+
+All implicit constants are uniform over the stated shapes.
+
+2. A uniform expansion with differentiable errors.
+
+For N=n pi and either degree we use
+
+ G=2N sin(2Nt) - 2Q(t) cos(2Nt) + N^{-1} A(t) sin(2Nt) + R_n(t),
+ Q(t)=int_0^t (V_a-int V_a),                                  (3)
+
+where A is independent of n, and ||R_n||_infty<=K/N^2. The same
+bounds for A (bounded) and R_n hold after up to two e derivatives
+with b_r held fixed. At e=0 the correction terms vanish. Here
+and below derivatives in e are for estimating kernels only, not
+differentiating any isospectrality hypothesis.
+
+For details allow e complex in a fixed small disk, with bilinear
+normalization int u^2=1. Put q=V_a-int V_a, so ||q||_{C^2} is
+uniformly small. The isolated eigenvalue of -partial_t^2+q has
+the form k^2=N^2+O(1), analytically in e: circles of radius one
+about N^2 have convergent resolvent Neumann series and rank-one
+projections by continuity. Take k near N. Solve with initial data
+0,k by the Volterra equation
+
+ y(t)=sin kt + int_0^t sin(k(t-z)) q(z)y(z) dz/k.
+
+With Q=int_0^t q, direct expansion gives
+
+ y=sin kt - Q cos kt/(2k) + [(q(t)+q(0))/4-Q^2/8] sin kt/k^2
+      + O(N^{-3}),
+ y'=k cos kt + Q sin kt/2 + [(q(0)-q(t))/4-Q^2/8] cos kt/k
+      + O(N^{-2}).
+
+Indeed the first iterate uses the product-to-sum formula with
+oscillatory integral int q(z) cos(k(t-2z)) dz; integration twice
+by parts gives (q(t)+q(0)) sin(kt)/(2k)+O(N^{-2}). The second
+iterate uses int q Q=Q^2/2 and its oscillatory part is O(1/N)
+before the prefactor k^{-2}. Differentiating the integral kernel
+replaces sin/k by cos, giving the second display by the same
+integrations; iterates of order >=3 cost O(N^{-3}) in value and
+O(N^{-2}) in derivative by the Volterra series. All estimates are
+uniform since |Im k| is bounded. As Q(1)=0, y(1)=0 now gives
+k=N+O(N^{-3}). Replacing k by N is within the displayed errors.
+Squaring and integrating gives int y^2=1/2+q(0)/(4N^2)+O(N^{-3})
+(integrate the Q sin(2Nt) term twice using Q(0)=Q(1)=0).
+Thus 2yy'/int y^2 gives (3), with A=-Q^2. The remainders are
+analytic on the disk (reduce it for the finitely many low modes
+if needed), so Cauchy estimates prove the derivative bounds.
+
+3. Two different Fourier norms.
+
+Use (2) first for a=3/2. Its leading term pairs 2N sin(2Nt)
+with F. The sequence of all remaining pairings has l^2 norm at
+most K e ||F||_2: for the cosine term use Parseval with the
+bounded multiplier int Q/(p_r D) dr=O(e), and for the other terms
+use square summability of 1/N and the vanishing at zero. Since
+O vanishes at the endpoints, sine expansion on the antisymmetric
+subspace gives
+
+                       ||O||_{H^1} <= K e ||F||_2.             (4)
+
+For the second measurement subtract the first and divide by 4e,
+where 4 is the difference of squared angular parameters. The
+kernel acting on F becomes
+
+ K_n=int_0^1 (G_{5/2,n,r}-G_{3/2,n,r})/(4e p_r D) dr.
+
+Its e=0 limit L_n is the first variation of (u_n^2)' at the free
+problem in direction 2b: the common geometric potential cancels,
+constant offsets do not affect eigenfunctions, and int b_r dr=b.
+By (3) and Taylor's theorem,
+
+ K_n-L_n = e [P(t) cos(2Nt) + N^{-1} J(t) sin(2Nt) + R*_n(t)],
+
+where ||P||_{C^1}+||J||_infty+N^2||R*_n||_infty<=K, P,J independent
+of n and P(0)=P(1)=0 since every Q vanishes there. In particular
+|P|<=K d. Parseval after integrating the cosine term once by
+parts, then ordinary Parseval and the summable squared remainder,
+give
+
+          || (N int F L_n)_n ||_{l^2} <= K e B.                (5)
+
+Here (2) gives int F K_n=0. The same estimates at first order
+give ||(N int O L_n)_n||_{l^2}<=K ||O||_{H^1}. Thus (5) holds
+also with E in place of F. In particular no unweighted derivative
+of E has been charged on the right.
+
+4. The limiting operator and its inverse estimate.
+
+Only the antisymmetric part of b contributes to int E L_n, by
+reflection of the simple Dirichlet eigenfunctions (a symmetric
+perturbation gives an antisymmetric derivative of the square).
+Put a(t)=-(b(t)-b(1-t))/2, so -a' is bounded above and bounded
+away from zero. Write A0=int_0^t a. On [0,1/2] set
+
+ T_a E=2 A0 E - int_0^{1/2} [a(|t-y|)-a(t+y)] E(y) dy,
+
+extended symmetrically. Then
+
+                 int E L_n = 2 int (T_a E) cos(2Nt).           (6)
+
+For the sign and factor, vary the free sine solution in direction
+2a. Its eigenvalue derivative is zero by antisymmetry. Differentiate
+the first Volterra iterate for the square, with free normalized
+mode sqrt(2) sin Nt. Up to a normalization multiple of sin(2Nt),
+the resulting derivative in t is
+
+ 4 int_0^t a(y) [cos(2N(t-y))-cos(2Nt)] dy.
+
+The normalization term pairs to zero. In the first term pair with
+E and change variable x=t-y; the cosine coefficient is that of
+int_x^1 a(t-x) E(t) dt. Adding its reflection gives
+int_0^1 a(|t-x|) E(t) dt, which folds to the displayed kernel.
+Taking half this sum and reversing sign for direction -2a gives
+(6). By Parseval, (4)-(6) imply ||(T_a E)'||_2<=K e B.
+
+We include a uniform coercivity argument to handle the endpoint
+degeneracy. On the half interval write K_a for the integral kernel
+above and P_a=K_a/(2A0), dividing rows. Its rows integrate to one
+by antisymmetry of a. Since K_a is comparable to min(t,y) and
+A0 comparable to d, P_a has bounded kernel. Uniformly,
+
+ ||E||_2+||d E'||_2 <= K (||(T_a E)'||_2 + |int_0^{1/2} a'E|). (7)
+
+Indeed Hardy's inequality at zero, where T_a E vanishes, bounds
+||(I-P_a)E||_2 by K||(T_a E)'||_2. If the L^2 estimate failed,
+take a sequence with unit norm and right side tending to zero.
+Pass to a C^1 limit of the shapes a using their uniform C^5 bound.
+The normalized kernels converge in Hilbert-Schmidt norm by dominated
+convergence. Compactness then gives a strong limit of the E's
+fixed by the limiting P_a. Pairing T_a E with E yields half the
+double integral of K_a(t,y)|E(t)-E(y)|^2, so that limit is constant.
+The anchor integral forces zero, a contradiction. Finally differentiate
+T_a E: the derivative of the integral kernel is bounded a.e. and
+A0 is comparable to d, giving the derivative part of (7).
+
+Since D=1+O(e) uniformly, (1) implies |int b' F|<=K e ||F||_2.
+By (4) the same is true with E, and int b' E=-2 int_0^{1/2} a'E.
+Consequently (7) and (4) give B<=K e B. For sufficiently small e,
+F=0, hence X_0=X_1. Together with the common travel length this
+recovers the identical physical profile at the fixed frequency scale.
