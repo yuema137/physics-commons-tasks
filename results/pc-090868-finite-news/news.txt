@@ -1,0 +1,223 @@
+All finite Bondi cuts and a finite expansion of the news at late times
+
+Partial result for PC-90868 [1], using the nonlinear stability theorem
+of Hintz [2] as input. For each fixed subextremal background and
+support radius there are d and epsilon as in the question such that:
+
+* Null infinity with continuous news reaches infinity in the precise
+  chart sense of [1]. Thus the first disproof alternative is excluded.
+* In the initial rest frame, for some sigma>0 the news has the form
+
+  N(u,w) = sum_{1<Re z<=3} u^(-z) P_z(log u,w)
+                  + O(u^(-3-sigma)),                         (1)
+
+  a finite sum of polynomials in log u with smooth tensor coefficients
+  on the sphere. The error estimate persists under angular derivatives
+  and u d/du, to every finite order. In particular N=O(u^(-1-eta))
+  for some eta>0, with finite total absolute news. Exponents can be
+  taken from a fixed finite list for the stability setup, but constants
+  in the estimates need not be uniform in high norms of the data.
+
+No claim that the displayed terms vanish, or that the error is
+o(u^-4), is made. The result neither assumes a single-power tail as
+in the obstruction analysis [3], nor uses peeling or an interchange
+of the late-time and radial limits for a subleading Weyl coefficient.
+The optical construction and fixed-cut estimates used here are due
+to Chen [4], Sections 1 and 5, for a related Bondi energy problem;
+see also the review [5]. Below I detail in particular the mixed
+component bound required in [1], the global chart issue, and the
+extra time orders obtained by restricting the corner expansion.
+
+1. Coordinates supplied by stability
+
+Use [2], Theorems 1.1 and 13.1, Remark 13.3 and Section 5.7.1.
+For fixed support the initial expansion can be taken empty (all
+coefficients zero), and weighted finite regularity smallness follows
+from ordinary finite Sobolev smallness on the compact set. In using
+the auxiliary initial surface of Theorem 13.1 one must allow for
+its logarithmic time difference from Boyer-Lindquist time at infinity.
+The initial-surface transfer in Remark 13.3 applies: far out the
+transfer takes place entirely in exact Kerr by finite propagation
+(the time change is o(r)); in the remaining fixed region one uses
+finite-time local stability, increasing the finite initial derivative
+count and decreasing the smallness threshold if necessary. Thus one
+still has compactly supported deviations on the auxiliary slice.
+Work in the resulting region of the maximal development.
+
+Pull back (13.3) by phi_S to the initial frame. Near each finite cut
+use x=r n, t=u+r in the compactification coordinates of [2], not
+Boyer-Lindquist time. For large r there the metric is
+
+                 G = g_initial Kerr + Lambda^* h,
+
+with Lambda the exact Lorentz map of [2], Definition 3.17, on this
+region. Indeed the cutoff flow stays on the null cone for limiting
+null directions, so the same cutoff plateaux apply on a neighborhood
+of the sphere of such directions; chi_K is zero there. For all
+sufficiently early cuts G is precisely the initial Kerr metric near
+the cut: use zero exterior data for the perturbation, [2], Lemma
+5.16, Remark 5.24 and the early piece of the solution in the proof
+of Theorem 13.1, Steps 2 and final assembly. The exterior domain
+there contains the ends of all cones t-r sufficiently negative;
+the boost rescales the limiting retarded time by a bounded positive
+factor. This fixes a common early Kerr normalization.
+
+Recall the fixed-cut estimate [4], (3),(13). With q the unit sphere
+metric, on compact u intervals one has for some 0<delta<1
+
+ G_uu=-1+O(r^-1),  G_ur=-1+O(r^(-1-delta)), G_rr=O(r^(-1-delta)),
+ G_uA=O(1),        G_rA=O(r^-delta),
+ G_AB=r^2 q_AB+r C_AB(u,n)+O(r^(1-delta)),  tr_q C=0.       (2)
+
+Errors allow all products of d/du, angular derivatives and r d/dr
+at fixed u. To recall the reason, (5.5)-(5.8),(11.8),(13.2) of [2]
+allow order one at the null face only in the trace-free angular
+block in the rescaled coframe and the (du')^2 block in primed
+coordinates, without a logarithm. The leading Cartesian tensor
+annihilates the outgoing null vector and has zero flat trace.
+These properties survive the boost since Lambda(1,n) is a positive
+multiple of (1,n') at the limit. The initial Kerr order-one term
+2M du^2/r contributes no shear. This yields (2); in particular C
+is the angular restriction of the r-scaled leading perturbation.
+Pointwise estimates with derivatives follow from infinite b-regularity
+by Sobolev embedding on translated unit boxes in logarithmic variables.
+
+2. Optical coordinates and the missing mixed-component estimate
+
+Here are details to specify the chart and the estimates from [4].
+Solve for a graph u=F(w,r,n) of an outgoing null hypersurface with
+limiting cut w. With p=F_n, the equation F_r=J uses the small root
+of G^{-1}(du-J dr-p dn,du-J dr-p dn)=0 at u=F. By (2) its root
+derivative in this equation tends to 2, J=O(r^(-1-delta)) for
+bounded p with derivatives, and
+J_p=O(r^(-2-delta))+O(r^-2 |p|). The characteristic system in r is
+
+ n'=-J_p,   Z'=J-p J_p,   p'=J_n+p J_F,
+ (n,Z,p)(infinity)=(theta,w,0).
+
+The terminal integral map is contractive for a sufficiently large
+lower radius since the field and its first derivatives on bounded
+sets are O(r^(-1-delta)). Differentiating the integral equation
+repeatedly gives the same estimates for parameter derivatives of
+the corrections, then the equation gives logarithmic radial control.
+In particular Z-w,p=O(r^-delta), and substitution into the angular
+equation gives n-theta=O(r^(-1-delta)), also with derivatives.
+For angular variations dZ-p dn solves the scalar equation with
+coefficient J_F and zero terminal value, so the graph is recovered
+by angular inversion. The curves of fixed w,theta are its generators
+by implicit differentiation in p. The estimates give a degree-one
+angular diffeomorphism and F_w close to one.
+
+In (w,r,theta) the rr and rA components now vanish exactly. The
+angular metric still has (2)'s expansion with arguments w,theta.
+Use luminosity radius s=(det G_AB/det q)^(1/4)=r+O(r^-delta);
+the estimate uses trace-freeness, and s_r=1+O(r^(-1-delta)).
+This change does not change the angular block at corresponding
+points since the radial vector is null and orthogonal to the cut.
+The determinant is exact, G^{ww}=G^{wA}=0, G_ws tends to -1 and
+G_ww tends to -1: in the latter calculation the quadratic angular
+velocity term is O(r^(-2 delta)) and the radial shift derivative
+at fixed s is O(r^-delta).
+
+The direct estimate for G_wA at this point is only O(s^(1-delta)):
+one angular velocity can be multiplied by s^2. To improve it put
+G_ws=-exp(2 beta), G_AB=s^2 h_AB and G_wA=-s^2 h_AB U^B.
+Then U tends to zero. The exact vacuum hypersurface equations
+[6], (28)-(29), with D the connection of h on the sphere, give
+
+ beta_s=(s/16) h^AC h^BD (h_AB)_s (h_CD)_s,
+ d_s(s^4 exp(-2 beta) h_AB d_s U^B)
+   =2s^4 d_s(s^-2 D_A beta)-s^2 h^EF D_E (h_AF)_s.
+
+Here h=q+C/s+O(s^(-1-delta)) with conormal derivatives. Thus
+beta_s=O(s^-3) and beta=O(s^-2) including angular derivatives by
+integration from infinity. The second right side is O(1). Integrate
+from a fixed large radius on each compact cut interval to obtain
+U_s=O(s^-3), then from infinity to get U=O(s^-2). Hence G_wA=O(1)
+as required. This step does not require a smooth conformal boundary.
+
+The terminal constructions agree on common tails by uniqueness.
+To obtain a single injective chart, use overlapping intervals
+(j-2,j+2) for integers j. On each such interval choose the lower
+radius large enough that the coordinate map is injective (first
+invert the angular map at fixed w,r, then F_w>0 at fixed r,n;
+the change to s is monotone) and |u-w|<1/4, |r-s|<1.
+Take a continuous majorant of the finitely neighboring radius
+requirements on each unit interval, with a margin of two, for
+example by piecewise linear interpolation of the maxima within
+four indices at integer endpoints. Potential collisions then have
+|w_1-w_2|<1/2 and are in a common injectivity region. Restriction
+to s above this majorant gives precisely a chart of the allowed
+form. In the early Kerr region this is the same terminal construction
+on the background alone, a rest-frame Kerr Bondi chart with C=0.
+Rotations and a prescribed smooth supertranslation can equivalently
+be implemented by changing the terminal angles and terminal cut to
+w+f(theta): the angular correction then has a leading term of order
+1/r determined by df and the round metric, independent of w, and
+the luminosity radius a corresponding order-one shift independent
+of w. Indeed J_p=-r^-2 q^{-1}p+O(r^(-2-delta)) for bounded p
+by the root equation, and p=df+O(r^-delta) in local coordinates.
+The variation identity now has terminal value df-df=0. Thus the added
+shear is time independent apart from evaluation at the shifted cut;
+the same estimates for w derivatives and radial constraints apply.
+One may use the unshifted chart throughout, as permitted by [1].
+Relabel w as u. The shear is smooth on finite cuts and N=C_u.
+
+3. Reading off the late-time orders
+
+The crucial use of partial polyhomogeneity is on the coefficient
+of the FIRST null order, not on a higher peeling term. In the primed
+coordinates of [2], (3.4e), use
+
+                  x=(u'+2)/r',    y=1/(u'+2).
+
+By Definition 2.8 applied first at x=0 to (13.2), the coefficient
+D(y,n') of x in the rescaled tensor components has a partial
+expansion at y=0 with index set E_+ and remainder weight 3+epsilon_+.
+The possible (1,1) term there is absent near this corner by
+Remark 13.4(1) (support in supp d chi_K). The only remaining order
+of real part one is (1,0). In taking r' times the perturbation at
+the null face the coefficient becomes D/y, not D. Consequently
+the shear has a constant term plus powers y^(z-1) times polynomials
+in log y for 1<Re z<=3+epsilon_+, and remainder of order
+2+epsilon_+ in y. These statements hold in smooth sphere norms
+with logarithmic time derivatives by the same b-Sobolev embedding.
+
+For clarity, put k(n)=(Lambda(1,n))^0>0. On the limiting cone
+r'/r tends to k, n' to the aberrated angle and u' to u/k by
+invariance of (t-r)(t+r). Thus the initial-frame angular restriction
+uses smooth time-independent linear maps of these coefficients
+and the time substitution u'=u/k. In particular taking d/du
+kills the constant and raises the real decay order by one.
+Expanding (u/k+2) in inverse powers of u introduces only integer
+increments, as does a bounded smooth cut shift. There are finitely
+many indices below the given remainder weight. Shrinking the
+positive gap above 3 to absorb logarithms proves (1). This argument
+uses neither the proposed strengthening in Section 13.2 of [2]
+nor full polyhomogeneity to arbitrary orders.
+
+For example, all terms in (1) vanish if and only if
+
+             integral_1^infinity u^5 ||N(u)||_L2(S^2)^2 du < infinity.
+
+Indeed after setting v=log u the integrand with measure dv is
+||u^3 N||^2. For a nonzero leading group choose the smallest real
+part and highest log degree there. After factoring out its real
+exponential and polynomial growth the result is a finite sum of
+distinct oscillations with nonzero vector coefficients plus o(1).
+Its mean squared norm on [V,2V] tends to the sum of their squared
+norms by elementary integration. The removed factor is bounded
+below for large V, proving divergence. Conversely the stated
+remainder suffices. This is a weaker test than the target: even
+passing it does not control the still missing orders up to four.
+
+References
+[1] Y. Ma, https://github.com/OpenRSI-Foundation/physics-commons/issues/7223
+[2] P. Hintz, Nonlinear stability of subextremal Kerr black holes,
+https://arxiv.org/abs/2606.28253v2
+[3] https://github.com/OpenRSI-Foundation/physics-commons/issues/8018
+[4] B. Chen, https://github.com/OpenRSI-Foundation/physics-commons/issues/2520
+https://github.com/bochencs/pc5847-kerr-recoil-bondi-mass-loss/blob/95487f0f635ca5d07db3b8c46666ad02ac49a381/PROOF.md
+[5] https://github.com/OpenRSI-Foundation/physics-commons/issues/2524
+[6] T. Madler and J. Winicour, Bondi-Sachs Formalism,
+https://arxiv.org/abs/1609.01731
