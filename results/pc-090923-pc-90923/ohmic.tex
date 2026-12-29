@@ -1,0 +1,197 @@
+\documentclass{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\title{Triangle interference in the strong-dissipation resonance and a population plateau}
+\author{}\date{}
+\begin{document}
+\maketitle
+Use the \href{https://openrsi.foundation/openrsi-physics/commons/p/PC-090923/}{three-state Ohmic benchmark},
+cutoff units, $D=(-1,0,1)$, $V_{12}=V_{13}=0.1$, $V_{23}=0.2$,
+$V_{ii}=0$, and $R=\pi\alpha/4$. Write $e$ for the bath-shifted
+trace-zero levels and $Cz=z-\frac13(\sum_i z_i){\bf1}$.
+I use \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/8958}{Kuang's tuning theorem}:
+the prescribed cooling limit $e_*$ uniquely maximizes the limiting
+impurity ground energy $E(e)$. That theorem controls cooling at fixed
+$R$, not the following expansion in $R$.
+
+\paragraph{Results.}
+At the fixed hoppings, as $R\to\infty$,
+\[
+ e_*= C\left[\frac{(5,20,17)}{400R}
+             +\frac{(77,368,317)}{8000R^2}\right]+O(R^{-3}).
+\]
+The second coefficient includes interference around the whole triangle.
+In particular $e_{*,2}-e_{*,3}=3/(400R)+51/(8000R^2)+O(R^{-3})$.
+For the question's factorized preparation on level 2 at resonance,
+after the bath continuum and then zero-temperature limits,
+\[
+ 1-P_2(t)\ \le\ {\rm const.}\left(R^{-2}+|t|R^{-3}\right).
+\]
+Thus even this undisplaced preparation retains population $1-o(1)$
+on times $o(R^3)$. This is not the $t\to\infty$ limit at fixed $R$.
+
+\paragraph{Bath and low-energy subspaces.}
+Use finite positive quadratures $r_l$ of $R e^{-\omega}d\omega$
+with total mass $R$ and uniformly bounded normalized moments of every
+fixed order, converging also in moments (e.g. bin averages of frequency,
+including the final tail bin). As in the tuning theorem,
+\[
+ H=\operatorname{diag}(H_i+e_i)+V,\qquad
+ H_i=\sum_l\omega_l(a_l^\dagger+D_i\sqrt{r_l/\omega_l})
+                         (a_l+D_i\sqrt{r_l/\omega_l}).
+\]
+The bounds below are uniform in the quadrature. In the displaced frame
+of $i$, $H_i=h=d\Gamma(\omega)$ and
+\[
+ H_j=h+d_{ji}\sqrt R X+L_{ji},\quad d_{ji}=D_j-D_i,\quad
+ L_{ji}=R d_{ji}^2,\quad X=a(f)+a^\dagger(f),\quad
+ f_l=\sqrt{\omega_l r_l/R}.
+\]
+Thus $\norm{f/\sqrt\omega}=1$, $m=\norm f^2\to 1$.
+All $L_{ji}$ are invariant under the simultaneous rescaling of the
+coupling eigenvalues and bath strength.
+
+Write $P_i=1_{[0,2]}(H_i)$, $P=\operatorname{diag}P_i$, $Q=1-P$.
+Any fixed word in $h,X$ applied to a unit vector in $P_i$ in its
+own frame has uniformly bounded norm. Indeed commute powers of $h$
+to the right using $[h,a^\#(g)]=\pm a^\#(\omega g)$;
+the field bounds
+$\norm{a(g)u}\le\norm{g/\sqrt\omega}\norm{h^{1/2}u}$ and
+$\norm{a^\dagger(g)u}^2=\norm{a(g)u}^2+\norm g^2\norm u^2$
+then bound each creation or annihilation from the graph norm of
+$(1+h)^{k+1}$ to that of $(1+h)^k$, for integer $k\ge0$.
+No bound on the displacement norm is used.
+
+Call such a word vector $w_i$, understood back in common coordinates.
+For $i\ne j$, $\norm{(H_j-L_{ji})^n w_i}=O(R^{n/2})$ at each fixed
+$n$. Spectral projection below $L_{ji}/2$ for $H_j$ therefore gives
+norm $O(R^{-n/2})$; above that threshold a word vector $w_j$ has norm
+$O(R^{-n})$ after projection, by its $H_j$ moments.
+Consequently $\av{w_j,w_i}$ and $\norm{P_j w_i}$ are smaller than
+any inverse power, uniformly. This also handles fixed polynomial
+prefactors below.
+
+\paragraph{Eliminating the high sector.}
+It suffices to take $|e_i|\le0.6$: $E(0)\ge-\norm V\ge-0.3$,
+$E(e)\le\min e_i$ by a single displaced vacuum, and $\sum e_i=0$.
+For $|z|\le0.7$, $B=Q(H-z)Q\ge0.4Q$ on $Q$.
+For a unit $u$ in block $i$ of $P$, let $b=QVu$ and define in the
+$i$ frame
+\[
+ x_i=0,\qquad x_j=V_{ji}\left(\frac1{L_{ji}}
+       -\frac{d_{ji}\sqrt R X}{L_{ji}^2}\right)u,\qquad y=Qx.
+\]
+Replacing $y$ by $x$ in forms costs less than any inverse power,
+since discarded components have $H_j\le2$ in their respective blocks.
+Direct multiplication gives $\norm{b-By}=O(R^{-1})$: the two linear
+field terms cancel, and the remaining $h$, level, hopping and quadratic
+field terms are bounded by the word estimates.
+If $|e|+|z|=O(R^{-1})$, one can improve this residual to
+$O(R^{-3/2})$ by adding to $x_j$ for $j\ne i$
+\[
+ -\frac1{L_{ji}}\left[
+ V_{ji}\left(\frac h{L_{ji}}-\frac{d_{ji}^2 R X^2}{L_{ji}^2}\right)
+ +\sum_{k\ne i,j}\frac{V_{jk}V_{ki}}{L_{ki}}\right]u .
+\]
+Indeed $L_{ji}$ times this correction cancels all displayed order
+$R^{-1}$ residuals in $(H-z)x-Vu$ outside block $i$; in block $i$
+the order $R^{-1}$ multiple of $u$ is removed by $Q$.
+The correction is $O(R^{-2})$ in norm. These estimates hold also
+for sums over the three input blocks by linearity.
+
+For clarity the inverse quadratic form is evaluated by
+\[
+ \av{b,B^{-1}b}=2\operatorname{Re}\av{b,y}-\av{y,By}
+                  +\av{b-By,B^{-1}(b-By)} .
+\]
+In the improved regime the final error is $O(R^{-3})$ using the
+corrected vector, while the first two terms may use the original
+$y$ to the same accuracy: the change is bounded by twice the old
+residual times the correction norm plus its quadratic cost
+$O(R\cdot R^{-4})$. Cross terms between distinct input blocks in
+the first two terms are negligible by word separation.
+
+At first, for bounded $e,z$ the uncorrected identity gives an inverse
+form $O(R^{-1})$. Since $PVP$ is negligible, positivity of the Schur
+complement at $z=\min e_i-O(R^{-1})$ gives
+$E(e)=\min e_i+O(R^{-1})$ near the maximizer (take $\min e_i\ge-0.3$).
+In particular $E(0)\ge-O(R^{-1})$ and $e_*=O(R^{-1})$.
+
+\paragraph{Resolving the branch energies.}
+Now take $e,z=O(R^{-1})$. Write $\langle A\rangle=\av{u,Au}$,
+$q=\langle h\rangle$. For each $j\ne i$ write $L=L_{ji}$,
+$Y=d_{ji}\sqrt R X$. Its diagonal contribution to the inverse form is
+\[
+ V_{ji}^2\left[\frac1L-\frac{\langle Y\rangle}{L^2}
+ +\frac{\langle Y^2\rangle}{L^3}-\frac{\langle Y^3\rangle}{L^4}
+ -\frac q{L^2}+\frac{\langle Yh+hY\rangle}{L^3}\right]+O(R^{-3}),
+\]
+by multiplying out $(L^{-1}-Y/L^2)(L+Y+h+e_j-z)(L^{-1}-Y/L^2)$.
+The two other blocks $j,k$ contribute the hopping cross term
+$-2V_{ij}V_{jk}V_{ki}/(L_{ji}L_{ki})+O(R^{-5/2}\sqrt q+R^{-3})$.
+Indeed $\langle X\rangle,\langle X^3\rangle=O(\sqrt q)$ and
+$\langle X^2\rangle=m+O(\sqrt q)$ by normal ordering: each
+nonconstant normal-ordered expectation has an annihilator on the
+right or its adjoint on the left, with the other factors bounded
+by the word estimates. Also $\norm{hu}\le\sqrt{2q}$.
+It follows that the inverse form equals
+\[
+ s_i=\sum_{j\ne i} V_{ij}^2
+ \left(\frac1{L_{ji}}+\frac{m}{L_{ji}^2}\right)
+ -\frac{2V_{ij}V_{jk}V_{ki}}{L_{ji}L_{ki}}
+ \quad\text{up to }O(R^{-3}+R^{-3/2}\sqrt q+R^{-2}q),
+\]
+where in the last fraction $j,k$ are the two other labels, counted
+once. The sign is for positive Hamiltonian hoppings, not positive
+imaginary-time fugacities.
+
+In the Schur complement $P(H-z)P-PVQB^{-1}QVP$ the error is absorbed
+by $q/2+O(R^{-3})$ blockwise. Taking $z=\min_i(e_i-s_i)-C_0R^{-3}$
+with sufficiently large $C_0$ proves a lower bound. Testing on a
+minimizing block vacuum at $z=\min_i(e_i-s_i)+C_0R^{-3}$ gives the
+reverse bound. Thus
+\[
+ E(e)=\min_i(e_i-s_i)+O(R^{-3})
+\]
+after passage to the continuum with $m=1$ by the uniform quadrature
+comparison in the tuning theorem. At $e=Cs$ all three branches agree;
+any trace-zero deviation $v$ reduces their minimum by at least
+$\norm v_\infty/2$. Maximality gives $e_*=Cs+O(R^{-3})$, proving
+the stated coefficients without differentiating a limiting energy.
+
+\paragraph{Factorized dynamics.}
+At $e_*$ take $u$ the block-2 vacuum, which is the free bath vacuum
+because $D_2=0$. In finite quadrature take $z$ equal to its full
+ground energy (the bottom of $H$), and $w=u-B^{-1}b$.
+The residual bounds give $\norm{w-u}=O(R^{-1})$.
+Its excess energy is the block-2 Schur form, at most
+$O(R^{-3}+|m-1|R^{-2})$ by the common branch estimate.
+Since $|e^{-itx}-1|^2\le2|t|x$ for $x\ge0$, the spectral theorem
+bounds $\norm{(e^{-it(H-z)}-1)w}^2$ by twice $|t|$ times this
+excess. The triangle inequality and projection off level 2 give
+the asserted bound on taking the quadrature limit.
+
+To see that this vacuum limit is the required ordered limit, expand
+the forward and backward propagators in the bounded hopping at fixed
+$t$. For each pair of piecewise constant forces $D_\pm(s)$ the bath
+trace is a phase times
+\[
+ \exp\left[-\tfrac12\sum_l r_l\omega_l
+ \coth(\omega_l/(2T))
+ \left|\int_0^t (D_+-D_-)(s)e^{i\omega_l s}\,ds\right|^2\right].
+\]
+This follows by multiplying oscillator displacement operators in the
+free interaction picture. Their phases are temperature independent:
+the scalar commutators integrate sines with weights $r_l\omega_l$
+over time triangles or rectangles, plus the counterterm phase with
+weights $r_l$. All converge by quadrature and moment control.
+Since $\omega\coth(\omega/(2T))\le\omega+2T$, continuum then cooling
+gives the same factor as vacuum quadrature convergence. Absolute
+path sums are bounded by $\exp(2|t|\max_i\sum_j|V_{ij}|)$, so these
+limits pass through the series; cooling-dependent levels also converge
+at fixed time. Only afterwards is the time window considered.
+The argument does not control arbitrarily late decay at fixed coupling,
+the other two preparations, or the critical coupling and shifts there.
+\end{document}
