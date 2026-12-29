@@ -1,0 +1,162 @@
+\documentclass{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title{A syndrome-information barrier for adaptive Clifford distillation on the dephased triangle}
+\author{}\date{}
+\begin{document}
+\maketitle
+Use the \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/2938}{dephased triangle}
+with $n$ pairs per edge, $N=3n$, and $m$ target GHZ bits.
+All logarithms are binary. The
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/3089}{Zhang--Cui result}
+addresses adaptive binary circuits with arbitrary joint syndromes
+but only sublinear extra gate arity. Here I allow unrestricted local
+Clifford gates, including arbitrarily many Hadamards, stabilizer ancillas,
+Pauli measurements, discards and arbitrary classical feedback.
+The restriction for a matching converse is instead on the information
+extracted by measurements. Neither circuit restriction is assumed to
+imply the other.
+
+\paragraph{Statement.}
+Resolve the input into pure Bell phase labels $Z=(Z_1,Z_2,Z_3)$,
+one string per edge, not available to the parties. Refine discarded
+qubits by ignored Pauli measurements. Along each history a measurement
+on the pure stabilizer branch is either fair or deterministic given
+the labels. In the latter case its bit is affine on the remaining
+affine space of possible labels. Call it mixed if it cannot there be
+written using just one edge string and a constant. Let $b$ be the
+expected number of mixed bits, counting also the refined measurements.
+For joint trace error tending to zero and $m=O(n)$,
+\[
+ 2m\le 3n(1-h_2(p))+b+o(n). \tag{1}
+\]
+Thus any Clifford improvement by $\epsilon$ in rate requires at least
+$2\epsilon n-o(n)$ mixed bits on average. For $b=o(n)$ the exact rate
+is the tree rate: independent phase hashing uses only single-edge
+queries and fusion uses fair computational parities. Explicitly hash
+each edge by random binary parity checks at redundancy $h_2(p)+o(1)$
+with vanishing decoding error (typical-set hashing, implemented by
+bilateral CNOTs and $X$ readout). Divide the resulting pairs equally
+between the two trees using each edge. Each two-edge tree produces
+one GHZ by local CNOT, computational readout and correction. The
+residual phase flips do not affect the fairness of the fusion bit.
+Equivalently one can work at any fixed positive hashing slack and
+then let it decrease.
+
+\paragraph{Leaf probabilities.}
+Fix the private and public classical coins and a tape of independent
+fair outcomes, following the fixed-tape idea of Zhang--Cui. Stabilizer
+generators initially have fixed Pauli parts and affine signs. At a
+measurement anticommuting with a generator, use it to clear the other
+anticommutations and replace it by the measured Pauli with the tape
+sign. Otherwise the measured observable is a signed product of
+generators. This proves the stated affine rule by induction, including
+when subsequent gates depend arbitrarily on the past.
+
+For a reached leaf let $K$ be the matrix of independent label
+constraints from deterministic outcomes, of rank $k$. For this fixed
+tape the leaf is an affine fiber of $K$. For the \emph{physical}
+product Kraus branch $M=M_A\otimes M_B\otimes M_C$ (including the
+specified fair results), the squared norm on a compatible label
+is a constant $p_0$ and is zero otherwise. Indeed each fair outcome
+costs exactly $1/2$. The set of labels at this leaf giving exactly
+the target ray is empty or an affine space $z_0+F$ with $F\subseteq
+\ker K$, by the final sign equations. For nonempty success we prove,
+for every subspace $V\subseteq F$ with edge projections $\pi_i$,
+\[
+ 2\dim V-\sum_i\dim\pi_i V\le N-2m-k . \tag{2}
+\]
+
+\paragraph{A product-branch estimate.}
+Put $U=\bigoplus_i\pi_i V$, $u=\dim U$, $j=\operatorname{rank}(K|_U)$.
+Test this same branch on uniform labels in $z_0+U$. Its probability
+is $p_U=p_0 2^{-j}$ and its conditional target overlap (squared
+fidelity) is at least $2^{\dim V-u+j}$.
+By local paired changes of binary coordinates on each edge the test
+state consists of $N-u$ pure Bell pairs and $u$ independent shared
+classical bits: invertible binary basis permutations act by inverse
+transpose on phases, and the offset is removed by local Paulis.
+Condition on the classical bits $s$, absorbing basis changes and the
+fixed computational inputs into the three local maps $M_i(s)$.
+Let $D=2^{N-u}$, $d=2^m$, and $w_s=\prod_i\|M_i(s)\|_{\rm HS}^2/D^2$.
+This is the branch weight when the remaining Bell halves are replaced
+by independent maximally mixed inputs. Let $p_s$ be the actual branch
+probability on the conditional pure network.
+
+For each target diagonal string $x$, its unnormalized output amplitude
+$a_x$ has modulus at most $D^{-1/2}\prod_i r_{ix}$, where $r_{ix}$
+is the Euclidean norm of row $x$ of $M_i(s)$. Indeed the contraction
+is a triangle sum of three matrices of row entries, bounded by the
+product of their Frobenius norms by Cauchy--Schwarz. Thus by H\"older
+\[
+ \sum_x |a_x|^{2/3}\le(Dw_s)^{1/3},\qquad
+ d^{-1}|\sum_x a_x|^2\le d^{-1}(Dw_s)^{1/2}p_s^{1/2},
+\]
+using $\sum|a_x|^2\le p_s$ in the interpolation. Averaging and
+dividing by $p_U$ bounds conditional fidelity by
+$d^{-1}\sqrt{D\,\mathbb E w_s/p_U}$.
+
+Crucially $\mathbb E w_s\le p_0 2^{-k}$. To see this, uniformly
+dephase \emph{all} edges, giving branch probability $p_0 2^{-k}$.
+In the changed coordinates this is classical equality of all paired
+bits. Removing equality on the $N-u$ remaining pairs gives the
+reference input for $\mathbb E w_s$. Its stabilizer group is a
+subgroup of the fully dephased input's group. The effect $M^\dagger M$
+is proportional to a stabilizer projector: vectorize the branch on
+local maximally entangled pairs, obtaining a subnormalized stabilizer
+vector, then trace out the outputs and transpose. A stabilizer
+projector has expectation on a normalized stabilizer mixture
+proportional to the size of the common unsigned stabilizer subgroup
+when signs agree, and zero otherwise, by Pauli orthogonality.
+Signs agree for the larger group since its probability is positive.
+Deleting constraints therefore cannot increase this expectation.
+Combining the two fidelity bounds gives
+$2\dim V-u\le N-2m-k-j$, proving (2).
+
+\paragraph{Entropy conversion.}
+For any random vector $X$ on $F$,
+\[
+ 2H(X)-\sum_i H(\pi_i X)\le
+ \max_{V\le F}\big(2\dim V-\sum_i\dim\pi_i V\big).
+\]
+Indeed maximize the left side over laws, breaking ties by largest
+entropy, and take independent copies $X,Y$ of that optimizer.
+By the chain rule the sum of their objectives is at most the
+objective of $X+Y$ plus the average conditional objective of $X$
+given $X+Y$: conditioning on the whole sum rather than its projection
+can only reduce each subtracted conditional entropy. Both bounds
+must be tight. Thus $H(X+Y)=H(X)$ by maximal entropy and independence,
+so $X+Y$ is independent of $Y$. All translates of the law of $X$
+by support points coincide, giving uniformity on a coset of the
+span of support differences. Translation does not affect the claim.
+
+Let $T$ be the tape and coins, $Y$ now the actual outcome history,
+and $S$ the exact-success indicator. Distinct pure stabilizer rays
+have squared overlap at most $1/2$ by the same projector formula.
+Thus vanishing joint error implies $\Pr(S=0)=o(1)$.
+Apply the entropy bound and (2) at successful leaves with their
+conditional successful laws. Removing the success conditioning
+costs $o(n)$: the failure contribution to twice the entropy is at
+most $2N\Pr(S=0)$, the indicator costs at most two bits, and the
+subtracted marginal entropies use concavity. Since $k\le N$,
+\[
+ 2H(Z|Y,T)-\sum_i H(Z_i|Y,T)\le N-2m-\mathbb E k+o(n).
+\]
+At fixed tape the independent affine questions form a binary tree
+of depth $k$ along the path (redundant questions have zero entropy),
+so $H(Y|T)\le\mathbb E k$. Also
+\[
+ H(Y|T)-\sum_i I(Z_i;Y|T)\le b
+\]
+by the chain rule: every single-edge question's conditional entropy
+is paid for by that edge's conditional information, fair bits cost
+nothing given the tape, and each mixed question costs at most one.
+Using independence of the original edge strings and the fact that
+$Y$ is determined by $(Z,T)$ now gives (1).
+
+The argument leaves open extensive mixed checks together with
+general Clifford processing, and does not bound unrestricted LOCC
+by the tree rate. It does not assert a strong converse.
+\end{document}
