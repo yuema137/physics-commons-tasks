@@ -1,0 +1,267 @@
+An algebraic rate for the last lifetime of a finite evaporating square
+PC-91264, partial result, version 1
+
+For a=1/4, N the half-width, and C the periodic correction of Zhang
+and Cui, I obtain
+
+   -O(N^(-1/129)) <= E_N-C <= O(N^(-1/3) log^2(2N)).              (1)
+
+In particular a nonzero pure-power term must have alpha >= 1/129,
+and if alpha < 1/3 its coefficient must be negative. This does NOT
+establish existence of that term, identify its exponent or exclude
+all powers. The exponents here are bounds, not predicted asymptotics.
+
+I use the following sources:
+[ZC] X. Zhang and Z. Cui, When does the last drop disappear?,
+https://github.com/DelicateNorman/evaporating-square-array/blob/3453a170fff1059dce13318b0ad7ec034bf768f0/proof.md
+[Problem] https://github.com/OpenRSI-Foundation/physics-commons/issues/11308
+[Prior submission] https://github.com/OpenRSI-Foundation/physics-commons/issues/12363
+The latter also isolates the sign of the dipoles and gives a one-sided
+tail estimate. A sign for a finite-array dipole alone does not give
+a sign for the difference from the periodic limit.
+
+1. Inputs and notation
+
+Identify j in Z^2 with (j,0) in space. Extend c by one inside the
+surviving balls. Write H=1-c, d=1/2, h_j the average of H on the
+observation sphere of radius d at j, U=int_0^T c dt, A_j its sphere
+average, T=T_N. Use local coordinates y about each j. The positive
+charge mu_j(t)=-partial_nu c dS/(4 pi) is taken as zero after removal,
+rho_j=int mu_j dt, p_j=int y d rho_j. All arrays of charges are zero
+outside I_N. Write V=a^3/3. Constants in O and comparison inequalities
+are independent of N, time and site unless stated.
+
+From [ZC] sections 3-10 we use:
+
+* c is the sum of the Newton potentials of the charges. Every initial
+  site emits precisely V by its own extinction, not at a common rate.
+  The center survives last, T=O(N), and
+  E_N=sum_{j != 0} int (1/|j+y|-1/|j|) d rho_j(y).
+* Each coordinate reflection at an integer or half-integer plane
+  orders c inward at every time. In particular the arrays A and R are
+  decreasing in the absolute coordinates, h increasing. For an integer
+  shift k, c(x)>=c(x+k) if x_i >= -k_i/2 for k_i>0 and x_i <= -k_i/2
+  for k_i<0 (horizontal coordinates only). Indeed use axis symmetry
+  and reflection in the plane k_i/2, one coordinate at a time.
+* p_j is horizontal and j_i p_{j,i}>=0. For j_1>=1 the instantaneous
+  first component is between zero and C_0(h_{j+e1}-h_{j-e1}), including
+  times when j is dry. There is an analogous second-component bound.
+* With K(0)=1/d, K(j)=1/|j| otherwise, let L_i=V sum_{j in I_N} K(i-j).
+  Then |A_i-L_i| <= C_0 log(2N) by summing O(distance^(-2)) errors.
+  In any row L_(0,l)-L_(k,l) <= C_0 k^2/N for 0<=k<=N/2, by cancellation
+  of all but the end columns in first differences.
+
+In particular telescoping the component bound along rows and columns
+in a square of half-width m gives, for 1<=m<=N/4 and large N,
+
+ M(m):=sum_{|j|_infty<=m}|p_j| <= C_1 m (log(2N)+m^2/N).          (2)
+
+Use the drop in A from column zero to m+1 in each row, at most twice
+in the telescope. The crude bound |p_j|<=aV always applies.
+
+2. A finite translation estimate
+
+Let L=floor(N^(1/3)), D_N=log^2(2N)/L. I claim
+
+       0 <= A_0-A_j <= O(D_N)  for |j|_infty<=L.                 (3)
+
+The argument below quantifies the positive neutral-source comparison
+in [ZC] sections 15-18 without first passing to an infinite-array limit.
+Average over integer k in [L,2L]^2, denoting this average by Av. Put
+
+ W(x)=U(x)-Av U(x+k),   w_j=W(j+(0,0,1)),   P=(0,0,Z).
+
+Here Z>2 will be large but fixed independently of N. W>=0 for both
+horizontal coordinates >=-L/2, and W is harmonic outside the fixed
+radius-a lattice balls. Take J={j: |j|<=L/4} and
+ S=sum_{j in J} w_j/(|j|^2+Z^2)^(3/2).
+
+First, the half-space Poisson formula at height one gives
+
+                 W(P) >= c_1 Z S - O_Z(D_N).                    (4)
+
+Indeed W is bounded for each N and harmonic above that plane. On the
+unit square over j in J its height-one trace is >= c w_j by fixed
+Harnack chains. For the possible negative part outside horizontal
+radius L/2, compare U there at height one with the point sum
+V sum_{j in I_N} 1/|x-j|. The discrepancy is O(log(2N)) uniformly by
+the first-order estimate and lattice counting. For horizontal distance
+r<=N/4, the point-sum difference under shift k is O(L(r+L+1)/N):
+each unit step cancels except two end columns or rows, whose paired
+terms differ by O((r+L+1)/N^2) per transverse site. Globally it is
+O(L log(2N)), since each end column sums to O(log(2N)). Integrating
+these bounds against C Z dr/r^2 from L/2 to N/4 and beyond costs
+O_Z(log(2N)/L + L log(2N)/N). This proves (4).
+
+For the other direction we show
+
+                  W(P) <= C_2 S + O_Z(D_N),                     (5)
+
+where C_2 is independent of Z. In J, smoothly cut W to zero in each
+ball, with transition on a fixed annulus a<r1<r2<1/2. Outside these
+local modifications keep W unchanged. The new Newton source at j
+is sigma_j=-Delta W_modified/(4 pi) there. Its total variation is
+<= C w_j by Harnack chains from height one to the annulus and interior
+derivative bounds. Its mass is zero and its first moment is
+
+                       p_j - Av p_{j+k}.
+
+Indeed the original local sources have equal total masses V; subtracting
+the Laplacian of a compactly supported change preserves pairing with
+affine functions. The altered potential still decays at infinity and
+has the same value at P. Taylor expansion of 1/|P-j-y| now costs at
+most C S in quadratic remainders from J. The linear part from p_j is
+nonpositive, since (P-j).p_j<=0. For j in J,
+
+ Av |p_{j+k}| <= M(4L)/L^2 = O(log(2N)/L + L/N).
+
+The sum of (|j|^2+Z^2)^(-1) over J is O(log(2N)), so the remaining
+linear part costs O(D_N).
+
+Here are details controlling the sources outside J, where it is
+important not to bound the two remote dipole sums separately.
+At positions j outside J the monopoles give exactly the difference
+of the two point sums at P, since local monopoles canceled. Its cost
+is O(L^2/N) by the end-column estimate. The quadratic remainders are
+O(1/L) by absolute summation. For the linear terms use
+F(j)=(P-j)/|P-j|^3. For each k reindex the shifted part: the multiplier
+of p_i is
+
+             1_{i not in J} F(i) - 1_{i-k not in J} F(i-k).
+
+For |i|<=8L this has size O(1/L^2), costing O(M(8L)/L^2).
+For |i|>8L it is O(L/|i|^3). By (2) each dyadic shell of radius
+s>=8L with 2s<=N/4 costs O(L log(2N)/s^2 + L/N); the remaining
+sites cost O(L/N) by the crude moment bound. This proves (5).
+
+Fix Z so c_1 Z>C_2+1. Then S=O_Z(D_N), whence w_0=O_Z(D_N).
+Harnack comparison to the central observation sphere bounds
+A_0-Av A_k by O_Z(D_N). Monotonicity gives (3).
+
+3. Transfer to angular measures without a final-time cutoff
+
+For integer 0<|j|_infty<=L and any harmonic test f on a neighborhood
+of the closed radius-3/8 ball about zero, let B(f) be the supremum
+of |f|+|grad f| on its boundary. We have
+
+  int_0^T | int f d(mu_0(t)-mu_j(t)) | dt <= C B(f) D_N.          (6)
+
+This also holds with time-dependent f and uniform B(f). Indeed
+c(x,t)-c(x+j,t) is nonnegative on a fixed neighborhood of that sphere
+by reflection (each nonzero shift coordinate has magnitude >=1).
+It is harmonic on a fixed collar, even if one site is dry. Harnack and
+interior derivative estimates bound its C^1 norm there on the sphere
+by C times its spherical mean. Green's formula against f gives the
+instantaneous bound. The time integral of that mean is A_0-A_j:
+the integrated self masses V cancel at either observation radius,
+and all other potentials have the same mean at both radii. Use (3).
+This step uses the absolute value before integrating in time, and does
+not continue a live-ball radius law past removal.
+
+Define
+
+ f_j(y)=1/|j+y|-1/|j|+j.y/|j|^3,    K_0=sum_{j!=0} f_j.
+
+These tests have B(f_j)<=C |j|^(-3). By (6) on the inner square
+and the summable tail on the rest,
+
+ E_N = -sum_{j!=0} j.p_j/|j|^3 + int K_0 d rho_0 + O(D_N).        (7)
+
+To identify the second term quantitatively, use the periodic unit
+charge lambda_r on radius r from [ZC] sections 21-24, uniform unit
+charge s_r and nu_r=lambda_r-s_r. Write K_per(y)=1/|y|+K_0(y).
+The measure nu_r has mass and first moment zero, variation <=2;
+K_per*lambda_r is constant on the sphere, and K_per*s_r=1/r+K_0
+there. At each t<T use r=R_0(t)>0. Then
+
+ int (K_per*mu_0) d nu_r
+       = Q_0 int K_0 d lambda_r - int K_0 d mu_0.                 (8)
+
+This follows by symmetry of the kernel and the two potential
+identities (average K_per*nu_r against lambda_r to find its constant
+part). Meanwhile int c d nu_r=0 by the actual central boundary
+condition. Subtract this zero from the left side of (8). Self terms
+cancel. The result is the sum over j!=0 of tests on mu_0-mu_j with
+
+                    g_{j,r}(y)=int |j+y-x|^(-1) d nu_r(x).
+
+The pairing kills the constant and linear regularizations in the
+lattice sum: the terms linear in j/|j|^3 cancel in opposite pairs,
+or vanish here by neutrality and zero first moment. B(g_{j,r}) is
+O(|j|^(-3)) uniformly for 0<r<=a by Taylor expansion in x; even the
+nearest sites have clearance at least 1-3/8-a>0. Apply (6) and sum;
+outside the square use int Q_i dt<=V and the same summable tail.
+Thus the integral in time of the absolute left side of (8) is O(D_N).
+Since Q_0 dt=-r^2 dr until T, we have
+
+ int K_0 d rho_0 = int_0^a r^2 int K_0 d lambda_r dr + O(D_N)
+                  = C + O(D_N).
+
+This proves the upper bound in (1) and reduces the lower bound to
+estimating the actual integrated dipoles.
+
+4. A two-dimensional moving-end barrier
+
+Suppose at a given instant the live site b has both absolute indices
+at least m and radius >=eta. Inward from b in both directions there
+is then a full m by m square of sites of radii >=eta. If integer
+r<=m, use the r^2 centers at inward offsets (i,j), 1<=i,j<=r.
+Let P_r be the sum of their inverse distances. In the gas, for
+r>=max(r_0,1/eta) with an absolute r_0,
+
+                          P_r <= 6r.
+
+Indeed the nearest term costs at most 1/eta. The k-th nearest
+distance is >=sqrt(k/pi)-sqrt(2)/2 by packing planar unit squares
+around the projected centers. For all sufficiently large k this is
+>=0.45 sqrt(k); the finitely many other terms after the first cost
+at most two each by unit separation. Hence the sum after the first
+is at most (2/0.45) r+O(1).
+
+At distance <=r from b, P_r>=r/(1+sqrt(2)); on radius 6r it is
+<=r/(6-sqrt(2)). The difference of the two coefficients exceeds
+0.18. Subtract the latter bound and divide by 6r to form a harmonic
+barrier w<=1 in the gas, <=0 on the outer sphere and >=0.03 in
+the inner ball. With M_b(s)=sup_{|x-b|<=s}H(x), comparison against
+M_b(6r)(1-w), including on all liquid boundaries, yields
+
+                    M_b(r) <= 0.97 M_b(6r).
+
+Starting at ceil(max(r_0,2,1/eta)) and multiplying r by six up to m
+gives M_b(2)<=C (m eta)^(-1/60) since 6(0.97)^60<1 and H<=1.
+This improves the single-row barrier by using a square only where
+both coordinates are sufficiently far from their symmetry axes.
+
+5. Summation
+
+For a large dyadic shell s<=|j|<2s take m=ceil(s^(49/50)),
+eta=s^(-1/100). Strips with either absolute coordinate <m cost
+O(m/s) in sum |p_j|/|j|^2 by counting. Stages with radius below
+eta cost O(eta^4), since each such drop contributes at most
+int_0^eta R^3 dR. For the remaining first components, in a positive
+quadrant row with index >=m restrict columns to [m,floor(2s)] with
+radius >=eta, enlarging beyond the shell if necessary. At each time
+this is empty or an interval ending at b. By the instantaneous
+neighbor bound and positivity the row sum costs at most
+C(h_b+h_{b+e1}) <= C M_b(2). This is an instantaneous telescope:
+b can move and disappear. There are O(s) rows and T=O(N). Interchange
+coordinates for the other components and reflect. The total shell
+contribution is therefore
+
+ O(s^(-1/50)+s^(-1/25)+(N/s) s^(-97/6000))
+                      = O((N/s) s^(-1/64))  for s<=2N.
+
+For |j|<=L use the integrated neighbor estimate, (3) up to L-1
+and the crude bound in the last unit shell, giving
+O(D_N log(2N)+1/L). From L to N^(128/129) use (2), costing
+O(log(2N)/L+N^(-1/129)) by dyadic summation (for sufficiently large
+N the doubled upper cutoff is below N/4). Beyond that cutoff use
+the last display, costing O(N^(-1/129)), since
+1-(128/129)(1+1/64)=-1/129. Rounding shell endpoints
+does not change the bounds. This proves (1).
+
+The proof does not replace a moving front by a fixed conducting plate.
+The remaining problem is to find a matching signed asymptotic for the
+dipole sum in (7), or obtain still finer control of the local term if
+it is comparable. In particular the one-sided error in (1) is not
+small enough to decide the proposed heuristic exponent 5/6.
