@@ -1,0 +1,200 @@
+An unconditional finite-target obstruction to optimal repetition
+
+Partial answer to https://github.com/OpenRSI-Foundation/physics-commons/issues/11659
+in the stated physical frame, T=pi/2, |x(T)|=1/100.
+
+Theorem. If a repeated stroke attains the unrestricted minimum, its
+motion in each half, initialized at the identity, is exactly
+
+                 (X,Y,theta)=(+/-1/200,0,0).
+
+This includes the lifted angle, not just its residue modulo 2 pi.
+There is no regular-value assumption, no assumption of surjectivity
+of the linearized half-stroke, and no restriction on starting shape,
+timing, mean or harmonics. In fact every repeated stroke of cost at
+most 0.02763 with the prescribed target and a nonzero half-turn or
+transverse shift admits a strict local improvement at fixed target
+in the unrestricted space. Here "half-turn" means the net change of
+heading over one half-period.
+
+Comparison: Attanasi, Napoli and Zoppello, https://arxiv.org/abs/2608.02777v3 ,
+use the reduced frequency selection and finite harmonic searches.
+Zhang and Cui, section 10, eq. (13) of
+https://github.com/DelicateNorman/odd-swimmer-locking/blob/866f232b5812b29cb4871fe5a170659f90ea574c/proof.md ,
+give a conditional endpoint test assuming nonzero free effort derivative
+AND surjectivity for interior half-variations. We use their certified
+repeated upper bound 0.02763, not their small-target asymptotics.
+We prove quantitative radial nonstationarity on this whole sublevel
+and replace surjectivity by a pointwise frame test: end limits of the
+curvature and the two free initial variations combine in the same
+three-dimensional frame. A further phase obstruction below concerns
+the remaining pure translations. We do not exclude all such translations.
+
+1. Notation and certificate.
+
+Let z=(s,d)=((alpha_-+alpha_+)/2,(alpha_--alpha_+)/2), and let u
+denote the command in these same coordinates. Then J=integral |u|^2,
+K0=[[1,-3/5],[3/5,1]], k=34/25. With g the physical SE(2) pose,
+
+ g^{-1}g'=A(z)z',    u=z+K0^{-1}D(z)z',    C=D^{-1}K0.
+
+Here and below a prime denotes time differentiation unless indicated.
+Write the drag in body velocities and z' as the block matrix [B E;E^t H].
+Then A=-B^{-1}E and D=(H+E^t A)/2. Directly, with rigid variables
+p=(p_x,p_y,o), add to p_x^2+2p_y^2+o^2/6 the following for j=+/-1:
+
+ |(p_x,p_y+j o/2)|^2 + (h.p)^2 + 2(h.p) q + (2/3)q^2,
+ h=(-sin b,cos b,j cos b/2), b=j s-d, q=j o+s'-j d'.
+
+This integrates the two outer rods. Keeping only rotations about each
+rod center gives D>=I/18 as in section 2 of the cited note.
+Use the se(2) bracket [(v,a),(w,b)]=(a J0 w-b J0 v,0), J0 a positive
+quarter rotation. For the two columns A_1,A_2 set
+
+ F=partial_s A_2-partial_d A_1+[A_1,A_2].
+
+The accompanying C++17 interval certificate swim296.cpp verifies the
+following inequalities. For a symmetric matrix W write P=W C and
+sym P=(P+P^t)/2. For stages 0 and 1,
+
+ z^t [sym P - PP^t/4 - lambda W] z >= 0:                       (1)
+  0: all z, W=.09 I, lambda=.35;
+  1: |z|<=.90, W=[[.46,.035],[.035,.155]], lambda=1.25.
+
+For stage 2, |z|<=.47, W=diag(.64,.13), it verifies
+
+ z^t [sym P-I-(P-2I)(P-2I)^t/4] z >= 0,                       (2)
+ ||(partial_z D)[z] C||_F^2 < .66,
+ |A_theta-(0,14/27)|^2 < .0048,   det[A_1,A_2,F]<0.           (3)
+
+2. Global localization and a strict feasible descent criterion.
+
+Put L=T/2=pi/4. Each half costs at most .013815. Along the periodic
+trajectory, phi=z^t W z/2 has derivative z^t P(u-z). Completing a
+square in u, (1) gives phi'+2 lambda phi<=|u|^2. Integrating with
+the exponential factor over a period ending at any given instant gives
+
+ |z|^2 <= .02763/[lambda_min(W)(1-exp(-2 lambda L))].
+
+Stage 0 gives <.727. Thus stage 1 applies; its W exceeds .15 I and
+gives <.215. These numerical bounds follow already using pi>3.14
+and the degree-eight positive Taylor sum for the exponential of a
+positive argument. Thus stage 2 applies. From (2), completing the
+square gives phi'+|u-z|^2<=2|u|^2, so ||u-z||_2<=sqrt(2)||u||_2
+on a half or the whole period. Under radial variation z -> (1+r)z
+the command derivative is u+K0^{-1}(partial_z D)[z] C(u-z). Hence
+
+ DJ[z] >= 2 J (1-sqrt(2*.66/k)) > 0                           (4)
+
+at positive cost; zero command implies z=0 by (1). The heading change
+beta in a half satisfies
+
+ |beta| <= sqrt(.0048 L) 18 sqrt(k) sqrt(.02763) < 1
+
+by (3), since the integral of d' vanishes.
+
+Let X denote the full forward endpoint functional. If DX is nonzero
+on some variation odd under the L-shift, its cost derivative there is
+zero by periodicity. Use that variation to correct the negative radial
+variation by the scalar implicit function theorem; (4) gives strict
+cost decrease while preserving X. The maps are smooth on H^1 by the
+smooth connection and the integrated heading and translation formulas.
+Thus an unrestricted local minimum must have DX zero on the odd
+subspace, including in the abnormal case DX=0.
+
+3. Why three independent interior motions are not needed.
+
+Write h=g(L)=(v,beta) and represent variations by spatial twists
+delta g g^{-1}. For an odd variation with first half eta the change of
+the product h h is (I-Ad_h) times the first half spatial twist. Write
+ell for the covector giving its forward endpoint change, i.e.
+
+ ell = (w,gamma -> w_x-gamma (h^2)_y) composed with (I-Ad_h).
+
+Then ell annihilates all first-half variations satisfying eta(L)=-eta(0).
+The spatial twist of the first half is
+
+ [Ad_g A eta]_0^L + integral_0^L Ad_g F (eta_s d'-eta_d s') dt. (5)
+
+This follows by differentiating g^{-1}g'=A z' and integrating by
+parts. For compactly supported variations it implies ell Ad_g F=0
+almost everywhere where z' is nonzero. By continuity this holds on
+the essential support of |z'|, which is nonempty. At its first and
+last points the pose and shape equal their respective endpoint values
+even if there are waiting intervals. Thus ell kills both F(z(0))
+and Ad_h F(z(0)). The integral in (5) now vanishes after applying ell
+for every variation. Arbitrary eta(0) shows that ell kills the columns
+of (I+Ad_h)A(z(0)). It therefore annihilates
+
+                   (I+Ad_h)[A_1,A_2,F](z(0)).
+
+The first factor is invertible since |beta|<1 (the eigenvalues of
+Ad_h are 1 and exp(+/- i beta)); the second by (3). Thus ell=0.
+Testing translation twists gives e_x^t(I-R_beta)=0, hence beta=0.
+For rotation twists Ad_h(w,gamma)=(w-gamma J0 v,gamma) now gives
+v_y=0. The prescribed endpoint fixes |v_x|=1/200. This proves the
+theorem, using attainment and the repeated upper bound for the global
+comparison.
+
+4. A further test on pure translations.
+
+Suppose the derivatives of full X and full turn Theta on periodic
+shapes are independent at a common minimum. Then at every time t with
+heading theta(t)=0 one must have Y(t)=0. Indeed shifting the starting
+phase conjugates the full motion by g(t), giving translation
+R_{-theta(t)}(X,0) at this stroke. At a zero heading the shifted
+stroke is therefore also optimal. Pull its forward derivative back
+by the shift: it is DX-Y(t) DTheta, by differentiating
+R_{-theta(t)}(X_full+(R_Theta-I)X(t)) with vector translations here.
+The effort derivative is unchanged, nonzero, and would have to be
+proportional to both derivatives. This proves the assertion.
+
+More generally near any zero heading one has |Y(t)|=O(|theta(t)|).
+To see this, choose two fixed variations giving local smooth parameters
+(x,b) for forward displacement and turn near (X,0). On this surface
+the cost is J0cost+lambda0(x-X)+O((x-X)^2+b^2), lambda0 nonzero,
+by constrained stationarity. Shift by t after varying. The new forward
+endpoint at (X,0) differs from X by O(theta(t)^2), has x derivative
+1+O(|theta(t)|) and b derivative -Y(t)+O(|theta(t)|). Second derivatives
+are bounded uniformly in t by smooth dependence into continuous paths.
+Solving the shifted constraint for x therefore gives
+
+ x-X=Y(t)b+O(theta(t)^2+|theta(t)b|+b^2).
+
+Minimality forces 0<=lambda0 Y(t)b+C(theta(t)^2+b^2) for all small b,
+uniformly. Taking b a sufficiently small fixed multiple of
+-sign(lambda0)Y(t) gives the claim by continuity at the zero.
+Consequently the closed half-path (theta,Y) cannot be a regular C^1
+embedded loop under this independence condition: a transverse crossing
+of theta=0 requires another zero, while a tangency at the starting point
+would force both derivatives to vanish. This extra test is conditional;
+the pure-translation theorem above is not.
+
+5. Certificate details.
+
+Compile with clang++ -O3 -std=c++17 -ffp-contract=off swim296.cpp -o swim296
+and run ./swim296, IEEE binary64 round-to-nearest, no fast math.
+Source SHA256 a9dff4ad248fcbacffe51d058bc3a0e2c862ce69351757ddfb6bbd0f315e900a.
+The run passed stages 2, 1, 0 with 3442174, 36309412, 24596914 leaves.
+All boxes are dyadic. The code aborts on excessive intermediate size;
+for endpoints of magnitude <=10^6 the absolute operation rounding
+error is below 2^-33, so padding by 2^-31 also covers rounding the
+padding itself. Negations, ordering and dyadic subdivisions are exact.
+The trig routine evaluates Taylor through degree 32 at the midpoint,
+adds a Lipschitz radius and 2^-26 (the midpoint magnitude is below
+4 on boxes not discarded, and 4^33/33! < 2^-26). Decimal cutoffs
+have explicit slack relative to the inequalities used above.
+
+For stage 0 reduce s+d and s-d modulo 2 pi into [-pi,pi], since
+only D enters the matrix test. Congruence by D and division by .09
+reduce the matrix in (1) to sym(K0 D)-.0306 I-.35 D^2. Stages 1
+and 2 check positive definiteness or directly the quadratic form.
+The matrix Q in the code is the symmetric cofactor inverse of B.
+For angle differentiation write v=partial_b h and hbar=h+(0,0,j).
+The derivative of the minimized drag at fixed shape rates uses the
+minimizing rigid velocity A z' without differentiating that minimizer:
+the differentiated outer term is 2(v.A z')(hbar.A z'+s'-j d').
+This gives Z=(partial_z D)[z]. Differentiating B A=-E instead gives
+the column derivatives in F, with partial_s b=j, partial_d b=-1.
+Failure to enclose any required inequality triggers subdivision or a
+nonzero exit, never acceptance by sampling.
