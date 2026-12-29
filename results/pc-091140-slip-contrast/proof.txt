@@ -1,0 +1,331 @@
+Triangular slip contrasts and streamline expansion in PC-91140
+
+Partial result. Write C_-, C_+ for the liminf and limsup in the
+question. The following bounds use pairwise errors, not individual
+distances to a common observation. Put
+
+ p=1/2, k=2/5, h0=p^(-3/5) exp(-k/5),
+ I_j=int_0^1 exp(j k (1-x)) dx,     j=1,2.
+
+For each fixed positive kappa I obtain
+
+ min{[(2/5)h0^2 I_1 kappa]^(1/3),
+     [(3/10)h0^2 I_1/p]^(1/4)}
+     <= C_-,
+ min{[(2/5)h0^2 I_2 exp(-k) kappa]^(1/3),
+     [(3/10)h0^2 I_2/p]^(1/4)}
+     <= C_-.                                                    (1)
+
+Both bounds follow from the stronger integral criterion in Section 4.
+In particular for small kappa the lower coefficient exceeds 0.987
+times kappa^(1/3); for large kappa it exceeds 1.158.
+
+For an upper bound define
+
+ J_j=max_{0<=u<=1} exp(0.8(2u-1))
+          [2 exp(2j(1-u))-exp(2j(1-2u))-1]/(2j),
+ A_j=2^(6/5) (sqrt(5)/2)^(2/5) (5/4) 2^(j-1) J_j.
+
+Then
+
+ C_+ <= min{[(2/5) A_1 kappa]^(1/3), [(3/10) A_2]^(1/4)}.       (2)
+
+The two coefficients are approximately 1.28749 and 1.83734.
+For comparison, among sequences with both P converging uniformly
+to the same constant vector, the sharp attainable envelope is
+
+ min{[(2/5) 2^(6/5) kappa]^(1/3),
+     [(3/5) 2^(6/5)]^(1/4)}.                                   (3)
+
+Thus even optimizing over all constant limiting slopes cannot give
+the unrestricted answer at ANY positive kappa: both powers inside
+the first minimum in (1) have their radicands increased relative
+to (3) by the factor exp(-2k/5) I_1 >= exp(k/10)>1 by Jensen.
+I do not determine
+whether C_- and C_+ coincide for general backgrounds.
+
+1. An upper test at an arbitrary peak
+
+I use the notation and order bound of Zhang and Cui [1, Sections
+5-8]. In particular, h=epsilon^(1/4), ||delta H||_infty=O(h),
+and the downstream flux q=Q_x, slope component p=P_x, transverse
+ratio r=P_y/p and speed V are uniformly Lipschitz, with p,q,V
+uniformly bounded below. Here and below p without a prescribed
+constant denotes the local slope component. Write m=|Q|, so
+q=m n_x. The order bound suffices; no sharp constant from [1]
+is used. The interpolation estimate delta P=O(h^2) follows from
+one-sided differences of step h^2, also at either boundary.
+
+Pass to a sequence of pairs with positive limiting normalized peak
+D, taking the first thickness larger there. By compactness pass to
+uniform limits of P,H,B,V,q common to both triples (the speed law
+also gives delta B=O(h)). Let the peak coordinates tend to a point
+with downstream coordinate X. Use subscript o for limiting values
+at that point. All background streamline quantities below are
+evaluated along the limiting streamline ending there.
+
+As in [1], take a flux coordinate l=psi_1 with psi_1y=q_1,
+psi_1x=-q_1 r_1, normalized at the inlet. Work on lifts. Write
+l_h for the label at the peak, x_h for its x coordinate, and put
+z=(l-l_h)/(h q_o). At x_h the change in physical y per unit z is
+h(1+o(1)) on compact z intervals. In (x,l) coordinates the two
+continuity equations give exactly
+
+ (q_1-q_2)/q_1 = -partial_l int_0^x q_2 (r_1-r_2) dx'.            (4)
+
+Indeed the derivative of q_2/q_1 along flow 1 is
+partial_l(q_2(r_1-r_2)), and the inlet ratio is one.
+For the normalized left side divided by h^2 this yields, in the
+z variable, a first derivative of a function bounded in modulus
+by kappa K+o(1), where
+
+ K=int_0^X q(1+r^2)/q_o dx.
+
+This follows from |delta r|<=(1+r^2+o(1)) kappa h^3 by the angle
+parametrization. The estimate is uniform on compact z intervals and
+for x tending to X; convergence of the paths follows from uniform
+Lipschitz bounds and continuous dependence of the streamline ODE.
+
+The same expression is also a second z derivative of a function
+bounded by Z+o(1), up to a distributional o(1), with
+
+ Z=int_0^X q^2(1+r^2)/(p q_o^2) dx.
+
+To verify this write U=delta S in (x,l) coordinates. Exactly,
+
+ delta r= -[q_1(1+r_1 r_2) U_l - r_2 U_x]/p_1.
+
+The U_x contribution inside the integral of (4) is O(h^4) after
+integrating by parts at fixed label. Moving the l derivative out
+of the other integral has an O(h^4) error too, by the uniform
+first derivative bounds on its coefficients. The remaining outer
+derivative costs 1/(h q_o) on fixed z tests. This proves the claim
+including the two q_o factors and uses only |U|<=h^4.
+
+For the subsequent identification, average these statements in x
+over a one-sided interval of width h^(3/2) at x_h inside the strip.
+The bounds are unchanged. In this average the direct contribution
+of delta P to the smooth flux law at fixed H,V vanishes after
+division by h^2 in distributions. In detail, write it as a bounded
+uniformly Lipschitz coefficient times U_x plus another times U_l
+by the chain rule and the mean value formula. Integration by parts
+costs O(h^4/h^(3/2)+h^4/h)=o(h^2) against any fixed smooth compact
+z test. The direct speed difference is O(h^4). This thin average
+is essential; a pointwise slope estimate alone would not suffice.
+
+2. The limiting square contrast
+
+At the peak B_1=O(h). Otherwise pass to B_1/h tending to infinity.
+In a sufficiently small fixed z interval and the thin x average,
+H_1-H_2>=h D/2 and B_1 differs from its peak value by O(h).
+The downstream flux at fixed P_1,V_1 is the concave function
+
+       n_{1x}(H V_1-t_1^3 H^5/5)
+
+whose derivative at H_1 is n_{1x} t_1^3 H_1^3 B_1. Thus the
+normalized flux contrast tested on a nonzero nonnegative bump
+would diverge, contradicting (4) and the direct error estimates.
+The same O(h) follows for B_2. In particular B_o=0.
+
+Extract locally uniform limits b_i(z) of B_i/(4h) at x_h; they
+are nonnegative, 1/4-Lipschitz and unchanged by the thin average.
+With H_{*i}=(V_i/t_i^3)^(1/4), the slip law gives
+H_{*i}-H_i=B_i/4+O(h^2) locally, and delta H_*=O(h^2).
+So b_2(0)-b_1(0)=D. The scalar flux deficit below its maximum is
+2 t_i^3 H_{*i}^3 (H_{*i}-H_i)^2+O(h^3). The difference of the
+downstream maxima is negligible distributionally by Section 1,
+since they are smooth in P,V. Dividing by q_1 h^2, using
+m_o=(4/5)t_o^3 H_o^5, the limit is therefore
+
+          (5/(2 H_o^2)) F(z),     F=b_2^2-b_1^2.
+
+Consequently F has a primitive bounded by (2/5)H_o^2 kappa K
+and a second primitive bounded by (2/5)H_o^2 Z. For example take
+weak-star limits of the bounded potentials on increasing compact
+intervals. The resulting primitives have classical continuous
+representatives since F is continuous.
+
+Let c=b_1(0). On |z|<=4D the Lipschitz constraints imply
+
+ F(z)>=(c+D-|z|/4)^2-(c+|z|/4)^2=(2c+D)(D-|z|/2).
+
+Integrate over [-2D,2D] and also against (4D-|z|)_+. The two
+lower bounds are 2D^3 and (16/3)D^4 respectively. The latter
+integral is a centered second difference of the second primitive.
+This gives
+
+          D^3 <= (2/5) H_o^2 kappa K,
+          D^4 <= (3/10) H_o^2 Z.                               (5)
+
+In particular no positive peak can limit to the inlet.
+
+3. Bounding the streamline factors
+
+Since P_y has zero transverse mean and is 1-Lipschitz in y, its
+absolute value is at most the mean circle distance 1/4. Thus
+n_x>=2/sqrt(5). Along the streamline the logarithmic derivative
+of m in x is -div(n)/n_x, of magnitude <=1/p<=2: the derivative
+of normalization projects onto the one transverse direction and
+the Hessian bound applies. This Lipschitz estimate for log m along
+paths passes to the limit from the smooth flows. Write
+m(x)=m(0) exp(-int_0^x a), |a|<=2. Since m(0)=(4/5)/n_x(0),
+
+ H_o^2 <= 2^(6/5) (sqrt(5)/2)^(2/5) exp(-(2/5) int_0^X a).
+
+The K integrand is (m/m_o)/(n_x n_{xo}), and the Z integrand
+is (m/m_o)^2/(p n_{xo}^2). Extend the path to duration one by
+prepending zero a, increasing the bounding integrals. At fixed
+integral of a, all tail integrals int_x^1 a are maximized
+simultaneously by -2 up to some u, then +2, by the two endpoint
+slope bounds on the primitive. Integrating the exponentials gives
+exactly J_j in (2). This proves (2).
+
+If P has constant limit it must be (p,0) by periodicity. Then
+q=4/5 in the limit by continuity in distributions with the inlet
+trace, H_o=p^(-3/5), K=X and Z=X/p. Maximizing (5) yields (3)
+as an upper bound without any convergence of derivatives.
+
+4. Exact pairs over an expanding reference streamline
+
+Take constants 1/2<p<0.51 and k=2/5 or 0. Set
+
+ S0=-p x + (p k/(4 pi^2)) cos(2 pi y),
+ r0=k sin(2 pi y)/(2 pi),   t0=p sqrt(1+r0^2),
+ q0=(4/5)/(cosh(kx)+cos(2 pi y)sinh(kx)),
+ H0=[(q0/(4/5))/(p^3(1+r0^2))]^(1/5),    V0=t0^3 H0^4.
+
+Here subscript 0 denotes a field, not an inlet value. Direct
+differentiation gives q0_x+(q0 r0)_y=0. This is a zero-slip
+reference with strict margins except for slip. Indeed
+1.3<H0<1.65, |partial_x log q0|<=k and
+|partial_y log q0|<=2 pi sinh k (maximize over the cosine).
+Also |partial_y log(1+r0^2)|<=k^2/(2 pi). These give
+|grad H0|<0.9, and ||Hess S0||<=p k. The central line y=0 has
+m=q0=(4/5) exp(-kx). Define q_e=q0(1,0), h_e=H0(1,0), and the
+transverse coordinate u=psi0/q_e normalized to zero at y=0.
+It has period (4/5)/q_e on the lift. On the central line
+|grad u|=lambda(x)=exp(k(1-x)), u_x=0.
+
+I claim every D>0 satisfying the strict inequality
+
+ D^4 < (3/10) h_e^2 int_0^1 (lambda^2/p)
+                    min(1, 4D kappa p/(3 lambda)) dx             (6)
+
+is attainable as a lower bound, in the sense C_->=D. For this
+choose smooth positive A(x) strictly below both entries in the
+minimum, with uniform slack, scaled so that the right hand side
+with A in place of the minimum equals D^4. Smooth approximation
+from below and multiplication by a constant suffice.
+
+Take a triangular wave T of period 8D, equal to 1-|z|/(2D) for
+|z|<=4D and extended periodically. Its zero-mean periodic second
+primitive has sup norm 4D^2/3 and first derivative norm D by
+direct integration. Smooth periodically by an even nonnegative
+mollifier, still writing T for the result. The bounds |T|<=1,
+|T'|<=1/(2D) persist, and T(0) can be arbitrarily close to one.
+Write G for its zero-mean second primitive times 3/(4D^2), so
+|G|<=1, |G'|<=3/(4D). In a small fixed label neighborhood of zero
+choose a smooth cutoff 0<=chi<=1 equal to one near zero, supported
+strictly inside a period. Extend the cutoff product by periodicity,
+not the fast phase separately. Set
+
+       S_1,S_2 = S0 +/- (h^4/2) chi(u) A(x) G(u/h).
+
+The surface tolerance is exact as an inequality. The slope and
+Hessian perturbations are O(h^3), O(h^2). Since grad u is normal
+to the reference streamline, the direction difference divided by
+h^3 is bounded by chi A |grad u| |G'|/t0+O(h). The strict choice
+of A and sufficiently narrow fixed support ensure the required
+kappa bound throughout. There is no loss from period rounding.
+
+Solve the two downstream transport equations exactly from q=4/5
+at the inlet, using the perturbed r_i. In slow coordinates (x,u)
+and fast phase z=u/h, the resulting scalar fluxes m_i=q_i/n_{ix}
+are m0+O(h^2). Their leading relative difference is
+
+ (m_1-m_2)/(m0 h^2) =
+     chi(u) G''(z) int_0^x [q0^2(1+r0^2)/(p q_e^2)] A(s) ds
+     + O(h),                                                   (7)
+
+with fields in the integral evaluated along the fixed label u.
+To check, the exact equation for q_i/q0 is
+
+ partial_x(q_i/q0)|_u = -(1/q_e) partial_u [q_i (r_i-r0)].
+
+The leading r_i-r0 is minus/plus h^3 chi A G' times
+q0(1+r0^2)/(2p q_e). Replacing partial_u by partial_u+h^(-1)
+partial_z gives (7); the projection factors change by O(h^3).
+This expansion and those below hold with first slow and phase
+derivatives before restriction to z=u/h. Indeed on the cutoff chart
+lift the transport equation to independent u,z with this replacement.
+After expansion of the derivative its transport coefficients are
+O(h^3), O(h^2), its zeroth-order coefficient O(h^2), all smooth
+in h down to zero. The characteristic ODE and its differentiated
+equations on a fixed time interval give smooth dependence. Outside
+the support the perturbation vanishes, so the chart glues to the
+unperturbed solution. Restriction solves the original equation by
+the chain rule. The exact q_i are positive by transport.
+
+5. Choosing the common speed and retaining the slip constraints
+
+Let F(x,u,z) be the leading right side of (7) times (2/5)H0^2,
+so F=D^2 T(z) at (x,u)=(1,0) by (6) with A. Write F=d(x,u)T(z),
+d>=0. Choose a smooth positive function G0(x) with G0(1)=(1+tau)D
+for arbitrarily small fixed tau>0, so that on the cutoff support
+
+       G0^2>d,        G0> d |grad u|/D.
+
+At the outlet on the central line both inequalities are strict;
+the factor chi only decreases d. By shrinking the support, they
+hold with this constant near the outlet, and a smooth increase
+to a sufficiently large constant earlier gives uniform margins.
+Define b_1,b_2=(G0 minus/plus F/G0)/2. They are positive, their
+squared difference b_2^2-b_1^2=F and
+4 |partial_z b_i| |grad u|<1 uniformly.
+
+Prescribe the common speed V=V0+h^2 v2. Here is a precise choice
+of v2. Denote by m_i^(2) the second Taylor coefficients of m_i in
+the lifted expansion. Since t_i=t0+O(h^3), the maximum at fixed
+speed of H V-t_i^3 H^5/5 changes to second order by H0 v2.
+Take
+
+       H0 v2=m_i^(2)+2 t0^3 H0^3 b_i^2.
+
+These two definitions agree by (7) and the definition of F, since
+m0=(4/5)t0^3 H0^5. The definition glues outside the chart, where
+m_i^(2)=0 and b_i=G0/2. For each of the two exact fluxes solve
+
+ H_i V-t_i^3 H_i^5/5=m_i,     H_i=(V/t_i^3)^(1/4)-h Y_i.
+
+Subtracting from the maximum and dividing by h^2 gives a smooth
+equation at h=0 with positive simple root Y_i=b_i. Uniform implicit
+inversion on the compact slow and phase domains gives Y_i=b_i+O(h)
+with derivatives. Defining B_i=V/(t_i H_i)^3-H_i therefore gives
+
+       H_i=H0-h b_i+O(h^2),       B_i=4h b_i+O(h^2).
+
+All value bounds hold for small h, and the slip gradients have
+strict margin by the phase derivative bound above. For thickness
+one must also account for grad H0. On the central line this gradient
+is axial with magnitude <=1.65 k/5; by narrowing the support it
+has magnitude below 0.3 there and throughout the support. The fast
+term costs at most 1/4. Elsewhere the reference gradient bound
+suffices. Thus every gradient and all exact equations hold on the
+closed strip, including the inlet. At the central outlet the limiting
+normalized contrast is D T(0)/(1+tau). Sending the mollifier width
+and tau to zero after taking the small-error limit proves (6).
+
+Finally take p down to 1/2. For k=0, (6) gives precisely the two
+strict inequalities corresponding to (3); a diagonal choice of
+fixed parameters on successive small h intervals attains that
+envelope with constant limiting P. For k=2/5, one may minorize
+min(1,c/lambda) by min(1,c)/lambda or by min(1,c exp(-k)),
+where c=4D kappa p/3. The former uses I_1, the
+latter uses I_2, giving (1). The unrestricted upper bound (2)
+allows more general streamline histories and is not known here
+to be attainable.
+
+[1] X. Zhang and Z. Cui, How accurately must ice-flow direction
+be measured?, Physics Commons proposal 10093, in particular the
+flux-coordinate argument and the near-no-slip inversion:
+https://github.com/DelicateNorman/ice-direction/blob/cdfad75f31c0d0484c7a2b1f292e633287f03ea2/proof.md
