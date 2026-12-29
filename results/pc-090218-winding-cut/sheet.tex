@@ -1,0 +1,189 @@
+\documentclass{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\av}[1]{\langle #1\rangle}
+\title{What a loss of phase rigidity would force on the zero-field hopping graph}
+\author{}\date{}
+\begin{document}
+\maketitle
+For the \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/2180}{square Bose--Hubbard question}
+I give a two-sided zero-field characterization by \emph{deleting}
+individual occupation-basis transitions. No twist, continuous phase
+optimization or ground-state amplitude ratios enter the resulting
+test. In particular, if stiffness fails, on a subsequence there must
+be a single nonnegative near-ground state on which \emph{all} nonzero
+winding walks can simultaneously be broken at total hopping cost
+$o(1)$, not $o(L^2)$. The converse holds too.
+
+In the full $N=L^2$ sector ($J=1$, $U=4$, no cutoff) write
+\[
+ H_{xx}=2\sum_a n_a(x)(n_a(x)-1),\qquad
+ H_{xy}=-t_{xy}e^{i\phi d_{xy}},\quad t_{xy}>0\text{ on edges}.
+\]
+Here $x,y$ denote configurations, $d_{xy}=-d_{yx}$ is $0$ or
+$\pm1/L$, with the sign prescribed by the Hamiltonian. Its sum
+on any closed walk is an integer, the winding: modulo one,
+$d_{xy}=r_x-r_y$ where $r_x$ is minus the sum of first particle
+coordinates divided by $L$, reduced modulo one. Fix representatives.
+Call a set of unoriented edges a cut if after deletion every closed
+walk has winding zero. This is a cut in configuration space, not a
+choice of physical bonds.
+
+Let $H^F$ be the zero-field matrix with both entries of every
+edge in a cut $F$ set to zero, \emph{without} changing any diagonal.
+Put
+\[
+ D_L=\min_F\{\lambda_{\min}(H^F)-E_L(0)\},\qquad
+ \Delta(\phi)=E_L(\phi)-E_L(0).
+\]
+My estimates, for every $L\ge4$, are
+\[
+ 0\le\Delta(\theta)\le 2D_L\quad(\theta\in\R),\qquad
+ D_L\le 2\phi^2+110\,\Delta(\phi)/\phi^2
+ \quad(0<|\phi|\le1).                                             \tag{1}
+\]
+Consequently the question is equivalent to $\liminf_L D_L>0$.
+Indeed $D_L\ge b>0$ implies $\Delta(\phi)\ge b\phi^2/220$
+for $|\phi|\le\min(1,\sqrt b/2)$, and any uniform lower bound
+at one fixed nonzero angle forces $D_L$ bounded below.
+Also $\tfrac12 E_L''(0)\ge D_L/110$ by simplicity at zero.
+
+\paragraph{Comparison and scope.}
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/3652}{The previous winding bound}
+gives a lower bound $\phi^2(10/39)^L/10000$, a fixed irrational
+twist equivalence, and a sufficient zero-field test via one-label
+row resistances
+(\href{https://github.com/hmyuuu/OP/blob/main/problems/PC-090218-bose-hubbard-superfluid-stiffness/proof.md}{Sections 1 and 6}).
+Vanishing cost of a fixed irrational twist implies flattening there,
+but does not by itself exhibit a common microscopic cut or common
+trial modulus. The cut here must hit even walks with many particles
+moving and arbitrary integer winding, not just row walks. Unlike
+magnetic Cheeger tests for a given signature
+(\href{https://arxiv.org/abs/1502.06299}{Lange, Liu, Peyerimhoff and Post}),
+the obstruction is exact integer winding, not a phase mismatch
+modulo a prescribed angle. The estimate has no factor growing with
+the hopping degree. I do not prove a uniform lower bound on $D_L$
+or its vanishing, so this is a partial result.
+
+\section{The easy direction and the common state}
+Use one term per unoriented edge. For a real nonnegative unit vector
+$v$ put $e(v)=\av{v,H_L(0)v}-E_L(0)$. By taking moduli in the
+Rayleigh principle,
+\[
+ D_L=\min_{v,F}\left(e(v)+2\sum_{xy\in F}t_{xy}v_xv_y\right).       \tag{2}
+\]
+Both costs are nonnegative. On the retained graph one can choose
+heights $s_x\in r_x+\Z$ with $s_x-s_y=d_{xy}$ by path integration
+on each component, precisely because all closed sums vanish.
+Conversely for any such heights the edges failing the equality
+form a cut. Test $H_L(\theta)$ on $v_xe^{i\theta s_x}$.
+Every retained hopping attains its zero-field value, and each
+deleted one costs at most $4t_{xy}v_xv_y$ above that value.
+This proves the first bound of (1), with the same $v,s$ for all
+angles. Nonnegativity of $\Delta$ follows by taking moduli.
+
+\section{Recovering integer heights without an extensive rounding loss}
+It suffices by conjugation to take $0<\phi\le1$. Write a twisted
+unit ground vector as $v_xe^{i\alpha_x}$, with arbitrary phases
+at zeros. Set $\delta_{xy}$ equal to the principal representative
+of $\alpha_x-\alpha_y-\phi d_{xy}$. Then
+\[
+ \Delta(\phi)=e(v)+2\sum_{xy}t_{xy}v_xv_y(1-\cos\delta_{xy}).        \tag{3}
+\]
+Rounding the phases independently or charging absolute edge errors
+would lose the scale of (3). Instead use two common random offsets
+and allow the modulus to change.
+
+Let $\gamma$ be uniform on the circle, $u$ uniform on $[0,1)$,
+independent, and $\beta_x$ the principal representative of
+$\alpha_x+\gamma$. Put
+\[
+ W(t)=2(\cos t)_+,\qquad
+ T(t)=\sqrt2\cos(\pi t)\mathbf1_{\{|t|\le1/2\}},\qquad
+ f_x(m)=W(\beta_x)T(\beta_x/\phi-r_x-u-m),\quad m\in\Z .
+\]
+At most one entry per configuration is nonzero. Use its index
+$m_x$ to assign height $r_x+m_x$ (choose arbitrarily at zeros)
+and put $w_x=v_x\|f_x\|_2$. Cut all mismatched edges for these
+heights. Since the circle mean of $W^2$ and the line integral of
+$T^2$ both equal one, $\mathbb E\|f_x\|_2^2=1$ and
+$\mathbb E\|w\|^2=1$.
+
+For an edge set $j=d_{xy}-r_x+r_y\in\Z$.
+The retained product $w_x w_y\mathbf1_{xy\notin F}$ is exactly
+$v_xv_y\sum_m f_x(m)f_y(m-j)$. Its expected multiplier on $v_xv_y$
+after integration over $u,\gamma$ is
+\[
+ P_{xy}=\mathbb E_\gamma W(\beta_x)W(\beta_y)
+ R((\beta_x-\beta_y-\phi d_{xy})/\phi),\qquad
+ R(s)=\int_{\R} T(t)T(t-s)\,dt .
+\]
+Here the integer $j$ cancels the two representatives in the
+arguments. As $\|T'\|_2=\pi$, $1-R(s)\le\pi^2s^2/2$.
+On the support of the product of the two $W$'s the unwrapped
+phase difference has modulus at most $\pi$, so
+$|\beta_x-\beta_y-\phi d_{xy}|\le2|\delta_{xy}|$:
+if wrapping occurs its original modulus is at most $\pi+1/4$
+and its principal modulus at least $\pi-1/4$. Also the circle
+mean of $|W'|^2$ is one. By the squared translation estimate
+on the circle,
+\[
+ 1-\mathbb E_\gamma W(\beta_x)W(\beta_y)
+ \le\tfrac12(\delta_{xy}+\phi d_{xy})^2
+ \le\delta_{xy}^2+\phi^2 d_{xy}^2 .
+\]
+Combining, using $\mathbb E_\gamma W(\beta_x)W(\beta_y)\le1$,
+\[
+ 1-P_{xy}\le \phi^2 d_{xy}^2+
+ (1+2\pi^2)\delta_{xy}^2/\phi^2
+ \le \phi^2 d_{xy}^2+ 110(1-\cos\delta_{xy})/\phi^2 .
+\]
+Thus the probability cost of a height discontinuity is not charged
+linearly: the taper makes the lost hopping product quadratic.
+
+For every realization,
+$D_L\|w\|^2\le\av{w,(H^F-E_L(0))w}$ even if $w=0$.
+Take expectations. The diagonal term is unchanged in expectation.
+The horizontal adjacency has norm at most $2N$ by second quantization,
+so $2\sum t_{xy}v_xv_y d_{xy}^2\le2N/L^2=2$. It follows that
+\[
+ D_L\le e(v)+2\phi^2+
+ 110(\Delta(\phi)-e(v))/\phi^2 .
+\]
+This proves (1).
+
+\section{A restriction on how rigidity can fail}
+In particular, failure implies that on a subsequence there are
+nonnegative near-ground vectors and exact cuts as in (2) for which
+the deleted fraction of the hopping expectation is $o(L^{-2})$.
+Indeed choose $D_L\to0$ by (1); the total hopping expectation
+in magnitude is at least $-E_L(0)-o(1)\ge 2L^2-o(1)$ by the
+uniform condensate trial and nonnegative interaction. In fact the
+heights can be taken of range $O(1/\phi)$ on the supported sites
+at the cost stated in the rounding bound: each nonzero entry
+has $|r_x+m_x|\le \pi/(2\phi)+3/2$, and averaging the Rayleigh
+inequality selects a nonzero trial with quotient at most the
+averaged numerator. This is a simultaneous restriction on the
+entire hopping graph, not an estimate of the weight along an
+individually chosen winding path.
+
+There is a physical consequence for the trial family above. Allow
+independent phase increments $A_b$ on each oriented positive physical
+bond $b$, and write $J_b$ for the derivative of the Hamiltonian
+with respect to that increment at zero increment, at background
+twist $\theta$. For $\psi_\theta(x)=v_xe^{i\theta s_x}$ from a
+minimizer of (2),
+\[
+ \sup_{\theta}\sum_b
+ |\av{\psi_\theta,J_b\psi_\theta}|
+ \le 2\sum_{xy\in F}t_{xy}v_xv_y\le D_L .
+\]
+Indeed every retained transition has real phased hopping expectation
+and contributes zero to the derivative; use the triangle inequality
+on the others. Thus failure entails simultaneous near-minimizers
+with vanishing \emph{sum} of absolute bond currents, without the
+$1/L$ factor in the twist derivative or cancellations between bonds.
+This does not assert such a bound on exact twisted eigenstates.
+\end{document}
