@@ -1,0 +1,180 @@
+Synchronization costs for mutually avoiding double bridges
+
+Partial answer to PC-90747
+[1] https://github.com/OpenRSI-Foundation/physics-commons/issues/5779
+[2] https://github.com/OpenRSI-Foundation/physics-commons/issues/12041
+    https://github.com/fykuang02/open-problem/blob/99812cdc83d0be33679fe2162623944d827b8e85/problems/PC-90747/README.md
+[3] Duminil-Copin, Glazman, Hammond and Manolescu,
+    https://arxiv.org/abs/1305.1257, Definitions 3.1-3.2 and (3.1).
+[4] Madras and Slade, The Self-Avoiding Walk, Theorem 3.3.1,
+    https://doi.org/10.1007/978-1-4614-6025-1_3
+[5] Hutchcroft, https://arxiv.org/abs/1708.09460, Theorem 1.2.
+
+Use exactly the cubic double bridges, homologous contacts m, and free
+energy f of [1], with mu=mu_3. For sufficiently small beta>0,
+
+  0 <= f(beta)-2 log mu <= C (beta log(1/beta))^(5/2).           (1)
+
+In particular f'_+(0)=0, and even f'_+(beta)=o(beta) as beta decreases
+to zero, by the forward secant to 2 beta. A first order transition, if
+present, must be at strictly positive beta. The bounds of [1] and [2]
+(the latter gives an upper bound on beta_c and a deficit from complete
+binding) do not exclude a positive contact jump at zero. We also obtain
+an exponential counting deficit at every fixed positive contact fraction
+already at zero field. We do NOT show that the excess vanishes identically
+on a positive interval, or determine the order if beta_c>0.
+
+The point is that all spatial intersections have to be synchronized,
+even unmarked ones. We charge for the number of pieces hit, not their
+length. Concentrating many hits in very few pieces then forces long
+pattern-poor subwalks. No independence of the physical loops is used.
+
+1. Clocks on the first strand.
+
+Use the type I/II slots of [3]. For specificity the following is a long
+pattern in [0,3]^3 (each triple is one vertex):
+
+311 301 300 310 320 330 230 130 030 020 010 000 001 002 003 013
+012 011 021 031 032 022 023 033 133 123 113 103 102 101 100 200
+201 202 203 303 302 312 313 213 212 112 111 110 120 220 210 211
+221 121 122 222 223 233 333 323 322 332 232 132 131 231 331 321
+
+For the short pattern replace 221 121 122 222 by 221 222. Both cover
+the whole boundary and have identical entrance and exit. In particular
+the long pattern is proper internal: copies with separated cubes can
+be traversed successively by joining their ports outside on the x=4
+side, arranging the copies in increasing second coordinate.
+
+Recall the shell facts of [3]: translated occurrences are disjoint,
+and switching any subset preserves the slots and all the intervening
+pieces. For this particular pair one can also see disjointness directly.
+In a nontrivial overlap in walk time, one occurrence must start inside
+the other (equal starts give the same cube and the path fixes the type).
+For the shell construction we use only occurrences in bridges: the
+origin cannot be interior to any such cube by the minimum-x condition,
+and neither can the endpoint by maximality. Thus all visits to a slot
+cube lie in its occurrence, since all boundary sites are used.
+For overlapping occurrences with different starts, the later entry
+lies in the earlier cube and the earlier exit lies in the later cube
+(proper containment in time is impossible: a translated cube contained
+in another is equal, and all corners are visited). Their positive-x
+faces must therefore coincide in x. But the later entry must be preceded
+by a site one step further in positive x, impossible inside the earlier
+cube. This also covers a shared end/start vertex. A switch cannot create
+an overlapping occurrence, and always preserves both bridge extrema.
+
+Partition the first bridge's vertex list into its slots and the gaps
+of remaining vertices before, between and after them. Empty gaps are
+allowed. Index slots by 1,...,s and gaps by 0,...,s in order. A gap
+contains no complete short pattern. Call a slot touched if the second
+bridge visits its cube, and a gap touched if the second bridge visits
+any of its vertices. Write h for the total number of touched pieces.
+These tests are fixed by the shell and second bridge. For N>64 a visit
+to a cube includes a boundary visit. Since each slot covers its boundary,
+each touched piece gives at least one compulsory common vertex for
+every choice of types. Choose one deterministically in the fixed gap
+or on the fixed cube boundary. Its second-strand time is fixed.
+
+Let D_N(u) count admissible pairs with h>=u. There are constants c,C>0
+such that
+
+  D_N(u) <= C (N+1) mu^(2N) exp(-c u).                            (2)
+
+Indeed, fix the second N-bridge and a first shell admitting length N.
+Temporarily sum over all first lengths l with weight mu^(-l), without
+requiring admissibility after changes. Normalized within that shell,
+the long indicators X_i are independent Bernoulli with probability
+p=mu^(-2)/(1+mu^(-2)). To be admissible at length N, every selected
+common vertex must have its prescribed time, by condition 3 of [1].
+For gap i this time on strand one is a fixed constant plus
+2 sum_{j<=i} X_j. For slot i it is a fixed constant plus
+2 sum_{j<i} X_j plus a function of X_i.
+
+If at least h/2 gaps are touched, retain their equations except gap 0.
+Reveal indicators in increasing order. At each retained i, given the
+past, the equation determines X_i if possible, at cost at most 1-p.
+Otherwise take the more numerous parity of touched slot indices,
+discarding index 1. At each retained i, reveal through i-2, then X_i,
+then X_{i-1}; the last is forced if possible. These pairs are disjoint
+and previous equations involve only earlier pairs or their past. Thus
+at least h/4-1 tests cost a factor at most 1-p each. This argument
+charges a necessary event under an unconditioned product weight, not
+a bound on a conditional probability at prescribed length.
+
+All shell realizations are single bridges of length at most 3N.
+Consequently their total unnormalized weight over the shells in question
+is at most sum_{l<=3N} b_l mu^(-l) <= 3N+1, by bridge supermultiplicativity.
+Multiply by mu^N to recover the first length-N count and by at most
+mu^N choices of the second bridge. This proves (2).
+
+2. Few pieces carrying many contacts.
+
+Let c_l count unrestricted rooted single SAWs. Two inputs are
+
+  c_l <= mu^l exp(C l^(2/5) log(2+l)),
+  c_l(no short pattern) <= C mu^l exp(-a l)                        (3)
+
+with a>0. The first is the cubic specialization of [4]. The second
+follows from the Kesten pattern bound [3, (3.1)] and subexponential
+growth of c_l/mu^l. The forbidden pattern here is a literal consecutive
+word, not a test requiring information outside the subwalk.
+
+Fix 0<r<1/4 and put w(r)=r^(3/5) log(e/r). For h<=rN and m>=dN,
+at least (d-64r)N contacts lie in at most rN gaps. The sum of the
+numbers of steps internal to these gaps is at least (d-65r)N.
+If d>65r, cut the first walk at the endpoints of the nonempty touched
+gaps, keeping their internal steps as distinguished pattern-free
+intervals (singletons may be dropped). For j<=rN intervals the lists
+of lengths of intervals and complements are weak compositions of N
+into 2j+1 parts. For each list, drop avoidance across cuts and use (3)
+on rooted pieces; their starting points are determined successively.
+The second walk has at most mu^N choices. Hence
+
+  limsup_N N^(-1) log [ mu^(-2N) # {h<=rN, m>=dN} ]
+      <= -a(d-65r) + C w(r).                                      (4)
+
+In detail, compositions cost at most binom(N+2j,2j), hence rate
+O(r log(e/r)), and pattern-free prefactors cost O(r). On k=j+1
+complements of lengths l_i, Holder and Jensen give
+
+  sum l_i^(2/5) log(2+l_i)
+   <= N^(2/5) [sum log^(5/3)(2+l_i)]^(3/5)
+   <= N^(2/5) k^(3/5) log(2+N/k),
+
+since log^(5/3)(2+x) is concave for x>=0. This has limiting rate at
+most C w(r) uniformly over j<=rN. Summing over j costs zero rate.
+Together with (2), (4) already yields exponential suppression for
+every fixed d>0 by choosing r sufficiently small.
+
+3. Free energy.
+
+For clarity take any convergent subsequence of maximizing bins
+(m/N,h/N)->(d,r) in the weighted sum, choosing a largest term after
+grouping by integer (m,h). There are only polynomially many bins,
+so their maximal exponential rate gives f. Write F=f-2 log mu.
+Equation (2) yields F<=beta d-c r. For r<1/4 we also have
+
+  F <= beta d - a d + C w(r),   w(0)=0,
+
+by applying (4) with slightly relaxed thresholds and taking limits;
+for d<=65r use the trivial count mu^(2N) and enlarge C. Since F>=0
+by [1], r<=beta/c. Thus for small beta we have r<1/4 and d<=C w(r).
+It follows that
+
+  F <= C beta r^(3/5) log(e/r) - c r.
+
+For r>0 nonnegativity forces r^(2/5)<=C beta log(e/r). If r>=beta^3
+this gives r<=C (beta log(1/beta))^(5/2); for smaller r the latter
+bound is automatic. Substitute this upper bound into beta C w(r),
+using monotonicity near zero, to get (1). The case r=0 gives F=0.
+
+Even without the specific power in [4], the qualitative o(beta^2)
+follows from [5]: replace the complement cost by epsilon sqrt(l)+C_epsilon
+per piece. The limiting rate replacing C w(r) is then o(sqrt(r)) by
+Cauchy-Schwarz and arbitrariness of epsilon. Consequently d=o(sqrt(r))
+as r goes to zero and F<=beta d-c r gives the claim.
+
+The remaining obstruction to a positive beta_c by this approach is
+that the cost of cutting complements in (4) is not linear in r. Sparse
+touched gaps with increasing numbers of contacts per gap are not ruled
+out by the two estimates.
