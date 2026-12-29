@@ -1,0 +1,337 @@
+Vanishing of the entire wave Hessian and two further low-order
+obstructions for thin-film entropies
+
+Partial result for PC-90163
+
+For 9/4 <= n <= 7/3 I obtain the following necessary conditions.
+
+* In any order, for a C^2 density, if alpha < 2mn/3 then the
+  reflection-averaged entropy has ZERO SECOND VARIATION on the
+  positive travelling wave of [Y], on all compact variations.
+  This concerns the entire integrated Hessian, not just its
+  principal coefficient. No analyticity or power expansion of
+  coefficients at the flat end is assumed.
+* For order 5 with a C^2 density, or order 6 with a C^3 density,
+  alpha >= 2mn/3 is necessary even without polynomiality.
+  In particular neither class works anywhere in the question's
+  open interval.
+
+I rely on the accepted work of Yu and Qian [Y] specified below.
+Their result already covers all polynomial densities and C^1
+densities through order four. The differentiability qualifications
+in the new conclusions are essential to the argument. This is not
+an obstruction at all orders for general C^1 data, or an existence
+proof for the remaining interval.
+
+1. Inputs and notation
+
+As in [Y], first average under xi_j -> (-1)^j xi_j. Reflection
+preserves the equation and the coercive lower bound. Write
+u_j=D^j u, D=d/dx, Psi=u^alpha F(u_1/u,...,u_m/u).
+Take alpha < 2mn/3, r=3/n, nu=r alpha-2m<0. Use the positive
+wave H of [Y, Sections 1-3], H'''=(1-H)H^(-n), with
+
+ H=1+O(exp(x/2)) at -infinity,
+ H~A x^r at +infinity
+
+with the derivative estimates and leading oscillatory expansion
+of [Y, (2),(4)]. We use the relative production inequality [Y, (6)]
+and vanishing first variation [Y, (9)], the finite-codimension
+decay lemma of [Y, Section 4], highest-jet rigidity [Y, Sections
+7-8.1], and the polynomial obstruction [Y, Sections 5-6].
+In particular if Psi is C^2, its u_m,u_m partial is identically
+zero: [Y, (17)] is affine in the last variable under nu<0.
+For m=1 this already contradicts coercivity; take m>=2.
+
+Let Q(f,g)=int sum_{i,j=0}^m Psi_{ij}[H] D^i f D^j g. Subscripts
+here denote ordinary partial derivatives in unnormalized jets.
+Put
+
+ Lf=D(a D^3 f+b f),       a=H^n,       b=1-n+n/H.
+
+For real compact tests the symmetric form
+
+             G(f,g)=(Q(f,Lg)+Q(Lf,g))/2
+
+is nonnegative on the diagonal. Indeed expand the relative
+production on H+t f. Its direction P(H+t f)+(H+t f)' starts at
+t Lf, where P(u)=D(u^n D^3 u). The zero first variation kills
+the whole direction paired with the unperturbed derivative, so
+division by t^2 gives the assertion using only C^2 regularity.
+
+2. Finite negative index and a family of growing modes
+
+The form Q has finite negative index on compact tests. To see
+the exact applicability of [Y, Section 4], take their coordinate
+x=x(s) equal to s on the left and exp(s) on the right, and weight
+w equal to exp(s/4) on the left and exp(2s/5) on the right.
+Write f(x(s))=w(s) v(s). Then Q on such inputs is continuous in
+H^m(ds). On the left all coefficients including the weights are
+O(w^2). On the right the differentiated homogeneity bound is
+
+ |Psi_{ij}[H]| <= C x^(r(alpha-2)-2m+i+j).
+
+Indeed apply the chain rule to rescale the jet to height of order
+one with derivatives on scale x. After the measure and the input
+derivatives the bound becomes C x^(1+nu-2(r-2/5)), a negative
+power. This uses only two L2 factors. The same estimates extend
+G continuously to H^(m+4)(ds), since w^(-1)L(w v) in this
+coordinate has bounded smooth coefficients with bounded derivatives.
+Thus the sign of G extends by density. Along the decaying solutions
+of the lemma the time derivative of Q(w v,w v) is -2G(w v,w v)
+and the limit is zero. Hence Q is nonnegative on a finite-codimension
+space of compact tests, proving the index assertion.
+
+We now use functions NOT required to belong to that decay space.
+At the flat end the unweighted Psi_{ij}[H] are O(exp(x/(2m))).
+Indeed the normalized derivatives are O(exp(x/2)); dilating with
+factor exp(-x/(2m)) puts them in a fixed compact set. The second
+partials have weights 2m-i-j, also for index zero by differentiating
+at fixed lower derivatives in the unnormalized formulation. Only
+the (m,m) weight is zero and this partial vanishes identically.
+
+Fix 0<sigma<1/(4m). For every sufficiently small lambda>0 there
+is a nonzero real solution
+
+                       Lf_lambda=-lambda f_lambda               (1)
+
+which is O(exp(-sigma x)) on the left and exponentially decaying
+in x^(1/4) on the right, also for each fixed number of x derivatives.
+Here is the dimension argument. On the left the limiting exponents
+solve z^4+z+lambda=0. At zero parameter the roots are -1,0 and
+1/2 +/- i sqrt(3)/2. Thus three lie to the right of -sigma for
+small positive lambda. Multiplying the first-order jet system by
+exp(sigma x) gives three modes decaying towards -infinity. On
+the right take t=x^(1/4); the leading coefficient of D_t^4 in
+L tends to A^n/256, all lower coefficients tend to zero by the
+wave derivative estimates (in particular a'=O(x^2)). Thus two
+roots of (A^n/256)z^4+lambda=0 have negative real part.
+
+For either end the indicated decaying space has at least the stated
+dimension: orient time toward that end, split the constant limiting
+matrix into stable and unstable parts and use variation of constants
+from the starting time on the stable part and backwards from infinity
+on the unstable part. In sup norm with weight exp(delta t), delta
+smaller than the spectral gap, both integral operators have finite
+norm by exponential decay. On a sufficiently far tail the matrix
+error makes their sum a contraction, for arbitrary stable starting
+component. This constructs the required independent solutions.
+Higher derivatives follow by the ODE. The two real spaces of
+dimensions at least three and two intersect nontrivially in the
+four-dimensional global solution space. All solutions of (1) are
+analytic in x because H is positive and solves an analytic ODE.
+
+3. Negative rank forces a zero differential operator
+
+Both forms Q and G extend to the algebraic span of the selected
+solutions and compact tests by the displayed integrals. Cutting
+off at both ends gives convergence of all matrix entries by the
+exponential estimates above, including the derivative terms of
+the cutoffs: on the left 1/(2m)-2 sigma>0, on the right all
+coefficients grow at most polynomially. Hence G is positive
+semidefinite there, and Q still has finite negative index since a
+strictly negative definite finite matrix survives approximation.
+
+For distinct parameters lambda_i and corresponding f_i, put
+G_ij=G(f_i,f_j). Then
+
+          -Q(f_i,f_j)=2 G_ij/(lambda_i+lambda_j).               (2)
+
+On any finite selection with G_ii>0 the right hand matrix is
+strictly positive definite. Write G_ij as a Gram matrix of vectors
+v_i and integrate 2||sum c_i exp(-lambda_i t) v_i||^2 from zero
+to infinity. Distinct exponentials are independent and v_i are
+nonzero. Thus only finitely many selected parameters have G_ii>0.
+
+On the span of all f_i with G_ii=0, Q vanishes bilinearly by the
+matrix formula. In a real symmetric form of negative index at most
+k, any totally isotropic subspace has dimension at most k modulo
+the radical. Indeed if k+1 such vectors are independent modulo
+the radical, choose dual vectors in the ambient space pairing to
+the identity. Subtract a sufficiently large positive multiple of
+each isotropic vector from its dual: the matrix on these modified
+duals is strictly negative definite. Thus on infinitely many
+independent linear combinations Q vanishes against all tests.
+The f_i are independent by their distinct eigenvalues (apply
+polynomials in L). Their finite linear combinations are analytic.
+
+Write the Hessian operator as
+
+       Af=sum_{i,j} (-D)^j(Psi_{ij}[H] D^i f)
+         =sum_{l=0}^{2m} c_l(x) D^l f,
+
+with distributional coefficients. Choose 2m+1 independent analytic
+members of the radical just constructed. Their Wronskian is not
+identically zero, by analyticity, and is invertible off a discrete
+set. There Af=0 for all these members implies c_l=0 by smooth
+matrix inversion. On this open complement Q is zero for tests
+supported there. The exceptional points can be removed as follows.
+At any exceptional point the distribution kernel of Q is supported
+locally at the single diagonal point, hence is a finite bilinear
+form on jets there. The inequality Q(f,Lf)>=0 still holds locally.
+If the largest derivative appearing in this symmetric bilinear
+form is j, then the coefficient of f^(j+4) in Q(f,Lf) is a times
+the j-th row paired with the jet of f through j. Higher jets at a
+point are free, and no other term contains this derivative. Thus
+the row must vanish, a contradiction. The kernel is supported on
+the diagonal by locality, so Q=0 everywhere. This proves the first
+claim.
+
+4. Detecting squares after one affine elimination
+
+We now use the vanishing Hessian to descend in order.
+
+Suppose an equivalent C^2 density of order k+1 is
+
+       B(u_0,...,u_k) u_{k+1}+C(u_0,...,u_k).
+
+Subtract the total derivative of the primitive of B in u_k from
+zero, obtaining a C^1 density R of order k. Its second partial
+R_kk exists continuously and along H equals
+
+    C_kk+B_kk H_{k+1}-D(B_k)-2B_{k-1}.                         (3)
+
+This follows by differentiating the primitive twice in the last
+variable. It is zero along H: test the original Hessian with
+f=N^(-k) chi(x) cos(Nx). In the cross term with B_k integrate
+2 B_k D^k f D^(k+1) f once; the B_{k-1} term similarly contributes
+-2B_{k-1}(D^k f)^2 plus a vanishing error. All lower terms tend
+to zero. Averaging gives one half the integral of (3) against
+chi^2, as required. This avoids differentiating a merely C^1
+functional twice under the integral sign.
+
+Use the normalized affine elimination of [Y, (18)], equivalent
+to this primitive. It preserves weight 2m and reflection. By
+[Y, Sections 7,8.1] the order m-1 representative is quadratic in
+xi_{m-1}, with nonnegative coefficient U of weight two independent
+of its last floor((m+1)/3) lower derivative arguments. For m=5,6
+it therefore depends at most on a=xi_1,b=xi_2. Equation (3) makes
+U(a,b)=0 along H. We explain why this implies U=0 globally, also
+for subsequent coefficients of any even weight.
+
+On a nonzero a, homogeneity and reflection for a square coefficient
+of weight d give |a|^d U(1,b/a^2). Along H the ratio b/a^2 covers
+every real value on intervals where it has nonzero derivative and
+a is positive. Indeed take the zeros x_j of H'' from [Y, Section
+8.2], s=H'(x_j)>0 tending to zero. On x=x_j+s y one has a/s -> 1
+and b/s^2 -> -y smoothly on each compact y interval by [Y, (4)].
+This proves the assertion; continuity fills in a=0.
+
+For m=5 we now have a C^1 affine representative at order four.
+For m=6 the order-five representative is C^2 by the extra initial
+derivative. Eliminate its affine top as above, giving C^1 at order
+four. By [Y, Section 7] it is quadratic in xi_4 with coefficient
+U(a,b,c) of weight four, c=xi_3, nonnegative and zero along H
+by (3). We need to remove its c dependence.
+
+5. Removing c for m=6
+
+Freeze a,b and put M(v)=U(a,b,v). Then
+
+             int M(v) (Dv)^2
+
+is nonincreasing under v_t=-D^4 v on every period. This is the
+l=1 freezing argument of [Y, Section 8.1], now at order four:
+in their integrated approximate path (15) take amplitude N^(-3)
+and divide by N^2. The third normalized jet is bounded and tends
+in the two-scale expression to the chosen periodic v after time
+rescaling by the frozen height to power n; the fourth jet divided
+by N tends to Dv. All lower coefficients are bounded on compact
+jet ranges, so the affine and constant terms disappear. The
+approximate path error is controlled with the original C^1 density
+as in [Y, Section 7.1]. The mean is prescribed by the base third
+jet and the oscillating part by a periodic third primitive.
+
+Here M is nonnegative and grows as O(1+|v|^(4/3)) by homogeneity.
+Convolve it with a nonnegative compact smooth approximate identity;
+translations preserve the heat inequality. For the smooth result
+the nonnegative production is
+
+ int M(v) [v' v''''' - v'' v''''],
+
+by integration by parts. Use v=R v_1(x/R) equal to x on [-R,R]
+and cut off outside [-2R,2R] on a period of length 6R. Its cost
+is O(R^(4/3-3)), tending to zero. Add a fixed compact perturbation
+t phi within the affine part. Sending R to infinity, the linear
+term in t must vanish, giving int M(x) phi'''''=0. Thus M is a
+polynomial of degree at most four, at most affine by growth and
+constant by nonnegativity. Passing through mollification proves
+independence of c. Section 4 now gives U=0. This also leaves a
+C^1 affine representative at order four.
+
+6. The last continuous representative
+
+In either case eliminate the affine fourth jet once more. The
+result is only continuous. By [Y, Section 7] it is
+
+         u^alpha [U(a,b)c^2+V(a,b)c+W(a,b)].
+
+On a>0 this has the form u^alpha times
+
+   a^(2m-6) A(z)c^2 + a^(2m-3) B(z)c + a^(2m) C(z),
+                       z=b/a^2,                               (4)
+
+with continuous A,B,C. We justify detecting A by the Hessian
+even though these functions may not be differentiable.
+
+Work on a compact interval where a>0 and z' is nonzero along H.
+For a variation H+t f supported in the interior, change variable
+to z for small t. Its range is fixed. After this change the three
+continuous functions are fixed and all other factors including
+the absolute Jacobian are smooth in t. For
+f=N^(-3) chi(x) cos(Nx), their second variations as functionals
+of the coefficients are uniformly bounded in the sup norm.
+Here are details of that bound. At t=0 the first t variation of
+z has x derivatives of order j=0,1,2 bounded by O(N^(j-1));
+the second has derivatives of order j=0,1 bounded by O(N^(j-2)).
+Implicit differentiation of the inverse x=x(z,t) gives
+x_t=O(N^-1), x_tt=O(N^-1); their first z derivatives are O(1),
+since the potentially largest term uses O(N) times x_t. For
+each jet through order three evaluated at the inverse, both t
+derivatives are bounded: in the second derivative the extra
+derivative of f costs at most N and is multiplied by x_t. The
+claimed bound follows by the product rule on this compact interval.
+
+Approximate A,B,C uniformly there by smooth functions. For each
+smooth approximation, taking the second variation back in x and
+then letting N tend to infinity leaves only the c,c term, namely
+
+          int H^(alpha-2) a^(2m-6) A(z) chi^2 dx
+
+with the approximated A, by trigonometric averaging. The uniform
+bound permits passage to the continuous coefficients. The original
+second variation is zero by Section 3 and integral equivalence.
+Thus A=0 on each such interval, hence everywhere by the ratio
+coverage argument and reflection.
+
+Finally apply exactly the primitive step in [Y, Section 8.2] to
+V(a,b)c, now of total weight 2m instead of 8. For explicitness,
+Q(a,b)=int_0^b V(a,s) ds has weight 2m-1 and is odd in a, hence
+is C^1 off a=0 by the one-variable primitive and scaling. On
+this region subtraction gives
+
+ P=W-alpha a Q-(b-a^2)Q_a+ab V.
+
+By [Y, Section 7.1-7.2] this continuous representative is at
+most quadratic in b there. Scaling and reflection give a polynomial
+sum of a^(2m-2j)b^j for j=0,1,2. At a=0,b nonzero the displayed
+identity solves continuously for Q_a, and at the origin its
+extension is zero by positive weight 2m-2 and boundedness on a
+compact weighted sphere. The mean value theorem across a=0 now
+gives Q in C^1 globally. Thus no singular derivative was discarded,
+and the original functional has a polynomial representative of
+weight 2m. This contradicts [Y, Sections 5-6] under nu<0.
+
+Combining alpha>=2mn/3 with the required cap gives
+n>=9/4+9/(4(4m-3)), excluding both stated subclasses. This does
+not exclude order five with just C^1 regularity, order six with
+just C^1 or C^2, or general higher orders.
+
+References
+
+[Y] H.-M. Yu and Q. Qian, The order obstruction for all polynomial
+thin-film entropies, accepted partial result 3713:
+https://github.com/hmyuuu/OP/blob/72ef6c84dc3bc45a706b99df911920f6623f9a63/problems/PC-090163-polynomial-thin-film-entropies/proof.md
+B. Hilder and J. Jansen, https://arxiv.org/abs/2612.22845v1
+X. Zhang and Z. Cui, proposal 1848 and original polynomial checks:
+https://github.com/DelicateNorman/pc-open-questions-20261216/tree/86bc5abfc1630deaaa47ed9e700b35a2c33683c1/thinfilm
