@@ -1,0 +1,281 @@
+\documentclass{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,d}
+\title{Logarithmic time and frequency profiles of the lattice Kondo spin}
+\author{}\date{}
+\begin{document}
+\maketitle
+I use the half-filled hopping ring and conventions of the
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/5229}{question},
+in particular $j=J/(2\pi)$, and take the thermodynamic limit first.
+Write $F_\beta(t)=4\av{S^z(t)S^z(0)}$, in imaginary time at zero field.
+In the joint limit $j\downarrow0$, $\beta\to\infty$,
+$j\log\beta\to u\in[0,2/3)$, I obtain
+\begin{align}
+ \frac{1-F_\beta(t)}j&\longrightarrow\frac{v}{1-v},
+ & v&=\lim j\log(1+\min(t,\beta-t)),\label{time}\\
+ \frac{1-4\chi_{\rm imp}(\beta;J)/\beta}j&\longrightarrow
+ \frac1{1-u}.\label{uniform}
+\end{align}
+In the first formula take any sequence for which $v$ exists.
+Let $\mu_{\beta,J}$ denote the probability measure of absolute
+energy transfers of $2S^z$ in the thermal state, defined below.
+For $0<a<b<u$,
+\[
+ \lim\frac1j\mu_{\beta,J}([e^{-b/j},e^{-a/j}])
+ =\int_a^b\frac{\dd x}{(1-x)^2}.
+ \tag{3}
+\]
+The endpoint convention is immaterial. Thus one can resolve the
+loss of moment in logarithmic frequency, not just bound its total.
+This is partial progress, not screening at fixed $J$, and gives
+no zero-temperature Wilson ratio.
+
+I build on
+\href{https://github.com/QingyunQian/OpenProblemHunter/blob/d4824b3da5fff58e7c4cb0e57d14ce3b0f721c5d/problems/PC-090663-result/proof.md}{Qian [Q]}
+(marked cycles and an $O(J)$ Curie error below exponent $2/3$)
+and the
+\href{https://github.com/JD-AI-Research-Labs/physics-commons-pc90663/blob/a171f3290b907f87170d8f5db741c8e91f42242e/proof.md}{leading logarithm proof [L]}
+(formula \eqref{uniform} for sufficiently small $u$).
+I use only the fixed-order single-cycle evaluation of [L, Section 5],
+not its many-cycle estimates. The new steps are a uniform estimate
+for arbitrary spin words, reduction to one cycle with a summable
+length bound, and transfer between time windows.
+
+\section{Cycle conventions and a spin-word estimate}
+Here are the inputs from [Q, Variables and kernel estimates; A cycle
+estimate with an interacting remainder]. For dimensionless fields
+$x=\beta h_{\rm el},y=\beta h_{\rm spin}$ let $Z(x,y)$ be the
+partition function divided by the electron partition function at $x$,
+not divided by the spin partition function. Then
+$\chi_{\rm imp}/\beta=(\partial_x+\partial_y)^2 Z/Z(0,0)$ at zero
+by spin reversal. Use contractions in the physical imaginary-time
+evolution, i.e. with electron energies shifted by $-x\sigma^z/(2\beta)$.
+The absolute zero-field kernel $g_\beta$ is periodic and on $(0,\beta)$
+equals
+\[
+ \int_{-2}^2\frac{e^{-rE}}{1+e^{-\beta E}}\rho(E)\dd E,\qquad
+ \rho(E)=\frac1{\pi\sqrt{4-E^2}} .
+\]
+It is symmetric; the signed directed contraction, from annihilator
+to creator with increment next time minus current, is positive
+on $(0,\beta)$ and antiperiodic. Put $d(r)=\operatorname{dist}(r,\beta\mathbb Z)$,
+$K_\beta=\int_0^\beta g_\beta$, $\rho_0=1/(2\pi)$.
+For $\beta\ge 1$,
+\[
+ g_\beta(r)\le C/(1+d(r)),\quad K_\beta=2\rho_0\log\beta+O(1).
+\]
+For either of the first two $x$ derivatives the absolute kernel
+has both supremum and integral at most $C/\beta$ by [Q] (integrate
+by parts near zero, using $\rho'(E)=O(|E|)$).
+The equal-time self-contraction uses the occupation convention.
+Fix $c<2/3$, $j\log\beta\le c$. Then $b_0 K_\beta\le r_c<1$
+for small $J$, where $b_0=3J/4$.
+
+In the Wick expansion a distinguished directed cycle of $n$
+exchange vertices carries $-J^n/n$ times its time integral,
+electron matrix trace and time-ordered impurity insertions;
+the unmarked vertices resum to the interacting evolution.
+Indeed a length $n$ permutation cycle has sign $(-1)^{n-1}$
+and $n$ choices of origin. The vertex matrix $M=\sum_a
+(\sigma^a/2)\otimes S^a$ has entrywise impurity norms $1/4$
+on the diagonal and $1/2$ off it. Products of those norms
+summed over electron indices thus cost at most $2(3/4)^n$.
+This remains true for arbitrary impurity unitary conjugations
+at the vertices. Time-ordered Gibbs expectations cost at most
+the product of insertion norms by Schatten H\"older on the time
+gaps. The same holds with the Hamiltonian conjugated by different
+impurity unitaries on different intervals, normalized by the
+untwisted partition function. These identities may first be
+applied on finite rings as in [Q]: at fixed $\beta$ the unmarked
+Duhamel series with insertions before Wick expansion is bounded
+absolutely by an exponential in $\beta J$ times the insertion
+norms. Group all unmarked pairings at each order before taking
+absolute values. The marked sums below converge geometrically,
+with slack for sufficiently large rings by kernel convergence.
+This also gives the same thermodynamic-limit manipulations with
+finitely many insertions, or field derivatives as in [Q].
+
+For $k$ arbitrary impurity matrices $A_i$ at ordered times,
+the normalized expectation differs from their static ordered
+half-trace by at most
+\[
+ C_c(k+1)J\prod_i\|A_i\| .
+ \tag{4}
+\]
+To see this, by multilinearity reduce to unitaries (a contraction
+is an average of two unitaries by polar decomposition).
+Move the unitaries in the trace to one end, leaving their product
+there and a piecewise conjugated evolution on at most $k+1$
+intervals. Interpolate each conjugating unitary from identity
+using a logarithm of norm at most $\pi$. At identity the product
+has exactly its half-trace by spin invariance. Differentiate the
+interpolation, marking the cycle hit by the derivative. A cycle
+entirely within one interval has zero derivative: simultaneous
+rotation invariance of $M$ moves the common conjugation to the
+electron indices, where it cancels in the trace. This is a tensor
+identity before ordering the impurity insertions. Each differentiated
+entry costs at most $2\pi$ times its original norm.
+
+For clarity, a cycle visiting distinct intervals has integrated
+absolute kernel product at most
+$C(k+1)n^2 K_\beta^{n-1}$: at fixed relative positions the
+allowed common translations have measure bounded by
+$2(k+1)\sum d_i$, with $d_i$ the circular step lengths, since
+some edge crosses a partition boundary. Delete a longest edge
+using $d_i g_\beta\le C$, leaving a path with independent
+increments and $n$ possible deletions. Thus lengths $n\ge2$
+give (4) by the geometric bound, including the choices for the
+derivative. This argument does not assume spin factorization.
+
+\section{Reduction of the two responses}
+Conjugate the exchange on $(0,t)$ by $\exp(i\theta S^z)$.
+The resulting trace at $\theta=\pi$ divided by the untwisted
+trace is $F_\beta(t)$. Differentiate and integrate in $\theta$
+as in [Q]. In the marked cycle replace the normalized remaining
+spin expectation by the static one. Indeed undoing the twist
+in the remainder just adds two unitaries and conjugates individual
+insertions, so (4) applies with $k\le n+2$; at zero coupling
+this gives exactly the static trace of the twisted entries.
+Only cycles straddling the cut enter, also after replacement.
+Consequently
+\[
+ F_\beta(t)=1+\sum_{n\ge2}J^n f_n(\beta,t)+O_c(J^2),\qquad
+ |f_n|\le C n^3(3/4)^n K_\beta^{n-1}.
+ \tag{5}
+\]
+Here $f_n$ is precisely the static one-cycle term with twist
+$\pi$ minus that without twist, omitting $J^n$. The error follows
+by summing the extra $O_c((n+3)J)$ factor. In particular the
+series divided by $j$ has a summable majorant independent of
+$t$ and of the parameters in the window.
+
+The spin-only derivative $4Z_{yy}/Z$ is the time average of $F$.
+For $4(2Z_{xy}+Z_{xx})/Z$ mark the electron-differentiated cycles
+as in [Q]; a $y$ derivative inserts $S^z$ with normalized time
+measure. Two different marked cycles cost $O_c(J^2)$ since
+deleting one differentiated edge per cycle costs $C/\beta$,
+canceling the time origin. On one cycle of length $n\ge2$,
+delete an edge \emph{other} than a differentiated one, at cost
+$O(1)$, and integrate the retained differentiated edge at cost
+$C/\beta$. If both have derivatives delete one of them.
+Thus the total for $n\ge2$ is bounded by
+$C\sum n^2 b_0^n K_\beta^{n-2}=O_c(J^2)$.
+At length one the second electron derivative vanishes by spin
+invariance; in the mixed derivative (4) costs $O_c(J^2)$ after
+including the prefactor. The static contribution is
+$-jD_\beta$, where $D_\beta=(\beta/\rho_0)\int\rho(E)
+f(\beta E)(1-f(\beta E))\dd E\to1$ and $f(x)=(1+e^x)^{-1}$:
+the electron spin derivative is half this integral without
+$\beta/\rho_0$, and the impurity derivative gives $1/4$.
+Hence
+\[
+ 4\chi_{\rm imp}/\beta=\beta^{-1}\int_0^\beta F_\beta(t)\dd t
+ -jD_\beta+O_c(J^2).
+ \tag{6}
+\]
+
+For fixed $n\ge2$ let $\bar f_n$ denote the normalized time average.
+Then
+\[
+ \bar f_n(\beta)=-\rho_0^n(\log\beta)^{n-1}
+ +O_n((1+\log\beta)^{n-2}).
+ \tag{7}
+\]
+Indeed at the single-cycle level the same derivative decomposition
+is exact: normalize the free spin trace by $2\cosh(y/2)$.
+Twice differentiating in $y$ inserts two spins and subtracts
+the free normalization term, giving precisely $\bar f_n$ after
+multiplication by four (put one insertion at zero by translation
+and use $e^{i\pi S^z}=2iS^z$). All electron derivative terms
+obey the preceding one-cycle bound. The uniform derivative of
+this normalized single cycle is evaluated in [L, Section 5,
+equation (15)]: the field-dependent term before four times
+differentiation is $-\rho_0^n(\log\beta)^{n-1}x\tanh(x/2)/4$
+up to the indicated lower order, uniformly on a complex disk.
+The conventions agree because moving the uniform field to
+the trace boundary cancels the electron and impurity conjugations
+at each vertex. Only fixed $n$ is needed here.
+
+\section{Changing the circle length}
+We justify the passage from a time average to arbitrary separations.
+Set $d=\min(t,\beta-t)$ and $L_b=1+\log b$ for $b\ge1$.
+For fixed $n\ge2$,
+\[
+ f_n(\beta,t)=\bar f_n(2d)+O_n(L_\beta^{n-2})\quad(d\ge1).
+ \tag{8}
+\]
+For $d<1$ the left side alone is $O_n(L_\beta^{n-2})$.
+Here are the details. By cyclicity and a common conjugation
+we can take the twisted arc to have length $d$ (the inverse
+half-turn has the same conjugation). Integrate common translation
+first. In addition to the longest-step bound in (5), the
+straddling measure is at most $nd$. On the region of longest
+step $R>d/(4n)$ for $d\ge1$, split $R$ into dyadic shells
+$[s,2s]$. Delete that edge at cost $C/(1+s)$.
+Some other edge has length at least $s/(n-1)$ by the triangle
+inequality, so on the remaining path it costs $O_n(1)$ in
+integral up to $2s$. The resulting sum of $O_n(d/(1+s))$
+over the shells is bounded. For $d<1$ simply delete any edge
+at bounded cost on $R\le1$ and use the same shells above one.
+This proves the asserted large-step errors.
+
+On $R\le d/(4n)$ the cycle lifts to the line with zero winding
+and span at most $d/4$. After integrating common translation
+the spin factor of the twisted-minus-untwisted difference is
+identical on circles of lengths $\beta$ and $2d$ with cut at $d$.
+Indeed a contributing cluster straddles exactly one boundary;
+relative to either boundary the same translations contribute,
+with the same linear order up to a cyclic permutation of the
+static trace. Antiperiodic signs from changing lifts cancel in
+the closed product. The remaining signed kernel at each increment
+differs between circles by $O(1/d)$: compare each to its
+zero-temperature half-band Laplace integral, with error bounded
+by $C\int e^{-d|E|}\rho(E)\dd E$ on these increments.
+Telescope and delete the changed edge. Translation costs
+$O_n(R)$, and $R$ is bounded by the sum of the remaining lengths.
+One remaining kernel thus has integral with a length factor
+$O(d)$, canceling $1/d$; the others cost $O(L_\beta)$ each.
+This compares $f_n(\beta,t)$ with $f_n(2d,d)$.
+
+Finally compare the latter to $f_n(2d,s)$ for $0<s<2d$
+by the same small-cluster identity with cutoff
+$d'/(4n)$, $d'=\min(s,2d-s)$. For the midpoint term above this
+cutoff use translation cost $O_n(R)$, giving at most
+$O_n(1+\log(d/d'))$ shells times $L_{2d}^{n-2}$
+(below length one use the bounded kernels directly).
+The other term has the previous large-step estimate.
+The extra logarithm has bounded normalized integral, proving (8).
+
+Equations (7)--(8) imply $J^n f_n/j\to-v^{n-1}$
+for every fixed $n\ge2$. Dominated summation in (5) proves
+\eqref{time}; (6)--(7) give \eqref{uniform}.
+
+\section{Spectral interpretation}
+Use the absolute gaps with weights
+$e^{-\beta E_a}|\av{b|2S^z|a}|^2/Z_{\rm full}$ summed over
+ordered eigenstate pairs (here the bracket denotes a matrix element).
+This probability law has kernel
+\[
+ F_\beta(t)=\int_0^\infty
+ \frac{e^{-t\omega}+e^{-(\beta-t)\omega}}{1+e^{-\beta\omega}}
+ \dd\mu_{\beta,J}(\omega).
+\]
+The thermodynamic law exists: the second moment is bounded by
+$\|[H,2S^z]\|^2=O(J^2)$, giving tightness. The limiting kernel
+determines the measure by evaluating at $\beta/2+i s$ by analytic
+continuation in the open strip, giving the cosine transform of
+the measure divided by $\cosh(\beta\omega/2)$.
+
+For $0<x<u$ squeeze the mass above $e^{-x/j}$ by using the
+loss $1-F_\beta$ at $t_\pm=e^{(x\pm\epsilon)/j}$ with
+$0<x-\epsilon<x+\epsilon<u$. Below the threshold the loss kernel
+at $t_-$ is at most $t_-\omega\le e^{-\epsilon/j}$; above it
+the correlation kernel at $t_+$ is at most $2\exp(-e^{\epsilon/j})$
+for sufficiently small $j$. The bounds hold also at equality.
+Divide by $j$, use \eqref{time}, then let $\epsilon\downarrow0$.
+The tail divided by $j$ tends to $x/(1-x)$, proving (3).
+\end{document}
