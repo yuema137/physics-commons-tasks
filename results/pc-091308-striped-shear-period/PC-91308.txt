@@ -1,0 +1,369 @@
+# Exact period selection at weak fixed contrast in the striped shear dynamo
+
+**Theorem.** There is an $h_0>0$ such that for each fixed $0<h<h_0$
+there is an $N_0(h)$ for which
+$$
+                   s_N(h)=s_N^0(h)>0\qquad(N\ge N_0(h)).
+$$
+In fact no nonzero streamwise phase attains the top for these $N$.
+The common limit is attained in the positive-slope layer at phase zero
+and a unique absolute scaled vertical frequency. No explicit lower bound
+on $h_0$ is asserted. The question for arbitrary contrast remains open.
+
+The starting point is [Zhang and Cui's proposal](https://github.com/OpenRSI-Foundation/physics-commons/issues/11989)
+and their [fixed research note](https://github.com/DelicateNorman/striped-shear-dynamo/blob/55a71d3148b7718109cb0b33ab10b0d62d5a270d/proof.md)
+(hereafter ZC; equation numbers below prefixed ZC refer to that version).
+Their common leading term after taking $N$ to infinity does not order
+phases $o(h^6)$. We use their layer and localization arguments, detailed
+below to specify the dependence on that preprint. The new step is to
+differentiate a *localized inverse column*, not the inverse in operator
+norm in the phase. Two different modulations give uniform curvature
+first in the layer problem, then on the expanding circles. The latter
+comparison keeps the vertical frequency unchanged, even on the lattice.
+
+## 1. Reduction and localization used here
+
+Use ZC's $X=Nx,Y=Ny$, $q=k/N$, $D=\partial_X+i\alpha$ on a periodic
+$2\pi$ cell with normalized $X$ measure, $N\alpha$ integral and
+$|\alpha|\le1/2$. Write $\partial=\partial_Y$, $C=\cos(X+Y)$,
+$a=1+hC$, $V=N\sin(Y/N)$, $G=V'$. For horizontal components $B=(u,v)$
+the eigenoperator is
+$$
+ L B=-VD B+G(v,0)+(\nabla\cdot a\nabla-q^2a)B
+       -h C_X (D,\partial)(u+v),\qquad \nabla=(D,\partial).
+$$
+Indeed expanding the two curls using solenoidality gives ZC (5), and
+subtracting the scalar divergence-form diffusion gives the last term
+since $C_Y=C_X$. For $q\ne0$ append $-(Du+\partial v)/(iq)$; the
+vertical equation follows by divergence, and elliptic regularity gives
+smoothness on the finite domain. Positive modes have zero mean. At
+$q=0$ a purely vertical mode cannot grow by scalar dissipation, so
+horizontal upper bounds still apply. On the line use $V=gY$, $G=g$,
+$g=\pm1$. Spectral points here mean nonzero $H^1$ solutions in
+distributions. The graph requirement $YD B\in H^{-1}$ then follows.
+
+We use the following consequences of ZC §§3–9:
+
+* At fixed $h$, positive growth bounded away from zero on the expanding
+  circles has subsequential limits in one of the two line problems,
+  with convergent parameters $(\alpha,q,\lambda)$. The same compactness
+  holds on the lines. A sequence of normalized approximate kernels with
+  $H^{-1}$ errors tending to zero suffices.
+* Put $\rho=h^2$, $\kappa=|q|/\rho$, $b=\alpha/\rho^3$,
+  $z=\lambda/\rho^2$ and
+  $K=(2/3)^{3/2}\pi/8$, $Z=\pi^2/432$. For any sequence of line modes
+  as $h\downarrow0$ with $\Re z\ge Z-o(1)$,
+  $$(g,\kappa,b,z)\longrightarrow(1,K,0,Z).$$
+
+Here are details of the estimates behind these inputs. For the first,
+real energy absorbs the bounded first-order term, bounding $H^1$,
+$q$ and $\Re\lambda$ for $L^2$ normalization. The equation controls
+$(i\Im\lambda+VD)B$ in $H^{-1}$. For fixed Fourier index $m$ write
+$r_m=\Im\lambda+(m+\alpha)V$. Testing the corresponding equation for
+$r_m B_m$ with $B_m$ times a smoothed sign cut off below $|r_m|=R$
+gives mass $O_m(1/R)$ beyond $2R$, since $r_m'$ is bounded.
+If mass escapes all fixed neighborhoods of the zeros of $V$, the
+first-order coupling has vanishing quadratic pairing even with fixed
+diagonal weights. Indeed its factors have adjacent indices; cut off
+the undifferentiated factor to $|r_m|\le3R$ at cost $O_m(R^{-1/2})$,
+then integrate derivatives onto it. The other factor has detuning at
+least $2R$ there except on $|V|\le5R$, whose mass vanishes. The high
+index tail is uniformly small by the $H^1$ bound on both factors.
+With component weights $1,M^2$ the shear costs at most $1/(2M)$
+relative to weighted mass, impossible for large fixed $M$. Diverging
+imaginary parts would force escape by the same detuning test.
+Local Rellich compactness now gives the assertion, shifting $X$ at the
+second zero to restore $C$. This proof also gives the graph Fredholm
+estimate with a compact local $L^2$ remainder on a line, for the
+adjoint too by reversing weights. Large positive real shift gives index
+zero by energy and continuation as in ZC §3.
+
+For clarity we recall how the second input controls even modes with
+unbounded imaginary part in the rescaled variables. Temporarily use
+$r=(\Re\lambda+\alpha^2+q^2+|\alpha|^{2/3})^{1/2}$, $s=rY$.
+Weighted energy with $M=h^{-2/3}$ and Young's inequality leaves half
+the dissipation and gives $\Re\lambda+\alpha^2+q^2=O(h^{2/3})$;
+thus $r=o(1)$ and $r\gtrsim h^2$. On the $X$ mean write
+$(U(s),r^2 W(s))$. Eliminating the other harmonics gives ZC (25):
+$$
+ A U=gW+o(1),\qquad A W=(h^2q^2/r^3)\mathcal K_r U+o(1),
+ \qquad A=-\partial_s^2+(\lambda+\alpha^2+q^2)/r^2+i g\alpha s/r^3 .
+$$
+Errors are in $H^{-1}$ at unit sum of $H^1$ norms. The inverse of
+$A$ is uniformly bounded $H^{-1}\to H^1$: either real coercivity
+applies or the slope is bounded away from zero, and translation removes
+the imaginary constant. In the latter case a normalized contradicting
+sequence would have derivative tending to zero by energy and tight
+mass by the detuning test, impossible for a nonzero constant on the
+line. The adjoint gives surjectivity.
+
+In ZC (19)–(22), $\mathcal K_r$ is the pairing of the high scalar
+inverse on $C_X U(rY)$ against $C_X F(rY)$, in physical $Y$ measure.
+It is bounded uniformly. More precisely up to uniform $o(1)$ it pairs
+as
+$$
+ \tfrac14\sum_{m=\pm1}\int_0^\infty e^{-i\Im\lambda\,r t}
+ \widehat{U\overline F}(g(m+\alpha)t)\,dt .
+$$
+The tone response and elimination estimates for this formula are also
+reviewed in §2 below. If $|\Im\lambda|/r^2\to\infty$ this pairing tends
+to zero uniformly in unit tests on the above solutions: the half-line
+transforms are point and principal-value evaluations at
+$s_m=-\Im\lambda\,r/[g(m+\alpha)]$. There the mean detuning equals
+$(\Im\lambda/r^2)m/(m+\alpha)$, so $AU$ bounded implies $U$ tends
+locally uniformly to zero in those translated coordinates by division
+and local compactness. The principal-value inner radius $\epsilon$
+costs $O(\sqrt\epsilon)$ by the $H^1$ product bound and the outer
+tail beyond $L$ costs $O(1/L)$ by $L^1$. This would force both means
+to vanish in norm, as would $h^2q^2/r^3\to0$.
+Hence $r\asymp\rho$, $|q|\asymp\rho$ and $b,z$ are bounded.
+Returning to scale $\rho$, the two half-lines combine by Fourier
+inversion into $(\pi/2)U(0)\overline{F(0)}$. The limiting mean cannot
+have $U(0)=0$ by the inverse bound. Passing to a subsequence and
+inverting twice gives ZC (33), with limiting parameters:
+$$
+ 1=g\,\frac{\pi\kappa^2}2\int_0^\infty
+ \frac{t}{\sqrt{4\pi t}}e^{-(z+\kappa^2)t-b^2 t^3/12}\,dt .
+$$
+The kernel follows by completing the square in the Fourier heat
+evolution. Absolute values give
+$\Re z\le(\pi\kappa^2/8)^{2/3}-\kappa^2\le Z$; equality requires
+$b=0,\Im z=0,g=1,\kappa=K$. This proves the claimed localization.
+
+## 2. A modulation-uniform Schur estimate
+
+Now use only $g=1$ and the prescribed scale $\rho=h^2$.
+Take $z,\kappa$ in small complex neighborhoods of $Z,K$. Use a
+modulation $e^{i\theta s}$, i.e. replace $\partial_Y$ everywhere by
+$\partial_Y+i\rho\theta$ (conjugate by the inverse modulation on the
+left). Eliminate the nonmean harmonics exactly, using physical mean
+inputs $(U(\rho Y),\rho^2W(\rho Y))$ and dividing the two mean
+equations in slow coordinates by $\rho^2,\rho^4$. The resulting
+pencil is
+$$
+ M_h=
+ \begin{pmatrix} A_\theta&-1\\0&A_\theta\end{pmatrix}
+ -f\ell+E_h,\quad
+ A_\theta=-(\partial_s+i\theta)^2+z+\kappa^2+i b s,\quad
+ f=(0,\pi\kappa^2\delta_0/2),\quad \ell(U,W)=U(0).
+$$
+Here $E_h=o(1)$ from $H^1$ pairs to $H^{-1}$ pairs **holomorphically
+on a fixed polydisk** in $(z,\kappa,b,\theta)$ about $(Z,K,0,0)$.
+Only the bounded remainder is asserted holomorphic this way; the
+unbounded mean drift is explicitly outside it. The mean $\rho^4 b^2$
+shift is included in $E_h$.
+
+We give details of this strengthening of ZC (25), since differentiating
+a real-axis little-oh estimate would not suffice. On nonmean
+harmonics the unperturbed scalar diagonal is
+$-\partial_Y^2+m^2+i mY$. Real coercivity controls $H^1$ by the
+$H^{-1}$ data; the equation also controls $Y$ times the solution in
+$H^{-1}$ since $\partial_X$ is invertible there. For $L^2$ data the
+$H^2$ and $Y$-weighted $L^2$ bounds follow by squaring, bounding the
+commutator by $2|m|\|u_m'\|\|u_m\|$ and summing. Cutoffs and the
+adjoint closed-range argument justify these estimates as in ZC (15).
+The bounded triangular shear preserves the inverse bounds. Thus
+complex shifts including $i\rho^3 bY$ are small graph perturbations
+on the high space. Modulation and the coefficient perturbation are
+small from $H^1$ to $H^{-1}$ and from $H^2$ to $L^2$. Neumann
+inversion gives holomorphy and uniform estimates, also for adjoint
+bounds. All differential identities below use the shifted derivatives,
+which have unchanged commutators with coefficients and $Y$.
+
+For a tone $C$ or $C_X$ times $U(rY)$ the scalar high inverse and
+adjoint have bounded $H^2$ response, not merely $O(r^{-1/2})$.
+For the real parameters of §1 this follows from ZC (18): on
+$m=\pm1$ the bare response is $e^{imY}$ times the time integral of
+$$
+ e^{-(\Re\lambda+(m+\alpha)^2+q^2)t
+ -\int_0^t(m-g(m+\alpha)v)^2\,dv-it(\Im\lambda+g(m+\alpha)Y)} .
+$$
+Plancherel bounds two derivatives uniformly. Multiplication by
+$U(rY)$ leaves a residual $O(\sqrt r)$ in $H^{-1}$ by the product
+rule. For the $H^2$ estimate split the slow input at physical frequency
+one: the high part is $O(\sqrt r)$ in $L^2$, the low part has first
+and second derivatives of this size and bounded supremum. The same
+argument applies to adjoints. Perturbation by $h$ preserves the bound.
+For the complex polydisk use first the unshifted diagonal at zero
+parameters and $r=\rho$. The $Y$-weighted response costs at most
+$O(\rho^{-1/2})$ by the graph bound, harmless after multiplication
+by $\rho^3 b$. All other perturbations cost $O(h+\rho)$ on the
+bounded $H^2$ response. In the compressed pairing use the resolvent
+identity with the bounded adjoint response, hence the changes cost
+$O(h+\rho+\rho^{5/2})$. The product residual likewise pairs at
+cost $O(\sqrt r)$. Integrating the bare formula gives the half-line
+formula of §1 after setting $t=r t'$ and discarding the real exponential
+factor by the uniform $O(L^{-1/2})$ Fourier $L^1$ tail of the $H^1$
+product beyond $L$. Thus the compressed operator tends in norm to
+$(\pi/2)\delta_0\operatorname{ev}_0$ on the polydisk.
+
+For precision, the other elimination errors can be tracked with
+$r=\rho$ here or the real scale $r$ of §1. Write $Q$ for high
+projection, $P=1-Q$, $B_\perp=QB$, $d_B=Du+\partial v$,
+$w_B=Dv-\partial u$, using shifted derivatives when present.
+The high forcing has $H^{-1}$ norm $O(h\sqrt r)$ from the mean
+gradients. Hence $B_\perp$ has this $H^1$ bound and its pairing with
+either modulated tone test has this bound too by the triangular
+adjoint response. Testing against $F(rY)$ divides physical pairings
+by $r,r^3$ respectively. The first equation error is
+$O(h^2+h^2/\sqrt r)$. In the second the feedback before division is
+$$
+ hP(C\partial Qd_B+i\alpha C Qw_B-q^2 C (B_\perp)_2).
+$$
+The last two terms cost $O(h^2|\alpha|+h^2q^2\sqrt r)$ in pairing.
+Taking divergence of just the high equations cancels shear and gives,
+with $R_H$ the high scalar inverse and $d_0=Pd_B$,
+$$
+ Qd_B=h R_H Q[(\nabla\cdot C\nabla-q^2 C)d_0-q^2 C_X(u+v)] .
+$$
+Here $\|d_0\|_2=O(r^{5/2})$. Integration by parts in the feedback
+gives a negative $C_X$ tone plus a shifted derivative test of size
+$O(\sqrt r)$. The adjoint $H^2$ bound controls the $d_0$ term by
+$O(h^2r^{5/2})$; the mean second component and high fields cost
+$O(h^2q^2(r^{3/2}+h\sqrt r))$. For the mean first component the
+derivative test costs $O(h^2q^2\sqrt r)$ by the tone bound. All these
+are $o(r^3)$ since $r\gtrsim h^2$, $|\alpha|\le O(r^3)$,
+$|q|\le O(r)$. What survives is the **positive** compressed feedback
+$h^2 q^2\mathcal K_r/r^3$ on the right. This proves the claimed
+bounded remainder estimate, including complex shifts. Cauchy estimates
+on smaller disks apply to all its derivatives.
+
+## 3. Phase curvature without a common mean drift domain
+
+Put $T_h=M_h+f\ell$ and $T_0$ equal to its displayed triangular part.
+For real small $b$ these have uniformly bounded inverses
+$H^{-1}\to H^1$, including small complex $\theta,z,\kappa$, by
+coercivity at $\theta=0$, triangular inversion and bounded perturbation.
+Use the natural graph domain of $ibs$; no domain equality at zero
+is needed. The inverses differ by $o(1)$ in this norm. The scalar
+test for an eigenvalue is exactly
+$$
+        D_h=1-\ell T_h^{-1} f=0\qquad(\theta=0).
+$$
+The high inverse reconstructs a true eigenfield. We claim convergence
+of this test to $D_0$ including two real $b$ derivatives, uniformly
+near the specified parameters.
+
+Here are the functional-analytic details. For nonnegative integer $j$
+give $H^{\pm1}_j$ the sum of the $H^{\pm1}$ norms after multiplication
+by $s^l$, $0\le l\le j$. If a bounded operator between the unweighted
+spaces has norm-holomorphic conjugates by the real modulations extending
+to a fixed complex disk with bound $C$, its weighted norms are bounded
+by $C_j C$. Indeed differentiate the modulation identity on smooth
+compactly supported input in distributions and use Leibniz and Cauchy
+estimates. Cutoff and smoothing give density in these finite moment
+spaces (commute powers through mollification). This applies to the
+inverses and their difference, since for real $\theta$ the displayed
+pencils are precisely conjugates, $f\ell$ being unchanged. It also
+applies to $E_h$ and its $b$ derivatives. Thus inverse convergence
+and remainder smallness hold on each fixed moment level.
+
+In the inverse difference identity between $b'$ and $b$ the pencil
+difference at $\theta=0$ is
+$i(b'-b)s I+E_h(b')-E_h(b)$. On inputs with one spare moment the
+solutions belong to both graph domains, so this identity is valid
+even across zero. It gives Lipschitz continuity losing one moment,
+then differentiation by difference quotients with spare moments.
+Explicitly for $R=T_h^{-1}$ the first two derivatives are
+$-RT'R$ and $2RT'RT'R-RT''R$, with
+$T'=isI+\partial_b E_h$, $T''=\partial_b^2 E_h$.
+For example one extra moment beyond the number of derivatives suffices
+to pass the differences in these products by the Lipschitz bound.
+The column $f$ has every moment. Substitution proves the claimed
+convergence, also after $z,\kappa$ differentiation by Cauchy.
+
+Now $D_0$ is one minus the right side of the integral in §1 with
+$g=1$. At $b=0$ its simple root is
+$z_0(\kappa,0)=(\pi\kappa^2/8)^{2/3}-\kappa^2$.
+On a small circle about $Z$, shrinking the parameter neighborhoods
+if necessary, Rouché gives exactly one simple root $z_h(\kappa,b)$
+inside for all sufficiently small $h$. These roots converge in $C^2$
+by the scalar implicit equation or the contour formula. Simultaneous
+reflection $(X,Y)\mapsto(-X,-Y)$ sends $\alpha$ to $-\alpha$,
+preserving all other parameters, and complex conjugation also reverses
+phase for real $\kappa$. Thus the unique nearby root is even in $b$
+and real. Differentiating the Gaussian integral gives
+$$
+ \partial_b^2 z_0(K,0)=
+ -\frac{\Gamma(9/2)}{6\Gamma(5/2)(Z+K^2)^2}
+ =-\frac{35}{24(Z+K^2)^2},\qquad
+ \partial_\kappa^2 z_0(K,0)=-4/3 .
+$$
+Both strict inequalities persist on a fixed real rectangle for
+small $h$. Hence phase zero is strictly best there at each $\kappa$,
+and at phase zero there is a unique interior maximum $\kappa_h\to K$.
+By §1 every mode competing with this maximum must be in that
+rectangle and root disk, for all small $h$ (otherwise take a sequence
+to zero). In particular the other slope has no competing mode.
+
+## 4. Passing strict phase selection to the finite torus
+
+We detail this step because convergence of spectral tops alone does not
+compare phases separated by $1/N$. Fix a sufficiently small $h$ as
+above. Around $(\kappa_h,0,z_h(\kappa_h,0))$ take a small closed real
+parameter rectangle in $(\kappa,b)$ and closed complex disk in $z$,
+inside the preceding neighborhoods, with the root interior for all
+parameters. The negative-slope line has no eigenvalue throughout these
+sets after shrinking: otherwise compactness at fixed $h$ gives a
+competing mode there at the maximum. Use continuous phase and vertical
+parameters on the finite cell for now.
+
+On the physical horizontal pencil $\rho^2 z-L$ add the rank-one term
+$f_p\ell_p$, where $\ell_p B=(Pu)(0)$ and
+$f_p=(0,\rho^3\pi\kappa^2\delta_{Y=0}/2)$ constant in $X$.
+This is precisely the addition $f\ell$ after mean scaling, since
+$\delta_0(\rho Y)=\rho^{-1}\delta_0(Y)$ and the second equation
+is divided by $\rho^4$. The positive-slope augmented line is invertible
+by §3 and high elimination; the negative-slope limit sees no addition.
+Point evaluation of the mean is bounded on $H^1$ uniformly in circle
+length. The augmented finite inverses $R_N$ exist with uniform
+$H^{-1}\to H^1$ bounds on these sets for all large $N$. Indeed the
+finite pencils have index zero by ellipticity and finite rank. A
+contradicting unit $H^1$ approximate kernel has subsequential local
+weak limits at both zeros, with converging parameters. The mean trace
+converges by local one-dimensional compactness. Both limits must vanish
+by the preceding injectivity statements. Thus the added term tends
+to zero in $H^{-1}$, and energy gives a lower bound on $L^2$ norm
+since the $H^1$ norm is one. This contradicts the escape estimate of
+§1. Likewise the uniformly bounded solutions $R_N f_p$ converge
+weakly locally at the first zero to the unique augmented line solution,
+including convergence of the trace. Consequently
+$$
+                D_N=1-\ell_p R_N f_p\longrightarrow D_h
+$$
+uniformly on the sets, by the same subsequence argument (the line
+scalar is continuous). This uses neither a formal quasimode lifting
+nor an assumption of normality.
+
+To get derivative convergence, use on the circle the modulation
+$e^{i\theta V(Y)}$. Its conjugation shifts $\partial$ by
+$i\theta G$, a uniformly small bounded perturbation $H^1\to H^{-1}$
+for small complex $\theta$, since $|G|\le1$. The drift commutes
+and $V(0)=0$ leaves the added term unchanged. Hence the inverse
+conjugates are holomorphic and uniformly bounded on a disk independent
+of $N$ (its radius may depend on $h$). The moment argument of §3 now
+applies with powers of $V$ instead of $s$. The $b$ derivative of the
+pencil is $i\rho^3 V$ plus bounded differential terms of order at
+most one whose modulation conjugates are uniformly bounded; higher
+derivatives are bounded or zero. The column has every such moment
+uniformly. Repeated inverse differentiation therefore bounds the first
+three $b$ derivatives of $D_N$ uniformly. Uniform convergence and
+these bounds give convergence through two derivatives on smaller
+real intervals by finite differences, also with $z$ derivatives on
+smaller disks by Cauchy. Rouché and implicit differentiation give a
+unique nearby finite root with strictly negative $b$ curvature. The
+same reflection and conjugation symmetries hold on the circle; the
+root is real and even. It is thus strictly improved by setting any
+nonzero nearby phase to zero at the **same** vertical frequency.
+
+Finally take the allowed $|k|/N$ nearest $\rho\kappa_h$ with phase
+zero. The root gives genuine growing full fields tending in rate to
+$\rho^2 z_h(\kappa_h,0)$. Any sequence of finite maximizing sectors
+must therefore converge in the scaled parameters to this unique
+line maximum by §1 and §3. Positive maxima exist by ellipticity on
+each original torus (bounded real part from above and bounded
+imaginary part in a positive strip by energy at fixed $N$).
+Eventually all lie in the smaller neighborhoods just treated, where
+the same-frequency comparison excludes every nonzero phase. This
+proves the theorem without interchanging the weak-contrast and
+large-period limits.
