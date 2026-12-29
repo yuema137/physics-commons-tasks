@@ -1,0 +1,405 @@
+Neutral replacement currents for the Onsager relaxation bound
+
+Claim for https://github.com/OpenRSI-Foundation/physics-commons/issues/5694:
+Milestone 2, hence the two limits in the question using Milestone 1.
+All parameters are fixed and strictly positive. We use the canonical
+free energy theorem of Xinyi Bai, Theorem 2(2) of
+https://github.com/OpenRSI-Foundation/physics-commons/issues/6449
+https://github.com/wwwbxy123/physics-commons-solutions/blob/06ffd4e96b51066b5a1a0a6494ee4963bdec5edf/pc-90715/PROOF.md
+(B), not an assumption about correlation functions. B proves the lower
+bound on the loss for sigma_+, not the upper bound for sigma_-.
+We give a dual construction in the same hard-core torus. The new point
+is to integrate out one or two moving particles but REPLACE their
+charges at independent dummy sites. Products of currents then involve
+neutral canonical systems, including after reversing the common tag.
+Two-body currents moving like charges together and transverse currents
+moving just one charge remove different portions of the one-tag cost.
+No thermodynamic limit of the conductivity at fixed c is asserted.
+
+1. Notation and canonical estimates
+
+Write V=L^3, dx for ordinary volume and du=dx/V for probability volume,
+l=ell_B, v=beta q^2 G_L, e=e_1, M=floor(cV), N=2M. Let W be the
+Boltzmann weight including all hard-core indicators, and Z_M its
+integral in labelled probability volume (no factorials). The same
+convention applies to any neutral size. Put m=sqrt(8 pi l c).
+All small-density estimates below take L to infinity FIRST. In
+particular o_L(1) may depend on c and the fixed trial profiles.
+By B and Stirling,
+
+ V^(-1) log Z_M = m^3/(12 pi) + O(c^(3/2+1/256)) + o_L(1).        (1)
+
+We need two consequences and include details since a bulk free energy
+error cannot simply be differenced at adjacent integers.
+
+ (i) R_d=Z_(M+d)/Z_M, d=1,2, satisfies R_d=1+O(sqrt c)+o_L(1),
+     and limsup_{c->0} limsup_{L->infty} (R_1-1-l m)/sqrt c <=0.
+ (ii) Under these canonical probabilities (including size M), the
+     joint density of b specified distinct labels relative to du^b
+     is at most C^b for 1<=b<=C_0 L, for any fixed C_0 and sufficiently
+     large L. This remains true if a fixed bounded number of marked
+     particles have some mutual core constraints removed and mutual
+     interactions omitted or replaced by bounded factors in the weight,
+     provided all such marks are included among the b pins. In this
+     case divide by the ORIGINAL partition function and allow a fixed
+     additional constant. The unmarked particles interact normally
+     with all marks.
+
+Proof. Smear v on both ends with uniform probability on the radius
+a/2 sphere. The resulting covariance C_L has nonnegative Fourier
+coefficients, bounded diagonal, and equals v+b_0/V outside the core
+by spherical averaging (B, (19)-(20)); b_0 is fixed. Set
+D=exp((C_L(0)-b_0/V)/2). For n neutral particles the Gaussian
+representation of W on allowed positions is
+ D^n E exp(i sum_j z_j phi(x_j)),  cov(phi)=C_L.
+Indeed sum_{i<j} z_i z_j=-n/2. A measurable Gaussian field suffices
+(the Fourier variances are summable); alternatively truncate and pass
+by dominated convergence. C_L is bounded even inside the core.
+Consequently for modified pinned pairs use the same representation,
+multiplying by bounded factors undoing their smeared interactions.
+Also Z_M >= exp(-C_1 N): the bare allowed probability is at least
+(1-N |B_a|/V)^N by sequential placement, and under this uniform
+conditioning permutation symmetry bounds the mean energy in thermal
+units by C N, since v is bounded outside the core and the sign pair
+sum is -N/2. Apply Jensen. Constants are uniform for small c.
+
+For a given field set A=integral exp(i phi)du. Choose a small fixed
+delta>0. On |A|>=delta normalize the two complex one-site densities
+exp(+-i phi) by A and its conjugate respectively. They have mass one
+and absolute value <=1/delta. Write H_I for their hard-core integral
+on a set I of labels. Uniformly up to 2N+10 particles,
+
+             H_I/H_(I minus j) = 1+O_delta(c) .                  (2)
+
+Here and below large L is understood. To verify this, expand the
+product of 1 minus collision indicators by connected components.
+The integrated connected coefficient on k>=2 labels has modulus
+<= k^(k-2) delta^(-k) (|B_a|/V)^(k-1). Indeed the alternating sum
+over connected spanning subgraphs of the collision graph is bounded
+by its number of spanning trees: partition by the minimum spanning
+tree for distinct edge ranks, with optional extra edges larger than
+every edge on their tree path. Integrate by stripping tree leaves.
+The singleton coefficient is one. Separating the component of j
+and inducting with inverse deletion ratios <=2 bounds the deviation
+in (2) by the sum over k>=2 of the above bound times
+binom(|I|-1,k-1) 2^(k-1), which is O_delta(c)<1/2.
+For balanced labels H is real positive: conjugate and permute signs,
+then continuously turn the collision radius from zero to a, using
+nonvanishing throughout (2).
+
+If b sites are pinned, the remaining normalized integral also excludes
+their balls. Its modulus is <= |H_remaining| exp(C_delta c b).
+Indeed expand the extra one-site exclusion factors by subsets of
+labels required to hit the union. For a subset of size k integrate
+these k labels first, retaining their mutual constraints in modulus,
+and exclude their balls for the rest. Induct on the number of free
+labels with the claimed bound for the new k balls (the original
+exclusions have been expanded). Dividing by |H_remaining| gives
+at most (1+2 exp(C_delta c) b |B_a|/(delta V))^n for n free labels,
+which closes for large fixed C_delta then small c. This estimate
+also allows overlapping excluded balls.
+
+On |A|<delta no division is necessary. For n free labels with
+b<=C_0 L pins, singletons in the connected expansion have modulus
+<=delta+b |B_a|/V <=2delta. Higher coefficients have the tree bound
+above without delta^(-k), by restricting the domain. Taking absolute
+values in the component recursion bounds the integral by (3delta)^n:
+after division by (3delta)^n the singleton contributes <=2/3 and
+the sum for k>=2 is O_delta(c). Choose delta so small that even
+after D to the total particle count and division by the Jensen lower
+bound this part is exponentially small in N, also for O(L) pins
+and for balanced sizes between M and 2M (use the corresponding
+Jensen bound at each size). Then fix c sufficiently small.
+
+On the large-|A| region the unpinned balanced integrand is positive,
+D^(2M)|A|^(2M) H. Pinning b labels costs at most
+delta^(-b) 2^b exp(C_delta c b) by (2) and the exclusion estimate,
+proving (ii). For (i) denote the integral over this region by Z'_M
+and normalize its integrand to a probability. Put X=D^2 |A|^2.
+By (2), Z'_(M+d)/Z'_M is between exp(+-C c d) times E_M X^d
+(i.e. lower with minus and upper with plus), also for 1<=d<=M.
+Thus by the power-mean inequality
+
+ log R_d <= (d/k) log(Z_(M+k)/Z_M) + O(cd) + o_L(1)
+
+for fixed d<=k<=M. In the other direction apply the same comparison
+to E_M X^(-k) by deleting k pairs and use Jensen on X^d, giving
+log R_d >= -(d/k) log(Z_(M-k)/Z_M) - O(cd) - o_L(1) for k<=M/2.
+Take M+k=floor((1+t)cV) or M-k=floor((1-t)cV), 0<t<1/3 fixed.
+By (1) these bounds after division by d sqrt c approach the forward
+and backward difference quotients of (8 pi l)^(3/2) x^(3/2)/(12 pi)
+at x=1 with step t, up to errors tending to zero as c goes to zero.
+Let t decrease to zero. The derivative is l sqrt(8 pi l), proving (i).
+
+2. Trial currents and their ideal moments
+
+It suffices to build currents separately for the positive species.
+For each positive i let W_i be W with the position of i replaced by
+an independent uniform position and integrated out; W_ij similarly
+replaces i,j by two independent uniform positions, retaining all
+interactions, including between the replacements. These are functions
+of the other coordinates only. On the allowed set put
+
+ F_i = ( W_i e + sum_{j!=i} W_ij K_{z_j}(x_i-x_j) ) / W .       (3)
+
+The two real even vector kernels are periodizations of
+K_s(x)=sqrt(c) k_s(sqrt(c) x), s=+,-, with fixed Schwartz profiles
+having smooth Fourier transforms supported in an annulus away from
+zero. K_- is divergence free. The even K_+ produces identical
+velocities in both slots of a positive pair, hence acts only by
+translation of their center at fixed separation. In this section
+we ignore the missing no-flux condition; Section 3 corrects it.
+Write < > for canonical expectation. With v_infty(x)=l/|x| and
+ordinary whole-space integrals of the unperiodized kernels, we claim
+
+ <F_i> = e + O(c) + o_L(1),
+ <|F_i|^2> = R_1 + 2c sum_s s integral e.K_s(x) v_infty(x) dx
+    + c sum_s integral |K_s|^2
+    + c^2 sum_{s,t} s t integral K_s(x).K_t(y) v_infty(x-y) dx dy
+    + o(sqrt c) + o_L(1).                                      (4)
+
+Here signs used as numbers are +/-1. We detail the integrations.
+In the first moment the replaced coordinates are free, the others
+including the dummies have the original law. At fixed relative
+separation, averaged over the translation, the excluded fraction
+from other particles is <=2N |B_a|/V. The mutual exclusion costs
+only the integral over |x|<=a. Use zero integral of K_s and
+c ||K_s||_1=O(1), proving the first line.
+
+In the second moment expand the numerator twice with INDEPENDENT
+dummies and divide by one W on its allowed set. If the two replacement
+sets are I,J (each contains i), the following exact bookkeeping applies:
+
+ * Tags in I intersect J reverse charge, staying at their positions.
+   Tags in their symmetric difference become free uncharged sites.
+   All dummies retain their specified charges. With untouched sites
+   this is neutral, with N+2|I intersect J| charged sites.
+ * Interactions with untouched sites are exactly those of the resulting
+   charged system; free sites still have original core exclusions.
+   Between any two original tags in I union J the factor is
+   exp(z_p z_q v(x_p-x_q)) with original hard core: at least one
+   endpoint is removed in each numerator in the cases here (for
+   two distinct secondary tags each is removed once in opposite
+   factors). Between two reversed tags this replaces the usual
+   exp(-z_p z_q v). All remaining discrepancies involve dummies
+   with other marked sites only.
+
+Indeed these rules follow by adding the two numerator exponents
+and subtracting the original one. For a dummy and an original tag
+the interaction occurs only if that tag survives in its numerator;
+dummies in opposite factors do not interact. At fixed c all such
+dummy discrepancies can be dropped, restoring normal charged
+interactions and no dummy/free interactions, at cost o_L(1) in
+(4). To see this, bound either weight by (ii) after pinning the
+bounded number of charged marks and omitting all their mutual
+constraints and energies, with the omitted factors bounded on
+their allowed sets. Relative to this common measure the absolute
+difference of the marked factors is bounded by a constant times
+the sum over changed pairs of
+ 1_{d<=a}+1_{d>a}|v| .
+Its uniform average over a dummy is O(1/L) by Coulomb scaling.
+The absolute kernel integrals including label counts are bounded
+at fixed c. This argument uses no independence of Gibbs tags.
+
+For |I intersect J|=1 the only charged original mark is the reversed
+i, now uniform by translation invariance. After extracting R_1,
+one or two free tags have the explicit pair factors above. Their
+exclusions against untouched sites cost O(c): condition on i and
+use (ii) for i and one further charged particle, summing over it.
+For no secondary tag this gives R_1 alone. With one free j the
+factor is exp(s v(x)) outside the core, and with two distinct free
+j,k it is
+ exp(s v(x)+t v(y)+st v(x-y))
+outside the three cores, x=x_i-x_j, y=x_i-x_k. Replace these
+factors by one plus their exponent. The integrated error is O(c):
+each remainder is bounded by a constant times the sum of inverse
+squared distances outside the cores, and on excluded sets one
+may use the same bound with an enlarged constant for the constant
+and linear terms (use 1/r <= 1+1/r^2). Indeed rescaling by sqrt c
+in c|K_s| dx, or its two-variable product, gives a fixed Schwartz
+majorant and a factor c for each inverse square, locally integrable
+also on the diagonal. For this estimate first take the infinite
+volume limit: v tends locally to l/|x| and is bounded by C/d_L
+by scaling. Periodized Schwartz tails on the centered cube vanish
+in L1 for fixed c; for the bounded core-cut exponentials one can
+truncate to fixed radii before passing to the limit. The linear
+whole-space integrals are absolutely convergent. Constant terms
+and all terms missing a kernel variable vanish by zero mean.
+The remaining terms are O(sqrt c), so their R_1 multiplier may
+be replaced by one by (i). Ordered distinct label counts divided
+by V or V^2 tend to c or c^2 respectively.
+
+For I=J={i,j} both tags are reversed. The remaining factor relative
+to the charged law is exp(2s v(x)). We require the two-tag density
+at Debye separation to be 1+o(1) in the kernel average. Here is
+a direct justification, avoiding any pointwise screening assumption.
+For a neutral system of M'=M+2 pairs let p(x) be the relative
+density of two specified distinct tags of prescribed signs with
+respect to du(x). It is bounded by (ii). Relative entropy with
+respect to independent uniform positions is
+ -<beta U>-log Z_(M'). We justify below that it is O(V c^(3/2))
+in limsup. Indeed convexity in l bounds this entropy by
+log Z_(M')(2l)-2 log Z_(M')(l), and (1),(i) apply at both couplings.
+Partition the torus into equal cubes of side asymptotic to
+eta/sqrt c with eta>0 fixed (round the number per axis). For each
+species let n_B be a cube count, u=M' |B|/V. Under the uniform
+reference these counts are independent Poisson of mean u conditioned
+on their total. By entropy contraction and the logarithm of the
+conditioning probability (O(log M') by Stirling), the entropy of
+the counts relative to product Poisson is O(V c^(3/2))+O(log M').
+It dominates the sum of marginal entropies by subadditivity. Thus
+each cube has marginal entropy O_eta(1) by translation symmetry.
+As u tends to infinity, n_B/u tends to one in probability by the
+Poisson exponential tail and the binary entropy inequality
+P(E) log(1/Q(E)) <= H(P|Q)+log 2. The fourth moments are bounded
+by (ii) on factorial moments through order four. Hence convergence
+holds in L2, uniformly over cubes in the iterated limit.
+
+Thus expected ordered distinct counts in any two cubes are
+u^2(1+o(1)), by Cauchy-Schwarz, subtracting u when needed.
+For a continuous compactly supported test of sqrt(c)(x_i-x_j),
+replace the arguments by cube-center differences. After multiplying
+the expectation by V c^(3/2), the errors are bounded by a constant
+times the modulus of continuity at 2 sqrt(3) eta by (ii), and the
+cube sums agree asymptotically with those for independent positions
+for fixed eta. Let eta decrease to zero. The conclusion extends to
+|k_s|^2 by (ii) and tail truncation. The additional exp(2s v) is
+bounded on allowed positions and tends to one away from scaled zero;
+the small ball there costs arbitrarily little by (ii). This proves
+the diagonal term c integral |K_s|^2 + o(sqrt c), using (i) for R_2.
+It completes (4).
+
+3. Making the currents admissible
+
+We specify the modifications since deleting an indicator at a contact
+without redirecting flux would not give a dual bound. Act separately
+on each summand in the NUMERATOR of (3), keeping W_i or W_ij unchanged.
+For the single tag work in x_i with other sites fixed. For a positive
+pair work in x_i at fixed r=x_i-x_j (same correction in both slots),
+with obstacles at each remaining site and its translate by r.
+The mutual core is fixed in that slice. For a negative secondary tag
+move only i with j fixed, including j as an obstacle. In all cases
+the field B to correct is divergence free in the moving variable:
+constant e, constant K_+(r), or K_-(x_i-x_j), respectively.
+
+Connect obstacle centers at distance <=6a. If any component has
+at least n_*=floor(L/(100a)) vertices, set the field to zero in
+that slice. Otherwise each component of n vertices lifts to a
+Euclidean ball of radius 6an about a chosen center (use a fixed
+label ordering, independent of the moving point). Its 2a-neighborhood
+of the centers is in a chart of radius 9an for large L. In this
+chart with origin at the chosen center use the vector potential
+ A(y)=(integral_0^1 t B(ty) dt) cross y .
+Its curl is B by differentiation and div B=0. Subtract curl(chi A)
+where chi is one within 5a/4 of the centers, zero beyond 2a, and
+has gradient bounded by C/a (mollify the indicator of the union of
+radius 3a/2 balls at radius a/8). These corrections have disjoint
+supports across components. The change is bounded by C n times
+the supremum of |B| in the chart. For the transverse kernel, on
+the support of this change it is bounded, for any fixed h>3, by
+ C_h (1+n)^(h+1) sqrt c (1+sqrt c d_L(x_i,x_j))^(-h)
+using the triangle inequality and Schwartz periodization for
+L sqrt c large. The same bound holds for positive pairs; for the
+single tag use C(1+n). The corrections are measurable; for the
+positive pair choose the first slot by label order, so both slots
+use the very same corrected field.
+
+Let F' denote the resulting currents divided by W. We prove
+             <|F'_i-F_i|^2> <= O(c)+o_L(1).                    (5)
+Expand as in (4), taking absolute values. For this bound the
+unmodified weights with all the charged marks pinned have bounded
+densities by (ii), as do the weights with b further untouched
+sites pinned, with bound C^(b+1). Free tags use uniform volume
+after dropping their exclusions. The same conclusion follows
+directly from the bookkeeping above by bounding the finitely many
+marked pair factors on allowed sets, without dropping interactions
+with untouched sites. In the following counts we integrate these
+upper bounds; no conditional lower bound on a pinned density is
+needed. Absorb R_1,R_2 into constants.
+
+For precision, at fixed original marked positions there are at most
+four deterministic obstacle centers in a slice (from other original
+tags in the product, not dummies). Each remaining obstacle label
+contributes at most two centers with prescribed offsets. A component
+meeting the moving point's 2a neighborhood and containing b distinct
+untouched labels has at most 2b+4 vertices. Collapse copies to their
+labels, join the moving point as root, and attach all deterministic
+vertices to this root for free. There is a rooted tree connecting
+the b labels to the root. Each edge restricts a child to a union of
+a bounded number of radius 6a balls once its parent is fixed, including
+edges from the root. Summing over label sets and trees, the integrated
+bound for b>=1 is
+ C binom(N,b) (b+1)^(b-1) (C/V)^b <= C (C' c)^b .
+This applies up to the size cutoff, with (ii) for O(L) pins. For
+the global deletion event a connected set of n_* vertices contains
+at least (n_*-4)/2 distinct random labels. Take a connected subset
+of n_* vertices. The same bound with an extra polynomial factor
+in V and b holds: if no deterministic center is present choose one
+random vertex as free root and omit one volume restriction. This
+is exponentially small in L for small c. For products of changes
+in two slices bound the product of their polynomial size factors
+by the sum of their squares, keeping the two kernel envelopes;
+for a deleted slice use size factor one on its deletion event.
+Thus the contribution with random obstacles is O(c) after summing
+any fixed polynomial in b. For b=0 a nonzero local change requires
+an original tagged pair within 2a: in the translating slice this
+means either moving endpoint is near the deterministic obstacle.
+Under the absolute kernel envelopes this costs O(c) or less:
+for each distinct secondary tag the measure c sqrt(c)
+(1+sqrt c |x|)^(-h) dx has bounded mass and density O(c^(3/2)),
+and for a repeated secondary tag use c times the squared envelope
+instead. This also covers a collision between two secondary tags.
+With no secondary tag there is no deterministic obstacle. These
+integrations prove (5).
+
+Each corrected numerator is divergence free and vanishes near
+the forbidden balls in its moving slice. Consequently
+  sum_{i positive} <F'_i . grad_i phi> = 0
+for every admissible test of the question. Indeed integrate on
+the single-tag or common-translation torus, using compact support
+inside the allowed slice; the derivative at fixed separation is
+grad_i+grad_j. Fubini applies to derivative pairings by finite
+volume boundedness of the weights and the finite Dirichlet integral.
+No trace regularity at multiple contacts is used. Exchanging signs
+gives currents for the negatives separately.
+
+4. Optimization
+
+By duality (or expanding a square), averaging over positive labels,
+ M^(-1) sum_{i positive} <|e+grad_i phi|^2>
+    >= 1 - M^(-1) sum_{i positive} <|F'_i-e|^2>.
+The negative version uses -F' and -e. Thus arbitrary positive
+mobilities give the very same bound for the normalized loss.
+By (4),(i), <|F_i-e|^2>=O(sqrt c)+o_L(1), so (5) changes the loss
+bound by o(sqrt c) by Cauchy-Schwarz, uniformly in the label.
+
+Use Fourier transform with exp(-ik.x), integration dK=dk/(2pi)^3.
+Write g=4 pi l/|k|^2, and decompose e=e_L+e_T parallel and
+orthogonal to k. Put A=hat K_+, B=hat K_-, with B transverse.
+From (4) the bound on loss, up to o(sqrt c) in iterated limsup, is
+
+ l m + integral [2c g e.(A-B)+c(|A|^2+|B|^2)+c^2 g |A-B|^2] dK.
+
+The Coulomb transform here follows also by letting the Yukawa mass
+decrease to zero in the absolutely convergent spatial pairings.
+The pointwise minimizers are
+ A_L=-g e_L/(1+c g),   A_T=-g e_T/(1+2c g),   B=-A_T.
+These have precisely the c^(-1) Fourier scaling in k/sqrt c of
+our trials. Multiply both by a smooth radial cutoff in [0,1]
+supported on 1/R<|k|/sqrt c<R and tending to one as R increases.
+Take L to infinity, then c to zero, then R to infinity. The gain
+is the full quadratic gain times 2 cutoff minus cutoff squared;
+dominated convergence after scaling applies since
+  integral 2c g^2/(1+2c g) dK = l m
+by radial integration. Hence the transverse part cancels completely
+and the longitudinal remainder, using spherical average 1/3, is
+
+ (1/3) integral [2c g^2/(1+2c g) - c g^2/(1+c g)] dK
+    = l m (1-1/sqrt 2)/3.
+
+Replacing M/V by c in the ideal normalization has vanishing effect
+at fixed c as L tends to infinity. This gives the required limsup
+for the loss based on sigma_-, with coefficient
+2 sqrt(pi)(sqrt(2)-1) l^(3/2)/3. Combining with B Theorem 1 and
+sigma_- <= sigma_+ yields both claimed limits.
+
