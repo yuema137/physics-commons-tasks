@@ -1,0 +1,144 @@
+A logarithmic lower bound on stationary enstrophy in the linked limit
+
+For the precise model of
+https://github.com/OpenRSI-Foundation/physics-commons/issues/5782
+there are absolute c,nu_0>0 such that for EVERY stationary law in
+the question and 0<nu<nu_0,
+
+  nu E ||omega||_lambda^2 >= c nu (log(1/nu))^(2/3).             (1)
+
+This addresses the rate question Beyond (a) from below only. The
+right side tends to zero; neither the zeroth law nor its negation
+follows. We use the stationary balances in the question, not a
+cascade assumption. The idea is to truncate vorticity BEFORE applying
+the spatial filter. The viscous defect of truncation can be made
+small by a separate one-point entropy balance, and the bounded
+truncation permits a whole logarithmic interval of fluxes to be
+estimated using just second moments of the original vorticity.
+
+Write <.> for spatial average, ||.||_p for averaged norms,
+Z=E||omega||_2^2, I=5/2 and P_s=exp(s Delta) for spatial heat
+smoothing (s is not physical time). Write h_j=curl g_j for the
+noise coefficients. The sine/cosine pairing gives pointwise
+sum_j h_j^2=2I and sum_j |P_s h_j|^2 >= 2I exp(-8s).
+
+1. A deterministic integrated flux inequality.
+
+For any smooth incompressible velocity U and bounded smooth scalar f,
+write f_s=P_s f, U_s=P_s U. Uniformly in the size of the torus,
+
+ int_0^infty |<grad f_s . P_s(U f)>| ds/s
+     <= C ||grad U||_2 ||f||_infty ||f||_2.                     (2)
+
+Here and below estimates for smooth fields also apply by smooth
+approximation to the spatial regularity in the question. Subtract
+U_s f_s inside the pairing by incompressibility. Differentiating
+P_{s-r}(U_r f_r) gives the covariance identity
+
+ P_s(U f)-U_s f_s = 2 int_0^s P_{s-r} sum_i (partial_i U_r)
+                                              (partial_i f_r) dr.
+
+Move P_{s-r} to grad f_s. With G=sup_{r>0} P_r |grad U| and
+B(r,x)=|grad f_r(x)|, the left side of (2) is at most
+
+  2 < G int_0^infty B(r) int_r^infty B(2s-r) ds/s dr >
+  <= C < G int_0^infty B(r)^2 dr >.
+
+Indeed the inner integral is int_r^infty B(t) dt/(t+r), dominated
+by the adjoint Hardy operator, of L2 norm at most 2 (or apply
+Schur's test with weight r^(-1/2) to 1_{t>=r}/t).
+The heat maximal bound ||G||_2 <= C ||grad U||_2 is independent
+of the period by rescaling to the unit torus; there it follows from
+the Hardy-Littlewood maximal theorem by summing Gaussian annuli
+on the periodic extension (balls of radius >=1 cost at most a
+constant times the global mean).
+
+For completeness the needed square function bound is
+
+  ||int_0^infty B(r)^2 dr||_2 <= C ||f||_infty ||f||_2.
+
+Test against smooth nonnegative g of L2 norm one. Jensen at r/2
+and self-adjointness bound the pairing by
+2 int_0^infty <g_t |grad f_t|^2> dt, with g_t=P_t g.
+Now
+
+ d/dt <g_t f_t^2> = -2 <g_t |grad f_t|^2>
+                    -4 <f_t grad g_t . grad f_t>.
+
+Integrate, discard the nonnegative final value, and use
+int_0^infty ||grad z_t||_2^2 dt <= ||z||_2^2/2 for z=g,f,
+and ||f_t||_infty <= ||f||_infty. This proves the bound and (2).
+
+2. Truncation and the one-point defect.
+
+In physical time, for any smooth Phi with bounded first and second
+derivatives, the stationary scalar Ito identity is
+
+ nu E <Phi''(omega)|grad omega|^2 + omega Phi'(omega)>
+       = I E <Phi''(omega)>.                                    (3)
+
+Indeed transport integrates to zero and the pointwise quadratic
+variation rate is 2I. Take Phi'(0)=0 and Phi'' a smooth cutoff
+between zero and one, zero for |z|<=A/2, one on A<=|z|<=2A,
+and zero for |z|>=3A. By convexity and Chebyshev,
+
+ nu E <1_{A<=|omega|<=2A}|grad omega|^2> <= 4 I Z/A^2.           (4)
+
+Choose a fixed smooth odd function chi equal to the identity on
+[-1,1], with 0<=chi'<=1 and chi'=0 outside [-2,2]. Set
+F(z)=A chi(z/A), f=F(omega), A=K sqrt(Z), where K is a large
+absolute constant. Z>0 by the balances. Then |f|<=2A and
+|f|<=|omega|. The vorticity equation and Ito's formula yield
+
+ df + div(u f) dt = (nu Delta f + R) dt + sum_j F'(omega) h_j dW_j,
+ R = -nu omega F'(omega) + F''(omega)(I - nu |grad omega|^2).
+
+Uniformly for s>0,
+
+ |E <f_s P_s R>| <= nu Z + C I Z/A^2.                           (5)
+
+Use L2 contraction for the drag, and ||P_{2s}f||_infty<=2A,
+|F''|<=C/A on the band in (4), zero elsewhere, for the rest.
+For the noise, the norm of the difference between the arrays
+(P_s(F' h_j))_j and (P_s h_j)_j in L2(probability x space; l2)
+is at most sqrt(2 I Z/A^2) by contraction and Chebyshev. Thus
+
+ (1/2) E sum_j ||P_s(F' h_j)||_2^2 >= I (exp(-4s)-1/K)^2        (6)
+
+whenever exp(-4s)>=1/K.
+
+All stationary Ito calculations can be made on a unit physical
+time interval. In (3) the transport vanishes pathwise before taking
+expectations. In the filtered calculation below, at each fixed s>0
+the transport pairing is integrable by bounded f, heat smoothing
+and E||u||_2^2<infty. The remaining drifts are integrable by the
+two given balances and bounded derivatives; the stochastic integrals
+are true martingales by bounded integrands and finite noise trace.
+Equivalently one can first localize the smooth spatial calculations
+and then use these integrability bounds in the integrated identities.
+
+3. Counting the forced scales.
+
+Apply Ito to ||f_s||_2^2/2 and use stationarity:
+
+ 0 = E <grad f_s . P_s(u f)> - nu E ||grad f_s||_2^2
+      + E <f_s P_s R> + (1/2) E sum_j ||P_s(F' h_j)||_2^2.
+
+By the Fourier multiplier bound nu E ||grad f_s||_2^2 <= nu Z/s.
+Take s_0=1/100 and K sufficiently large that (6) is >=3I/4
+for s<=s_0 and the second term on the right of (5) is <=I/8.
+If Z>=nu^(-1/2), (1) already follows for small nu. Otherwise,
+on sqrt[4](nu)<=s<=s_0 both nu Z and nu Z/s are <=I/8 for
+sufficiently small nu. Therefore
+
+  -E <grad f_s . P_s(u f)> >= 3I/8
+
+on this entire interval. Integrating in ds/s, using (2) pathwise
+and then Cauchy-Schwarz in probability, gives
+
+ (3I/8) log(s_0/nu^(1/4))
+   <= C A (E ||grad u||_2^2)^(1/2) (E ||f||_2^2)^(1/2)
+   <= C K Z^(3/2).
+
+Here ||grad u||_2=||omega||_2 by periodic incompressibility.
+This proves (1) with no dependence on the stationary law or box size.
