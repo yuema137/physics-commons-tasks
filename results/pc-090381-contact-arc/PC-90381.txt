@@ -1,0 +1,286 @@
+An interior first-derivative obstruction at each middle-film contact point
+PC-90381, partial result, version 1
+
+References (physics-commons issues at github.com/OpenRSI-Foundation):
+[1] Zhang and Cui, #3401, problem and baseline estimates,
+https://github.com/DelicateNorman/middle-film-contact/blob/e377c405b62da35831a4b26e831c823f81c16dc2/proof.md
+[2] Yu and Qian, #3584, global first-derivative obstruction,
+https://github.com/hmyuuu/OP/blob/2c144282b27d8086c89bda034bc06792e103654f/problems/PC-090381-draining-tube-rupture-criterion/proof.md
+[3] Y. Qian, #3761, localized entropy and other results,
+https://github.com/H-Freax/physics-commons-submissions/blob/e1287e813656182c9cb15ad7ebc4438445f63021/PC-90381/submission/solution.md
+
+Use the exact problem [1], including signs and initial data. Suppose
+z_n -> z0, t_n -> T finite from below and H(z_n,t_n) -> 0, where
+H=R3-R2, S=(R2+R3)/2, u=R1, Y=(u,S). Then on EVERY fixed open
+arc I containing z0, for any 0<t0<T,
+
+ limsup_{t->T} int_{t0}^t lambda^4 ds / log(1/(T-t)) >= eta_I>0,
+ lambda=1+sup_I |Y'|+sup_I |H'|/sqrt(H).                       (1)
+
+Primes denote spatial derivatives, and the last supremum is of
+the quotient. It suffices that the three positive margins in [1]
+hold uniformly on this arc over [t0,T). Equivalently, a sufficiently
+small logarithmic cost there guarantees uniform separation on each
+compact subarc (with constants allowed to depend on that subarc).
+The constants in the proof can be taken using a fixed smaller arc
+around z0. This applies at any cluster point of minimizing sequences.
+It is not a decision whether the actual trajectory makes contact.
+
+The new feature relative to [2] is spatial localization, without
+assuming anything quantitative outside I. Unlike the moving thin
+sets in [3], this uses fixed neighborhoods, but needs no extra
+compression, higher derivative or energy bound. The main issues
+are loss of derivatives at cutoff edges and transport of singular
+inverse moments through them. We use the cancellations of [2],
+with details below to track the new boundary errors.
+
+1. Interior spatial estimates.
+
+Use the notation and identities of [2, sections 2-5]. In particular
+h=SH, F=(Q1,(Q2+Q3)/2), g=(Q3-Q2)/h, Phi=(F,g),
+v=c h(H'''+D), c=5/4, D=R3'/R3^2-R2'/R2^2. With the normalized
+positive Gram matrix N of [2, (2)],
+
+ Phi=-N(P,v),   P=(25u''',5S''')+P0,   g=ell F-kappa v.
+
+Here |P0|+|D|<=C lambda, and N,N^{-1},ell,kappa are bounded
+smooth functions of the radii with derivatives in z bounded by
+C lambda, kappa bounded below. These statements are local by the
+Gram calculation; in particular |Y'''|+H|H'''|<=C(|Phi|+lambda).
+
+Work at a fixed time on concentric intervals J strictly inside K
+inside I, with edge distance r<=1. Set
+
+ m=lambda+1/r, A=1+||Phi||_{2,K}, Z=||(F'',H g'')||_{2,K},
+ P*=Z+m^2 A, B*=sqrt(A P*).
+
+Write L(J)=||Phi||_{4,J}^2 and
+C0(J)=|| |Y''| |F| ||_{2,J}+||sqrt(H)(|Y''|+|H''|)|Phi|||_{2,J}.
+We need, with uniform constants,
+
+ ||(F',sqrt(H)g')||_{2,J} <= C B*,
+ C0(J)<=C m B*,                  L(J)<=C m P*.                (2)
+
+Here are details of localization. Use finitely many intermediate
+intervals separated by fixed fractions of r for successive integrations
+by parts, with cutoffs equal to one on the smaller and supported in
+the larger, derivatives of order i<=2 bounded by C r^{-i}.
+Integrate the first squared norm with a squared cutoff by parts;
+it is bounded (before removal of the cutoff) by C A Z plus C m A
+times its square root, since |H'|<=lambda sqrt(H). This proves
+the first bound on any fixed intermediate interval.
+
+Temporarily put L=L(K). For the products in C0 use weight w=1
+for Y'' F or w=H for (Y'',H'') Phi. Integrate one f'' off
+int chi^2 w (f'')^2 |q|^2, where q=F or Phi, respectively.
+The f''' term costs C m A(L+m A) using w|f'''|<=C(|Phi|+m).
+The derivatives on w,chi,q cost at most C m B* times the square
+root of the weighted integral, by the first bound. Thus on interior
+intervals
+
+ C0 <= C(m B* + sqrt(m A L)).
+
+Similarly the square root of int chi^2 w |q|^2 |q'|^2 is at most
+C(m L+sqrt(L Z)): integrate a derivative off q', dropping the
+nonpositive -2 chi^2 w (q dot q')^2; the cutoff and weight
+derivatives cost C m L times the square root. In all these estimates
+|w'|<=C m sqrt(w).
+
+Test v=c SH(H'''+D) by chi^2 v^3, integrating H''' once. The
+D term costs C m A L. Differentiating chi^2 SH costs at most
+C m sqrt(H), giving C m C0 L on the support. Differentiating
+v^3 costs C C0 (m L+sqrt(L Z)) by the preceding bound and
+|v'|<=C(|Phi'|+m|Phi|). For F use the first block of -N(P,v)
+tested by chi^2 |F|^2 F, integrating Y''' once in the same way,
+now with weight one and q=F; the v term is absorbed by Young
+at cost C int chi^2 v^4. Since g=ell F-kappa v this proves
+
+ L(J)^2 <= C[m A L+(m B*+sqrt(m A L))(m L+sqrt(L Z))].
+
+Dividing by (m P*)^2, the right side is bounded by
+C(1+(L/(m P*))^{3/2}), using m B*<=P*. Hence for every b>0
+L(J)<=b L(K)+C_b m P*. Iterate on expanding intervals whose
+successive edge distances are r/2,r/4,..., keeping A,Z on K.
+The cost grows at most as 8^j, so b<1/8 proves (2) for L by
+smoothness at fixed time. Inserting this bound on an intermediate
+interval proves (2) also for C0.
+
+2. Localizing the differentiated dissipation.
+
+Let E=Phi^t N^{-1} Phi/2 and Z(J)=||(F'',H g'')||_{2,J}.
+For a cutoff 0<=chi<=1 as above supported halfway to K, one on J,
+we claim for any small b>0
+
+ d_t int chi E + c0 Z(J)^2 <= b Z(K)^2 + C_b m^4 A^2.          (3)
+
+For verification put U=u_t,V=S_t,k=Sg,W=H_t-H'g=H w,
+w=(k'-V)/S, j=H k'. The algebraic estimates [2, (8)-(11)]
+give on the support
+
+ ||(U,V,W,H_t,h_t,sqrt(H)(k',w,g'))||_2 <= C B*,
+ ||(U',V',W',H k'',H w')||_2 <= C P*.
+
+Indeed F1'=uU, F2'=SV+HH_t/4 and j=SW+HV with determinant
+R2 R3 for V,W after subtracting HH'g/4. Differentiate these
+identities; the errors in F1'',F2'',j' relative to the same
+matrix on U',V',W' cost C m B* by (2), including H H''g.
+Also ||j'-SH g''||_2<=C m B*. This gives both directions of
+the comparison with (F'',H g'').
+
+Differentiation as in [2, (12)] with chi inserted produces the
+extra integral
+
+ int chi' sum_i c_i Q_i (R_{i,t}''+R_{i,t}/R_i^2).
+
+The lower order term costs C m A B*. In the second derivative
+part the products are 25 F1 U'', 5 F2 V'', c h g H_t''.
+Integrate once for U'',V'',W'' (write H_t=W+H'g); these costs
+are C(m B*+m^2 A) P* since ||(hg)'||_2<=C B*. The three remaining
+terms from (H'g)'' cost C m[(L_int+m A) A+C0_int B*+m A Z]
+where the subscript denotes an intermediate interval: use
+H|H'''|<=C(|Phi|+m), pair sqrt(H)H''g with sqrt(H)g',
+and pair H'g with H g''. All costs are <= C m B* P*.
+
+For completeness the principal integral with weight chi after
+the mobility cancellation is
+
+ int chi [25 F1' U''+5 F2' V''+c h_t(W''+2H''g'+H'g'')].
+
+As in [2, (14)-(15)] its leading negative form is minus the
+integral with weight chi of
+25u(U')^2+(5/2)R2(V'-W'/2)^2+(5/2)R3(V'+W'/2)^2.
+The matrix errors above cost C m B* P*. The remainder inside
+the weight, apart from factor c, is
+
+ H H''' k w + 2H H'' k'(w+g') + H H'(k''w+k'g'') - (H')^2 k'g'.
+
+The new cutoff terms from F1',F2',j against U'',V'',W'' cost
+C m B* P*. Integrating H'k W'' twice adds
+(2 chi'(H'k)' + chi'' H'k) W, and integrating
+H'k(2H''g'+H'g'')=k((H')^2 g')' adds -chi' k (H')^2 g'.
+These cost C m B* P* by (2), W=H w and |H'|<=m sqrt(H).
+
+In the remainder use H H''=(H H')'-(H')^2 in the second term;
+the derivative on chi costs C m^2 (B*)^2 and the others at most
+C m B* P* by the displayed weighted derivative bounds. The last
+two terms obey the same bound directly. In the first term use
+H H'''=v/(c S)-H D and k w=g(Sg'+S'g-V). Only int chi v g g'
+needs an unweighted g' removed: insert v=(ell F-g)/kappa and
+integrate (g^2)' and (g^3)' by parts, costing C(B*+m A)L_int
+including derivatives of chi. All other terms here and the lower
+order terms in [2, (12)] cost C((B*)^2+B* L_int+m A B*).
+This proves the asserted error bound. Convert coercivity back to
+Z(J) with error C m^2 (B*)^2 and use
+m B* P*=m sqrt(A)(Z+m^2 A)^{3/2} <= b Z^2+C_b m^4 A^2
+to obtain (3).
+
+3. Closing the interior estimate without exterior data.
+
+Take expanding concentric intervals J_n with closure of their
+union inside I, successive edge distances r_n=r0 2^{-n}<=1.
+Use (3) from J_n to J_{n+1}. The r_n^{-4} A_{n+1}^2 term
+(A_j=1+||Phi||_{2,J_j}) cannot simply be put in Gronwall.
+Instead (2) and Holder give
+
+ A_{n+1}^2 <= C[1+m_{n+1}(Z(J_{n+2})+m_{n+1}^2 A_{n+2})].
+
+Consequently for any b'>0,
+ C_b r_n^{-4} A_{n+1}^2 <= b' Z(J_{n+2})^2
+       + C_{b,b'} [r_n^{-14} lambda^4 + lambda^4 A_{n+2}^2]
+
+where the coefficient of the last A term is independent of n.
+For clarity, the mixed product r^{-4} m^3 A is bounded by
+lambda^4 A^2+C r^{-8} m^6/lambda^4, giving the indicated power
+since m<=2 lambda/r.
+
+Multiply by theta^n, theta=2^{-16}, and sum. Choose b,b' small
+relative to c0 theta^2 before fixing the constants. Since chi_n
+equals one on J_n and E is comparable to |Phi|^2, this gives
+
+ D=1+sum theta^n int chi_n E,
+ D_t+c1 sum theta^n Z(J_n)^2 <= C lambda^4 D.
+
+Summation and differentiation are justified on compact time
+intervals by smoothness on the closure of the union. It follows
+that A_0^2+int_{t0}^t Z(J_0)^2 <= C exp(C int_{t0}^t lambda^4).
+
+4. Transport at the edges of the inverse-moment cutoff.
+
+If the limsup in (1) is sufficiently small, put tau=T-t,
+sigma=1/16. We then have A_0<=C tau^{-sigma},
+int_{t0}^t Z(J_0)^2<=C tau^{-2sigma}. In the following work on a
+strict interior interval J of J_0 containing z0. On time shells
+r<=tau<=2r, int lambda^4 <= C(1+|log r|). Hence Z,A_0^2,(B*)^2
+are time integrable by Cauchy-Schwarz and dyadic summation, using
+(B*)^2=A_0 Z+m^2 A_0^2 with fixed spatial buffer. In particular
+h_t is in L^2_t L^2(J), and for V0=ell F,
+
+ ||V0||_infty+||V0'||_infty <= C(Z+B*+lambda B*)
+
+on J by one-dimensional Sobolev and (2); the right side is time
+integrable. Also ||S''||_infty<=C(A_0+lambda) there by the
+third derivative estimate and a fixed interior difference quotient.
+
+Use a shrinking cutoff with k=16 and
+R(t)=R_*+int_t^T ||V0||_{infty,J} ds. Take R_*>0 small
+and start sufficiently late so its support stays in J. Set
+
+ chi = ((R(t)-|z-z0|)_+)^k
+
+near the edges, replacing |z-z0| by a fixed smooth nonnegative
+function equal to it outside R_*/2, with derivative bounded by
+one and value <=R_*/2 inside (e.g. mollify the absolute value
+with a symmetric kernel of radius R_*/4). Then chi_t-V0 chi'<=0
+everywhere, chi is bounded below near z0, and
+|chi'|<=C chi^{1-1/k}, |chi''|<=C chi^{1-2/k}.
+
+Write N4=int chi h^{-4}. From h_t=(h V0-h^2 b(H'''+D))',
+b=c kappa, the transport cost is at most 5||V0'||_infty N4.
+The capillary contribution is exactly
+
+ int (20 chi h^{-4} h' - 4 chi' h^{-3}) b (H'''+D).
+
+Integrate H''' once. As in [2, (17)] the leading term is
+-20 int chi h^{-4} b S (H'')^2. Since |h'|<=C lambda sqrt(h),
+|h''-S H''|<=C(lambda^2+|S''|), |b'|+|D|<=C lambda,
+the terms without cutoff derivatives are absorbed at cost
+C(lambda^4+A_0^2) N4. Those with cutoff derivatives multiplying
+H'' are bounded by C(|chi'| lambda h^{-7/2}+|chi''| h^{-3})|H''|.
+Young costs C(lambda^2 chi^{1-2/k} h^{-3}+chi^{1-4/k} h^{-2}),
+bounded by C lambda^2(1+chi h^{-4}) since k=16. The remaining
+chi' D term obeys the same bound. Therefore
+
+ (log(1+N4))_t <= C(||V0'||_infty + lambda^4 + A_0^2).
+
+Decreasing the hypothesized limsup further gives N4<=C tau^{-sigma}.
+
+5. Intermittent contact.
+
+For use without a pointwise lambda cost we record ||h'||_{2,J}
+<=C A_0. To see this use a smooth cutoff chi0 in J_0, equal
+to one on J, between zero and one. For f=u,S,H put
+P=sum ||chi0^3 f'||_2 and D3=sum ||chi0^3 f f'''||_2.
+By the exact formulas for P0,D (linear in the slopes plus constants)
+D3<=C(A_0+P). Integration by parts gives
+
+ P^2 <= C(P+sum ||chi0^6 sqrt(f) f''||_2).
+
+For the latter squared norms integrate int chi0^12 f (f'')^2
+once. The f''' term costs C D3 P, the cutoff derivative term
+costs C P ||chi0^6 sqrt(f) f''||_2. The remaining term
+int chi0^12 (f')^2 f'' integrates to a cutoff times (f')^3.
+To bound that term without any slope supremum, use
+int chi0^11 |f'|^3 <= C int (chi0^10 f |f'|^2 +
+chi0^11 f |f'||f''|) by integrating f' against chi0^11 f'|f'|.
+This costs C(P^2+P ||chi0^6 sqrt(f) f''||_2). Thus P^2 is
+at most C(P+sqrt(D3 P)), yielding the stated bound by absorption.
+
+For t<=s<=t+tau/2 we have ||h(s)-h(t)||_{2,J}<=C sqrt(tau)
+by the time derivative estimate. Interpolating on J with the
+spatial bound gives sup_J |h(s)-h(t)|<=C tau^{1/4-sigma/2}.
+Summing over halved times gives a uniform continuous limiting
+profile on J, zero at z0 by the assumed sequence. Hence
+h(z0,t)<=C tau^{7/32}. On an interval of length c h(z0,t)^2/A_0^2
+adjacent to z0 we have h<=2h(z0,t) by Cauchy-Schwarz, with chi
+bounded below. Consequently N4>=c A_0^{-2} h(z0,t)^{-2}
+>=c tau^{-5/16}, contradicting N4<=C tau^{-1/16}. This proves (1).
