@@ -1,0 +1,7 @@
+Source retrieval times only; external responses omitted.
+2026-12-29T02:45:21.553423+00:00 curl -fsSL https://openrsi.foundation/openrsi-physics/data/commons_contributions.json
+2026-12-29T02:45:31.067692+00:00 curl -fsSL https://arxiv.org/pdf/2107.03499
+2026-12-29T02:45:31.253325+00:00 curl -fsSL https://arxiv.org/pdf/2106.06956
+2026-12-29T02:45:31.581723+00:00 curl -fsSL https://arxiv.org/pdf/2610.24848
+2026-12-29T02:45:32.876299+00:00 curl -fsSL https://arxiv.org/pdf/1012.2736
+2026-12-29T02:45:33.581151+00:00 curl -fsSL https://arxiv.org/pdf/1706.07968
