@@ -1,0 +1,19 @@
+Use this direct cone argument instead of the invariant functional construction starting at “Equation (4) gives” through the end of §5. It avoids first solving for a left eigenvector. Keep §6, with the uniform estimate for arbitrary pushed starts justified below.
+
+Write t(f)=ell_z P f (not invariant). Set
+ Z(f)=|(I-Pi_z)P f|_* + M sup_{k>=0} r2^-k H(B^k f),  r1<r2<1.
+Choose r3 strictly between max(rho,r2) and 1. The commutator and (4) give
+ Z(B f)<=r3 Z(f),    |t(B f)-t(f)|<=C Z(f)/M,
+for sufficiently large M: the first term after application is at most rho times the original first term plus C H(f); the second contracts by r2. In addition |m(P f)-t(f)|<=C0 Z(f) with C0 independent of M. On the real density span use norm |t|+Z. Its completion carries continuous B,t,mP. Choose A>0 small enough that C0 A<1/2, then M large enough that kappa=r3/(1-CA/M)<1. The cone
+                     K={ Z(f)<=A t(f) }
+is closed, convex, pointed, with mP strictly positive off zero. Its image lies in the narrower cone of aperture kappa A. Two t-normalized images dominate each other in K-order up to factor (1+kappa)/(1-kappa) by the triangle inequality. Thus Hilbert diameter is <=2 log((1+kappa)/(1-kappa)), and Birkhoff's contraction theorem gives projective factor <=kappa. This is an order on signed phase-space densities, not pointwise order. The collision transfer includes the deterministic cell routing even on return to previously visited cells.
+
+For a fixed physical start f, at z=0 one has t(B^n f)=1 and Z(B^n f)<=r3^n Z(f). For all real z near zero, Z(f) is uniformly bounded by C(S_0(f)+H(f)) by (4) and the upper bound on |.|_*. Thus a fixed n* brings f strictly inside K with Z<=A t/2 and t>=1/2, by finite-time continuity of t(B^n* f). Constants may depend on f. In the completion there exists a vector e with t=1,Z=0: iterate any such interior vector g, since t(B^k g) stays bounded away from zero by the product of 1-C r3^k A/M, converges by summability, and Z(B^k g)->0, giving a Cauchy sequence; normalize its limit. It satisfies Be=e and m(Pe)=1. The order is normal on the t=1 base (order comparisons within factor 1+epsilon imply norm difference <=2A epsilon there); Birkhoff applies also directly on the two-dimensional sections defining the metric.
+
+Let g_i=B^(n*+i) f. Hilbert distance to e is <=C kappa^i by contraction. The positive functionals mP and mPB on K therefore give
+          |log(m(P B g_i)/m(P g_i))|<=C kappa^i,
+since their ratio on e is one and both respect the order bounds. Multiplication gives
+ m(P A_z^n f)=lambda(z)^n [a_f(z)+O(kappa^n)],                       (5')
+with positive a_f continuous at zero by uniform convergence of the log product of finite-time ratios, a_f(0)=1. For the Chernoff estimate in §6 one needs only an upper bound, not uniform entrance of all pushed starts: for any g, |m(P B^n g)|<=|t(g)|+(C0+C/(M(1-r3)))Z(g) by summing scalar increments. For g=A_0^i f this is bounded uniformly in i by (3) at zero weight, (4) and positivity. Use (5') in place of (5) for the joint CLT.
+
+Scope clarification: fix the displayed equal-radius triangular motif and its transverse doubling, with arbitrary translations satisfying §1. The short-plaque transversality estimate in §2 uses curvature 1/.46 and the constant cones of DZ (7.26)–(7.28). At tangency the sign convention is clockwise r and angle toward the tangent; reversing a postcollision ray gives absolute angular derivative |K_disk-phi'|. The grazing test uses the reverse free path, not the reflected forward orbit. The clock uses physical times, not the straightening parameter. No claim of fixed-amplitude disorder at the outgoing end, a field uniform in the size of disorder, a uniform mixing rate of all test functions on the infinite tube, or convergence of the sequence of cell labels to a stationary probability.
