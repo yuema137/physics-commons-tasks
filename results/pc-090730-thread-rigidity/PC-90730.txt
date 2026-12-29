@@ -1,0 +1,186 @@
+Rigidity of a stationary radius limit in inertial thread pinch-off
+PC-90730, partial result, version 1
+
+[1] https://github.com/OpenRSI-Foundation/physics-commons/issues/5742
+[2] J. Eggers, Theory of drop formation, Phys. Fluids 7 (1995),
+    941-953, doi:10.1063/1.868570.
+[3] https://github.com/OpenRSI-Foundation/physics-commons/issues/6845
+[4] https://github.com/OpenRSI-Foundation/physics-commons/issues/7241
+
+The earlier profile constructions [3,4] do not give attraction in
+the positive-density problem. Here is a conditional reduction of
+part (b) directly from the three-dimensional equations of [1]. If
+the radius has a stationary similarity limit, the axial velocity
+cannot keep oscillating in similarity time under the bounds below.
+Even the far-field conditions on the limiting pair follow. No
+pressure estimates, convergence of time derivatives or convergence
+of the velocity are assumed.
+
+Use the viscous units of [1,2], so density, viscosity and surface
+tension are one. Translate the candidate point to z=0 and reflect
+the axis and axial component if necessary. Suppose a smooth solution
+of the original free-boundary equations exists up to (not including)
+a finite T, with positive radius, smooth through the surface before T.
+Put q=T-t, x=z/sqrt(q), y=r/q and define
+
+ H=h/q,   W=sqrt(q) u_z,   V=u_r,   S=q sym grad u,
+
+where sym includes the factor 1/2 and the gradient is physical.
+Assume, as q decreases to zero:
+
+ (i) H -> phi locally uniformly on R, phi smooth and strictly
+     positive, with H_x locally uniformly bounded.
+ (ii) On every |x|<=M the pulled-back W(H(x,t)b,x,t), 0<=b<=1,
+      are uniformly bounded and equicontinuous in the two spatial
+      variables. There are C and 0<=alpha<1 independent of M with
+      limsup_{t->T} sup_{|x|<=M} |W(0,x,t)| <= C(1+M)^alpha.
+ (iii) For each M, int_{|x|<=M} int_0^H |S|^2 y dy dx remains
+       bounded uniformly in time near T.
+
+Then W converges locally uniformly, across the whole section, to
+a function psi(x). The pair solves (E)-(BC) in [1]. Moreover at
+most one such sublinear velocity is possible for each phi. Thus
+if phi is the primary radius of [3], the velocity limit is exactly
+its companion. If the global minima of H stay at bounded x in
+the chosen period chart, their values tend to min phi by (i).
+This last localization is additional; local convergence alone
+does not exclude another neck.
+
+These are a priori conditions, not a construction of pinching data.
+In particular (iii) is a local rate for strain, not inferred from
+the global energy inequality. The open set, finite-time existence
+of a pinch, and attraction of the radius remain unproved.
+
+1. Extracting an evolution without time compactness assumptions.
+
+Take any sequence delta down to zero. Freeze scales by writing
+t=T+delta s, z=sqrt(delta) X, r=delta R, s<0. In this section use
+H_delta=h/delta, U=sqrt(delta) u_z, B=u_r, E=delta sym grad u.
+On compact X intervals and compact negative s intervals, (i) gives
+
+ H_delta -> H_* = (-s) phi(X/sqrt(-s))
+
+uniformly, with bounded X slopes. All local bounds transfer with
+constants depending on these intervals. In particular E is bounded
+in L^infty_s L^2(R dR dX) and so is B since E_theta,theta=B/R.
+In the interior,
+
+ U_R = 2 sqrt(delta) E_rz - delta B_X,    U_X = E_zz.
+
+For any sequence of individual times converging to an interior
+time, spatial compactness of the pullbacks in (ii) gives a uniformly
+convergent subsequence on compact axial strips, including the axis
+and surface. Its limit is independent of R: test the first identity
+strictly inside the limiting domain away from R=0 and integrate
+the B term by parts. Continuity includes both edges. This argument
+does not require time regularity of the rescaled fields.
+
+For f=f(X) smooth and compactly supported use the actual solenoidal
+test vector with axial component f and radial component
+-sqrt(delta) R f'/2. It is smooth at the axis and periodic after
+extension by zero for small delta. Write I[g]=2 int_0^{H_delta}
+g R dR. The moving-domain momentum identity, divided by the axial
+momentum scale pi delta^2 and differentiated in s, gives
+
+ d_s int I[U f - delta R B f'/2] dX
+   = int ( I[U^2] - 3 I[U_X] - H_delta ) f' dX + O_f(sqrt(delta)).
+                                                               (1)
+
+Indeed the material boundary cancels the moving-volume term, and
+pressure vanishes in the interior pairing. The convective corrections
+in the section integral are -delta(B^2 f'+R B U f'')/2. The test
+gradient has diagonal entries (-1/2,-1/2,1) f'/sqrt(delta) in
+radial, azimuthal and axial order. Trace-free strain gives 3 U_X f'
+after scaling the viscous pairing with twice the strain. The sole
+off-diagonal derivative is -R f''/2 and costs O_f(sqrt(delta))
+by (iii). Surface traction contributes minus the surface divergence
+integral of the test by the curvature convention in [1]. The
+azimuthal derivative contributes -f'/(2 sqrt(delta)); the unit
+meridional tangent (sqrt(delta) H_delta,X,1) normalized contributes
+f'/sqrt(delta)+O_f(sqrt(delta)). With area element
+2 pi delta^(3/2) H_delta sqrt(1+delta H_delta,X^2) dX and the
+time factor delta this gives the displayed -H_delta term. No
+slender-thread stress law was used.
+
+The left moments in (1) are uniformly Lipschitz in s and differ
+from int I[U] f by O_f(delta). Extract uniform moment limits for
+a countable dense collection of tests on expanding compact strips
+by diagonalization. At every converging sequence of times, the
+spatial subsequential limits obtained above are plugs, uniquely
+determined by these moments since H_*^2 is strictly positive.
+This yields joint locally uniform convergence of the pulled-back
+velocities to a continuous plug u(X,s): indeed the unique slice
+limits vary continuously by spatial compactness and continuity
+of the moments, and any failure of uniform convergence would give
+a contradicting sequence of times. The extraction covers all s<0.
+
+The weak limit of I[U_X] is H_*^2 u_X: identify derivatives on
+interior compact sets by integration by parts and discard thin
+boundary and axis strips by Cauchy-Schwarz and (iii). In particular
+u_X is locally square integrable. Section mass conservation is
+exactly (H_delta^2)_s + (I[U])_X=0 by incompressibility and the
+kinematic condition. Passing to limits there and in (1) gives
+
+ (H_*^2)_s + (H_*^2 u)_X = 0,
+ (H_*^2 u)_s + (H_*^2 u^2)_X = (3 H_*^2 u_X + H_*)_X.          (2)
+
+2. No temporal motion in the remaining flux constant.
+
+Set l=-log(-s), x=X/sqrt(-s), P=sqrt(-s) u. Equations (2) become
+
+ (phi^2 (P+x/2))' = (5/2) phi^2,
+ P_l + P/2 + (x/2+P) P' = phi'/phi^2 + 3P'' + 6 g P',
+ g=(log phi)',                                                (3)
+
+where prime means x derivative. The first equation implies
+P=p(x)+c(l) d(x), d=phi^(-2), with p smooth (integrate from zero)
+and c continuous. The second then gives c continuously differentiable
+by pairing against any spatial test of nonzero d integral. After
+division by d the equation has the form
+
+ c' (time derivative) + A(x) + B(x)c + d'(x)c^2 = 0.
+
+If c were nonconstant, subtracting at any two spatial points gives
+a polynomial vanishing on an interval, so d' is constant. Positivity
+on the whole line makes d constant. But then (3) gives P'=2,
+contradicting the sublinear growth inherited from (ii) at each
+fixed time. Thus every extracted solution is stationary.
+
+For uniqueness suppose two such stationary velocities P1,P2 differ.
+Their difference is a nonzero multiple of d. Subtract the momentum
+equations using P1 P1'-P2 P2'=((P1+P2)(P1-P2)/2)' and divide by
+the difference. Since d'/d=-2g and (d''+2g d')/d=-2g', using
+(x/2+Pi)g=1-Pi'/2 gives
+
+               P1'+P2'-3/2+6g'=0.                            (4)
+
+Consequently g=x/4+o(x) at positive infinity. The mass equation
+would give P1'=2-2(x/2+P1)g asymptotic to -x^2/4, impossible.
+Hence there is just one possible limit psi. Applying the extraction
+at s=-1 to arbitrary sequences proves the asserted full convergence.
+
+3. Recovering both far fields rather than prescribing them.
+
+Write D=x/2+psi. At positive infinity D~x/2, and by mass
+(log(phi^2 D))'=5/(2D)=5/x+O(x^(alpha-2)). The remainder is
+integrable, so phi/x^2 tends to a finite strictly positive number.
+For Y=psi' the stationary momentum equation and g=(1-Y/2)/D give
+
+ Y' + (2g-D/3-1/(6D phi)) Y = psi/6-1/(3D phi).
+
+An integrating factor is
+ J=phi^2 exp(-int (D/3+1/(6D phi)) dx),
+with lower integration limit sufficiently far out. For t>=x large,
+J(t)/J(x)<=C(t/x)^4 exp(-c(t^2-x^2)) for some positive c,C.
+Thus JY has a finite limit, necessarily zero since otherwise Y
+has fixed sign and grows at least exponentially, contradicting
+sublinearity. Integrating from infinity gives Y=O(x^(alpha-1))
+(use t=x+r/x and the exponential bound). Hence g=O(1/x).
+Finally
+
+ (x psi + psi^2 - 6Y + 2/phi)' = 12 g Y
+
+is integrable at infinity. Since Y tends to zero and psi=o(x),
+psi(x+psi) has a finite limit, forcing psi=O(1/x) and convergence
+of x psi. Reflecting x and reversing psi proves the negative end.
+These are exactly (BC), with (E) already supplied by (3).
