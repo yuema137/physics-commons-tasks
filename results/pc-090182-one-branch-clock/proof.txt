@@ -1,0 +1,241 @@
+A sharp one-branch quadratic test for the assignment-tree clock
+
+Partial result for https://github.com/OpenRSI-Foundation/physics-commons/issues/1945
+
+Baseline. https://github.com/OpenRSI-Foundation/physics-commons/issues/3663
+https://github.com/hmyuuu/OP/blob/main/problems/PC-090182-quadratic-assignment-ust-branches/proof.md
+(P), Sections 4-6 and 10, proves the joint spatial limit and the
+5/8 exponent, and reduces timing to the FULL joint duration arrays
+for all finite lists. We use its spatial convergence with merger
+points, not convergence of any clock. The lattice input is Benoist,
+Dumaz and Werner (BDW), https://arxiv.org/abs/1503.08093v4,
+Appendix A, Propositions 11 and 14. Use one convention for d=5/4
+Minkowski content throughout, namely tube area times radius^(d-2).
+Write M for the content measure of a limiting arc, and b>0 for the
+lattice constant so that b times the problem's limiting grid clock
+is M. Its numerical value is not needed.
+
+Result. For any proposed a>0 the original timed assertion is
+equivalent to ONE scalar expectation inequality per pair of marks.
+There are no tests of different branches together, no observations
+of the limiting trace coupled to the discrete count, no tail or
+uniform integrability hypothesis, and no requirement concerning
+which part of the branch was traversed first. An alternative
+sufficient condition below involves only annealed one- and two-edge
+probabilities within ONE branch. The quadratic term only needs
+close pairs, not a two-point function at separated points.
+
+Take any one pair and place mass b a n^(-5/8) at the midpoint of
+each branch edge, giving lambda_n on the closed disk. Put
+ K(r)=(1-r)_+, and for J>0 use
+
+ H_J(lambda)= (1/J) integral_0^J exp(ds)
+       integral integral K(exp(s)|x-y|) lambda(dx) lambda(dy) ds,
+
+where exp(ds) means exp(d times s). Use the constant
+ C = E integral_R K(|eta(t)|) dt,
+where eta is two-sided whole-plane SLE_2 through zero in content
+time, eta(0)=0. This is positive and finite (see below). Define
+
+ S_J(lambda)=arctan( 2 lambda(total) - H_J(lambda)/C ).
+
+Then ALWAYS
+ limsup_{J->infty} liminf_{n->infty} E S_J(lambda_n)
+                 <= E arctan(M(total)).                         (1)
+The desired equivalence is with
+ limsup_{J->infty} liminf_{n->infty} E S_J(lambda_n)
+                 >= E arctan(M(total))                          (2)
+for each pair with the SAME a. In particular there is a universal
+upper bound whose saturation alone suffices. Both sides can use
+the same order of limits; n goes first. The right side is a known
+single grid-limit observable.
+
+More simply, sufficient conditions are
+ liminf_n E lambda_n(total) >= E M(total),
+ liminf_{J->infty} limsup_n E H_J(lambda_n) <= C E M(total)       (3)
+when E M(total) is finite. These are untruncated moment tests;
+we do not assert they are necessary. All results below are annealed.
+We do NOT prove (2) or (3) for the assignment tree, hence do not
+claim the existence of a, or a solution of the full conjecture.
+
+1. A density at typical points
+
+For a limiting free branch A, almost surely for M-a.e. x,
+ (1/J) integral_0^J e^(ds) integral K(e^s |x-y|) M(dy) ds -> C.  (4)
+We record details of this SLE input. Holden and Yuan,
+https://arxiv.org/abs/2211.15609v4, Section 2 and Proposition 3.15,
+give the stationary increments and scaling of the two-sided curve,
+reversibility and triviality of the forward germ. The forward arm
+is whole-plane SLE_2(2). Its mean content in the unit ball is finite
+by Zhan https://arxiv.org/abs/1706.05603v1, (3.1) at exponent zero.
+Continuity gives positivity. Apply the ergodic theorem to unit
+steps of the scaling eta(t) -> e eta(e^(-d)t), with observable
+integral from s=0 to 1 of the scaled forward-arm K mass. It is
+integrable by scaling. The resulting Cesaro limit is measurable
+in the forward germ: after any positive time the simple arm
+escaping to infinity stays a positive distance from zero, so that
+deleting that tail changes no sufficiently small-scale integrals.
+Thus the limit is constant, its expectation C/2. Positivity squeezes
+noninteger J between neighboring integer averages. Reversal gives
+the other half. Stationary increments and Fubini now give (4)
+at almost every content time on the two-sided curve.
+
+The property is local on simple interior subarcs. It transfers
+under any conformal change of coordinates there: content transforms
+by |f'|^d (Holden-Yuan, Section 2), and distances from a fixed
+point by factors between (1+-epsilon)|f'(x)| at small scales.
+Sandwich the decreasing kernel using these factors and shift the
+log scale by a constant, then let epsilon decrease to zero. Bounded
+initial scale intervals make no contribution in the limit. Given
+the past, the forward curve is chordal SLE in the slit domain; hence
+by conditioning and conformal transfer this proves the assertion
+for chordal SLE. It transfers to radial SLE on interior portions by
+local absolute continuity (chordal vs radial up to separation of
+targets, Schramm-Wilson https://arxiv.org/abs/math/0505368,
+Theorem 3 with a force of weight kappa-6 at the chordal target
+in radial coordinates, followed by Girsanov for the stopped
+bounded drift; equivalently use the local comparison in Holden-Yuan).
+For a simple radial curve stopped strictly before its target the
+chosen distinct boundary target is not separated; localize before
+degeneration of the marked configurations and exhaust by stopping
+times. The marked endpoints themselves have zero content.
+
+By P Sections 4-6 the free branch on compact containment is absolutely
+continuous with respect to the wired construction avoiding the wire,
+with bounded change of law for fixed separated endpoints and fixed
+containment cutoff. It consists of portions of the two radial
+root paths, each marginally ordinary radial SLE in a disk, with
+the boundary start distributed by harmonic measure. This description
+only uses the wired tree marginal for each path, not independence.
+Thus (4) holds, exhausting by compact containment. The same argument
+gives the content tube formula on all subarcs away from endpoints
+and joints (Lawler-Rezaei https://arxiv.org/abs/1211.4146 and the
+local transfer above).
+
+We also need H_J(M) -> C M(total) in probability. Here are details
+avoiding any free-boundary moment assumption. For one wired radial
+arc in a disk, on a fixed compact interior region its expected
+content product measure of order k<=3 is bounded in density by
+ C_k product_i min(1,|x_i-z|,min_{j<i}|x_i-x_j|)^(-(2-d)),
+where z is the interior target. This follows from Mackey-Zhan
+https://arxiv.org/abs/1710.04261, Theorem 1 after mapping the disk
+to put z at zero. On the compact set their P_y ratios are bounded
+by constants times the corresponding (radius/distance)^(2-d).
+Apply to normalized tube measures then Fatou on nonnegative tests,
+first on interior subarcs away from endpoints using the tube
+formula, then exhaust. The product bound is locally integrable
+by successive integration. In particular on that compact region,
+ E integral [r^(-d) M(B(x,r))]^2 M(dx) <= C'
+for 0<r<=1, with the measures restricted to the region. Indeed
+integrate the third then second point within r of the first;
+each costs at most C r^d by bounding the maximum of inverse
+powers by their sum, and the first factor is integrable.
+
+Consequently the log averages are uniformly L2 under the finite
+measure dP M(dx) by Jensen. On any subarc in a smaller compact
+region the corresponding densities are bounded by those on the
+larger region and converge at almost every point by locality.
+For the union of two subarcs meeting at a joint, cross terms
+require a little care: a pair at distance <=r between the two
+arcs must approach the joint as r decreases by compactness and
+simplicity. For any two finite measures alpha,beta the integral
+of 1_{|x-y|<=r} against alpha times beta is bounded by a fixed
+constant times the geometric mean of the two self pair masses
+at radius 3r, by partition into squares of side r and Cauchy-Schwarz
+over neighboring squares. Restrict the first arc to a ball of
+radius delta about the joint, the second to the compact region.
+For all sufficiently small r on each realization these suffice.
+The log averaged first self term has expectation bounded by a
+constant times the square root of the expected first-arc mass
+in that random ball, by the preceding L2 estimate; this tends to
+zero by nonatomicity and dominated convergence. The second has
+bounded expectation. The discarded finite initial log interval
+vanishes almost surely for each fixed delta. Thus cross terms
+vanish in probability. These estimates apply on compact containment
+under the bounded change of law, and exhausting proves the claim.
+
+2. Sharp lower semicontinuity on a fixed trace
+
+Fix a typical simple arc A as above. For ANY finite measure lambda
+supported on it,
+ liminf_{J->infty} H_J(lambda) >= C integral f^2 dM,              (5)
+where the right side means infinity unless lambda=f M. This also
+explains why mere support information plus the sharp upper bound
+on two-edge crowding is effective.
+
+If the liminf is finite choose scales r tending to zero with
+ r^(-d) integral lambda(B(x,r)) lambda(dx) bounded,
+using K>=1/2 at arguments <=1/2 and the bounded averages on a
+subsequence. This excludes atoms. On a compact interior subarc
+away from endpoints and joints restrict lambda to it. Spread it
+uniformly in radius-r disks and denote the density by p_r (use
+half the selected radius for spreading). The L2 integral of p_r
+is O(r^(d-2)) by the pair bound. For continuous test functions h
+Cauchy-Schwarz on the tube gives
+ |integral h p_r dx| <= C' (r^(d-2) integral_tube |h|^2 dx)^(1/2).
+The normalized tube measures converge weakly to subarc content:
+partition into finitely many short pieces and use the content
+formula on each and additivity, which makes overlaps negligible.
+Passing to the limit yields absolute continuity by L2 duality.
+Exhaust the arc, ignoring the finitely many nonatomic junctions
+and endpoints. This proves lambda=f M.
+
+At an M-Lebesgue point of f the ratio lambda(B(x,r))/M(B(x,r))
+tends to f(x) by differentiation of Radon measures in the plane.
+The same holds for K integrals by layer cake, uniformly squeezing
+the ratios on all smaller balls. Thus (4) with the inner M replaced
+by lambda tends to C f(x). Fatou in the outer lambda integral
+proves (5). In particular
+ limsup_J [2 lambda(total)-H_J(lambda)/C]
+         <= M(total) - integral (f-1)^2 dM,                     (6)
+with value minus infinity on the right for singular mass. Equality
+with M(total) is possible only for lambda=M.
+
+3. Discrete consequences
+
+For any subsequence use P's unparametrized convergence, adjoining
+the mass in [0,infinity] and normalized midpoint probability measure
+(arbitrary for zero mass). These latter spaces are compact. Pass
+to a coupled convergent subsubsequence. With finite limiting mass
+the product gives a measure lambda supported on the limiting trace:
+the drawn edges converge modulo reparametrization. For each fixed
+J, S_J is continuous for finite weak convergence. At infinite mass
+it tends uniformly to -pi/2 since H_J dominates a positive J-dependent
+multiple of mass squared by a finite cover of the disk by small
+sets over the first min(1,J) log interval. Write the limiting score
+accordingly. Thus all fixed-J expectations converge on this one
+subsubsequence. By bounded reverse Fatou and (6) their limsup in J
+is at most E arctan(M(total)), strictly less if the sublimit is
+not the correct finite measure almost surely.
+
+For each J the liminf in n is at most the expected score under
+ANY fixed cluster law. Taking limsup in J proves (1), and (2)
+forces every cluster law to have lambda=M almost surely. The inner
+liminf matters: (5) concerns one measure at all scales, not a
+sequence of measures allowed to vary with J.
+
+Conversely timed convergence implies convergence of midpoint measures
+to content jointly with traces, by uniform continuity of test functions
+and vanishing maximum edge. The convergence in probability for H_J(M)
+proved in Section 1 gives (2) with equality. For (3), a finite bound
+at even one fixed J gives bounded second moments of total mass and
+hence uniform integrability of the first moments. For each cluster
+law Fatou at fixed J and again along the sequence realizing the
+second bound in (3), using (5), give E integral f^2 dM <= E M(total).
+The first bound gives E integral f dM >= E M(total), so the expected
+integral of (f-1)^2 vanishes.
+
+Finally, simultaneous subsequences for finitely many pairs now give
+all limiting measures as functions of their respective traces, hence
+the correct joint law by P. Align the spatial curves on [0,1] with
+their limiting simple arcs. The normalized parameter locations of
+the edge midpoints on the aligned curves approach the inverse arc
+coordinates uniformly in the following sense: for continuous tests
+on [0,1] extend their pullback from the simple limiting trace to
+the closed disk and use uniform convergence. Thus midpoint masses
+in parameter coordinates converge weakly to the pullback content,
+which is nonatomic with full support. Their cumulative functions
+converge uniformly, and linear traversal changes them by at most
+one edge mass. Inverting the continuous strictly increasing limit
+and dividing time by b gives uniform convergence with constant
+extension and convergence of durations, exactly the requested metric.
