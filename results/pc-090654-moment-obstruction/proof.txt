@@ -1,0 +1,157 @@
+A finite-range obstruction to the high-momentum hypothesis in the
+continuum quantum Euler problem
+
+Partial result for
+https://github.com/OpenRSI-Foundation/physics-commons/issues/5026
+
+Nachtergaele and Yau, https://arxiv.org/abs/math-ph/0209027 ,
+Section 2.3, assumption II.1, (2.19), require a Maxwellian momentum
+moment uniformly through the Euler time interval. See also their
+discussion following the assumptions and the end of Section 7
+(p. 43) on the cutoff error. The accepted result
+https://github.com/OpenRSI-Foundation/physics-commons/issues/5948
+instead obtains short-macroscopic-time O(t^3) mass and O(t^2)
+momentum errors for initially constant temperature at low fugacity
+by stress tilts. It does not assert the momentum hypothesis.
+
+Here is a no-go result for verifying that hypothesis literally.
+It concerns the finite-volume expectation in the question, not a
+moment of a limiting momentum distribution.
+
+Theorem. Fix ANY allowed nonzero potential and any L=epsilon^(-1)
+larger than twice its range. Use normalized plane waves and let
+
+ M_c(s) = L^(-3) sum_{p in (2 pi/L) Z^3, spin sigma}
+           exp(c |p|) Tr(gamma_s a^*_{p,sigma} a_{p,sigma}).
+
+For the prescribed local Gibbs states with C^6 parameters and
+strictly positive inverse temperature,
+
+   M_c(0)=infinity for every c>0;
+   for almost every s in R, M_c(s)=infinity for every c>0.
+
+The dynamical assertion needs only one nonzero occupied pure
+component in the sector with one spin up and one spin down, with
+wave function in Dom(H^2) there. In particular time integration,
+discarding an initial layer, or weakening the Gaussian weight to
+a single exponential does not fix (2.19). This is an obstruction
+for every profile, not a counterexample to Euler convergence.
+
+1. Sector facts.
+
+Suppress macroscopic rescaling of coefficients. The one-body
+operator in the negative logarithm before normalization is
+
+ B = (1/2) P.beta P - (1/2) sum_j (beta u_j P_j + P_j beta u_j)
+       - beta (mu-|u|^2/2),      P_j=-i partial_j.
+
+Here P.beta P means sum_j P_j beta P_j. This follows by integrating
+the symmetric momentum in the question. In the sector with one
+particle of each spin, identify the space unitarily with L^2 of
+the product torus by ordering the spin labels. There is no spatial
+antisymmetry constraint on this component. The Gibbs exponent
+operator and the dynamical Hamiltonian are respectively
+
+ B_2 = B_x+B_y + (beta(x)+beta(y)) w(x-y)/2,
+ H_2 = -(Delta_x+Delta_y)/2 + w(x-y).
+
+Both particle counts are preserved. The periodization is understood.
+These are elliptic operators on compact tori; B and B_2 have complete
+orthonormal eigenbases with eigenvectors at least H^4 by elliptic
+regularity. Dom(H_2^2)=H^4, by bounded smoothness of w and the
+Laplacian domain. All Gibbs eigenvectors in these sectors have
+strictly positive weights. Indeed the partition function is finite:
+the nonnegative interaction in the exponent and uniform ellipticity
+give a sectorwise form lower bound by the fermionic second
+quantization of b(-Delta)-C, b>0, by absorbing the first-order
+terms. Min-max and the finite free grand partition product
+prod_{p,sigma}(1+exp(C-b|p|^2)) suffice. This argument concerns
+normalization only, not a thermodynamic limit.
+
+If M_c(s) is finite, positivity implies exponential Fourier summability
+for each evolved eigenvector in either sector. In particular for
+a normalized two-particle component psi_s of weight d>0,
+
+ d sum_{p,q} (exp(c|p|)+exp(c|q|)) |hat psi_s(p,q)|^2
+       <= L^3 M_c(s).                                           (1)
+
+Use finite momentum cutoffs and monotone convergence. This implies
+real analyticity on the product torus: the weight dominates
+exp(c |(p,q)|/sqrt(2)), and Cauchy-Schwarz yields absolute
+Fourier convergence on a smaller complex strip. The same argument
+applies to the one-particle sector.
+
+2. Initial time: recovering the coefficients.
+
+Suppose M_c(0)<infinity. All one-particle eigenfunctions are analytic.
+This forces the coefficients of B in nondivergence form to be
+analytic, even though no analyticity of the profiles was assumed.
+Indeed at any point x the rows
+
+   (Delta phi, partial_1 phi, partial_2 phi, partial_3 phi, phi)(x)
+
+over eigenfunctions phi span C^5. To see this, finite eigenfunction
+sums are dense in Dom(B^2) in graph norm by spectral expansion.
+Smooth functions belong to this domain and convergence there implies
+H^4 convergence: the elliptic estimate first controls Bf in H^2
+by ||B^2 f||_2+||Bf||_2 and then f in H^4 by ||Bf||_{H^2}+||f||_2.
+The coefficients have more than the needed derivatives. In dimension
+three H^4 embeds in C^2, and smooth functions can prescribe these
+five jet entries arbitrarily by local polynomials and a cutoff.
+This proves the span assertion. Choose five rows of nonzero
+determinant. Nearby, solving the five eigenvalue equations with
+right sides lambda_phi phi by Cramer's rule recovers all five
+analytic coefficients, in particular -beta/2 in front of Delta.
+
+Take any normalized eigenfunction psi of B_2. It too is analytic.
+Thus (lambda_psi-B_x-B_y)psi is analytic and equals
+(beta(x)+beta(y)) w(x-y) psi/2. The latter vanishes on a nonempty
+open set because L exceeds twice the range. By the identity theorem
+it vanishes everywhere. Since beta>0 and w is nonzero on an open
+set, psi vanishes on an open set, contradicting analyticity and
+normalization. This proves the initial assertion.
+
+3. Dynamics: analyticity at a density point of times.
+
+Fix one such two-particle eigenvector and evolve it by H_2, writing
+psi_s=exp(-is H_2)psi. It has norm one and is twice continuously
+differentiable in L^2 with ||psi_s''||_2=||H_2^2 psi||_2=:D.
+We prove that even the sum on the left of (1) can be finite only
+on a null set of times. For fixed c>0, if not, there is a measurable
+positive-measure time set E on which that sum is uniformly bounded
+(use countably many sublevel sets of the partial-sum supremum).
+Consequently for all s in E and all lattice pairs K=(p,q),
+
+   |hat psi_s(K)| <= C exp(-b |K|),   b=c/(2 sqrt(2)).
+
+Take a Lebesgue density point s in E. For every sufficiently large
+|K| there exists h in [r,2r] with s+h in E, r=exp(-b|K|/2):
+otherwise the missing interval contradicts density one. The
+increment may depend on K. Taylor's estimate for that one Fourier
+coefficient now gives
+
+   |partial_s hat psi_s(K)|
+       <= 2C exp(-b|K|)/h + D h/2
+       <= (2C+D) exp(-b|K|/2).
+
+Hence both psi_s and its time derivative are spatially analytic.
+The Schrodinger equation makes
+
+   w(x-y) psi_s = i partial_s psi_s + (Delta_x+Delta_y) psi_s/2
+
+analytic. The same two open sets as before force psi_s=0, a
+contradiction. Taking the countable union for c=1/n and using
+monotonicity gives the simultaneous assertion for all c>0.
+
+4. Scope of the obstruction.
+
+Even a bound C exp(-a M) on the total expected momentum population
+above M for all sufficiently large M, at a fixed such time and
+fixed finite volume, would imply M_{a/2}<infinity by summing unit
+shells. Thus simply seeking a better exponential constant cannot
+repair this route. The two-particle weight may be tiny as L grows;
+its positivity suffices for the literal infinite sum at each L.
+No inference is made about first taking a thermodynamic limit at
+fixed cutoff, then sending the cutoff to infinity. An alternative
+cutoff argument or a different proof, local equilibration, and the
+requested fixed-positive-time Euler limit remain open.
