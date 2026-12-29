@@ -1,0 +1,232 @@
+Recovering exterior wall-trace energy in the Stokes towing problem
+PC-91083, partial result, version 1
+
+For the channel, unit velocity and dissipation specified in [1], put
+A0=1/16. I prove for every A0<=A<=1/8 that
+
+ S(A) >= 9.46 + 57(A-A0),       M(A) <= 9.45 + 57(A-A0).         (1)
+
+Thus S(A)-M(A)>=1/100 throughout this interval. Together with [2]
+this gives a gap of at least 1/100 for every A>=1/16. This does
+not quantify the sufficiently-small-area result of [1] or resolve
+the whole remaining range below 1/16.
+
+[1] X. Zhang and Z. Cui, problem and prior analysis:
+https://github.com/OpenRSI-Foundation/physics-commons/issues/9433
+https://github.com/DelicateNorman/channel-towing-symmetry/blob/0840b9809dd6faa7758cc6b1df709774b836c5e3/proof.tex
+[2] Y. Soga, A quantitative towing gap from area one eighth:
+https://github.com/OpenRSI-Foundation/physics-commons/issues/10255
+https://github.com/gawakkyu0603-bit/physics/tree/3eabf655ede72affec1ee559b833ab0c801b6af8/OpenRSI-Physics/physics-commons-pc91083
+
+I use the shifted transverse estimate, longitudinal representer and
+trial construction from [2]. The new term is a lower bound on the
+square left over after the longitudinal completion. The independent
+modal optimizers need not sum to zero on the wall outside the body
+projection. Testing that mismatch against a decaying exponential
+and retaining the derivative cost back to the middle of the projection
+gives a positive correction. The certificate uses twelve modes in
+the shift but ALL modes in the wall-trace estimate.
+
+1. Reduction and the retained square
+
+For a symmetric competitor write the velocity as (v,-psi_x), v=psi_y,
+by integrating the first component from the lower wall. The full
+horizontal flux is constant and in L^2(R), hence zero. The stream
+function and its gradient vanish at both walls; psi belongs to H^2.
+Average with -psi(x,-y) so psi is odd in y, without increasing
+energy. Connectedness gives psi=y+c on the body, and symmetry gives
+c=0. Translate the horizontal projection to I=(-L/2,L/2), an interval
+by connectedness. For almost every x in I the extreme positive
+height h=h(x) satisfies 0<h<1, int_I 2h dx>=A, and
+
+ v(h)=1,   int_0^h v=h,   int_0^1 v=0,   v(1)=0.
+
+The first two follow by continuity of the one-dimensional slices
+of v and psi up to the extreme, even for disconnected sections.
+Write k_n=n pi and p_n(x)=int_{-1}^1 v(x,y)cos(k_n y)dy. Let
+
+ T(y)=sum t_n cos(k_n y)-z(3y^2-1)/2,    z=sum (-1)^n t_n,
+
+with t_n zero after n=12. Set V=1+T(h), B=int_0^h (1+T),
+C=B-hV, G=B+(1-h)V/2 and
+
+ g_T(h)=2V^2/(1-h)+6C^2/h^3+24G^2/(1-h)^3.
+
+As in [2], g_T bounds the derivative energy of v+T from below:
+on [0,h] pair its derivative with y; on [h,1] remove the linear
+interpolant, then pair the residual derivative with y-(1+h)/2.
+Integration by parts gives int v_y T'=sum k_n^2 t_n p_n and
+int (T')^2=sum k_n^2 t_n^2-6z^2.
+
+In the full energy int(v_y^2+2v_x^2+psi_xx^2), retain v_y^2 on I.
+For all other terms apply Bessel to the cosine coefficients of v_x
+and the sine coefficients of psi_xx and v_y. They are p_n',
+p_n''/k_n and -k_n p_n, respectively. Put xi=k_n x,
+a=k_n L/2 (mode dependent), q_n(xi)=p_n(x), and
+
+ E_a(q)=int_R [2(q')^2+(q'')^2+1_{|xi|>a}q^2] dxi.
+
+The modal lower bounds are k_n E_a(q_n). Each q_n is in H^2(R).
+Use the even representer w_a of int_{-a}^a q under this form
+from [2, section 2]. For clarity, writing
+
+ b=sqrt(2)coth(sqrt(2)a),   d=(2+a)/(4(3/2+b)),
+ P=3a/4-d/2,                U=-a/2+d,
+
+its interior value is P+(a^2-xi^2)/4 plus
+d[cosh(sqrt(2)xi)-cosh(sqrt(2)a)]/[sqrt(2)sinh(sqrt(2)a)].
+At xi=a+s, s>=0, it is (P+(P+U)s)exp(-s). Direct matching through
+derivative three gives the representer by parts. Its interior mean is
+
+ R(a)=5a/8-1/4+a^2/6+(2+a)^2/[16a(3/2+b)].
+
+With r_n=q_n-t_n w_a and W(L)=sum k_n^2 t_n^2(1+R(a))-6z^2,
+completion cancels the shifted transverse cross term and gives
+
+ E >= int_I g_T(h) dx - L W(L) + sum_{n>=1} k_n E_a(r_n).        (2)
+
+2. A wall constraint on the residuals
+
+For almost every x, sum_{n>=1} (-1)^n p_n(x)=0. Indeed the even
+mean-zero H^1 slice has an absolutely convergent cosine series by
+Cauchy-Schwarz with weights k_n^2, and this evaluates it at y=1.
+The sum may also be integrated against any L^2 weight on the exterior
+half-lines: sum k_n^2 ||p_n||_2^2 is finite. In the residual sum of
+(2) first take even parts in xi, decreasing the sum and preserving
+the homogeneous wall identity for the corresponding even parts of
+q_n. This operation concerns just the modal residuals, not the body.
+Denote the exterior restrictions of the even residuals by
+F_n(s)=r_n^even(a+s), s>=0. Since the even part has derivative
+zero at zero, on [0,a] its derivative costs at least
+sqrt(2)coth(sqrt(2)a) F_n'(0)^2 in int[2(r')^2+(r'')^2]:
+the minimizing derivative is F_n'(0)sinh(sqrt(2)xi)/sinh(sqrt(2)a).
+Consequently, with gamma=7/5,
+
+ sum k_n E_a(r_n) >= 2 sum k_n H(F_n),
+ H(F)=int_0^infty (F^2+2F'^2+F''^2) ds + gamma F'(0)^2.
+
+Integrate the wall identity from x=L/2 to infinity against
+exp(-beta pi (x-L/2)), beta=9/10, and multiply by pi. It gives
+
+ sum (-1)^n ell_{beta/n}(F_n)/n = -Z(L),
+ ell_b(F)=int_0^infty exp(-b s) F(s) ds,
+ Z(L)=sum (-1)^n t_n c_n(a),
+ c_n(a)=P/(n+beta)+n(P+U)/(n+beta)^2
+       =[a(n+3 beta/4)-beta(2+a)/(8(3/2+b_a))]/(n+beta)^2,
+
+where b_a=sqrt(2)coth(sqrt(2)a). This uses the exterior w_a above.
+Let D=sum_{n>=1} ||ell_{beta/n}||_{H*}^2/n^3. Weighted Cauchy gives
+
+                 sum k_n E_a(r_n) >= 2 pi Z(L)^2/D >= 9 Z(L)^2. (3)
+
+Here the squared dual norm is the supremum of ell_b(F)^2/H(F).
+To check the last constant, the representer for 0<b<1 is
+W_b=C exp(-b s)+(P+Q s)exp(-s), with local symbols
+
+ C=(1-b^2)^(-2), P=C[(2+gamma)(b^3-2b)-b^2-gamma b]/(3+2 gamma),
+ Q=C(b^3-2b)-P.
+
+Indeed (1-partial_s^2)^2 W_b=exp(-b s), W_b''(0)=gamma W_b'(0),
+W_b'''(0)=2W_b'(0); integration by parts proves the claim. Its
+squared norm is C/(2b)+P/(1+b)+Q/(1+b)^2 by evaluation of ell_b.
+For n>128 use the simpler L^2 dual bound 1/(2b), giving tail at
+most 1/(256 beta). `dual` verifies 9 times this upper bound on D
+is less than 2 pi. Thus no high modes are assumed absent from v.
+
+3. Verification uniform in length, height and area
+
+The desired line is F(A)=9.46+57(A-1/16). At T=0 the function
+g_0(h)=8(1+h+h^2)/(1-h)^3 is increasing and convex. If L<=1/20
+the mean height is >=5/8, and g_0(h)/(2h) increases there from
+above 240. Jensen gives E>=240 A>F(A). If L>=2 use the tangent
+at h=1/8, whose intercept exceeds 5.9 and slope exceeds 60, so
+E>=5.9 L+30 A>F(A) on the stated range.
+
+For the middle range each row of gap.json field lower is
+[1000 L_left,1000 L_right,lambda,10^6 t_1,...,10^6 t_12].
+We require lambda>=0. Write H0=max_A(F(A)-lambda A) using both
+endpoints of [1/16,1/8]. It suffices by (2)-(3) that
+
+ g_T(h)-2 lambda h > W(L)+(H0-9 Z(L)^2)/L.                       (4)
+
+Each row is split into length subintervals [l,r] of width at most
+4/1000, at most 1/1000 in the critical rows. Freeze
+tau(a)=1/(3/2+sqrt(2)coth(sqrt(2)a)) at an upper bound for its
+right endpoint in W. Use pi+ rounded upwards for k there: after
+expansion k^2(1+R) has positive coefficients in powers of k at fixed
+tau. Bound c_n below by using the lower a and upper tau, and above
+by using upper a and lower tau (its a coefficient is positive).
+Interval addition then gives Z in [low,high], hence |Z| at least
+max(0,low,-high). Freeze this last bound as well. Multiplying the
+resulting right side by L gives a convex function of L: a sum of
+terms of degrees 0 through 3 with nonnegative quadratic and cubic
+coefficients. Thus testing the two endpoints against the linear
+left side times L suffices.
+
+`tau` uses (1-t)/(1.5(1-t)+sqrt(2)(1+t)), t=exp(-sqrt(2)n pi L).
+It encloses t by alternating Taylor sums through degrees 21 and
+22 after division of the exponent by 64, then six directed squarings.
+The divided argument is below 2 and the omitted terms decrease.
+The expression decreases in t and in the explicit square root.
+
+For the height test, the adapted checker follows [2, section 3].
+Dyadic half-angle enclosures with integer square roots evaluate
+cosines and sines (error <=10^-17), and Machin bounds pi (error
+<=10^-15 at the midpoint approximation). For n<=12 the midpoint
+errors for V,B,V' are bounded by (1+sum |t_n|)10^-13, including
+the factors n pi or 1/(n pi). Use linear minorants
+y^2/D >= 2cy-c^2D for the three terms of g_T, choosing c from
+the midpoint. A second-order Taylor bound on the minorant controls
+the entire cell; C'=-hV', G'=(V+(1-h)V')/2 and G''=(1-h)V''/2.
+Near h=1 use G(1)=1 and a derivative bound to certify G>=1/2.
+All 12 rows pass in 508 accepted height cells. This proves the
+lower bound for arbitrary symmetric bodies, without slice regularity
+beyond the constraints in section 1.
+
+4. Off-center upper certificate
+
+Use the trial family and indexing of [2, section 4], with new data
+in gap.json field upper, N=135, center height approximately 0.536.
+The arrays X,Y are in units 10^-8, and C in units 1/(3*10^14).
+On the right half take the interior (after reflection and union)
+of the closed rectangles with x interval [X_i,X_{i+1}] and vertical
+span [Y_{J-N+i+1},Y_{J+N-i-1}], 0<=i<=N-2. The spans are nested
+with positive width and strictly interior to the walls. This gives
+a connected bounded Lipschitz staircase after even reflection.
+
+The right stream function uses the coefficient matrix C in tensor
+cubic B-splines on X,Y, endpoints of multiplicity four and simple
+interior knots. On body cells the checked active coefficients equal
+the vertical Greville abscissa plus a common offset. By linear
+reproduction this gives y+constant. The first two rows agree, so
+even reflection is H^2; two zero rows at the right and two zero
+columns at each wall give clamped boundaries and zero extension
+in x. Scale x by sigma=(1/16)/(unscaled area), composing the stream
+function with inverse scaling. It still gives velocity (1,0) on
+the body. If Q_ij are half-box squared derivative integrals of
+orders i,j before scaling, the cost is
+
+          2(sigma Q_02+2 Q_11/sigma+Q_20/sigma^3) < 9.45.
+
+Increase area from 1/16 by inserting a straight central strip of
+length (A-1/16)/(Y_{J+N-1}-Y_{J-N+1}) carrying psi(0,y) and the
+first rectangle's vertical span. First derivatives match at the
+joins. The resulting slope of energy in area is the squared L^2
+norm of psi_yy(0,.) divided by the span, certified below 57.
+The computed upper endpoints are about 9.444713 and 56.554222.
+`gram` integrates derivative products by rational cell recurrences;
+`quadratic` maximizes each signed product over the two rounded
+Gram-entry intervals. This verifies one feasible field, not a
+numerical optimum. Together with the uniform lower estimate this
+proves (1) for infima, with no attainment assumption.
+
+5. Reproduction and credit
+
+Run `python3 -I -B gap.py` with gap.json alongside, standard library
+only. The finite checks must print lower PASS and upper PASS.
+The shift search and sparse trial solve are unnecessary for replay.
+Both the lower rows and upper trial are new numerical data. The
+construction and verification adapt Yohtaro Soga's work [2] (text
+and data CC BY 4.0; code Apache-2.0). In particular gap.py modifies
+check.py from that pinned source; the changes are identified at the
+top of the file. LICENSE-APACHE-2.0.txt accompanies it.
