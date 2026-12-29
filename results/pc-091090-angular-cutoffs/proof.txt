@@ -1,0 +1,237 @@
+Growing angular cutoffs and a stretched-exponential pressure defect
+for resonant standing drops
+
+Partial result for PC-91090
+
+Write e=(X^2-Y^2)cos(tau), f=(X^2-Y^2)(7Z^2-1)cos(3tau).
+Use a=(h,e)/(e,e) as amplitude, with normalized space-time pairing.
+Let (r*,eta*) be the small-r root pair of Zhang and Cui [Z, (9)],
+approximately (0.003468125480,-12.486694). The two external inputs
+are their cubic test and the integral-point table specified below.
+
+For all sufficiently small a>0, take L=floor(delta a^(-1/3)) with
+a sufficiently small fixed delta>0. There are smooth shapes h_L and
+frequencies omega_L satisfying the question's symmetries, volume,
+interior and kinematic equations exactly and the dynamic equation
+exactly through angular degree L (all temporal frequencies). In every
+fixed C^s norm,
+
+ h_L=a(e+r*f)+O_s(a^2),     omega_L^2=8+a^2 eta*+O(a^4),
+ ||pressure minus its angular mean||_{C^s} <= C_s exp(-c a^(-1/3)).
+
+Here r*f denotes r* times f. Moreover any exact sequence in the
+question, reparametrized by its own a, must differ from these shapes
+and squared frequencies by O_{s,M}(a^M) for every fixed s,M.
+Thus the approximants shadow any such sequence to all algebraic
+orders, without assuming regular dependence of the sequence on a.
+This is not existence: a nonzero defect, however small, remains
+uncontrolled in the omitted equations.
+
+1. Spectral input
+
+Use the negative mean-free Bernoulli pressure G(h,d) of [Z, Sections
+1-3], with d=omega^2-8, mean removed at each phase. In the specified
+class angular and time indices satisfy even ell>=2, even azimuthal
+m with cosine longitude dependence, and k+m/2 even for cos(k tau).
+At the unit sphere the shape derivative A at d=0 has multiplier
+
+       (8k^2-ell(ell-1)(ell+2))/ell.
+
+The idea of using integral-point lists for drop frequencies occurs
+in Shao [S, Section 2 and Appendix A]. Here x=2ell+1, y=8k at a
+zero of this multiplier gives y^2=(x-1)(x-3)(x+3). For precisely
+this model the published Cremona table [C], entry 192a2, gives
+
+       x in {-3,-1,0,1,3,5,9,51}.
+
+We use completeness of this tabulation as external computational
+input, not a new proof of completeness. The last entry gives ell=25,
+forbidden by reflection. Only 5 and 9 survive, yielding (ell,k)=(2,1)
+and (4,3); both require m=2. Thus the kernel is exactly span(e,f).
+All estimates below for a single L also hold just by checking absence
+of further zeros through L, independently of the global table.
+
+2. Spaces and bounds independent of the cutoff
+
+Let W^b be the absolutely summable temporal Fourier series with
+coefficients in spatial H^b, using the sphere or the reference ball
+as indicated. Work on the complexified symmetry and zero-mean spaces
+with Y=W^4 and
+
+ ||h||_X = ||h||_{W^6} + ||h_tau||_{W^(9/2)} + ||h_tautau||_{W^3}.
+
+All spatial Sobolev norms on the sphere can use spectral weights.
+In particular angular truncation P_L and deletion Q of the two
+kernel components are contractions. The inverse T_L=A^{-1} Q P_L
+obeys
+
+                   ||T_L||_{Y -> X} <= C L^3.                    (1)
+
+Indeed at fixed k the relative weights are bounded by a constant
+times ell^2+|k|ell^(1/2)+k^2/ell. For k^2<=ell(ell-1)(ell+2)/4
+these are O(ell^2) and the nonzero denominator of the multiplier
+after clearing ell is an integer of absolute value at least one.
+Above this range the multiplier has magnitude >=4k^2/ell and the
+ratio is bounded. Take the spatial diagonal bound then sum in k.
+
+Here G is analytic X times C -> Y on a fixed neighborhood of zero.
+We give details since using analyticity only for fixed L would not
+give the result. Pull the Neumann problem back by
+F(rho xi)=rho[1+chi(rho)(R-1)]xi with a smooth radial cutoff zero
+near zero and one near the surface, R=(1+3h)^(1/3). Write v=U o F,
+fix its ball mean to zero and put B=det(DF) DF^{-1} DF^{-T}.
+Then B-I is small in ball W^5, B_tau belongs to W^(7/2).
+These assertions follow by radial extension on an annulus, products
+and convergent power series. Throughout, spatial bounded bilinear
+maps lift to these Wiener spaces by convolution; in particular H^b
+for b>3/2 in the ball multiplies H^t into H^t for 0<=t<=b.
+
+The data for (div B grad v, n_ball dot B grad v) are (0,h_tau)
+because the moving surface flux times area is h_tau dOmega. For
+b=11/2 or 9/2 the operator on mean-zero W^b of the ball is invertible
+onto compatible W^(b-2) volume and W^(b-3/2) boundary data. At B=I
+this is the ordinary smooth-ball Neumann estimate coefficientwise;
+the perturbation is small in that operator norm by multiplication
+and trace, and compatibility is unchanged by the divergence theorem.
+The Neumann series gives analytic dependence. Hence v is in W^(11/2).
+For v_tau use boundary datum h_tautau and subtract the divergence
+and normal trace of B_tau grad v from the respective data. This
+vector is in W^(7/2), giving v_tau in W^(9/2). Differentiation can
+first be done for smooth inputs and then passed to the limit by
+Fourier approximation. Thus both the boundary velocity DF^{-T}grad v
+and the fixed-space time derivative v_tau-(DF^{-T}grad v) dot F_tau
+have traces in W^4. Curvature is analytic there too, being analytic
+in R and its first derivatives near the sphere and affine in second
+derivatives. This proves the assertion, with complexification by
+bilinear products, not absolute squares. The solution for real
+inputs respects the stated symmetries by uniqueness and time reversal.
+
+3. Uniform implicit solution
+
+Set H=e+r f, h=aH+a^2 z, d=a^2 eta, z=Q P_L z. Denote by B2,C3 the
+quadratic and cubic Taylor maps of G at d=0, and by D the multiplier
+k^2/ell from the linear dependence of the shape derivative on d.
+Let J be pairing against e,f. Solve the following three components:
+
+ z + T_L [(G(h,d)-Ah)/a^2] = 0,       J G(h,d)/a^3 = 0.         (2)
+
+For the second component JA=0 and J B2(H,H)=0 by time parity.
+Both quotients (with J applied as written) extend analytically.
+At zero amplitude the system becomes
+
+ z + T_L B2(H,H) = 0,
+ J[eta D H + 2 B2(H,z) + C3(H,H,H)] = 0.                        (3)
+
+For L>=8 the first forcing has angular support through eight and
+time frequencies through six, so z0(r)=-T_L B2(H,H) is independent
+of L. Substitution gives exactly [Z, (6)-(9)]. In particular the
+first scalar equation has nonzero eta coefficient and elimination
+gives the polynomial
+
+ 10084154593020 r^3 - 177695768250 r^2 - 2845995777406 r
+ + 9871987125.
+
+Its root in (0.003,0.004) is simple (opposite endpoint signs and
+negative derivative throughout), and it is the only root in
+(-0.01,0.01) by the same derivative sign. Thus at u0=(z0(r*),r*,eta*)
+the derivative of (3) in u=(z,r,eta) has inverse uniformly bounded
+in X times C^2: eliminate the identity z block, use the fixed
+invertible two-by-two derivative, and back substitute. All off-diagonal
+blocks are bounded independently of L by the fixed support above
+and the analytic estimate in Section 2.
+
+On a fixed small ball about u0, the difference of (2) and (3),
+including its first u derivative, is bounded by C |a| L^3. This
+follows by Taylor expansion on a slightly larger fixed ball before
+applying (1); in the scalar component there is no L loss. The same
+bound holds with complex parameters. Subtract the left side of (2)
+premultiplied by the inverse derivative at (0,u0) from u. First
+shrink the ball so this iteration at zero has derivative norm <=1/4
+there (uniform by (3)), then choose c0>0 so for |a|<=c0 L^(-3)
+the norm is <=1/2 and the displacement of the center is at most
+half the radius. This proves a unique bounded holomorphic solution
+in that ball by contraction. In particular the projected solution
+is real for real a. No temporal truncation has been made.
+
+4. From analyticity to the full defect
+
+The order-j coefficient of h has angular degree <=4j and temporal
+frequency <=3j, and likewise for G. To see this, spatial rotations
+and time translations act equivariantly on the full pressure map
+before symmetry restriction. Each multilinear Taylor term therefore
+has output angular degree at most the sum of its input degrees by
+the spherical harmonic tensor product rule, and adds signed time
+frequencies. Scalar d has degree and frequency zero. At order j>=2
+the unknown shape enters the projected equation only via A; all
+other shape inputs have lower order since G(0,d)=0 and d=O(a^2).
+Invert off the kernel and note the kernel itself meets the bounds.
+This gives induction from order one. Hence through floor(L/4) the
+full pressure coefficients vanish, since P_L G=0.
+
+On the circle |a|=rho_L=(c0/2)L^(-3), both h and G are bounded
+in X and Y respectively by Section 3. Cauchy's inequality bounds
+each coefficient by C rho_L^(-j). By the support bounds, conversion
+to any fixed C^s costs at most C_s(1+j)^(s+2) by Sobolev embedding
+in space and absolute summation in time. Choose delta so that
+|a|/rho_L<=1/2. Summing from j>floor(L/4) gives the asserted
+stretched-exponential estimate and smoothness. Smoothness of the
+actual Neumann potential follows by elliptic regularity and phase
+differentiation.
+
+For clarity, low Taylor orders also stabilize; the shrinking Cauchy
+radius alone would not imply this. Project the solution for L'>=L
+down to L, keeping r,eta. The deleted h tail starts at order
+floor(L/4)+1. Since A is diagonal, its effect on projected G starts
+one order later. After the divisions in (2) the error is therefore
+O(a^(floor(L/4)-1)) for fixed L,L'. Invertibility at zero gives
+agreement of u through order floor(L/4)-2. Thus for each j use
+L=4(j+2) in Cauchy's bound to bound the stabilized coefficient of
+u in X times C^2 by C [C1(j+2)^3]^j. This bound also holds before
+stabilization when L<4(j+2), directly by the smaller L estimate.
+For the z coefficients the same support argument for h costs at
+most an extra polynomial in j for C^s. Shrinking delta if needed,
+the resulting series up to j<=L/4 has tail from any fixed J bounded
+by O_{s,J}(a^J): factor out a^J, absorb (j+2)^(3J) into a polynomial
+and sum a geometric majorant. Beyond L/4 use the original circle
+bound. Finally shifting phase by pi sends a to -a and preserves
+the small solution ball (z0 has only even frequencies). Uniqueness
+makes r and eta even. This proves the stated low-order asymptotics.
+
+5. Comparison with any exact sequence
+
+For an exact sequence, a/epsilon -> 1. Put r=(h,f)/(a(f,f)) and
+eta=d/a^2. The necessary test of [Z, Sections 4-9] gives convergence
+to r*,eta*. Moreover z=Qh/a^2 tends smoothly to z0(r*): apply the
+full complement inverse to -(G-Ah)/a^2, which converges smoothly
+to -B2(e+r*f,e+r*f) by the fixed-regularity Taylor estimates of [Z].
+The inverse loses at most one angular derivative by integrality of
+the nonzero cleared multipliers. Thus z is bounded in every fixed
+smooth norm, also in every fixed Wiener-Sobolev norm by summation.
+
+At the growing L, inserting (P_L z,r,eta) into (2) costs at most
+C(L^3+1/a) ||(I-P_L)z||_X by the uniform local Lipschitz estimate
+on G and (1). This is smaller than every fixed power of a because
+the tail is O_N(L^(-N)) for every N. The tuple is in the contraction
+ball, so its distance to the projected solution is at most twice
+the norm of the preconditioned error. This proves flat agreement
+in X and for both scalars. It upgrades to every C^s by interpolation:
+the exact shapes are uniformly smooth and so are the projected ones
+by Section 4. This argument needs neither an amplitude interval of
+exact solutions nor uniform analyticity of the exact sequence.
+
+The missing step is solving the remaining pressure equations at
+the shifted frequency and deformed surface. Estimate (1) is only
+at the sphere and cannot be used uniformly as L tends to infinity
+at fixed nonzero a. Nor does flat agreement exclude a flat obstruction.
+
+References
+
+[Z] X. Zhang and Z. Cui, Standing waves on a resonant liquid drop,
+Physics Commons proposal 9601, especially Sections 1-11. The cubic
+test and fixed-cutoff construction are theirs.
+https://github.com/DelicateNorman/standing-drop-resonance/blob/10da95f1a9cceef98f5bc129d3ca457ad187cf9c/proof.tex
+[S] C. Shao, Longtime dynamics of irrotational spherical water drops:
+Initial notes, https://arxiv.org/abs/2301.00115v2
+[C] J. Cremona, elliptic curve data, intpts, row 192a2:
+https://github.com/JohnCremona/ecdata/blob/6fedd3ab463a70e52061ebc0b04832ad19fd2e01/intpts/intpts.00000-09999
+See also https://www.lmfdb.org/EllipticCurve/Q/192/a/2 (minimal model).
