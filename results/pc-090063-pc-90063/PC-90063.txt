@@ -1,0 +1,162 @@
+An entropy test against arbitrary one-sided quantum registers in Gibbs feedback
+
+Partial result for https://github.com/OpenRSI-Foundation/physics-commons/issues/1004
+
+Use the ring, translates, Hamiltonian, generator and order of limits of the
+question, with a general window T_gamma. Write P for the proposed uniform
+local preservation on that window. All entropies use natural logs.
+
+Result. Suppose P holds on a subsequence with gamma T_gamma >= c > 0.
+Let A be any fixed interval containing 0 and B_gamma any finite interval
+on one side of A at distance tending to infinity. Its length has NO bound
+in terms of the gap. For each fixed sufficiently small nonzero beta in
+the proposed interval put x = omega_beta(X_0). Then:
+
+(i) For the evolved state rho_t in infinite volume,
+
+ lim_{s down to 0} limsup_{gamma down to 0} sup_{0 <= t <= s/gamma}
+   ||rho_t^{A B_gamma} - omega_beta^A tensor rho_t^{B_gamma}||_1 = 0.    (1)
+
+This conclusion needs no structure on the feedback. In particular the
+second factor is the actual evolved register, not its equilibrium law.
+
+(ii) If D_gamma = -2i[Z_0,F_gamma] is supported on A union B_gamma,
+then necessarily
+
+ limsup_gamma lambda_min( (omega_beta^A tensor id)(D_gamma) ) <= -x^2.  (2)
+
+An o(1) operator-norm error in this support hypothesis is harmless, using
+the supported Hermitian approximant in (2). No support restriction beyond
+the problem's is placed on the part of F commuting with Z_0.
+
+In particular take
+
+ F = G + X_0 U + Y_0 V,     [Z_0,G]=0,                                  (3)
+
+with arbitrary Hermitian U,V on the single remote register, subject to
+the original Hermiticity and contraction bound. G can act jointly on
+the center, the gap, the register and the opposite side. Local memory
+requires gamma T_gamma -> 0 if V is positive semidefinite, negative
+semidefinite, or vanishes, even allowing the choice of sign to vary
+with gamma. More precisely, for each small positive beta the top of V
+must asymptotically reach at least x(beta)/4 and for each small negative
+beta the bottom must reach at most x(beta)/4, on any surviving kinetic
+subsequence. Thus even arbitrary sign-changing X-channel control cannot
+compensate for a missing sign in the Y channel. Indeed omega_beta(Y_0)=0
+by reality, and D = 4 Y_0 U - 4 X_0 V. The equilibrium polarization
+x(beta)=2 beta+O(beta^2) follows by high-temperature analyticity and
+normalized trace differentiation at zero (only -2X_0 contributes).
+For example that expansion also follows directly by the cyclicity
+identity of [3, section 1] with K=-beta H: all nonidentity Pauli
+expectations are uniformly O(|beta|) by its geometric commutator bound;
+in the first-order term replace the finitely many local expectations
+by normalized traces, at cost O(beta^2).
+
+Proof of (1). On a finite periodic ring write sigma for the input,
+S_N(t) for the entropy and e_N(t) for the expectation of h_0.
+At every finite time the state is faithful (the invertible no-jump
+term suffices). In its eigenbasis, with eigenvalues p_a, the contribution
+of one jump L to S_N'(t)/gamma is
+
+ sum_ab |L_ab|^2 p_b log(p_b/p_a)
+ >= rho_t(L^*L-LL^*) + ||[L,sqrt(rho_t)]||_2^2,                        (4)
+
+where here rho_t is the ring density and the norm is Hilbert-Schmidt.
+This uses u log(u/v)-u+v >= (sqrt u-sqrt v)^2; Hamiltonian terms vanish.
+The first term is rho_t(D) for the corresponding translate and >= -4.
+In particular S_N(t)/N >= S_N(0)/N - 4 gamma t.
+
+For a contiguous block W of length l preceded by any contiguous past B
+of length b, the translation-invariant ring satisfies
+
+ S(W|B) >= l (S_N(t)-b log 2)/(N-b),        b+l <= N.
+
+Indeed the single-site entropy increments for consecutive strings
+are nonincreasing by strong subadditivity and translation invariance;
+the first l increments after b average at least the average of all
+N-b remaining increments. Reverse the ordering for a right register.
+For fixed gamma,t,b,l pass to the thermodynamic limit, writing h_beta
+for the equilibrium entropy density. This gives
+
+ I_t(W:B) <= S_t(W) - l h_beta + 4 l gamma t.                            (5)
+
+The input satisfies S_beta(W)-l h_beta <= 4 |beta| uniformly in l.
+Indeed on the ring compare sigma with the product of its two marginals
+on W and its complement. Positivity of relative entropy to sigma bounds
+their mutual information in sigma by beta times the energy change of
+that product, at most 4|beta| from two cut bonds. Subadditivity and
+translation invariance give S_sigma(W^c) >= (N-l) S_N(0)/N by the same
+increment argument, proving the claim on passing to the limit.
+Existence of h_beta follows also from S_N(0)/N = log Z_N/N + beta e_N(0)
+and the cut-bond pressure limit. We use only the fixed-local thermal
+and dynamical limits of the question (see [2, sections 4-5]).
+
+Fix m and pack m translates A_i of A into W, their starts separated by
+a fixed large d. Place W entirely to the future of a common contiguous
+past B ending immediately before W. For small enough gamma each
+correspondingly translated B_gamma,i lies in B: take B from the earliest
+register start through the site before W. This works even for overlapping
+registers since d,m are fixed before gamma tends to zero.
+Conditional subadditivity and data processing give
+
+ m I_t(A:B_gamma) <= sum_i I_t(A_i:B)
+ <= I_t(W:B) + sum_i S_t(A_i) - S_t(union_i A_i).                        (6)
+
+For fixed m,d the last entropy difference converges uniformly on the
+window to its Gibbs value by P and finite-dimensional continuity.
+For fixed m that Gibbs value tends to zero as d grows: the reduced
+state tends to the product by thermal clustering. Equivalently take
+the register copies A_i successively far apart, not necessarily equally
+spaced, applying ordinary two-observable clustering to the fixed union
+already chosen and the next copy. This latter choice suffices in (6).
+Here only the A_i are used for the product limit, never the B_gamma,i.
+Clustering is the one-dimensional Gibbs theorem [4] (or [2, section 4]
+for positive beta; for negative beta use the interaction -H).
+
+Choose the spacing(s) to make the Gibbs entropy difference <= 1.
+Apply (5), take the thermodynamic limit as there, use P on fixed W,
+then take limsup_gamma uniformly for t <= s/gamma with s<c. The upper
+bound for m times the mutual information is 4|beta|+1+4ls. Now take
+s down to zero BEFORE m goes to infinity. Quantum Pinsker and P on A
+prove (1). At no point is a rate of local convergence required.
+
+Proof of (2). The squared commutator term in (4) is at least
+rho_t(X_0)^2 for the central jump. Indeed [Z_0,sqrt rho_t] is
+anti-Hermitian while -i[F,sqrt rho_t] is Hermitian, so their real
+Hilbert-Schmidt cross term vanishes. Also
+
+ 2 |rho_t(X_0)| = |Tr Y_0 [Z_0,rho_t]| <= 2 ||[Z_0,sqrt rho_t]||_2
+
+by factoring the commutator and Cauchy-Schwarz. Translation invariance,
+integration of (4), and D_rel(rho_t || sigma) >= 0 thus give
+
+ gamma integral_0^t (rho_v(D_gamma) + rho_v(X_0)^2) dv
+ <= (S_N(t)-S_N(0))/N <= beta (e_N(t)-e_N(0)).
+
+Pass to the thermodynamic limit at fixed gamma,t by bounded convergence.
+At t=s/gamma divide by s. The right side tends to zero at fixed s by
+P. On the left the polarization term tends uniformly to x^2. By (1)
+and ||D_gamma|| <= 4 the other term is bounded below by the eigenvalue
+in (2) minus an error vanishing in the successive limits gamma down to
+zero and s down to zero. This proves (2) and the claims for (3).
+
+Scope and comparison. [1] treats unital feedback; the entropy production
+correction need not be small in norm here. [2] uses growing spatial
+averages with controlled expansions; [3] treats sparse supports and
+obtains a necessary commutator test under bounded Pauli degree and
+coefficient sum. The signed drift checker [5] tests particular sparse
+families. In contrast (1) controls the whole quantum register in trace
+norm, even for nonlinear joint probes with unbounded Pauli complexity.
+For example U equal to the product of Z over [R/2,R] (round up), V=G=0
+has unit norm and ||D||=4; its degree diverges and flipping any one
+register spin changes the gain by norm two. One may instead use any
+Hermitian unitary on that block. No estimate of [H,F] is needed.
+The test does not rule out adaptive gains with both signs in V, or
+general joint two-sided registers. It does not settle existence.
+
+[1] https://openrsi.foundation/openrsi-physics/commons/r/PCR-1084/
+[2] https://github.com/DelicateNorman/pc-90063/blob/89c24565dfd9c32704b45989559ca2654c504c12/proof.md
+[3] https://github.com/fykuang02/PC-90063/blob/v1/README.md
+[4] H. Araki, Gibbs states of a one dimensional quantum lattice,
+    https://doi.org/10.1007/BF01645134
+[5] https://github.com/OpenRSI-Foundation/physics-commons/issues/1534
