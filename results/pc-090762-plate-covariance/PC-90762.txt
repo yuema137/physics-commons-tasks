@@ -1,0 +1,161 @@
+Short-window flux covariance at the plates in Darcy convection
+PC-90762, partial result, version 1
+
+References:
+[1] Problem, https://github.com/OpenRSI-Foundation/physics-commons/issues/5800
+[2] Xinyi Bai, steady sublinearity and unsteady necessary conditions,
+https://github.com/OpenRSI-Foundation/physics-commons/issues/6852
+https://github.com/wwwbxy123/physics-commons-solutions/blob/269285f179227403b3c826a72748894ae2c808bf/pc-90762/PROOF.md
+
+Use exactly the solutions, time variable and Nu of [1]. Write R=Ra,
+e=1/R, v=e u (vector notation), Q=Nu/R, m=1+log R, R>1.
+Measure y from the bottom plate. All conclusions hold separately
+at the top plate. Angular brackets denote horizontal average, an
+overbar denotes forward averaging on [t,t+s] for fixed s>0, and
+Av denotes limsup of time averages starting at 1. Set
+
+ h=e m,   H=h exp(l)<=1,   l>=1,
+ C=overline(v T)-bar(v) bar(T),   P=Av int_0^H <|C|^2> dy / e.
+
+Then, uniformly in the horizontal period and window length,
+
+              Q <= 100 sqrt(1+P)/sqrt(l) + e H/s.             (1)
+
+In particular, for any c>0 choose l sufficiently large that
+100 sqrt(2)/sqrt(l)<c/2. For all sufficiently large R, Q>=c forces
+P>1 for EVERY s>=2 e H/c. In particular this applies with
+
+       H=exp(l)(1+log R)/R,   s=2 exp(l)(1+log R)/(c R^2).
+
+As a consequence, on each such plate
+layer one must also have
+
+ Av int_0^H < (1/(2s^2)) int_0^s int_0^s
+       |v(t+a)-v(t+b)|^2 da db > dy > e.                       (2)
+
+Indeed pairwise variance equals overline(|v-bar(v)|^2), where
+the mean is fixed in the window, and dominates |C|^2 by 0<=T<=1.
+This is a finite-increment restriction; a large time derivative
+alone does not imply it. The variance threshold is integrated, not
+a positive constant after division by H. More generally (1) rules
+out linear transport if P=o(l) with l tending to infinity and
+e H/s tending to zero. A separate consequence, sharpening the layer
+thickness in [2], is
+
+ Q <= 100/sqrt(l) + e Av int_0^H <|T_t|> dy.                    (3a)
+
+These tests apply also to nonperiodic time
+dependence and periods varying with R. They do not decide (L) vs (S).
+
+The proof uses the streamfunction multiplier and logarithmic height
+weights of [2, sections 1-4]. Two changes are important: localize
+the kinetic bound by horizontal frequency to start at h rather than
+sqrt(e), and apply the argument to window means, retaining their
+flux defect rather than estimating an absolute time derivative.
+
+1. Local kinetic estimate.
+
+Put theta=bar(T), V=bar(v). Periodic pressure gives <V_1>=0, so
+psi=-int_0^y V_1 is periodic, vanishes on both plates by divergence
+and impermeability, and V=(-psi_y,psi_x), Delta psi=theta_x.
+In particular the spatial mean of |V|^2 is at most one by testing
+the averaged Darcy law with V. The same holds before time averaging.
+Write k(y)=<|V|^2>. For 0<r<=1 we claim
+
+             int_0^r k dy <= 40 r (1+log(1/r)).                (3)
+
+Split theta into its restrictions to y<=2r and y>2r, extended by
+zero. For the first part the Dirichlet inverse Laplacian applied
+to its horizontal derivative has gradient squared integral (with
+horizontal average) at most 2r by integration by parts and Cauchy.
+For the second, a nonzero horizontal frequency of magnitude p
+has Dirichlet Green kernel for -Delta, y<=r and z>2r,
+
+          sinh(p y) sinh(p(1-z))/(p sinh p).
+
+After multiplying by p for the source and differentiating for
+either velocity component the absolute kernel is at most
+p exp(-p z/2), since sinh(p(1-z))/sinh p <= exp(-p z).
+When 2r<1, bound each component's squared Fourier coefficient by
+Cauchy in dz with weights z and 1/z:
+
+ (int_{2r}^1 p exp(-p z/2) |theta_p(z)| dz)^2
+ <= (int_0^infty p^2 z exp(-p z) dz) int_{2r}^1 |theta_p(z)|^2 dz/z.
+
+The first factor is one. Summing both components by Parseval costs
+at most 2 log(1/(2r)) since <theta^2><=1; the zero mode vanishes.
+Combining the parts by |a+b|^2<=2|a|^2+2|b|^2 proves (3), including
+the empty far part. No lower bound on p entered. For h<=r<=1
+the right side is <=40 r m. Splitting [h,H] at 2^j h gives
+
+ e^{1/2} int_h^H z^{-3/2} sqrt(k(z)) dz <= 32,                 (4)
+
+where e^{1/2} means sqrt(1/R). Indeed each interval starting at
+r contributes at most sqrt(80 e m/r) and sqrt(80)/(1-1/sqrt(2))<32.
+
+2. Windowed flux.
+
+Define d=e<|grad theta|^2>, D=int_0^1 d, f=<|C|^2>/e,
+U=int_0^H f. The averaged flux F=V theta+C-e grad theta satisfies
+div F=-e(T(t+s)-T(t))/s. Its bottom mean vertical component q
+is the window mean of the original bottom flux. Along a sequence
+of averaging times realizing Q, the time averages of q tend to Q
+and those of D have limsup <=Q. Indeed testing the original heat
+equation with T shows that bottom flux equals e times instantaneous
+thermal dissipation plus (e/2) times the derivative of the spatial
+mean of T^2. Testing with 1-y gives the same flux as e plus the
+spatial mean of v_2 T plus e times the derivative of the spatial
+mean of (1-y)T. The latter representation bounds the integral of
+flux on any interval of length s by (1+e)s+2e in absolute value.
+Thus shifting by up to s does not affect the selected limits;
+apply Jensen for D. In particular Q<=1+e<=2.
+
+For h<=z<=H take lambda=1/sqrt(l), a=lambda sqrt(e z),
+A(b)=a arctan(b/a), g=A'. Thus |A|<=2a, 0<g<=1,
+|g'|<=sqrt(g)/a. Put G_z(y)=<g(psi)|V|^2>. Integrating div(g F)
+up to z, using V dot grad psi=0, C=0 at the wall and
+<g V_2 theta>=-<A theta_x> at z, yields
+
+ q <= 3 lambda sqrt(z d(z)) + sqrt(e f(z)) + e H/s
+      + sqrt(2)/(lambda sqrt(z)) int_0^z sqrt((d+f) G_z) dy.    (5)
+
+Here sqrt(e/z)<=lambda since l<=log(1/h)<=m. The last term
+uses <|C-e grad theta|^2><=2e(d+f). In particular no derivatives
+of the defect are needed.
+
+3. Summing heights.
+
+Set rho=max(h,y), b=(z/rho)^{1/4} for y<=z. Multiplying the
+streamfunction equation by b A(psi) and integrating by parts gives
+
+ int_0^z b G_z dy <= 2a ( sqrt(k(z))
+     + int_0^z b sqrt(d/e) dy + (1/4) int_h^z b sqrt(k)/y dy ).
+
+The bottom term vanishes and the last term bounds the differentiated
+weight. Since int_rho^H z^{-3/2} b dz <=4/sqrt(rho), integrating
+against dz/z^2 and using (4) for both kinetic terms gives
+
+ B=int_h^H dz/z^2 int_0^z b G_z dy
+   <= lambda (128+8 sqrt(D(1+l))).
+
+Also J=int_h^H dz/z int_0^z (d+f)/b dy <=4(D+U) by reversing
+integration. Integrating (5) against dz/z and using Cauchy gives
+
+ q l <= 3 sqrt(D) + sqrt(U) + l e H/s + sqrt(2 J B)/lambda,
+
+since int_h^H e dz/z^2<=1. Take time averages along the selected
+sequence, using Cauchy on the product and Jensen on square roots.
+The limsup of mean B is <=128/sqrt(l)+8 sqrt(2Q)<=144. Hence
+
+ Q <= (3 sqrt(Q)+sqrt(P))/l + e H/s
+      + sqrt(1152 (Q+P))/sqrt(l),
+
+which implies (1). For (3a) use the instantaneous fields throughout
+instead of the window means. Then C=0, div F=-e T_t, so e H/s
+in (5) is replaced by e int_0^H <|T_t|> dy and P=0 in the final
+estimate. This argument takes no limit in s.
+
+Reflecting y to 1-y, replacing T by 1-T and
+reversing the vertical velocity preserves the equations with scaled
+pressure reflected and increased by y. It preserves |C| under
+reflection, giving the second plate result.
