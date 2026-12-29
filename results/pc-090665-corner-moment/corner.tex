@@ -1,0 +1,176 @@
+\documentclass{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title{A covariance bound on the spin-half triangular corner moment}
+\author{}\date{}
+\begin{document}
+\maketitle
+For the
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/5237}{triangular antiferromagnet}
+with $S=1/2$, $N=L^2$, $3\mid L$, I obtain
+\[
+ \limsup_{L\to\infty}\ \sup_{\rho\ {\rm ground}}
+ \frac{2}{N^2}\av{\mathbf S_K\cdot\mathbf S_{-K}}_\rho
+ \le (.491)^2 .
+ \tag{1}
+\]
+This partial result improves the spin-half specialization
+$1/4-5\cdot10^{-8}$ of
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/5724}{Qian's depletion bound}.
+I also condition on macroscopic color spins, but use a shifted
+exchange matrix on the entire covariance and a commuting-gate
+trial state. The
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/5995}{large-spin asymptotics}
+are not used. This gives no positive lower bound and does not decide
+the order question.
+
+\section{A finite-spin trial}
+Choose local right-handed frames with $Z$ along the classical
+120-degree pattern, $Y$ normal to its plane, and $X$ in the plane.
+Here $X,Y,Z$ denote Pauli matrices. In these frames start in the
+all-up state and apply
+\[
+ \prod_{\langle ij\rangle}\exp(-i\theta X_i X_j/2),
+ \qquad s=\sin\theta=.22,\quad c=\cos\theta>0 .
+\]
+On a bond, for all sufficiently large tori, the resulting expectations
+are
+\[
+ ZZ=c^{10}+s^4 c^6,\quad YY=2s^2 c^8,\quad
+ XX=0,\quad XY=YX=-sc^5 ,
+\]
+where products abbreviate two-site expectations. Indeed the bond's
+own gate commutes with $ZZ,YY$. Each endpoint has five other
+neighbors, two common. Under backward conjugation the $Y$ at
+one end becomes $cY-sZX_k$ for a gate to $k$, and $Z$ becomes
+$cZ+sYX_k$. The chosen sine factors must match on the common
+neighbors and occur nowhere else. For $ZZ$ choose zero or two
+common neighbors, for $YY$ choose one. For $XY$ only the gate
+on the bond can contribute a sine, and it must do so.
+Mixed longitudinal-transverse expectations vanish by parity.
+
+Finally rotate every local spin by $\phi$ about its $Z$ axis,
+with $\cos(2\phi)=-1/5$, $\sin(2\phi)=\sqrt{24/25}$.
+The physical bond energy is one quarter of
+$-ZZ/2-XX_{\rm rot}/2+YY_{\rm rot}$, as the mixed terms vanish.
+The last two terms together give
+$(1/4+3\cos(2\phi)/4)YY+(3/2)\sin(2\phi)XY$.
+Thus the variational energy per site is
+\[
+ \frac38\left[-c^{10}-s^4 c^6+\tfrac25s^2c^8
+               -3s c^5\sqrt{24/25}\right]<-.501 .
+ \tag{2}
+\]
+
+\section{Macroscopic conditioning}
+Let $\mathbf U_a$ be the average spin on each of the three colors
+$a$ given by the three phases at $K$. Put $\overline{\mathbf U}=
+\sum_a\mathbf U_a/3$. The operator on the left of (1) is
+$\sum_a\mathbf U_a^2/3-\overline{\mathbf U}^2$ by the color phases.
+Consider a subsequence of ground states along which the energy per
+site tends to $e$ and the expectation in (1) has a limit.
+We record precisely what conditioning allows.
+
+The nine components are bounded by $1/2$ and their mutual
+commutators and those with $H/N$ are $O(1/N)$ in norm by locality.
+Take a further subsequence giving limits of every ordered polynomial
+moment. These are moments of a probability law on the nine-dimensional
+cube: the limiting positive polynomial functional has commuting
+bounded self-adjoint coordinate multipliers in its GNS representation,
+since $\av{p^* U^2p}\le\av{p^*p}/4$ for each component $U$.
+Use their joint spectral measure. The law is supported on triples
+$u_a$ of length at most $1/2$, by the same argument for all rational
+directions and continuity.
+
+For every point of the support there exist states with energy per
+site tending to $e$ and site means tending to $u_a$ uniformly on each
+color. Indeed sandwich the original states by a fixed polynomial
+$p(\mathbf U)$ and its adjoint, normalizing by $\av{p^*p}$.
+When its limit is positive the energy limit is unchanged by commuting
+$H/N$ to the right and using ground-state support. The new limiting
+law is proportional to $|p|^2$ times the old law. Approximate
+continuous bumps on shrinking neighborhoods of the point uniformly
+by polynomials and take a diagonal sequence. Average each such state
+over color-preserving translations to make the means constant on
+each color, without changing the macroscopic means or energy.
+Thus it suffices to exclude support points with
+\[
+ m^2=\tfrac13\sum_a|u_a|^2-|\bar u|^2\ge(.491)^2,\qquad
+ \bar u=\tfrac13\sum_a u_a .
+\]
+
+\section{A spectral test of the covariance}
+For the conditioned states use $u_i$ temporarily for their actual
+site means. Define the positive Hermitian matrix
+$C_{i\alpha,j\beta}=\av{(S_i^\alpha-u_i^\alpha)
+(S_j^\beta-u_j^\beta)}$. In lattice coordinates put
+\[
+ \gamma(k)=\cos k_1+\cos k_2+\cos(k_1-k_2),\quad
+ t=7/2,\qquad A=tI+\tfrac12\mathrm{Adj},\qquad F=A^{1/2}.
+\]
+Here $\mathrm{Adj}$ is nearest-neighbor adjacency; $\gamma\ge-3/2$
+by expanding $|1+e^{ik_1}+e^{ik_2}|^2$. Suppress identity factors
+in spin space. For $n_i=u_i/|u_i|$ (zero at zero) form the block
+diagonal Hermitian contraction
+$D_{i,\alpha\beta}=i\sum_\ell\epsilon_{\alpha\beta\ell}n_i^\ell$.
+Positivity gives
+\[
+ \Tr(AC)\ge\Tr(DFCF)=\sum_{ij} F_{ij}^2 n_i\cdot u_j .
+ \tag{3}
+\]
+Indeed $F$ is real symmetric. Only the imaginary part of $C$
+contributes on the right, given by half the expected commutator
+$i\delta_{ij}\sum_\ell\epsilon_{\alpha\beta\ell}u_i^\ell/2$
+in the covariance. The factor two from the tensor contraction
+cancels the half.
+
+The entrywise square of $F$ is a convolution with constant-mode
+eigenvalue $t$ and eigenvalues at $\pm K$ tending to
+\[
+ I=\int\sqrt{(t+\gamma(k))(t+\gamma(k+K))}
+ \,\frac{d^2k}{(2\pi)^2}\quad (k\in[0,2\pi]^2),
+ \qquad 3.35<I\le t .
+\]
+This follows by Fourier multiplication and Riemann sums;
+the upper bound is Cauchy--Schwarz and the lower is checked below.
+The means use only these three modes. At a putative excluded point
+all $|u_a|$ are nonzero, so the unit directions converge as well.
+Denote their average by $\bar n$ and put $p=\sum_a |u_a|/3$.
+Dividing (3) by $N$ and using the spin Casimir yields
+\[
+ e\ge -3t/4+(t-3/2)m^2+(t+3)|\bar u|^2+
+ I p+(t-I)\bar n\cdot\bar u.
+ \tag{4}
+\]
+In fact the classical part of the energy is
+$3|\bar u|^2-3m^2/2$ from the two eigenvalues of half adjacency,
+and the on-site variance is $3/4-m^2-|\bar u|^2$.
+
+For fixed sum of squared lengths, the sum of lengths is minimized
+by filling the cap $1/2$ successively, by concavity of the square
+root. Thus $3p\ge1+\sqrt{3(.491)^2-1/2}$, giving $p>.4908$.
+Also $|\bar n-2\bar u|\le1-2p$. Completing the square in (4)
+now gives
+\[
+ e\ge-21/8+2(.491)^2+3.35(.4908)
+ -\frac{(.15)^2(1-2\cdot.4908)^2}{26}>-.501 ,
+\]
+contradicting (2). This proves (1) without choosing a symmetry
+sector or assuming a unique ground state.
+
+\section{Exact numerical checks}
+Run \texttt{python3 -IB corner.py}. The script sets
+$z=(6-2\gamma)/13\in[0,9/13]$ and uses the degree 16 Taylor
+polynomial $P$ of $\sqrt{1-z}$ at zero. Its nonconstant
+coefficients are negative and decreasing in magnitude. Thus
+$\sqrt{1-z}\le P\le1$, with error bounded by the first omitted
+absolute term at $9/13$ times $13/4$. The product error is at
+most twice this. For the product integral use the squares of the
+real even Fourier coefficients of $P$ times
+$\cos(K\cdot r)$, equal to one when $2r_1+r_2=0\bmod 3$ and
+$-1/2$ otherwise. Multiply by $13/2$ to recover the spectral
+weight. All comparisons including the trial energy use rational
+arithmetic; decimals printed by the script are diagnostic only.
+\end{document}
