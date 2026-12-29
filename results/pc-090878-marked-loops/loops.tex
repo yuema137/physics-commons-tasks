@@ -1,0 +1,204 @@
+\documentclass{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,d}
+\title{Marked electron loops and a dilute Curie window}
+\author{}\date{}
+\begin{document}
+\maketitle
+For the
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/7225}{disordered Kondo problem}
+I get the following partial result. In hopping units, for $\beta\ge1$
+put $B=1+2W^{-1}\log\beta$. There is an absolute constant $C$ such that
+\[
+ 0\le\tfrac34-m_L(\beta)
+ \le C B\left[J+c\beta J^2+c\beta^2J^3\right].
+ \tag{1}
+\]
+This is uniform in volume and chemical potential, conditional only on
+an impurity at zero as in the question. In particular for each
+$\epsilon>0$ there is $\kappa>0$ such that for $0<W\le1$,
+$0<J\le\kappa$, and $0<c\le\exp(-2\kappa W/J)$,
+\[
+ \inf_{1\le\beta\le\exp(\kappa W/J)}\inf_{L\ge3}m_L(\beta)
+ \ge\tfrac34-\epsilon.
+\]
+Indeed $JB\le J+2\kappa$ and $c\beta^2\le1$. At fixed $W>0$
+this includes an exponentially long interval as $J\downarrow0$,
+without conditioning on an insulating region. In contrast to
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/8009}{Sun's rare-ball estimate},
+the near-free bound here is on the average itself, at the cost of
+a dilution requirement for such long intervals.
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/9354}{Kuang's logarithmic loss}
+is an upper bound on the zero-temperature moment.
+Neither (1) nor the window gives positivity or divergence of the
+susceptibility as $\beta\to\infty$ at fixed positive parameters.
+
+\section{Kernel and exact open-line identities}
+Fix the Gaussian potentials and write $h$ for the real spinless
+one-electron hopping plus $Wv-\mu$. On the time circle use the
+antiperiodic kernel
+\[
+ K(t)=e^{-th}(1+e^{-\beta h})^{-1}\quad(0<t<\beta),\qquad
+ g(t)=|K_{00}(t)|,\qquad A=\int_0^\beta g(t)\dd t.
+\]
+The absolute kernels are periodic. For circular distance $d(t)$
+from zero, $d(t)g(t)\le A$: on each half-axis of the energy spectrum
+the integrand is monotone in time, so integrate on the appropriate
+side of $t$. With $\rho_0$ the local spectral probability at zero
+(site index), spectral calculus gives
+\[
+ A=\int\frac{\tanh(\beta E/2)}{E}\dd\rho_0(E),\qquad
+ \int_0^\beta\sum_x|K_{0x}(t)|^2\dd t=A/2 .
+ \tag{2}
+\]
+Use continuous values at $E=0$. Also $\mathbb E_v A\le B$:
+conditional on the other potentials the local resolvent at
+$E+i\delta$ is $(Wv_0-a)^{-1}$ with $\Im a>0$ by Schur complementation.
+The integral of its imaginary part over $Wv_0$ is $\pi$.
+Thus by Poisson approximation the averaged local measure has density
+at most $1/(\sqrt{2\pi}W)$. To be precise, below $1/\beta$
+the integrand can be as large as $\beta/2$, costing at most
+$1/(\sqrt{2\pi}W)$ by density. To retain the stated $B$ even
+near $\beta=1$, start at $A(1)\le1/2$ and integrate in inverse
+temperature $s$ instead: the derivative of the integrand is
+$\tfrac12\operatorname{sech}^2(sE/2)$ with Lebesgue integral $2/s$.
+This gives the claimed expectation bound directly.
+
+All time-ordered expectations below use the \emph{full} Gibbs state
+and evolution. Write $b^j=\sigma^j/2$ and
+$V_x=\sum_{j=1}^3 S_x^j b^j$, separating electron indices from spin
+operators. With any fixed list $\mathcal S$ of impurity spin insertions,
+write
+\[
+ F_{xy}(t,s;\mathcal S)=
+ \av{\mathcal T c_x(t)c_y^\dagger(s)\mathcal S}
+\]
+as a two by two matrix (annihilator index first), using a minus for
+interchanging the two fermions. Then
+\begin{align*}
+ F_{xy}&=K_{xy}(t-s)I\av{\mathcal T\mathcal S}
+ -J\sum_{z,j}\eta_z\int K_{xz}(t-u)b^j
+ F_{zy}(u,s;S_z^j(u)\mathcal S)\dd u,\\
+ F_{xy}&=K_{xy}(t-s)I\av{\mathcal T\mathcal S}
+ -J\sum_{z,j}\eta_z\int F_{xz}(t,u;S_z^j(u)\mathcal S)
+ b^j K_{zy}(u-s)\dd u .
+\end{align*}
+All time integrals without limits run from zero to $\beta$.
+Indeed apply $\partial_t+h$ on the left or $-\partial_s+h$
+on the right, using the Hamiltonian commutators. The only jump
+is the canonical anticommutator at $t=s$; spins commute with the
+fermions at equal times. Invert with antiperiodic boundary conditions
+from trace cyclicity. Insertions sharing a time with a fermion
+are held fixed during differentiation, then evaluated at the desired
+time. For equal times of the two fermions use a specified one-sided
+limit. The identities are finite-volume identities, not a Gaussian
+approximation to the interacting state.
+
+We use repeatedly that a time-ordered expectation of operators is
+bounded by the product of their ordinary unevolved operator norms:
+apply Schatten H\"older to the Gibbs factors on the consecutive
+time gaps, with exponents $\beta/\text{gap}$. In particular if a
+terminal fermion at a common time is summed with coefficients
+$a_x S_x^j$, its norm for a fixed electron spin index is at most
+$(\sum_x |a_x|^2)^{1/2}$ by the CAR and commutation of distinct
+spins. This norm estimate applies separately at both terminals
+even if their supports overlap.
+
+\section{Marked loops}
+Take $S=S_0^3$, $C(t)=\av{S(t)S(0)}$ and $I=(0,\tau)$,
+$0<\tau<\beta$. Compute $C(\tau)-1/4$ by integrating $C'(t)$
+on $I$. The derivative replaces $S(t)$ by the evolved vertex
+$J c_0^\dagger[V_0,S]c_0$. Since
+$[V_0,S]=[b^3,V_0]$ by simultaneous spin invariance, the mark
+on the electron matrix $b^j$ is $[b^3,b^j]$.
+Use $-F_{00}(t^-,t;\mathcal S)$ contracted with this matrix, with
+the spin at the mark and $S(0)$ in the list.
+
+Expand by the first identity, continuing only at site zero, until
+contraction or the first vertex off zero. Suppose $C_1 JA<1/2$
+for a sufficiently large absolute $C_1$. Iteration converges:
+each extra zero vertex costs at most $C_1 JA$ in absolute integral
+by the norm estimate, and the uncontracted all-zero remainder after
+$k$ steps is bounded by $C_1\beta J(C_1 JA)^k$.
+
+For a contraction before leaving zero, the term with $n$ vertices
+has, up to an overall sign depending only on $n$, the form
+\[
+ J^n\int \mathbf1_I(t_1)\prod_{i=1}^n K_{00}(t_i-t_{i+1})
+ \sum_{j_1,\ldots,j_n}
+ \Tr([b^3,b^{j_1}]b^{j_2}\cdots b^{j_n})
+ \av{\mathcal T S(0)\prod_{i=1}^n S_0^{j_i}(t_i)}
+ \prod_i\dd t_i ,
+\]
+where $t_{n+1}=t_1$; $n=1$ vanishes by the trace.
+By cyclic relabeling average the mark over all $n$ vertices, moving
+its indicator with it. The time-ordered spin factor does not change
+under relabeling. If all vertices are in $I$, the sum of marked
+traces is the trace of a commutator and is zero. If all are outside,
+all indicators vanish. This cancellation uses no factorization of
+the spin expectation.
+
+For a straddling loop fix the relative positions and integrate
+over common translation. The allowed measure is at most
+$2\sum_i d(t_i-t_{i+1})$: some edge has different endpoint
+indicators, and for each edge the symmetric difference of the
+two translates of $I$ has measure at most twice its length in
+the circle metric. Partition by a longest edge. Its kernel times
+this bound is at most $2nA$; deleting that edge leaves a path
+whose relative-coordinate integral is $A^{n-1}$ by successive
+integration. Thus all local contractions together cost at most
+$\sum_{n\ge2}2n^2(C_1 JA)^n\le C(JA)^2$.
+
+\section{Two remote terminals}
+For terms that have left zero, keep the first remote annihilator
+and expand from the creator by the second identity, again continuing
+only at zero. There are now two possibilities. Set
+\[
+ Q(u)^2=\sum_{x\ne0}\eta_x|K_{0x}(u)|^2,\qquad
+ \mathbb E_\eta\int Q^2\le c A/2
+\]
+by (2), still conditional on $\eta_0=1$ and the potentials.
+
+If the creator contracts, the two ends of the zero-site chain
+(times $a,b$, possibly equal) connect to a single remote vertex
+at time $u$. After bounding the spin factors the remote sum and
+integral cost at most
+\[
+ \int\sum_{x\ne0}\eta_x|K_{0x}(a-u)K_{x0}(u-b)|\dd u
+ \le \int Q^2
+\]
+by symmetry and Cauchy--Schwarz. With $k$ additional zero vertices
+on the left and $l$ on the right of the mark the remaining kernels
+are two paths starting at the mark. Integration costs at most
+$\beta A^{k+l}$. Counting the mark and one remote interaction
+gives a total averaged bound $C\beta J^2 c A$ after summing
+the geometric series in $k,l$.
+
+If the creator also leaves zero, stop without contracting. For
+fixed time and spin indices sum each remote site into its terminal
+operator \emph{before} taking absolute values. The unevolved norms
+are bounded by $Q(a-u)$ and $Q(v-b)$ for the two remote times
+$u,v$, since $h$ is symmetric. All other insertions are at zero.
+The time-ordering bound thus costs at most
+$(\int Q)^2\le\beta\int Q^2$ for the remote part. The two paths
+give the same $\beta A^{k+l}$ and there are now two remote
+interactions, giving $C\beta^2 J^3 c A$ in total. The second
+expansion has vanishing remainder by the same geometric bound
+with just one integrated terminal norm $\int Q<\infty$.
+All constants here can absorb the fixed spin-index sums per vertex
+by choosing $C_1$ large enough.
+
+It follows that on $C_1JA<1/2$,
+\[
+ \mathbb E_\eta |C(\tau)-1/4|
+ \le C[(JA)^2+c\beta J^2 A+c\beta^2 J^3 A].
+\]
+On the complement use $|C(\tau)-1/4|\le1/2$ and Markov's inequality.
+On the good set $(JA)^2\le JA$; averaging (2) over disorder,
+integrating in $\tau$ with normalized measure and using spin
+rotation invariance for the three components proves (1).
+All estimates precede the thermodynamic limit.
+\end{document}
