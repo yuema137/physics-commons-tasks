@@ -1,0 +1,452 @@
+\documentclass{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,d}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\av}{\mathop{\rm av}}
+\title{Two-way edge transfer and the fifth-order cost of alignment}
+\author{}\date{}
+\begin{document}
+\maketitle
+For the
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/9216}{quantum-dot question}
+write $w=(1-x^2)v$, $e(x)=(v(x)+v(-x))/2$, $o=v-e$.
+The reduced weights are understood by continuity at the endpoints.
+For $h=v,e$ let $d_h$ be the outer factor of $h(\cos\theta)$,
+positive at zero, with $|d_h(e^{i\theta})|^2=h(\cos\theta)$.
+It and its reciprocal extend analytically past the closed disk:
+exponentiate half the constant plus the positive Fourier modes of
+$\log h(\cos\theta)$, which has exponentially decreasing coefficients.
+Write $v_\pm=v(\pm1)$, $e_0=e(1)$, $g=2\sqrt m$, and define
+\[
+ P_h(z)=\frac{g}{d_h(z)}
+ \left(\frac{d_h(1)}{1-z}+\frac{d_h(-1)}{1+z}\right),
+ \qquad H=P_v-P_e .
+\]
+Here $m$ is the single-edge infimum defined below. The result is
+\[
+ \boxed{\displaystyle
+ \lim_{n\to\infty}n^5(L_n^{\rm a}-L_n^{\rm f})
+ =\int_{-\pi}^{\pi}v(\cos\theta)|H(e^{i\theta})|^2
+ \frac{d\theta}{2\pi}\ \in(0,\infty).}
+ \tag{1}
+\]
+The poles cancel in $H$. This uses the outer-factor idea of
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/10035}{Qian's conditional result [Q]},
+but determines the normalization directly from $m$.
+I use the polynomial and leading-limit method of
+\href{https://github.com/DelicateNorman/aligned-dot-thermoelectric/blob/316a523bb9822cc161f0112658dea8905b44fd32/proof.tex}{Zhang and Cui [ZC, Sections 3--8]}
+and ideas of [Q, Sections 3,5,6] on exterior growth, high coefficients
+and the extra factor $1-x^2$. The
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/10046}{finite strictness result}
+is not used. The new argument uses two exact stationarity identities
+and two transfers in opposite directions. It needs no uniqueness,
+numerical trial, density regularity, residual estimate or Hessian bound.
+
+\section{Polynomial and leading-order facts}
+Set $u=1-x^2$, $I=(-1,1)$, $j(p)=p^2/(1+p^2)$ and
+\[
+ \mathcal L_h(p)=\int_\R uh\,[j(p)-\mathbf1_{\R\setminus I}]\dd x .
+\]
+The integrand is nonnegative. The free problem minimizes
+$\mathcal L_v$ over real degree $n$ polynomials, the aligned problem
+minimizes $\mathcal L_e$ over polynomials of parity $n$ and degree $n$.
+Here and below use positive leading coefficient for optimizers.
+For precision, the reduction of [ZC] works as follows. Unitarity and
+the constant end-to-end cofactor give transmission $(1+|p|^2)^{-1}$;
+alternating site signs give even transmission for zero diagonal.
+Each root $r$ admits
+$|x-r|^2=\lambda(x-\Re r/\lambda)^2+(\lambda-1)(1-x^2)$,
+where $\lambda$ is the larger root of
+$\lambda^2-(1+|r|^2)\lambda+(\Re r)^2=0$.
+Thus $\lambda\ge\max(1,|r|^2)$ and replacing factors improves both
+sides, puts all roots in $[-1,1]$ and preserves parity in the
+even-transmission case by pairing roots with opposite real parts
+and equal moduli (the roots of $p\bar p$ are negation invariant,
+and each conjugacy class there counts twice its multiplicity in $p$).
+
+Conversely factor $1+p^2=D\bar D$ on the real axis with $D$ having
+lower half-plane roots and the leading coefficient of $p$. The two
+port eigenvalues $(p\mp i)/D$ are products of upper-half-plane
+Blaschke factors after cancellation, of total degree $n$.
+Their Cayley transforms $-i(1-S_\pm)/(1+S_\pm)$ have distinct
+simple real poles with positive residues: the phase increases strictly
+by $2\pi$ per factor and the two values cannot coincide at a finite
+real point. In the physical port basis the two diagonal measures agree
+and the cross measure differs by signs. Its first $n-1$ moments vanish
+since the eigenvalues differ by $O(x^{-n})$ at infinity.
+Hence in the orthonormal polynomial basis of the normalized diagonal
+measure the two port vectors are multiples of the first and last
+vectors. Multiplication by $x$ is Jacobi with positive off-diagonals;
+the diagonal measure is symmetric for parity $n$ by
+$D(-x)=(-1)^n\overline{D(x)}$, giving zero diagonal. Inverting the
+Cayley transform gives the stated scattering law up to a port sign.
+For large $n$ minimizers exist: with roots confined, leading coefficient
+going to zero or infinity at fixed $n$ gives respectively the full
+outside or inside error by dominated convergence, whereas the optimal
+loss tends to zero as shown next. All degree $\le n$ variations are
+allowed at a minimizer; for parity $n$ and even weight the opposite
+parity variations vanish automatically.
+
+Define $m$ as the infimum of
+\[
+ \int_0^\infty y^3\{j(F(y))+1-j(F(iy))\}\dd y
+\]
+over real even entire functions bounded by $C_F e^{|\Im z|}$ with
+$F(iy)$ nonnegative and nondecreasing for $y\ge0$. The trial
+$\operatorname{sinc}(z/4)^4$ gives finiteness.
+For either optimizer $p=p_n$ with its corresponding weight $h$,
+\[
+ n^4\mathcal L_h(p)\longrightarrow m(h(1)+h(-1)),
+ \qquad n^4 uh[j(p)-\mathbf1_{\R\setminus I}]\dd x
+ \ \rightharpoonup\ m\sum_{\sigma=\pm1}h(\sigma)\delta_\sigma .
+ \tag{2}
+\]
+Here are the analytic details of the leading passage to be explicit
+about what is taken from [ZC]. At both edges set
+$F_{n,\sigma}(z)=\sigma^n p(\sigma\cos(z/n))$.
+Their complex growth is at most $\|p\|_{\infty,I}e^{|\Im z|}$
+by the Laurent polynomial maximum principle. If the suprema diverge
+with bounded scaled loss, divide by them and take a normal limit.
+The closest-edge scaled location of a maximum stays bounded:
+Bernstein gives normalized slope at most one, while scaled inside
+weight is comparable to $y^3\dd y$ up to $\pi n/2$.
+The normalized limit on that side is thus nonzero, forcing clipped
+loss tending to one almost everywhere on arbitrarily long fixed
+intervals, impossible. Thus the suprema are bounded. Both limiting
+profiles along a subsequence are admissible by root confinement.
+Changing variables to $\sigma\cos(y/n)$ and $\sigma\cosh(y/n)$,
+the scaled weights tend to $h(\sigma)y^3$. Fatou gives the lower
+bound separately at the two ends.
+
+For recovery smooth any finite-cost $F$ to
+$G(z)=F((1-d)z)\operatorname{sinc}(dz/12)^6$, $0<d<1/2$.
+Its cost converges by substitution and domination on both rays.
+Periodize $G$ with period $2\pi n$ and add its translate by $\pi n$
+times $(-1)^n$. By contour shifting only modes of order at most
+$n(1-d/2)$ occur. On $|\Re z|\le\pi n/2$ the other translates sum
+to $O_d(n^{-6}e^{(1-d/2)|\Im z|})$ by sinc decay.
+Add $\eps[\sin(kz/n)/(k\sin(z/n))]^4\cos((n-4(k-1))z/n)$,
+$k=\lfloor dn/16\rfloor$. This gives exact degree $n$ and the
+required parity in $\cos(z/n)$. The addition is bounded by
+$C_d\eps(1+y)^{-4}$ on the real half-window and below by
+$(\eps/2)e^{(1-d/4)y}$ on the imaginary ray, absorbing the translates
+there for fixed $\eps>0$. Exterior scaled weight is at most $Cy^3$
+by the simple zero and exponential decay of the physical weights.
+Dominated convergence, then $\eps\downarrow0$ and $d\downarrow0$,
+proves recovery. Thus every subsequential limit at either end
+minimizes, $m>0$ (the two nonnegative terms cannot both vanish),
+and no scaled loss escapes the two edge layers. This proves (2).
+
+\paragraph{Exterior estimate without identifying a profile.}
+Along any converging subsequence each limiting profile has
+$\limsup_{y\to\infty}y^{-1}\log F(iy)=1$. Otherwise for some
+$0<r<1$, the quadrant Phragm\'en--Lindel\"of principle applied to
+$e^{irz}F(z)$ in the two upper quadrants (order at most one, less
+than two), then reflection, gives $|F(z)|\le C e^{r|\Im z|}$.
+The admissible $F(z/r)$ would have cost $r^4m<m$.
+Consequently, along that subsequence for all large $n$,
+\[
+ \sigma^n p(\sigma\cosh(y/n))\ge e^{.99y}\quad(y\ge Y)
+ \tag{3}
+\]
+with fixed $Y$ for both sides. Indeed choose a fixed $y_0$ on each
+side with $F(iy_0)>C e^{.99y_0}$, $C>1$ a common supremum bound.
+As in [Q], $\log C-\log|\zeta^{-n}p(\sigma(\zeta+\zeta^{-1})/2)|$
+is positive harmonic outside the unit disk including infinity.
+The ratio of its values at $e^{y/n}$ and $e^{y_0/n}$ for $y\ge y_0$
+is at most $\tanh(y/(2n))/\tanh(y_0/(2n))\le y/y_0$ by Harnack.
+This proves (3). All subsequent limits may be taken along such
+subsequences; the final constants will not depend on the profiles.
+
+\section{High coefficients and a virial identity}
+Use the plain orthonormal Jacobi polynomials $\phi_j$ for $u\dd x$
+on $I$ and $\pi_j$ for $u^2\dd x$, positive leading coefficients.
+We use the classical
+\href{https://dlmf.nist.gov/18.11}{Mehler--Heine formula},
+Jacobi norms and the Gegenbauer integral
+(\href{https://dlmf.nist.gov/18.10}{DLMF Chapter 18}):
+\begin{itemize}
+\item $\|\phi_j\|_\infty\lesssim(j+1)^{3/2}$,
+$\|\pi_j\|_\infty\lesssim(j+1)^{5/2}$ on $I$; outside, multiply by
+$e^{jt}$ at $\pm\cosh t$. For fixed integer $k$,
+$n^{-3/2}\phi_{n-k}(\cos(z/n))\to J_1(z)/z$ locally uniformly.
+\item Multiplication by $x$ has off-diagonals tending to $1/2$ and
+zero diagonal in either basis. For $0<r<1$,
+$\phi_{n-k}((r+r^{-1})/2)/\phi_n((r+r^{-1})/2)\to r^k$
+for fixed $k\ge0$, with bound $C_r r^k$ for $0\le k\le n$.
+Also $\phi_n(\cosh t)\gtrsim e^{nt}$ for all $t\ge0$.
+Indeed the normalized Gegenbauer integral averages
+$(\cosh t+\sinh t\cos\theta)^n$ with density proportional to
+$\sin^2\theta$ for $\phi_n/\phi_n(1)$. Restrict to $\theta\le n^{-1/2}$
+for the lower bound; for fixed $t>0$ scaling $\theta$ by $n^{-1/2}$
+gives a positive constant times $e^{nt}n^{-3/2}$ before multiplying
+by $\phi_n(1)\asymp n^{3/2}$, by Gaussian domination.
+\end{itemize}
+Put $X=(z+z^{-1})/2$ and use $[\,]_k$ for Laurent coefficients.
+On the circle write $h=h(X)$; $\la\cdot\ra$ denotes normalized
+circle integral or constant coefficient. Reversing the degree index,
+put $p_k^{(n)}=n^{5/2}\int_I up\phi_{n-k}$ for $0\le k\le n$,
+zero otherwise. The half-variation is
+\[
+ \ell_h(q)=\int_\R uh\,p(1+p^2)^{-2}q
+ =\int_I uh\,p q-\mathcal N_h(q).
+\]
+For $\mathcal N_h$ the multipliers of $uhq$ are
+$p-p/(1+p^2)^2$ inside and $-p/(1+p^2)^2$ outside.
+For each fixed integer $k$,
+\[
+ n^{5/2}\mathcal N_h(\phi_{n-k})\to
+ h(1)g_++(-1)^k h(-1)g_- ,
+ \tag{4}
+\]
+where $g_\sigma$ depends only on the corresponding edge profile,
+not on $h$. Indeed insert the two compact edge limits and the Jacobi
+limits above. The inside multiplier is bounded by $2|p|^3$;
+$n^4\int_I u p^2=O(1)$ with tight edge layers by (2) and bounded
+supremum. The exterior tail is dominated by $Cy^3 e^{1.1y-2.97y}$
+by (3). This proves (4) and uniform boundedness of its left side
+for all $0\le k\le n$.
+
+For clarity, the matrix of multiplication by any analytic weight on
+$[-1,1]$ in either basis has entries $O(e^{-c|i-j|})$ by polynomial
+approximation, and its reversed entries at fixed indices $k,l$
+tend to $[h(X)]_{k-l}$ by the three-term recurrence.
+For a positive weight the inverses of all finite principal blocks
+also decay exponentially uniformly: conjugate by the diagonal
+$e^{\delta j}$; the change in operator norm is $O(|\delta|)$ by
+row and column sums, and the original lower bound is $\min h$.
+Use both signs of a small $\delta$.
+Stationarity $\ell_h=0$ through degree $n$ and (4) thus imply
+$\sup_{n,k}|p_k^{(n)}|<\infty$. Any coordinate limit $P(z)=
+\sum_{k\ge0}P_k z^k$ satisfies
+\[
+ [hP]_k=h(1)g_++(-1)^k h(-1)g_-\quad(k\ge0).
+\]
+The unique bounded-coefficient solution is
+\[
+ P=\frac{1}{d_h(z)}
+ \left(\frac{A}{1-z}+\frac{B}{1+z}\right),
+ \qquad A=d_h(1)g_+,\quad B=d_h(-1)g_- .
+ \tag{5}
+\]
+Indeed multiply the one-sided series by $d_h(z)$ first, then
+apply the upper triangular matrix of $d_h(z^{-1})$, inverted by
+the reciprocal series. Evaluation outside the interval via the
+Jacobi ratios gives $P(r),P(-r)\ge0$ for $0<r<1$ by root confinement.
+Taking residues in (5) shows $A,B\ge0$.
+
+To determine them use $q_j=x^j u p'$, $j=0,1$. Integration by parts
+gives
+\[
+ \ell_h(q_j)=-\tfrac12\int_\R (x^j u^2 h)'
+ [j(p)-\mathbf1_{\R\setminus I}]\dd x ,
+ \quad
+ n^4\ell_h(q_j)\to2m[h(1)+(-1)^{j+1}h(-1)] .
+ \tag{6}
+\]
+Here $j(p)$ denotes the loss fraction, not the index.
+The jump terms vanish. The ratio of the differentiated weight to
+$uh$ tends to $-4x^{j+1}$ at the ends and grows at most polynomially
+at infinity, so (2)--(3) justify the limit.
+Only degrees above $n$ contribute by stationarity.
+Write $d_h(z)=d_0+d_1z+\cdots$. From (4)--(5),
+the limits of $n^{5/2}\ell_h(\phi_{n+1})$ and
+$n^{5/2}\ell_h(\phi_{n+2})$ are respectively
+\[
+ -d_0(A-B),\qquad -d_0(A+B)-d_1(A-B).
+\]
+These are the missing terms of the upper triangular convolution
+at indices $-1,-2$. The top coefficient of $q_0$ at $n+1$,
+multiplied by $n^{3/2}$, tends to $-P_0/2$;
+for $q_1$ at $n+2,n+1$ the limits are $-P_0/4,-P_1/4$.
+This follows by leading coefficients and parity, with successive
+leading-coefficient ratios tending to $1/2$ in the lower-to-higher
+direction. Substituting $d_0P_0=A+B$ and
+$d_0P_1+d_1P_0=A-B$ gives respectively
+$(A^2-B^2)/2$ and $(A^2+B^2)/2$ on the left of (6).
+Hence $g_+=g_-=2\sqrt m=g$ independently of the minimizing profiles.
+In particular $P=P_h$.
+
+\section{Bulk control and finite corrections}
+One more consequence of stationarity is needed for the reverse
+transfer. In the $\pi$ basis for $u^2$ the reversed coefficients
+of $n^{5/2}p$ converge \emph{strongly} in $\ell^2$ to those of
+$(1-z^2)P_h/2$. Indeed $u\pi_j$ expands in $\phi_j,\phi_{j+2}$
+only by orthogonality and parity; its two coefficients tend to
+$1/2,-1/2$ by ratios of leading coefficients
+($\kappa_j(\phi)/\kappa_j(\pi)$ and
+$-\kappa_j(\pi)/\kappa_{j+2}(\phi)$). This gives coordinate
+convergence. To see tightness, for $\deg q\le n-2$ and
+$\int_I u^2q^2=1$,
+\[
+ \left|\int_I u^2 h p q\right|=|\mathcal N_h(uq)|=O(n^{-3}).
+\]
+Inside use Cauchy--Schwarz and $\int_I u^2p^6=O(n^{-6})$.
+In fact $up^2=O(n^{-2})$ pointwise: at angle $\theta$ with distance
+$t\ge2/n$ from the nearer endpoint, Bernstein's inequality gives
+an interval of length $\gtrsim |p(\cos\theta)|/n$ with at least
+half this modulus and angular weight comparable to $t^3$.
+Thus $|p(\cos\theta)|\lesssim1/(nt)$ by (2). For smaller $t$
+use the uniform bound. Outside, $|q(\pm\cosh(y/n))|\lesssim n^3 e^y$
+by the $\pi$ bounds and Cauchy--Schwarz, and the absolute weight
+$u^2h\dd x$ is at most $Cn^{-6}y^5\dd y$. Apply (3).
+Hence the scaled coefficients below the top two solve the principal
+multiplication system for $h$ with a right side of norm $O(n^{-1/2})$
+plus the contribution of the top two bounded coefficients.
+Exponential matrix and inverse decay give tightness as claimed.
+
+Write $p^r(x)=(-1)^n p(-x)$, $p_E=(p+p^r)/2$,
+$p_O=(p-p^r)/2$. Their top series are the corresponding even and
+odd parts of $P_h$. By strong convergence and the Jacobi recurrence,
+for $a,b$ any of these components and $l$ analytic on the interval,
+\[
+ n^5\int_I u^2 l\,a b\longrightarrow
+ \la(1-X^2)l(X)\Re(P_a\overline{P_b})\ra .
+ \tag{7}
+\]
+Indeed $|1-z^2|^2/4=1-X^2$ on the unit circle.
+
+We give details of how fixed top-mode corrections affect the loss.
+For a real polynomial $D=\sum D_kz^k$ let
+$\delta p=n^{-5/2}\sum D_k\phi_{n-k}$ (bounded coefficients
+converging to $D_k$ are also allowed). Consider the following
+base polynomials $q$ and target weights $l$:
+\[
+ (q,l)=(p_{\rm a},v),\qquad
+ (q,l)=(p_E\pm x p_O,e)\quad\text{for }p=p_{\rm f}.
+\]
+The second pair has parity $n$ and degree at most $n$ since
+$p_O$ has degree at most $n-1$.
+In this notation $p_{\rm a},p_{\rm f}$ are the two optimizers.
+Let $Q$ be the top series of $q$, respectively $P_e$ or
+$(P_v)_E\pm X(P_v)_O$. This follows from the recurrence; the odd
+series has no constant term. Define the pairing with real coefficients
+\[
+ (Q,D)_l=\sum_k D_k[l(X)Q]_k,\quad
+ N_l(D)=g\{l(1)D(1)+l(-1)D(-1)\}.
+\]
+Here multiplication with the bounded two-sided coefficient sequence
+is by absolutely summable convolution, not by pointwise integration
+of a pole. The pairing extends to exponentially decreasing $D$.
+For finite-energy series write $\|D\|_l^2=\la l(X)|D|^2\ra$.
+
+Whenever $q+\delta p$ has degree at most $n$ and the required parity
+in the aligned case, there is a further arbitrarily small top
+perturbation as specified below giving an admissible trial of loss at most
+\[
+ \mathcal L_l(q)+n^{-5}
+ \{2(Q,D)_l+\|D\|_l^2-2N_l(D)+o(1)\}.
+ \tag{8}
+\]
+In the reverse transfer the uncorrected $q$ may have exterior zeros.
+To avoid any reliance on their tails, in (8) and in the uncorrected
+base comparisons below \emph{omit exterior portions $y>40\log n$}
+from all base losses. By (3) this changes optimal losses by
+$o(n^{-5})$.
+
+Here is a verification. Add a random multiple of $\phi_n$ with
+coefficient uniform on $[-n^{-10},n^{-10}]$. The degree is exact
+almost surely. Outside the cutoff the expected transmission is at
+most $C n^{10}e^{-y}$ by the lower bound on $|\phi_n|$ and
+$\int_\R(1+t^2)^{-1}\dd t=\pi$. The expected tail is $o(n^{-5})$
+so some choice works. On the retained parts all estimates are uniform
+in this perturbation, which has zero limiting scaled coefficient.
+
+On the inside, expand the quadratic part exactly by the matrix
+convergence above. The nonlinear first variation is (4) with weight
+$l$ and both edge constants $g$: for the two reverse bases the
+profiles are copies of the chosen right or left edge, with sign
+$(-1)^n$ at the left. Tightness of the inside $n^4u q^2$ follows
+from bounded mixing of $p,p^r$. The remaining nonlinear second
+variation is bounded by
+$C\int_I u(q^2+\delta p^2)\delta p^2=O(n^{-6})$
+since $\|\delta p\|_\infty=O(n^{-1})$ and
+$\int_I u\delta p^2=O(n^{-5})$.
+On the retained exterior the reverse bases differ from the chosen
+edge polynomial (reflected with sign if necessary) by
+$O(n^{-2}y^2 e^y)$ by the complex bound and the factors $(1\pm x)/2$.
+The corrections are $O(n^{-1}e^{1.1y})$, or more precisely
+$O(n^{-1}e^{(1+C_D/n)y})$ for fixed modes. Thus beyond fixed $Y$
+the entire interpolation segment has modulus at least
+$e^{.99y}/2$ for large $n$, since $y\le40\log n$.
+The exterior contribution to the first variation follows by the same
+domination as (4); the second-order error is $O(n^{-6})$ using
+$|j''(p)|\lesssim(1+|p|)^{-4}$. This proves (8).
+
+\section{The two transfers}
+Write $P=P_v$, $U=P_e$, $H=P-U$, and
+$\alpha=(v_+-v_-)/(2e_0)$, $\lambda_\pm=(1\pm\alpha)/2$.
+The aligned polynomial has $\mathcal L_v(p_{\rm a})=L_n^{\rm a}$
+by parity. In (8) correct it by longer and longer finite initial
+segments of $H$, always taking $n\to\infty$ first. By the one-sided
+equations in Section 2, $(P,H)_v=N_v(H)$. Hence
+\[
+ \limsup n^5(L_n^{\rm f}-L_n^{\rm a})\le-\|H\|_v^2 .
+ \tag{9}
+\]
+
+Conversely start at the free optimizer and average the costs of
+$q_\pm=p_E\pm xp_O$ with weights $\lambda_\pm$.
+These need not describe the same trial; the aligned infimum is
+bounded by the weighted average of the two corrected trials.
+The change of the uncorrected, exterior-truncated costs from the
+free one, multiplied by $n^5$, tends to
+\[
+ B=\la e(X)(X^2-1)|P_O|^2+
+       2(\alpha Xe(X)-o(X))\Re(P_E\overline{P_O})\ra .
+ \tag{10}
+\]
+For the inside quadratic terms expand the squares, use parity and
+apply (7), since $\alpha xe-o$ vanishes at both ends.
+For the nonlinear remainder $j(p)-p^2$, pair $x$ with $-x$ for
+$0\le x\le1$. At $x=1$ the mixing and weights reproduce exactly the
+two source values and weights, as an algebraic identity for any
+pair of amplitudes. Away from one the error in this identity is
+bounded by $C(1-x)(|p(x)|^4+|p(-x)|^4)$ by the cubic derivative
+bound for the remainder. After multiplication by $u$ the integral
+is $O(n^{-6})$ by $up^2=O(n^{-2})$ and (2).
+Outside, the same pairing has weight mismatch $O(y^2/n^2)$ and
+amplitude mismatch $O(y^2e^y/n^2)$; (3) and the retained-segment
+bound used in (8) give integrated error $O(n^{-6})$.
+
+Put $R_\pm=H_E\pm XH_O$. These are even power series with
+exponentially decreasing coefficients, and
+$Q_\pm=U+R_\pm$. Apply (8) with $D_\pm=-R_\pm$, by finite truncation
+as in (9). The corrections change (10) by
+\[
+ \sum_{\pm}\lambda_\pm
+ \{-2(U,R_\pm)_e-\|R_\pm\|_e^2+2N_e(R_\pm)\}.
+ \tag{11}
+\]
+For transparency, the cancellation of pole terms is
+\begin{align*}
+ B&=\sum_\pm\lambda_\pm
+ \{2(U,R_\pm)_e+\|R_\pm\|_e^2\}
+ -2(U,H)_v-\|H\|_v^2,\\
+ \sum_\pm\lambda_\pm N_e(R_\pm)&=N_v(H).
+\end{align*}
+For the first identity expand the square terms using parity;
+the remaining linear term is
+$2(U,(\alpha Xe-o)H_O)_1$.
+This equals its ordinary circle integral in (10) because the
+multiplier vanishes at both poles: replace $U(z)$ by $U(rz)$,
+$r\uparrow1$, and use dominated convergence after cancellation.
+For the second use $R_\pm(1)=R_\pm(-1)=H(\pm1)$.
+Thus (10) plus (11) equals $\|H\|_v^2$ by $(P,H)_v=N_v(H)$.
+This gives the reverse inequality to (9) and proves the limit.
+
+Finally $H=0$ would force $d_v/d_e$ to be affine by the explicit
+formula for $P_h$ and evenness of $d_e$. Hence $v/e$ would be
+affine in $x=\cos\theta$. Both reduced weights are positive
+real analytic on the whole real line by the given Fermi formula
+with removable endpoint zeros. Since $0<v/e<2$ everywhere, such
+an affine function would be constant, contrary to $v_+\ne v_-$:
+for $f(t)=(1+\exp t)^{-1}$ we have $8v_+=f(2)-f(3)$
+and $8v_-=f(1)(1-f(1))$, strictly larger since $-f'$ decreases
+on the positive axis.
+This proves strict positivity and completes (1).
+\end{document}
