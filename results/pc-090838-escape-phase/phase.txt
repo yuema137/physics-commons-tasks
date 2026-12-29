@@ -1,0 +1,173 @@
+Phase resolution of the outer escape threshold on fixed spatial three-body levels
+
+Partial result for Physics Commons PC-90838 (proposal 5728).
+For every positive mass triple, e<0 and nonzero vector j, at every
+sufficiently large Jacobi radius R in any specified channel there are two
+outgoing states on the exact (e,j) level having identical outer position
+and velocity, identical circular osculating inner orbit and identical
+instantaneous interaction energy. One escapes directly and hyperbolically,
+the other returns to R. Both are collision free through these events.
+The separation of their direct thresholds in radial kinetic energy is
+asymptotic to a strictly positive constant times R^(-9/2) in absolute
+value. This distinction persists in relative open sets (not requiring
+the equalities between the two states in those sets).
+
+We give the threshold through error O(R^(-6)), uniformly even as inner
+angular momentum tends to zero. It gives a necessary outer restriction
+on any open set disjoint from forward escape. Return is NOT a proof of
+permanent confinement. Density on a whole level remains open here.
+
+Input. Use the partial solution in OpenRSI-Foundation/physics-commons
+issue 11261, specifically
+https://github.com/bochencs/pc90838-three-body-quantitative-escape-analytic-accessibility/blob/7f5def65819681990dc3ad183adb3969d577ddb5/modules/PROOF-90838.md
+(called B below), sections 2-4. We use its local direct parabolic graph
+and sign theorem, not a claim about the dynamics after return. In its
+mass-normalized Jacobi variables x,y with velocities u,v write
+
+  d=|x|, l=|y|, n=y/l, p=n.v, G=x cross u, L=y cross v,
+  H=h+E-V, h=|u|^2/2-a/d, E=|v|^2/2-kappa/l, J=G+L.
+
+Here a,kappa>0 and the two distant potentials sum to kappa/l+V.
+For bounded x, V=O(l^-3) with one additional inverse power per y
+derivative, including after boundedly many x derivatives, by the
+convergent multipole expansion. Fix compact negative inner energies and
+bounded L. At l=R hold x,u,n,L fixed when varying p, so v=p n+L cross n/R.
+B, sections 4.1-4.3, supplies a regularized direct parabolic threshold
+p_* near sqrt(2 kappa/R), uniformly on these compact regularized data.
+For sqrt(R)p in a sufficiently small fixed neighborhood of sqrt(2 kappa)
+the larger side escapes directly hyperbolically and the smaller side
+turns and returns. Varying p for this comparison need not preserve H;
+the states tested below themselves have the prescribed H and J.
+
+Formula. Use < > for physical-time average along one unperturbed inner
+Kepler period with y frozen. Set W=<V>. Let P be the vector periodic
+primitive of grad_y(V-W) along that same motion, normalized by <P>=0.
+Thus W and P use only the initial osculating ellipse, not the unknown
+outgoing three-body solution. With v_*=p_* n+L cross n/R we have
+
+  p_*^2/2 + |L|^2/(2R^2) - kappa/R
+       = W(x,u,y) + v_* . P(x,u,y) + O(R^-6).                 (1)
+
+Equivalently test
+
+  B0 = E - W - v.P .
+
+For some uniform C, B0>C R^-6 implies the larger side, and B0<-C R^-6
+the smaller, since its p derivative is p-n.P>0 in this window. On the
+physical level every point of the strict larger side lies in the closure
+of forward escape, even if a future binary collision occurs: use density
+of complete states on the exact level (B sections 2.1-2.3) and openness
+of this test. The time-reversed restriction also holds for the complement
+of the same closure by B Theorem 1 (time reversal changes j to -j).
+Thus an escape-free open set must satisfy B0<=C R^-6 wherever the test
+applies, including after any finite collision-free flow segment by local
+invertibility. For the reversed test the initial data are time reversed.
+
+Proof of (1). We give details on uniform averaging because physical
+velocity u is unbounded near binary collision. Use the regularized
+variables of B (8)-(9):
+
+  Z=(x,d,d u,x.u,G,A,h),  A=u cross G-a x/d,  dt=d dtau.
+
+For the frozen inner Kepler problem its tau derivative D0 rotates the
+pairs (x+A/omega^2,d u/omega), (d-a/omega^2,x.u/omega) with angular
+speed omega=sqrt(-2h), holding A,G,h constant. The physical average
+is consequently the integral in rotation angle weighted by d, divided
+by 2 pi a/omega^2. For any smooth zero-physical-mean function f on
+these variables, integrating d f/omega in rotation angle and subtracting
+the physical mean gives the unique zero-mean primitive Q with D0 Q=d f.
+These operations are smooth with bounded derivatives on the compact
+regularized ranges, preserving powers of l and the y derivative bounds:
+integrate over a fixed angle interval from the given state, using the
+displayed rotation, with no division by d. In particular P=O(l^-4).
+All bounds on functions of Z below include first derivatives, or any
+fixed finite number as needed. By B (9) the actual inner tau vector
+field is D0+F, where F=O(l^-3) smoothly, and
+
+  y'=d v,  v'=d (g+T),  g=-kappa y/l^3,  T=grad_y V.
+
+Here primes denote tau derivatives; F acts as a derivation. Since
+D0 W=0 and D0 P=d(T-grad_y W), differentiation gives
+
+  B0' = N - d T.P - v.(F P),
+  N = -F W - d g.P - d sum_ij v_i v_j partial_{y_j} P_i .    (2)
+
+With y,v frozen, N has zero unweighted angle mean. For the last two
+terms this follows from <P>=0 and differentiation at fixed inner state.
+For the first, away from radial ellipses F W=d {W,-V}_inner with the
+canonical bracket acting by {f,h}=df/dt along Kepler. The Hamiltonian
+flow generated by W commutes with that of h since W is invariant.
+It preserves h and hence the period, so averaging {W,V} gives
+{W,<V>}={W,W}=0 (differentiate the period integral along this commuting
+flow). This proves the required cancellation, also at radial ellipses
+by continuity of F W in regularized variables and density. No uniform
+estimate on derivatives in singular physical Kepler coordinates is used.
+
+Therefore N has a bounded periodic primitive U with D0 U=N: use ordinary
+angle integration of N/omega and subtract its angle mean, with y,v held
+fixed. From (2), U is a sum of terms O(l^-6) independent of v and terms
+quadratic in v with coefficients O(l^-5). Each y derivative gains one
+inverse power. Along the parabolic graph |v|=O(l^(-1/2)), so
+
+  U=O(l^-6),  grad_v U=O(l^(-11/2)),  grad_y U=O(l^-7).
+
+Subtract U' from (2). The remaining terms are O(l^(-15/2)):
+T.P=O(l^-8), v.(F P)=O(l^(-15/2)), F U=O(l^-9), and the two
+outer derivatives of U give O(l^(-15/2)). These are tau estimates.
+On the parabolic branch p is comparable to l^(-1/2) by integrating
+d(p^2)/dl=2 dp/dt=-2 kappa/l^2+O(l^-3) from infinity, using bounded L.
+Inner energies stay in a compact negative interval by conservation.
+On each dyadic shell [s,2s] the physical duration is O(s^(3/2)), and
+the tau duration is O(1+s^(3/2)): on fixed sufficiently long tau
+blocks the integral of d is bounded below by a positive constant
+by the frozen oscillator mean a/omega^2 and O(s^-3) perturbation
+on a fixed block (Gronwall). Hence the integrated remainder from R
+is O(R^-6). Both B0 and U tend to zero at infinity, giving (1).
+
+Phase splitting on every level. Fix unit n perpendicular to j and put
+t0=(j/|j|) cross n. Use a circular inner state of radius b near
+b0=-a/(2e), phase theta in the (n,t0) plane,
+
+  x=b(cos(theta)n+sin(theta)t0),
+  u=sqrt(a/b)(-sin(theta)n+cos(theta)t0).
+
+Then G=sqrt(a b) j/|j|, L=j-G and angular speed w=sqrt(a/b^3).
+Choose theta=+pi/4 and -pi/4. The exact V is identical since d and
+x.n coincide; W is identical by circular averaging. At either phase
+impose E=W by choosing the positive radial root and solve
+
+  -a/(2b)+W-V=e.
+
+There is a common b=b0+O(R^-3) by the implicit function theorem at
+1/R=0 (derivative a/(2b0^2)>0). Thus even v is identical and the
+data are on the exact level. The quadrupole is
+
+  V=c [3(x.n)^2-d^2]/(2R^3)+O(R^-4),  c>0:
+
+indeed the distant terms have form sum_i c_i/|y-alpha_i x| with
+c_i>0 and c=sum_i c_i alpha_i^2. The oscillating part at this order
+is 3 c b^2 cos(2 theta)/(4R^3). Taking its radial derivative then
+the zero-mean time primitive yields
+
+  n.P = -9 c b^2 sin(2 theta)/(8 w R^4)+O(R^-5).
+
+The transverse contribution to v.P is O(R^-5), while
+p=sqrt(2 kappa/R)+O(R^(-3/2)). Hence B0 at the two data equals
+plus and minus 9 c b0^2 sqrt(2 kappa)/(8 w0 R^(9/2)) + O(R^-5),
+respectively, w0=sqrt(a/b0^3). Formula (1) gives the claimed threshold
+separation with twice this leading coefficient (p_* has the same
+leading expansion by (1)). In particular dropping the phase term
+cannot give a uniform little-oh of R^(-9/2) error.
+
+Finally these examples need no collision deletion. Until return or along
+direct escape the pair stays bounded by negative total energy and
+continuity of the exterior channel. Its torque is O(l^-3) in physical
+time. The time on a dyadic shell [s,2s] is O(s^(3/2)) even at a turn:
+the radial acceleration is <=-c1/s^2 there, so on each monotone piece
+of duration T the displacement is at least c1 T^2/(2s^2), by integrating
+from the slower end. Bounded L follows from J and d|u|<=C sqrt(d).
+Summing gives |G-G_initial|=O(R^(-3/2)), keeping G bounded away from
+zero and precluding collision. The same bounds hold for nearby data
+with a positive lower bound on |G_initial|. Strict signs persist, and
+the returning crossing is transverse. This proves the stated openness
+without deciding what happens after reentry.
