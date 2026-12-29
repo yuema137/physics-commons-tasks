@@ -1,0 +1,157 @@
+An acceleration bound at the vacuum edges of periodic Einstein-Vlasov stars
+
+PC-90297, partial result. I use the full classical assumptions of
+OpenRSI-Foundation/physics-commons issue 2870. This does not construct
+a pulsation or exclude all pulsations. It strengthens the instantaneous
+period restriction of Yu and Qian, submission 3711, Section 3.3,
+strictly at the stellar edge for every finite positive period. The
+allowed overshoot above their static compactness constant is at most
+quadratic rather than linear in the short-period limit. The result
+also applies at the inner end of a persistent vacuum gap. At the
+other end there is a period-independent bound. Neither edge has to
+be a differentiable curve or follow one particle.
+
+1. Statement
+
+Let P be the uniform orthonormal momentum cap, M the ADM mass and T
+the period in time normalized at infinity. Write
+
+ V=P/sqrt(1+P^2),  Omega=V^2,  B=1-(1+2 Omega)^(-2),
+ H(x)=2(1+Omega)sqrt(1-x)/(1+sqrt(1-x))-1.
+
+Take a=M and R(t) the outer spatial support radius. Use tau=t, S=T.
+Alternatively, take 0<a<M and assume that for every t the set
+{r:m(t,r)=a} is a nontrivial closed interval [R(t),L(t)].
+Use d tau=A(t) dt, where A=exp(mu+lambda) anywhere in that gap,
+and S the increment of tau over one period. Thus S<=T. Put
+
+ q(r)=1-2a/r,  y(r)=r+2a log(r/(2a)-1),  r>2a,
+ h(Y)=H(2a/y^{-1}(Y)),  R0=min R,  X=2a/R0,  g=a/R0^2.
+
+The following function on 0<=s<=S/2 rounds the top of the
+constant-speed comparison used in submission 3711:
+
+ W(s)=integral_0^s min{V, tanh(g(S/2-u))} du.
+
+With tau=0 chosen at any minimum of R, we have
+
+ y(R(tau)) <= y(R0)+W(min{tau,S-tau}),        0<=tau<=S,     (1)
+ (2/S) integral_0^{S/2} h(y(R0)+W(s)) ds > 0.               (2)
+
+These hold also with g replaced by 1/(4a). With that replacement
+(2) has a unique limiting equality X=X_c in (0,1), and X<X_c.
+Even this looser X_c is strictly smaller than the limiting value
+from the speed tent Vs with the same S: W<=Vs with strict inequality
+on a positive-length interval, and h is strictly increasing, with
+limits -1 and Omega. Both tests decrease continuously from positive
+to negative as X goes from 0 to 1. Replacing S by T in the test
+only weakens it (rescale s and u by S).
+
+For fixed P, using the original g in (2) gives
+
+ X <= B + B^4(1-B)(S/a)^2/96 + O_P((S/a)^4).               (3)
+
+For comparison the speed tent test at length S has limiting equality
+B + V B^2(1-B)(S/a)/8 + O_P((S/a)^2). These compare necessary
+conditions; no optimality among solutions is claimed.
+
+At the outer end of a persistent interior gap one also has
+
+             L(t) >= 2a+a/Omega    for every t.              (4)
+
+In particular no such gap can have its outer end at or inside 3a.
+
+2. Contact kinematics
+
+The support means the closure of the positive phase set, projected
+to radius. By nonnegativity and continuity its extreme radii adjacent
+to the indicated vacuum are exactly the endpoints above. The
+classical characteristic flow transports this closed support, by
+transport of positivity, continuity and invertibility. In a gap the
+field equations give constant m=a and spatially constant mu+lambda
+since (mu+lambda)_r=4 pi r exp(2 lambda)(rho+p), p radial pressure.
+This also gives A<=1 by normalization; exterior A=1. All matter
+moments vanish at either endpoint by continuity.
+
+For precision, both endpoints are locally Lipschitz: the inequality
+|m_t|<=V exp(mu-lambda) m_r<=V m_r follows from the flux equation
+and the momentum cap. Comparison along lines of slope +/-V transports
+the inequalities m>=a and m<=a in the corresponding directions,
+giving the bound for their first and last radii, respectively
+(use m>=M alone at the exterior). Thus locally a fixed intermediate
+radius remains in the gap and defines a smooth enough clock (A is
+C^1). Particles at an endpoint remain on its matter side for a
+short time in both directions: they cannot cross that intermediate
+radius immediately, and the open gap is disjoint from support.
+The exterior case needs no intermediate radius.
+
+In the clock tau the radial metric at the edge, including first
+derivatives, is Schwarzschild with coefficients -q,1/q. Indeed this
+holds throughout the adjacent open vacuum and extends by continuity.
+Only the jet at the point of contact is used. For a touching support
+characteristic let Y_p=y(r_p), E=sqrt(1+w^2+ell/r_p^2) and v=w/E.
+At contact (primes in tau)
+
+ Y_p'=v,   Y_p''=(1-v^2)[-a/r_p^2+q(r_p) ell/(r_p(r_p^2+ell))].  (5)
+
+In fact r_p'=q v and w'=q ell/(r_p^3 E)-a E/r_p^2 at the point,
+by the standard Vlasov characteristics (Rein, Section 2.3).
+The coefficient multiplying v in Y_p' is exp(mu-lambda)/(A q)
+with q evaluated at r_p; it equals one with zero first derivatives
+there. Differentiating w/E gives (5), including at v=0.
+
+Set Y=y(R). At differentiability points a particle touching R
+has Y_p<=Y locally with equality there, so Y'=v. Thus Y is
+V-Lipschitz in tau by absolute continuity. In particular, if a
+smooth function touches Y from above, it touches a particle from
+above and its second derivative is at least -g(1-v^2). At a
+minimum of L the opposite contact holds: a touching particle has
+a local minimum of radius, hence v=0 and Y_p''>=0. Now
+ell/(r_p^2+ell)<=Omega there by the cap. Substitution in (5)
+gives (4).
+
+3. Comparison and averaging
+
+Subtract the right side of (1) from Y. A positive maximum would
+be interior. On the initial linear segment of W the difference
+is nonincreasing from zero, and symmetrically at the final end
+it is nondecreasing to zero. Thus a positive maximum is strictly
+in the rounded region, including possibly the midpoint. There the
+comparison curve U is smooth with U''=-g(1-U'^2), also across
+the midpoint by oddness of tanh in its argument. At a positive
+maximum, translate U vertically to touch Y. A touching particle
+has r_p>R0 and v=U', so (5) gives Y_p''>U'', impossible. This
+proves (1) without differentiating an envelope twice.
+
+Use the moving-mass identity of Yu and Qian, submission 3711,
+Section 3.2, equation (8): a integral A H(2a/R) dt is strictly
+positive. Its hypotheses are precisely the periodic regular
+Einstein-Vlasov assumptions here, with the first radius attaining
+a, including a=M. The endpoint pressure and flux vanish and the
+positive bulk term includes the integral of
+(1+Omega) exp(mu+lambda)(1-sqrt(1-2m/r))^2/(2 sqrt(1-2m/r))
+over r<R, positive since m tends to a>0 there. In our clock this
+says the average of h(Y) is positive. Monotonicity and (1) give
+(2). This use of the field equations is essential; an arbitrary
+prescribed time-dependent interior is not being considered.
+
+Finally, let e=S/a. For small e the cap is inactive since gS<=e/4.
+Uniformly, W(s)=g(Ss-s^2)/2+O(a e^4), with half-period mean
+g S^2/12+O(a e^4). To bound X it suffices to consider X>=B.
+Positivity forces y(R0)+max W>y(2a/B), hence X-B=O(e^2)
+since d(2a/r)/dy=-x^2(1-x)/(2a) for x=2a/r. Taylor expanding
+the mean in (2) about B now gives
+
+ H'(B)[X-B-B^2(1-B)g S^2/(24a)] + O_P(e^4) > 0.
+
+Since H'(B)<0 and ag=X^2/4, this proves (3). The analogous
+first-order expansion with mean VS/4 gives the stated comparison.
+
+References
+
+Liang Yan, problem 2870, https://github.com/OpenRSI-Foundation/physics-commons/issues/2870
+H.-M. Yu and Q. Qian, submission 3711, https://github.com/OpenRSI-Foundation/physics-commons/issues/3711
+Proof: https://github.com/hmyuuu/OP/blob/main/problems/PC-090297-periodic-einstein-vlasov-obstructions/proof.md
+G. Rein, Stability and instability results for equilibria of a
+(relativistic) self-gravitating collisionless gas -- A review,
+https://arxiv.org/abs/2305.02098
