@@ -1,0 +1,160 @@
+Closed strokes: stationary time and rigidity in the single-descent comparison
+
+Partial result for https://github.com/OpenRSI-Foundation/physics-commons/issues/3579
+in its original stride 2/3, d=1/4, two-phase compression normalization.
+
+Comparison and credit. D. Titov, https://github.com/OpenRSI-Foundation/physics-commons/issues/4185,
+https://github.com/DTitovAI/physics-commons-research/blob/4f368d2663ba58e73db178f032feac389c05101e/pc-90450-closed-strokes/proof.md
+(T below), proves the unrestricted strict lower bound above 18.5055.
+T Sec. 8 reaches C assuming a single distinct rational descent per
+height a.e., inverse speed p>=2, AND zero stationary time on almost
+every weighted path. We use T's compactness, multiplier and estimates
+and adapt its positive-part comparison (credit under CC BY 4.0).
+
+Claim. For any finite scaled-cost subsequential limit E and corresponding
+mean-labelled limiting family of T Secs. 2-4, the first two conditions
+alone imply E>=C. Even arbitrary waiting, including singular continuous
+occupation and simultaneous waiting at other paths' turning points,
+cannot buy an advantage in this class. Moreover E=C forces the entire
+limiting family, up to time translation: for every minimum x the range
+is [x,x+d], the rising speed is one, and descent follows a common clock
+with inverse speed p*=1/s from T Sec. 7. This is rigidity of limiting
+paths, not of their smooth approximants. Multiple descents or p<2 on
+a positive-measure set remain open. No unconditional improvement claimed.
+
+Inputs. Time is a circle of length one. The paths Y(z,t) are continuous
+jointly, ordered in their mean z, absolutely continuous in t. Write
+w=sech^3, W(y)=sum_j w(y+jd), s=sqrt(1-lambda/W) with mean 1/s equal
+to 3 on a cell. Use T's minimum measure mu, pushing to m(x)dx under
+x=min Y, with
+  integral m=lambda, integral_[y-d,y] m=phi(y)=w(y)(1-s(y)^2),
+  0<m(x)<=5.6 w(y) for x<=y<=x+d.
+These are T Secs. 4,7,8. The continuous nondecreasing minimum map
+has only countably many multiple-preimage values, so we use x as label
+mu-a.e. Write X=max Y. At almost every time a group at y has mass
+R<=phi(y). Positive-mass groups have rational mean representatives
+with matching velocities a.e.; off these groups velocity is one
+dt dmu-a.e. (T Sec. 4). T (4) gives
+  4E/(3 pi) >= integral dt sum_distinct rational positions w(y)(1-v)^2.
+All costs below are charged to this one sum, never per path.
+
+Descent clocks. Every nonconstant rational path descends monotonically
+from maximum to minimum and rises monotonically back: by the area
+formula its negative variation equals its range length, since almost
+every interior level has just one downward crossing. This holds also
+for mu-a.e. path, whose negative times match rational representatives
+a.e.; exceptional times have null images by absolute continuity.
+Constant paths carry zero mu-mass: distinct constant positions in any
+compact interval are finite by T (4) applied to arbitrary finite
+selections. Denote by O the union of the open rational ranges. It
+contains every open range by continuity and has full measure by T (5).
+
+On the open range of such a path, record at height y the closed interval
+of times of descent through y, including any hold there. Denote its
+end (departure toward lower levels) by e(y). These data agree on
+overlaps: at a.e. common height the descending times agree modulo one;
+the two one-sided limits from strictly lower and higher levels give
+the end and start, respectively, even at jumps. This follows by lifting
+each monotone descent arc to real time and taking limits on a dense
+set; the interval has length less than one. Thus there is a common
+graph G on O, a countable union from the rational paths, and a common
+locally finite descent occupation measure rho on O. Indeed on each
+open range this is the pushforward of descending time restricted to
+interior heights, determined on intervals by the clock differences.
+By the area formula rho=p dy+nu, with nu the pushforward of stationary
+descending time, singular since zero-derivative sets have null image.
+In particular a(y)=rho({y}) is the hold length; set a=0 outside O.
+All clocks and measures here can be taken Borel by monotone inversion
+on the countable charts. The measurable path choices use the monotone
+inverse of the minimum map and first/last hitting times on the arcs.
+
+Allocate each path's interior descent, including its stationary part,
+to G. Allocate also the last l=min(a(X),time spent at X) units of
+its maximum hold to G. In fact if X belongs to O its departure is
+e(X) by the lower one-sided limit, so this suffix lies on G. Leave
+the entire minimum hold on the rise (the countably many x with
+a(x)>0 are null for the minimum measure). Call all remaining time
+the rise. At interior levels rising times are disjoint from G, since
+the very same path has the entire common descending interval there.
+At the maximum the retained hold is outside G except possibly at
+endpoints. At the minimum the same holds a.e. by the upper one-sided
+limit and a(x)=0. In particular stationary mass on G and stationary
+mass on the retained rise do not share a charge. These assertions
+are modulo dt dmu null sets; endpoints of holds pose no problem.
+
+At each position on G charge its mass times (1-v) and additionally
+w(1+s)^2 v_- where v_-=max(-v,0). For v<=0 this fits by
+  w(1-v)^2 - R(1-v) - w(1+s)^2 v_-
+    = w(|v|-s)^2 + (phi-R)(1-v).
+G has nonpositive velocity a.e. by its countable description and
+agreement of derivatives at contacts. All rational negative events
+are on G a.e. Their additional charge integrates to integral w(1+s)^2 dy
+by the unique crossing assumption. It remains to cover the integrated
+mass times (1-v) on the retained rises.
+
+Occupation comparison. For a fixed good path let r be elapsed retained
+rise time starting on arrival at the minimum. While traversing the
+rise at height y put
+  b=r+rho((x,y)),  A=y-x+rho((x,y)),  D=b-A=r-(y-x).
+At a hold use these formulas throughout the hold; only AFTER the hold
+insert the atom of rho at y, and never insert an endpoint atom.
+Thus b starts at 0 and ends at B=1-l. At any interior rising encounter
+b is precisely time elapsed since e(y) modulo one: the descending
+duration from departure at y to arrival at x is rho((x,y)).
+The same formula holds on the retained maximum hold if X in O.
+If X outside O, departure is still uniquely determined from below
+for all paths ending there (their open ranges overlap near X).
+At a minimum use the limit from above, agreeing with e(x) when
+x in O and a(x)=0. Hence b is common at a shared rising position,
+also for stationary groups, a.e. in the group integration. At levels
+outside O only maxima matter since minima there have zero measure.
+
+Set k=.95, h(b)=1/(1-k(1-b)). On the rise,
+  integral (1-v) dr = D_end <= h(B)(D_end)_+
+    <= integral [ h(b) 1_{D>0}(1-v) - k h(b)^2 D_+ (1+p(y)v) ] dr.   (1)
+Use p v=0 at v=0. To justify the last step, D is absolutely continuous,
+while b is increasing, with jumps inserted as above. Its derivative
+measure dominates (1+p(y)v)dr by monotone substitution for the
+absolutely continuous part of rho (the remaining cumulative function
+is increasing). Thus the product rule for h(b)D_+ gives the displayed
+upper bound: the singular continuous part of dh is nonpositive,
+and each jump contributes D_+ times a nonpositive increment. Equivalently
+one may take right-continuous versions at the countably many jumps.
+No inverse of a rising arc was assumed absolutely continuous. All
+terms are integrable against mu since h<=20, D_+<=1, total rise
+variation <=d and integral (1+pv)dr<=1.
+
+At a common rising position restrict to paths with D>0, of mass S
+and first moment J of D. For x1<x2 in this group, the formula for A
+and common b give D2-D1 >= 3(x2-x1) since p>=2 a.e. between them
+(endpoint atoms only increase the difference). Thus the mass with
+0<D<=u is at most 5.6 w(y)u/3, giving J>=3S^2/(11.2 w(y)) by
+integrating the tail. The group integrand in (1) is bounded by
+  h S(1-v) - k h^2 J <= w(y)(1-v)^2,
+strictly for v different from one, since 3k/11.2>1/4. This includes
+v=0. Diffuse rise mass gives a nonpositive integrand. Integrating
+therefore pays for (1) from the positions outside G.
+
+Closure gives integral (1-v)dt=1 on every path. Summation yields
+  4E/(3 pi) >= lambda + integral w(1+s)^2 dy = 4C/(3 pi)
+by periodic summation and mean 1/s=3.
+
+Rigidity. Equality forces speed one on almost every retained rise
+and no stationary mass on G by the strict slacks above. On a.e.
+descending passage it forces p=1/s and R=phi. Consequently for a.e.
+y almost every x in (y-d,y) reaches y (full window mass). Fubini
+and m>0 give X=x+d a.e. By continuity in the mean, the range length
+is d on the support of mu. In fact the minimum map cannot have a
+nontrivial plateau: both endpoints would be in the support and have
+the same full range. To see that their clocks agree, first consider
+the full-measure good paths. Their descent durations on interior
+intervals are exactly the integrals of 1/s, since stationary time is
+zero. Their open ranges cover the line (good minima are dense),
+so the common descent clock is globally t0-integral_0^y 1/s modulo
+one. The rise of speed one is then fixed as well, and the resulting
+periodic path depends continuously in uniform norm on x by continuous
+inversion of the strictly increasing primitive and matching endpoints
+(descent duration 3d, rise duration d). Approaching either plateau
+endpoint by good labels therefore gives the same path, impossible
+for distinct means. Thus the support is all labels and continuity
+extends this description to every path.
