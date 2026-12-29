@@ -1,0 +1,207 @@
+Polynomial-time screened collision drift from the full Hamiltonian
+
+Partial result for https://github.com/OpenRSI-Foundation/physics-commons/issues/5015
+
+Use exactly the torus, potential, initial sampling, Fourier conventions
+and operators of the question. Write f for the INITIAL density, Q(f)
+for the stated nonlinear discrete Lenard-Balescu right hand side,
+and F_N(t)=f_N^1(t) for the exact ensemble marginal in microscopic time.
+
+Theorem. Take delta=1/10 in the stated analytic ball. Its initial
+screening condition is automatic. For every 0<alpha<1/4, every
+t_N -> infinity with t_N<=N^alpha, and every real Schwartz test phi,
+
+  sup_{t_N<=t<=N^alpha} | N d/dt <phi,F_N(t)> - <phi,Q(f)> | -> 0.   (1)
+
+The same holds with N d/dt <phi,F_N(t)> replaced by
+(N/t)<phi,F_N(t)-f>. There are admissible data with nonzero drift.
+There is no time averaging in (1), hierarchy closure assumption,
+weakening of the potential, or replacement of f by a Maxwellian.
+
+Comparison: Duerinckx, https://arxiv.org/abs/1912.01366 , Corollary 4,
+obtains distributional consistency in rescaled time and velocity at
+1 << t_N << (log N)^(1-delta') under additional assumptions including
+small sup norm of the potential and monotonicity of directional
+projections on each side of zero. Here we exploit instead a strict
+per-mode Volterra contraction at the specified coupling. The
+long-time tagged toy hierarchy of Duerinckx and Le Bihan,
+https://arxiv.org/abs/2511.10778 , is not used. This result does not
+reach t=N tau or establish well-posedness of the evolving PDE.
+
+1. Linear response.
+
+Set V_k=Vhat(k), k in 2 pi Z^3. For k nonzero define the causal kernel
+
+ K_k(t)=-V_k |k|^2 t fhat(kt),  t>=0.
+
+Since |fhat(eta)|<=exp(-|eta|^2/2)+delta exp(-|eta|), its L1 norm
+is at most e^(-1)(1+delta)<1. In fact for some b>0,
+int exp(b|k|t)|K_k(t)|dt <= q<1 uniformly by rescaling.
+Thus the measure R_k=delta_0+sum_{j>=1} K_k^{*j} has weighted
+total variation bounded by 1/(1-q). For Im z>0,
+
+  1-int exp(izt) K_k(t)dt
+   = 1+V_k int k.grad f(u)/(z-k.u) du =: epsilon^+(k,z).
+
+Indeed 1/(z-a)=-i int_0^infty exp(i(z-a)t)dt and integration
+by parts gives the formula. The lower convention in the question
+is the conjugate at conjugate arguments, also on the boundary.
+Hence c_M >= 1-e^(-1) and c_M<=1 by sending Im z to -infinity.
+Throughout the ball |epsilon_f|>=1-1.1/e>1/2. Put
+
+ A_{k,t}(v)=int_[0,t] exp(ik.v r) R_k(dr),
+ A_k(v)=1/epsilon^+(k,k.v+i0).
+
+Then |A_{k,t}-A_k|<=C exp(-b|k|t) uniformly.
+
+2. Empirical dynamics on polynomial times.
+
+Use the empirical probability measure mu(t), and denote by
+g_k(t,eta) the Fourier transform in both variables of mu(t)-dx f(v)dv.
+Write xi_k(eta)=g_k(0,eta), rho_k(t)=g_k(t,0) for k nonzero.
+The exact equation along free transport, with y=eta+k(t-s), is
+
+ g_k(t,eta) = xi_k(eta+kt)
+   - V_k int_0^t k.y fhat(y) rho_k(s) ds
+   - sum_{l nonzero} V_l int_0^t l.y rho_l(s) g_{k-l}(s,y) ds.    (2)
+
+The middle term is zero for k=0. Indeed the force is minus the
+gradient of V convolved with the empirical spatial measure;
+the self-force is zero by evenness. Differentiating the empirical
+Fourier sum gives (2), with absolutely summable force coefficients.
+Let G be the solution deleting just the last term in (2) and using
+its own density P_k=G_k(t,0). Then P_k=R_k*xi_k(k time), and
+
+  P_k(t)=int exp(-ik.v t) A_{k,t}(v) xi_k(dv),                   (3)
+
+where xi_k(dv) is the initial spatial Fourier coefficient of
+the centered empirical measure before velocity transform.
+Globally |P_k|+|G_k|<=C, since |xi|<=2 and for k nonzero
+
+  int_0^t |k| |eta+kr| |fhat(eta+kr)| dr <= C                  (4)
+
+uniformly in eta: integrate the radial exponential majorant along
+a straight line, bounding |y| exp(-c|y|) by C exp(-c|y_parallel|/2).
+
+Fix alpha and put T=N^alpha, B=log N, sigma=C_0 sqrt(log N/N).
+We prove, outside probability O(N^-5), uniformly up to T and for
+|k|<=B, |eta|<=4BT,
+
+  |g_k|+|G_k| <= C sigma,   |g_k-G_k| <= C B T^2 sigma^2 + O(N^-10). (5)
+
+Choose a fixed integer J with (J-1)(1/2-2alpha)>1. On an event of
+the indicated probability we have |xi_k(eta)|<=sigma for
+|k|<=(J+3)B, |eta|<=10(J+3)^2 BT. Indeed sample eta on a mesh
+of size N^-10 in a slightly enlarged ball. The number of tests
+is polynomial, so bounded-variable Hoeffding applied to the real
+and imaginary parts suffices with C_0 large. Extension costs
+O(N^-10)(int |v| f + N^(-1) sum_i |v_i(0)|); the latter parenthesis
+is <=N^2 except with probability O_f(N^-6) by Jensen and the third
+moment. Constants may depend on f. This argument controls k=0 too.
+
+Bootstrap max_{0<|l|<=B}|rho_l|<=D sigma up to an arbitrary t_*<=T,
+starting at zero, with fixed D large. For j=0,...,J let M_j be the
+supremum of |g_k| up to t_* for |k|<=(j+1)B and
+|eta|<=(j+2)^2 BT. For j<J the shifted arguments (k-l,y) in
+(2) with |l|<=B lie in the next region. The middle term costs
+C D sigma by (4), also for B<|k|<=(J+1)B since |rho_k|<=1
+there and V_k is superpolynomially small. The last sum for
+|l|>B is O_J(N^-10) by |g|<=2 and Gaussian decay. Hence
+
+ M_j <= C_J(1+D)sigma + C_J D B T^2 sigma M_{j+1} + O_J(N^-10).
+
+The factor multiplying M_{j+1} tends to zero and its J-th power
+is o(sigma). Starting with M_J<=2 gives M_0=O_{J,D}(sigma).
+The same iteration from j=1 gives M_1=O_{J,D}(sigma) by the
+choice of J. Therefore the last term
+of (2) in region zero costs O_{J,D}(B T^2 sigma^2)+O_J(N^-10).
+At eta=0 invert I-K_k* by R_k to get
+
+  |rho_k-P_k| <= C_{J,D} B T^2 sigma^2 + O_J(N^-10),  0<|k|<=B.
+
+Since |P_k|<=sigma/(1-q) in this range, choosing D>2/(1-q)+2
+strictly improves the bootstrap for large N. Continuity closes it.
+Equation (4) applied to the density difference now gives (5).
+Only a fixed-depth estimate on the exact identity was used; there
+is no truncation of the particle dynamics.
+
+3. Drift and the diagonal covariance.
+
+Write psi_k(v)=k.grad phi(v), and use velocity measure notation
+for g and G as in (3). Uniformity of the particles by exchangeability
+and the force equation give
+
+ N d/dt <phi,F_N(t)> =
+   sum_{k nonzero} (-i V_k) N E [rho_k(t) int psi_k(v) g_{-k}(t,dv)].
+
+Replace rho,g here by P,G with error o(1) uniformly for 0<=t<=T.
+Indeed truncate k and the Fourier inversion variable of psi_k:
+for k use B, but for velocity frequency use BT (not merely B),
+permitted by the region-zero proof of (5), which holds for
+|eta|<=4BT. The velocity tail is O_{phi,p}(|k|(BT)^(-p)) in
+Fourier L1 for every p; take p>2/alpha. The global bounds after
+(3) and |g|<=2 handle both tails and the exceptional probability.
+On the good set the product error after summation and multiplication
+by N is O(N B T^2 sigma^3)+o(1)=o(1), as sum |k| V_k is finite.
+
+For nonzero k the exact initial covariance is
+N E[xi_k(dv) xi_{-k}(du)] = f(v)dv delta_v(du)
+by independent uniform positions. From the linearized equation,
+
+ G_{-k}(t,dv)=exp(ik.v t) xi_{-k}(dv)
+   - i V_k k.grad f(v) int_0^t exp(ik.v r) P_{-k}(t-r) dr dv.
+
+Consequently the linear replacement of the scaled drift is the
+sum of the real parts of
+
+  -i V_k int psi_k f A_{k,t}
+  - V_k^2 int_0^t H_k(r) int f(u) exp(-ik.u r)
+                    A_{k,t}(u) conjugate(A_{k,t-r}(u)) du dr,       (6)
+
+ H_k(r)=int psi_k(v) k.grad f(v) exp(ik.v r) dv.
+
+Opposite modes are conjugates. By integration by parts,
+|H_k(r)|<=C_p |k|^2 (1+|k|r)^(-p) for any p, so dominated
+convergence in (6), including the mode sum, replaces all A's by
+their limits and extends the time integral to infinity as t grows.
+
+4. Identifying the screening.
+
+By the upper-half-plane boundary formula,
+
+ Im A_k(v) = pi V_k |A_k(v)|^2 int delta(k.(v-u)) k.grad f(u) du.
+
+For the second term the real part of the half-time Fourier
+integral gives pi delta(k.(v-u)). Rigorously insert exp(-a r),
+a>0, then take a down to zero: the real kernel is
+a/(a^2+(k.(v-u))^2), an approximate identity of mass pi on
+the projected coordinate. The projection of psi_k k.grad f is
+Schwartz and f|A_k|^2 is integrable. The preceding domination
+also justifies removing the time damping. On the resonance plane
+|A_k(u)|^2=|A_k(v)|^2=1/|epsilon_f(k,k.v)|^2.
+The resulting expression is
+
+ sum_k pi V_k^2 int dv du delta(k.(v-u)) psi_k(v) |A_k(v)|^2
+          [ f(v) k.grad f(u) - f(u) k.grad f(v) ],
+
+exactly <phi,Q(f)> by integration by parts. This proves (1)
+since the limiting linear expression depends on t but not N.
+It is bounded on all t>=0 by (6); averaging from zero proves
+the increment statement by Cesaro convergence and the uniform
+replacement error.
+
+For nontriviality choose centered Gaussians with diagonal covariance
+diag(1+s,1,1) for sufficiently small nonzero s. These approach the
+reference in the prescribed norm by Gaussian domination. Testing
+Q against log f gives minus one half the weighted integral of
+f(v)f(u) times the square of
+k.(grad log f(v)-grad log f(u)), with the same positive resonant
+weights. This is strictly negative already from k=2 pi (1,1,0):
+the inverse covariance does not preserve that direction. Smooth
+compact truncations of log f converge in this pairing by Gaussian
+decay, so a Schwartz test detects the drift.
+
+The estimates control a nonzero first collisional change of size
+t/N on polynomial times, not an order-one change. The small factor
+B T^2 sigma in Section 2 is lost well before times of order N.
+No continuation by restarting with independent data is justified.
