@@ -1,0 +1,183 @@
+\documentclass{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\tr}{\operatorname{Tr}}
+\title{A dilute plateau obstruction to trace-smooth neural exchange and correlation}
+\author{}\date{}
+\begin{document}
+\maketitle
+Consider the \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/11286}{two-channel GKS question},
+specifically conditions 2--6 at zero nuclei. I use the stated $C^2$
+condition on the \emph{functional} in the $H^1$, trace-class topology
+at strictly positive densities, not just pointwise smoothness of the
+integrand. In fact all that is needed is a bounded first derivative and
+a quadratic Taylor remainder at one small positive Gaussian state, along
+admissible additions, in the kinetic trace norm
+$\|(1-\Delta)^{1/2}\delta\gamma(1-\Delta)^{1/2}\|_1$ summed over spins.
+No differentiability at the zero state is used. A weaker interpretation
+requiring only smooth local maps or only variations on fixed compact
+sets would not imply the result.
+
+\paragraph{Result.}
+Assume that each point-network anchor $Z_0^{(l)}$ and each optional
+local kernel gate is continuous in its feature arguments. This is
+automatic if ``Every map'' in condition 4 includes these functions,
+but they are not named in its parenthetical list. I therefore state
+continuity explicitly, not as a consequence of smoothness of $F$.
+Under this hypothesis no choice with $\alpha_2=6$ satisfies the stated smoothness and UEG
+conditions together. This includes arbitrary angular channels, any mix
+of U and A layers, and zero anchors in A. The same holds for $\alpha_2=3$
+with only A layers, or more generally if the U layers have absolutely
+integrable kernel envelopes. Mode A is the displayed normalized formula
+in condition 6, with a well-defined denominator almost everywhere on
+positive inputs. A further nonintegrable case is given below.
+Unlike the isotropic pair obstruction in item 3 of the question, this
+does not require a lower bound on the anisotropy of any response.
+The linearly weighted coherence correction of the revised question
+cannot change this test: every atomic term is absent. This is a partial
+exclusion, not a decision for the whole union.
+
+\paragraph{Point network on two distant packets.}
+Write $F=S+P$ for the semilocal and point-network parts at zero nuclei.
+Write $v=(\rho_\sigma,\nabla\rho_\sigma,\tau_\sigma,d_\sigma^{\rm ons})_\sigma$.
+At small inputs the two-sided vacuum zeros and bounded mixed derivatives give
+$|\Phi(h,h')|\le C|h||h'|$, uniformly in angle. Thus U messages are
+bounded by $C|h(x)|\|h\|_1$ (all kernels are bounded), and A messages
+by $C|h(x)|\|h\|_\infty$ by positivity and the lower bound on $\chi$.
+Consequently for small $\|v\|_1+\|v\|_\infty=b$, finite induction gives
+$|h^{(l)}(x)|\le C|v(x)|$ and
+\[
+ P=\int Dv(x)\,dx+O(b^2),
+\]
+where $D$ is the fixed linearization of the purely local path
+through initialization, updates with message zero, and readout.
+Here $Dv$ means a linear form, not a spatial derivative.
+
+For two fixed small smooth finite-rank packets with positive Gaussian
+tails (compact smooth additions allowed), translating the second by
+$y$ gives $P(\gamma_1+\tau_y\gamma_2)\to P(\gamma_1)+P(\gamma_2)$.
+Indeed the cross terms in the diagonal of $\gamma^2$ vanish locally
+in either frame by orbital overlaps; $0\le d_\sigma^{\rm ons}\le\rho_\sigma$.
+The preceding pointwise bound supplies integrable envelopes in the two
+frames. In each fixed frame U integrals converge by kernel decay and
+dominated convergence, splitting space by the nearer center. The same
+applies separately to the integral parts of A numerators and denominators,
+since the weight contains the source density and the logits are bounded.
+Here continuity of any local gate gives convergence at fixed endpoints
+in one frame, and continuity of $Z_0^{(l)}$ gives convergence of the
+nonintegrated denominator term at the target. The limiting
+denominator is positive almost everywhere for the isolated packet
+(for the displayed nonzero spatial kernel this follows from positive
+density). This proves layerwise convergence and then the readout claim.
+No uniform lower bound on the denominators as packet mass tends to
+zero is needed: separation is taken first.
+
+\paragraph{Extracting the bulk integrand without a vacuum Taylor expansion.}
+Let $s(t)$ be the semilocal integrand at the specified unpolarized
+UEG inputs of total density $t$, writing $\tau_\sigma=c t^{5/3}$
+with the prescribed constant. Set $a_j=(1,2,4)_j$ and
+$b_j=(2,-3,1)_j$, so $\sum b_j=\sum b_ja_j=0$.
+We claim
+\[
+ 2s(t)-3s(2t)+s(4t)=O(t^{5/3}). \tag{1}
+\]
+Use a fixed small spin-balanced rank-one Gaussian per spin as background
+$G$. Far away add a packet consisting of a common pedestal and a bump.
+For a real envelope $f$, mass parameter $u$ and wave number $k$, take
+per spin
+\[
+ B(f,u,k)=\frac u4\sum_{\pm}|f e^{\pm ikx_1}\rangle
+ \langle f e^{\pm ikx_1}|.
+\]
+Its density per spin is $uf^2/2$ and kinetic density
+$u(|\nabla f|^2+k^2 f^2)/4$. Take the pedestal $B(p,t/2,0)$
+with fixed smooth strictly positive $p$ equal to one on a large box
+and Gaussian outside a larger box. Inside the flat region use
+$B(f,(a_j-1/2)t,k_j)$ with
+$k_j^2=4c(a_jt)^{5/3}/((a_j-1/2)t)$.
+Here $f$ is a product of three smooth one-dimensional windows, each
+one on an interval of length $r$, with identical fixed end tapers
+to zero of width one. Use $r=1,2,3,4$, always inside the box.
+Denote the sum of pedestal and bump by $U_{jr}$.
+All tested states are positive-density ensembles with operator norm
+below one for small $t$; no integer trace restriction applies to
+condition 2.
+
+Uniformly in translation, $\|U_{jr}\|=O(t)$ in kinetic trace norm
+and $\|\sum_j b_j U_{jr}\|=O(t^{5/3})$: the zero wave number terms
+cancel and the even sum of rank-one operators differs from its value
+at zero by $O(k_j^2)$ before the mass factor, by twice differentiating
+the compactly supported orbitals in $H^1$. Hence
+\[
+ \sum_j b_j F(G+\tau_y U_{jr})=O(t^{5/3})
+\]
+by Taylor's theorem at the \emph{same} $G$ for all $y$.
+In the separation limit the $P$ contribution is $O(t^{5/3})$
+by the packet estimates: the integrated linear density and gradient
+terms cancel, the kinetic difference is $O(t^{5/3})$, and
+$\int d_\sigma^{\rm ons}=\tr\gamma_\sigma^2=O(t^2)$ on each packet.
+For $S$ the combination vanishes identically outside the bump support;
+inside, for fixed $t$, the pedestal keeps density away from zero so
+the distant Gaussian can be dropped by continuity on a compact set.
+The remaining integral is a polynomial in $r$ of degree at most three:
+each coordinate is either on the plateau or in a fixed taper.
+Its cubic coefficient is exactly the left side of (1).
+Taking the third forward difference divided by six proves (1),
+without estimating the integrand near a taper endpoint at vacuum.
+
+\paragraph{The other order of limits.}
+On the UEG cubes the input is uniformly $O(t)$, including the
+diagonal of the squared compressed density matrix. With integrable
+U envelopes the U bound now uses $C|h(x)|\|h\|_\infty$ instead of
+the packet $L^1$ bound. A already has this bound. Thus the point
+readout is $Dv+O(t^2)$ uniformly in volume. The spatial average
+of $d_\sigma^{\rm ons}$ tends to $t/2$: integrate the squared Fermi
+projector kernel against the relative cube overlap fraction and use
+dominated convergence and idempotence. Thus the point contribution
+per volume in the limit is $bt+O(t^{5/3})$ for a fixed $b$ from
+the linear density and squared-projector entries. Since the target
+energy is $O(t^{4/3})$ as recalled below, $s(t)/t$ is bounded.
+Along $t_n=t_0 2^{-n}$, (1) says that successive differences
+$d_n=s(t_n)/t_n-s(t_{n-1})/t_{n-1}$ obey
+$d_n=2d_{n-1}+O(2^{-2n/3})$.
+Iterating backwards from $n+k$ and letting $k\to\infty$ kills
+$2^{-k}d_{n+k}$ and gives $d_n=O(2^{-2n/3})$.
+Summation gives $s(t_n)=a t_n+O(t_n^{5/3})$ for a constant $a$.
+Consequently the required bulk energy must be
+\[
+ e_{\rm xc}^{\rm UEG}(t_n)=(a+b)t_n+O(t_n^{5/3})
+\]
+along this sequence.
+This is impossible: the specified exchange and nonpositive correlation
+give $e_{\rm xc}^{\rm UEG}(t)\le -C_x t^{4/3}$ with $C_x>0$,
+and the specified Perdew--Wang correlation is $O(t^{4/3})$ at low
+density (in its logarithm the inverse polynomial is $O(r_s^{-2})$
+and the prefactor $O(r_s)$, $r_s\propto t^{-1/3}$).
+First $a+b=0$, then even exchange alone violates the estimate.
+
+\paragraph{A nonintegrable extension and the gap.}
+For example the same conclusion holds for all-U dipole networks
+with standard smoothly core-cut-off $T(\hat x)/|x|^3$ kernels,
+polynomial local maps and finite sums of separable polynomial
+messages (no extra gates). Indeed convolution is bounded on every
+$L^p$, $1<p<\infty$, by the maximal truncated Calder\'on--Zygmund
+theorem for smooth mean-zero spherical kernels (the smooth transition
+on a fixed annulus adds an $L^1$ kernel). Extend sources by zero,
+restrict outputs to the cube and use normalized volume norms; the
+operator bound is unchanged. Each message monomial has at least one
+factor at each endpoint. If features are $O(t)$ in every fixed
+finite $L^p$, H\"older's inequality and the convolution bound therefore
+give $O(t^2)$ messages in every such norm. Polynomial updates preserve
+the induction and the linear-path remainder is $O(t^2)$ in mean.
+This proves the same bulk estimate without absolute summability.
+
+For general U dipoles the absolute kernel integral can grow
+logarithmically with cube size. Finite $L^p$ bounds alone do not
+justify passing arbitrary rapidly growing $C^2$ updates through the
+bulk limit. The packet argument still forces (1), but I have not
+excluded a compensating nonlocal bulk term for that branch, nor
+constructed a functional meeting the remaining molecular tests.
+If condition 6 allows discontinuous anchors or local gates, even for
+$\alpha_2=6$ the packet separation step above need not follow from
+the bounds on messages alone; that broader class remains open here.
+\end{document}
