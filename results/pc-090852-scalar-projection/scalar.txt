@@ -1,0 +1,214 @@
+Open scalar projection and generic symmetry breaking on the exact
+Einstein--Klein--Gordon constraint space with a free inner boundary
+
+Partial result for PC-90852 [1]. Theorem 4 of submission 8180 [2]
+identifies formal scalar directions at vacuum data and discusses the
+category issue. Here the scalar directions are integrated, at fixed
+exterior, and the empty-interior question is addressed also away from
+vacuum. The support mechanism is the recovery-on-curves construction
+of Isett, Mao, Oh and Tao [3]. No assertion about asymptotic stability
+or the presence of a growing spectral projection is made.
+
+1. Statements
+
+For every parameter choice in [1], let E be the Frechet space of
+smooth real scalar pairs on Sigma up to the boundary, zero on
+|x|>=R, in the topology of [1]. Then:
+
+(i) The scalar projection X -> E is open. At every D in X it has a
+continuous local section through D, keeping the entire exterior pair
+(h,k) fixed, smooth along smooth finite-dimensional families. At
+vacuum its gravitational correction along a line is O(s^2) in
+every smooth seminorm, s the line parameter. The statement also
+holds relative to each nonempty fiber of fixed exterior data.
+
+(ii) The vacuum locus and even the locus admitting a nontrivial
+continuous spatial isometry group preserving the data are nowhere
+dense. In fact on an open dense set no nonzero Killing field of h
+on the connected interior preserves both scalars.
+
+(iii) Fix any open round shell 3M<r_1<|x|<r_2<R in the Cartesian
+coordinates. On a residual set every azimuthal order m>=1 of the
+initial scalar value is present on the shell simultaneously about
+every axis through the origin. This also holds simultaneously on
+all such shells by a countable basis. These are statements about
+initial angular content, not about amplitudes of Kerr bound states.
+All category conclusions hold in X or relative to fixed exterior.
+
+2. Linear support construction
+
+Write F(G,p) for the four constraints with gravitational pair
+G=(h,k), scalar pair p=(f,v). The first component is
+
+ R(h)+(tr_h k)^2-|k|_h^2-8 pi (v^2+|df|_h^2+mu^2 f^2);
+
+the momentum components are div_h k-d tr_h k minus the signed
+8 pi v df term, with sign following the convention for k.
+Only the indicated differential orders matter here.
+
+Fix D=(G,p). Extend it smoothly through the excised ellipsoid to
+all of Euclidean space, with h positive definite, and cut off to
+flat, zero data outside a larger ball, leaving the original fields
+unchanged on Sigma up to slightly beyond radius R. This uses smooth
+extension across a smooth boundary, positivity in a collar and convex
+interpolation of metrics. No constraints are imposed on the extension.
+Write G,p for the extended fields in the construction. Let P=F_G(G,p).
+There is an operator S on four-component sources with
+
+  S:H^j -> H^(j+2) x H^(j+1),   j=0,1,...,
+  supp b in closed B_R  =>  supp Sb in closed B_R,
+  P S b=b on Sigma for these sources.                         (2.1)
+
+Here and below B_R is the Cartesian ball, and Sobolev spaces are
+on all of R^3. In addition translation conjugates of S are smooth
+in operator norm between the displayed spaces.
+
+To see this, raise the momentum output index with the fixed metric
+and use pointwise invertible variables for a variation (H,K):
+
+  H^ij-h^ij tr_h H,    K^ij-h^ij tr_h K.
+
+The column principal parts are double divergence of the first
+variable and divergence of the second. In particular terms with
+one derivative of H in the momentum equation are lower order in
+its column; matter changes no principal part. This is precisely
+[3], Theorem 1.14(6), with column orders 2 and 1. We undo the
+smooth bundle changes after applying the construction.
+
+Use a ball strictly larger than closed B_R, straight segments from
+y to y_1, and a smooth probability density of endpoints y_1 in a
+small ball compactly inside the excision (for instance |y_1|<r_0/2).
+Use the averaged operator of [3], Theorem 5.11, case (2), BEFORE
+the cokernel correction of Theorem 1.2. The recovery hypotheses
+follow from Theorems 1.14 and 1.11 and Proposition 6.6 there:
+the smooth graded augmented system on a larger ball gives recovery
+along these segments, with endpoint jets and smooth coefficients.
+All derivative bounds here are on compact sets, with fixed scales;
+the segment map y+s(y_1-y) has the rescaled displacement y_1-y.
+Use an input cutoff equal to one around closed B_R and compactly
+supported in the larger ball, extending the operator to the whole
+space. Equivalently take the endpoint density times this cutoff
+with normalization required on a neighborhood of closed B_R.
+
+The theorem gives P S = I minus an error supported in the endpoint
+ball for inputs supported in closed B_R. Its kernel for S itself
+is supported on the segments, hence preserves closed B_R by
+convexity. These support assertions pass to Sobolev inputs by
+approximation (dilate slightly inward and mollify). The symbol
+estimates of Theorem 5.11 give orders -2 and -1 with all derivatives;
+smooth cutoffs can be used on both sides outside the relevant ball.
+Translation conjugation translates the spatial argument of the
+symbol, smoothly in every symbol seminorm by Taylor's formula with
+one extra derivative, proving the operator norm assertion by the
+Sobolev boundedness theorem. This proves (2.1). In particular no
+absence of Killing initial data is required, even at exact Kerr.
+An error inside the excision is allowed; an error in a physical
+annulus would not be.
+
+3. Nonlinear section and smoothness
+
+For a scalar increment a on R^3 solve for b on R^3 by
+
+  b + F(G+Sb,p+a) - F(G,p) - P S b = 0.                     (3.1)
+
+The subtraction is essential: this is not imposing the constraints
+on the arbitrary interior extension. With b in H^3 and a in H^4
+the left side is a smooth map to H^3 near zero, by (2.1), the
+Sobolev algebra property and uniform positive definiteness. Its
+b derivative at zero is the identity. The implicit function theorem
+gives a unique small solution. If a is supported in closed B_R then
+so is b: apply the same theorem on the closed supported subspaces,
+preserved by (3.1), and use uniqueness. By (2.1) restriction to
+Sigma now solves exactly the original constraints with unchanged
+exterior, using the original uncut fields beyond the ball.
+
+Here no smallness in infinitely many norms is necessary. For clarity,
+conjugate (3.1) by translations tau_z, replacing G,p by their
+translates, S,P by their conjugates, and a by tau_z a. The map is
+smooth in z for smooth a, using (2.1) and smooth bounded background
+coefficients. Its b derivative stays invertible at the small solution
+for z=0. The implicit solution for small z is tau_z b by uniqueness
+and continuity of translations in H^3. Thus all distributional
+derivatives of b belong to H^3. Moreover each z derivative at zero
+depends continuously on a in finitely many higher norms: to order j
+apply the parameter theorem with a in H^(4+j), so translation into
+H^4 is C^j. The same argument with extra smooth parameters gives
+smooth dependence along families. It also applies to Sb. At vacuum
+choose the zero scalar extension; F_p=0 there, so the first derivative
+of b vanishes, giving the quadratic assertion.
+
+Finally every increment in E has a continuous linear smooth extension
+to the full ball, supported in closed B_R, by the Seeley extension
+in boundary collars and partition of unity (the inner ellipsoid is
+strictly inside B_R). Its exterior is already smoothly zero. Apply
+(3.1) to this extension. This gives the section through each D,
+and restricting it to the inverse image of any neighborhood of D
+proves openness. In particular inverse images of closed nowhere
+dense sets in E are closed nowhere dense.
+
+4. An intrinsic obstruction to continuous spatial symmetry
+
+Fix one interior point x_* of the round shell. Consider the three
+covectors there
+
+                   df,    dv,    d(|df|_h^2).                 (4.1)
+
+Their independence is open. The first two can be made independent
+arbitrarily close to any data by (i) and ordinary jet perturbations.
+At such a datum repeat the section construction based there.
+Use a scalar-value direction a=(a_0,0) supported within distance
+lambda of x_*, given by a quadratic with prescribed symmetric
+Hessian L and zero lower jets, times a fixed rescaled bump equal
+to one near the point. Use this bump itself on the whole space.
+
+At parameter zero the metric variation is the metric part of
+-S F_p a by (3.1), hence its C^1 norm is bounded by C ||a_0||_H2
+by (2.1) at j=1 and H^3 embedding. For fixed L this is O(lambda^1.5).
+The variation of the last covector in (4.1) is therefore
+
+                 2 L(h^{-1} df, . ) + O(lambda^1.5).
+
+The leading term can be any covector since df is nonzero. Choose
+it transverse to the first two, then fix lambda sufficiently small
+before taking the line parameter arbitrarily small. The first two
+covectors remain fixed. This proves density without asking the
+section to preserve the metric jets.
+
+A spatial symmetry preserves all three functions, so its generator
+vanishes on a neighborhood of x_* by independence. A Killing field
+zero on an open set vanishes on a connected manifold by the Jacobi
+equation along geodesics. This proves (ii), including vacuum since
+it fails (4.1). This argument does not address a spacetime Killing
+field that is not tangent to the data slice.
+
+5. All axes and all azimuthal orders
+
+Fix m>=1 and choose three distinct radii in the shell. Project f on
+each coordinate sphere to real spherical harmonics of degree m.
+These three vectors in the (2m+1)-dimensional harmonic space can
+be specified freely by a continuous linear right inverse using
+disjoint radial bumps. For any oriented axis n the order +/-m
+plane inside this space has real dimension two and varies smoothly
+with n, by local rotations and invariance of the plane under axial
+rotations. Triples with zero projection to this plane at all three
+radii for some n form a closed set by compactness of S^2. It has
+empty interior: the incidence bundle over S^2 has dimension
+2+3(2m+1-2), strictly less than 3(2m+1), so its smooth projection
+has measure zero by Sard's theorem. This gives an open dense
+condition in E and hence on X by (i). Take countable intersections
+over m and rational shell endpoints. The shell is indeed in Sigma
+since the excision has largest semiaxis sqrt(r_0^2+a^2)<3M.
+
+Thus neither absence of scalar data nor initial continuous spatial
+symmetry nor missing high azimuthal orders supplies a nonmeagre
+obstruction. The nonlinear evolution and the category of the
+rotating end states themselves remain open.
+
+[1] Y. Ma, https://github.com/OpenRSI-Foundation/physics-commons/issues/7057
+[2] https://github.com/OpenRSI-Foundation/physics-commons/issues/8180
+[3] P. Isett, Y. Mao, S.-J. Oh and Z. Tao, Integral formulas for
+under/overdetermined differential operators via recovery on curves
+and the finite-dimensional cokernel condition I: General theory,
+https://arxiv.org/abs/2509.04617
+[4] R. T. Seeley, Extension of C-infinity functions defined in a
+half space, Proc. Amer. Math. Soc. 15 (1964), 625-626.
