@@ -1,0 +1,191 @@
+Finite certificates for uniform Fer convergence and the endpoint resonance obstruction
+
+Partial result on PC-90187
+
+[1] https://github.com/OpenRSI-Foundation/physics-commons/issues/1988
+[2] https://github.com/OpenRSI-Foundation/physics-commons/issues/2379
+[3] https://openrsi.foundation/openrsi-physics/commons/p/PC-090187/
+[4] Bagnasacco and Giovannetti, https://arxiv.org/abs/2611.18249v1
+
+Scope. For the same integrable qubit drives and ordered product as [1],
+let B be the infimum of input lengths for which K_j does not tend to
+zero, with empty infimum infinity. The endpoint radius R in [1] satisfies
+B <= R. The one-step scale of [4] is about 6.2106. The stronger claim
+in [2] is a uniform sufficient bound >6.2107034; [3] records a caveat
+about verification of the adjacent-step implication. We do not rely on
+that implication or claim a numerical improvement.
+
+We prove:
+
+1. B is exactly the radius for uniform-in-time convergence on individual
+drives. Below B the convergence is automatically uniform over the entire
+closed input ball of any smaller radius, with a common doubly exponential
+tail. There is a complete finite-certificate procedure for this regime:
+on a positive rational input b it halts with a proof iff b<B. Thus a
+monotone sequence of certified lower bounds can exhaust this radius,
+without a conjecture about which finite-step length loss is sharp.
+If B is finite a single extremal drive of length B exists.
+
+2. The distinction from the requested endpoint problem is localized.
+On ANY drive with nondecaying K_j, take the first prefix where lengths
+do not decay. If the ordered product nevertheless converges to the
+propagator at that cut, the primitive lengths there approach the lattice
+2 pi times the nonnegative integers. Along a common subsequence of
+prefix counts tending to infinity, the zero branch has vanishing
+frequency and for every fixed window size the primitive directions in
+the window become coplanar in density (precise formulation below).
+In particular if the first cut
+of even one extremal drive violates either test then B=R, with an
+actual endpoint counterexample at B. If B<R, every extremizer has the
+resonant behavior. This rules out, for example, explaining a strict
+gap by primitive excursions returning to zero at the critical endpoint,
+or by three-dimensional mixing of positive lower density there.
+
+Proof. Use ordinary vectors h_j in H_j=h_j.sigma and write
+f_j(t)=int_0^t h_j, so F_j=-i f_j.sigma. Write Q(x) for the real rotation
+induced by conjugation with exp(i x.sigma), and
+
+ A(x)=Q(x)-int_0^1 Q(lambda x) d lambda,   h_{j+1}=A(f_j) h_j.
+
+It kills the radial direction and acts on its perpendicular plane as a
+rotation times eta(r)=|exp(-i r)-sin(r)/r|, r=|x|, eta(0)=0. Indeed the
+complex multiplier there is exp(-2i r)-exp(-i r) sin(r)/r up to choice
+of orientation. We use ||A||<=2, ||A(x)||<=|x| by integrating the
+rotation difference, and Lipschitz constant 3 by the exponential
+difference formula for skew generators of norm 2|x|. Consequently
+K_{j+1}<=K_j^2/2 by integration. Entry below 1 therefore suffices.
+Differentiating the exponential by its integral derivative gives the
+successive residual propagators of [1]; the error after N factors is
+at most K_{N+1}, uniformly in time, by unitarity.
+
+Conversely, uniform convergence implies exp(F_j) tends uniformly to I
+by taking adjacent products. Since |f_j| starts at zero and is continuous
+and ||exp(F_j)-I||=2|sin(|f_j|/2)|, it cannot cross pi eventually and
+sup |f_j| tends to zero. Then K_{j+1}<=sup|f_j| K_j proves decay. This
+argument does not substitute pointwise endpoint convergence for uniform
+convergence.
+
+Compact control space and certificates. Reparametrize by input arc length,
+padding by rest up to b. The primitive f_1 then ranges over all 1-Lipschitz
+paths starting at zero on [0,b]. Indeed the original primitive factors
+through the cumulative length by the triangle inequality; the chain rule
+and substitution for absolutely continuous monotone functions transport
+the recursion and propagator, including constant intervals. Conversely
+take the a.e. derivative of any such path. This space is compact in sup
+norm by Arzela-Ascoli.
+
+For any such input put P_1=I, P_{j+1}=A(f_j)P_j, so h_j=P_j h_1.
+The continuous majorants
+
+               D_j=b sup_t ||P_j(t)||
+
+dominate K_j. Crucially, D_j -> 0 whenever K_j -> 0, since all subsequent
+f_j are then uniformly small. Thus the open tests D_j<1 are complete
+even though input length itself need not be continuous in this topology.
+Once D_j<1 we have D_{j+1}<=D_j^2. For b<B a finite subcover therefore
+gives a single j with max D_j<1, proving the common tail by the quadratic
+K estimate. Conversely that test implies all inputs in the ball decay.
+When B is finite take bad inputs with lengths tending to B, normalized
+on a common longer interval. Their uniform subsequential limit has
+length <=B by lower semicontinuity and is still bad by the open tests
+on that longer interval. Thus it has length B, proving the strict
+criterion at equality as well.
+
+Here are explicit effectivity details for the continuity and finite
+search just used. Set M_j=2^(j-1); f_j is M_j-Lipschitz in time and
+||P_j||<=M_j. A time Lipschitz constant for P_j is given by
+T_1=0, T_{j+1}=2T_j+3M_j^2. For input sup distance delta, let C_j delta
+bound the sup difference of P_j. One can use C_1=0 and
+
+ E_j=b C_j+M_j+b T_j,    C_{j+1}=2C_j+3M_j E_j.
+
+Indeed f_j=int P_j df_1 has sup difference at most E_j delta, by
+splitting the difference and integrating by parts against the input
+difference (zero at the origin). This proves all continuity assertions.
+
+For integer N>=2 use N equal time cells and piecewise constant velocities
+from the mesh N^(-1) Z^3 inside the unit ball. Rounding each cell's mean
+velocity toward zero by coordinate incurs less than 2/N in norm, so the
+resulting path is within 4b/N uniformly, including within cells by
+Lipschitz control. Evaluate P_j at the mesh times on this finite net,
+with certified operator-norm upper estimates within 1/N of the true norms.
+This is effective: for instance rational interval Riemann sums for
+int P_l df_1 use time error <=b T_l times submesh width and propagated
+evaluation error <=b times the nodal error, recursively to depth j.
+For A use the exponential series for Q and its termwise integral with
+factor 1/(k+1) at degree k, bounding tails by the scalar exponential
+series at 2b M_l for exact arguments (or enlarge the radius for rounded
+arguments and use the Lipschitz estimate). Matrix norms of rational
+approximants can be bracketed by bisection using positive definiteness
+of s^2 I-P^t P, and entry errors bounded in Frobenius norm.
+
+Add T_j b/N + 4b C_j/N to the largest nodal upper estimate, then multiply
+by b. This bounds max D_j from above with vanishing excess for fixed j.
+Dovetail all (j,N), stopping for a result strictly below 1. The preceding
+compactness proof gives both implications of the halting claim. Running
+on all positive rationals in parallel and keeping running maxima (initially
+zero) gives the asserted exhaustion. This is not a complexity bound.
+
+First bad cut. On a fixed bad drive the good prefixes form a relatively
+open initial interval: goodness is equivalent to some K_j(t)<1, with
+K_j(t)=int_0^t |h_j| continuous and nondecreasing. Let tau be the first
+bad time. For an arc-length extremizer it is B itself. We prove a
+terminal instability criterion that uses only x_j=f_j(tau). For fixed
+integer d>=1 put
+
+        L_j=||A(x_{j+d-1}) ... A(x_j)||.
+
+For each starting index p and each epsilon>0 the products
+
+        product_{k=0}^{n-1} (L_{p+kd}+epsilon),    n=1,2,...
+
+must be unbounded. Suppose they are bounded by C>=1. Write u_j for
+the length of h_j on [s,tau]. For that interval the d actual matrices
+at any time differ from their terminal values by <=3*2^l u_j at offset
+l, since u_{j+l}<=2^l u_j. Telescoping the matrix product gives
+
+      u_{j+d} <= (L_j + 3*2^(d-1)*(2^d-1) u_j) u_j.
+
+Take s<tau so close that C u_p is below both 1/2 and epsilon divided
+by the displayed quadratic coefficient. Induction bounds u_{p+nd} by
+C u_p. But K_{p+nd}(s) tends to zero by definition of tau, forcing
+K_{p+nd}(tau)<1 eventually. This contradicts badness.
+
+Now suppose the endpoint product at tau converges to the propagator.
+Adjacent factors give dist(|x_j|,2 pi Z) tending to zero. Thus
+||A(x_j)||<=1+o(1). For |x_j|<pi the norm tends to zero along those
+indices; otherwise A(x_j) differs by o(1) from orthogonal projection
+onto the plane perpendicular to x_j, by the explicit multiplier.
+
+For integer w>=3 mark a start j if among w consecutive vectors from j
+there is one of norm <pi, or if all are nonzero and three of their
+unit directions have absolute determinant >=1/w. For all sufficiently
+late marked starts the w-fold matrix product has norm <=c_w<1. Indeed
+a product of orthogonal projections can preserve the norm of a unit
+vector only if each projection fixes that vector, impossible for three
+independent normals. Compactness of the tuples satisfying the determinant
+bound gives the uniform gap; the zero branch is immediate.
+
+Marked starts have lower density zero. Otherwise let delta>0 be a strict
+lower bound on their proportion for every sufficiently long prefix.
+Partition into successive disjoint d-blocks with fixed d>2w/delta.
+At most w-1 starts per block straddle a boundary, so at least a delta/2
+fraction of blocks in every long block prefix contain a full marked
+window. For late such blocks L_j<=(1+c_w)/2 by submultiplicativity
+and the 1+o(1) bounds on the remaining fixed number of factors. Other
+blocks have L_j<=1+o(1). Choose epsilon small enough that
+
+ (delta/2) log((1+c_w)/2+epsilon) + (1-delta/2) log(1+2 epsilon) < 0.
+
+The terminal products starting at 1 then tend to zero, a contradiction.
+The marked sets increase with w. Choosing increasing prefix counts N_w
+with marked fraction <1/w for test w gives the common subsequence for
+all fixed windows and all positive determinant tolerances. No assertion
+of natural density along every prefix count is required. In particular
+there must be arbitrarily long runs near nonzero resonances with all
+triple determinants arbitrarily small.
+
+The unresolved issue is whether this resonant case can persist at a
+first bad cut, or whether any finite bad input exists at all. The
+certificates exhaust B, not necessarily R; no finite upper bound on R
+is inferred from failure of a length estimate.
