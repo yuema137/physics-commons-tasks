@@ -1,0 +1,185 @@
+\documentclass{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\prior}[2]{\href{https://github.com/JD-AI-Research-Labs/physics-commons-pc90626/blob/2c82943c4d0399fafaf034148d9ffe6bd344cf63/#1.md}{#2}}
+\title{Loss of lattice phase at each fixed neighbor rank in the quantum Coulomb wire}
+\author{}\date{}
+\begin{document}
+\maketitle
+Use the \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/5021}{periodic spin-balanced wire}
+with kinetic energy $\sum_i P_i^2/(2m)$, $P_i=-i\hbar\partial_i$,
+pair Fourier coefficients $2gK_0(a|p|)/L$ for $p\ne0$ and zero
+constant coefficient. Fix $a,g,m,\hbar>0$, $\rho=N/L\to n>0$.
+Sample positions in any ground state, then choose a particle uniformly.
+Let $D_j$ be the clockwise distance from it to its $j$th successor,
+$D_0=0$, and record spins in this same cyclic order.
+For $1\ll j\le N/2$ put $\ell_j=(\log j)^{1/4}$.
+
+\paragraph{Result.}
+There is an $\epsilon>0$ such that, with $Z$ consisting of
+the entire ordered spin list and the two lists
+\[
+ (D_r)_{0\le r\le\lfloor\sqrt j\rfloor},\qquad
+ (D_{j+r}-D_j)_{|r|\le\lfloor\sqrt j\rfloor},
+\]
+one has for $|s|\le\ell_j$
+\[
+ \TV(\Law(D_j,Z),\Law(D_j+s,Z))
+ \le C |s|/\ell_j+Cj^{-\epsilon}.                         \tag{1}
+\]
+Here total variation is the supremum over events, and lengths are
+in a fixed microscopic unit. In particular, for intervals $I(Z)$
+of arbitrary measurable center and length $w\ge0$,
+\[
+ \Prb\{D_j\in I(Z)\}\le C(1+w)/\ell_j,\qquad
+ \TV(\Law(D_j\bmod b,Z),U_b\otimes\Law(Z))\le C_b/\ell_j,    \tag{2}
+\]
+where $U_b$ is uniform on $[0,b)$, uniformly for periods in compact
+subsets of $(0,\infty)$. Thus even given both local patterns and
+the spins, the mean conditional total variation from uniform
+vanishes for the phase at $4k_F$, including $b=1/\rho$.
+Also, writing $N_R$ for the number in a uniformly translated
+interval of length $R\le L/2$, for every $w=o((\log R)^{1/4})$
+\[
+ \sup_x\Prb\{|N_R-x|\le w\}=o(1)\qquad (R\to\infty).         \tag{3}
+\]
+
+\paragraph{Comparison.}
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/5576}{Kuang}
+bounded integrated peak mass by $C/\sqrt{\log W}$.
+The \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/5913}{subsequent sharp bound}
+at $K\to2\pi n$ gives $C_\gamma e^{-\gamma\sqrt{\log W}}$
+for every $\gamma<4\pi\sqrt{\hbar^2 n/(2mg)}$ on windows of
+radius $1/(2W)$, and a \prior{variance}{count variance lower bound}
+of order $\sqrt{\log R}$. A variance lower bound alone allows
+rare excursions to carry it; (3) rules this out as the sole
+source of fluctuations. And for allowed $k\ne0$ the uncentered
+structure factor is exactly
+\[
+ N^{-1}\E|\rho_k|^2=1+\sum_{j=1}^{N-1}\E e^{ikD_j},
+ \qquad \rho_k=\sum_i e^{ikx_i}.
+\]
+This is the connected factor in a momentum eigenstate.
+The peak estimates concern sums, not each summand. Here
+$|\E F(Z)e^{ikD_j}|\le C/\ell_j$ for $|F|\le1$ and $|k|$
+in a compact positive interval, without averaging ranks or momenta.
+This excludes persistent rank coherence masked by cancellations.
+It does not give summable errors, a pointwise thermodynamic limit
+or the proposed logarithmic coefficient.
+
+\section{Cost of translating a mesoscopic block}
+All reported observations are translation invariant after the
+indicated averaging. Decomposing the ground space by total momentum
+thus reduces their laws to mixtures of those for normalized momentum
+ground vectors $\psi$. Work in one such vector. We use two
+estimates from the above fixed version of the sharp bound:
+\begin{itemize}
+\item \prior{wire}{Wire, section 3, (4)--(5)}: unit interval counts
+have uniformly bounded second moment and for
+$B_p=\tfrac12\sum_i\{e^{ipx_i},P_i\}$ one has
+$\|B_p\psi\|^2\le CN |p|\sqrt{\log(e/|p|)}$ for small nonzero
+grid $p$. At $|p|\ge p_0>0$ the same double commutator gives
+$CN(1+p^2)$ for the norm squared: the energy moment is at most
+$CN(1+p^4)$ by the kinetic bound and summable second derivative
+against unit separation pair counts, and the inverse moment is at
+most $Nm$ with no ground component. At zero, $\|B_0\psi\|\le C$
+by testing the two simultaneous boosts of wave number $\pm2\pi/L$.
+\item \prior{permutation}{Permutation, (P2)}: for every fixed smooth
+compact profile $d$, the count with weight $d((x-y)/r)$ has
+variance at most $C_d r^{2-\beta}$ for some $0<\beta<1/2$,
+uniformly in $y$ for $1\ll r\ll L$.
+\end{itemize}
+In particular a sharp interval of length $R\le 3L/4$ has count
+with standard deviation $O(R^{1-\beta/2})$. To see this, partition
+its indicator smoothly with fixed rescaled profiles on dyadic
+scales from the middle to either end. Explicitly choose smooth
+$\theta$ zero on $(-\infty,1]$ and one on $[2,\infty)$.
+Start with $\theta(x/r)\theta((R-x)/r)$ at $r=R/8$ and
+telescope by halving $r$ to unit scale; each difference is two
+translated or reflected copies of $\theta(2x/r)-\theta(x/r)$.
+The residual is supported within bounded distance of the endpoints.
+Use the triangle inequality for centered $L^2$ norms and sum the
+geometric series. If needed split the interval first into a fixed
+number of pieces so all scales are within the fixed small fraction
+of $L$ allowed in (P2).
+
+Set $\alpha=1-\beta/4$, $\delta=(1+\alpha)/2$.
+For large $R\le L/2$ choose a smooth real bump $f$ equal to one on
+$[-1,1]$, supported in $[-2,2]$, and average
+$f((x-R)/r)$ over the $M\asymp\log R$ dyadic radii
+$R^\alpha\le r\le R^\delta$, periodizing each. Denote this
+average by $v$. It equals one within $R^\alpha$ of $R$ and
+vanishes outside distance $2R^\delta$. We claim
+\[
+ \|B_v\psi\|^2\le C/\sqrt{\log R},\qquad
+ B_v=\tfrac12\sum_i\{v(x_i),P_i\}.                            \tag{4}
+\]
+Indeed the distinct Fourier shifts are orthogonal by total
+momentum. Each bump coefficient is bounded by
+$C r L^{-1}(1+r|p|)^{-5}$. For $r\le t$ the absolute cross
+contribution at nonzero frequencies before averaging is at most
+\[
+ C\frac{rt}{L}\sum_{p\ne0}
+ \frac{|p|\sqrt{\log(e+1/|p|)}+p^2}{(1+t|p|)^5}
+ \le C(r/t)\sqrt{\log(et)} .
+\]
+For the last step group $t|p|$ into dyadic shells $[z,2z)$;
+each contains at most $CLz/t$ nonzero grid points, and the
+small-shell sum converges by the factor $z^2$.
+Summing the geometric ratios and dividing by $M^2$ proves (4);
+the zero mode costs at most $C(R^\delta/L)^2$.
+
+The flow of $v$ applied to every coordinate preserves ordering
+and spin labels. Its pushforward on wave functions with square-root
+Jacobian is $U_s=\exp(-is B_v/\hbar)$, so
+$\|(U_s-1)\psi\|\le C|s|/(\log R)^{1/4}$.
+Consequently position probabilities change in total variation
+by at most twice this amount. The same bound up to a constant
+holds for expectations of tests bounded by a constant times the
+count in $[0,1]$: factor the difference of squared moduli and
+use Cauchy--Schwarz, since the flow leaves that count unchanged
+and its second moment is bounded.
+
+\section{Passing to a particle origin}
+Take $R=j/\rho$. For any event of the tagged observations its
+probability equals the expectation of
+\[
+ \rho^{-1}\sum_{i:x_i\in[0,1]}
+ {\bf1}\{\text{event with tag }i\}
+\]
+by translation invariance. With probability $1-O(R^{-\beta/2})$
+the counts on $[0,R-R^\alpha/2]$ and $[1,R+R^\alpha/2]$
+are respectively below $j-\lfloor\sqrt j\rfloor-1$ and above
+$j+\lfloor\sqrt j\rfloor+1$, by the interval estimate and
+Chebyshev. Also $[1,R/2]$ contains more than $\sqrt j+1$
+particles except with probability $O(R^{-\beta})$.
+Thus simultaneously for every tag in $[0,1]$ its first block is
+fixed and the entire second block moves by exactly $s$ when
+$|s|\le\ell_j$, since it stays in the plateau throughout.
+The weighted exceptional probability is $O(R^{-\beta/4})$ by
+Cauchy--Schwarz. The weighted flow comparison now proves (1).
+
+Average (1) over $[0,b]$ for the second assertion of (2).
+For the first, apply (1) at step $w+1$ when $w+1\le\ell_j$:
+the probability of $D_j\le\sup I(Z)$ minus that of
+$D_j+w+1\le\sup I(Z)$ dominates the interval probability.
+For larger widths the bound is trivial.
+
+\section{Counting without a tag}
+In the momentum state use the fixed interval $[0,R]$ and the
+same flow. Put $h_R=(\log R)^{1/4}$. At time $1\ll s\le h_R$
+the flowed count is exactly the original count in $[0,R-s]$.
+It can only decrease, and its law differs from the original by
+at most $Cs/h_R$ in total variation by (4). For $\rho s\ge4w$
+the decrease exceeds $2w$ except with probability $O(s^{-\beta})$
+by the interval variance bound on $[R-s,R]$. Comparing the two
+distribution functions just below $x-w$ therefore gives
+\[
+ \Prb\{|N_R-x|\le w\}\le Cs/h_R+Cs^{-\beta}.
+\]
+Taking $s=4w/\rho+h_R^{1/(1+\beta)}$ proves (3).
+\end{document}
