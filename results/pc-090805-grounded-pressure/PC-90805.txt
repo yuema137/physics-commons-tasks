@@ -1,0 +1,222 @@
+Surface error in passing from grounded boxes to the exactly neutral
+free-space RPM, and a necessary fluctuation scale for coexistence
+
+Partial result for https://github.com/OpenRSI-Foundation/physics-commons/issues/5827
+
+Use the question's units, equal activities z=exp(beta mu), total ion
+number N and limiting neutral bare pressure p. Fix beta>0. In a cube
+D of side L>=8 put centers at distance at least 1/2 from its walls,
+keep the same unit hard core, and allow ALL sign counts with the usual
+two factorials. Use the Dirichlet Green function G of -Delta/(4 pi)
+and include the image self-energy:
+
+ U_D = sum_{i<j} e_i e_j G(x_i,x_j) - (1/2) sum_i H(x_i,x_i),
+ H(x,y)=1/|x-y| - G(x,y).
+
+Write g_L for log of this partition function divided by beta L^3.
+For any compact chemical-potential interval, uniformly on it,
+
+                  |g_L - p| <= C/L.                              (1)
+
+No screening, crystallization or uniqueness assumption enters (1).
+In particular this is a comparison to the infinite-volume pressure,
+not a claim about the error of the finite neutral bare cube.
+
+Consequences. Let d_L=g_L' and v_L=g_L''=beta Var_D(N)/L^3. For any
+h_L -> 0 positive with L h_L -> infinity,
+
+ d_L(mu +/- h_L) -> p'_{+/-}(mu),
+ integral_{mu-h_L}^{mu+h_L} v_L(s) ds -> J=p'_+(mu)-p'_-(mu).      (2)
+
+Indeed sandwich each derivative between secants of step h_L/2,
+incurring at most 4C/(L h_L); both limiting-pressure secants converge
+to the indicated one-sided slope. Thus both the jump and its upper
+density cap can be tested in the unconstrained sign ensemble. More
+sharply, convexity and the two secants from mu give
+
+ integral_{mu-a/L}^{mu+a/L} v_L(s) ds >= J - 4C/a.                 (3)
+
+For J>0 take fixed a>8C/J. For EVERY sufficiently large L there
+is a chemical potential within a/L with Var_D(N)>=J L^4/(4a beta).
+In particular a locally uniform o(L^4) variance bound, even along
+one unbounded sequence of box sizes, rules out a jump. Conversely a
+positive limsup of the integral in (3) for some fixed a implies a
+jump by (2) and positivity. Pointwise susceptibility at mu alone is
+not the test.
+
+Baseline. Lieb and Lebowitz, https://doi.org/10.1016/0001-8708(72)90023-0 ,
+give the thermodynamic-limit input used in the question. Brydges and
+Martin, https://arxiv.org/abs/cond-mat/9904122 , II.B, Theorem II.1 and
+the discussion of artificial boundary conditions, review low-activity
+Debye screening with special walls. Neither qualitative existence nor
+decay of bulk correlations alone gives the shrinking-window bound (3).
+We do not identify their special walls with D or infer a finite-box
+variance estimate from infinite-volume screening. The point here is
+surface accuracy, including at possible coexistence, despite removing
+exact neutrality and changing the electrostatics simultaneously.
+
+1. Electrostatic conventions.
+
+Replace each ion by a uniform ball of radius 1/4 with its signed mass.
+Write rho for their sum and s for the free self-energy of one ball.
+Then |rho|<=C by packing. Write F and D0 for the positive quadratic
+energies (one half the Green pairing) in space and with grounded walls.
+The physical energies are respectively F(rho)-sN and D0(rho)-sN:
+Newton's theorem handles distinct balls and separate harmonicity of
+H handles the image terms including the diagonal. F is the integral
+of |E|^2/(8 pi) for the free electric field. D0 is the minimum of the
+same integral in D over fields with div E=4 pi rho and unrestricted
+boundary flux. This follows by orthogonality to gradients of zero-trace
+potentials. In particular F-D0 is positive semidefinite.
+
+2. Cutting a large bare cube: p <= g_L + C/L.
+
+Let a free neutral configuration in a cube of side R have field E.
+Tile all space by side-L cubes, with shift uniform in [0,L)^3.
+Keep centers at least 1/2 from all tile faces and call the others
+deleted. In each tile the unwanted part of rho (including bits of
+balls from neighbors) has bounded density and is supported within
+distance 1 of its faces. There is a field B supported in this strip
+with uniformly bounded magnitude and divergence 4 pi times that
+unwanted density inside the tile. Indeed assign the density measurably
+to the nearest face, and for each face integrate its assigned source
+in the inward coordinate from depth 1 to the current depth, along
+the inward normal, using zero beyond 1. Only the normal derivative
+enters. No boundary condition on B is necessary.
+
+Use E-B in the minimum principle. Summing over tiles meeting the
+large cube gives
+
+ sum D0(kept) <= F + C integral_{face strips} |E|^2
+                    + C (R/L+2)^3 L^2.
+
+The integral can extend over all space. Averaging the shift bounds
+it by C F/L. Denote shift average by A. Thus
+
+ -F <= -A sum D0(kept) + C F/L + C (R/L+2)^3 L^2.
+
+Under the original neutral Gibbs law, expectation of F is O(R^3)
+uniformly on the interval: the exponential moment of beta F/2 is
+at most exp(2 z exp(beta s) R^3) by dropping the remaining nonnegative
+energy and using partition function >=1. Use Jensen for the logarithm.
+Now apply the Gibbs variational inequality with reference measure
+the two-species factorial measure weighted by (z exp(beta s))^N.
+Explicitly, if P is the original Gibbs law and m this reference, then
+log Xi_R = -Ent(P|m)-beta E_P F. For each shift,
+
+ -Ent(P|m)-beta E_P sum D0(kept)
+       <= log integral exp(-beta sum D0(kept)) dm
+
+with the integral restricted to allowed configurations. Drop neutrality
+and all exclusions except within each kept tile. Deleted centers then
+cost at most C (R/L+2)^3 L^2 in log by the ideal gas formula; enlarge
+partial kept tiles to full ones. Factorial measures factor on disjoint
+regions. Thus the right side is bounded by the number of tiles times
+beta L^3 g_L plus this surface cost. Average, divide by beta R^3 and
+let R tend to infinity at fixed L. This proves the claimed side.
+
+3. A surface-size code for the image field.
+
+There is a partition of the allowed single-tile configurations into
+at most exp(C L^2) classes, fixing both counts, such that within each
+class
+
+              (F-D0)(rho-rho') <= C L^2.                         (4)
+
+Here are details to avoid a logarithmic loss from fine uniform bins.
+Realize H as a Gram kernel <b(x),b(y)> in a real Hilbert space:
+positive semidefiniteness follows by applying F-D0 to small smeared
+point charges and taking limits. The feature map is continuous by
+continuity of H and harmonic by testing against its spanning vectors
+and using the mean value property. The maximum principle gives
+||b(x)||^2=H(x,x)<=1/dist(x,boundary). For the ball charges the
+feature sum is exactly sum e_i b(x_i), by harmonicity. Its squared
+norm equals twice the energy difference.
+
+Group centers by wall depth in [d,2d), d=1/2,1,2,4,... up to L/2.
+Intersect each layer with grid cubes of side d/32. There are at most
+C L^2/d^2 nonempty pieces per layer by the volume of the thickened
+layer. Each holds at most C d^3 centers. In each piece choose a fixed
+point y and expand b on the sphere of radius d/2 around y by real
+spherical harmonics orthonormal for probability surface measure.
+For x in the piece, the solid harmonic extension gives
+
+ b(x)=sum_{l>=0,m} b_{lm} (2|x-y|/d)^l Y_{lm}(direction),
+
+with the usual constant term at y. The coefficient vectors have
+norm <= C d^(-1/2) by Cauchy-Schwarz on the sphere, and |Y_{lm}|
+<=sqrt(2l+1) by the addition theorem. The radius ratio is <1/4.
+Thus after normalizing the nonzero coefficient vectors to unit norm,
+the signed feature sum in that piece has scalar coefficients bounded
+in absolute value by
+
+                 A_l=C d^(5/2) sqrt(2l+1) 4^(-l).
+
+For each scalar independently round to adjacent integers with its
+original mean. The variance is <=min(1,A_l). The expected squared
+Hilbert error of the entire sum is at most C L^2: cross terms vanish,
+and per piece sum_l (2l+1) min(1,A_l) <= C(1+log(2d))^2 by splitting
+at a sufficiently large multiple of 1+log(2d). These bounds sum over
+dyadic d with weights L^2/d^2.
+
+For clarity, only exp(C L^2) possible reconstructions are needed.
+Give each rounded integer an independent reference distribution:
+uniform on [-ceil A_l,ceil A_l] for A_l>=1/2; otherwise probabilities
+1-A_l,A_l/2,A_l/2 at 0,1,-1. The expected negative log reference
+probability under rounding is <=C log(2+A_l) in the first case and
+<=C A_l(1+|log A_l|) in the second. The same split gives at most
+C(1+log(2d))^3 per piece, hence C L^2 overall. The infinite tail is
+legitimate: the small A_l sum with multiplicities is finite at fixed
+L, so only finitely many nonzeros occur almost surely and the product
+atom probabilities are well defined. Some realization has both squared
+error and negative log probability <=C' L^2 by averaging their sum.
+There are at most exp(C' L^2) such atoms. Choose the first covering
+reconstruction in a fixed enumeration (a measurable choice), then
+refine by the two counts, each O(L^3). The triangle inequality proves
+(4). Independent rounding here is only an existence argument, not
+additional statistical noise in the gas.
+
+4. Returning to exact neutrality: g_L <= p + C/L.
+
+Take a class in (4) of grounded Gibbs probability at least exp(-C L^2).
+Let P be its conditional law and f=E_P rho. Tile a large cube with
+(2n)^3 tiles. In each take an independent sample of P, reflected in
+each coordinate whose tile index is odd, reversing all charges for
+each reflection. The fixed counts give EXACT neutrality in every
+2 by 2 by 2 block. Wall clearance prevents overlap. The reference
+measure of section 2 factorizes and is invariant under these operations.
+In particular the product-law entropy relative to that reference is
+the sum of tile entropies, with no factorial penalty.
+
+For fixed L, the free energy of the deterministic charge density formed
+by these reflected means (here "energy" means F, not a log partition
+function), divided by tile count, tends to D0(f). To see this, a full
+block is odd across all three midplanes, so all moments of total degree
+<=2 vanish. Its free potential is O_L(distance^(-4)) far away by Taylor
+expansion. Summing block potentials over the infinite lattice therefore
+converges absolutely locally uniformly, yielding a periodic potential
+odd across every tile wall. It solves Poisson's equation and vanishes
+on those walls, hence restricts to the Dirichlet solution. In finite
+arrays the mean pairing per tile tends to the same pairing: truncate
+the absolutely summable block tail and discard the vanishing fraction
+of boundary blocks for each fixed truncation.
+
+Independence kills all cross-tile centered pairings. Thus expected F
+per tile tends to
+
+ D0(f)+E_P F(rho-f) = E_P D0(rho)+E_P (F-D0)(rho-f)
+                     <= E_P D0(rho)+C L^2
+
+by (4) and convexity. The Gibbs variational lower bound for the neutral
+bare partition function with this product trial law now gives, per tile
+in the limit,
+
+ beta L^3 p >= -Ent(P|m_tile)-beta E_P D0(rho)-C beta L^2
+             >= beta L^3 g_L - C(1+beta)L^2,
+
+since conditioning costs just the negative log class probability.
+This proves (1) and hence (2)-(3).
+
+The argument neither proves the required susceptibility concentration
+nor bounds it away throughout the density-capped region. No jump,
+even uncapped, is asserted.
