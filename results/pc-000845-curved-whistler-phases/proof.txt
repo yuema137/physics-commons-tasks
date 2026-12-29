@@ -1,0 +1,189 @@
+Curved fast phases on a resistive electron-MHD background
+
+Partial result for https://github.com/OpenRSI-Foundation/physics-commons/issues/14
+
+1. Scope
+
+We give unconditional large-data families on R^3, including axisymmetric
+Schwartz data with both poloidal and toroidal fields arbitrarily large,
+no globally slow Cartesian direction even after rotation, and a leading
+order Hall interaction. We do not obtain regularity for ALL axisymmetric
+data or a singular example. Normalize eta=1 as in the question.
+
+Comparison: https://github.com/OpenRSI-Foundation/physics-commons/issues/3597
+https://github.com/hmyuuu/OP/blob/bccf1c5e5a89e6b16443b5ffd9c63e054990294b/problems/PC-000845-electron-mhd-curl-criterion/proof.md
+Theorem 3 uses fixed planar slices satisfying (15), a slow third
+direction and small H^4 remainder. We use the curl energy cancellation
+of that work but not the planar theorem or its continuation hypothesis.
+In the present construction the frequency direction varies through
+an open set, and dropping the Hall term even from the leading fast
+evolution in general leaves a residual of order epsilon^(-3/2) in L2.
+Nor do we require a Beltrami polarization or localization near one
+frequency sphere (compare the cutoff construction in the different
+coupled Hall-MHD system https://arxiv.org/abs/1903.03212).
+
+2. Data and result
+
+Start with G=0. The following operation can be iterated any finite
+number of times, always taking the already constructed solution as G.
+Write g(X)=G(0,X). Choose a smooth real phase S(X), and a real smooth
+vector potential a_in(X,theta), compactly supported in X, periodic
+of period 2 pi and zero mean in theta. On a neighborhood of its
+support require |k|>=k0>0, k=grad_X S. There is NO amplitude or
+polarization restriction. For sufficiently small epsilon>0 set
+
+ B_in(x) = g(epsilon x)
+       + curl_x [a_in(epsilon x,S(epsilon x)/epsilon)] + w_in(x),    (1)
+
+where the perturbation is divergence free Schwartz and sufficiently
+small in H^4. Both thresholds may depend on G and the new profiles,
+not on each other. Then B is a global strong solution, continuous
+in every H^m, m>=4 on every compact time interval as in the question.
+At every stage the data remain Schwartz. The iteration is an initial
+data recipe, not a requirement to check a continuation criterion on
+the unknown solution. At fixed finite depth choose parameters in
+order, starting at the coarsest scale.
+
+Induction property: each constructed field is bounded in H^4 for all
+time and has grad B in L^2_t H^4.
+
+3. Energy facts
+
+For a smooth solenoidal field,
+ Q(B)=curl((curl B) cross B)=curl((B.grad)B).
+Use the first formula in energy tests. We use local smooth existence
+and continuation as in Dai and Oh https://arxiv.org/abs/2407.04314
+and the problem statement. For integer j>=4 one has
+
+ d/dt ||B||_{H^j}^2 + ||grad B||_{H^j}^2
+       <= C_j ||grad B||_infty^2 ||B||_{H^j}^2.                   (2)
+
+Indeed integrate the outer curl by parts. At derivative order i
+the term with all derivatives on curl B vanishes against the same
+curl. For i>=1 the other products are bounded in L2 by
+C_i ||grad B||_infty ||grad B||_{H^(i-1)} by Sobolev product
+interpolation (apply Gagliardo-Nirenberg to the two grad B factors
+with derivative orders adding to i-1). Use Young. Hence the induction
+property implies uniform H^j and L2-time grad H^j for every j, by
+embedding and Gronwall. It also suffices to preclude finite breakdown:
+bounded H^4 controls the sup norm of second derivatives in 3D.
+The equation bounds G_t uniformly in any fixed spatial C^j norm.
+
+4. A comparison with integrable error
+
+Let X=epsilon x, theta=S(X)/epsilon, G_e=G(epsilon^2 t,X), an
+exact solution. On profiles define K=k cross partial_theta,
+C=curl_X. Thus curl_x acts as K+epsilon C, and
+ Delta_x=|k|^2 partial_theta^2 + epsilon L + epsilon^2 Delta_X,
+ L=2 k.grad_X partial_theta + (div_X k) partial_theta.
+Define
+ P=partial_t - |k|^2 partial_theta^2 + (g.k) partial_theta K.
+Take a solving Pa=0, a(0)=a_in, and write p=Ka, q=Ca. Let d(0)=0
+and solve
+
+ P d = -(1-mean_theta) F,
+ F = -L a + (g.k) partial_theta q + (g+p).grad_X p
+                  + p.grad_X g + (q.k) partial_theta p.           (3)
+
+These are ordinary Fourier evolutions with X a parameter. On frequency
+n!=0 the operator is partial_t+n^2(|k|^2 Id-(g.k) k cross);
+the skew part is a rotation and the heat factor is bounded by
+exp(-n^2 k0^2 t) on the support. Thus a,d and any fixed finite
+collection of derivatives decay uniformly as C exp(-b t) for some
+b>0 and remain supported in the same compact set. Explicitly, X
+derivatives of the propagator cost at most polynomial factors in
+n^2 t by differentiating the matrix exponential via Duhamel, absorbed
+by reducing the decay exponent. Rapid Fourier decay of the initial
+coefficients then gives the assertion for a, hence for the smooth
+forcing in (3); convolution with the same propagator gives it for
+d, reducing the exponent again. Time derivatives follow by the ODE.
+Both profiles have zero mean. No division by k is needed off support.
+
+Use the divergence-free comparison
+ U=G_e + curl_x [a(t,X,theta)+epsilon d(t,X,theta)].
+It agrees with (1) minus w_in initially. Its wave part is
+ W=p+epsilon(q+Kd)+epsilon^2 Cd.
+The residual R=(partial_t-Delta)U+Q(U) is the curl_x of
+
+ (partial_t-Delta_x)(a+epsilon d)
+          + G_e.grad_x W + W.grad_x G_e + W.grad_x W.
+
+In products with wave terms one may freeze G(epsilon^2 t,X) at g
+up to O(epsilon^2 t) with any needed fixed number of X derivatives.
+At order zero the displayed potential is Pa since p.k=0. At order
+one it is P d+F since (Kd).k=0. Thus the only surviving order-one
+potential is epsilon mean_theta F. Its curl gains ANOTHER epsilon.
+All other terms and their spatial derivatives through order five
+are O(epsilon^2 (1+t) exp(-b t)) before taking the outer curl,
+by the product rule and grad_x=k partial_theta + epsilon grad_X.
+The support volume is O(epsilon^(-3)), whence
+
+ ||R(t)||_{H^4} <= C epsilon^(1/2) (1+t) exp(-b t).              (4)
+
+In particular no low-frequency inverse curl is applied to the
+generated mean. Without (3) an order-epsilon oscillatory error
+would cost epsilon^(-1/2) rather than epsilon^(1/2) in this norm.
+Also with A(t)=sum_{i=1}^5 ||grad^i U(t)||_infty one has
+ integral_0^infinity A(t)^2 dt <= C independently of epsilon:
+for G_e this follows from epsilon^(2i-2) times the corresponding
+integral for G by (2), and the wave has exponential decay.
+
+5. Stability for all time
+
+Set v=B-U, Y=||v||_{H^4}, Z=||grad v||_{H^4}. Testing the difference
+equation gives
+ (Y^2)'/2 + Z^2 <= C Y Z^2 + C A Y Z + ||R||_{H^4} Y.
+Indeed for curl v cross U, all derivatives on curl v cancel as
+before and remaining terms have a derivative on U. The flux
+curl U cross v has the same bound A Y. The self term uses the
+product bound from (2) and ||grad v||_infty<=C Z. While Y is
+sufficiently small, absorb to get
+ (Y^2)' + Z^2 <= C A^2 Y^2 + 2 ||R||_{H^4} Y.
+Gronwall on Y (regularize by sqrt(Y^2+delta^2) then take delta to
+zero) yields sup Y <= C (||w_in||_{H^4}+sqrt epsilon) by (4).
+This closes by continuity and integration also gives finite integral
+of Z^2. For each fixed epsilon the comparison itself has the
+induction property by scaling and exponential decay. Thus (2) and
+local continuation complete the induction, starting from zero.
+
+6. Genuine axisymmetric two-component examples
+
+Take axisymmetric S and rotation-equivariant potentials, supported
+in a meridional patch away from the axis, w_in=0. Then (1) is
+axisymmetric and remains so by uniqueness. First produce a guide
+with S=Z (axial coordinate) and potential a compact axisymmetric
+bump times e_phi sin theta. Its leading field is radial, and at
+theta=0 in the bump its size can be made arbitrarily large by
+choosing the amplitude before the scale. In particular choose an
+open patch of this resulting data g with R>0 and g(X).X nonzero:
+on a plateau of the bump the leading radial term dominates the
+O(epsilon) correction at a phase maximum (use the first scale
+here). Now take a second step with S=|X|^2/2 on this patch and
+a_in=A chi(X)(e_phi+e_R) sin theta for a nonzero smooth axisymmetric
+bump chi therein, reducing the patch to Z!=0. The leading wave is
+ P(X) cos theta,   P=A chi X cross (e_phi+e_R).
+Both poloidal and toroidal amplitudes are arbitrarily large for
+large fixed A and sufficiently small second scale. The leading
+Hall term at t=0 is (g.k) k cross partial_theta^2 p, nonzero:
+indeed the order-zero wave self-advection vanishes but guide
+advection does not. Its L2 norm is asymptotic to epsilon^(-3/2)
+times a positive constant by phase averaging; errors from terms
+with a slow derivative are O(epsilon^(-1/2)) in L2 or smaller.
+The Hall term rotates the polarization in the leading solution,
+not just in the error estimate.
+
+Quantitatively, for this last family the matrix with entries
+ epsilon^3 integral partial_i B_in . partial_j B_in dx
+converges to (1/2) integral X_i X_j |P(X)|^2 dX. This follows by
+expanding the derivatives, changing variables and integrating the
+oscillatory double phase by parts with k/|k|^2. The limit is
+positive definite because the support of nonzero P contains an
+open set. Thus no unit direction, even scale dependent, carries
+a vanishing fraction of gradient energy. In contrast (20) of the
+cited Theorem 3 with nonzero fixed planar profile and bounded H^4
+perturbation has that fraction tending to zero along the slow axis
+(squared transverse gradient of order 1/epsilon versus bounded
+axial contribution). This distinction survives rotations and
+isotropic rescaling. The construction still requires separation
+of local wave and envelope scales; it is not a result for arbitrary
+profiles with no such structure.
