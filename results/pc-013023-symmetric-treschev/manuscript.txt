@@ -1,0 +1,115 @@
+Endpoint normalization and analytic convergence of the symmetric Treschev germ
+PC-13023 | 2026-12-29 UTC
+
+Theorem. For every reduced rotation number in the question, the formally linearizable even support series has a positive radius of convergence. In fact a local conjugacy converges as well. In particular |q_{2n}| <= exp(C(omega)n) for n>=1. Nothing here requires an analytic continuation around the whole boundary.
+
+References and scope. The problem is https://openrsi.foundation/openrsi-physics/commons/p/PC-013023/ and the bound asked for is Conjecture 1.1 in I. Koval, https://arxiv.org/abs/2403.14448 . We use the reduced generating function of Q. Wang and K. Zhang, https://arxiv.org/abs/2211.03182 , Lemma 2.2, and their idea of correcting the averaged action first. Their Theorem 1.2 gives a fixed Gevrey loss; see also their Appendix A on the triangular inversion. The generic lower bound requiring a nonzero cubic support coefficient in Koval does not cover even germs. The key here is to fix the radial freedom at the symmetric endpoints of the midpoint coordinate, not by killing a Fourier coefficient. This makes the full averaged operator invertible with just a polynomial loss, by an estimate integrated in the real angle. For the other equation we use both columns of a Jacobi frame.
+
+1. Setup. Write theta=2pi omega, beta=theta/2, c=cos beta, T=tan beta, lambda=exp(i theta). In particular c and sin theta are nonzero. Use z=r exp(i s), w=r exp(-i s) and R=diag(lambda,lambda^-1); superscripts +/- are precomposition by R or R^-1. Thus this is one reduced step, not the second iterate. Before scaling, the generating function is q((u+v)/2) cos((u-v)/2), with q in outward normal angle. The arguments u,v are the successive reduced angles in that representation. Introduce a real small constant delta>0 and write q(t)=1+delta² Q(t/delta), taking u,v in units of delta. Subtract the constant and divide the generating function by delta², giving
+
+ S(u,v)=Q(x) cos(delta y)+(cos(delta y)-1)/delta²,
+ x=(u+v)/2,   y=(u-v)/2.
+
+At delta=0 use the removable value. For F(z,w), the equation is
+
+ E=E(Q,F)=S_2(F^-,F)+S_1(F,F^+)=0.                                   (1)
+
+We take Q even, F real on w=conjugate(z), even in s and of odd total degrees. Put
+
+ Q0(x)=T² x²/2,   F0=r cos s/c=(z+w)/(2c).
+
+Keep Q-Q0 of order >=4 and F-F0 of order >=3 and impose the gauge
+
+ F(r,beta)=r.                                                          (2)
+
+Here and below evaluation in polar notation means z=r exp(i s), w=r exp(-i s), also for complex r. The quadratic part of S is (T² x²-y²)/2; the linear operator in (1) has symbol 2a0(cos(k theta)-cos theta) on mode k, a0=(1+T²)/4. Hence E has order >=3. The gauge is consistent with F0; it will be enforced by adding a multiple of the derivative in the radial direction, not by composition with a change of variables of uncontrolled radius.
+
+2. Spaces. At each degree j use trigonometric polynomials h_j(s) with modes -j,-j+2,...,j; these are precisely restrictions of homogeneous polynomials. For 1/2<=rho<=1 use
+
+ |h|_rho = sup_{s real} sum_{j>=0} |h_j(s)| rho^j,
+ [h]_rho = sum_{j>=0} (j+1)^4 sup_{s real}|h_j(s)| rho^j.
+
+Use the same norms without s on scalar series, identifying even scalar series in r with radial ones in zw. For finite vectors and matrices use sums of norms. The first norm is submultiplicative, complete by degreewise limits and the finite partial sum bounds, and dominates each angular Fourier coefficient in the scalar absolute series norm. Every finite-norm series is holomorphic on the open bidisk of radius rho: each coefficient of degree j is bounded by rho^(-j)|h|_rho, and there are j+1 of them. Shifts, angular reflection, conjugation of values on the real slice and projection to the mean are contractions in the first norm. At a fixed s denote the scalar absolute norm by |.|_{rho,s}. In particular, if |M|_rho<=rho and M has zero constant term then |H(M)|_rho<=|H|_rho for any scalar H. This last assertion is at the SAME radius and uses the supremum outside the sum in the first norm.
+
+Here are explicit loss conventions. For 0<d<rho-1/2, [h]_{rho-d}<=C d^-5 |h|_rho by summing the individual degree bounds. A derivative in z or w costs at most C d^-3 in the first norm by Fourier expansion (at most j+1 terms, coefficient factor <=j); the same estimate works for the Euler derivative and for a radial derivative evaluated at a fixed angle. The strong norm controls first z,w derivatives and two angular derivatives in the first norm at the same radius; for the angular derivatives one may simply sum over all modes. Scalar derivatives up to order four are controlled by the scalar strong norm at the same radius. On deleting the resonant mode k=b, division of the remaining Fourier modes by lambda^k-lambda^b, b=0,1,-1, costs C d^-p with p=ceil(tau)+3: each reciprocal is at most C(j+1)^tau, and summing j+1 terms per degree gives the assertion. All operations respect degree parity as appropriate. These estimates apply to convergent series on smaller disks and coefficientwise, so no assertion of analytic extension on the closed boundary is needed.
+
+3. Inverting the average. Assume throughout a step that
+
+ [F-F0]_rho + [Q-Q0]_rho <= mu,      0<delta<=mu,                      (3)
+
+with mu sufficiently small depending on omega. Let <.> denote angular mean. For the edge centered at s put
+
+ M=(F(r,s-beta)+F(r,s+beta))/2,  D=(F(r,s-beta)-F(r,s+beta))/2.
+
+At every s the leading values are r cos s, Tr sin s. Put m=M/r. By (2) and evenness, m-cos s vanishes at 0 with its first s derivative, degree by degree; the same holds at pi by odd degrees. Twice integrating from the closer endpoint, and using the angular derivative bound and rho>=1/2, gives
+
+ |m-cos s|_{rho,s} <= C mu sin²s,   |m|_{rho,s} <= 1-sin²s/4.            (4)
+
+We used 1-|cos s|>=sin²s/2. In particular both edge arguments of Q in (1) have norm at most rho; this remains true all along any segment of admissible F's. Also |D|_rho is bounded by a constant depending on omega. Hence |cos(delta D)-1|_rho<=C delta². All derivatives of S through order three evaluated on these edges are bounded in the first norm under (3), by the scalar derivative estimates and the cosine series. Their differences from the corresponding quadratic-model derivatives evaluated at F0 are O(mu+delta²), by expanding the cosine and using (3). In particular a=S_12(F,F^+) is close to a0 and invertible in this algebra.
+
+For scalar even U define L U=<U(M) cos(delta D)>. Let D0 act diagonally on r^(2k) by d_k=<cos^(2k)s>=binom(2k,k)/4^k, comparable to (k+1)^(-1/2). We claim on the scalar absolute series space that
+
+ ||L D0^-1 - I|| <= C(mu+delta²).                                      (5)
+
+Initially apply this to monomials. On the column r^(2k) remove the factor rho^(2k) from the norm. Before dividing by d_k the difference is bounded by the mean of
+
+ 2k C mu sin²s exp(-(2k-1) sin²s/4) + C delta² exp(-2k sin²s/4).
+
+Indeed telescope the difference m^(2k)-cos^(2k)s in the scalar algebra at s, apply (4) and then integrate absolute coefficient sums. The first term is absent at k=0. On each quadrant sin²s is comparable to squared distance to the nearer multiple of pi. Gaussian integration bounds the mean by C(mu+delta²)(k+1)^(-1/2). This proves (5) by the scalar l1 column bound and density. The diagonal of L is D0, because the constant term of the cosine is one and M starts at r cos s. Thus L D0^-1 has an inverse of norm at most 2 by choosing mu small, and that inverse preserves order. Even though D0^-1 alone is unbounded at rho, on applying it LAST and decreasing rho by d it costs at most C d^-1. All identities then hold as power series by triangularity.
+
+Let H=<S(F,F^+)>. By shifting the mean, H'=<E F_r>, and H(0)=0. Thus |H|_rho<=C e, e=|E|_rho, by (3) and scalar integration, and H has order >=4. Solve
+
+ U=-D0^-1 (L D0^-1)^(-1) H,     f=E(Q+U,F).
+
+Then U starts at degree four, is real and even, and the new mean vanishes exactly with F still fixed. Since E is affine in Q, |U|_{rho-d}<=C d^-1 e and |f|_{rho-2d}<=C d^-4 e, using one scalar derivative and (4). We have identically
+
+ <f F_r>=<f F_s>=0,                                                     (6)
+
+the second identity by differentiating the action with respect to a common translation of s. Therefore <z f F_z>=<w f F_w>=0 by taking the sum and difference of r times the first and 1/i times the second. In particular the mode -1 in f F_z and mode 1 in f F_w vanish separately.
+
+4. A two-column Jacobi calculation. All frame quantities use the OLD Q. Write J=E_F,
+
+ J u=a u^+ + b u + a^- u^-,     b=S_22(F^-,F)+S_11(F,F^+).
+
+Let B have rows dF and d(F^-), where d denotes the row of z,w derivatives (as distinguished from a radius decrement), and let A have rows (-b/a,-a^-/a) and (1,0). With e1 the first coordinate column,
+
+ B^+ R=A B+e1 dE/a,       W=a^- det B,       W^+-W=det(dE,dF).           (7)
+
+The first equality is (1) differentiated, using d(F^+)=(dF)^+ R. For the third take determinants, using det R=1 and the second row dF on both sides. At the quadratic model W0=a0(lambda-lambda^-1)/(4c²) is nonzero. By (3) and the derivative estimates, W differs from W0 in first norm by O(mu+delta²). Thus the mode-zero part Wbar has bounded inverse at rho. Moreover (7) and scalar small-divisor inversion give
+
+ |W-Wbar|_{rho-2d} <= C d^(-p-3) e.                                    (8)
+
+Solve with zero resonant coefficients
+
+ v^+-R v = R (-F_w,F_z)^tr f / Wbar.                                     (9)
+
+This is solvable by (6), because division by an even radial series cannot change a Fourier mode. Explicitly, in modes k different from 1 and -1 respectively, divide the first right-hand component by lambda^k-lambda and the second by lambda^k-lambda^-1, setting only the kernel coefficient of each component to zero. The solution has odd degrees starting at three, and |v|_{rho-3d}<=C d^(-p-4) e. Here R on the right of (9) is essential. Indeed the second row of B^+ is dF R^-1, not dF. The two rows of B^+ R are d(F^+) and dF; consequently (B^+ R)(-F_w,F_z)^tr=(-det B^+,0)^tr since det R=1. The constant diagonal R preserves both zero-mode conditions of (6), i.e. the missing modes 1 and -1 in the respective components. Equations (7),(9) give
+
+ (Bv)^+ - A Bv = e1 (dE v/a - det(B^+) f/Wbar).
+
+The second component implies Bv=(u,u^-)^tr for its first component u. Multiplying the first equation by a now gives exactly
+
+ J u+f=dE v + (1-W^+/Wbar) f.                                         (10)
+
+In particular the error is bounded by C d^(-p-7) e² at rho-3d. This is why the nonradial determinant was not used in the denominators of (9).
+
+Replace u by its real part on the real slice, then average with its reflection s -> -s. Both operations preserve the bound in (10) since J commutes with both, and f is invariant: for reflection the two edges are exchanged and S is symmetric. Denote the result by u1. Put
+
+ u2=u1-u1(r,beta) F_r.
+
+The product on the right is (u1(r,beta)/r)(r F_r), an even radial series times an odd series of homogeneous polynomials. It is of order >=3. Since F_r(r,beta)=1, u2 vanishes there. Differentiating (1) radially gives J F_r=E_r on polar variables, and the scalar multiplier u1(r,beta) commutes with shifts. Thus the extra error is -u1(r,beta) E_r. With the same estimates,
+
+ |u2|_{rho-3d} <= C d^(-p-4) e,
+ |J u2+f|_{rho-3d} <= C d^(-p-7) e².                                  (11)
+
+5. Convergence. Take 0<4d<rho-1/2. At rho'=rho-4d, the strong norm of the two corrections together is at most C d^(-p-9) e. If the previous strong distance in (3) plus this bound is at most mu, the segment to (Q+U,F+u2) is admissible at rho'. In particular (4) applies at every point along it. Taylor expansion of (1) on this segment has linear approximation f+J u2. The second derivative terms contain either two copies of u2 times third derivatives of S, or one copy of u2 times second derivatives of U(x) cos(delta y). Their norms at rho' are bounded in total by C([u2]_{rho'}+[U]_{rho'})² by (4) and the algebra estimates. This Taylor bound can also be obtained at each finite degree by ordinary scalar differentiation and integration in the segment parameter, followed by the absolute norm bound. Consequently with N=2p+20 and C sufficiently large, the update has
+
+ strong increment <= C d^-N e,    new first-norm error <= C d^-N e².    (12)
+
+Use rho_0=1, d_j=2^(-j-5), rho_{j+1}=rho_j-4d_j, so rho_infty=3/4. Start at Q0,F0 with e0<=C0 delta² by the cosine expansion and linear cancellation. Set b_j=C d_j^-N and y_j=2^N b_j e_j. Then (12) gives y_{j+1}<=y_j². Choose delta sufficiently small that y0<1/2 and 2^(-N) sum_{j>=0} y0^(2^j)<mu. Inductively the sum of the previous increments and the next predicted increment is below mu, justifying the segment condition BEFORE using the next error estimate. This proves convergence in strong norm at 3/4. Equation (1) holds coefficientwise at the limit, which is analytic near zero. No cutoff of the averaged operator or prescribed growth law of the unknown coefficients was used.
+
+6. Identification. The pair (delta F^-,delta F) has nonsingular linear part by det B(0) != 0. Equation (1) gives the conjugacy to the reduced rotation since the mixed derivative is nonzero. The support germ q is even with q(0)=1 and q(0)+q''(0)=1+T²>0, as required locally. Central reflection supplies the opposite germ. In particular no change of normal angle of the physical support was used: (2) only fixes the amplitude of the conjugating variables.
+
+For clarity, the formal support is unique even without assuming any gauge of the original conjugacy. Normalize the linear part of its scalar coordinate to F0 by a real linear change commuting with R (a nonzero complex scaling). Two conjugacies can be made to agree in the kernel modes at each successive degree j>1 by adding a degree-j change commuting with R: for odd j these changes in z,w are a complex multiple of z(zw)^((j-1)/2) and its conjugate in w; for even j there are no kernel modes. If lower terms agree, (1) at degree j has the constant Jacobi operator on the difference of F's plus, for j odd, the term from a possible difference of the coefficient of x^(j+1) in Q. The latter has nonzero projection on mode 1: its pairing with (F0)_r under the mean is (j+1) r^j <cos^(j+1)s> per unit coefficient by differentiating the mean on F0. The Jacobi term pairs to zero by its symbol. Thus the support coefficient agrees, then the nonkernel modes agree by irrationality. The degree-one equation already fixes Q0. This proves the claimed identification. For a low-order check, the mean at fourth degree in unscaled variables is 3q4/8-T^4/32+T^4/64 (the cubic conjugacy correction pairs with the stationary quadratic equation). Hence q2=T²/2 and q4=T^4/24.
+
+Finally |q_{2n}|=delta^(2-2n)|Q_{2n}| <= delta² [Q]_{3/4} (3delta/4)^(-2n). Increasing C(omega) to absorb the fixed prefactor for n>=1 proves the theorem, and therefore the requested estimate simultaneously for every positive excess.
