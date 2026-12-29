@@ -1,0 +1,218 @@
+\documentclass{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title{Odd-cycle revivals from a positive frequency of flip pulses in a disordered Floquet chain}
+\author{}\date{}
+\begin{document}
+\maketitle
+Use the open chain, perturbation convention and signed normalized
+trace $C_N(n;V)$ of the
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/4144}{question}.
+Here is a radius-one obstruction. Fix $0<\eps\le1$. Mark a site
+(a ``clock'') if its transverse angle is within $\eps/4$ of
+$\pi+2\pi\mathbb Z$. Take any subsequential stationary local limit
+of this binary word, i.e.\ the law seen from a uniformly random site
+in the limit, and write
+\[
+ p=\Pr\{\text{there is at least one clock anywhere in the two-sided word}\}.
+\]
+Thus $p$ is the mass of ergodic components of positive clock
+frequency, not the mean frequency. For every $\eta>0$ there is a
+fixed odd $n$ such that along the subsequence, for all sufficiently
+large $N$, there is an admissible strength-$\eps$ perturbation with
+\[
+ C_N(n;V)\le 1-2p+\eta .                                           \tag{1}
+\]
+Consequently the proposed robustness requires $p\le1/4$ for every
+such limit at its radius-one strength. In an ergodic limit even an
+arbitrarily small positive clock frequency allows signed trace
+arbitrarily close to $-1$. In particular the existence claim fails
+for any array sequence with an ergodic transverse-angle local limit
+having an odd multiple of $\pi$ in its support: at each strength use
+a smaller marking threshold with null boundary and positive probability.
+
+\paragraph{Comparison.}
+I use the equal-boundary resonance and exact small-control idea of
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/4847}{Qian and Yu}
+(\href{https://github.com/QingyunQian/OpenProblemHunter/blob/75fae2c4c459b2e9b993457a343dbd42c3f66aa8/problems/PC-090571-resonant-intervals/README.md}{proof}).
+Their near-flip theorem requires all but a small strength-dependent
+fraction close to flips. The barriers of
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/5429}{the active-interval test}
+are nearly diagonal sites or nearly noninteracting bonds, not flips;
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/5667}{Kuang}
+adds weighted and finite-time necessary tests.
+For example take a periodic word with one exact flip every $m\ge3$
+sites, all other pulses $\pi-1/5$, couplings $\pi/2$ and arbitrary
+longitudinal disorder. For arbitrarily small strengths the entire
+chain is active, the near-flip fraction is only $1/m$, and even
+the unperturbed one-step signed trace exceeds $0.98$. Yet (1)
+gives near-complete odd revivals for the unsigned trace. The proof
+must restore the nonclock spins too, not just spoil the clocks.
+It neither treats all arrays bounded away from flips nor settles
+the existence question.
+
+\section{Matching quantum gaps}
+Choose an integer $K$ and a small $\delta\in(0,1/4)$.
+For a fixed integer $D$ to be chosen, color each gap between
+successive clocks at distance at most $D$ by its length and the
+following rounded data: all bonds between the endpoints, and both
+fields on the strictly intervening sites. Use a fixed finite grid
+with rounding error at most $\eps/8$ per coefficient. No endpoint
+field is part of the color. Colors are attached to left endpoints.
+This is only a finite decoration of the binary word, regardless of
+the intervening quantum dynamics.
+
+Partition into length-$B$ blocks for a fixed large $B$. Call a block
+good if its first and last $\lfloor\delta B\rfloor$ sites each
+contain $K$ whole gaps of a common color (the same in both strips).
+The gaps need only be distinct; consecutive gaps may share a clock.
+One may fix $D$ and a finite menu of lengths $B$ so that choosing
+a length and offset for each sufficiently large array gives mass
+at least $p-3\delta$ in good blocks. We give details to avoid any
+uniform mixing assumption.
+
+First choose $D$ so with probability at least $p-\delta$ the
+binary limit has a gap of distance at most $D$ somewhere.
+Indeed a nonempty stationary clock set almost surely extends
+infinitely both ways, since the events specifying the location
+of a first or last clock are disjoint translates. For any stationary
+decorated limit, on this event some color has positive frequency
+on its ergodic component, almost surely (use countably many shifts
+and the finite color set). By the ergodic theorem counts of that
+color in both end strips of $[1,B]$ tend to infinity, by differences
+of prefix counts. Trim $D$ sites from each strip's right edge.
+Thus the probability of a good block has liminf at least $p-\delta$.
+
+For uniformity we use compactness with the actual decorations.
+The set of subsequential decorated limits is compact in the
+finite-alphabet local topology and projects onto the given binary
+law. For each such limit some finite $B$ gives good-block probability
+greater than $p-2\delta$, an open condition on that law. Choose a
+finite subcover. For every sufficiently large array one of these
+finitely many lengths gives fraction of good sliding windows
+greater than $p-2\delta$ (otherwise take a convergent subsequence).
+Averaging over the offsets modulo that length gives a disjoint
+partition with at least $p-3\delta$ of sites in good full blocks,
+discarding end remainders. Thus $B$ may depend on the array but
+has a fixed upper bound, all that is needed below.
+
+\section{Conditional normal form}
+In each good block use the segment from its first clock to its last.
+Correct all clock pulses there to odd multiples of $\pi$ and round
+the gap data as above (also round longer gaps if desired). These
+corrections use at most $\eps/4$ per center in each half, assigning
+bonds to their left endpoint. Write $U$ for this corrected cycle.
+Inside a segment number its clocks $0,\ldots,l$ in order. In their
+$Z$ basis write the signs as $\sigma_i$ and set
+$b_i=\sigma_{i-1}\sigma_i$ for gaps $i=1,\dots,l$.
+Clock signs reverse deterministically. Given their input signs,
+gap $i$ evolves by a unitary $A_i(s,t)$ on its interior spins,
+where $(s,t)=(\sigma_{i-1},\sigma_i)$. This includes both boundary
+bonds, or just a scalar Ising phase if the gap is empty. It excludes
+the clock fields. The factorization follows directly from the
+diagonal first layer and onsite second layer.
+
+There is a change of basis controlled by the signs, separately on
+each gap, such that its transition is a diagonal phase depending
+only on $b_i$ and an unchanged label $j_i$. Indeed for each $b$
+diagonalize $A_i(-1,-b)A_i(1,b)$ in a basis $T_+$ with diagonal
+$D_b^2$, choosing a diagonal unitary square root. Use
+$T_-=A_i(1,b)T_+D_b^{-1}$ for the opposite orientation. Both
+transitions in these bases have matrix $D_b$. Make identical choices
+for equal colors. Clock longitudinal phases can be removed by
+onsite diagonal rephasing, since the product of the two opposite
+transition phases is constant. Absorb all sign-independent clock
+scalars into a global phase.
+
+Thus in these coordinates $U$ reverses every clock, preserves all
+labels, and contributes a segment phase
+\[
+ \exp(i\Theta),\qquad \Theta=\sum_i\theta_i(b_i,j_i).
+\]
+The exterior evolution may depend on the input endpoint signs of
+all segments, but on no internal data. This includes any bond
+joining two segments. The basis change is for analysis only.
+A physical $Z$ at a clock remains its sign. A physical $Z$ inside
+a gap is a matrix on that label controlled only by the two adjacent
+signs, since the other basis changes cancel. In particular it has
+no off-diagonal clock matrix elements.
+
+\section{A commuting exchange and the odd power}
+Pair the $K$ selected left gaps with the $K$ selected right gaps
+in any order. Look for the first pair $(i,h)$ with $b_i\ne b_h$,
+$i<h$. If present, interchange the complete data $(b_i,j_i)$
+and $(b_h,j_h)$, retaining $\sigma_0$ and leaving other gap data
+unchanged. This reverses precisely the clock signs
+$\sigma_i,\ldots,\sigma_{h-1}$, so neither endpoint changes.
+The first successful pair remains the first successful pair.
+The resulting partial permutation $F$ on the segment is set to
+zero on failure. It is Hermitian, $F^2$ is the success projection,
+and it commutes with $U$: the two gaps have identical phase tables,
+the rule commutes with global sign reversal, and the exterior
+controls are unchanged. Under normalized trace the signs are
+uniform, hence the $b_i$ are independent fair signs and failure
+has weight $2^{-K}$.
+
+For a common odd integer $n$, correct each phase table by a
+diagonal increment of modulus at most $\pi/n$ to a multiple of
+$2\pi/n$, using identical increments for equal colors. Their sum
+$D'$ commutes with $F$ and $U$. Apply after each corrected cycle
+the segment kick
+\[
+ W=\exp(iD'-i\pi F/(2n))
+\]
+in the indicated coordinates, conjugated back to physical spins.
+All segments act disjointly. At power $n$ all interior phases
+cancel, the exchange acts as $-iF$ on success and identity on
+failure, and the ordinary clock reversal occurs an odd number of
+times. On success, every clock in the middle of the block, outside
+both end strips, has therefore returned to its original sign.
+For every gap containing a middle nonclock site both bounding clocks
+have returned as well: the gap lies strictly between the two
+selected gaps in gap order. Its label is unchanged. The exterior
+unitary is independent of that label. By the local matrix description
+above, every middle $Z$ intertwines the input and output on success,
+including off-diagonal entries within that gap label. The success
+projection itself commutes with these observables. The unsigned
+trace contribution on success is therefore its full weight;
+on failure it is at least minus the failure weight. Since $n$ is
+odd, each middle signed correlation is at most $-1+2^{1-K}$.
+
+\section{Implementation and conclusion}
+The kicks are exact, not additional long-range interactions.
+Up to scalar phase each is in $SU(2^s)$ on a segment of length $s$
+and approaches identity uniformly as $n$ grows, by the generator
+norm bound $(s+1)\pi/n$ before subtracting its scalar part.
+For each bounded $s$, words of onsite and adjacent Pauli rotations
+of total absolute angle less than $\eps/4$ contain a neighborhood
+of identity, as in Section 3 of the cited Qian--Yu proof.
+Indeed these directions generate the full Lie algebra by induction:
+commuting one edge coupling with the algebra on the preceding
+sites spans the traceless first factors by simplicity, and last-site
+rotations give all last factors. Conjugates of basic directions by
+arbitrarily short words span the algebra by taking mixed derivatives
+at zero (finite-dimensional spans are closed). Choose a basis of
+such conjugates with total round-trip cost below $\eps/8$ and
+apply the inverse function theorem to the product of their
+one-parameter groups at zero. This leaves room for the central
+rotation angles. Since only finitely many lengths are needed,
+one odd $n$ works for all arrays.
+
+During the second half implement each word sequentially at strength
+$\eps/2$, in parallel across segments. If $R(t)$ is the remaining
+corrected onsite propagator from $t$ to the end, use
+$R(t)^*P R(t)$ for a desired final-frame Pauli direction $P$.
+This preserves support and norm and gives precisely the desired
+left kick by the interaction picture. Assign each direction to
+one of its sites. Together with rounding this is within the
+radius-one budget; repeat the same piecewise continuous drive
+every cycle.
+
+All other signed contributions are at most one. The resulting
+upper bound is $1-2(1-2^{-K})(1-2\delta)(p-3\delta)$ for
+$p>3\delta$. Taking $K$ large and $\delta$ small proves (1)
+(the case $p=0$ is automatic). The common cycle is eventually
+inside every stated exponential window.
+\end{document}
