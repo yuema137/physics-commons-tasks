@@ -1,0 +1,398 @@
+# A free-profile wall exclusion at a rational edge
+
+**Partial result.** Consider smooth embedded toroidal walls in Euclidean
+three-space, with the smooth normal-graph topology of the
+[problem](https://github.com/OpenRSI-Foundation/physics-commons/issues/7236).
+The following class of walls is meagre. Require the existence of *some*
+smooth one-sided unforced equilibrium collar, with straight coordinates
+$x(r,s,u)$, $-a\le r\le0$, angles of period $2\pi$, wall at zero, and
+$$
+ |\det Dx|=1/b(r),\qquad B=b(r)(x_s+\kappa(r)x_u),\quad b>0,\quad
+ p=p(r),\quad p'(0)\ne0,\quad \kappa(0)=0.
+$$
+Use any winding basis adapted to the closed field lines. Require some
+positive constants $c_S,c_T,c_D$ with, at the wall,
+$$
+ b^2 |S x_r+T x_u-D x_s|^2\ge c_S |S|^2+c_T|T|^2+c_D|D|^2,
+ \qquad
+ |p'b'/b|+(p')^2/c_D<c_T(\kappa')^2/4.                 \tag{1}
+$$
+The first inequality is for all triples, pointwise. **Neither radial
+profile, nor any flux, width, chart or common bound is fixed across
+walls.** In particular this excludes, on a residual set of walls,
+every witness of the original problem with such a collar, simultaneously
+over all rational edge windings. Regular pressure with nonzero edge
+derivative gives straight coordinates by the commuting independent
+fields $B,\operatorname{curl}B$: choose a smooth lattice basis of their
+translation action on nearby leaves, straighten to unit angular periods
+rescaled by $2\pi$, then normalize radius by the product of the angular
+volume density and the positive longitudinal field component. The
+lattice varies smoothly by the implicit function theorem for returns
+of the two-parameter action; the volume density is constant on each
+leaf by invariance under both flows. The projective slope being rational
+at the wall allows the indicated basis. Condition (1) is additional.
+
+The main comparison is with [Anonymous, Zenodo 25134660, frozen
+candidate v0.1.0](https://zenodo.org/records/25134660), §§4–5, called
+Z below. Its Proposition 4 fixes **both** radial profiles, and uses
+one common lower bound in (1); its Theorem 1 concerns a residual set
+of irrational edge values, again with fixed profiles. A union of its
+fixed-profile meagre sets does not suffice. [The previous Commons
+result](https://github.com/OpenRSI-Foundation/physics-commons/issues/7985)
+gives a cylindrical linearized restriction and compactness on slices,
+not this nonlinear exclusion. We use Z's high-frequency method, giving
+the estimates below since that manuscript is unrefereed. The change
+that removes the fixed-profile assumption is a two-component transport
+between distinct shears, applied **after** the separate high-frequency
+estimates. Comparing displacements directly would introduce terms
+involving an uncontrolled derivative of their transverse component.
+
+## 1. Uniform classes and weak form
+
+Use countably many classes with common collar, integer upper bounds in
+$C^K$, $K=10000$, for $x,b,p,\kappa$, positive lower bounds on the
+least singular value, $b,|\kappa'|,|p'|$, fixed orientation and sign
+of shear, rational constants and a fixed positive margin in (1).
+Shortening collars and slightly reducing the three constants suffices.
+We show each closure has empty interior. Constants below may depend on
+the class, a fixed comparison surface and fixed cutoffs.
+
+Here is the energy calculation (Z (R3)–(R6)) with separate magnetic
+bounds. Put $L_b=\partial_s+\kappa\partial_u$, $x_v=x_s+\kappa x_u$,
+$\rho=1/b$, $\lambda=b'/b$, $P=\rho p'$. For a displacement
+$v=\psi x_r+\eta x_u+\zeta x_v$ use
+$$
+ S=L_b\psi,\quad T=L_b\eta-\kappa'\psi,\quad
+ D=\psi_r+\eta_u,\qquad W=(S,T,D).
+$$
+The frozen-in field variation is $b(Sx_r+Tx_u-Dx_v)$ by the curl
+product rule, and the pressure variation is $-p'\psi$. The current
+$J=\operatorname{curl}B$ is tangent and commutes with $B$ by force
+balance. Its angular components are radial by density of irrational
+leaves and continuity. Write $j_*=\rho\,\operatorname{sgn}(\det Dx)J^s$
+in coordinate order $(r,s,u)$. The linearized force paired with the
+negative test displacement $z$ in the interior is
+$$
+ \int \bar W_z^t H W+j_*(\bar\eta_z S-\bar\psi_z T)
+       +P(\bar\psi_zD+\bar D_z\psi-\lambda\bar\psi_z\psi),
+ \quad H=\rho b^2 [x_r,x_u,-x_v]^t[x_r,x_u,-x_v].
+$$
+Indeed integration of the curl gives the magnetic product; the current
+cross product uses $p'=\operatorname{sgn}(\det Dx)(\kappa J^s-J^u)$,
+and the pressure term uses $\operatorname{div}z=D_z-\lambda\psi_z$
+with parallel test component zero. All integrals use coordinate measure.
+At each nonzero $u$ frequency $k$, substitute
+$ik\eta=D-\psi_r$, $ikT=L_bD-S_r$. After $s$ integration the current
+bracket becomes
+$(\partial_r(\bar\psi_z S)+\bar S_zD-\bar D_z S)/(ik)$.
+Transfer the radial derivative to $j_*$; call this interior version
+of the form $\mathcal B$. It uses only $W,\psi$ and their test analogues.
+For force components $F_1,F_2$ paired with $\bar\psi_z,\bar\eta_z$,
+likewise transfer the radial derivative in $\bar\eta_z$ to the force.
+Thus the right hand side is bounded by the band $H^1$ force norm
+times $\|W_z\|_2+\|\psi_z\|_2$. These interior identities extend to
+tests with $S_z(0)=0$ supported away from the inner end: replace their
+pair by $(\chi\psi_z,\chi\eta_z-\chi'\psi_z/(ik))$ cutting off within
+distance $\epsilon$ of the wall. The extra $T$ term
+$-\chi'S_z/(ik)$ tends to zero in $L^2$ since $S_z=O(r)$.
+No boundary term of the individual forces is used.
+
+On sufficiently high $|k|$ with $S_z(0)=0$ and short collar,
+$\Re\mathcal B(z,z)\gtrsim\|W_z\|_2^2+\|\psi_z\|_2^2$.
+The integrated current costs $O(1/\min|k|)$ times this squared norm.
+For any $\nu>0$ the sum of squared $S,T$ norms with **any fixed
+positive weight on $S$**, unit weight on $T$, plus $\nu\|D\|^2$
+controls $(\kappa'(0)^2/4-o(1))\|\psi\|^2$. Indeed at frequencies
+$(m,k)$ set $A=m/k+\kappa$. For $|m/k|$ small,
+$T=AD-(A\psi)'$; expanding $\|(A\psi)'-\kappa'\psi/2\|^2$ yields
+the lower bound $\int[(\kappa')^2/4-A\kappa''/2]|\psi|^2$ for
+$\|(A\psi)'\|^2$, with vanishing endpoint term. The upper bound is
+$(1+\sup|A|^2/\nu)(\|T\|^2+\nu\|D\|^2)$. Outside this small band
+$|S|=|kA\psi|$ suffices. Complete the mixed pressure square using
+slightly less than $c_D$; choose $\nu$ small and reserve a small
+positive multiple of all three squares. The strict margin in (1)
+gives the claim by continuity.
+
+## 2. Separate high-frequency estimates
+
+Suppose the closure contains a neighborhood of a smooth comparison
+wall $\Gamma$. In fixed angles there let heights be $t f$, $t=N^{-L}$
+with integer $L>2K$ also larger than twice the neighborhood order plus
+ten. Use $\|f\|_{C^j}\le C_jN^{2j+3}$ through $K$; actual heights may
+differ by $t^3$ in $C^K$. Let $Q_c$ be a smooth high-pass in $u$ zero
+below $cN$, one above $2cN$ in absolute frequency. Set $v=Q_d x$,
+$y=x-v$ with fixed sufficiently small $d>0$. On fixed bands
+$cN\le |k|\le CN$ and a shorter collar reaching zero the following
+estimates hold with projection understood on the left:
+$$
+ \|(W,\psi)\|_2\lesssim tN^{15},\quad
+ \|(F_1,F_2)\|_{H^2}\lesssim t^{3/2},\quad
+ \|\psi(0)-t(f\circ\Lambda)/d_x\|_{C^2}\lesssim t^{3/2},       \tag{2}
+$$
+where $\Lambda$ is normal projection of $x(0)$ to $\Gamma$ and
+$d_x=n\cdot x_r(0)>0$ with actual unit normal $n$. Here forces are
+the linearized forces on $v$. Unprojected $v$ in $C^4$ and separated
+high tails of smooth frame coefficients through two derivatives are
+$O(t^{4/5})$. The further estimate needed is
+$$
+ \|\partial_r\langle\psi\rangle_s\|_{L^2([-N^{-2},0]\times\mathbb T)}
+ \lesssim tN^{22}                                              \tag{3}
+$$
+on the target band $N\le|k|\le2N$ (also for any fixed constant
+multiple of that strip width).
+
+For reproducibility, here are the details of the single-chart
+bootstrap and indicial estimate following Z §§5.2–5.3. They require
+no bounds on the profiles depending on $L$. Smooth cutoffs have
+uniform $L^1$ kernel bounds by two summations by parts. For any fixed
+$A>4L$ a smooth expression of the two-jet of $y$ has tail above
+$cN$ of size $O(N^{-A})$ through three derivatives for $d/c$ small
+enough. Split at $\sqrt N$: the upper piece through five derivatives
+is $O(N^{-1})$ by Fourier summation. Taylor-expand in it to degree
+$m>A+3$; the polynomial factors reach at most $2mdN<cN/2$, and
+the coefficients on the lower piece cost $O_j(N^{j/2})$ for $j$
+extra **angular** derivatives, sufficient by Fourier summation.
+Radial parameters are not differentiated to these extra orders.
+All applications are on compact regular jet ranges. Interpolation
+of a uniformly $H^{K-3}$-bounded function from $L^2$ to $C^4$ or
+$H^1$ costs at most the exponent loss $\epsilon=1/40$ by Sobolev
+embedding and bounded extension on the collar.
+
+Induct from $a=2$ by halves up to $L-15$ on the bounds
+$$
+ \|Q_c x\|_2\lesssim N^{-a(1-\epsilon)},\qquad
+ \|Q_c(W,\psi)\|_2\lesssim N^{-a}.
+$$
+They hold initially by the class bounds. Use all fixed $c>0$ on
+shorter collars, and in the second bound all $0<d<\nu_a c$, decreasing
+$\nu_a$ at each step. Set $h=N^{-a(1-\epsilon)^2}$. Then $v$ is
+$O(h)$ in $C^4$; high tails of smooth full two-jet coefficients are
+$O(h)$ in $C^2$ by comparison with a still lower cutoff and the
+Taylor rule. The force evaluated on $y$ with field
+$(y_s+\kappa y_u)/|\det Dy|$ and pressure $p(r)$ has negligible high
+tail by that rule. Its first variation at $x$ is minus the linearized
+force on $v$ by the Jacobian pushforward formula and vanishing of
+the base force. Hence high force components are $O(h^2+N^{-A})$
+through two derivatives, including multiplication by test frames:
+high frame times full force costs $O(h^2)$, low-low misses the band.
+The Jacobian expansion likewise bounds the high part of
+$D-\lambda\psi+L_b\zeta$ by this order. At the wall expand signed
+distance $R$ at $x$ with $R(x)=H_N(x)$, the actual height extended
+normally. Then
+$$
+ \psi(0)=(\nabla r\cdot\nabla R)
+ [H_N(x)-R(y)-\nabla H_N(x)\cdot v]+O(h^2).
+$$
+The high trace through three derivatives costs
+$O(B_0)$, $B_0=h^2+tN^{15}+N^{-A}$: $R(y)$ is low up to the Taylor
+error and its full norm is $O(h+tN^{15})$. Lift this high trace in
+$\psi$ by a fixed radial cutoff, making it zero on all tested
+frequencies. This costs $O(B_0)$ in the weak forcing estimate.
+
+For a smooth angular multiplier times radial cutoff $P_c$, localize
+the pair as $(P_c\psi,P_c\eta-\partial_u^{-1}(\partial_r P_c)\psi)$.
+Only $T$ differs from its cutoff value, by
+$-\partial_u^{-1}(\partial_rP_c)S$. Compare the localized energy
+with testing by the twice localized pair. The integrated radial terms
+commute exactly. With $P_+$ enlarged in frequency and radial support,
+the magnetic commutator costs
+$C N^{-1}\|P_+W\|_2+O(B_0)$: for nearby frequencies use the multiplier
+Lipschitz constant and the summable first Fourier moment of $H$;
+separated frequencies require the high coefficient tail times the
+full $O(h+B_0)$ norm. The same $N^{-1}$ gain holds for the extra
+$T$ term. Coercivity and Young's inequality therefore give, writing
+$e(P)=\|P(W,\psi)\|_2$ before lifting,
+$$
+ e(P_c)\lesssim N^{-1/2}e(P_+)+B_0 .                         \tag{4}
+$$
+Indeed the squared energy costs $O(N^{-1}e(P_+)^2)$ plus
+$O(B_0)(e(P_c)+N^{-1}e(P_+)+B_0)$. This proves the improved energy
+exponent $a'=\min(a+1/2,L-15)$ since $2a(1-\epsilon)^2\ge a+1/2$.
+Recover high $\eta$ via $\partial_u\eta=D-\psi_r$ and interpolation.
+For $z=P_c\zeta$, use the volume estimate and
+$\|z\|_2\lesssim\|L_b z\|_2+\|\partial_r L_b z\|_2$: divide by
+$i(m+k\kappa)$ and use the one-dimensional Hardy inequality at its
+simple zero. If no zero occurs, a minimum at the wall is at least
+one by integrality, and at the inner end use Hardy since $z$ vanishes
+there. Interpolating the improved $L_b z$ bound thus gives the same
+$N^{-a'(1-\epsilon)}$ bound for both high components. Recover
+$P_c x=P_c v$ by frame multiplication, high frame times full components
+costing $O(h^2)$. This closes the induction, taking enlarged supports
+and smaller thresholds a finite number of times for each $L$.
+At the last step $h\le t^{.9}$. The force and wall expansions now
+give (2), since $\nabla r\cdot\nabla R=1/d_x+O(tN^{11})$ in $C^2$,
+and sharp band projection costs at most $O(N)$ in supremum norms.
+
+For (3) put $(A,B_*,C_*)^t=HW+(0,0,P\psi)^t$. The interior equations
+and identities are
+$$
+ -L_b A-\kappa' B_*-(C_*)_r-j_*T+P(D-\lambda\psi)=F_1,\quad
+ -L_b B_*-\partial_u C_*+j_* S=F_2,\quad
+ S_r=L_bD-\partial_uT .
+$$
+On the strip, these give band bounds $O(tN^{17})$ for $S_r,(C_*)_r$
+in $L^2_{r,u}H^{-1}_s$ and for $\tilde\psi_r,(\tilde B_*)_r$ in
+$L^2$, where tilde removes the $s$ mean. For the latter differentiate
+$L_b\psi=S$ and the second equation and divide on nonzero longitudinal
+modes by $i(m+k\kappa)$, gaining one $s$ derivative since
+$|k\kappa|<1/2$. Undifferentiated quantities cost $O(tN^{15})$ by
+(2) on enlarged bands. In products, separated inputs cost
+$O(t^{8/5})$ by the two full and high-tail bounds above.
+
+Denote $s$ averages by subscripts 0. Direct averaging gives
+$$
+ \kappa\psi_{0,r}=-\kappa'\psi_0-T_0+\kappa D_0,\qquad
+ \kappa B_{*0,r}=\kappa\partial_u A_0+\kappa j_*'\psi_0+
+ \kappa j_*D_0-\partial_u^{-1}F_{20,r}+F_{10}-P(D_0-\lambda\psi_0).
+$$
+Write the inverse lower principal block of $H$ as
+$\left(\begin{smallmatrix}a&c\\c&e\end{smallmatrix}\right)$.
+Thus $(T,D)$ equals this matrix times $(B_*,C_*-P\psi)$ plus a
+smooth column times $S$. For $Y=(\psi_0,B_{*0})$ the resulting system
+on nonzero transverse outputs is $rY_r=M Y+f_*$ with
+$$
+ M=\frac r\kappa
+ \begin{pmatrix}-\kappa'+c_0P&-a_0\\ P(e_0P+\lambda)&-Pc_0\end{pmatrix}.
+$$
+The remaining terms use $S,C_*,\tilde B_*,\tilde\psi$, the forces
+and the explicitly $\kappa$-weighted terms of the averaged equations.
+At zero the trace is $-1$ and determinant
+$(\kappa' c_0P+(a_0e_0-c_0^2)P^2+a_0P\lambda)/(\kappa')^2>-1/2$:
+the averaged inverse block lies between zero and
+$\rho^{-1}\operatorname{diag}(1/c_T,1/c_D)$, giving
+$|c_0|\le1/(2\rho\sqrt{c_Tc_D})$ by rescaling. Use (1) on the first
+and third terms. Thus the eigenvalues have real part uniformly below
+$1/2$. The operator $r\partial_r+I-M(0,u)$ controls $L^2$ on smooth
+inputs by the inverse integral
+$\int_0^1 \sigma^{I-M(0,u)}g(\sigma r,u)\,d\sigma/\sigma$:
+dilation costs $\sigma^{-1/2}$ and triangularization costs at most a
+logarithm in addition to the spectral power.
+
+Differentiate the system, apply a smooth band $Q$ and this estimate
+to $QY_r$. The commutator with $M(0,u)$ costs $O(N^{-1})$ on an
+enlarged band $Q_+$ and the variation of $M$ costs $O(N^{-2})$.
+In $\partial_r f_*$ the averaged $S_r,(C_*)_r$ pair against smooth
+$s$ coefficients, the tilde derivatives were bounded above, and
+the force uses at most two derivatives. Only the $\kappa$ terms
+can still contain $Y_r$, costing $O(N^{-2}(1+N))$ after projecting
+the one angular derivative. With separated products as before this gives
+$\|QY_r\|_2\lesssim tN^{22}+N^{-1}\|Q_+Y_r\|_2$.
+Iterating more than $L+1$ times inside fixed enlarged bands from the
+uniform derivative bound gives (3).
+
+## 3. Comparing different profiles
+
+Record **both profiles as well as the chart and speed** to diameter
+$N^{-500}$ in $C^5$. Unlike Z §5.4, the two charts in a record need
+not have the same field-line operator. On a shorter common collar set
+$$
+ \phi=\kappa_2^{-1}\circ\kappa_1,\qquad
+ \mathcal T(\psi,\eta)=(\psi\circ\phi,\ \phi'\eta\circ\phi)
+$$
+with composition only in radius. Then $\phi(0)=0$,
+$\|\phi-\mathrm{id}\|_{C^4}\lesssim N^{-500}$ by the inverse
+function rule. Crucially
+$$
+ W_1(\mathcal T \xi)=\operatorname{diag}(1,\phi',\phi')\,
+                         (W_2(\xi)\circ\phi).
+$$
+Indeed $L_1$ intertwines the angular derivatives, $\kappa_1'=
+\phi'\kappa_2'\circ\phi$, and the same factor arises in both terms
+of $D$. There is no $\eta_r$ cost. The radial trace is unchanged.
+Estimate (3) transfers by change of variables on a strip at most twice
+as wide.
+
+Use the interior integrated form of chart 2 with test
+$\mathcal T^{-1}z$ and change variables. In chart 1 variables its
+magnetic matrix becomes $\phi' J^{-t}(H_2\circ\phi)J^{-1}$ with
+$J=\operatorname{diag}(1,\phi',\phi')$. The remaining coefficients
+are radial products of pulled-back coefficients and powers of $\phi'$,
+since integration by parts was already performed and $1/(ik)$
+commutes with this transport. All differ from chart 1 by
+$O(N^{-500})$ in supremum norm, including the differentiated current
+coefficient, which uses at most three chart derivatives. The same
+band force bound holds with transported tests by the exact identity.
+Consequently for $\Delta=\xi_1-\mathcal T\xi_2$, where $\xi_i$ are
+the displacement pairs from (2), and interior tests in
+$N/3\le |k|\le4N$,
+$$
+ |\mathcal B_1(z,\Delta)|\lesssim tN^{-450}(\|W_z\|_2+\|\psi_z\|_2).
+$$
+In fact on a larger band the coefficient error multiplies $O(tN^{15})$,
+and separated magnetic inputs cost $O(t^{8/5})$ since radial transport
+preserves angular supports. This is where simply subtracting the two
+untransported equations, or taking a union of fixed-profile conclusions,
+would not give the estimate.
+
+If the larger test-band trace of $\Delta\psi$ equals $t h(u)+e$,
+$h$ supported on $N\le|k|\le2N$, $\|e\|_{C^2}\le tN^{-400}$,
+subtract a fixed radial lift of $e$ to obtain a pair with $S(0)=0$
+in that band. The preceding inequality now costs $O(tN^{-400})$ and
+extends to the compensated boundary tests of §1. Apply the localized
+energy comparison (4) to the corrected pair inside the test band,
+with $B_0$ replaced by $tN^{-400}$: the current and pressure still
+commute, and separated magnetic errors are $O(t^{8/5})$. Iterating
+700 times from the individual $O(tN^{15})$ bound gives $O(tN^{-300})$
+on the target band near the wall. Its projected mean radial component
+$z$ satisfies (3) as well. Therefore
+$$
+ t^2\|h\|_2^2=\|z(0)\|_2^2\le N^2\|z\|_2^2+2\|z\|_2\|z_r\|_2
+$$
+on the strip, proving $\|h\|_2\le N^{-20}$ for large $N$.
+
+## 4. Excluding an open set
+
+The joint records number $\exp(o(N))$: use a grid of mesh a small
+constant times $N^{-500/(K-5)}$ and Taylor jets through $K-1$ rounded
+to small multiples of $N^{-500}$. The logarithm is
+$O(N^{1500/(K-5)}\log N)$, including the one-dimensional profiles.
+In the unit real $L^2$ ball of trigonometric polynomials $f$ on
+$\Gamma$ with square cutoff $N^2$, take for each record the closed
+subset where the wall of height $tf$ is in the closure of walls of
+that record. These cover by finiteness if the assumed neighborhood
+exists. The required derivative bounds follow by Cauchy–Schwarz.
+
+For each nonempty record use an actual representative within $t^3$
+in $C^K$ of one such height. Its $\Lambda_*,d_*$ and inverse coordinate
+map have uniform bounds through order 1000 by transversality and the
+class bounds. Slice by translates of the image of
+$h\mapsto T_*h=\Pi_{N^2}((d_*h)\circ\Lambda_*^{-1})$ on the largest
+even number $n\le N$ of cosine modes from $N$ through $2N$ in $u$.
+This map has two-sided uniform norm bounds: before projection use
+change of variables; the projection error in $C^2$ is at most
+$CN^{-600}\|h\|_2$ by the $H^{1000}$ bound $CN^{1000}\|h\|_2$
+and Fourier truncation to $H^4$. For two members of one slice write
+$f_1-f_2=T_* h$, so $\|h\|_2=O(1)$. Approximate their walls separately
+within $t^3$ by actual members of that record. In (2) replacing both
+leading trace maps by the representative costs $O(tN^{9-500})$
+in $C^2$ by chart closeness and the third derivative bound of $f_i$.
+Sharp band projection costs at most another $O(N)$. Thus precisely
+the trace hypothesis of §3 holds. Each slice has diameter $O(N^{-20})$.
+In dimension $m=(2N^2+1)^2$ the relative volume is at most
+$(C\sqrt m\,N^{-20})^n$ by Fubini and the unit ball volume recursion
+$V_j/V_{j-2}=2\pi/j$. Summing over records contradicts coverage.
+
+The class includes actual axisymmetric solid tori: in Z §4.2 take
+$X=R^2-1$, $Y=\sqrt{8-(4-\delta)R^2}\,z$, $\Psi=X^2+Y^2$,
+$p=-2\delta\Psi$, $F^2=F_0^2-32\Psi$ and
+$B=(-\Psi_z e_R+F e_\varphi+\Psi_R e_z)/R$. Directly
+$\Delta^*\Psi=16+2\delta R^2$, $FF'=-16$. The azimuthal advance
+per poloidal turn is $F\int_0^{2\pi}[4(1+t)\sqrt{8-(4-\delta)(1+t)}]^{-1}
+\,d\theta$, $t=\sqrt\Psi\cos\theta$. At $\delta=0,F_0=8,\Psi=0$
+it is $2\pi$ with logarithmic derivative $3/16$ in $\Psi$ by expansion.
+Fix a sufficiently small positive edge $\Psi_b$ and tune $F_0$ near
+8 to keep advance $2\pi$ there. Shear persists throughout by continuity.
+In $r=\Psi-\Psi_b$, straighten poloidal time to angle $s$ of period
+$2\pi$ and subtract the oscillatory azimuthal advance from $\varphi$,
+then subtract $s$ to get $u$. Since $B\theta=4\sqrt{8-(4-\delta)R^2}$
+and the volume density in $(\Psi,\theta,\varphi)$ is its reciprocal,
+this is the stated normalization. The frame remains regular near the
+fixed wall as $\delta\to0$, so (1) holds for small positive $\delta$.
+The disk coordinates $(X,Y)$ exhibit the nested regular tori and
+nondegenerate circle axis; $F>0$ excludes field zeros.
+
+Thus even allowing new profiles for every perturbation does not rescue
+this rational-edge class. **This is not Milestone 2:** a different
+witness could change to irrational edge, have degenerate edge data,
+or fail (1). The proof imposes no regular selection of equilibria but
+does not exclude those alternatives.
