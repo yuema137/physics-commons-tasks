@@ -1,0 +1,199 @@
+Stable partial cancellation of continuum inverse-response poles
+
+Partial solution of PC-91304
+[1] https://github.com/OpenRSI-Foundation/physics-commons/issues/11287
+[2] Gesztesy and Tsekanovskii, On Matrix-Valued Herglotz Functions,
+    https://arxiv.org/abs/funct-an/9712004 (section 5).
+
+Theorem. Conditions (1) and (2) of [1] are jointly feasible in the
+continuum. In fact 1/4 can be replaced by any positive tolerance.
+The controller is supported on the two given even profiles. The plant
+is NOT truncated to these profiles. For the same kernels, as for all
+admissible kernels, the nonlinear post-pulse energy is O(1+t).
+This last estimate is NOT condition (3).
+
+Comparison. Property 3 in [1] gives the full Woodbury reduction and
+suggests pole-dipole stabilization, but reports only a different scalar
+example and a finite-grid computation with unresolved stability. The
+issue explicitly leaves joint continuum feasibility open. Here the
+stabilizer is a single scalar relaxation times the identity together
+with deliberate under-cancellation. We keep the entire unmodified
+inverse-response tail in the sign estimate. Thus a negative answer
+cannot follow from joint linear infeasibility.
+
+1. The plant.
+
+Use Laplace frequency s=-i omega, so instability means Re s>0.
+Let P(s)=-chi_RPA^(2)(i s), with the full continuum Hartree inverse
+taken BEFORE compression. Write D(s^2)=P(s)^(-1). Then
+
+  D(z)=D(0)+z I+sum_j R_j [1/lambda_j - 1/(z+lambda_j)],          (4)
+
+with real symmetric positive semidefinite nonzero R_j, distinct
+lambda_j>0 without finite accumulation, sum ||R_j||/lambda_j^2 finite.
+
+Here are details justifying the representation. In transition space
+let Omega be the positive gap diagonal, R the synthesis map of the
+transition densities, W the Hartree operator, and V=2 Omega^(1/2) R^* G
+(density-potential duality for the adjoint). Then
+
+  P(s)=V^* (s^2+H)^(-1) V,
+  H=Omega^2+4 Omega^(1/2) R^* W R Omega^(1/2).
+
+Indeed R:l^2 -> L^2_{+2} is bounded by the two occupied Schwartz
+multipliers and orthonormality. The second term is a nonnegative
+form bounded by C||Omega^(1/2)u||^2, so H has form domain D(Omega),
+a strictly positive lower bound and compact resolvent. V is defined
+on both columns by Schwartz regularity, and V^*V=I by the whitened
+f-sum rule in [1] (equivalently double commutation with the kinetic
+energy, cancelling the occupied-occupied terms). To see the identity
+directly, solve (s^2+H)u=Vb in forms. Then d=-2 R Omega^(1/2)u
+satisfies d=chi_S(i s)(Gb+Wd) by applying the free diagonal resolvent;
+pairing with G gives -V^*u. This uses the full Hartree equation.
+
+As a function of z=s^2 the compression has strictly negative imaginary
+part for Im z>0 by the resolvent identity and injectivity of V, and is
+positive definite for z>=0. Its inverse D is therefore Herglotz,
+real symmetric on positive reals and meromorphic through the finite
+plane. In the matrix Herglotz representation [2], Stieltjes inversion
+gives no mass on any real interval of real analytic regularity, so the
+measure consists of atoms at negative points -lambda_j only. Reality
+and symmetry give real symmetric masses. Standard measure integrability
+gives the stated sum since zero is regular. Subtract the value at zero.
+The linear coefficient is I since x P(sqrt(x))->I for x->+infinity by
+the spectral theorem, and the subtracted series divided by x tends to
+zero by dominated convergence. This proves (4), locally normally off
+its poles. Empty or finite sums are allowed.
+
+2. A finite controller.
+
+Set T=diag((3/5)^2,(11/10)^2), F_j(s)=1/lambda_j-1/(s^2+lambda_j).
+Choose a finite initial set J of atoms, 0<epsilon<1, delta>0 and
+gamma>0. Use the symmetric coefficient
+
+  C(s)=T-D(0)+delta s/(1+s) I
+       -(1-epsilon) sum_{j in J} R_j F_j(s+gamma).                (5)
+
+In [1]'s notation take the spatial transfer G C(-i omega) G^T.
+Evenness implies Q^T G=G and G^T Q=G^T. Take K_infty=G C(infty) G^T.
+For each coordinate vector v use B=Gv, p=-i, c=-delta. For each
+positive eigenpair (r,v) of each selected R_j use B=Gv,
+p=sqrt(lambda_j)-i gamma, c=i(1-epsilon)r/sqrt(lambda_j).
+Indeed the conjugate half-sum of c/(s+i p) and
+conj(c)/(s-i conj(p)) gives (1-epsilon)r/((s+gamma)^2+lambda_j)
+for this last choice. Thus M=2+sum_{j in J} rank R_j, all poles are
+strictly allowed, and all profiles and the static kernel are Schwartz.
+Use exactly the comoving nonlinear prescription of [1], with no gates.
+
+By the full resolvent identity, the projected answer is -L(s)^(-1),
+where
+
+  L(s)=D(s^2)+C(s)
+      =s^2 I+T+delta s/(1+s) I + sum_{j not in J} R_j F_j(s)
+        +sum_{j in J} R_j [F_j(s)-(1-epsilon)F_j(s+gamma)].         (6)
+
+In the open right half-plane invertibility of L suffices for full
+stability: the finite correction to the full RPA inverse involves
+I-C chi_RPA^(2)=I+C P=L P, both factors invertible there. In particular
+no assumption about unobserved modes of a finite section is being made.
+
+3. Stability for every sufficiently small positive gamma, with the
+other three choices fixed.
+
+It suffices by conjugation to consider s=x+i y, x>0, y>=0. On y=0
+all unshifted F_j are nonnegative. The perturbation from gamma=0
+in the finite sum is uniformly O(gamma) on x>=0 by bounded derivatives.
+Thus L is positive definite there for small gamma.
+
+For y>0, Im F_j(s)=2xy/|s^2+lambda_j|^2 >=0. At gamma=0 the entire
+sum has this favorable sign because the selected residues retain the
+fraction epsilon. The relaxation has imaginary part delta y/|1+s|^2.
+Outside any fixed small disks about i sqrt(lambda_j), j in J, one has
+
+  |Im(F_j(s+gamma)-F_j(s))| <= C_J gamma y/|1+s|^2    (j in J).   (7)
+
+Indeed differentiate 2u/|(u+i y)^2+lambda_j|^2 in u from x to x+gamma
+after dividing by y. The derivative is bounded on bounded sets away
+from the poles, and O(|s|^(-4)) at infinity; shifting right increases
+both distances to +/-i sqrt(lambda_j). The constant may depend on
+the disks. Thus outside them Im L is positive definite for sufficiently
+small gamma. This covers arbitrarily high frequencies, even arbitrarily
+close to unselected poles, because the infinite tail was not perturbed.
+
+It remains to rule out a sequence gamma->0+ of singular matrices in
+the right half-plane approaching a selected point s0=i sqrt(lambda_j).
+By (7) with arbitrarily small fixed disks this is the only possible
+failure, up to a subsequence. Separate (6) as
+
+  L(s)=A(s,gamma)+R_j b(s,gamma),
+  b=-1/w+(1-epsilon)/(w+d)=-(epsilon w+d)/(w(w+d)),
+  w=s^2+lambda_j,  d=2 gamma s+gamma^2.
+
+Here A includes the constant epsilon R_j/lambda_j and is continuous
+at (s0,0) by local normal convergence. Its limiting imaginary part is
+delta Im(s0)/|1+s0|^2 times I, strictly positive. Meanwhile |b| tends
+to infinity, not just along radial approaches: Im(epsilon w+d)
+=2y(epsilon x+gamma)>=2y gamma, so |d|<=C |epsilon w+d| near s0,
+and hence |w+d|<=C_epsilon |epsilon w+d| by the triangle inequality.
+Thus |b|>=c_epsilon/|w|. Take unit null vectors converging to v.
+Dividing by b gives R_j v=0. Projecting the original equation onto
+ker R_j gives proj_{ker R_j} A(s0,0)v=0, impossible by the strict
+imaginary part and ||v||=1. This treats singular residues as well as
+full rank ones, without simultaneous diagonalization. The proof of
+stability is complete.
+
+4. Fidelity and order of choices.
+
+On K={0.01-i u : 0.5<=u<=2}, let L0=s^2 I+T. Its inverse has norm
+at most 100 by the imaginary part. For desired tolerance tau>0 put
+h=min(1/400,tau/40000). Choose J large enough that the tail in (6)
+has uniform norm <h/4 by (4). Choose epsilon positive small enough
+that epsilon times the selected unshifted sum has norm <h/4 there.
+Choose delta positive so its term has norm <h/4. Finally take gamma
+positive small enough for section 3 and for the change from gamma=0
+to have norm <h/4 on K, possible by finite uniform convergence.
+Then ||L-L0||<h and ||L^(-1)-L0^(-1)||<=20000 h<tau. Since
+-L0^(-1)=chi_tar(i s), this proves the theorem's joint linear claim
+with a single finite realization per tolerance. The choices are
+existential in terms of the exact continuum spectral data; no
+numerically certified list of zeros is needed.
+
+5. What the nonlinear work estimate gives.
+
+Write d=tilde n-n0, b_m=int B_m d. After the pulse define
+
+  Eaug=E_KS^ad + (1/2) int d K_infty d + sum_m Re(c_m q_m b_m).
+
+Here the double integral is bilinear. The work identity is
+
+  d Eaug/dt = sum_m Re(c_m dot q_m b_m).                          (8)
+
+Indeed d E_KS^ad/dt=-int v_mem partial_t n=-int f partial_t d.
+The second equality uses dot R_CM=int x partial_t n/4 and the adjoint
+term alpha, with the spatial constant dropping by mass conservation.
+Differentiate the two added terms to obtain (8).
+
+For regularity, on every finite time interval the solution from [1]
+has continuous first moments and the continuity equation gives a C^1
+center (current continuous in L^1). The potential apart from the trap
+is a time-continuous smooth function of space with bounded spatial
+derivatives of positive order, at most linear growth, uniformly on
+that interval: use the soft interaction, mass and the finite ODEs.
+Thus the energy identity may be taken on the oscillator domain.
+In detail, treat those coefficients as prescribed, remove the linear
+term by a translation and boost solving the forced classical oscillator
+and a scalar phase. The remaining bounded potential has bounded first
+two derivatives and acts continuously on the oscillator domain
+H^2 intersect {x^2 u in L^2} in graph norm, by the product rule and
+the oscillator graph norm equivalence. Duhamel iteration there from
+Schwartz data and uniqueness recover the solution, continuous in this
+domain with L^2 time derivative. This justifies form differentiation
+(by difference quotients) and the density pairings above.
+
+Since ||d||_1<=8, b_m, q_m and dot q_m are bounded uniformly in time
+by the stable scalar ODEs. The added terms are bounded and (8) has
+bounded right side, giving the claimed linear growth bound in place
+of the quadratic estimate in [1, property 4]. There is no sign in
+(8) for the constructed gains. We neither bound its time integral
+uniformly nor construct a drive with unbounded energy. The nonlinear
+condition (3), and hence the full yes/no question, remain unresolved.
