@@ -1,0 +1,240 @@
+\documentclass{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\dd}{\,d}
+\newcommand{\abs}[1]{\left|#1\right|}
+\title{A signed endpoint estimate for locking widths}
+\author{}\date{}
+\begin{document}
+\maketitle
+For the sinusoidal chain of
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/11038}{the question}
+I obtain, for $13\le K\le17$, every reduced pair $0<p<r<q/2$,
+\[
+ \log(W_{r/q}/W_{p/q})>0.007(r-p).
+\]
+This is partial: it does not treat the remaining lower couplings,
+in particular the defect threshold. I use the positive jump formula of
+\href{https://github.com/DelicateNorman/frenkel-kontorova-width-order/blob/0eeeec02012fbd645c1d405fd328c6352671284c/proof.md}{Zhang and Cui [ZC], Sections 3--9},
+and the local Farey slope and mixed variation strategy of
+\href{https://github.com/DavetheSlayer/physics-commons-solutions/blob/d66072331c6f71c2dd3ad822c2e48c06cc999bbe/pc-91238/proof.md}{the previous $K\ge17$ result [P], Section 5}.
+See also the
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/12057}{$K\ge24$ comparison}.
+The new estimate differentiates the Green entry directly, separates
+remote shifts, and keeps a favorable sign at one cut and a cancellation
+across each cut. No sign classification of the defect limit is needed.
+
+\section{Setup}
+Write $\tau=2\pi$, $z=(K+2)^{-1}$, $d=\ell q$, $\ell\ge1$;
+necessarily $q\ge5$. For winding $\rho=p/q$ start with centers
+$n_i=\lceil i\rho\rceil-1$ and call this background $B$.
+The swap background raises centers $0,d$ by $u,v\in[0,1]$ and
+every multiple of $q$ strictly outside $[0,d]$ by one.
+Let $b_i=n_{i+1}-2n_i+n_{i-1}$ and use the central solution
+\[
+ 2y_i+K\sin(\tau y_i)/\tau=b_i+y_{i-1}+y_{i+1},\qquad
+ D_i=2+K\cos(\tau y_i),\qquad G=(\operatorname{diag}D-\mathrm{adj})^{-1}
+\]
+with nearest-neighbor adjacency. By [ZC],
+$W_{p/q}=\sum_{\ell\ge1}d\int_{[0,1]^2} I_d\dd u\dd v$,
+$I_d=(D_0-2)(D_d-2)G_{0d}$ on the swap background.
+We compare $\log I_d$ pointwise. All center shifts used below preserve
+nonnegative edges with any two consecutive edges summing to at most
+one, by the tie rule of [ZC, Section 7] and convexity. Interpolate
+the two windings linearly in $b$ (parameter $t'$ from zero to one).
+The same center shifts can be made at either winding.
+
+Fix a certificate interval $[a,b]$ for $K$ (scalar $b$, not $b_i$).
+Put
+\[
+ \begin{gathered}
+ Z=1/(a+2),\quad l=1/(b+2),\quad Y=1.05Z,\quad D=2+a(1-20Y^2),\\
+ R=1.01/D,\quad g=(D-2R)^{-1},\quad H=40bY .
+ \end{gathered}
+\]
+Indeed $|y_i|\le1.05z$: in the invariant box of [ZC, Section 4]
+the right side is bounded above by
+$b_i+.84z(1-2b_i)+.72z\le1$, and similarly below by $-1$.
+The left side at $1.05z$ is at least
+$1.05-(40/6)(1.05)^3/15^2>1+.2/15$.
+For the finite zero-boundary solves below the words are binary edges
+without adjacent ones. Use the box $|y_i|\le .2z$ at $b_i=0$,
+and $0\le b_i y_i\le1.05z$ at $|b_i|=1$.
+At zero the input magnitude is at most $2.1z$, below the left side
+at $.2z$; at a unit site any nonzero neighboring $b_j$ has opposite
+sign, so the signed input is positive and at most $1+.2z$.
+Central inversion is contractive in these boxes since $D_i\ge D>2$.
+
+Thus $|D_i'|\le H$, $-40b\le D_i''\le0$ (derivatives in $y_i$).
+Half-line elimination factors lie between $l$ and $R$ since
+$R(D-R)\ge1$; hence $0<G_{ij}\le gR^{|i-j|}$ and the row sums
+are at most $1/(D-2)$. These estimates also hold for restrictions
+with zero exterior values. All differentiations in bounded forcing
+follow by invertibility of this linearization.
+
+\section{Periodic part}
+For $B$, $\log G_{0d}=\sum_{i=0}^{d-1}\log R_i+\log G_{dd}$,
+$R_i=(D_i-R_{i-1})^{-1}$. The sum is $d$ times the uniform phase
+average of $f=\log(R_0/z)$ up to $d\log z$: use centers
+$\lfloor i\rho+\theta\rfloor$, $0\le\theta<1$. Each phase interval
+between multiples of $1/q$ gives a translate of the lower word.
+
+Here are details of the local slope check following [P].
+For $f_k$ restrict the solution to $[-k,k]$, with zero outside
+and $R_{-k-1}=0$. The average is continuous piecewise affine in
+$\rho$, since the phase cuts are $-j\rho\bmod1$ over $2k+3$
+consecutive center indices (shift to start at zero).
+Their order changes only at denominators $\le2k+2$.
+For $s=3$ the script takes exact divided differences of word
+probabilities at consecutive breakpoints and bounds the minimum
+slope of the average of $f_s$ below by \texttt{low}.
+
+For $k>s$ the two solutions differ at $|j|<k$ by at most
+$Y(R^{k-j}+R^{k+j})$, by comparison with the two geometric
+supersolutions of the linearized equation. Unrolling the log
+recursion (sensitivity $R$ in $D_i$, $R^2$ in the previous log)
+gives
+\[
+ \|f_k-f_{k-1}\|_\infty\le R^{2k}
+ +RHY((1-R^3)^{-1}+(1-R)^{-1})R^k.
+\]
+The first term uses the missing initial factor at $-k$, changing
+the next log by at most $R^2$. The limit is the infinite solve
+by the same comparison. Coupling phases with indices centered
+at zero costs a Lipschitz factor $2\sum_{j=-k-1}^{k+1}|j|
+=2(k+1)(k+2)$ by a union bound. The resulting tail is at most
+its first bound divided by $1-2R$ (successive ratios at most $2R$).
+Thus the periodic sum increases by at least
+$(\texttt{low}-\texttt{tail})\ell(r-p)$.
+
+\section{Endpoint calculus}
+Write $F=\log G_{0d}$, and $G^o$ for the inverse after deleting
+$[0,d]$, extended by zeros. As a function of the diagonal,
+\[
+ F_i=-G_{ii}+G^o_{ii},\qquad F_{ij}=G_{ij}^2-(G^o_{ij})^2 .
+\]
+Indeed the tridiagonal cofactor is the product of the two exterior
+determinants, first on finite intervals, then by geometric convergence.
+In particular $|F_i|\le g w_i$, $w_i=R^{2\operatorname{dist}(i,[0,d])}$:
+outside, the diagonal difference is $G_{ie}^2/G_{ee}$ for the nearest
+endpoint $e$, by elimination. Also $0\le F_{ii}\le2g^2w_i$
+(inside use $g^2$), and $0\le F_{ij}\le g^2R^{2|i-j|}$ by
+positivity of the walk expansion. These summable gradient bounds
+and the localized variations below justify passage from finite
+derivatives (or use $\partial G=-G(\partial D)G$).
+
+First ignore the remote shifts. For either endpoint, use coordinates
+$j$ increasing into the segment, with origin at that endpoint.
+Let $T_j$ denote the winding derivative of $y$ in these coordinates.
+The derivative of $b$ vanishes for $|j|\le1$ and at $2,-2$
+equals $\epsilon,-\epsilon$, respectively, with
+$\epsilon=\lfloor3r/q\rfloor-\lfloor3p/q\rfloor$ at the left
+and its negative at the right. This follows by evaluating the
+centers up to distance three; the endpoint shifts cancel.
+Everywhere $|T_j|\le M=2/(D-2)$. Put
+\[
+ A=D/(D^2-2),\quad T=(1+M)/(D-A),\quad t=AT,\quad
+ U_0=g[R^2(1+M)-l^2(1-M)] .
+\]
+Then $|T_{\pm2}|\le T$, $|T_{\pm1}|\le t$, $|T_0|\le U_0$.
+Indeed the maximum at $\pm1$ is at most $A$ times that at $\pm2$
+by the center equation. Eliminating both two-site arms, the center
+source is the sum of $\pm\epsilon+T_{\pm3}$ times respective products
+of two elimination factors in $[l,R]$, with center inverse at most
+$g$. This proves the last bound also for $\epsilon=0$.
+When $\epsilon=0$ the first two bounds improve by the factor
+$M/(1+M)$. When $\epsilon=1$, $T_1,T_2$ are positive:
+$D_2T_2=1+T_3+T_1\ge1-M-t$, so
+$T_2\ge l(1-M-t)>U_0$ (already $D>13$, $R<.08$, $l\ge1/19$).
+Now use $D_1T_1=T_2+T_0$.
+
+The two cosine logs on the shifted background and the periodic
+$\log G_{dd}$ therefore cost together at most
+\[
+ \texttt{ends}=2C_0 U_0+gH(U_0+2R^2t+2R^4M/(1-R^2)),
+ \qquad C_0=40Y/(1-20Y^2),
+\]
+using the diagonal derivative of $\log G_{dd}$, $-G_{di}^2/G_{dd}$.
+
+It remains to compare the change of $F$ from raising the two
+endpoints. Raise them one at a time, integrating each shift parameter
+over length at most one and $t'$ over $[0,1]$.
+For a unit center derivative $S$ of $y$,
+$S_j=(D_0-2)G_{j0}-\mathbf1_{j=0}$ in local coordinates.
+Hence $|S_0|\le2g$ by elimination, and
+$0<S_j\le hR^{|j|}$ elsewhere, $h=bg$.
+Introduce
+\[
+ J=h(Rt+R^2T),\quad U=2gU_0,\quad V=hR^3M/(1-R).
+\]
+These bound the absolute products $S_j T_j$ summed on either
+arm at distances one and two, at zero, and on either remaining
+arm, respectively.
+
+The mixed derivative contains three groups:
+\begin{itemize}
+\item The coefficient of $S_iT_i$ is $F_iD_i''+F_{ii}(D_i')^2$,
+nonnegative and bounded by $B=40bg+(gH)^2$ inside, $2Bw_i$
+outside. At the left endpoint the two inward products at distances
+one and two can therefore be discarded for a lower bound if
+$\epsilon=1$, and otherwise cost only the improved bound.
+For both shifts the adverse contribution is at most
+\[
+ \texttt{direct}=B[2(U+V+2R^2(J+V))+J(1+M/(1+M))].
+\]
+\item The mixed displacement satisfies
+$|y_{st',i}|\le H\sum_j G_{ij}|S_jT_j|$
+by differentiating the stationarity equation, since the forcing
+has no mixed term. For $j$ on the outward arm,
+$\sum_i w_iG_{ij}\le g(R/(1-R)+R^2/(1-R^2))\le2R/(D-2)$,
+splitting at the endpoint. Else use the row sum. Thus
+$\sum_i F_i D_i' y_{st',i}$ costs over both shifts at most
+\[
+ \texttt{indirect}=2gH^2[U+(1+2R)(J+V)]/(D-2).
+\]
+\item The off-diagonal Hessian costs $\texttt{off}=2(gH)^2 C$,
+where
+\[
+ C=2R^2[2gt+hR(U_0+T)]+4hR^4M/(1-R)
+ +\frac{2R^4M}{1-R^2}(2g+2hR/(1-R)).
+\]
+Indeed bound $\sum_{i\ne j}R^{2|i-j|}|S_iT_j|$ first for neighbors
+with $i=0,\pm1$, then other neighbors, then separations at least two.
+\end{itemize}
+
+Finally restore all remote shifts. For one at distance $m=kq$
+outside the segment, the displacement derivative is bounded by
+$hR^{|i-j|}$ even at its center $j$ since $2g\le h$.
+Summing against $w_i$ costs at most
+$hR^m[2/(1-R)+2R^2/(1-R^2)]$ by geometric sums on the segment
+and both exterior rays. Each endpoint cosine costs at most
+$C_0hR^m$. Counting both sides and both windings gives
+\[
+ \texttt{remote}=\frac{4hR^5}{1-R^5}
+ [gH(2/(1-R)+2R^2/(1-R^2))+2C_0].
+\]
+Infinite shifts follow by local convergence, or by the same
+summable majorants along simultaneous interpolation.
+
+\section{Reproduction}
+Run \texttt{python3 locks.py} with the standard library.
+All scalar estimates are rational; local interval endpoints are
+rounded outwards on the $10^{-13}$ grid. The enclosure for $\tau^2$
+follows for example from Machin's formula with 15 terms per arctangent
+and the alternating remainder. In the finite solves the iteration
+intersects the enclosure for $y/z$ with its stationarity update
+using $1-\sin x/x$ through $x^{12}$, then uses $1-\cos x$ through
+$x^{12}$ in the continued fraction. Both errors are below $10^{-13}$
+for $x^2\le1/3$. For $-\log(1-h)$ the degree 13 remainder at
+$|h|\le1/7$ is below $2\cdot10^{-12}$. Intersection needs no
+convergence assumption since the solution remains enclosed.
+The script prints the integer part of a million times the minimum of
+\[
+ \texttt{low}-\texttt{tail}-\texttt{direct}-\texttt{indirect}
+ -\texttt{off}-\texttt{ends}-\texttt{remote}
+\]
+on each unit slab starting at $13,14,15,16$, respectively
+$7102,13015,23157,28938$. Since $\ell(r-p)\ge1$ this gives the
+claimed strict comparison already for the integrands, hence for the
+positive series.
+\end{document}
