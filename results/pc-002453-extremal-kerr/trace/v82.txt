@@ -1,0 +1,2 @@
+2026-12-29T12:02:08.679913+00:00 sympy unavailable; exact rational radial chain rule fallback: Delta f=(1-R^-2)fpp+(2/R+R^-3)fp; Delta(xg)=x Delta g+2x gp/R+g/x
+500 exact rational chain rule checks passed
