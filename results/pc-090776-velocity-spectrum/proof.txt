@@ -1,0 +1,144 @@
+No infrared spectral gap for the tagged velocity at fixed positive density
+
+Partial result for https://github.com/OpenRSI-Foundation/physics-commons/issues/5768
+
+Use exactly the infinite equilibrium and tagged particle of the question.
+Write V(t)=v_{0,x}(t), and let m_n be its temporal spectral measure:
+E V(0)V(t)=int exp(i t xi) dm_n(xi). This symmetric probability
+measure exists by stationarity and mean-square continuity (a.s.
+continuity at each deterministic time and uniform fourth moments).
+Only sufficiently small fixed positive densities are considered.
+
+Theorem. For every sufficiently small fixed n>0 and all sufficiently
+small b>0,
+
+  m_n([-b,b]) >= c b^3 / log(1/b)^(15/2).                       (1)
+
+In particular int |xi|^(-3-e) dm_n = infinity for every e>0.
+Thus the tagged velocity cannot have a spectral gap around zero,
+or even a spectral density O(|xi|^(2+e)) there. In terms of the
+question's correlation C, for 0<e<=1,
+
+  int_0^infty (1+t^(2+e)) |C(t)| dt < infinity
+     implies either int_0^infty C(t) dt > 0
+     or int_0^infty C(t) dt = 0 and int_0^infty t^2 C(t) dt < 0.   (2)
+
+Indeed Fourier inversion gives a continuous nonnegative density
+pi^(-1) int_0^infty cos(t xi) C(t) dt; its even Taylor expansion
+has error O(|xi|^(2+e)) by the cosine remainder bound. If its
+constant term vanishes, its quadratic coefficient must be positive
+by (1). For instance, an exponentially decaying correlation with
+zero diffusion would have to have an exactly quadratic spectral
+zero, not a higher-order one.
+
+This addresses arbitrarily long times at fixed density, unlike the
+Boltzmann-Grad results reviewed in the question. Inputs from the
+question are Alexander's regular equilibrium dynamics, stationarity
+as seen from the tag, and the hard-core Gibbs specification.
+The proof uses a localized Galilean boost. A spectral gap here means
+a gap in temporal frequencies, NOT exponential decay of C. Neither
+Milestone 1 nor the proposed amplitude follows.
+
+1. A high probability domain of dependence.
+
+Let T be large, l=log T. Split [0,T] into intervals of length at most
+delta=d/sqrt(l), using ceil(T/delta) equal pieces. Set m=ceil(A l),
+R=10(m+5) ceil(T/delta). Constants d small and A large are fixed
+below. At each left endpoint center coordinates on the current tag.
+Call a history good if in every interval:
+
+ (i) all particles starting within distance 3R travel path length
+     at most 1 in that interval, and none starting farther away
+     enters the radius 2R ball about the same frozen center;
+ (ii) in the graph of starting centers with edges of length <=3
+      there is no simple path of m edges starting in the 2R ball.
+
+Under the original Palm law the probability of failure is O(T^-20).
+Here are details to handle both unbounded velocities and infinite
+volume. At every left endpoint the environment is Palm distributed.
+The factorial densities of the untagged centers there are bounded by
+z^j at order j: successive Gibbs insertions cost at most z each
+even with the fixed tag obstacle (equivalently iterate GNZ for the
+gas with that excluded ball). Thus for paths avoiding the tag the
+expected count is at most |B_{2R}| z (z |B_3|)^m. For paths through
+the tag it is at most (m+1)(z |B_3|)^m by integrating from the tag
+outward on both arms. Take z |B_3| <= 1/2 and then A sufficiently
+large. This restriction permits a nonempty interval of densities
+by the activity-density relation in the question.
+
+For path lengths let L_i denote the integral of speed over the next
+interval. Jensen and the stationary Maxwell marginal give
+
+   P^0(L_0 >= a) <= 2^(3/2) exp(-a^2/(4 delta^2)).
+
+For any radius r the expected number of particles starting within
+r with L_i>=a is at most C(1+r)^3 P^0(L_0>=a). Indeed send one
+unit from every starting center to each such long-traveling particle
+within r. Mean outgoing and incoming mass per Palm point agree,
+and packing bounds incoming mass by C(1+r)^3 times the tag indicator.
+The mass transport identity follows by integrating the nonnegative
+translation-covariant transfers per unit volume in the stationary
+unrooted system, or by the two-point Campbell formula interchanging
+the roots. Future path lengths are covariant marks of that system.
+Use this with r=3R,a=1 and on shells jR<distance<=(j+1)R for j>=3
+with a=(j-2)R. Summing and taking d sufficiently small proves the
+claim after a union bound over all intervals. No temporal independence
+is used.
+
+2. Local boost.
+
+At time zero add h e_x to every velocity with starting center in
+B_R about the tag, where h=R^(-3/2). The changed initial law has
+density with respect to the original Palm law
+
+  Z=exp(h sum_{i in B_R} v_{i,x}(0) - h^2 #B_R/2).
+
+Conditioning on positions gives E Z=1 and E Z^2<=C by packing.
+In particular the changed configuration has regular dynamics a.s.,
+and its history fails the same goodness test with probability
+O(T^-10) by Cauchy-Schwarz. Couple by the indicated deterministic
+velocity change. Denote the new tag velocity by V^h.
+
+On joint goodness V^h(t)=V(t)+h throughout [0,T]. To verify this,
+undo the global boost in the changed history by subtracting ht e_x
+from all positions and h e_x from all velocities. This is a hard
+sphere history, agreeing initially in B_R, including the tag.
+At a step where both histories agree within radius r<=R of their
+common tag in this frame, take any graph component meeting radius
+r-3m-4 at the start. It is entirely within radius r-4: otherwise
+there is a simple path of at least m edges from that inner ball.
+It is the same component in both histories, since all its possible
+neighbors are in the region of agreement. In either history a
+collision involving it requires a starting separation <=3: inside
+3R this follows from (i) in the respective original frame (starting
+separations are frame independent); more distant particles cannot
+enter 2R there. Hence the component evolves in isolation, identically
+in the two frames after undoing the boost, by finite collision
+dynamics on regular histories. This holds in particular for the tag.
+At the end, agreement holds within r-3m-6 of the new tag, since
+relative displacements to the tag are at most 2 for particles
+starting within 3R in each original frame and the others stay out.
+The chosen R keeps the inner ball nonempty through the final step.
+
+The one-time second moment of V^h is uniformly bounded by E Z^2
+and the original fourth moment. Thus uniformly for 0<=t<=T,
+
+   E[(Z-1)V(t)] = E[V^h(t)-V(t)] = h + O(T^-5).                (3)
+
+In particular any real integrable averaging kernel on [0,T] of
+mass one and L1 norm one gives a velocity average of variance
+at least c R^(-3), by Cauchy-Schwarz. The same boost serves for
+the entire time interval, which matters for spectral localization.
+
+3. Frequency localization.
+
+Take k=ceil(10 log T) and average with the k-fold convolution of
+the uniform probability density on [0,T/k]. Its squared Fourier
+modulus is |sinc(xi T/(2k))|^(2k), sinc(y)=sin(y)/y. Outside
+[-4k/T,4k/T] this is at most 2^(-2k). Stationarity and (3) give
+
+   m_n([-4k/T,4k/T]) >= c R^(-3) - 2^(-2k)
+                      >= c' T^(-3) (log T)^(-9/2).
+
+Finally choose T=100 log(1/b)/b. For small b, 4k/T<=b, proving
+(1). No truncation of the physical equilibrium or box limit is used.
