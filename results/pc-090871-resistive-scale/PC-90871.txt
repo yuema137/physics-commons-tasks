@@ -1,0 +1,206 @@
+Resistive-scale bounds in the periodic Kraichnan-Kazantsev model
+PC-90871, partial result, version 1
+
+[1] https://github.com/OpenRSI-Foundation/physics-commons/issues/7233
+[2] https://github.com/OpenRSI-Foundation/physics-commons/issues/8001
+https://github.com/DavetheSlayer/physics-commons-solutions/blob/0b316d4faa5c7a158d19a94d7e854ffc771f4dfc/pc-90871/proof.md
+
+Use the real mean-zero solenoidal space, both signs of every velocity
+mode, independent sine and cosine noises, and the order of limits of
+[1]. Fix 1<xi<2 and let h=(2-xi)/xi. Write
+
+ g_N=limsup_{t->infty} t^{-1} log sup_{||B0||=1} E||Phi(t)B0||^2.
+
+There are positive constants c,C,A,eta0 depending only on xi such that
+
+  c eta^{-h} <= g_N <= C eta^{-h} - eta
+             for 0<eta<eta0 and N>=A eta^{-1/xi}.              (1)
+
+In fact the lower bound holds with liminf and a single deterministic
+initial Fourier wave for each eta, independent of N in this range.
+The upper bound and
+
+              lambda_N <= (C eta^{-h} - eta)/2                 (2)
+
+hold for every N and eta>0. In particular there is a cutoff-independent
+high-resistivity anti-dynamo regime, and the upper bound on typical
+growth remains finite as N tends to infinity at fixed eta.
+
+Unlike the continuum calculation or the N=1 mean-growth certificate
+in [2], both sides of (1) apply directly on the original lattice for
+all sufficiently large cutoffs. The lower bound is annealed only.
+It does not establish a positive typical exponent, even at xi=4/3.
+
+1. Dual scalar tests.
+
+Normalize spatial measure to probability, without affecting rates.
+For a scalar weight w on modes write E_w=sum_p w(p) E|B_p|^2.
+We use the Fourier covariance identity of [2, Theorem 2]. More
+explicitly, the contribution per unit input energy at p, with real
+unit polarization b perpendicular to p, to d E_w/dt is
+
+ -2 eta |p|^2 w(p) + L_N w(p,b),
+ L_N w = sum_{0<|k|<=N} |k|^{-3-xi}
+             [G(p,k,b) w(p+k) - S(p,k) w(p)],                 (3)
+ S=|p|^2-(p dot k)^2/|k|^2,
+ G=S+2(k dot b)^2 (1+(p dot k)/|k|^2).
+
+Indeed G is the sum over the two unit transverse vectors e of
+|e(k dot b)-b(e dot p)|^2 by projection onto k-perp. In particular
+0<=G<=2|p+k|^2 by the cross product formula and G=0 at p+k=0.
+The two phases eliminate cross terms and give equal half weights
+to the two shifts; summing both signs gives (3). Cubic symmetry
+sums S to 2K_N |p|^2 with the noise weights. Complex inputs split
+into real and imaginary parts, so inequalities uniform in b suffice.
+We set w(0)=0. A finitely supported nonnegative test satisfying a
+lower inequality only on its positive set suffices since gain is
+nonnegative elsewhere. Identities for finite tests follow directly
+from the individual Itô equations.
+
+2. A radial continuum calculation for the dual test.
+
+Let L be the integral version of L_N on R^3 with no cutoff, taking
+symmetric principal value at k=0. At |p|=1 let q=p+k, r=|q|,
+K=|k|, u=p dot q/r. The azimuthal average of (k dot b)^2 is
+r^2(1-u^2)/2. Hence averaged G equals S(1+r^2+K^2)/2 and
+S=r^2(1-u^2)/K^2. For radial W the measure r^4(1-u^2)dr du is
+the polar measure in FIVE dimensions up to a constant. Thus
+
+ L W(p,b)=c5 PV int_{R^5} |q-p|^{-5-xi}
+         [(1+r^2+|q-p|^2) W(r)/2 - W(1)] dq,                 (4)
+
+where p is now a unit vector in five dimensions and c5>0 is the
+ratio of transverse sphere areas. Truncation at K=epsilon before
+integrating justifies this identity. At general p the factor is
+|p|^{2-xi} with W(r) replaced by W(|p|r).
+
+Put alpha=(xi-7)/2 and let M(s) denote (4) for W(r)=r^s.
+We claim M(alpha)>0 and M'(alpha)=0. For the derivative the
+radial gain kernel without W is proportional to
+
+ D(r)=r^4 int_{-1}^1 (1-u^2)(1+r^2+K^2) K^{-5-xi} du.
+
+Since D(1/r)=r^{xi-5} D(r), the density D(r)r^alpha dr is
+invariant under inversion. For precision about the principal value,
+inversion takes K>epsilon to K>epsilon r. The differing shell near
+p has thickness O(epsilon^2); the factor log r is O(epsilon)
+there, giving error O(epsilon^{2-xi}). Thus the log moment is zero.
+Two log factors are absolutely integrable, including at the origin
+and infinity (alpha>-5 and alpha<xi-2), so M''(alpha) is finite.
+Differentiation here also follows by subtracting the odd first
+Taylor term at k=0.
+
+To compute the sign write J_s=int_{R^5} K^{-3-xi} r^s dq.
+For s=alpha,alpha+2 integration by parts twice gives
+
+ PV int K^{-5-xi}(r^s-1) dq = s(s+3) J_{s-2}/[xi(3+xi)].
+
+Indeed Delta K^{-3-xi}=xi(3+xi) K^{-5-xi}. At p the constant
+has been subtracted and the linear term averages to zero, leaving
+O(epsilon^{2-xi}) boundary errors. At zero use s>-3, at infinity
+s<xi. Therefore
+
+ 2 xi(3+xi) M(alpha)/(c5 J_alpha)
+  = alpha(alpha+3) J_{alpha-2}/J_alpha
+    + (alpha+2)(alpha+5) + xi(3+xi)
+  = (3/2)(xi-1)(xi+3) > 0.                                   (5)
+
+For the last equality the ratio is
+(xi-2-alpha)(5+alpha-xi)/[(-alpha)(3+alpha)].
+Indeed J_s for s=alpha,alpha-2 equals
+
+ pi^{5/2} Gamma((5+s)/2) Gamma((2-xi)/2) Gamma((xi-2-s)/2)
+ / [Gamma(-s/2) Gamma((3+xi)/2) Gamma((7+s-xi)/2)].
+
+This follows by inserting the Gamma integrals for the two inverse
+powers, integrating the Gaussian in q, then using the sum and
+relative fraction of the two Gaussian parameters (Gamma and Beta
+integrals). All arguments are positive for the indicated exponents.
+
+3. A finite band with strict slack up to both edges.
+
+For large fixed l use W(r)=r^alpha (1-(log r)^2/l^2)_+.
+On exp(-l)<=|p|<=exp(l) write x=log |p|. First omit the positive
+part, using the signed function W0. By (4)-(5),
+
+ L W0(p,b)/|p|^{alpha+2-xi}
+          = M(alpha)(1-x^2/l^2) - M''(alpha)/l^2.             (6)
+
+For |x|<=l-1 this is strictly positive for l sufficiently large.
+For l-1<=x<=l the removed negative tail on 2<=log r<=3 in
+relative radius contributes at least c/l to (6) since the gain
+measure there is strictly positive; at the other edge use
+-3<=log r<=-2. Thus the test even has a strictly positive margin
+near the edges. To avoid taking a lattice limit of a kink, choose
+a smooth signed minorant
+
+ V(r)=W0(r) chi(log r),
+
+where chi=1 on [-l,l], zero outside [-l-1/2,l+1/2], and between
+zero and one. This V alone suffices: V>=W0, V<=W, and on the
+edge strips the same relative radii used above lie entirely where
+V=0. Consequently for some delta>0
+
+           L V(p,b)>=delta on exp(-l)<=|p|<=exp(l).           (7)
+
+4. Transfer to the exact periodic problem.
+
+For R large put w(p)=W(|p|/R) and v(p)=V(|p|/R). For p/R in
+the closed band, w(p)=v(p), so L_N w>=L_N v. Uniformly there
+and in all transverse b, R^{xi-2} L_N v is within delta/2 of
+L V(p/R,b) for R>=R0 and N/R>=A0, with finite constants.
+Indeed it is the mesh 1/R Riemann sum in three dimensions. Pair
+k and -k: for scaled increment y near zero the combined bracket
+is O(|y|^2), since S is even and bounded, the linear part of
+G-S is odd, and V is smooth. The integral and lattice contribution
+for |y|<=epsilon are O(epsilon^{2-xi}) by shell counting. Beyond
+a sufficiently large radius only the loss remains, with both
+tails O(radius^{-xi}). On the intervening annulus ordinary Riemann
+convergence is uniform by compactness and smoothness. This does
+not require angular equidistribution on individual lattice shells.
+
+Choose R=d eta^{-1/xi} with d>0 sufficiently small that
+2 d^xi max_{band} r^2 W(r)<=delta/4. Then (3) is at least
+delta R^{2-xi}/4 on the band, hence at least
+c eta^{-h} w(p) everywhere. Gronwall for the finite test gives
+the lower bound of (1): for small eta start with a real unit
+cosine wave at an integer nearest R on the first axis polarized
+along the second, so its weighted energy is positive. Use
+E_w<=||W||_infty E||B||^2. The lower threshold on N is just
+N>=A0 R.
+
+5. Uniform upper bound and passage to the operator norm.
+
+For w(p)=|p|^{-2} the paired bracket in (3) divided by w(p)
+is bounded above by C |k|^2 for |k|<=|p|/2 by the same scaled
+Taylor estimate as above. For larger k it is at most C |p|^2
+by G<=2|p+k|^2. Shell summation gives
+
+ L_N w/w <= C_xi |p|^{2-xi}.
+
+Absorb this by eta |p|^2+C eta^{-h}. Since |p|>=1 this proves
+E_w(t)<=exp((C eta^{-h}-eta)t) E_w(0).
+
+For clarity about the change of norm, fix N,eta now. Denote by
+E_j the mean squared homogeneous H^j norm. For j=-2,-1,0 the
+weights |p|^{2j} give
+
+                  E_j' + eta E_{j+1} <= C_{N,eta} E_j.
+
+For |p|>2N use the paired Taylor estimate with the indicated
+smooth power; the other inputs form a finite set. These upper
+inequalities can first be applied to Fourier Galerkin systems
+with the original Itô drift (discarding outgoing gains only
+decreases the tests). Alternatively for L^2 data sum the mode
+identities directly: the ordinary energy identity of [2] gives
+local time integrability of E_1, so gains and losses are integrable
+separately at fixed N for all three weights. Thus E_{j+1}(1)
+<=C_{N,eta} E_j(0) for j=-2,-1 by integration and Gronwall at
+the next level. One unit at the end converts the weighted exponential
+estimate into the upper bound in (1). Two units at the beginning
+give E_0(2)<=C_{N,eta} E_{-2}(0). Summing over an orthonormal
+Fourier basis costs only a constant times sum |p|^{-4}<infty.
+Independence of subsequent increments then bounds the expected
+squared Hilbert-Schmidt norm at time t+3 by a fixed N,eta constant
+times exp((C eta^{-h}-eta)t). Jensen gives (2). No prefactor
+uniform in N is required because time goes to infinity first.
