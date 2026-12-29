@@ -1,0 +1,154 @@
+\documentclass{article}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\title{An absolute-scale lower bound in coupling averages for the
+Fr\"ohlich threshold excess}
+\author{}\date{}
+\begin{document}
+\maketitle
+Use the three-dimensional Hamiltonian and
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/11135}{threshold definition in the question},
+with kinetic energy $p^2$, phonon energy one and
+$g_\alpha(k)=\sqrt{\alpha}/(\sqrt{2}\pi |k|)$.
+Put $t=\alpha^2$ and define
+\[
+ G(t)=-E_{\sqrt t}(0),\quad S(t)=\sqrt{2m_{\rm eff}(\sqrt t)},\quad
+ D(t)=p_c(\sqrt t)-S(t).
+\]
+Write $G(t)/t\to C>0$ and $S(t)/t\to s=\sqrt{2m}>0$.
+These are the Pekar ground-energy and Landau--Pekar mass limits
+(\href{https://arxiv.org/abs/2409.08835}{Brooks}, equations
+(1.4), (1.6), (1.9)--(1.10); the scaled energy is divided by $\alpha^2$
+and momentum by $\alpha$, so the mass is unchanged).
+
+\paragraph{Result.} For every fixed $\lambda>1$,
+\[
+ \liminf_{T\to\infty}\frac{1}{(\lambda-1)T}
+ \int_T^{\lambda T} D(t)\,dt\ \ge\ \frac{s}{C}.
+ \tag{1}
+\]
+In particular the limsup of the excess is at least $s/C$;
+the excess cannot converge to zero. If a finite limit exists it
+must be strictly positive. This is only a partial result: neither
+convergence nor boundedness nor a positive pointwise liminf is proved.
+The subtraction in (1) uses the actual mass at each coupling.
+No strong-coupling band-edge theorem is required.
+
+\paragraph{A two-parameter support inequality.}
+For $x\in\mathbb R$, $y\ge0$, and Euclidean time $L>0$, let
+\[
+ F_L(x,y)=L^{-1}\log\langle\Omega,
+ e^{-L H_{\exp(x/2)}(\sqrt y\,{\bf e})}\Omega\rangle
+\]
+with a fixed unit vector ${\bf e}$. This is jointly convex.
+Indeed use the vacuum Feynman--Kac formula and the expansion
+before Poisson normalization in
+\href{https://arxiv.org/abs/2206.14425}{Polzer, pp.~3--5, Proposition 2}.
+In the present units Brownian motion has coordinate variance $2u$
+at time $u$, and the interaction exponent is
+\[
+ e^{x/2}\int_{0<u<v<L} e^{-(v-u)}
+ |B_v-B_u|^{-1}\,du\,dv .
+\]
+This normalization follows from the Fourier transform of
+$|g_\alpha|^2$ giving $\alpha/|r|$; equivalently one can use a fixed
+dilation of Polzer's momentum and coupling. Expand the exponential,
+and replace every inverse length by
+$\sqrt{2/\pi}\int_0^\infty \exp(-a^2|r|^2/2)\,da$.
+All interchanges with the endpoint phase are dominated by the
+finite zero-momentum expression. For each fixed configuration of
+$n$ pairs and integration variables, the reweighted Brownian
+finite-dimensional law is a positive multiple of a centered
+isotropic Gaussian law. Thus integrating the phase
+$\exp(-i\sqrt y\,{\bf e}\cdot B_L)$ gives a nonnegative factor
+$\exp(-y V/2)$ with $V$ the reweighted one-coordinate endpoint
+variance. Consequently the vacuum element is an integral of
+$\exp(nx/2-yV/2)$ against a positive measure independent of $x,y$.
+H\"older's inequality proves the assertion.
+
+Set $F=\limsup_{L\to\infty} F_L$. This is convex by the convexity
+inequality and finite: the $n=0$ term gives $F\ge-y$ and the spectral
+bound gives $F(x,y)\le-E_{\exp(x/2)}(\sqrt y)$.
+For each fixed $x$ equality holds at and near $y=0$, by the
+isolated ground state and nonzero vacuum overlap there
+(Polzer, pp.~2--3). Hence
+\[
+ f(x):=F(x,0)=G(e^x),\qquad
+ F(x,y)=f(x)-y/S(e^x)^2+o(y)\quad (y\downarrow0).
+\]
+At any differentiability point $u$ of the convex function $f$,
+\[
+ F(x,y)\ge f(u)+(x-u)f'(u)-y/S(e^u)^2 .
+ \tag{2}
+\]
+For clarity, convexity gives, for $0<h<1$ and $b=x-u$,
+\[
+ 2F(u,hy/2)-f(u-hb)\le F(u+hb,hy)
+ \le (1-h)f(u)+hF(x,y).
+\]
+Divide after subtracting $f(u)$ and let $h\downarrow0$.
+This avoids needing any uniform expansion in $y$ or joint
+differentiability at the boundary.
+
+\paragraph{Changing coupling before taking the edge.}
+Fix $d>0$. Use $x=\log t$, $u=\log(t+d)$ and write
+\[
+ B(t)=G(t)-G(t+d)+(t+d)\log(1+d/t)\,G'(t+d)\ge0
+\]
+for almost every $t$, by convexity of $f$. From (2),
+\[
+ E_{\sqrt t}(p)-E_{\sqrt t}(0)
+ \le B(t)+p^2/S(t+d)^2.
+\]
+Thus if $B(t)<1$, all $0\le p<S(t+d)\sqrt{1-B(t)}$
+are strictly below threshold. This only needs the spectral upper
+bound on the vacuum element, not overlap at the edge. In particular
+\[
+ D(t)\ge S(t+d)-S(t)-
+ \frac{S(t+d)B(t)}{1+\sqrt{1-B(t)}} .
+ \tag{3}
+\]
+These quantities are measurable: the energy at fixed momentum
+is upper semicontinuous in coupling by taking a form infimum
+on a common core, and is continuous in momentum (subtract $p^2$
+along a line to get a finite concave function). Thus rational
+momenta suffice for the strict supremum and a sequence tending to
+zero suffices for the curvature. Polzer's strict tangent bound
+gives $D\ge0$; extended integrals would suffice.
+
+\paragraph{Averaging the cost.}
+Convexity and $f(x)\sim Ce^x$ imply $G'(t)=C+o(1)$ uniformly
+at differentiability points as $t\to\infty$: bound $f'(x)/e^x$
+by the backward and forward secants with fixed step $h>0$, divide
+by $e^x$ in forming the bounds, then let $h\downarrow0$.
+Also $G$ is locally absolutely continuous. Hence $B(t)=o(1)$
+uniformly off a null set, so (3) applies for large $t$.
+Denote the average on $[T,\lambda T]$ by $\langle\cdot\rangle_T$.
+We claim
+\[
+ \langle tB(t)\rangle_T=Cd^2/2+o(1).
+\]
+Indeed $(t+d)\log(1+d/t)=d+d^2/(2t)+O_d(t^{-2})$.
+With $r=G'-C$, the remaining term to average is
+\[
+ \int_0^d t\,[r(t+d)-r(t+v)]\,dv.
+\]
+For each $v\in[0,d]$ shift the integration variables in the two
+$t$-integrals. On their overlap the weights differ by at most $d$;
+the two unmatched end intervals have lengths at most $d$ and
+weights $O_\lambda(T)$. The integral is therefore
+$O_{\lambda,d}(T)\operatorname{ess\,sup}_{[T,\lambda T+d]}|r|=o(T)$
+uniformly in $v$, proving the claim.
+
+Likewise $\langle S(t+d)-S(t)\rangle_T\to sd$ by subtracting the
+two end intervals of length $d$ and using $S(t)\sim st$ there.
+Since $tB(t)\ge0$ and $S(t+d)/(t(1+\sqrt{1-B(t)}))\to s/2$
+uniformly off the null set, (3) now gives
+\[
+ \liminf_{T\to\infty}\langle D\rangle_T
+ \ge sd-sCd^2/4 .
+\]
+Taking $d=2/C$ proves (1). In particular no derivative asymptotic
+for the mass, or pointwise second derivative estimate for the
+ground energy, was used.
+\end{document}
