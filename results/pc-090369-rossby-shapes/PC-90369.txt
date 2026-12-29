@@ -1,0 +1,167 @@
+Quartic Rossby shape curves away from two exceptional tangencies
+PC-90369, partial result, version 1
+
+[1] X. Zhang and Z. Cui, problem and shape parametrization:
+https://github.com/OpenRSI-Foundation/physics-commons/issues/3311
+https://github.com/DelicateNorman/rossby-quartic-bound/blob/42df087982ebfa948dfa08e80253bb19a7d8ff88/proof.md
+[2] X. Zhang and Z. Cui, cubics, positive genus and the orbit criterion:
+https://github.com/OpenRSI-Foundation/physics-commons/issues/3418
+https://github.com/DelicateNorman/pc-90369-cubics/blob/b86fd24d6c3f36e591c81742093e64665835cb04/submission/proof.md
+
+Use [1]'s exact integer triads and ratio (x+iy)/(a+ib)=(1+X-iY)/2.
+Write [X:Y:Z] for homogeneous shape coordinates. Let D be a fixed
+irreducible plane quartic over Q. At each circular point [1:+/-i:0]
+suppose that on each branch of D through it
+
+ ord((X+Z)^2+Y^2), ord((X-Z)^2+Y^2) <= ord Z                 (1)
+
+in the chart X=1. Then a <= C_D b^4. In particular this holds for
+ALL fixed quartics missing the circular points. Thus a fixed quartic
+counterexample must have a branch with higher contact than (1).
+This is not uniform in D and does not settle the original question.
+
+1. Budgets after cancellation.
+
+By [2, sections 1,2,9] we need consider only geometrically integral
+rational quartics with rational normalization P^1 and generically
+admissible shapes. We recall the precise test we use: substitute
+the quartic normalization forms into
+
+ s=2Z, t=Y, u=X+Z, L=s-2u, F=t^2+u^2, H=F-2su,
+ Q=FH-s^2uL,
+ [A:B:R:I]=[s^3 t L:s Q:t F H:F(uH-s^2 L)].
+
+Cancel all common binary factors of the four forms, giving degree d.
+By [2, (12)] divergence requires a real parameter of degree r=1 or
+2 where the reduced A is nonzero and reduced B has order m with
+4rm>3d. In particular it lies above a finite point on
+
+             Q=(X^2+Y^2-1)^2+4(X^2-1)=0                      (2)
+
+in the affine chart. This criterion incorporates bounded numerical
+gcd after polynomial cancellation; it is not an estimate on the
+unreduced triple. We use only necessity.
+
+At finite places the losses are the branch multiplicities over
+the eight base points, by [2, section 3]:
+E=(+/-1,0), I=(+/-i sqrt(3),0), J=(0,+/-sqrt(3)), K=(0,+/-i).
+Denote their sum by C. At noncircular infinity points Q is nonzero
+and no cancellation occurs. At a circular branch set e=ord Z.
+Under (1), ord F=ord H=l<=e by their difference, and ord Q>=2l.
+The form R has order 2l and none of the four have smaller order.
+Consequently reduced B retains at least e. Summing, at least four
+zeros counting multiplicity remain over infinity. If D goes through
+a circular point, conjugacy gives at least four losses in total,
+so d<=16. Then rm<=d-4<=3d/4, as required.
+
+Henceforth there are no circular points, d=20-C, and
+
+                    3(20-C)/4 < rm <= 16-C.                  (3)
+
+In particular C<=3. The horizontal oval (2) is smooth at every
+real point and has only the rational points E by [1, section 3].
+Whenever a branch has order m after cancellation, intersection
+with the oval at its image has multiplicity at least m plus that
+branch's loss. This uses local intersection symmetry and summation
+over branches, also valid at singular points of D.
+
+2. Endpoints.
+
+At E, (2) is a graph X=+/- (1-Y^4/8+O(Y^6)). For r=2 two distinct
+conjugate parameters over the same E would each require m>=7 by
+(3). On each branch ord(X-X_E)>=4, since otherwise the linear
+term in X-X_E determines ord Q<=3. This violates Bezout with the
+vertical line. For r=1 we must be at E and m>=13. Reflect X if
+needed to use (1,0). There is at least one loss here, so the
+quartic polynomial defining D restricts to order >=14 on the oval.
+
+Its odd part in Y is Y times a polynomial of degree <=3. If nonzero
+this latter polynomial has contact at least 13, exceeding 3 times
+4 by Bezout (the oval is irreducible; see also the description
+below). Hence the quartic is even in Y. Put h=(X^2+Y^2-1)/2.
+On the oval h^2=1-X^2. Reduction gives U(X)+V(X)h with degrees
+at most 4 and 2 respectively. Since X-1 has order 4 and h order
+2, these terms have distinct orders modulo 4 when nonzero. Hence
+V=0 and U is a multiple of (X-1)^4. The polynomial of D must be
+proportional to
+
+                      (X-1)^4+c Q.                            (4)
+
+Indeed polynomial reduction in Y^2 subtracts only a constant
+multiple of Q, and D cannot be the oval. Here c is nonzero.
+
+Treat (4) as a quadratic in Y^2. Its discriminant is
+-4c (X-1)[(X-1)^3+4c(X+1)]. If squarefree, the square root gives
+a nonconstant map from the normalization to a genus-one curve,
+impossible by Riemann-Hurwitz. A repeated root requires X=-2,
+c=-27/4 by the cubic and its derivative. At that value the Y=0
+section has four distinct roots: X=1 and the roots of
+(X-1)^3+c(X+1)(X^2+3), of discriminant -807003/4, nonzero also
+at X=1 in value. These give four smooth fixed points of Y -> -Y,
+impossible for a nonidentity involution on P^1. This excludes E.
+
+3. Quadratic non-endpoint contacts.
+
+By (3) and parity we have only (C,m)=(0,8) or (2,7). Both exhaust
+the finite budget. We use the quadratic reflection lemma of [2,
+section 4]: conjugation fixes one coordinate x and negates the
+other w, with w nonzero. The two contacts have the same rational
+x=p and the same rational positive radical v, where on the oval
+
+ (x,w,eta,v)=(X,Y,-1,h) or (Y,X,1,1+h),
+           v^2=1+eta x^2,    w^2=2v-eta-x^2.                 (5)
+
+In particular x is a local coordinate at these points. The odd
+part in w of the defining polynomial of D vanishes to order >=7
+on the oval at both points, by reflection. Dividing by w gives
+degree <=3 with at least 14 intersections, hence it vanishes
+identically. For irreducibility of the oval, for instance use
+x=X and the smooth conic h^2=1-X^2: Y^2=h(h+2) has a simple
+zero at (1,0) in (X,h), so this is a genuine quadratic extension.
+
+As before reduce the even quartic to U(x)+V(x)v, deg U<=4,
+deg V<=2. This is nonzero on the conic as a rational function.
+Put j=sqrt(eta), z=v+jx, so v=(z+1/z)/2, x=(z-1/z)/(2j).
+After multiplication by z^4 the restriction is a polynomial of
+degree at most eight with equal leading (degree eight) and constant
+coefficients, both from x^4 alone. Neither can vanish since that
+would allow at most six nonzero roots counted with multiplicities.
+Thus its roots have product one. One root z0=v(p)+jp occurs at
+least seven times. The eighth root z1=z0^{-7} is also in Q(j).
+
+If z1 differs from z0, every point over it on the oval must be a
+base point: any other finite intersection would leave another
+reduced meridional zero, contrary to saturation. The points are
+finite by (5). In the first chart (x=X), the possible base values
+of z=h+iX are +/-i, -2+/-sqrt(3), 1, -1; only fourth roots of
+unity belong to Q(i). In the second chart (x=Y), the values
+z=1+h+Y are 1,-1,2+/-sqrt(3),+/-i; only +/-1 are rational.
+Thus z0 is a root of unity, also when z1=z0. The only roots of
+unity in Q(i) are +/-1,+/-i (Gaussian integer units), and those
+in Q are +/-1. Since v(p)>0 we get z0=1. The second chart then
+gives endpoints, already excluded. The first gives precisely J,
+and the conic restriction is proportional to (1-h)^4, since
+z^4(1-h)^4=(z-1)^8/16.
+
+4. The remaining pencil at J.
+
+Reducing (1-h)^4 modulo h^2=1-X^2 shows D has equation
+
+ (2-X^2)^2+4(1-X^2)-4(2-X^2)h+4c(h^2+X^2-1)=0,               (6)
+
+now with h always the affine polynomial (X^2+Y^2-1)/2. For c
+nonzero its discriminant in h divided by 16 is
+
+             (1-c)[X^4+4(c-1)X^2+4(1-c)].
+
+For c not 0 or 1 the quartic in brackets has four distinct roots
+(the quadratic in X^2 has discriminant 16c(c-1) and nonzero
+constant). The same genus-one obstruction as for (4) applies.
+At c=1 the equation is a square. At c=0 the section Y=0 is
+3X^4-14X^2+12 with four simple roots, again giving four smooth
+fixed points of the reflection. This finishes the exclusion.
+
+In particular a fixed algebraic counterexample in degrees at most
+four would have to involve a rational quartic failing (1), by
+[1,2]. The argument does not exclude those special infinity branches,
+higher rational degrees or sequences not lying on any fixed curve.
