@@ -1,0 +1,235 @@
+Dynamic obstruction to exact Maxwell alignment in small charged bridge developments
+
+Partial result concerning Physics Commons PC-90540, proposal 3899.
+
+Baseline and distinction. In https://arxiv.org/abs/2609.33661 pp. 1-2
+Hintz uses the phantom gauge at FIRST ORDER on charged Kerr-Newman:
+the nonzero background middle Maxwell scalar allows the two perturbed
+extreme scalars to be set to zero by infinitesimal null rotations.
+https://arxiv.org/abs/2612.14297 concerns linear mode stability, not
+propagation of an exact principal frame. The different nonlinear estimates
+in Fang, Giorgi and Wan https://arxiv.org/abs/2612.34877 Thm. 2.26 concern
+an admissible asymptotic region with bootstrap and seed control. We do not
+assert that these authors require exact Maxwell alignment. Zeros and winding
+of the squared Riemann-Silberstein vector in FLAT Maxwell theory are
+classical; see https://arxiv.org/abs/physics/0305012 . The question here
+is whether exact alignment can be used throughout a future evolution
+from the small, initially strictly electric, two-ended electrovacuum data
+of the proposal. The answer is negative even for one extreme component,
+even on loops avoiding the degeneracy set itself.
+
+Theorem. For each 0<|Q|<M=1 take a fixed, slightly future-bent maximal
+Reissner-Nordstrom bridge as below. For every epsilon>0 and eta>0 there
+are smooth exact source-free Einstein-Maxwell constraint data on this
+bridge with the sum of squared norms in 3899 less than epsilon squared,
+charges (Q,0), initial magnetic field identically zero and
+
+   |E-E0|_0 <= eta |E0|_0 everywhere,   |E-E0|_0/|E0|_0 -> 0 at both ends.
+
+Take eta<1 without loss. Nevertheless a SINGLE future Cauchy development
+contains infinitely many disjoint far-right domains of dependence in
+which a spatial disk meets a nonzero null Maxwell field transversely.
+On a loop in each disk the invariant
+
+   Z = |E|^2-|B|^2 + 2 i E.B
+
+has winding number of absolute value one. There is no continuous choice
+of even one of the two Maxwell principal null directions around that loop.
+These events are reached on timelike segments of proper lengths tending
+to infinity from the initial slice, within regions tending to Minkowski
+space in the rescaled charts below. The effect is not loss of control
+of the metric or growth of the absolute field to order one.
+
+1. A focused Maxwell packet.
+
+In flat space with coordinates X=(x,y,z), choose a smooth compactly
+supported divergence-free H equal to (1+y,0,x) on the unit ball.
+For example take the curl of (0,x^2/2,y+y^2/2) multiplied INSIDE
+the curl by a cutoff equal to one there, supported in the radius-2 ball.
+Let U(t) be free Maxwell evolution on (electric,magnetic) pairs and
+W=(0,H). With C(E,B)=(E,-B) one has CU(t)=U(-t)C. Put
+
+   (P_T,0)=(1+C)U(-T)W .
+
+P_T is divergence free, supported in the shell ||X|-T|<=2, and
+sup |P_T| <= C_H/T for T>4. Indeed each component solves the ordinary
+wave equation with smooth compact data, and Kirchhoff's sphere formula
+has integration area O(1) on that support and prefactor O(1/T) (also
+after differentiating the displacement term using unit sphere variables).
+At time T the evolution equals W+U(2T)CW, hence exactly W in the unit
+ball by the same sharp propagation. In particular a uniformly tiny,
+purely electric addition to a constant electric background e_3 can
+produce there E=e_3, B=H. On z=0 its invariant is
+
+   -2y-y^2-x^2 + 2 i x .
+
+The origin is a transverse zero with invertible real derivative and the
+fields are not zero. This persists under sufficiently small C^1 changes
+on a fixed small closed disk, as does the winding on its boundary.
+
+2. Exact constraints, with no momentum correction required.
+
+Write gamma,K,E0 for the reference data (K covariant, E0 a vector).
+Use the standard maximal RN slices of Reimann and Bruegmann,
+https://arxiv.org/abs/gr-qc/0307036 eqs. (22)-(25). In proper distance
+s the spatial metric is ds^2+r(s)^2 dOmega^2 with
+
+   (r')^2=f+C0^2/r^4,   f=1-2/r+Q^2/r^2.
+
+Take the even extension at the largest simple zero of the right side,
+strictly between the horizons for small nonzero C0. Choose the future
+branch: in right static coordinates dt/dr=-|C0|/(r^2 f sqrt(f+C0^2/r^4)),
+so d(t+integral dr/f)/dr is regular at the outer horizon; reflect to
+the other exterior by the time-orientation-preserving end exchange.
+The branches join smoothly at the throat (choose the additive Killing
+time so the throat is at the reflection fixed set; r-r_min is quadratic
+in s and the interior Killing time is smooth odd there). The normal
+derivative of r is -|C0|/r^2, giving zero trace by the spacetime divergence
+of the stationary extension of the unit normal. The slice approaches
+constant static times, K=O(r^-3), E0=Q r^-2 partial_s with s increasing
+towards the right, and B0=0. All end estimates have symbol derivatives.
+
+In asymptotically Cartesian areal coordinates X_phys on the right let
+R_j increase rapidly, T_j tend to infinity, L_j=R_j/(10 T_j).
+On the ball |X_phys-R_j e_3|<3 T_j L_j use
+X=(X_phys-R_j e_3)/L_j. Make the balls disjoint by R_{j+1}>4 R_j.
+Add to E0 in these physical coordinates the vector
+
+   D_j = (Q/R_j^2) (det gamma)^(-1/2) P_{T_j}(X),
+
+extended by zero. It is divergence free for gamma and has zero flux
+through every sphere homologous to the right end, by its compact support
+and Gauss' law. For the locally finite sum D the same holds, since only
+finitely many packets meet any fixed bounded region and flux can be
+measured before the first packet. Its relative size is O(1/T_j).
+
+Here are details guaranteeing smallness and uniformity under later
+choices of radii. Write C^{k,alpha}_{-p} for the supremum of r^p times
+the ordinary C^{k,alpha} norm of components on unit-rescaled end annuli,
+plus a compact norm, using Cartesian frames. Fix alpha=1/2, k=22 and
+p=7/8. The norm of D_j at weight -(1+p) is at most
+C(T_j) R_j^{p-1}, since each rescaled derivative costs at most a fixed
+T_j-dependent factor. Choose radii making these bounds smaller than
+delta 2^(-j). We may impose any further finite lower bounds on each
+R_j once T_j is fixed.
+
+Set gamma_new=phi^4 gamma, K_new=phi^(-2)K,
+E_new=phi^(-6)(E0+D), B_new=0. The electric flux form is unchanged
+by this conformal scaling. The momentum density vanishes and the
+trace-free divergence constraint is conformally covariant. The remaining
+equation is exactly
+
+  -8 Delta_gamma phi + Scal_gamma phi
+       - |K|^2 phi^(-7) - 2 |E0+D|^2 phi^(-3) = 0 .
+
+At D=0, phi=1, the linearization in phi is
+-8 Delta_gamma + 8 |K|^2 + 8 |E0|^2 by the reference constraint.
+It is an isomorphism from C^{k+2,alpha}_{-p} to C^{k,alpha}_{-p-2}.
+For detail, a positive radial barrier for the negative Laplacian with
+source r^(-p-2) is
+
+  b(s)=integral from |s| to infinity of
+       r(t)^(-2) [integral from 0 to t of r(u)^(-p) du] dt .
+
+It is smooth even, O(r^-p) since 0<p<1, and direct differentiation
+gives the asserted source. The potential is nonnegative. Solve with
+zero boundary on compact exhaustions, bound both signs by a multiple
+of b, and apply interior Schauder estimates on rescaled annuli and
+compact subsets followed by exhaustion. Uniqueness follows by the
+maximum principle and decay. Products in the equation map smoothly
+to the target space near 1 (in particular 2+2p>2+p).
+The implicit function theorem gives phi-1 bounded by C delta in the
+domain norm, with phi positive; local elliptic regularity gives smoothness.
+
+Consequently the differences of spatial metrics are O(delta r^-p),
+those of K and fields O(delta r^(-1-p)), with the corresponding
+derivative bounds through the requested orders. Lowering the field
+index if desired preserves the estimates. Each squared integral in
+the question is bounded at infinity by C delta^2 integral r^(1/2-2p) dr,
+finite precisely on the required side of p=3/4. Taking T_1 and all T_j
+large and delta small gives the claimed initial relative bound and norm.
+The conformal correction has a uniform end estimate independent of
+all subsequent radii. In particular no small-charge approximation or
+test-field constraint data have been used.
+
+3. Persistence in the actual coupled development.
+
+For each j first regard T=T_j as fixed and R=R_j as arbitrarily large.
+Use local wave coordinates with unit initial lapse and zero shift and
+the spatial chart above, with time also in units L=L_j. In pulling
+back the spacetime fields to this chart use
+
+   ghat=L^(-2) pullback(g),   Fhat=R^2/(Q L^2) pullback(F).
+
+Thus the initial orthonormal electric components are normalized by
+R^2/Q, the second fundamental form in unit frames by L, and the
+rescaled Einstein equation is Ric(ghat)=2 Q^2 L^2 R^(-4) T_ghat(Fhat).
+Maxwell's equations are unchanged. The initial metric tends to Euclidean
+and rescaled second fundamental form to zero. The normalized limiting
+fields on |X|<3T are
+
+  E = (e_3+X/(10T))/|e_3+X/(10T)|^3 + P_T(X),     B=0 .
+
+Indeed the first term comes from the RN electric field in the areal
+chart, and the volume density and conformal factors tend to one.
+Convergence on compact subballs holds through at least ten derivatives,
+uniformly over other packets satisfying section 2, for this fixed T.
+The first term is an exact static flat Coulomb field with pole outside
+the ball. The limiting system has zero gravitational coupling, so on
+the time-T unit ball its solution is Minkowski with that Coulomb field
+and magnetic field H. This is C^1 close to the model in section 1 as
+T grows.
+
+For precision the local input here is finite-time Cauchy stability for
+smooth symmetric hyperbolic systems and geometric uniqueness of the
+Einstein-Maxwell Cauchy problem (see Rendall, gr-qc/0001008, section 2,
+for background). In wave reduction take first derivatives of the metric
+as wave variables and the electric and magnetic components as first-order
+Maxwell variables. Christoffel terms are then algebraic and the small
+coupling is only a smooth source coefficient. The time derivatives of
+lapse and shift are fixed by the wave gauge equations, converging to zero.
+One can cut off the reduced initial data outside |X|=5T/2 and extend
+the limiting flat Maxwell data smoothly with the same cutoff. The flat
+reduced solution exists on [0,T]; continuous dependence about it on
+this fixed interval (e.g. H^8 for first-order variables) gives C^1
+closeness and coordinate speeds below 2 for large R. The cutoff need
+not solve constraints: the backward cones from the final unit ball
+stay inside the unmodified data. There Maxwell constraints propagate,
+and the Bianchi identity with divergence-free Maxwell stress propagates
+wave gauge. By local uniqueness and domain of dependence these patches
+belong to the maximal globally hyperbolic development of the full data.
+The initial balls are disjoint, so their future dependence interiors
+are disjoint. No existence estimate through the intervening strong-field
+region for time L T is being invoked.
+
+Choose each R_j so this final error is less than 1/j and the metric
+is uniformly close to flat on the central timelike cylinder, in addition
+to section 2. This is a diagonal choice, not an estimate uniform in T.
+The proper time along constant spatial coordinates to the disk is then
+comparable to L_j T_j=R_j/10. The invariant in the rescaled fields
+differs from the physical invariant by a positive constant factor.
+The transverse zeros and the unit winding on the small circles therefore
+hold in the exact solution for all sufficiently large j.
+
+4. Consequence and limitation.
+
+In a null tetrad the quadratic Maxwell invariant is a nonzero constant
+times Phi_1^2-Phi_0 Phi_2, up to complex conjugation depending on
+orientation. Thus even ONE extreme component zero on the circle would
+give a continuous square root, impossible for odd winding. A continuous
+choice of one principal direction would suffice to get such a tetrad:
+normalize it against a timelike observer and complete its oriented
+screen plane along the circle (oriented plane bundles there are trivial).
+Equivalently the two roots of the principal-direction quadratic exchange.
+At the nonzero null point itself simultaneous alignment is impossible.
+Initially the pure nonvanishing electric field defines both directions
+globally by the unit normal plus or minus the normalized electric vector;
+no initial angular chart defect explains the obstruction.
+
+This rules out an exact continuous one- or two-sided Maxwell principal
+gauge covering these far-zone future domains for the whole small-data
+class. It does not obstruct linearized phantom gauge, invariant variables,
+patches with changes of gauge, or alignment confined to a compact radial
+region. These domains are specified by Cauchy dependence, not by assuming
+they lie in the causal past of a complete null infinity. Neither global
+exterior existence nor decay to a final black hole is proved or disproved.
