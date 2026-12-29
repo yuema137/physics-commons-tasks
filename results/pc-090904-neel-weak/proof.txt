@@ -1,0 +1,161 @@
+An interacting weak-coupling obstruction to the bare spin sum rule
+
+Use exactly the grand canonical Hamiltonian and even periodic cubes of
+https://github.com/OpenRSI-Foundation/physics-commons/issues/7734 .
+Write Q=(pi,pi,pi), V=L^3, A_q=V^(-1/2) sum_x exp(iq.x) S_x^3,
+S(q)=<A_q^* A_q>, chi(q)=integral_0^beta <A_q^*(tau) A_q> d tau,
+C(q)=<[A_q^*,[H,A_q]]>, and s=<(S_0^3)^2>. Thus
+m_L^2=S(Q)/V and sum_q S(q)=Vs. Define
+
+ B(q) = (1/2) sqrt(chi(q) C(q)) coth((beta/2) sqrt(C(q)/chi(q)))
+
+by continuity at C=0. This is the unrelaxed Falk-Bruch upper bound
+on S(q), not the larger sum of the square-root and chi/beta terms.
+
+Theorem. There are epsilon>0, U_0>0, beta_0<infinity and L_0 such that
+for 0<U<=U_0, beta>=beta_0 and every even L>=L_0,
+
+                 V^(-1) sum_{q != Q} B(q) >= s + epsilon.          (1)
+
+In addition, for 0<U<=1/2 and beta>=1,
+
+ m_L^2 <= C_* [ (U log(e/U) + beta^(-1) + L^(-1))^2 + V^(-1) ].   (2)
+
+The constants do not require U beta small. In particular (1) holds
+even below any proposed exponentially small transition temperature.
+
+Comparison. Revision 2 of
+https://github.com/OpenRSI-Foundation/physics-commons/issues/11320
+(proof.md at d9066aaf1166e85a2b3f09cbd67eedd9e923917d, Section 7,
+Corollary 6.2(3)) checks the relaxed sum at U=0, L=4, beta=2. That
+check alone does not exclude closure for any U in the question. Here
+even using the true interacting susceptibilities in the sharper formula
+fails by a volume-independent (per-site) margin throughout a positive
+weak-coupling interval. Thus no choice of susceptibility majorants can
+close this bare unweighted non-Q sum, including Theorem 6 of that work
+in this interval. This is not an obstruction to differently weighted
+or frequency-resolved arguments. For related one-particle occupation
+bounds see arXiv:2106.13818; we give the required estimate below.
+Neither the presence nor absence of order at a fixed positive U follows.
+
+1. Occupations and the Bragg weight
+
+Let e_p=-2 sum_i cos p_i. For e_p>0, the thermal occupation of either
+spin satisfies
+
+              <n_p> <= U^2/e_p^2 + exp(-beta e_p/2).                (3)
+
+Indeed [H,c_p]+e_p c_p = -U R_p, where R_p is the normalized Fourier
+transform of (n_{x,opposite}-1/2)c_{x,spin}. Its anticommutator with
+its adjoint is 1/4 by CAR, so <R_p^* R_p> <= 1/4. In an energy basis
+write omega=E_final-E_initial for a matrix element of c_p, weighted
+by the initial Gibbs probability. For omega>=-e_p/2 its squared modulus
+is controlled by the residual squared times 4/e_p^2. Otherwise the
+initial probability is at most exp(-beta e_p/2) times the final one,
+and the reverse squared elements sum against the final weights to at
+most one. This proves (3); for e_p<0 the identical hole bound follows
+by particle-hole symmetry.
+
+The fraction of momenta with |e_p|<=r is <= C(r+1/L) for 0<=r<=6.
+Indeed zero is a regular value (critical energies are +/-2,+/-6);
+thicken the grid points by their disjoint grid cubes and use the coarea
+bound in a fixed neighborhood of zero. Consequently the average over
+positive energies of min(1,U/e_p)+exp(-beta e_p/4), with divisor V, is
+O(U log(e/U)+1/beta+1/L). For example integrate the superlevel volumes
+of the first term over 0<t<1 using r=U/t, and of the second using
+r=4 log(1/t)/beta.
+
+For each spin let D=sum_{e_p>0} c^*_{p+Q} c_p. In the thermal norm
+||X||_rho^2=<X^*X>, triangle inequality and (3) give
+||D||_rho/V <= C(U log(e/U)+1/beta+1/L).
+The adjoint costs at most an additional sqrt(V) in norm since
+[D,D^*]=sum_{e_p>0}(n_{p+Q}-n_p). The missing zero modes cost O(V/L)
+in operator norm. Combining D+D^* and these modes with the spin signs
+and factor 1/2 proves (2).
+
+We also need local convergence, jointly as U -> 0, beta -> infinity,
+L -> infinity. Every fixed local polynomial has the limiting expectation
+of the free filled sea. To see this split each site annihilator into
+its positive and nonpositive energy pieces. The positive annihilator
+and the adjoint of the nonpositive piece annihilate the state up to
+o(1) in thermal norm: translation invariance diagonalizes the one-body
+matrix, and (3), the hole estimate and the zero-mode count apply.
+All pieces have norm at most one. Normal ordering any fixed product
+in these particle and hole variables leaves only the scalar contractions
+up to o(1), by Cauchy-Schwarz at the two ends. The contractions converge
+by Riemann sums. This uses no uniqueness assumption on interacting
+infinite-volume states.
+
+2. A band with nonvanishing spectral width
+
+At each q use the positive measure mu on [0,infinity) given by the
+squared matrix elements of A_q with initial Gibbs weights, pushed to
+absolute energy difference x. Inversion interchanges q and -q, so the
+two signs of each positive energy difference have weight ratio
+exp(-beta x) (negative over positive). Write dnu=x tanh(beta x/2) dmu,
+and m_j=int x^j dnu, including m_{-2} over x>0. Direct spectral summation
+gives
+
+ S=int dmu,    chi=2m_{-2}+beta mu({0}),     C=2m_0,
+ 2m_{2j}=<[A_q^*,ad_H^(2j+1) A_q]>,   ad_H X=[H,X].
+
+For fixed j these commutators are finite trigonometric polynomials in q
+with local expectation coefficients for all sufficiently large boxes:
+each commutator expands support by at most one step, disjoint even
+operators commute, and translation cancels the volume normalization.
+Their coefficients are bounded for U<=1, and by Section 1 converge to
+the free sea coefficients, uniformly in the sense that the polynomials
+converge in sup norm on the momentum torus. In particular m_8 stays
+bounded. At Q in the limiting sea, mu is the pushforward of
+(1/2) 1_{e_p<0} dp/(2 pi)^3 under p -> 2|e_p|, since each occupied
+momentum jumps into its empty partner with amplitude of modulus
+1/(2 sqrt(V)) per spin. Thus the limiting nu=x mu is nonzero and not
+supported on one frequency. Strict Cauchy-Schwarz and continuity give
+a fixed open ball around Q and constants c,K>0 such that on its grid
+points, throughout sufficiently small U, large beta and large L,
+
+             c <= m_0 <= K,    m_8 <= K,    m_0 m_4 - m_2^2 >= c.    (4)
+
+The simultaneous quantifiers follow also by contradiction along any
+sequence U -> 0, beta,L -> infinity. Only finitely many local moments
+were passed to the limit, never the susceptibility.
+
+3. A strictly positive slack on enough modes
+
+Put R=int x^(-1) dnu over x>0 and D_0=sqrt(chi C)/2. We have
+0<=S-R<=chi/beta by 1-tanh y <= tanh(y)/y, including the zero atom.
+Moreover
+
+ D_0^2-R^2 >= m_0 m_{-2}-R^2
+             = (1/2) int int (1/x-1/y)^2 dnu(x)dnu(y).
+
+By (4) this last quantity is bounded below by a strictly positive
+constant. Indeed m_0 m_4 - m_2^2 is half the double integral of
+(x^2-y^2)^2. Factor one difference using
+|x^2-y^2|=|1/x-1/y| xy(x+y) and apply Cauchy-Schwarz. The second
+squared factor (x^2-y^2)^2 x^2 y^2 (x+y)^2 is bounded by
+4(x^8+y^8), with bounded double integral by (4).
+
+For clarity, B>=S follows directly here: put y=beta x/2 and weight
+mu by tanh(y)/y (one at zero). This gives total mass chi/beta, and
+under the normalized measure the mean of y^2 is beta^2 C/(4 chi).
+The function sqrt(z) coth(sqrt(z)) is concave for z>=0 by the standard
+partial fractions 1+2 sum_{n>=1} z/(z+pi^2 n^2). Jensen gives B>=S.
+
+Choose alpha>0 so the ball excluding Q contains at least alpha V modes.
+If V^(-1) sum_{q != Q} B(q)>1, (1) already holds with margin 1/2.
+Otherwise at least alpha V/2 modes in the ball excluding Q satisfy
+B<=2/alpha. There D_0<=B, R<=D_0 and chi=2D_0^2/m_0 is uniformly
+bounded. Hence D_0-R has a uniform positive lower bound and so does
+B-S >= D_0-R-chi/beta for sufficiently large beta. On every other
+mode B>=S as just proved. Thus the non-Q sum divided by V exceeds
+s-m_L^2 by a fixed positive amount. By (2) we can make m_L^2 smaller
+than half this amount uniformly by narrowing the weak-coupling interval
+and increasing the two lower cutoffs. This proves (1).
+
+Finally the relaxed expression chi/beta + sqrt(chi C)/2 dominates B
+and increases in chi. The unrelaxed expression also increases in chi
+at fixed C by its displayed formula. Hence the obstruction survives
+every modewise upper replacement of chi, not just a particular proposed
+infrared constant. It is a limitation of this sum-rule method, not a
+disproof of the asserted phase.
