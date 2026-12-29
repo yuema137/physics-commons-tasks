@@ -1,0 +1,226 @@
+Depth and mass of troughs in a stationary half-turn capillary cascade
+
+Partial result for the angular problem of Zhang and Cui [Z]
+
+Let F be continuous, nonnegative, pi-periodic, of mean one, and
+stationary in the weak equation of [Z] for all smooth tests. Unless
+F is constant, all of the following strict inequalities hold:
+
+  min F < 0.65,      mean |F-1| > 0.005,
+  mean (0.9-F)_+ > 0.0005.                                      (1)
+
+In particular more than 1/1800 of the circle lies below 0.9. If
+the second angular harmonic is zero then min F < 259/498.
+These results require neither reflection symmetry nor a flux sign.
+They apply in particular to any candidate with positive flux. They do
+not settle existence for the remaining profiles.
+
+Soga [S] obtained min F < 0.891 and, with vanishing second harmonic,
+min F < 0.54. We use his signed differences and the strong form of
+[Z]. Our changes are to leave the full nonnegative profile in the
+first argument of the differences, cancel a family of mixed
+coefficients by polarization, exploit a moment constraint, and
+control clipped weights by a truncated density estimate. The last
+two bounds in (1) exclude narrow deficits even at arbitrary depth.
+
+1. Notation and the polarization
+
+All angular integrals have probability normalization. Use t=x^(1/4),
+T=2^(-1/6), v=1-t^6, a=t^23, b=v^(23/6), and the problem's angles
+A,B,C=A+B. Use the regular density W dt=dmu of [Z, Sec. 2]:
+
+  r=v^(1/3), y=r^2, g=(1+v/(1+r+y)-t^2)/(2y), c=t^2 g=cos C,
+  W=r^(-9/2) [(t^2-t^4)/y+(1+r)g-r(1-c^2)/(1+y+t^4 c)]^2/sin C.
+
+In physical-space identities use subscripts i=0,1,2 for evaluations
+at offsets 0,A,-B with a common random sign on the offsets. Write
+Int for averaging over angle and sign and integrating in W dt.
+Let Q be the angular quadratic output, Q(f)=Bilinear(f,f), with
+the bilinear map symmetric. By translating and reversing angles in
+the losses of the weak form, equivalently by [Z, Sec. 4],
+
+  (h,Q(f)) = Int sum_cyclic w_i f_j f_k (h_i-(h_j+h_k)/2),
+  (w_0,w_1,w_2)=(1,a,b).                                         (2)
+
+Indeed the gains collect weights 1,u x^(17/4),v y^(17/4) on the
+three complementary pairs; the two ends of each loss pair are
+interchangeable after averaging signs. W is bounded. Therefore weak
+stationarity extends to continuous tests by uniform approximation.
+
+Put alpha_i=(w_j+w_k-w_i)/2 and
+
+  D(h;z)=Int sum_cyclic alpha_i h_i (z_j-z_k)^2.
+
+The identity needed here, with h and z independent, is
+
+  D(h;z)=(h,Q(z))-2(z,Bilinear(h,z)).                              (3)
+
+To check it, the coefficient of h_i on the right inside Int is
+-2 alpha_i z_j z_k + (w_j z_k^2+w_k z_j^2)/2. For each unordered
+pair i,j, Int h_i z_j^2 = Int h_j z_i^2 by translation and sign
+reversal. The two square terms thus have the required combined
+coefficient alpha_i+alpha_j=w_k. This proves (3).
+
+Now use Fourier subscripts, basis exp(2in phi), and real symmetric
+coefficients L_jk such that Q(f)_n = sum_(j+k=n) L_jk f_j f_k /2.
+Write lambda_n=-L_(0,n) for n>=1, H_n=L_(n,-n-1). By (3),
+D(1;z)=sum_(n!=0) lambda_|n| |z_n|^2 and D(z;z)=-(z,Q(z)).
+Rotate so that F_1=e>=0 and let p=2e cos(2 phi), z=F-1-p.
+Then z_0=z_1=z_(-1)=0. For any real s, test with sp+z. Using (3)
+on the mixed terms gives
+
+  0 = -2s lambda_1 e^2 - D(F;z)
+      + 2e^2 (L_11/2+s H_1) Re z_2
+      + 2e(1+s) sum_(n>=2) H_n Re(z_n conjugate(z_(n+1))).         (4)
+
+Indeed the terms with one p and two z are s(p,Q(z)) plus
+2(z,Bilinear(p,z)), hence (1+s)(p,Q(z))-D(p;z); in particular
+there is no slowly decaying loss multiplier in the adjacent sum.
+Terms with two p use only the indices 1,1,-2 and their negatives.
+The polynomial calculation passes to continuous functions by Fejer
+approximation of z; coefficients are bounded, and the adjacent series
+converges absolutely by Cauchy-Schwarz.
+
+2. Keeping F in the difference weight
+
+Choose 0<m<=1 and suppose mean (m-F)_+ <= delta. Decompose
+F=m+f-h, f=(F-m)_+, h=(m-F)_+. Then
+
+  mean f <= 1-m+delta, 0<=h<=m, e<=1-m+2 delta.
+
+Only alpha_0 is negative for 0<t<=T. Write K=0.259. We prove
+
+  D(F;z) >= m D(1;z) - P ||z||_2^2,
+  P=K(1-m+delta) + [44 delta + 0.116 m] if delta>0,               (5)
+
+where for delta=0 omit the entire bracket. Here ||.||_2 uses the
+normalized angular measure.
+
+For D(f;z), discard the positive terms and fix angle zero of the
+triangle. The two shifts A and B with their signs have disjoint
+interiors on the circle of length pi, as B increases from 0 and
+A decreases from pi/2 to their common value. Use weighted Cauchy:
+
+  (z_1-z_2)^2 <= (1/|A'|+1/B') (|A'| z_1^2 + B' z_2^2).
+
+After changing variables the common density relative to angular
+probability measure is bounded by
+
+  pi W (1-a-b) (1/|A'|+1/B')/4 < K.                              (6)
+
+Integrating f gives the first part of P. In contrast to using twice
+the larger separate density, (6) pairs the costs at the same t.
+
+To bound D(h;z) from above, discard the negative term, use
+(z_j-z_k)^2 <= 2(z_j^2+z_k^2) and fix the angle at each square.
+The shifts sampling h, with both signs, are A,B,C with weights
+alpha_1, alpha_2, alpha_1+alpha_2=1, respectively. Cap their
+densities at 11, grouping the disjoint A,B images as one channel
+and C as a second. Together the capped parts cost at most
+22 delta, before the factor 2. The total leftover mass is
+
+  sum_(D,w) integral_0^T (W w - 22 |D'|/pi)_+ dt < 0.058,         (7)
+
+where (D,w)=(A,alpha_1),(B,alpha_2),(C,1). Use h<=m for this
+remainder and multiply by 2 to obtain (5). The change of variables
+for C is valid: for l=sqrt(x/y) increasing from 0 to 1,
+cos C=((1+l^3)^(4/3)-1-l^4)/(2 l^2). Its derivative has the sign
+of 1-l^4-(1-l^3)(1+l^3)^(1/3), positive inside since the difference
+of the two cubes is l^3(2-3l+3l^5-2l^6); the parenthesis decreases
+to zero, its derivative being -3(1-5l^4+4l^5). Thus C decreases;
+its two signed images have disjoint interiors. Endpoint derivatives
+need not be bounded away from zero.
+
+3. A tridiagonal certificate
+
+Let x_1=e, x_n=z_n for n>=2. In (4) insert (5) and divide by 2.
+The Hermitian quadratic form with diagonal and first off-diagonal
+
+  d_1=s lambda_1,                d_n=m lambda_n-P (n>=2),
+  b_1=-e(L_11/2+sH_1)/2,        b_n=-e(1+s)H_n/2 (n>=2)
+
+must be nonpositive on x. Here the cross terms are 2 b_n times the
+real adjacent products. We may add another nonpositive form when
+delta=0 and e>0. Set r=e/(1-m) in this case. Under the probability
+density (F-m)/(1-m), exp(-2i phi) has first moment r and second
+moment z_2/(1-m). Taking the modulus of its centered second moment
+gives |z_2/(1-m)-r^2| <= 1-r^2. Squaring yields
+
+  (2-1/r^2)|x_1|^2 + |x_2|^2 - 2r Re(x_1 conjugate(x_2)) <= 0.
+
+Multiply by beta>=0 and add, i.e. change d_1 by beta(2-1/r^2),
+d_2 by beta and b_1 by -beta r. No such term is used at r=0.
+For all cases below define r=e/(1-m+2 delta). We check positivity
+on all nonzero square-summable sequences:
+
+  m       delta     r range       s        beta
+  0.65    0         [0,0.83]      1.15     0
+  0.65    0         [0.83,1]      0.70     0.035
+  1       0.0025    [0,1]         1.15     0
+  0.9     0.0005    [0,1]         1.15     0
+
+Only endpoints are needed: the form is affine in r except for the
+concave term -beta/r^2 on the second interval. The numerical checks
+in Sec. 4 give lambda_n>0.4 and |H_n|<0.2 for n>=128. Separate
+indices 1 through 128 by charging |b_128| to both adjacent diagonals.
+The tail is strictly positive by m*0.4-P>e(1+s)*0.2. For the
+finite block check positive pivots recursively, starting with d_1
+and then d_n-b_(n-1)^2/previous, subtracting |b_128| at n=128.
+All eight endpoint tests pass. Therefore x=0 in every case, giving
+(1) since mean |F-1|=2 mean (1-F)_+. If e=0, (4)-(5) and
+lambda_n>0.239 (n>=2) alone give the sharper threshold
+m=0.259/(0.259+0.239), delta=0.
+
+4. Interval details and reproduction
+
+Run python3 -B bounds.py with python-flint 0.9.0, assertions
+enabled, and prior.py the unchanged check.py from [S]. The script
+checks its SHA-256. See output.txt. All decimal thresholds here
+denote exact rationals. The helper sets 96-bit ball precision.
+
+For clarity, with X=exp(2iA), Y=exp(2iB), Z=XY, define J_n(V)
+as the real part of the integral of the dot product of V with
+(X^n,Y^n,Z^n), in dt. As in [S, Sec. 4], expanding (2) gives
+
+  lambda_n = integral W(1+a+b) dt + J_n(W(b-1-a,a-1-b,1-a-b)),
+  H_n = J_n(W(b(Z+1/Y-1-X),a(Z+1/X-1-Y),X+Y-1-Z)).
+
+The remaining L_11 is recovered by subtracting H_1 from the
+polarized sum L_11+L_(1,-2) using [S]'s columns routine. The script
+recomputes these integrals up to n=128 by the quadrature of [S]:
+256 equal cells of half-width h with 32-point Gauss-Legendre nodes.
+On the complex square enclosing the disk of radius 4h about the
+center it checks positive real parts of v and its cube root, and
+moduli below one for cos C and t^4 sin C. Let D bound the magnitudes
+of the derivatives of the three doubled angles on that square.
+Every analytic integrand before taking real parts is bounded by
+M=32 sup|W|(1+sup|a|+sup|b|) exp(4h D (128+2)), by term count
+and integration from the real center. The Taylor remainder after
+degree 63 on the cell is <= M 4^(-64)/(1-1/4); positivity and
+polynomial exactness of quadrature cost at most 4h times this
+remainder. Summed errors below 1e-32 are added to the balls.
+
+For the two oscillatory tails use 4800 equal cells and the middle
+interval [1280T/4800,4660T/4800]. For phase theta=2A,2B or 2C
+bound each integral of f exp(i n theta) there by the sum of the
+two endpoint magnitudes of f/theta' plus the integral of the
+absolute derivative of that ratio, divided by 128. Elsewhere use
+the integral of |f|. Interval Taylor coefficients on whole cells
+enclose these variations and check the divisions. The resulting
+upper bounds are 0.612 for the oscillatory part of lambda_n (the
+constant exceeds 1.041) and 0.095 for |H_n|. The same partition
+bounds (6)-(7), using upper rectangles for the latter. For (6)
+factor B'=t^3 B0 and -A'=t A0; the code verifies B0,A0>0 and uses
+1-a-b <= (23/6)t^6 near zero. No unresolved frequencies or assumed
+smoothness of a candidate enter the certificate.
+
+[Z] Xinglang Zhang and Zhiqing Cui, OpenRSI-Foundation/physics-commons
+issue 8933, https://github.com/DelicateNorman/capillary-lobe/tree/b89daa1432619808dc60649cb269888f5d6256ec
+[S] Yohtaro Soga, issue 9742, solution.md and check.py at
+https://github.com/gawakkyu0603-bit/physics/tree/f2a921b62117ccf454b3f7144fc04767d46c1958/OpenRSI-Physics/physics-commons-pc90994
+The interval quadrature and integration-by-parts techniques above
+are adapted from [S]. Yohtaro Soga's text and data are CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/), code Apache-2.0.
+The prior module is unchanged. The coefficient checks, combined
+density and clipping estimates and tridiagonal tests are modified
+or new; no endorsement by the original authors is implied.
