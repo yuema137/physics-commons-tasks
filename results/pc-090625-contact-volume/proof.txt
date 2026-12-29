@@ -1,0 +1,252 @@
+Compressibility regularity from a contact-preserving change of volume
+
+Partial result for https://github.com/OpenRSI-Foundation/physics-commons/issues/5017
+
+Take m=hbar=a=1. Let e(n) denote the thermodynamic ground energy
+PER VOLUME of the 3D hard-sphere Bose gas. For some n_*>0,
+
+   e belongs to C^{1,1}_loc(0,n_*),    0 <= e''(n) <= C/n^2 a.e.     (1)
+
+Moreover for all sufficiently small r>0 the set of densities in
+[r,2r] at which e'' exists and e''>=2 pi has measure at least c r^3.
+In particular on those sets the exact thermodynamic sound speed in
+the question exists and is strictly positive. The units are restored
+by e_phys(n)=hbar^2 e(na^3)/(m a^5).
+
+This is a result on the sound-speed part only, not a fourth-power
+law. The leading dilute energy asymptotic alone does not imply even
+positive-measure positivity of the ordinary second derivative:
+linear interpolation of 2 pi n^2 on the nodes 1/j is convex with
+the same leading asymptotic and zero second derivative a.e.
+
+Inputs:
+[Q] Qingyun Qian, https://github.com/OpenRSI-Foundation/physics-commons/issues/5972 ,
+proof.md, Sections 2-5, at
+https://github.com/QingyunQian/OpenProblemHunter/blob/a239ac2539099749e92c19268826b502b70da975/problems/PC-090625-result/proof.md .
+[LY] Lieb and Yngvason, https://arxiv.org/abs/cond-mat/9712138 ,
+the leading dilute asymptotic e(n)~2 pi n^2 (with the matching
+upper bound for hard spheres).
+
+[Q] proves a transverse response reduction at fixed volume and
+uniformly in volume. Its periodic shear does not change density.
+Here the deformation changes the torus itself. A cluster winding
+around the box would obstruct a rigid cluster dilation correction.
+We cut away large clusters, pay the cutoff by the ground-state
+equation, and work at a polynomially large, not infinite, box size
+for each second difference. Section 1 justifies that choice.
+
+1. Quantitative convexification.
+
+For side L, V=L^3, let E_L(N) be the periodic bosonic Dirichlet
+hard-core ground energy, with vacuum energy zero. Let f_L be the
+lower convex envelope of (N/V,E_L(N)/V) over feasible particle
+numbers. There are finitely many by packing. For a fixed small d>0
+and all large L these functions are uniformly bounded and Lipschitz
+on [0,d]. Indeed on [0,2d] they are bounded above by C n by
+placing particles in separated unit orbitals and symmetrizing.
+They are nonnegative, convex and vanish at zero, giving the claim
+by the secant bound. More precisely for fixed small x and L large
+depending on x we have f_L(2x)<=C x^(5/3), using separated orbitals
+of radius c x^(-1/3) on a lattice (choose c small enough to fit
+ceil(2xV) orbitals). Thus all supporting slopes at densities
+0<n<=x are at most C x^(2/3).
+
+We record the estimate, uniform on [0,d/2],
+
+                  |e(n)-f_L(n)| <= C/L.                           (2)
+
+Here are details including boundary conditions. Use a real cutoff
+chi in a cube of side L, zero within distance 1 of its faces, one
+beyond distance 2, and xi=(1-chi^2)^(1/2), chosen as sine and
+cosine of a smooth angle with bounded gradient. Put
+alpha=V^(-1) int chi^2=1-O(1/L). For a symmetric normalized state
+in a larger periodic box of side B>2L, translate the cube uniformly
+and split every coordinate by the two multipliers chi,xi. For each
+subset of retained labels multiply by chi on that subset and xi
+on its complement, integrating out the complement. The result is
+a mixture of symmetric states on the retained labels, with weights
+their squared norms. They satisfy the periodic hard core in the
+small cube since they vanish in the boundary strip. The expected
+retained number averaged over translations is alpha V N/B^3.
+The expected retained kinetic energy is at most
+
+          alpha V E_B(N)/B^3 + C (N/B^3) L^2
+
+for a ground state: sum the squared derivatives in retained labels,
+sum over other choices using chi^2+xi^2=1, and average; the cross
+term vanishes by int chi grad chi=0. Hence by convexity
+f_L(alpha N/B^3) <= alpha E_B(N)/B^3 + C (N/B^3)/L.
+This bounds the thermodynamic liminf from below by f_L(n)-C/L.
+
+Conversely apply the same split within the periodic L box with
+uniform translation of the cut (translate back to the fixed cube).
+A minimizing mixture for f_L(x) produces states vanishing near
+the walls at mean density alpha x and mean energy density at most
+alpha f_L(x)+C x/L. One may replace each particle-number sector
+by its infimal energy in the inner cube with Dirichlet walls:
+retained states obey those walls. Tile a large box with these cubes,
+using sector frequencies approximating their probabilities. Product
+states symmetrized over disjoint supports add their energies since
+different cubes' occupied regions are separated by at least 2,
+also across periodic seams. To hit any prescribed N/B^3 -> n,
+first take x=(n+epsilon)/alpha with epsilon>0 small. Rounding the
+finitely many frequencies and leaving unused edge space empty then
+gives at least N particles for B large. Discard excess particles
+by partial trace, which cannot increase the total kinetic energy
+and preserves exclusion. Send B to infinity then epsilon to zero.
+This gives the reverse upper bound. The same argument works with
+Dirichlet outer walls (for the lower bound embed by zero extension
+with a boundary buffer). Letting L grow proves existence, convexity
+and (2), with the usual thermodynamic energy.
+
+We will need only low-density endpoints of the affine segments
+used in f_L. Let n_c>0 be smaller than the density threshold in
+[Q]. Uniformly for N/V>=n_c, E_L(N)>=b N with b>0 independent of
+large L. Indeed partition the torus into cubes with sides in [D,2D]
+for fixed D large enough that their number is at most n_c V/2.
+In a cube with j>=2 particles use disjoint pairs. Each pair costs
+at least a fixed positive energy with Neumann outer walls by the
+Poincare inequality on the product cube: the zero-extended function
+vanishes on the relative-distance-less-than-one set of uniformly
+positive volume fraction. Apply on slices in each assignment of
+labels to cubes, dropping all other exclusions. Since floor(j/2)
+is at least (j-1)/2, summation gives the bound. Now take n_*<d/4
+so small that C n_*^(2/3)<b in the supporting slope bound. A
+supporting line has nonpositive intercept, so cannot touch a data
+point at density >=n_c. Thus for every 0<n<n_* a minimizing
+mixture uses at most two sectors, both below n_c, for L large.
+
+2. Ground-state truncation.
+
+Below n_c use the deterministic graph with edges of length <=1+delta
+and component sizes m_j from [Q], Section 4. In the normalized
+ground-space mixture (denote averaging by Av), for some b_0>0,
+
+ Av int sum_j exp(b_0 m_j)(|psi|^2+|grad_j psi|^2) <= C V.        (3)
+
+Indeed [Q] proves this for beta>=3 with constants independent of
+beta. At fixed L,N the ground mixture has positive Gibbs weight
+tending to one, so positivity gives (3) without exchanging limits.
+Use a real orthonormal ground basis. Vacuum needs no argument.
+
+For a small positive increment h choose L=h^(-4) and
+M=ceil(A log L) with A a sufficiently large constant. Cut off
+configurations having a component of size >=M at edge threshold
+1+delta/2. More precisely in the full product torus let B be
+this closed bad set and put
+
+    chi_0=min(1, 16 dist(X,B)/delta)
+
+(one if B is empty). Use the product Euclidean metric. Where
+chi_0<1 there is a component of size >=M at threshold 1+delta,
+by the triangle inequality. This symmetric Lipschitz cutoff has
+gradient norm bounded independently of N. Write phi=chi_0 psi.
+Then Z=Av ||phi||^2 >= 1-C V exp(-b_0 M) >= 1/2. With
+Q(phi)=int |grad phi|^2/2, the weak eigenfunction identity yields
+
+    Av Q(phi)=E_L(N) Z + (1/2) Av int |grad chi_0|^2 |psi|^2
+             <= E_L(N) Z + C V exp(-b_0 M).
+
+Also (3) with phi replacing psi holds with any fixed polynomial
+weight in m_j, by the product rule and the gradient bound.
+
+3. Trial maps.
+
+On the open good set outside B, independently open pairs with a
+smooth probability p(distance), one up to 1+delta/8 and zero
+from 1+delta/4 on, as in the random averaging device of [Q].
+Define b_j(X) as the expectation of the displacement from x_j
+to the barycenter of its open component in Euclidean lifts along
+edges. Lifts are consistent because every simple cycle has length
+at most M(1+delta)<L. Differences are independent of the root
+lift. Thus b is smooth and periodic there. For t=+h or -h set
+
+    s=(1+t)^(-1/3),   F_t(X)_j=s x_j+(s-1)b_j(X) mod sL.
+
+The map respects permutations. For a pair within 1+delta/8 the
+lifted difference b_i-b_j equals -(x_i-x_j) with the short lift,
+so its separation is unchanged. Others remain separated by more
+than one since |b_j|<=C M and h M is small. This also applies to
+periodic images by choosing the initial shortest displacement.
+
+Locally all derivatives split into blocks of the graph at threshold
+1+delta/2. In a block of size m the norms of b, Db and D^2 b are
+bounded by a fixed polynomial in m, uniformly in L. Indeed the
+conditional displacement for any set of open edges is affine in
+local coordinates, bounded by C m with bounded first entries.
+Differentiating in one or two distinct edge probabilities gives
+alternating sums of at most four such expressions; equal-edge
+second derivatives in probabilities vanish. The chain rule sums
+over at most m^2 edges with bounded cutoff derivatives. This
+argument uses only edges in the block, even for derivatives, since
+there is strict slack between the probability and graph cutoffs.
+In particular DF_t is uniformly invertible for small h since
+h times every fixed polynomial in M tends to zero.
+
+For global injectivity, equal images would put corresponding
+coordinates within C h M on the original torus. Join by the
+short straight segments simultaneously. Along them all possibly
+active edges lie in the graph at threshold 1+delta/2 of the first
+configuration. Thus the same formula in these fixed blocks extends
+along the segments, even if they leave the good set. Its derivative
+differs from the identity by o(1) in operator norm, uniformly;
+lifted endpoint image differences are O(h M) per particle, so
+equality modulo sL means equality of lifts. Integration along the
+segment forces identical inputs.
+
+4. Energy comparison.
+
+Push phi by F_t with the inverse square root Jacobian, extending
+by zero off the image. This preserves norm and gives an admissible
+bosonic Dirichlet trial. To justify zero extension, first replace
+chi_0 by (chi_0-epsilon)_+ and approximate psi by interior smooth
+functions. The transported functions are supported away from the
+bad set image and the walls; then pass in H^1 using the bounds
+on derivatives and inverse derivatives for fixed volume and the
+Lipschitz truncation convergence.
+
+Put D=DF_t, J=det D>0. In original coordinates the new energy is
+
+    Q_t = (1/2) int |D^(-T)(grad phi - phi grad log J /2)|^2.
+
+At a given configuration the integrand splits over the same blocks.
+On a block of size m the second t derivative of its contribution
+is bounded uniformly for |t|<=h by
+
+    C (1+m)^C (sum_{j in block}|grad_j phi|^2 + |phi|^2).
+
+In fact D=s I+(s-1)Db, inverse norms are bounded by 2, derivatives
+of the inverse follow from (D^-1)'=-D^-1 D' D^-1, and each
+coordinate of grad log J is tr(D^-1 partial D) in its block.
+Only Db and D^2 b occur. Block locality here avoids any square
+of an extensive log determinant. Taylor's formula and (3) now give
+Av(Q_h+Q_{-h}-2Q_0)<=C V h^2. Dividing by Z, and choosing A so
+exp(-b_0 M)<=h^2, yields
+
+    E_{L(1+h)^(-1/3)}(N)+E_{L(1-h)^(-1/3)}(N)
+                    <= 2E_L(N)+C V h^2.                          (4)
+
+5. Thermodynamic conclusion.
+
+Use the same minimizing mixture of Section 1 for both terms of
+(4). The densities become n(1+t), and each volume is V/(1+t).
+By (2), including at the two changed sizes,
+
+    e(n(1+h))/(1+h)+e(n(1-h))/(1-h)-2e(n) <= C h^2.
+
+On replacing the denominators by one the change is O(h^2) by
+the uniform Lipschitz bound. Thus on each compact subinterval
+with lower endpoint r>0, centered second differences with step
+y=nh are between zero and C y^2/r^2. This proves (1): locally
+subtracting a suitable quadratic makes the continuous function
+midpoint concave, hence concave, while e itself is convex. The
+two derivative inequalities give a Lipschitz first derivative.
+
+Finally convexity and [LY] give e'(r)~4 pi r by squeezing between
+secants at (1+-epsilon)r and then sending epsilon to zero.
+Consequently int_r^{2r} e'' = e'(2r)-e'(r) ~ 4 pi r, where the
+equality uses the new absolute continuity. The part with e''<2 pi
+contributes at most 2 pi r, and (1) bounds the rest by C/r^2
+times its measure. This proves the asserted positive-measure result.
+No pointwise positivity at every density, positive-temperature
+response limit or multiphonon estimate is inferred.
