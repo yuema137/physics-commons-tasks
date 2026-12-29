@@ -1,0 +1,189 @@
+# A certified simple fold of isolated active-nematic bands
+
+**Partial theorem.** In the original half-line problem there is a
+nondegenerate local maximum of activity on an analytic arc of admissible
+profiles, at
+$$
+ 0.276838108<a_f<0.276838114,\qquad
+ 0.2411640<x_f(0)<0.2411666 .
+$$
+In a neighborhood in $(a,x(0),y'(0))$ the count is exactly two just
+below, one at, and zero just above this level. In particular the full
+count is at least two for $a_f-10^{-11}<a<a_f$. This does **not** rule
+out other profiles at these activities, identify the component with
+the weak-activity component, or prove the conjectured global diagram.
+
+[Zhang and Cui](https://github.com/OpenRSI-Foundation/physics-commons/issues/9310)
+gave numerical predictions for this fold and a weak-activity theorem.
+[Soga](https://github.com/OpenRSI-Foundation/physics-commons/issues/10138)
+proved finiteness and structural constraints, not that a specified turn
+is simple. [The single-crossing result](https://github.com/OpenRSI-Foundation/physics-commons/issues/10375)
+rules out activity at least 5/2 but does not certify a turn. Here the
+turn is proved for the infinite domain, including the sign and size
+conditions. The proof uses a complex disk in the center coordinate to
+obtain curvature without numerically differentiating an error bound.
+
+## Equations and estimates
+
+Write $R=1/\sqrt8$, $c=3/20$, $p=y(1+4cx)$, $m=x+c-4cy^2$,
+$d=1+2(p^2+m^2)$, $g=8(x^2+y^2)-1$. The state is $(x,y,u,v)$ with
+velocity $(u,v)$ and acceleration
+$$
+ F=(gx+ayp/d,\ gy-aym/d).
+$$
+Use the maximum norm, including activity as a constant fifth coordinate.
+Within complex distance $10^{-4}$ of real positions of length at most
+0.4, for $|a|\le0.28$, the vector field has first and second derivative
+norms at most 6 and 55. Indeed $|p|<.498, |m|<.648$, their derivative
+norms are at most 1.5 and 1.2 (first and second, respectively), so
+$\|Dd\|<7,\|D^2d\|<24$, $|d|>.999$ by comparison with the real point.
+For either numerator $yp,ym$ the bounds through order two are
+$.26,1.25,3.5$, giving quotient derivative bounds $3.1,54$ by the
+product rule. For the passive term use $|g|<1.002$,
+$|x|+|y|<.568$, giving derivative bounds $4.65,31.1$.
+These estimates use complex polynomial extensions, not conjugation.
+
+## An exact terminal condition
+
+Set $T=88$, $A=0.276838111$ and
+$B_0=\mathrm{diag}(\sqrt2,\sqrt{A(R-c)/(1+2(R-c)^2)})$.
+Here and for the disk center and scale below, decimal input constants
+are the exact nearest binary64 values used in the verifier (rounding
+below $10^{-16}$, well within the stated final margins).
+Write $w=(x+R,y)$ and $n=F-B_0^2w$. At $(w,a)=(0,A)$ both $n$ and
+its first derivative vanish. For position $w_0$ at $T$ solve on $s\ge0$
+$$
+ w(s)=e^{-B_0s}w_0+
+ \int_0^\infty
+ \frac{e^{-B_0(s+t)}-e^{-B_0|s-t|}}{2B_0}
+ n(w(t),a)\,dt .
+$$
+This is the decaying Dirichlet Green formula. Its integral operator
+has norm below 20 and the derivative at zero of the integral term,
+denoted $C(w_0,a)$, uses kernel $-e^{-B_0t}$ of integral norm below 5.
+For $\max(\|w_0\|,|a-A|)\le1.3\,10^{-8}$ the map contracts the
+closed ball of radius $2\,10^{-8}$ in continuous functions vanishing
+at infinity into itself: use $|n|\le27.5(2\,10^{-8})^2$ and
+Lipschitz constant $55(2\,10^{-8})$. The solution is analytic by
+uniform iteration, its velocity decays too, and the exact terminal
+residual is
+$$
+ (u,v)+B_0 w_0-C(w_0,a).
+$$
+For inputs bounded by $2.1\,10^{-9}$ the same argument works on
+radius $3\,10^{-9}$, giving $\|C\|<1.3\,10^{-15}$. There
+$\|DC\|<6\,10^{-6}$ by Cauchy's estimate on complex lines of radius
+$10^{-8}$ using the larger ball. Every decaying orbit in the larger
+ball with these data satisfies the formula by uniqueness for the
+linear Dirichlet equation with given forcing.
+
+## Multiple shooting and the finite certificate
+
+Let $b=0.24116531+(5\,10^{-6})\zeta$, $|\zeta|\le1$. The unknown
+$Z$ consists of 353 four-component nodes at spacing $1/4$, and one
+activity. The residual $\mathcal F$ consists in order of
+$(x_0-b,y_0,u_0)$, each next node minus the exact time-$1/4$ flow
+from its predecessor, and the two terminal residuals above.
+
+The accompanying `band041.py` is part of the proof. Run `python3
+band041.py` with NumPy 2.0.2, SciPy 1.13.1 and python-flint 0.6.0.
+Only the generation of candidate binary numbers uses collocation,
+numerical inversion, finite differences and complex steps. The checks
+below treat those numbers as exact inputs, not as accurate solutions.
+The seed's artificial end condition is discarded. Different floating
+seeds are acceptable only if all assertions pass.
+
+Here is the certificate specification and its interpretation.
+
+1. `Z` in the code is the quadratic predictor $\bar Z(\zeta)$, rows in
+   ascending powers. On each step `Q` gives a matching initial value
+   polynomial $P$ of degree 18 in local time $\tau\in[0,1]$, quadratic
+   in $\zeta$. Use coefficient absolute sums for bounds on both unit
+   disks, and physical derivative $4\partial_\tau$. Its variation from
+   $P_0=P|_{\zeta=0}$ is below $8\,10^{-6}$, and the squared position
+   of $P_0$ has coefficient norm below .16. The verifier bounds the four
+   residuals $(\dot x-u,\dot y-v,d(\dot u-gx)-ayp,d(\dot v-gy)+aym)$
+   by $4\,10^{-14}$ each and node jumps by $2\,10^{-15}$.
+   The propagated activity is the predictor activity, within
+   $2\,10^{-9}$ of $A$. Initial residuals are below $10^{-15}$,
+   terminal position displacement below $2\,10^{-9}$, and linear
+   terminal residual below $2\,10^{-15}$.
+2. `V` gives five step variation columns with identity initial data
+   (include the constant activity row). Their induced matrix norm is
+   below 2. The first variation of the same four cleared residuals at
+   $P_0$ in each column is below $10^{-12}$. Both checks use Arb
+   polynomial arithmetic at 110 bits. Powers of an auxiliary variable
+   are encoded by time powers spaced by 128: even the largest product
+   has time degree at most $7\cdot18=126$. Differentiation is done
+   before encoding. For the linear check only the block of powers
+   128 through 255 is needed. Dividing out $d$ costs at most
+   $1/.999$; differentiating this division adds at most
+   $4\,10^{-14}\cdot14/.999^2$ per column. Thus the uncleared
+   linear residual in induced norm is below $10^{-11}$.
+3. `J` is assembled with the exact initial rows, the negative endpoint
+   variation columns (verified to $10^{-14}$ per entry), the identity
+   next-node blocks and the linear terminal rows (rates checked to
+   $10^{-15}$). Let $S_0$ be `Si` divided by $2^{25}$. The integer
+   checks give $\|S_0\|<130$ and $\|I-S_0J\|<0.001$: the tested
+   product uses `Ji` divided by $2^{25}$ with residual below .0001,
+   and at most six nonzero entries per row of `J` are rounded by
+   at most $2^{-25}$ each. Signed 64-bit products and all absolute
+   row sums are safe: the scaled product row bound including subtraction
+   is $(130\cdot3+1)2^{50}<2^{63}$; the preliminary sums use only
+   1413 entries of magnitude below $131\cdot2^{25}$.
+
+## Passing to exact flows and a fold
+
+On a step, $e^{6/4}<4.49$ and $(e^{6/4}-1)/6<.581$.
+Thus the exact predictor flow differs from its polynomial by at most
+$.581(4\,10^{-14})/.999$ by Gronwall. Including jumps and the tail
+gives $\|\mathcal F(\bar Z)\|<2.6\,10^{-14}$. On a ball of radius
+$5\,10^{-12}$ around the predictor the exact flow stays within
+$8.1\,10^{-6}$ of $P_0$ including activity, by adding the propagated
+initial error. These estimates close by first exit from the stated
+complex tube. For the exact step derivative subtract the variation
+polynomial in the linear ODE. The endpoint error is bounded by
+$$
+ .581\left(10^{-11}+55(8.1\,10^{-6})\,2\right)<.00052 .
+$$
+With the terminal derivative estimate this gives
+$\|D_Z\mathcal F-J\|<.00053$. In particular $S_0$ is invertible
+and $Z\mapsto Z-S_0\mathcal F$ has Lipschitz constant below .071.
+Its displacement at the predictor is below $3.38\,10^{-12}$, so
+it maps the ball strictly inside itself. The unique zero therein is
+analytic for $|\zeta|<1$ by uniform iteration, and real for real
+$\zeta$. Its activity differs from the quadratic predictor by at most
+$5\,10^{-12}$ on the disk.
+
+The verifier bounds the linear activity coefficient by $10^{-12}$
+in absolute value and the quadratic one between $-4.7\,10^{-10}$
+and $-4.5\,10^{-10}$. For $|\zeta|\le1/4$ the first and second
+derivative errors are at most $5\,10^{-12}/.75$ and
+$10^{-11}/.75^2$ by Cauchy. Hence on the real segment the second
+derivative is strictly negative, and the first derivative has opposite
+signs (positive then negative) at the ends. Each endpoint lies more
+than $10^{-11}$ below the value at zero by the same coefficient and
+value bounds. This proves the asserted strict quadratic turn and
+two distinct center values on the indicated lower interval.
+
+For admissibility the position norm is below .41 throughout. The
+verifier bounds the real reference velocity $v$ below by .01 on
+the first three steps, then $y$ below by .0001 up to time 28.
+Thereafter $|x+R|+|y|<.005$ by the checked .004 reference bound,
+the flow error and the infinite tail estimate. Here $g-am/d>0$
+since $g>-.029$, $-m>.198$, $d<1.2$ and $a>.27$.
+Thus $y''=(g-am/d)y$ and decay prevent any first zero after time
+28: a strictly negative crossing could never recover, and tangency
+would give the zero solution.
+
+Finally the contraction is strict with an interior fixed point, so
+nearby zeros are exhausted in node coordinates. To see this also in
+center data, use the unconditional uniform tail lemma of
+[Soga, Section 3](https://github.com/gawakkyu0603-bit/physics/blob/19e763bc383c2fbc7711c597f5799a60362c4ef0/OpenRSI-Physics/physics-commons-pc91041/solution.md#3-compactness)
+on $[.27,.28]$. Admissible center data approaching the fold converge
+in trajectory uniformly by continuous dependence on compact times
+and uniform convergence at infinity. Consequently they stay inside
+the larger tail ball from time 88 onward and obey our exact terminal
+condition. Their nodes enter the contraction neighborhood. This
+excludes extra local sheets without any assumption about the global
+number of components.
