@@ -1,0 +1,233 @@
+No dihedral points and only finitely many singularities on a charged
+convex drop in three dimensions
+
+Partial answer to https://github.com/OpenRSI-Foundation/physics-commons/issues/11123
+
+Theorem. For every finite Q>0, every global convex minimizer at volume
+pi/3 of P(K)+Q^2 I(K) in the question is C^1 except at a finite set.
+Its non-C^1 points are exactly the line-free tips. Their number is
+bounded uniformly for 0<Q<=Q0 for each finite Q0. In particular no
+ordinary edge, even a single point with a dihedral tangent and no
+actual edge segment, is possible. Any exact conical neighborhood of
+a tip must have a C^1 lateral surface off the vertex.
+
+Comparison. Goldman, Novaga and Ruffini, Theorem 1.2,
+https://arxiv.org/abs/1603.01240v2 , prove planar regularity, not this
+3D assertion. Lamboley and Prunier, discussion after (8),
+https://arxiv.org/abs/2204.09317v2 , note the exterior-domain issue.
+Zhang and Cui, Theorem 1,
+https://github.com/DelicateNorman/convex-coulomb-drop-tip/blob/1493f1277952d5e212ff244cc4e0d95d7a96266c/proof.md ,
+obtain the exterior eigenvalue ceiling 3/4 for line-free tips; their
+cap has diameter O(h). The submission
+https://github.com/OpenRSI-Foundation/physics-commons/issues/12154
+addresses pointed cones, including rigidity under symmetry or two-sided
+power detachment. Neither a ceiling on the solid angle of the primal
+cone nor the stated rigidity excludes dihedral points. Here the long
+cap and a supporting plane touching a whole segment are essential.
+We include the short-cap argument to make the conclusion independent
+of the status of these submissions.
+
+1. Capacity and local estimates.
+
+Use c(K)=1/I(K)=(4 pi)^(-1) integral |grad u|^2, where u is the
+exterior capacitary potential equal to one on K, vanishing at infinity
+and minimizing this integral with that constraint. This is the classical
+Newtonian Dirichlet principle (kernel 1/|x|). Put v=1-u, extended by
+zero in K. It is continuous, by the interior cone condition, and
+0<=v<=1. Write E(A)=integral_A |grad v|^2. Testing the harmonic
+equation with a squared cutoff times v gives
+
+ E(B_r(y)) <= C r sup_{B_{2r}(y)} v^2.                         (1)
+
+For a solid convex cone W write sigma(W)>0 for the positive root
+of sigma(sigma+1)=lambda_1(S^2 minus W), with Dirichlet data.
+If a larger cone with W's spherical section compactly in its interior
+lies in K from y out to radius R (apart from translation by y), then
+
+ sup_{B_r(y)} v <= C (r/R)^sigma(W) sup_{B_R(y)} v,  0<r<R.   (2)
+
+Indeed on the outer sphere wherever v is nonzero the positive first
+exterior eigenfunction of W is bounded below. Compare with the harmonic
+homogeneous extension on B_R(y) outside K by the maximum principle.
+The constant depends only on the nested cones. A fixed inscribed ball
+and bounded diameter thus give uniform v<=C r^alpha in B_r(y) at all
+boundary points for some alpha>0 (use rotated circular cones).
+
+If a cone strictly inside the tangent directions at x is fixed with
+compact spherical section, it works to a common positive radius at
+ALL nearby boundary points y. Indeed at x the interior directions
+reach int K by the open-convex-cone characterization of the tangent
+cone interior. Compactness and convexity give a common radius at
+which the translated section is compactly inside int K; the same
+holds after small translations, and one joins to y. Thus (1)-(2)
+hold uniformly near x for any W compactly inside its tangent directions,
+using a slightly larger intermediate cone.
+
+For a wedge of interior opening theta in (0,pi), sigma=pi/(2 pi-theta)
+>1/2. In transverse polar coordinates the positive harmonic function
+r_perp^sigma sin(sigma phi) on the complementary sector, independent
+of axial position, gives the first eigenfunction by restriction to
+the sphere (it is in H^1_0, including at the poles). For a half-space
+sigma=1. In either case we may choose W compactly inside with sigma>1/2.
+More generally this works whenever the tangent eigenvalue exceeds
+3/4: exhaust the interior by closed inner cones, for instance by
+requiring unit directions to have inward scalar product >=delta
+against every inward unit supporting normal. The exterior eigenvalues
+increase to the desired one: normalized first functions extended by
+zero have a weak H^1 and strong L^2 subsequential limit vanishing in
+the interior section, hence of zero exterior trace by Lipschitzness.
+The Rayleigh quotient gives the reverse inequality to monotonicity.
+
+2. Cuts and a localized capacity comparison.
+
+Translate the contact point to zero. Use an inward supporting unit
+normal e, height t=e dot z, and truncate to K_h=K intersect {t>=h}.
+Write A_h=K intersect {t<=h}. Minimality implies
+
+ P(K)-P(K_h) <= C ( |A_h| + c(K)-c(K_h) ).                    (3)
+
+Indeed dilate K_h to restore volume, using homogeneities 2 and -1
+for perimeter and I; the capacities stay bounded below by an interior
+ball, and perimeters are bounded by monotonicity for convex bodies.
+
+Let a be a fixed interior point with t(a)>0. For a Lipschitz cutoff
+chi equal to one on A_h, supported within distance O(delta) of it
+(or in a bounded tube containing it), 0<=chi<=1, |grad chi|<=C/delta,
+move z to
+
+ T(z)=z+b h chi(z)(a-z),   b=2/t(a).
+
+For h small this sends K into K_h by convexity and the height formula.
+On bounded supports, delta<=1 and h/delta sufficiently small, this
+is a global bi-Lipschitz map since the perturbation has Lipschitz
+constant <=C h/delta<1. Test capacity of K by u_h composed with T,
+where u_h is the potential of K_h. Change of variables gives
+
+ 4 pi (c(K)-c(K_h)) <= C(h/delta) integral_S |grad u_h|^2,    (4)
+
+where S is a closed supporting region for chi (the map fixes its
+complement). Crucially this can be estimated using the uncut solution.
+Dirichlet orthogonality, since u-u_h vanishes on K_h, gives
+integral |grad(u-u_h)|^2=4 pi (c(K)-c(K_h)). Thus for h/delta
+sufficiently small, absorbing the difference term in (4) gives
+
+ c(K)-c(K_h) <= C (h/delta) E(S).                             (5)
+
+All constants here are independent of delta and h under these conditions.
+
+3. A dihedral point would save too much area.
+
+Suppose the tangent contains a line but is not a half-space. It is a
+product of its lineality axis with a planar sector of opening strictly
+between zero and pi. Take e on the sector bisector and use orthogonal
+coordinates (s,w,t), s axial and w transverse. Then
+
+                   K subset { |w|<=B t }
+
+for a fixed finite B>0. The face F=K intersect {t=0} is a point or
+a closed segment on the s-axis. Let l_h be the length of the s-projection
+of A_h. It is at least c h by joining zero to an interior ball.
+We claim
+
+ |A_h|<=C h^2 l_h,             P(K)-P(K_h)>=c h l_h.           (6)
+
+The volume estimate is immediate. The old cap surface has area at
+most C h l_h by convex perimeter monotonicity inside its bounding
+box. Its projection to (s,t) has area >=c h l_h: the projected cap
+is convex, spans l_h horizontally and contains a disk of radius c h
+by the same interior ball construction. Take the vertical diameter
+of that disk and the horizontally farther extreme to make a triangle.
+Almost every projected point is covered by the old surface, by taking
+a fiber endpoint below t=h. Thus integral_old |n_w| >= c h l_h
+for the outward normal n, by the area formula. The planar cut area
+equals integral_old -n_t by flux on A_h. Consequently the area saving
+is integral_old (1+n_t) >= (1/2) integral_old n_w^2 >= c h l_h
+by Cauchy-Schwarz. This proves (6) without assuming an edge segment.
+
+If F is a singleton, A_h shrinks into the neighborhood with the
+uniform exponent sigma>1/2 of section 1. Use delta=M h for a fixed
+sufficiently large M and the cutoff max(0,1-dist(z,A_h)/delta).
+The support is covered by C_M l_h/h balls of radius C_M h centered
+at boundary points: partition the axial interval into h-length pieces
+and use the transverse bounds, choosing old cap points in each
+occupied piece by taking w-fiber endpoints. By (1)-(2),
+
+ E(S)<=C_M l_h h^(2 sigma)=o(h l_h).
+
+Equations (3),(5),(6) contradict one another.
+
+If F is a nontrivial segment, a uniform wedge estimate need not hold
+at its endpoints. Instead, for its delta-neighborhood N_delta prove
+
+                         E(N_delta)=o(delta).                  (7)
+
+At its midpoint the tangent contains the axial line and is inside
+the same wedge, so is itself a positive-opening wedge. Fix nested
+inner cones there giving sigma>1/2. At any interior point y of F
+the same larger cone is available to radius c d, where d is distance
+to the nearer endpoint: contract the midpoint construction about
+that endpoint by the ratio d/(half-length). From the global endpoint
+bound the supremum in this ball is <= C d^alpha. Decrease alpha
+if necessary to have 0<alpha<sigma-1/2. In each dyadic range
+D<=d<=2D with D>=M delta for sufficiently large M, cover the tube
+there by C D/delta balls of radius 3 delta centered on the segment.
+By (1)-(2) their total energy is bounded by
+
+              C delta^(2 sigma) D^(1+2 alpha-2 sigma).
+
+The exponent of D is negative, so summation costs O(delta^(1+2 alpha)).
+The remaining endpoint balls of radius O(M delta) have the same bound
+by (1) and the global estimate. This proves (7).
+
+For each fixed small delta, compactness gives A_h subset N_delta
+for all sufficiently small h. Use a cutoff one on N_delta supported
+in the closed 2 delta tube in (5). First take limsup as h decreases
+to zero of the capacity loss divided by h, then let delta decrease
+to zero. By (7) the result is zero. This contradicts (3),(6) since
+l_h>=length(F)>0. Both cases are excluded.
+
+4. Finiteness and uniformity.
+
+At a pointed tangent with exterior eigenvalue >3/4 take e strictly
+positive on its unit directions. Now A_h lies in a ball of radius
+C h, so (5) with delta=M h and (1)-(2) give loss O(h^(1+2 sigma))
+with sigma>1/2. The area gain is >=c h^2: use the projection proof
+of (6) with any orthogonal transverse axes, since |w|<=B t and
+l_h>=c h. Volume loss is O(h^3), impossible by (3). This recovers
+the pointed-tip eigenvalue ceiling.
+
+For clarity, this ceiling forces a positive lower bound on the area
+of each spherical OUTWARD normal cone when the body contains a ball
+of radius r and has diameter <=D, with r/D bounded below. Otherwise
+take spherical normal sets of areas tending to zero, rotating the
+direction toward the ball center to a fixed vector. All normals then
+have dot product <=-r/D with that vector. Pass to a Hausdorff limit.
+It lies in a great circle: three linearly independent limiting normals
+would give spherical triangles of uniformly positive area by convexity.
+Thus the limiting polar tangent (inequalities n dot z<=0) contains
+a line, has interior by the common strict direction, and is a wedge
+or half-space. By section 1 it contains a compact inner spherical
+section with exterior eigenvalue >3/4. The strict inequalities on this
+section persist for all sufficiently late normal sets, contradicting
+domain monotonicity and the ceiling. Distinct points have disjoint
+normal interiors, since an interior normal exposes just one point.
+The area budget 4 pi therefore bounds the number of tips.
+
+The required ratio is uniform for Q<=Q0. The ball competitor bounds
+P. For a diameter segment of length D, projection onto the plane it
+spans with any third point contains a triangle of area D times that
+point's distance to the line divided by two. Projection area is <=P,
+so K lies in a cylinder of length D and radius 2P/D. Fixed volume
+then bounds D. Blaschke compactness after translations and continuity
+of volume give a uniform positive inradius (a ball strictly inside
+a full-dimensional limit persists with slightly reduced radius by
+support-function convergence). Finally at all remaining points the
+tangent is a half-space. On the open complement of the finite set the
+unique normals are continuous by closedness of the normal graph, or
+equivalently the local convex graph functions are C^1.
+
+This rules out every nonpointed singularity and accumulation of tips,
+not the possibility of one isolated pointed singularity. In particular
+it excludes an actual polyhedral conical patch, not a polyhedral
+tangent approached by smooth surfaces. It does not decide whether a
+finite charge realizes a tip.
