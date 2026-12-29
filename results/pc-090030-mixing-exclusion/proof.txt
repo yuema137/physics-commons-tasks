@@ -1,0 +1,272 @@
+Time-dependent buoyancy scaling for a nonlinear channel-mixing exclusion
+
+Theorem. For the continuum problem of Shuai Meng, revision 2 [M], every
+allowed initial disturbance of energy E_0 <= 1.17e-10 satisfies
+F_mix(100) < 0.097. In particular E_* >= 1.17e-10. This improves the
+accepted lower bound 5e-11 [Z] by a factor 2.34. It neither certifies
+a feasible upper bound nor closes the gap to the numerical candidate
+near 0.00324 (OpenRSI-Foundation/physics-commons issue 809).
+
+We use the Legendre and heat machinery of Denis Titov [T], and the
+metric tests, knot profiles and nonlinear split of Xinglang Zhang
+and Zhiqing Cui [Z]. The change here is to let the scalar weight grow
+as the stratification diffuses. This reduces the early buoyancy-gradient
+coupling, at the cost of stronger reverse coupling and a new diagonal
+term. We verify new linear forms, including their infinite tails. We
+do not use [Z]'s linear growth inequality for the rescaled equation.
+
+1. Variables and energy
+
+Write U=1-z^2, nu=1/500, B(t,z) for the laminar Neumann heat solution
+and beta=B_z. Use area averages and velocity departure v=(u,w).
+Define
+
+  d=13/100, s(t)=((t+6)/41)^d, c(t)=1/(3s(t)), lambda(t)=d/(t+6),
+  q=3s(t)(b-B), a=(u,w,q), H(t,z)=s(t) beta(t,z).
+
+Subtracting the laminar equation and absorbing its vertical force
+into the pressure yields, up to velocity pressure projection,
+
+  a_t = nu Delta a - U a_x + (2zw,c q,-3H w + lambda q)
+        - (v.grad)a.                                           (1)
+
+The extra term is positive, since s'/s=lambda. Velocity is solenoidal
+and no-slip, scalar insulating, all fields periodic in x. The scalar
+has zero spatial mean for all times by conservation of both buoyancy
+integrals. In particular q(0)=0. These calculations apply to the
+energy solution: on finite intervals the two-dimensional energy class
+embeds in space-time L^4, so quadratic fluxes are in L^2 and the weak
+time derivative is in the dual energy space in L^2 time. Testing the
+ordinary energy by time regularization and testing the smooth finite
+rank correction are valid as in [T, Sec. 2] and [Z, Sec. 1].
+
+Use the fixed metric P of [Z] in these new variables, X^2=(a,P a).
+The certificate constructs one set of blocks and checks, for those
+same blocks,
+
+  I <= P <= 16 I, P_vv <= 13.3 I, P_qq <= 1.52^2 I.              (2)
+
+The last two are compressions. The nonlinear estimate is unchanged:
+with R=(P-I)a and
+
+  DR=(R_u,x, (R_u,z+R_w,x)/2, R_q,x/sqrt(2), R_q,z/sqrt(2)),
+
+where a comma denotes differentiation, the transport contribution
+to (X^2)'/2 is the average pairing of DR with
+(u^2-w^2,2uw,sqrt(2)qu,sqrt(2)qw). This follows from incompressibility,
+ordinary energy cancellation, integration by parts and div R_v=0.
+The second vector has length <= |a|^2. The polynomial evaluation
+test in [Z, Sec. 5], rerun here, gives
+
+  |DR| <= 194.37 sqrt(X^2-||a||_2^2).
+
+Indeed in each corrected block P-I=B_J Y B_J^*, and the squared
+input seminorm is the sum of ||Y^(1/2) B_J^* a||^2. Sum the squared
+row norms of D B_J Y^(1/2) over outputs, parities and both frequency
+signs. The resulting polynomial in z=cos(theta) is bounded on the
+65-node uniform theta grid plus the linear interpolation remainder
+(pi/64)^2 sum_l l^2 |coeff_l|/8 for its cosine series. Maximizing
+r sqrt(1-r) for r=||a||_2^2/X^2 gives a transport bound 75 X^3.
+In particular, a time-only scalar rescaling changes neither the
+transport operator nor this estimate.
+
+2. New linear inequalities
+
+At the 28 times t_i in [Z, Sec. 3] use the same polynomial profiles
+beta_i, of degrees D_i, and use the following rates g_i. Entries
+within each line correspond in order.
+
+  100 t_i:
+  18 25 35 50 70 100 125 160 200 250 300 400 500 650
+  800 1000 1250 1500 1800 2200 2700 3300 4000 5000 6000 7200 8500 10000
+  10000 g_i:
+  1510 1410 1300 1180 1065 945 870 785 710 636 575 483 412 325
+  255 205 159 121 83 41 3 0 0 0 0 4 20 38
+
+Use c_i=c(t_i), lambda_i=lambda(t_i), H_i=s(t_i) beta_i.
+Let L_i denote the projected linear part of (1) with those three
+coefficients. We prove
+
+  Re(P a,L_i a) <= g_i X^2.                                   (3)
+
+For horizontal Fourier index n=0, w=0. The mean scalar is orthogonal
+to constants in z, and lambda_i <= g_i + nu*pi^2/4 by direct check.
+Thus (3) follows from Neumann Poincare, with P=I on this block.
+
+For |n|>=51 use P=I and k=n/2. The pointwise production apart from
+diffusion is bounded by
+
+  [lambda_i + sqrt(z^2 + (c_i-3H_i)^2/4)] |a|^2,
+
+by pairing w with (u,q). The true beta is even, nonnegative and
+decreasing on [0,1], with integral on [-1,1] at most 0.1. These
+follow from Dirichlet heat evolution of beta, the maximum principle
+also applied to beta_z on the positive half, and outward flux signs.
+Thus beta <= 0.1/0.48 outside |z|<=0.24. Inside use the sum of the
+first 256 positive heat amplitudes in Sec. 3 below. With the profile
+pads from that section, the certificate bounds |c_i-3H_i| by
+
+  C_i=max(c_i+3s_i eta_i, 3s_i(sum_j b_j(t_i)+eta_i)-c_i) < 2.6
+
+everywhere, and by 0.5 outside the strip. It verifies the displayed
+production coefficient is at most g_i+1.3005 in each region using
+these two bounds. Horizontal diffusion alone costs at least 1.3005.
+
+For n=1,...,50 use the two common parities j=0,1 of stream function
+and scalar; use conjugates for negative n. Here are the exact changes
+to [Z, Sec. 4]. With vertical measure dz/2, Legendre polynomials
+P_l(1)=1 and I the primitive I P_l=(P_(l+1)-P_(l-1))/(2l+1) for
+l>0, I P_0=P_1, write the columns (l>=0)
+
+  S_l=P_(2l+j+2), A_l=I S_l, F_l=I A_l,
+  Hcol_l=I P_(2l+j-1), Ccol_l=Hcol_l', with Hcol_0=1 if j=0.
+
+Write Hcol as Q below, distinct from H_i. The synthesis columns
+(A_l,-ikF_l,0),(0,0,Q_l) form a form core: second derivatives of
+clamped streams are exactly subject to the two moment constraints
+against 1,z; expand those derivatives and integrate twice. For the
+scalar, expand its derivative and retain the even constant. The first
+15 columns of each family form B_J. Take P=I+B_J Y B_J^* as in [Z].
+The code verifies Y positive and (2) on the column spans by congruence
+with their Gram matrices, and P is identity on the complement.
+
+Using stars for vertical Gram pairings, define
+
+  M=diag(A^*A+k^2 F^*F,Q^*Q), D0=diag(S^*S,Ccol^*Ccol),
+  D1=diag(2k^2 A^*A+k^4 F^*F,k^2 Q^*Q).
+
+The weak linear matrix is
+
+  L=-nu(D0+D1)+diag(0,lambda_i Q^*Q)
+    + ik [ -A^*UA-k^2 F^*UF-2A^*zF     c_i F^*Q ]
+         [  3 Q^*H_i F                   -Q^*UQ  ].
+
+Set W=g_i M-L. The required form is the Hermitian part of
+W+M_(:,J) Y W_(J,:). The finite test keeps l<r=26+3+D_i/2,
+projects Gram outputs of M,D1 and the lambda term to Legendre
+degrees <2r-2, and keeps all D0 below l=26 but only 1/10 above
+that up to r-1. Skew U terms can use multiplication by z truncated
+to dimension 2r+4 and squared, since it remains self-adjoint in
+the Legendre weights and all required low rows are exact. In fact
+the degree bands of F_l and Q_l are respectively [2l+j,2l+j+4]
+and [2l+j-2,2l+j] (ignoring negative degrees). Thus the entire
+low-rank correction has no missing rows or columns; omitted columns
+cannot enter the projected Gram outputs. All 2800 finite forms
+pass verified strict positive definiteness by the interval congruence
+and strict diagonal dominance test of [T].
+
+There is an important new tail cost: g_i+nu*k^2-lambda_i need
+not be nonnegative. To cover it, let V^2 and Z^2 be velocity and
+scalar D0 contributions for l>=26. On any subset of these indices
+the A,F,Q norms are at most V/48, V/48^2, Z/48. Indeed each
+primitive acts as two weighted shifts on orthonormal Legendre
+polynomials, with magnitudes 1/sqrt((2m+1)(2m+1+/-2)) at degree
+m>=51, whose separate suprema sum to less than 1/48. Omitted
+Q output degrees >=2r-2 involve only tail inputs, so the omitted
+negative mass costs at most lambda_i Z^2/48^2. All other omitted
+Gram outputs in g_i M+nu D1 are nonnegative.
+
+An omitted shear or coupling pair has both indices >=26 by the
+degree bands. Split into indices >=r against the entire tail and
+indices in [26,r) against indices >=r, and combine the buoyancy
+terms in real part before taking absolute values. The total loss,
+including the negative mass, is bounded by
+
+  |k| (4 V^2 + 2 C_i V Z)/48^3 + lambda_i Z^2/48^2
+   <= [25(4+2.6)/48^3 + lambda_i/48^2] (V^2+Z^2)
+   < 0.9 nu (V^2+Z^2)
+
+for nonzero tail, covered by the reserved D0. This proves (3)
+without truncating any dynamically generated modes.
+
+3. Interpolation and error budget
+
+Freeze the first knot on [0,0.18], then interpolate each of
+c_i,H_i,lambda_i,g_i linearly. Use bars for these interpolants.
+Affineness gives (3) for the interpolated operator. For the actual
+coefficients define the nonnegative rate
+
+  G' = gbar + 2.28 ||H-Hbar||_infty
+            + 1.83 |c-cbar| + 1.52 |lambda-lambdabar|,   G(0)=0.
+
+To see these factors, put y=P^(1/2)a. The maps from y to (Pa)_q
+and w have norms <=1.52 and <=1. Their adjoint ranges are orthogonal
+since P^(1/2) P^(-1/2) is identity on the solenoidal-velocity and
+scalar Hilbert space and the components differ. Hence the product
+of their output norms is <=1.52 X^2/2. The analogous pair (Pa)_w,q
+gives sqrt(13.3) X^2/2, less than 1.83 X^2 for X>0. For the diagonal
+term just use 1.52 X^2. Thus X' <= G' X + 75 X^2.
+
+We give details of the integral enclosures to make the variable
+scaling reproducible. As proved in [Z, Sec. 3] using the alternating
+heat images in [T], beta equals the 256-mode sum with uniform
+error below 2e-30:
+
+  sum_(j=0)^255 b_j(t) cos(p_j z), p_j=(j+1/2)pi, rho_j=p_j^2/500,
+  b_j(t)=(1+delta^4 p_j^2/(4(1-delta^2/2))) exp(-(t+5/64)rho_j)/10.
+
+Here delta=1/40. The reused schedule checks the tails and the
+Chebyshev interpolation errors at the knots. Specifically beta_i
+interpolates the first 128 terms before time 1 and 64 thereafter at
+the D_i+1 first-kind zeros. The pads eta_i=510e-6 before time 1
+and 22e-6 thereafter cover both the difference of beta_i from
+the 256-term sum and the uniform true-profile error together.
+
+On [u,t] of length h between knots put A=s(u), B=s(t), D=u+6,
+x_j=b_j(u), y_j=b_j(t), S=sum x_j, T=sum y_j, eta=max endpoint pad.
+The integrated H error is bounded by
+
+  h B eta + B sum_j [h(x_j+y_j)/2 - (x_j-y_j)/rho_j]
+  + h^3 d(1-d) A S /(12 D^2) + h (B-A)(S-T)/6.                (4)
+
+Indeed first replace the heat series by the chord of each exponential
+and multiply by the true s; convexity gives the signed integral in
+brackets. Replace s by its chord, using the supremum of |s''| at
+u and the integral h^3/12 of the interpolation error kernel. The
+product of two chords differs from the chord of the product by the
+product of endpoint differences times theta(1-theta), theta=(time-u)/h.
+This explains the final term. The integrated errors for c and lambda
+are bounded by h^3 d(1+d)/(36 A D^2) and h^3 2d/(12 D^3), again by
+second derivatives. For the first frozen interval u=0, replace (4)
+by h B eta + B sum_j [(x_j-y_j)/rho_j - h y_j] + h(B-A)S, using
+monotonicity, and take h times the endpoint differences for c,lambda.
+
+Integrate gbar exactly. With the cumulative bounds above and right
+endpoints for the nondecreasing exp(G), certificate.py proves
+
+  exp(G(100)) < 2.59,  integral_0^100 exp(G(t)) dt < 231.
+
+4. Terminal comparison
+
+At E_0<=1.17e-10, (2) gives X(0)<=a0=sqrt(26.6 * 1.17e-10).
+Comparison of exp(-G) X with the scalar reciprocal inequality gives
+
+  X(100) <= 2.59 a0 / (1-75*231*a0),
+
+where the loss 75*231*a0 < 0.967 keeps the denominator positive
+throughout. Zero initial data are trivial by uniqueness. Increasing
+sorting maximizes correlation with z, and the laminar B is already
+sorted. Thus the excess background potential energy is at most
+-<z(b-B)> <= X(100)/(3 s(100) sqrt(3)). As in [Z, Sec. 5],
+
+  -B_lam(100) = integral_(-1)^1 (1-z^2) beta(100,z) dz / 4
+               >= 0.0125 exp(-pi^2/20).
+
+Indeed 1-z^2 >= cos(pi z/2) follows from the chord bound on
+sin(pi |z|/4); the initial cosine moment exceeds 0.05 by the heat
+expansion and propagates by the first Dirichlet eigenvalue. Since
+s(100)>1.13, the resulting upper bound on F_mix is less than
+0.09630, in particular below 0.097. This proves the stated exclusion.
+
+References and dependencies
+
+[M] https://github.com/OpenRSI-Foundation/physics-commons/issues/406
+    https://openrsi.foundation/openrsi-physics/commons/p/PC-090030/
+[T] Denis Titov, issue 819, exclusion argument and three unmodified modules:
+    https://github.com/DTitovAI/physics-commons-research/tree/1dab2de6d0fdd0702a6ddf49789ab562ae6b1678/pc-90030-mixing-exclusion
+[Z] Xinglang Zhang and Zhiqing Cui, issue 1646, proof and unmodified verify.py:
+    https://github.com/DelicateNorman/pc-90030/tree/130ff29ec74035f6ec5a701756e461b99aa20d4a
+    Their text and data are CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/);
+    their code is Apache-2.0. The rescaling, modified linear verification,
+    extra tail charge, interpolation budget and endpoint above are changes
+    to that framework. Prior materials retain their original terms.
