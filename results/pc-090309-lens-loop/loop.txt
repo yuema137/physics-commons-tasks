@@ -1,0 +1,107 @@
+A symmetry-breaking bypass and a winding obstruction in the 31-image region
+
+Result. In the notation of Physics Commons PC-90309 [1], fix
+ (a,b,e,d)=(5/2,25/2,5,25/4),  m+p=172.4.
+Use the three coordinates
+ (m,n,p,q)=(86.2+r,h+s,86.2-r,h-s),  |r|<86.2, |s|<h.
+Every decimal in this note is exact. Let S denote the 31-regular-image
+region in this three-dimensional slice. Its component containing
+(h,r,s)=(7.37,0,0) has a fundamental group mapping onto Z. In particular
+the component is not simply connected. Moreover the second and third
+intervals of Titov's three-interval example [3] communicate in S, even
+though his bypass between them changes the inner mass sum.
+
+This is a partial result. The obstruction is to contracting a loop with
+the geometry and inner sum held fixed, not to path connectivity. Neither
+noncontractibility in the full chamber nor global connectivity is claimed.
+
+Construction. The following polyline lies in S, in (h,r,s) order:
+ (7.37,0,0) -- (7.37,.26,-.04) -- (7.66,.26,-.04) -- (7.66,0,0).
+Its interior is off the reversal-fixed locus. The geometry meets both
+strict chamber inequalities and all masses stay positive. Reversal [2]
+is (h,r,s) -> (h,-r,-s) here. Follow the polyline and return by its
+reversal image traversed backwards. The resulting loop projects in
+(h,r) onto the boundary of a rectangle containing (7.51,0) exactly once.
+
+We prove below that S misses the entire line h=7.51, r=0, |s|<7.51.
+Consequently the map
+            (h,r,s) -> ((h-7.51)+i*r)/|(h-7.51)+i*r|
+to the circle is continuous on S and the loop has degree +1 or -1.
+This proves the group statement. The starting and ending points are
+in the second and third intervals, respectively, by [3, section 6].
+Every point in either interval joins its representative along the axis.
+
+Algebra used in the certificate. We use the affine length and image
+criterion of Zhang and Cui [2, mirror/quartics.md and mirror/trace.md].
+For clarity, write w for the independent conjugate variable and put
+ D(z)=(z-a)(z-b), U(z)=m(z-b)+n(z-a),
+ J_i=(w-i)D(z)-U(z),
+ G=(z D(w)-(25/21) U(w)) J_1 J_5
+       -(4/21) D(w) D(z) (p J_5 + q J_1).
+Reduce G to z A(u,v)+B(u,v) by w=u-z, z^2=uz-v. A,B are quartics.
+The computation uses pairs of coefficients (of z, then of 1) and
+multiplies G by 64*21*(10^5)^3 to clear denominators: D is scaled by
+4, U and J by 4*10^5. No parameter-dependent rescaling is used.
+
+The affine system A=B=0 has length twelve throughout this chamber.
+Membership is equivalent to twelve simple real points, eleven with
+4v-u^2 positive and one negative. Indeed the negative point accounts
+for the forced real nonphysical pair; the positive points correspond
+to reflected pairs on the lens and a zero weight would include axial
+degeneracy. We invoke the full criterion of [2], including pole handling.
+
+Use F(u)=Res_v(A,B), L its u^12 coefficient and Delta its discriminant
+in u. The leading v^4 coefficient of A is a nonzero constant
+(see [2], or reduce the degree-five terms). Thus, up to a constant,
+F is the determinant of multiplication by B modulo the monic version
+of A over C[u]. Its root multiplicities are exactly the sums of local
+lengths over each u, by Smith normal form. There is no spurious finite
+projection root. In particular L Delta nonzero certifies twelve distinct
+points. Under this condition a real u forces a real v by uniqueness;
+the points vary continuously locally, for instance by the implicit
+function theorem at the simple intersections. Also use
+ H=Res_u(4^4 A(u,u^2/4),4^4 B(u,u^2/4)).
+If H does not vanish then no weight can be zero. Thus membership is
+constant on any segment with L, Delta and H nowhere zero.
+
+Exact checks. Run paths.py with Python 3.12 and python-flint 0.9.0,
+without -O. No floating-point decisions occur. For each of the three
+segments the verifier finds L, Delta and H nonzero on the closed unit
+parameter interval. The degrees (H,Delta) are (26,214), (19,161),
+(26,214), respectively. Membership at the first vertex follows from
+[3], proving the polyline assertion.
+
+For the excluded line, reversal permits 0<=s<7.51. With s=7.51*t,
+L stays nonzero on [0,1] and Delta has exactly four roots there. The
+signs change once in each successive interval cut out by the s-values
+ 0, .03, 1, 1.5, 2,
+with no further change up to 7.51. Hence the four roots are simple
+and these five samples represent all open regimes, including the
+left endpoint in the first regime. The real-root counts of F at the
+five samples by Sturm's rule are 12,10,8,6,4. The last four regimes
+cannot give membership. In the first regime H is nonzero (checked
+on the whole of [0,.03]) and at s=0 the lens lies in the second gap
+by [3]. The four cuts themselves are excluded by openness: 31 regular
+images persist under small changes by the implicit function theorem,
+and 31 is the upper bound in this chamber [1,2]. Each cut borders a
+nonmember regime. No physical assertion is made at the zero-mass endpoint.
+
+Reproducibility details. For degree 12, the discriminant is homogeneous
+of degree 22 in coefficients. If F has parameter degree k, the verifier
+therefore uses exact forward differences at 0,...,22k to recover Delta,
+checking that the u-degree is 12 at every interpolation node. For
+P(t)=sum a_i t^i of degree n the code starts with coefficients
+ b_j=sum_{i<=j} binom(n-i,j-i) a_i
+of (1+x)^n P(x/(1+x)), i.e. Bernstein coefficients multiplied by
+binom(n,j). For subdivision one must first remove these binomial factors;
+the code uses a common positive integer scale for this purpose. On each
+subinterval, zero or one sign variation is an exact root count by
+Descartes' rule. Otherwise midpoint de Casteljau subdivision continues.
+Every endpoint, including subdivision points, is checked nonzero.
+
+References
+[1] https://openrsi.foundation/openrsi-physics/commons/p/PC-090309/
+[2] https://github.com/OpenRSI-Foundation/physics-commons/issues/2813
+    https://github.com/DelicateNorman/collinear-lens-path/tree/0005cad68b53dc98c9290078c060a5491476da43/mirror
+[3] https://github.com/OpenRSI-Foundation/physics-commons/issues/3357
+    https://github.com/DTitovAI/physics-commons-research/blob/5d566ad7c9a5b008004d6ff80de6e2c255c1179d/pc-90309-fixed-sections/proof.md
