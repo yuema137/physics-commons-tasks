@@ -1,0 +1,216 @@
+Pointwise connected charges above the free-fermion point
+
+Result. In the sine-Gordon prescription of
+https://github.com/OpenRSI-Foundation/physics-commons/issues/5329
+let 1 < d = alpha^2/(4 pi) < 4/3. For every positive activity, at any
+two distinct fixed points and either sign at each, the connected charge
+function has a finite joint UV/IR limit at fixed bounded square and then
+a finite limit along the increasing squares of the question. This proves
+milestone 3. Indeed one can take any sufficiently small negative lambda
+in Benfatto, Falco and Mastropietro (BFM, arXiv:0711.5010v2, Theorem 1.1):
+d = 1 - b lambda + O(lambda^2), b>0. Only the exponent relation is used.
+The disputed mass normalization (issue comment 7990102299) plays no role:
+zeta is an independent bosonic activity. No continuation of the fermion
+model or equality between models is asserted.
+
+Comparison. BFM treat small couplings in a unit region; rescaling
+gives a smallness threshold proportional to ell^{-(2-d)}. Bauerschmidt
+and Webb (BW, arXiv:2010.07096v3, Theorems 3.1 and 1.6) treat finite
+region smeared correlations and the infinite-volume field modulo constants,
+respectively. The latter does not justify taking point charges or passing
+their divergent disconnected parts through the volume limit. We use the
+same correlation-inequality idea as BW (3.24), but on a retained Gaussian
+layer. The key estimates below control two pinned positions and remove
+the divergent one-pin scalar before that comparison. In particular the
+proof does not require a bound on the volume dependence of the pressure.
+
+1. Splitting and coefficients
+
+Write p_s(x)=(4 pi s)^(-1) exp(-|x|^2/(4s)). The exact covariance in the
+question telescopes to the integral of p_s from u=gamma^(-2N) to
+H=gamma^(2-2h); the multiplier per vertex is A u^(-d/2), A=gamma^d.
+Split at a fixed 0<t<=1, to be chosen, u<t<H. Write X for the independent
+coarse field with covariance integral from t to H. In the fine expectation
+use the signed-position measure
+
+  m(dx,sign) = (zeta/2) 1_D(x) dx on each sign
+               + r_1 delta_{P_1} + r_2 delta_{P_2},
+
+where D is the square, P_j=(x_j,sigma_j), and each atom occurs just once
+in the measure. The exponent integrated against m is A u^(-d/2) times
+exp(i alpha sigma (X+fine)(x)). The mixed derivative of the full log
+partition function at r=0 is exactly the requested covariance (no complex
+conjugation).
+
+For a labelled list B let E_B(X)=exp(i alpha sum_B sigma_i X(x_i)).
+Denote by K_B(s) the joint cumulant of the normalized fine vertices with
+fine covariance integrated from u to s, omitting E_B. Thus the fine log
+partition series at t is
+
+  F(X) = sum_{n>=1} (1/n!) integral K_{[n]}(t) E_{[n]}(X) m^n.       (1)
+
+For one label K=A s^(-d/2). For n>=2,
+
+ K_B(t) = -(alpha^2/2) sum_{I disjoint union J=B} integral_u^t
+   exp(-integral_s^t Q_B(v)dv) K_I(s) K_J(s) W_{IJ}(s) ds,          (2)
+ Q_B(v)=(alpha^2/2) sum_{i,j in B} sigma_i sigma_j p_v(x_i-x_j),
+ W_{IJ}(s)=sum_{i in I,j in J} sigma_i sigma_j p_s(x_i-x_j).
+
+Splits are ordered and nonempty. Indeed evolving the fine Gaussian
+expectation in its upper time gives the heat equation in the finitely
+many background values with diffusion matrix (p_s(x_i-x_j)); its log
+adds half the gradient square in this matrix. Extracting the multilinear
+coefficient gives (2), with zero initial higher cumulants. Q is nonnegative
+by positive definiteness. For an equal-sign pair the propagator is at most
+(s/t)^d; for an opposite pair K is nonnegative. These are fine, not
+interacting, cumulants.
+
+2. Uniform pinned estimates
+
+Set a=1-d/2 and L_n(t)=t^(na-1). At each n use a constant B_n for both
+of the following estimates, uniformly in signs, labels and u:
+
+ (i) With one position fixed, integrate |K_B(t)| over all other positions
+ in the plane with weight exp(diam(B)/sqrt(t)). The result is at most
+ B_n L_n(t). ONLY for a neutral pair multiply this weight also by
+ min(1,|x_1-x_2|/sqrt(t)).
+
+ (ii) With two distinct positions fixed, integrate |K_B(t)| over all
+ others, multiplying by R^4/t where R is the distance between the pins,
+ with no other weight. The result is at most B_n L_n(t).
+
+Here B_n <= n! C^n. We give details since a bound only in integrated
+positions would not give the assertion.
+
+For n=1 this is immediate. For n=2 the integrand in (2) is bounded by
+C s^(-d) p_s(x_1-x_2) times the propagator. For (i) the weighted kernel
+integral costs a constant for like signs and O(sqrt(s/t)) for unlike
+signs; use the propagator (s/t)^d in the former case. For (ii) use
+(R^4/t) p_s(R) <= C s/t. The fourth power matters: the analogous
+integral with R^2 for the undamped kernel grows as R^(2-2d) at small R.
+
+For n>=3 at a split of sizes b,c, first consider (i). Anchor each child
+at a label, using the fixed label in its child, and integrate the relative
+translation of the two anchors. For ordinary children sum the bc heat
+kernels and use
+
+  diam(B) <= diam(I)+diam(J)+|x_i-x_j|
+
+for each edge ij. The last exponential costs a bounded Gaussian moment.
+For a neutral two-label child with separation l<=sqrt(s), group the
+two incident terms as a difference instead. With two such children use
+a double difference. The integral form of the mean value theorem gives
+one factor l/sqrt(s) per such child: the kernel is replaced by a scaled
+derivative s^(j/2) grad^j p_s, j<=2, evaluated along the segments.
+The diameter inequality still holds with the segment points as endpoints
+(by convexity), and the scaled derivatives have the same bounded weighted
+L1 norm. For longer pairs use the ordinary sum. This proves a cost at
+most C bc B_b B_c L_b(s)L_c(s), since t>=s.
+
+For (ii) with both pins in one child use its (ii), gaining s/t from
+the change of weight, and integrate the other child by (i) as above.
+No cancellation is needed in the pinned child. With pins in different
+children there is no translation integral. Use the same differences,
+now with the pointwise bound C s^(-1) exp(-|w|^2/(8s)) on the scaled
+derivative at the bridging vector w. Since
+R <= diam(I)+diam(J)+|w|, the factor R^4/t costs at most C s^2/t
+after absorbing fourth powers in the two child exponential weights and
+the Gaussian. Thus the cost is again bounded by the preceding expression.
+The child integrals are over relative positions, so none of these estimates
+requires cancellation across the boundary of D.
+
+The time integral is L_n(t)/(na-1), finite since 3a>1. Hence for n>=3
+one can take
+
+  B_n = C/(na-1) sum_{b+c=n} binom(n,b) bc B_b B_c.
+
+For D_n=n B_n/n! this is bounded by a constant times the convolution of
+D with itself, hence exponential by the quadratic generating function
+with linear and quadratic initial terms. All estimates also give integrable
+majorants independent of u: recursively take absolute values in (2)
+after grouping W as above, retain the pair damping and extend the lower
+endpoint to zero. The same proof bounds these positive envelopes. Dominated
+convergence in this recursion therefore gives kernel convergence in the
+stated weighted L1 norms (a.e. convergence follows by Fubini at each
+split, including fixed pins). Equivalently the envelopes with lower
+endpoint u increase to the full ones and the omitted part bounds the
+error, since the singleton is independent of u at fixed s.
+
+3. Removing cutoffs
+
+Choose t so small that C zeta t^a < 1/2, increasing C if needed. At zero
+sources (1) and its coefficients of r_1,r_2,r_1 r_2 converge absolutely
+for fixed u: for n>=3 use respectively |D| times (i), (i), and (ii)
+with factor t/R^4, losing at most n^2 for marking. The pair at fixed u
+is finite. These series really compute the log and its derivatives:
+scale m by a complex scalar w and work modulo r_1^2,r_2^2. Exponentiating
+the series gives the actual fine expectation near zero by the cumulant
+identity, then throughout a disk of radius >1 by analyticity coefficient
+by coefficient (the cutoff integrand is bounded at fixed parameters).
+At real w=1 the source-free fine expectation is positive.
+
+In (1) replace E_B by E_B-1 for neutral pairs only, including marked
+pairs. This subtracts a field-independent polynomial. Write F_0,F_j,F_12
+for the resulting constant, linear and mixed coefficients. Restore the
+mixed scalar K_{P_1,P_2}(t) if the pins are opposite, denoting this
+correction by k (zero otherwise). Under the coarse probability law with
+density proportional to exp(F_0) the desired answer is exactly
+
+                 k + E F_12 + E(F_1 F_2) - E F_1 E F_2.             (3)
+
+In particular neither divergent linear scalar is evaluated in the limit.
+The neutral pair contribution to F_0 is nonpositive by sign summation
+and positivity of its kernel. All other terms bound F_0 above by a finite
+constant depending on D,t but not u,H. On a fixed square the neutral
+pair difference is bounded by C_t (1+sup_D |grad X|) times the extra
+weight in (i). Thus the functionals converge for backgrounds converging
+in C^1 modulo a common period 2 pi/alpha, by the envelope estimates;
+the marked ones grow at most linearly in that gradient norm.
+
+As H increases, X modulo the period converges in law on this space:
+increments from the origin and derivatives converge by the heat kernel
+integrals, with tightness and bounded gradient moments of every finite
+order by uniform local Sobolev bounds (all derivatives of positive order
+have bounded variances since t>0). The phase at zero becomes uniform
+independent of increments, by the Gaussian characteristic function:
+its variance diverges while covariances with each fixed increment stay
+bounded. This proves joint u down to zero, H to infinity convergence
+of (3) by uniform integrability, with a strictly positive limiting
+denominator since F_0 is finite almost surely. The same argument gives
+convergence of every coarse integer Fourier character E_B, with positions
+anywhere in the plane, by enlarging the compact set for the free field.
+
+4. Increasing the square
+
+At finite cutoffs each coarse character expectation is real, bounded by
+one and increasing in D. Indeed for any linear forms L,M of the joint
+coarse and fine Gaussian fields, the covariance of cos L and cos M under
+the positive cosine tilt is nonnegative. Take two independent replicas,
+write their half-sum and half-difference as independent identical Gaussian
+fields before tilting, and use the product of the two cosine differences
+in the replica covariance formula. This gives twice the product of
+sin L sin M in the two fields. Each tilt factor expands from the exponential
+of an integral of positive multiples of cos in one field times the same
+cos in the other. Every term is a nonnegative multiple of a real square.
+Differentiating an added region's activity proves the claim. It survives
+the fixed-square limit, so every such character has a volume limit.
+
+Also every real coarse increment Y=X(x)-X(y) has tilted second moment
+at most its free second moment: expand the tilt in exponentials, using
+E_free[Y^2 exp(iL)] = (Var Y - Cov(Y,L)^2) E_free exp(iL)
+with positive expansion weights. Hence the L2 norm of a neutral pair
+difference E_B-1 is at most C_t min(1,|x-y|/sqrt(t)), uniformly in D
+and cutoffs, by the free gradient variance and the trivial bound 2.
+This persists after cutoff removal for the bounded difference.
+
+Now expand the marked terms of (3) under the limiting coarse laws.
+Each expected integrand has a volume limit: products of characters and
+their differences are finite linear combinations of characters. For
+domination in a product of two linear terms use Cauchy-Schwarz and the
+last L2 estimate for each neutral pair, exactly supplying the missing
+weights in (i). The mixed term needs only (ii) with the weight
+R^4/t. The remaining indicators of D tend to one, and all the pinned
+majorants are summable on the whole plane independently of D. Dominated
+convergence proves the assertion. No monotonicity of a connected charge,
+interchange of the prescribed limits, or infinite-volume fermion estimate
+has been used.
