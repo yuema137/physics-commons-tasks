@@ -1,0 +1,204 @@
+Integral tripartite elimination by simultaneous subtree cuts
+
+Partial result for Physics Commons PC-90326, in the fixed labeling.
+
+Comparison and statement
+
+Use the interval coordinates of Zhang and Cui, proposal 3073:
+https://github.com/DelicateNorman/marked-tripartite-form/blob/efbd809ab3b169aeb9c89b6c6b30cac4ad709b5b/proof.md
+The closest result is Titov, issue 3289, Theorems 1 and 2:
+https://github.com/DTitovAI/physics-commons-research/blob/ee02cbe4a87cff76697da0f79bf8c80e7c24470b/pc-90326-tripartite-flow/proof.md
+See also the review https://github.com/OpenRSI-Foundation/physics-commons/issues/3308 .
+Titov eliminates a label with intersecting link, also allowing isolated
+input splits, or tests a residual problem through order five with at most
+two positive four-sets per triple. We address a different bottleneck:
+arbitrarily many overlapping stars of arbitrary arity in one link.
+Each edge can be needed by both its endpoints; doing the individual
+star decompositions independently would spend that edge twice.
+
+As there, take ANY integral superbalanced inequality valid on static
+terminal min-cuts. Write P=sum q_J x_J with x_J the squarefree monomial,
+q_empty chosen for P(1)=0, and F(K)=-sum_{J containing K} q_J.
+Choose a physical label b. On the other labels draw the forest candidate
+D with edges ij where F(bij)>0 (juxtaposition denotes union). Let C be
+its nonisolated vertices.
+
+THEOREM. Suppose D is a forest. Suppose for each K contained in C with
+|K|>=3 and F(bK)>0, K consists of a vertex and some of its neighbors
+in D. Then P-P|_{x_b=1} has a nonnegative integral tripartite form,
+with b in every main triple. No bound on the order or incidence is
+required. In particular the conclusion for the whole row follows if
+these deletions, optionally interleaved with Titov's, exhaust the positive
+triples. The hypothesis on K is BEFORE adding isolated labels; no test
+on sets containing those labels is needed.
+
+Thus, for instance, disjoint main edges, branching, and unboundedly many
+high-order demands on both ends of a shared main edge are now allowed.
+The result is not a reduction to checking that some auxiliary flow works:
+graph validity itself forces every needed inequality. The last section
+gives an unbounded separation of the sufficient criteria on valid rows.
+
+1. Centering and splitting
+
+Write P-P|_{x_b=1}=(1-x_b)R with coefficient array r_S=-q_{bS}.
+Put G(K)=sum_{S containing K} r_S=F(bK). Constant and singleton
+moments vanish. We recall Titov section 1. For any cut cost f with
+two opposite pins and the other inputs placed according to S,
+
+                 sum r_S f(S) <= 0.                              (1)
+
+Indeed use O,b as pins and feed each input i through majority(i,b,O).
+This copies i when b is present and makes all inputs zero otherwise.
+The cost of each forced gate involves only two physical labels and
+cancels by superbalance. To force any acyclic majority circuit, choose
+equal weights to each gate's three inputs greater than its total outgoing
+weight, in reverse order. A wrong output cannot minimize. This also
+implements AND and OR with pins.
+
+For k=|K|>=2 a star with unit inputs K and arbitrary pin weights tests
+the positive hinge (s-h)_+, s=|S intersect K|: its cut is affine minus
+twice that hinge, with arbitrary threshold via the pin weight difference.
+Taking h=k-1 gives G(K)>=0; h=k-2 for k>=3 gives
+  (k-2)G(K) <= sum_{i in K} G(K minus i).
+Consequently on any independent set of D all moments vanish and every
+function of those inputs pairs to zero by Boolean expansion.
+
+For an isolated input z split r into its absent and present slices.
+Both have zero constant and singleton moments by isolation. Test the
+present slice by replacing each input i in (1) with AND(i,z), and the
+absent slice with OR(i,z). The gate costs cancel since G(iz)=0, and
+the opposite slice sees a constant. Thus both slices satisfy (1).
+All their moments of order at least two are nonnegative and sum to
+the corresponding old ones. Split off all original isolates this way;
+zeros on C persist. We keep the SAME forest on C in every slice, even
+when some edge capacities become zero. Recombine by multiplying each
+slice polynomial by the monomial of its present split labels. It
+suffices to decompose each slice into x_W(1-x_i)(1-x_j), W avoiding i,j.
+Below r,R,G refer to one slice.
+
+2. What each center needs
+
+For a vertex v write N_v for its neighbors and c_vu=G(vu). Any
+potentially nonzero moment of order >=3 has a UNIQUE center v, because
+two adjacent centers with a third common neighbor would form a triangle.
+We will divide each edge capacity c_vu between its two endpoints.
+At v let a_vu be its integral share. In variables t_i=1-x_i set
+
+ D_v = sum_{u in N_v} a_vu t_u
+       + sum_{B subset N_v, |B|>=2} (-1)^|B| [-G(vB)] t_B .
+
+Then R=sum_v t_v D_v exactly when the shares sum to the edge capacities:
+this is Taylor expansion in t, with coefficient (-1)^|K| G(K).
+In particular D_v(1)=0 in x variables. To expand D_v as a sum of
+x_W(1-x_i) it suffices that its x-coefficients d_S satisfy
+sum d_S g(S)<=0 for every monotone Boolean g on N_v with g(empty)=0.
+Indeed match positive copies to negative copies at supersets by Hall:
+the upper closure of any supply set includes all its supply and possibly
+more; total masses agree. Telescope matched monomial differences along
+saturated chains. This is the integral upper-family argument of Titov
+section 2, here with UNKNOWN first-order shares.
+
+Write g=sum_B g_B x_B as a multilinear polynomial on bits, and put
+A={u:g({u})=1}. The singleton coefficients are exactly 1_A. Since
+sum_{S containing B}d_S equals -a_vu for B={u} and -G(vB) for larger B,
+the needed tests are precisely
+
+       sum_{u in A} a_vu >= w_v(A),
+       w_v(A) = max_g [ -sum_{|B|>=2} g_B G(vB) ],               (2)
+
+where the maximum fixes the singleton set A and g(empty)=0. There
+are finitely many choices, always including OR on A. In particular
+w_v(empty)>=0. No assumption of monotonicity of w_v is needed.
+
+3. Simultaneous cuts, not separate star bounds
+
+For every nonempty connected subtree with vertex set I, put A_v=N_v
+intersect I. We claim
+
+        sum_{v in I} w_v(A_v) <= sum_{edges vu inside I} c_vu.    (3)
+
+Choose maximizing g_v independently. It is OR of the inputs A_v
+and a monotone function h_v of N_v minus I (set A_v to zero).
+All minimal true sets of h_v have size at least two. Bipartition the
+forest into colors 0 and 1. For each color s form the signal B_s:
+
+  OR of all inputs of color s in I, and all outputs h_v for v in I
+  of the opposite color. Empty OR means zero.
+
+This entire circuit for B_s uses only color s and pins. Thus every
+internal gate cost pairs to zero by independence, even for large
+formulas. Connecting the two outputs by one unit edge in (1) gives
+sum r_S B_0(S)B_1(S)>=0, since each signal alone also pairs to zero.
+
+To compute this pairing, the coefficient on an edge is one exactly
+when both ends are in I: each side sees only one active bit. For a
+star vB with |B|>=2, restrict all other inputs to zero. The signal
+of v's color is zero if v is outside I and is x_v otherwise. In the
+latter case the opposite signal on B is exactly g_v restricted to B:
+the direct inputs are A_v intersect B, and h_w from any other center
+of v's color cannot fire, since w and v share at most one neighbor
+in a forest. Hence the coefficient on vB is g_{v,B} when v is in I
+and zero otherwise. These exhaust all relevant moments. The pairing
+is exactly the right side of (3) minus the left side. This proves (3),
+including w_v(empty)=0 from a one-vertex test.
+
+4. Why the cuts suffice integrally
+
+Root each tree. From the leaves up compute a request r_v^* by
+
+  max over subsets B of children of v of
+    w_v(B union {parent}) - sum_{u in B}(c_vu-r_u^*),
+
+omitting the parent at the root. Unrolling the maximum gives the maximum
+over connected descendant subtrees containing v of total vertex demands
+minus internal capacities, where v alone also counts its external parent
+as selected if it has one. Indeed choosing a child attaches exactly one
+such maximizing subtree and subtracts its joining edge. The same maximum
+WITHOUT selecting the parent is <=0 by (3), since a tree has no chords.
+Also r_v^*<=c_{v,parent}: extend each candidate subtree by the parent
+and apply (3), noting w_parent({v})>=0 by the single input g=x_v.
+Each nonroot request is nonnegative by choosing B empty and the same
+single input test. Give this integer request to v on its parent edge
+and the remainder to the parent. Now (2) holds for subsets containing
+the parent by the request formula, and for all others by the no-parent
+maximum. This includes the root. Applying the matchings of section 2
+and restoring the split labels and b proves the theorem. Deleting b
+preserves validity by isolating that terminal, and restricts F, as in
+Titov. With no positive triples all higher moments vanish by section 1.
+
+5. A family outside the previous tests and scope
+
+Take disjoint X,Y,Z each of size m>=5, indexed 1 through m. Include
+the singleton MMI polynomial t_{x_i} t_{y_j} t_{z_k} for every j=i
+or k=i. Also for each i include both grouped MMI terms
+
+   t_{x_i} t_{y_i} (1-x_Z),    t_{x_i} (1-x_Y) t_{z_i},
+
+where a subscripted x_i in a label position denotes the ith label
+of X, and x_Z,x_Y are block monomials. These are valid by holographic
+MMI for disjoint blocks (Hayden, Headrick and Maloney, arXiv:1107.2940).
+The positive triples are exactly the indicated singleton supports.
+Each X link is the double star joining y_i to all Z and z_i to all Y;
+the higher moments through that X label are stars in it. Deleting all
+X labels therefore works. The order reaches m+2, a triple x_i y_i z_i
+has 2(m-1) positive four-supersets, and both ends of its edge in
+the X link carry independent high-order demands.
+
+No label starts the old intersecting-link test: the X link contains
+disjoint edges, and so do the Y and Z links (for y_j take two distinct
+i different from j and use x_i z_i). Even repeated isolate conditioning
+cannot certify a first deletion by that test: in the all-absent branch
+the singleton MMI contributions on every original edge survive. Indeed
+their x-polynomial uses only that edge after centering; the grouped
+terms in this branch either retain their blocks if untouched, or lose
+the corresponding block monomial when an isolate in it is set to zero,
+so cannot cancel these edge moments. The order and incidence also
+exclude the previous sparse flow theorem. These sums demonstrate strict
+separation of hypotheses, not new facets. The theorem takes only the
+moments and graph validity as input, not such a presentation.
+
+Remaining gap: general cyclic links and moments not carried on a single
+star in the core. In particular different centers in a four-cycle can
+share two neighbors, spoiling the simultaneous signal calculation.
+No inference about the unrestricted conjecture or about validity from
+an interval representation is made.
