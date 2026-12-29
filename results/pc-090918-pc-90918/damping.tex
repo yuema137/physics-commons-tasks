@@ -1,0 +1,128 @@
+\documentclass{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\title{A paired damping bound for the two travelling modes of a driven wire}
+\author{}\date{}
+\begin{document}
+\maketitle
+I use the \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/7910}{specified SCBA and rate integrals},
+including their vertex ordering, at 300 K. The
+\href{https://arxiv.org/abs/2610.05714}{current-selection study}
+distinguishes a damping asymmetry from a runaway threshold. I address
+how close the two total dampings can get to zero together, not the
+spin signal produced by a given asymmetry.
+
+Write $g=\gamma_{\rm lat}$, $B=n_B$, $\Omega=\hbar\omega_0$,
+$d=2N$, $c=N\|A_q\|_{\op}\le N\chi(t+\lambda_{\rm soc})$ by block
+row and column sums. Let $a_Q,b_Q$ denote emission and absorption,
+respectively, and $\delta_Q=g+b_Q-a_Q$. At any physical electronic
+SCBA solution with prescribed nonnegative occupations,
+\[
+ a_Q\sqrt{1+n_{-Q}}\le c,\qquad b_Q\sqrt{n_{-Q}}\le c. \tag{1}
+\]
+In particular if $c<g$, neither mode can cross zero damping even
+before imposing the rate equation. At a joint subthreshold fixed point,
+put $r=c/g$. Then throughout the problem domain
+\[
+ \boxed{\quad \max_Q\delta_Q\ \ge\
+ g\left(\frac{2}{\sqrt{4+r^2/(B+1)}+r/\sqrt{B+1}}\right)^2 .\quad} \tag{2}
+\]
+Thus even along arbitrary sequences varying the wire and the bias,
+the two modes cannot approach zero total damping simultaneously.
+This is not a bound on the smaller damping throughout the domain.
+
+\paragraph{Spectral conventions.}
+Use the physical positive correlation matrices $F=-iG^<$,
+$H=iG^>$ and $S=F+H=i(G^r-G^a)$. Put $U=-i\Sigma^<$,
+$W=i\Sigma^>$ including the leads; both are positive semidefinite
+by the prescribed equations. With $G=G^r$ one has $F=GUG^\dagger$,
+$H=GWG^\dagger$. We use $\int S\,dE/(2\pi)\le I$, the fermionic
+spectral sum rule (inequality suffices for the ordinary density).
+Indeed the specified Hilbert real part gives the analytic phonon
+self-energy $\int\Gamma_{\rm ph}(x)\,dx/[2\pi(z-x)]$ in the upper
+half-plane, of nonpositive imaginary part. The Dyson inverse there
+has imaginary part at least $(\operatorname{Im}z)I$ before inversion,
+so $-\operatorname{Im}G(z)\ge0$ and $\|G(iy)\|\le 1/y$.
+The scalar Herglotz representation of $-v^\dagger G(z)v$ then gives
+mass at most $\|v\|^2$ by taking $y\to\infty$ in
+$-y\operatorname{Im}v^\dagger G(iy)v$. Its absolutely continuous
+part has density $v^\dagger S v/(2\pi)$. This argument uses the
+causal Green functions of the problem, not an imaginary-only solver.
+
+\paragraph{Unit transmission bound.}
+Factor $U+W=DD^\dagger$ by concatenating columns for its positive
+summands, allowing any factorization of each. Then
+$I-iD^\dagger G D$ is unitary at almost every real energy:
+multiply by its adjoint and use $i(G-G^\dagger)=GDD^\dagger G^\dagger$.
+In particular the block from the $U^{1/2}$ columns to any distinct
+group of columns $D_0$ factoring part of $W$ has
+$\|D_0^\dagger G U^{1/2}\|_{\op}\le1$. The reverse statement with
+$U,W$ exchanged holds too. Column groups are distinct in the auxiliary
+space; no orthogonality in the wire is necessary.
+
+Write subscripts $h,l$ for $E,E-\Omega$. By cyclicity the problem's
+emission integrand is $\Tr(A_Q^\dagger H_l A_Q F_h)$, and absorption
+is $\Tr(A_Q^\dagger F_l A_Q H_h)$. The \emph{opposite} mode in the
+high-energy electronic self-energy supplies
+\[
+ W_h\ge(1+n_{-Q})A_Q^\dagger H_l A_Q,\qquad
+ U_h\ge n_{-Q} A_Q^\dagger F_l A_Q .
+\]
+This follows from $A_{-Q}=A_Q^\dagger$ and the downward energy
+argument in each displayed self-energy. It would be incorrect to
+silently use $n_Q$ here for the rates as printed.
+Taking $D_0=\sqrt{1+n_{-Q}}A_Q^\dagger H_l^{1/2}$ gives
+\[
+ \sqrt{1+n_{-Q}}\|H_l^{1/2} A_Q F_h^{1/2}\|_{\op}\le1
+\]
+since replacing $G_h U_h^{1/2}$ by $F_h^{1/2}$ preserves the left
+Gram matrix. The analogous absorption bound uses $\sqrt{n_{-Q}}$.
+For $X=H_l^{1/2} A_Q F_h^{1/2}$,
+\[
+ \|X\|_{\rm HS}^2\le\|X\|_{\op}\|X\|_1,\qquad
+ \|X\|_1\le\|A_Q\|_{\op}\sqrt{\Tr H_l\,\Tr F_h}.
+\]
+Here $\|\cdot\|_1$ is the trace norm. Integrating the last square
+root with $dE/(2\pi)$ gives at most $d/2$ by arithmetic-geometric
+mean, energy translation and the spectral bound. This proves (1)
+for emission and, exchanging $F,H$, for absorption. No positive
+lower bound on a wire linewidth was assumed.
+
+\paragraph{Closing the occupations.}
+The rate equation gives $\delta_Q n_Q=a_Q+gB$ and
+$\delta_Q(1+n_Q)=g(1+B)+b_Q$.
+Hence $\delta_Q\ge g-c\sqrt{\delta_{-Q}/[g(1+B)]}$.
+For $x=\max_Q\delta_Q/g$ this implies
+$x+r\sqrt{x/(1+B)}\ge1$, proving (2). For example the domain has
+$r\le35200$, so (2) is uniformly positive even using $B\ge0$.
+If one damping tends to zero, the opposite one has lower limit
+at least the lattice damping in the sense
+$\liminf\delta_{-Q}/g\ge1$.
+
+One also obtains explicit bounds useful for a search. Define
+\[
+ m=\left(\frac{2B}{\sqrt{r^2+4B}+r}\right)^2,\qquad
+ \eta=1-\frac{r}{\sqrt{1+m}} .
+\]
+At the smaller occupation $n$, (1) gives $B\le n+r\sqrt n$,
+so both occupations exceed or equal $m>0$. Thus
+$|\gamma^e_{+q}-\gamma^e_{-q}|\le c(m^{-1/2}+(1+m)^{-1/2})$.
+Whenever $\eta>0$, both dampings are at least $g\eta$ and both
+occupations at most $(1+B)/\eta-1$ by the emission estimate and
+$\delta_Q n_Q=a_Q+gB$.
+For instance take $8\le N\le10$, $20\le t\le25$ meV,
+$0.1\le\lambda_{\rm soc}\le5$ meV, $0.01\le\chi\le0.012$,
+$4.5\le g\le5$ meV, leaving every other parameter free in its
+original range. Then $c\le3.6$ meV, both total dampings are at least
+$0.9$ meV and $n_Q\le5B+4$. These exclusions are uniform in handedness
+and do not assume a straight chain has equal electronic dampings.
+
+These are necessary bounds, not existence or convergence of the
+joint fixed point. They exclude a simultaneous near-runaway and,
+on the indicated subdomain, even a single runaway. They neither
+exclude single-mode near-runaway elsewhere nor decide whether the
+drain polarization can reach ten percent. No numerical fixed point
+or spin-current witness is claimed.
+\end{document}
