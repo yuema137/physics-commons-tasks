@@ -1,0 +1,205 @@
+Short forward averages for the active Brownian gas in two space dimensions
+
+Partial result for https://github.com/OpenRSI-Foundation/physics-commons/issues/3398 :
+all conclusions there hold for delta <= c nu^0.166 (decimal exponents
+are exact). This is a small improvement over 1/6 for unrestricted data,
+not a fixed ball. No improvement is claimed for rank-one data.
+
+Dependencies and notation. Use the following accepted results:
+[A] https://github.com/OpenRSI-Foundation/physics-commons/issues/3572
+proof.md at hmyuuu/OP, fbe7c1f3395622642d0cbd2b1daf51e60e405c59,
+problems/PC-090392-active-brownian-stability-radius;
+[B] https://github.com/OpenRSI-Foundation/physics-commons/issues/3759
+PC-90392/submission/solution.md at H-Freax/physics-commons-submissions,
+8a07cfe97f86cf05cf5193a1c012765a21db3bb5.
+We use [A] Secs. 2-4,6 and [B] Theorems 1,2 (full-dimensional parts),
+not the collinear kernel estimates. The new step replaces that kernel
+analysis by averaging the forcing forward along the OUTPUT semigroup.
+
+Write r=Pg, X_j=||g||_{H^j_x L^2_theta}, Y_j=||r||_{H^j_x}.
+L_k(t) has generator -i b k.e (I-P/2)+nu partial_theta^2, b=2/3.
+Let v=L(t)g_0, u=g-v. All three fields have zero spatial mean.
+Set a=.5001, d=.5003, w=exp(lambda t), W=(1+t)^a w,
+lambda=c_* sqrt(nu) sufficiently small. Constants below are fixed.
+
+Here is the linear input used repeatedly. If a mode is driven by
+K f_k(t), K=|k|>=1, with zero initial data, its density satisfies
+
+  ||W P int_0^t L_k(t-s) K f_k(s) ds||_{L^2_t}
+  <= C ( ||W f_k||_{L^2_t H^d} + ||w f_k||_{L^1_t H^d} ).       (1)
+
+Angular norms alone are denoted H^d. Indeed [B] (1.6) gives
+|| (1+Kt)^a w P L_k(t) z ||_2 <= C K^(-1/2) ||z||_{H^d}.
+Its L1 consequence gives the time Fourier multiplier bound for
+K w P L_k as a functional on H^d, uniformly in frequency, so the
+Plancherel argument applies even without a factor cos(theta).
+Use this on (1+s)^a, and Minkowski on the difference bounded by
+(t-s)^a, costing K^(.5-a). The hypotheses of (1.6) hold strictly.
+We can sum (1) with spatial Sobolev weights, using Minkowski for L1.
+Also ||w f||_1 <= C ||W f||_2. We use [A] (7) with decay at least
+2 lambda. All estimates can be restricted to any finite time interval
+by zero extending the source; constants do not depend on its length.
+
+1. The coherent source
+
+For arbitrary scalar r of zero spatial mean put S=||W Y_7||_2.
+We claim that the density driven by i k.e (v r)_k has
+
+  ||W density||_{L^2_t H^7_x} <= C nu^(-.1655) delta S.          (2)
+
+Consider l+m=k with all three nonzero. Write L=|l|, M=|m|,
+D_l=||g_{0,l}||_{H^1}, E_l=||g_{0,l}||_2. We have
+
+  sup ||v_l||_infty <= C D_l,
+  sup ||v_l||_{H^1} <= C (D_l+(L/nu)^(1/3) E_l).
+
+For the first use free advection-diffusion (contractive in sup norm
+by the imaginary potential) with source i b l.e P v_l/2, and [B]
+(1.7). For the second, the norm with square ||z||_2^2-|Pz|^2/2
+gives contraction and nu int ||partial_theta v_l||^2 <= C E_l^2.
+The derivative norm grows at most C L E_l per unit time by the
+differentiated equation. Start at zero or a good point in the
+preceding interval of length nu^(-1/3)L^(-2/3). The same growth
+bound with its own initial L2 norm applies to every L_k.
+
+For L>nu^(-.01), apply (1) directly with angular cost
+C(E_l^(1-d) D_l^d + (L/nu)^(d/3) E_l). Its l^2 norm weighted by
+L^7 is <= C delta nu^(-.159): use L^7 D_l and L^8 E_l in l^2,
+and d/3-.01(1-d/3)<.159. This handles these terms by the ordinary
+H^7 convolution algebra on Z^2, taking ||W r_m||_2 as second sequence.
+
+Suppose now L<=nu^(-.01). Set h=nu^(-.04), H=h/K, J=ceil(nu^(-.1)).
+Write q=i k.e/K and f(s)=q v_l(s) r_m(s). For s<H use (1)
+directly: the derivative growth estimate costs C(1+LH)D_l in H^1,
+at most C nu^(-.05)D_l. For the rest set f=0 before H and define
+
+  fbar(t)= H^(-1) int_{max(0,t-H)}^t L_k(t-s) f(s) ds.
+
+By the semigroup law the original Duhamel response minus the response
+to fbar is just the recent integral with factor 1-(t-s)/H on
+0<=t-s<=H. Its W-weighted L2 density norm is <= C h D_l ||W r_m||_2
+by Young, since W(t)/W(s)<=C here for s>=H. It remains to prove
+
+  ||W fbar||_{L^2_t H^d} <= C nu^(-.1655) D_l ||W r_m||_2.       (3)
+
+Partition input time into intervals [jH,(j+1)H), j>=1. Output from
+one interval lies in that interval and the next; weights are comparable
+and overlap is bounded. Reset time to zero at its left endpoint.
+Split v_l there into angular Fourier modes |n|<=J and the rest z.
+For the low part, evolving first by L_l(s), multiplying by q, then
+applying L_k(t-s), costs C(J+1+LH+h)D_l in H^1 by derivative growth.
+This suffices by Young. For the high part the same bound with J
+replaced by 1+(L/nu)^(1/3) gives an L2-time H^1 bound
+C nu^(-1.01/3) D_l ||r_m||_{L^2(block)}.
+
+We show the corresponding angular L2 estimate gains nu^.007.
+Uniformly for 0<=s<=H, 0<=t-s<=H,
+
+  L_k(t-s)[q L_l(s)z]
+    = exp(-i b (k(t-s)+ls).e) q z + O_{L^2}(nu^.13 D_l).       (4)
+
+Indeed, compare successively with the two free inviscid multiplications.
+At every intermediate time their mean is O(nu^2 D_l): the test
+multiplier is a plane phase with vector length <= C(h+LH), times
+1 or q. Its Fourier tail beyond J is bounded in L2 by
+C_50 ((1+h+LH)/J)^50 by differentiating. This uses the high
+projection only on z. Thus integrating the missing rank-one terms
+costs at most C(h+LH)nu^2 D_l. The viscous residual nu partial^2
+of a comparison function y costs at most
+C sqrt(nu H) sup ||partial y||_2 in the difference norm by testing
+against (I-P/2) times the difference and integrating by parts
+(equivalently use superposition for the two residuals). Here the
+derivative costs C nu^(-1.01/3) D_l, and .48-1.01/3>.13.
+The first error propagates boundedly through the second step.
+
+For the leading term in (4), ||z||_infty <= C log(2+J) D_l by
+the Dirichlet kernel bound. Remove the common phase in t. For each
+t the integration set I is a subinterval of the input block. Then
+
+  ||int_I exp(i b m.e s) r_m(s) ds||_{L^2_theta}^2
+     <= C H (1+M H)^(-1/2) ||r_m||_{L^2(block)}^2.
+
+Indeed the squared norm has kernel bounded by C(1+M|s-s'|)^(-1/2)
+by stationary phase on the circle, and the row integral gives the
+claim. Divide by H and take L2 in t over length 2H. Since
+M/K >= 1/(1+L), the gain is at least C^{-1} nu^(-.03/4) in the
+denominator, absorbing the logarithm with exponent .007 remaining.
+The error in (4) is smaller by Young. Interpolating the two high
+part bounds proves (3), since
+
+  d*1.01/3 - .007*(1-d) < .1655.
+
+Sum the block estimates, apply (1) and convolve as above, using
+||L^7 D_l||_{l^2} <= C delta. This proves (2). In particular the
+difference frequency m need not point in either of the other directions.
+
+2. Closing the estimates
+
+On a smooth interval bootstrap X_7<=R, w X_6<=R, S<=R,
+|g|<=1/12 with R=B delta, B a sufficiently large fixed number.
+Then int w Y_7 <= C R. For the linear density one also has
+int Y_8^lin <= C delta: on a dyadic K~N, use (1.6) with the
+common weight (1+Nt)^a and Cauchy-Schwarz, costing N^(-1)
+times the H^d angular data norm. Summing the dyadic norms costs
+only 7+d spatial-plus-angular derivatives plus any positive slack
+less than 1-d. Likewise ||W Y_7^lin||_2<=C delta.
+
+By [A] (8) at order seven, X_7^2 <= C(delta^2+R^3), since the
+right side integrates using Y_7. The fixed-angle H^2_x maximum
+principle of [A] Sec.4 gives |g|<=C(delta+R) (integrate the
+inequality for the square root with coefficient C Y_7).
+By Duhamel and the H^7 spatial product estimate,
+
+  sup w X_6 <= C(delta+R^2),   sup W X_6 <= C nu^(-a/2) R.
+
+For the latter use (1+t)^a <= (1+s)^a+(t-s)^a: convolution with
+exp(-lambda lag) on W Y_7 costs C nu^(-1/4) by Cauchy-Schwarz;
+the lag power costs C nu^(-a/2) on w Y_7 in L1. The homogeneous
+term obeys the same bound. Since r_t is a spatial divergence of
+the first angular moment of (1-PF)F, it follows that
+||partial_t(Wr)||_{L^infty_t H^2_x} <= C nu^(-a/2) R.
+The L2-time bound S therefore implies
+
+  sup W Y_2 <= C nu^(-a/6) R.                                 (5)
+
+Indeed a Lipschitz function of norm A at a point has norm at least
+A/2 backwards for A/(2 Lip) time unless its initial value already
+exceeds A/2. This argument needs no extension at the right endpoint.
+
+Use [B] Theorem 2, specifically (1.12), (3.11), (3.12), to obtain
+
+  sup ||u||_{H^7_x L^2} + sqrt(nu)||partial_theta u||_{L^2_t H^7_x L^2}
+    <= C R^2,     sup ||partial_theta u||_{H^5_x L^2} <= C R^2 nu^(-1/3).
+
+To spell out the application: the two required density integrals
+are bounded above, delta << nu^(1/8)/sqrt(log(2+1/nu)) and
+R << nu^(1/12). In (1.12) integrate the terms linear in the
+remainder norm using int (Y_7+Y_8^lin)<=C R and sup X_7,
+sup X_8^lin <= C R; the quadratic coefficient has integral O(R).
+This gives sup remainder norm <= C R^2 and the quotient dissipation
+bound C R^4, before recovery of the unweighted derivative. If a
+remainder bootstrap is used, take its constant larger than this C.
+These estimates require no rank-one assumption.
+
+Finally apply (1) to i k.e (ur)_k. By the spatial tame product
+estimate its cost is bounded by C times the L2-time norm of
+
+  ||u||_{H^2_x H^d} W Y_7 + ||u||_{H^7_x H^d} W Y_2.
+
+The first costs C R^3 nu^(-d/3) by interpolation. For the second
+the angular L2 part costs C R^3. The homogeneous d-derivative
+part of u in L^(2/d)_t H^7_x L^2 costs C R^2 nu^(-d/2) by
+interpolation; W Y_2 in L^(2/(1-d)) costs C R nu^(-ad/6)
+by (5) and S. Hence together with (2)
+
+  S <= C delta + C nu^(-.1655) delta R
+               + C R^3 nu^(-d*(.5+a/6)).
+
+Since d*(.5+a/6)<.292<2*.166 and .1655<.166, this improves S
+to R/2 for B large then nu sufficiently small. The other bootstrap
+bounds improve as well. The zero datum is trivial. Smooth local
+existence, uniqueness and continuation are as in [A] Sec.6: the
+spatial energy argument for higher orders uses bounded X_3 and
+d_1=sum |k| |r_k| (both controlled here), and the strict pointwise
+margin. Thus the bounds persist globally with positivity, PF<1/2
+and the requested exponential H^6_x L^2 decay on this shrinking ball.
