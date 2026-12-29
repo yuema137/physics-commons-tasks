@@ -1,0 +1,163 @@
+No finite-time blow-up at mass 4 pi for the fully parabolic planar
+Keller-Segel-Navier-Stokes system
+
+Partial result for https://github.com/OpenRSI-Foundation/physics-commons/issues/8470
+
+Use precisely the domain, initial data, potential and normalizations
+of the question: smooth bounded connected planar domain, Neumann n,c,
+no-slip solenoidal u, unit diffusivities, sensitivity, production and
+degradation, force n grad phi with phi in W^{2,infinity}. In particular
+with D_t = partial_t + u.grad,
+ D_t n = Delta n - div(n grad c),    D_t c = Delta c - c + n.
+
+Claim. Every admissible solution of mass m=4 pi is global classical.
+Moreover the uniform bounds in (A) hold for a given such solution
+if and only if
+             inf_{t>=1} integral min(n(x,t),1) dx > 0.            (1)
+Thus (B), if true, requires infinite-time grow-up and a sequence
+of times tending to infinity with n tending to zero in measure,
+despite conserved mass. We do not establish (1) on the infinite
+horizon, or decide the full dichotomy.
+
+Comparison. Du, Wang and Zhang (DWZ), https://arxiv.org/html/2611.09160v2,
+Theorem 1.1, give global uniform bounds for m<4 pi. Their (3.6)
+and (3.20) lose strict positivity at equality. Hosono,
+https://arxiv.org/abs/2602.03768, treats the whole plane at 8 pi
+without this boundary or fluid. Here a drift-independent inverse
+estimate retains a diffuse portion on each finite horizon. We exploit
+it twice, in the entropy pairing and in the fourth power of the
+shifted quarter-root. In particular the latter is not estimated by
+the total mass as in DWZ (3.22). We use DWZ's interpolation and
+logarithmic fluid-energy method, specifying the modifications below.
+
+1. Retaining diffuse mass
+
+Fix 0<t0<Tmax. All integrations below are spatial unless indicated.
+On positive times n,c are strictly positive by DWZ Lemmas 2.1-2.2.
+We first record that ||c||_2 is bounded independently of Tmax and
+of the strength of the transport. Indeed the linear advection-diffusion
+evolution without decay with this given velocity preserves positivity
+and mass. For nonnegative initial mass M>0, its squared L2 norm Y
+satisfies Y'=-2||grad v||_2^2 and by bounded-domain Nash,
+ Y^2 <= C M^2 ||grad v||_2^2 + C M^4.
+Comparison gives ||v(t)||_2 <= C M (1+(t-s)^(-1/2)) from time s.
+These estimates on compact classical time intervals follow by
+integration by parts, with no derivative of u in the constants.
+Apply variation of constants from t0 with exponential decay and
+source n of mass m; the initial part is L2 contractive. The kernel
+is integrable with decay, proving the assertion for t>=t0 with a
+constant allowed to depend on the initial slice.
+
+Set f=n^(-1) exp(-2c), X=grad log n and Yc=grad c. Direct testing,
+using both Neumann conditions and cancellation of common transport,
+gives
+ (integral f)' = -2 integral f (|X|^2 + X.Yc + |Yc|^2)
+                  + 2 integral f(c-n).                          (2)
+Indeed the diffusion quadratic form has coefficients f_nn,
+2f_nc-n f_nn, f_cc-n f_nc in grad n,grad c, respectively
+2f/n^2, 2f/n, 2f. These tests are legitimate on every compact
+positive-time interval. Since grad sqrt(f)=-sqrt(f)(X+2Yc)/2,
+the negative term controls a positive multiple of ||grad sqrt(f)||_2^2.
+By the L2 bound for c and planar Gagliardo-Nirenberg,
+ integral cf <= C ||sqrt(f)||_4^2
+    <= epsilon ||grad sqrt(f)||_2^2 + C_epsilon integral f.
+Hence integral f(t) <= exp(C(t-t0)) integral f(t0). No uniform
+bound as t tends to infinity is inferred.
+
+Write b(t)=integral min(n,1). Cauchy-Schwarz gives
+ (integral exp(-c))^2 <= b(t) integral exp(-2c)/min(n,1)
+                        <= b(t) (|Omega| + integral f).
+The left side is bounded below by a positive constant by Jensen and
+the signal mass bound. Thus on [t0,Tmax) if Tmax is finite there
+exists b_*>0 with b(t)>=b_*. In the global case under (1) the same
+conclusion holds by compact-time positivity. All subsequent constants
+may depend on b_*; none depend on the running end of the interval.
+
+2. The two spatial inequalities under b>=b_*
+
+Let E=integral (n log n - nc + (|grad c|^2+c^2)/2),
+ h=Delta c-c+n, I=integral n |grad(log n-c)|^2, D=I+||h||_2^2.
+First, for some constant H, F=H+E satisfies
+ F>=1+delta (integral n log^+ n + ||c||_{H^1}^2).                (3)
+Indeed write n=r+min(n,1), so integral r=M<=m-b_*.
+The bounded part paired with c costs at most integral c. For
+alpha>1, entropy duality gives
+ integral rc <= alpha^(-1) (integral r log r - M log M
+                                + M log integral exp(alpha c)).
+Use the zero convention at M=0. The Neumann Trudinger-Moser
+inequality (as in DWZ Lemma 2.7) bounds the log integral by
+C+alpha mean(c)+(1/(8 pi)+epsilon)alpha^2 ||grad c||_2^2.
+Choose alpha close to one and epsilon small so
+(m-b_*)alpha(1/(8 pi)+epsilon)<1/2. Since r log r<=n log^+ n,
+this gives (3) after shifting by H.
+
+Second, we show
+          ||n||_2^2 + ||c||_{W^{2,2}}^2 <= C(1+D).             (4)
+For k>=1 let g=(n+k)^(1/4)-k^(1/4), G=integral |grad g|^2.
+For 0<=s<=1 concavity gives ((s+k)^(1/4)-k^(1/4))^4 <= s/256.
+For s>=1 the deficit s-((s+k)^(1/4)-k^(1/4))^4 increases with
+s since the derivative of the subtracted power is <1. Consequently
+             integral g^4 <= m-(255/256)b_*=:m_* <4 pi.        (5)
+The restriction k>=1 is harmless, as shown below.
+
+For clarity the spatial computation of DWZ (3.10)-(3.19) gives
+ 4G <= k^(-1/4) sqrt(I G) + sqrt(m)||h||_2/2 + integral n^(3/2)/2.
+Indeed split grad n into grad n-n grad c and n grad c in one factor
+of 4G. The latter term is integral grad H_k(n).grad c with
+H_k(s)=(sqrt(s+k)-sqrt k)^2/(2 sqrt(s+k)) <= sqrt(s)/2;
+integrate by parts using -Delta c=n-c-h. The former term follows
+by Cauchy-Schwarz. For rho>1, n^(3/2)<=rho g^6+C_rho sqrt(k)n
+by splitting at a sufficiently large fixed multiple of k.
+DWZ Lemma 2.5 and (5) give
+ integral g^6 <= (2/pi+epsilon)m_* G + C_epsilon,
+where the lower-order term is bounded by the fourth moment.
+Choose rho>1 and epsilon>0 so rho(2/pi+epsilon)m_*/2<4.
+Absorbing with Young gives, uniformly in k>=1,
+             G <= C(k^(-1/2) I + ||h||_2 + sqrt k + 1).
+With Z=integral n^2, planar interpolation as in DWZ (3.26)-(3.27)
+gives Z<=C(G^2+1)+C k: use n^2<=C g^8 on n>=16k and otherwise
+n^2<=16kn, then integral g^8<=C G^2 integral g^4+C(integral g^4)^2.
+Take k=eta Z with fixed small eta. If k<1 then Z<1/eta already.
+Otherwise sqrt Z<=C(G+1)+C sqrt(eta) sqrt Z. Substitute the bound
+for G and absorb both sqrt(eta) terms, obtaining
+ sqrt Z <= C_eta(I/sqrt Z + ||h||_2 + 1).
+Multiplication by sqrt Z and Young prove the desired density bound;
+the Neumann estimate for -Delta+1 gives (4).
+
+3. Closing the fluid estimate and continuing
+
+By (4), the L2 signal bound, integration by parts and Jensen
+ integral n log n <= m log(Z/m),   ||grad c||_2^2 <= ||c||_2 ||Delta c||_2,
+so F<=C sqrt(1+D). Put U=||u||_2^2, A=||grad u||_2^2. DWZ
+Lemmas 3.1-3.2 (which do not require strict subcriticality) give
+ U'+A <= C(1+log(1+D)),    F'+D <= sqrt A ||grad c||_4^2.
+The second bound uses the absolute value of the indefinite stress,
+not a sign assumption. Interpolation, (3) and (4) bound
+||grad c||_4^2 <= C sqrt F sqrt(1+D).
+Divide by F>=1 and apply Young to obtain
+ (log F)' + D/(2F) <= C A + C.
+Add a sufficiently large fixed multiple K of the kinetic inequality.
+Since D/F >= C^(-1) sqrt(1+D)-1, the logarithmic term is absorbed:
+ (log F+K U)' + D/(4F) + A <= C.
+By Poincare for u and the bound for F, log F+K U is controlled
+by a constant times 1+D/F+A. Thus scalar comparison gives uniform
+bounds for F,U and integration gives uniform bounds for integrals
+of D+A over all subintervals of length at most one in [t0,Tmax).
+
+These are precisely the inputs (3.45)-(3.47) of DWZ Section 3.4,
+together with bounded kinetic energy and (4). We use the estimates
+in the proofs of Lemma 3.9 and Propositions 3.1-3.3 there, not their
+subcritical theorem at equality. The mass restriction has already
+been discharged: the differential estimate for integral n^2+|grad c|^4
+uses the entropy bound and the sliding integrals of A and ||n||_2^2;
+the remaining Stokes and heat estimates use these regularity bounds
+and fixed finite mass. They give bounded n in L-infinity, c in
+W^{1,q} for finite q>2 and u in D(A_Stokes^alpha), 1/2<alpha<1,
+away from t0 (one can restart at t0 with classical data and use
+windows shorter than half the remaining lifetime). Compact initial
+intervals are covered by local theory. This contradicts the original
+extensibility criterion if Tmax is finite, proving global existence.
+For infinite Tmax under (1) it yields (A)'s estimates by embedding.
+Conversely any uniform density bound gives b>=m/max(1,||n||_infinity).
+Failure of (1) forces the asserted sequence by compact-time positivity
+and |{n>epsilon}|<=b/min(epsilon,1).
