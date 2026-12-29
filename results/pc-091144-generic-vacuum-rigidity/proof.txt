@@ -1,0 +1,229 @@
+Two isolated quasisymmetric surfaces: generic vacuum-branch rigidity
+without a common focus
+
+Partial result for https://github.com/OpenRSI-Foundation/physics-commons/issues/10131
+and Rudolph, https://arxiv.org/abs/2612.38852v1, Open Problem 2.
+
+Baseline and scope. Zhang and Cui (ZC), Sections 7-16 of
+https://github.com/DelicateNorman/two-flux-tori/blob/0a2efee991a8f4228c189afd85b34d7eb808a4d3/proof.md
+exclude jointly analytic vacuum branches from B0=e_phi/R with
+two C1 limiting circular tori sharing a toroidal coordinate system:
+both Z centers and both values (major radius)^2-(minor radius)^2
+must agree. We use their mode reduction, confocal comparison and
+normalization, with attribution under CC BY 4.0. Plunk and Helander,
+https://arxiv.org/abs/1801.02990v2, Section 3, discuss the single
+oblique boundary problem. We do not need an exact dimension formula
+for its kernel. Rigidity for an interval of quasisymmetric levels
+does not imply the assertions below: each field here needs only two.
+
+Results. Keep ZC Section 14's hypotheses on the fields and moving
+surfaces, including the common neighborhood of the filled outer
+solid, but replace the reference cross sections as follows. In the
+open half-plane R>0 take two strictly nested closed disks with centers
+(R_i,Z_i) and radii r_i>0, i=1 inner, 2 outer. Thus R_2>r_2 and
+distance of centers plus r_1 is less than r_2. Revolve about the Z
+axis. Then ZC's conclusion (rigid motion and constant rescaling of
+B0 for all small parameters) holds:
+
+ (a) For EVERY fixed outer disk and Lebesgue-almost every inner
+     disk in the full three-parameter admissible set. In fact along
+     ANY real analytic path of admissible pairs starting at a
+     confocal pair, only countably many path parameters need be
+     excepted, finitely many on compact subintervals per fixed
+     azimuthal mode. This includes straight segments from a confocal
+     pair to any prescribed eccentric, vertically shifted pair.
+
+ (b) For ANY fixed smooth Jordan outer cross section compactly in
+     R>0, and an inner parallel curve at all but countably many
+     positive inward distances within a tubular collar. Assume the
+     outer curve has no open vertical segment. More generally the
+     inner limits may be any strictly nested smooth Jordan curves
+     without open vertical segments outside a meagre exceptional
+     set (in the smooth embedding topology). Even restricting the
+     inner curves to real analytic embeddings, the good choices
+     are dense in the induced smooth topology near each such
+     embedding, as shown below.
+
+The parameter of a path in (a) indexes limiting geometries, not
+field amplitudes. No analyticity of the actual quasisymmetric tori
+in the field amplitude and no third quasisymmetric level are needed.
+The exceptional set need not be empty. We neither exclude all
+nonconfocal pairs nor answer the question for individual fields
+outside these branches or general non-vacuum equilibria.
+
+1. Finite-dimensional space at a fixed outer boundary
+
+Let D be the open outer meridional disk or Jordan domain. Fix an
+integer m>=2. Use ZC's operators
+ L_m U = U_RR + U_R/R + U_ZZ - m^2 U/R^2,
+ q_U = U_R + m^2 U/R.
+Consider the real vector space E of solutions L_m U=0 analytic
+on a neighborhood of the closed D, satisfying q_U=0 on its boundary;
+identify them by restriction to D. We prove E is finite dimensional.
+
+Here is an elementary compactness argument to avoid assumptions on
+oblique tangencies. Put w=sqrt(R) U. Then Delta w=V w with smooth
+bounded V=(m^2-1/4)/R^2, and w_R=-(m^2-1/2)w/R on the boundary.
+We claim ||w||_{H^2(D)} <= C ||w||_{H^1(D)}. Indeed v=w_R satisfies
+Delta v=V v+V_R w. Its boundary trace has H^(1/2) norm controlled
+by ||w||_{H^1}, by the displayed boundary relation and trace theorem.
+The ordinary Dirichlet H^1 estimate for Delta, obtained by lifting
+the trace and testing the zero-trace remainder, gives
+ ||v||_{H^1} <= C(||w||_{H^1}+||v||_2) <= C' ||w||_{H^1}.
+Finally w_ZZ=V w-v_R. This proves the claim. Rellich compactness
+rules out an infinite H^1-orthonormal sequence of such w, proving
+finite dimensionality. This argument imposes no normal component
+lower bound. All q_U are real analytic in D. The map U -> q_U is
+injective on E: locally q_U=0 identically implies U=R^(-m^2) f(Z)
+and f''+m^2(m^2-1)f/R^2=0 on a rectangle, hence f=0. The same
+conclusions hold upon complexification.
+
+2. A collar seed on every outer domain
+
+The map U -> partial_nu q_U on the outer boundary is injective
+on E. To see this, form the adjacent solutions of ZC (6)-(8):
+ F_- = sqrt(R)(U_R+m U/R)/(m^2-m),
+ F_+ = sqrt(R)(U_R-m U/R)/(m^2+m).
+Then Delta F_+-=V_+- F_+- with V_+-=((m+-1)^2-1/4)/R^2,
+and F_- - F_+ = 2 sqrt(R) q_U/[m(m^2-1)].
+Their common boundary value is h=-U/sqrt(R). If the normal
+derivative of q_U also vanishes their normal derivatives agree.
+Thus by integration by parts their energies
+ integral_D (|grad F|^2 + V_+- |F|^2)
+with their respective potentials are equal. But F_- minimizes the
+minus energy for trace h, and V_+>V_->0. Substitution of F_+ into
+the minus energy forces F_+=0. Hence h=0 and U=0 by Dirichlet
+uniqueness. No sign condition on h is used.
+
+Write d=dim E and take a basis U_j. Ignore modes with d=0.
+There exist d boundary points x_i whose normal derivative evaluation
+matrix is invertible, since the evaluation rows span by injectivity.
+At x_i-t nu_i the matrix of q_{U_j} values is -t times this matrix
+plus O(t^2). Its determinant is therefore nonzero for small positive
+t, and real analytic for 0<t<the inward collar width: the points
+move on straight lines in D, even if the outer boundary is not
+analytic. Its zeros are discrete on that interval. Vanishing of q
+on the entire inner parallel would force a zero. Such parallels
+inherit the absence of vertical arcs since their tangents are parallel
+to the original ones. Taking the countable union over m proves the
+linear assertion for the first part of (b).
+
+For general inner curves the determinant of evaluations at d points
+of D is analytic on D^d and not identically zero, by injectivity of
+U -> q_U. At d distinct marked parameters on any smooth inner embedding
+the evaluation points can be varied independently in small balls by
+small smooth perturbations (use disjoint bumps). Thus nonzero determinant
+is open dense for that mode. Absence of vertical arcs is residual by
+testing nonconstancy of R on each rational subinterval. Baire proves
+the smooth version. For an analytic inner embedding, perturb it by
+ a + b cos(t) + c sin(t) + ... 
+with two-component trigonometric polynomials as follows, to avoid
+applying Baire to the analytic embeddings themselves. Fix a complex
+strip of positive width and use the real Banach space of Fourier
+coefficients with sum of moduli weighted by exp(width times |k|)
+finite, with reality symmetry. In an arbitrarily small ball about
+zero, strict nesting and embedding persist and any prescribed finite
+smooth neighborhood is respected. Each evaluation map onto d planar
+points is surjective on perturbations by trigonometric interpolation,
+so the same open dense conditions hold in that ball. Baire now gives
+analytic choices, which cannot have vertical arcs.
+
+3. Circular pairs and analytic paths
+
+For fixed circular D, choose a smaller confocal disk. By ZC Sections
+9-11 restriction of q_U to its circle is injective on E. In brief,
+in their shared conformal disk coordinate, both F's have the same
+outer trace. At each angular frequency k the radial equations are
+ f''+f'/r-k^2 f/r^2=4((m+-1)^2-1/4)f/(1-r^2)^2.
+The positive regular solutions normalized by r^|k| at zero have
+strictly increasing plus/minus ratio by the radial Wronskian.
+Thus transmission factors from outer to inner are strictly smaller
+for plus than minus. Equal inner traces force every outer coefficient
+zero. The filled domain guarantees regularity at the focal point.
+
+Choose d angles with invertible q evaluation matrix on that inner
+circle. Keeping the angles fixed and varying its center and radius
+gives a nontrivial real analytic determinant on the convex admissible
+set. Its zero set has measure zero. This already proves (a) for
+fixed outer disk, and a countable union suffices for all modes.
+
+For clarity we give the operator argument needed when BOTH disks
+move. Pull each outer disk back to the unit disk by translation and
+positive dilation. Use unknown w=sqrt(R) U in the fixed Hilbert
+space H^2 of that disk. Form the operator T into the product of L2
+in the disk, H^(1/2) on the outer circle, and L2 on the parametrized
+inner circle, recording
+  (Delta w - V w, w_R+(m^2-1/2)w/R on the outside,
+                  w_R+(m^2-1/2)w/R on the inside),
+with physical derivatives. For the moving inner trace one must NOT
+differentiate a general H^2 function analytically in the circle
+location. Instead, locally in the path parameter, first identify
+the disks by a smooth diffeomorphism which is the prescribed affine
+motion near each respective circle. In physical coordinates at the
+base parameter take identity plus the affine displacements multiplied
+by disjoint fixed smooth cutoffs equal to one near each circle.
+For small parameter changes this is a diffeomorphism by C^1 closeness,
+mapping both disks correctly. Compose with the fixed unit-disk chart.
+The pulled-back operator now has fixed traces, with coefficients
+real analytic in the parameter in every finite C^k norm by the
+chain rule and inversion near the identity.
+
+On the physical disk one has
+ ||w||_{H^2} <= C (||Tw|| + ||w||_{H^1}).
+Indeed in Section 1 the equation for v gains the R derivative of
+the bulk residual, bounded in H^(-1), and the boundary trace gains
+the outer residual. The formula for w_ZZ gains the bulk residual.
+These estimates hold weakly for H^2. Consequently the kernel is
+finite and the range closed: on the orthogonal complement of the
+kernel the compact H^1 term can be dropped by contradiction using
+Rellich and the estimate on differences. At the confocal seed the
+kernel is zero also in H^2: interior elliptic regularity suffices
+for radial separation, and F_+- in H^1 have their boundary Fourier
+traces by radial convergence in L2. Thus the same comparison applies.
+
+In each parameter chart T* T is a real analytic bounded self-adjoint
+family, invertible on the kernel complement at the chart center by
+the closed range estimate. That block stays invertible nearby.
+Eliminating it leaves a finite square analytic Schur complement on
+the center kernel; singularity of its determinant is equivalent to
+a nonzero kernel of T. Hence locally bad parameters are either all
+or isolated. The interior of the bad set is also relatively closed
+by this alternative, and is empty on a connected path containing
+the good seed. This proves discreteness per mode, including local
+finiteness on compact portions of the analytic path. The straight
+segments asserted in (a) stay admissible by convexity.
+
+4. Passage to actual fields
+
+For completeness, apply the normalization in ZC Sections 13-16
+at any circle R=c,Z=Z0 inside the outer solid, using Z-Z0 in
+the tilt formulas. The four odd half-turn differences of the
+azimuthal and vertical components at angles 0 and pi/2 have
+invertible derivative on transverse translations and tilts
+(determinant -c^(-6) in ZC's order). The analytic implicit function
+theorem kills them by a small rigid motion; rescale the circulation
+to 2 pi. Work on a slightly enlarged solid in the common neighborhood.
+If there is a first nonzero normalized Taylor perturbation H, it is
+the gradient of a single-valued harmonic potential by zero circulation.
+On each moving torus the coframe condition implies
+ d_S(B.grad |B|) wedge d_S |B|=0
+as in ZC Section 5. Divide by the leading parameter power; since
+B0.grad |B0| vanishes identically, C1 convergence gives the wedge
+of the differential of its first variation with d_S(1/R) equal to
+zero. The meridional R derivative along the curve is nonzero on a
+dense set by absence of vertical arcs. Thus the variation is
+azimuthally constant everywhere on both surfaces. Its m-th harmonic
+is -q_U/R^2 for harmonic potential coefficient U, with L_m U=0.
+The above injectivity eliminates m>=2; conjugation handles negatives.
+For m=1, L_0 q_U=0 with zero outer data gives q_U=0, so locally
+U=(A+BZ)/R and globally the same by continuation. These are just
+the four infinitesimal motions removed by normalization.
+
+For the mean potential U0 integrate B.grad U0 on the solid enclosed
+by the moving outer torus. The integral vanishes by tangency and
+divergence freedom, and B0.grad U0=0 pointwise. Divide by the leading
+power and pass to the limit (C1 normal graphs give convergence in
+volume) to obtain integral |grad U0|^2=0 on the limiting solid.
+This contradicts nonzero H. Analyticity and undoing the normalization
+give the claimed rigidity, with the rotation identity extending on
+any connected analytic continuation domain.
