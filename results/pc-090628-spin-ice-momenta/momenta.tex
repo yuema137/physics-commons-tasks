@@ -1,0 +1,198 @@
+\documentclass{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\F}{\mathrm F}
+\newcommand{\prior}{\href{https://github.com/JD-AI-Research-Labs/physics-commons-pc90628/blob/e50911a5772ed6d0191f770153054324fd4e2837/proof.md}{the fixed counting proof}}
+\title{A volume of low-energy states at every translation character of weak quantum spin ice}
+\author{}\date{}
+\begin{document}
+\maketitle
+In the \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/5024}{full periodic spin-ice problem}
+let $N=4n$ be the spin count and $G$ the primitive translation
+group of order $n$ on the torus. For every sufficiently small fixed
+$\lambda>0$, all sufficiently large even lengths, every magnetization
+sector attaining the ground energy and \emph{every} character of $G$,
+there are at least $cn$ eigenvectors in that sector and character in
+\[
+                 (E_0,E_0+C J_{zz}\lambda^3].
+\]
+Here $c,C>0$ and the length threshold are absolute. In particular
+the zero character also has this many states after deleting the
+entire ground space. This resolves momentum coverage, not the
+inverse-length gap.
+
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/5700}{The extensive counting result}
+and \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/5896}{the stronger counting theorem}
+give, respectively, extensive and multi-excitation counts at
+volume-independent cubic scales. The latter gives
+$\exp[c m\log(N/m)]$ within $CmJ_{zz}\lambda^3$ but does not
+require any specified momentum to occur. Total counts allow entire
+momentum regions to be absent. We use its local dressing, not a
+postulated ring Hamiltonian. The additional ingredient is a
+uniform rank bound for Fourier-transformed two-spin tests; a single
+spin wave can have a vanishing commutator at small momentum.
+
+\section{Local inputs}
+Use $J_{zz}=1$ and the geometry of \prior, sections 1--3:
+the spins are diamond edges, labelled by a cell in $G$ and one of
+four directions. This works with either cubic or primitive periods.
+In a minimizing sector the physical ground vector $\psi$ is strictly
+positive and unique there by connected exchanges. It is translation
+invariant. Use the real symmetry-preserving transformation $U$ of
+that proof and $\Omega=U\psi$, $\widetilde H=UHU^*$.
+Write $Z_i=2S_i^z$ and $X_h$ for the alternating hexagon flip,
+zero on nonalternating strings. We use
+\[
+ \widetilde H=\tfrac12\sum_t Q_t^2+\mathrm{const}
+ -12\lambda^3\sum_h X_h+F+R,\quad Q_t=\sum_{i\ni t}S_i^z .
+\]
+In $\Omega$ the probability of $Q_t\ne0$ is $O(\lambda^3)$
+at each tetrahedron and $\sum_h\av{X_h}\ge N/72$.
+There are $N$ rings. Choose a translation orbit with expectation
+at least $1/72$. Write its flips as $X_x$, $x\in G$, indexing by
+one marked direction so the two edges of this direction in the
+ring are $x,x+d$; they carry opposite signs when flippable.
+Here $d$ is a difference of distinct diamond directions, of order
+growing with $L$. Below $Z_x$ denotes this direction only.
+Since $\|U X_x U^*-X_x\|\le C\lambda$ by the local generators,
+$\av{\psi,X_x\psi}\ge v$ for an absolute $v>0$.
+
+We spell out a consequence of the local expansion used below.
+If $O=n^{-1/2}\sum_x\chi(x) O_x$ for a character $\chi$,
+with $O_x$ translates of a bounded operator on at most a fixed
+number of spins, commuting with every $Q_t$, then
+\[
+ \av{\Omega,[O^*,[\widetilde H,O]]\Omega}\le C\lambda^3 .       \tag{1}
+\]
+The support diameter need not be bounded. Indeed for any term
+on $Y$ only $O(|Y|^2)$ translated pairs contribute, since the
+inner support must meet $Y$ and the outer must meet their union.
+The ring terms therefore suffice at their stated order, and
+$\sum_Y |Y|^2\|R_Y\|\le Cn\lambda^4$ follows from the series in
+section 2 of \prior: a term at commutator depth $j$ has size
+$O(j+1)$ and the extra polynomial is summable in the geometric
+estimate. For $F$, group the connected paths through order three
+by their touched tetrahedra, assigning the scalar returns and
+hexagon subtractions to the same paths. On a defect-free input
+there, each two-step reversal is subtracted using its initial
+opposite-spin indicator (four legal pairs per ice tetrahedron);
+each triangular return uses its legal initial string (eight routes
+per ice tetrahedron); the twelve hexagon routes are subtracted
+on their alternating strings. Any difference of the summed
+diagonal subtractions from the scalar is supported on defective
+tetrahedra. Thus the remaining bounded-range terms of norm
+$O(\lambda)$ have a local defect projector on both sides:
+the filtered paths preserve the sum of the touched charge squares,
+and each subtraction preserves all charges. Their incidence is
+bounded. The projectors commute with both tests, so each contributing
+expectation costs $O(\lambda)\,O(\lambda^3)$. This proves (1).
+The same series starting at one fixed support gives the local
+$O(\lambda)$ conjugation estimate used above, also for a union
+of a bounded number of separated sites.
+
+\section{The mixed matrix}
+Fix any $\chi$, including the trivial character. Use displacements
+$r\in I=G\setminus\{0,d,-d\}$ and put
+\begin{align*}
+ A_r&=n^{-1/2}\sum_y\chi(y) Z_y Z_{y+r},\\
+ D_{xr}&=Z_{x+r}-\chi(d)Z_{x+d+r}
+       +\overline{\chi(r)}(Z_{x-r}-\chi(d)Z_{x+d-r}),\\
+ B_r&=n^{-1/2}\sum_x\chi(x)D_{xr} Z_x X_x .
+\end{align*}
+The entries of $D_x$ are diagonal and avoid the two marked spins
+of $X_x$, hence commute with it. Both tests satisfy (1), preserve
+the sector and have the same momentum (inverse character under
+active translation). For either real invariant vector
+$\omega=\Omega,\psi$, define the column matrices
+$W_r=A_r\omega$, $V_r=B_r\omega$. Then
+\[
+ (W^*V)_{rs}=\av{\omega,D_{0r}^*D_{0s}X_0\omega}=:M(\omega)_{rs}.
+                                                               \tag{2}
+\]
+Indeed $A_r$ is transpose symmetric and $B_s$ transpose skew,
+so one takes half the expectation of $[A_r^*,B_s]$.
+Only terms with one of the two marked spins contribute, with
+$Z_{x+d}X_x=-Z_xX_x$. Translation then gives (2).
+In the physical state this is a positive Gram matrix under the
+unnormalized edge weight $\psi(z)\psi(X_0z)$ on flippable
+configurations $z$ (here $X_0z$ means the flipped string).
+Moreover
+\[
+ \|M(\Omega)-M(\psi)\|_1\le C\lambda n                          \tag{3}
+\]
+in trace norm: in (2) use columns $D_{0r}\omega$ and
+$D_{0s}X_0\omega$, of Frobenius norm $O(\sqrt n)$.
+Pulling back by $U^*$ changes each column from the physical one
+by $O(\lambda)$, and apply Schatten Cauchy--Schwarz.
+
+\section{No low-dimensional concentration of the edge Gram matrix}
+For some absolute $\epsilon,\gamma>0$, every orthogonal projection
+$Q$ on the index space of codimension at most $\epsilon n$ satisfies
+\[
+                   \tr Q M(\psi)\ge\gamma n .                  \tag{4}
+\]
+Write $D_x$ as a row, and fix a small constant $a>0$.
+Suppose the trace is below $\gamma n$. Let $f_x$ be a diagonal
+cutoff of $\|D_x Q\|_2/(a\sqrt n)$, one up to one, zero from
+two onwards, linearly interpolated. It commutes with $X_x$.
+By positivity of the edge weights, translation invariance and
+Markov's inequality,
+\[
+ \av{\psi,f_x^2 X_x\psi}\ge v-\gamma/a^2\ge v/2
+\]
+if $\gamma\le va^2/2$. Set $T_x=f_x^2 X_x$. Squaring the sum
+and using translation invariance gives
+$\sum_y\av{\psi,T_0 T_y\psi}\ge nv^2/4$.
+Each summand is nonnegative by entrywise positivity. Exclude the
+boundedly many $y$ where rings meet or
+$\{y,y+d\}$ intersects $\{-y-d,-y\}$ or $y+d\notin I$;
+the doubling map has bounded kernel on these three-dimensional
+periodic groups. For every remaining $y$, flipping $X_y$ changes
+only boundedly many entries of $D_0$, so
+$\|[f_0,X_y]\|\le C/(a\sqrt n)$. Dropping $f_y^2$ entrywise
+and moving one $f_0$ across gives, with $\phi=f_0\psi$,
+\[
+ \sum_{y\ {\rm remaining}}\av{\phi,X_0 X_y\phi}
+ \ge nv^2/4-O(1)-C\sqrt n/a\ge nv^2/8                          \tag{5}
+\]
+for large enough $n$. No independence of the two flips is assumed.
+
+Form $W'_r=D_{0r}\phi$ and $V'_{y+d}=Z_{y+d} X_y X_0\phi$ on remaining
+indices $y$, padding other columns of $V'$ by zero. The matrix
+$J=(W')^*V'$ has bounded operator norm: its entry is half the
+expectation in $\phi$ of $[D_{0r}^*,Z_{y+d} X_y X_0]$ by skew
+symmetry, hence vanishes unless a listed spin in $D_{0r}$ is
+$y$ or $y+d$. Each row and column has boundedly many such
+entries of bounded size. For $r=y+d$ the reflected terms miss
+both spins, and $y+2d$ misses them too. Only the unit coefficient
+at $y+d$ contributes, so $J_{y+d,y+d}=\av{\phi,X_yX_0\phi}$
+even if $\chi(d)=-1$. Thus (5) gives $\tr J\ge nv^2/8$. But
+\[
+ |\tr J|\le\epsilon n\|J\|+
+ \|W'Q\|_{\F}\|V'\|_{\F}\le C\epsilon n+2an,
+\]
+since $\phi$ is supported where $\|D_0 Q\|_2\le2a\sqrt n$.
+Choose $a,\epsilon$ small in terms of $v$ and then $\gamma$
+as above. This contradiction proves (4) uniformly in momentum.
+
+\section{Returning to the full spectrum}
+Use $W,V$ for $\Omega$. For $\lambda$ sufficiently small (3)--(4)
+give $\operatorname{Re}\tr QW^*V\ge\gamma n/2$.
+Let $P$ project in the chosen sector and momentum onto energies
+through $E_0+K\lambda^3$, including ground states. If its rank
+is at most $\epsilon n$, take $Q$ projecting onto $\ker(PW)$.
+By (1), whose left side is the sum of two nonnegative energy
+forms on $O\Omega$ and $O^*\Omega$, both
+$\|(1-P)W\|_{\F}^2$ and $\|(1-P)V\|_{\F}^2$ are at most $Cn/K$
+within this sector and momentum. Hence
+\[
+ |\tr QW^*V|\le\|(1-P)WQ\|_{\F}\|(1-P)V\|_{\F}\le Cn/K ,
+\]
+impossible for a sufficiently large absolute $K$. Removing the
+at most one ground vector in the sector and undoing $U$ proves
+the assertion. Other ground sectors are orthogonal by magnetization.
+The argument does not force the bottom of any of these windows
+to approach zero at fixed coupling.
+\end{document}
