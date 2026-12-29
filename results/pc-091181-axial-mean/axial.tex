@@ -1,0 +1,171 @@
+\documentclass{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\norm}[1]{\|#1\|}
+\title{A cubic saturation test for the magnetic ball}
+\author{}\date{}
+\begin{document}
+\maketitle
+For the free-boundary energy of
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/10641}{the question}
+I get the following partial result:
+\[
+ 0<q\le .53,\qquad m\in H^1(B;S^2)\text{ nonconstant},\qquad E_q(m)\le1
+ \quad\Longrightarrow\quad |\av{m_3}|<.73.
+\]
+In particular this holds for all nonconstant minimizers at first
+coexistence. This reduces the earlier $.80$ bound but does not
+prove exact cancellation. The main changes are to test odd saturation
+against a cubic rather than the first mode itself and to charge the
+largest singular value of the first-mode matrix to the stray field.
+
+\section{Inputs and normalization}
+Use volume averages and normalized norms. I use
+\href{https://github.com/DelicateNorman/curling-line-coexistence/blob/3445ab80f3539ba0bb977ff24b59107208626632/proof.md}{Zhang and Cui, Sections 3--8, 14--15}
+for the first modes, magnetostatic test and coexistence at
+$0<q_*<.53$, and
+\href{https://github.com/fykuang02/open-problem/blob/99812cdc83d0be33679fe2162623944d827b8e85/problems/PC-91181/README.md}{Kuang, Section 1, (1)--(3)}
+for the parity estimates. Specifically, decompose
+$m=a+W+U+O$, with mean $a$, first Neumann projection $W=L\Phi$,
+and remaining even and odd parts $U,O$ under inversion.
+The entries of $\Phi$ are orthonormal, proportional to
+$j_1(\sqrt{\lambda}|x|)x_i/|x|$, with $|\Phi|\le2$.
+Write $M=\norm W=|L|_F$, $T=\norm{W_3}$, $b=|a_3|$.
+The inputs are
+\begin{align*}
+ |\operatorname{sym}L|_F^2&\le 3D(m-a)+.08\norm O^2,\\
+ |a_\perp|^2+\alpha\norm{U_\perp}^2+\beta\norm{U_3}^2+
+ 3\norm{O_\perp}^2+2\norm{O_3}^2+3D(m-a)/q&\le T^2,
+ \qquad \alpha=1.374,\quad\beta=.374 .
+\end{align*}
+These use the whole-space projection, including its exterior cost.
+If $T=0$, only $a+W$ remains and angular averaging saturation gives
+$|a|^2+M^2|\Phi|^2/3=1$ at almost every radius, forcing $M=0$.
+Thus $T>0$. Define
+\[
+ (w,r,s,y,z)=T^{-1}(|a_\perp|,\norm{U_\perp},\norm{U_3},
+ \norm{O_\perp},\norm{O_3}),\quad
+ e=w^2+\alpha r^2,\quad t=T/M,
+\]
+\[
+ h^2=3D(m-a)/(qT^2)+3y^2+.151z^2,\qquad X=1-h^2-1.849z^2.
+\]
+In particular $e+\beta s^2\le X$,
+$\sigma=|\operatorname{sym}L|_F/T$ satisfies
+$\sigma^2\le .53(h^2-2.84y^2)$, and
+\[
+ (1-b^2)/M^2\ge 1+t^2(z^2+e/\alpha+s^2).
+ \tag{1}
+\]
+
+\section{A direction-sensitive test}
+Let $\psi=W_3/T=\xi\cdot\Phi$ with $|\xi|=1$, and put
+$P=\norm{W_\perp}$ and $J=|(L\xi)_\perp|$.
+For the singular values $d_1\ge d_2\ge d_3$ of $L$,
+$\sqrt2|\operatorname{skew}L|_F\le d_1+d_2$ by the singular-value
+trace inequality applied to $L$ and its skew part (the two nonzero
+singular values of a nonzero skew part coincide).
+Hence $(d_1-d_2)^2\le2|\operatorname{sym}L|_F^2$.
+Multiplying the difference by $d_1+d_2\le\sqrt2 M$ gives
+\[
+ J^2+T^2\le d_1^2\le M^2/2+M T\sigma.
+ \tag{2}
+\]
+Take
+\[
+ f=\psi(1-\psi^2/10)/c,\qquad c=1-\av{\psi^4}/10 .
+\]
+Its first-mode projection is $\psi$ by axial symmetry and normalization.
+The moment check below gives
+\begin{align*}
+ \norm{f-\psi}&<.117,\quad \norm f_\infty<1.511,\quad
+ \norm{f\psi-1}^2<.749,\\
+ \norm{(f\psi-1)f-\av{(f\psi-1)f\psi}\psi}&<.68,\qquad
+ \norm{fW_\perp-\av{fW_\perp}}^2\le .749 P^2.
+\end{align*}
+Consequently
+$\norm{f\psi-1+fO_3/T}^2\le V=.749+1.36z+2.284z^2$:
+in the cross term use $O_3\perp\psi$.
+
+Average $f(a+U)\cdot(W+O)=0$, the odd saturation equation.
+The axial mean term has modulus at least $bT(1-.117z)$.
+For the transverse mean use $\av{fW_\perp}=(L\xi)_\perp$ and
+$O_\perp\perp\psi$. For the $U$ terms subtract constants before
+applying Cauchy--Schwarz. Dividing by $T$ gives
+\[
+ b(1-.117z)\le w(J+.117yT)+r(\sqrt{.749}P+1.511yT)+sT\sqrt V .
+\]
+Combining $w,r$ by weighted Cauchy--Schwarz and the triangle
+inequality, using $.117^2+1.511^2/\alpha<1.30^2$, yields
+\[
+ (b/M)(1-.117z)\le\sqrt e\, A+st\sqrt V,\qquad
+ A=M^{-1}\sqrt{J^2+.749P^2/\alpha}+1.30yt .
+\]
+For each positive $u$ the tangent bound on the square root and (2)
+give
+\[
+ A\le A_u=
+ \frac{u^2+1.046-1.545t^2+
+ th\sqrt{.53+(2.60u)^2/2.84}}{2u}.
+ \tag{3}
+\]
+Indeed $.545<.749/\alpha<.546$ and
+$\sigma+2.60uy\le h\sqrt{.53+(2.60u)^2/2.84}$.
+
+If $X=0$ then $b=0$. Otherwise put $D_0=1+t^2z^2$.
+In (1) replace $D_0$ below by $D_0(e+\beta s^2)/X$,
+then use weighted Cauchy--Schwarz in the last two terms of the
+mean estimate. With $A_*=\min_{i=1,\ldots,10}A_{i/10}$ this gives
+\[
+ \frac{b^2(1-.117z)^2}{1-b^2}\le
+ \frac{X A_*^2}{D_0+t^2X/\alpha}
+ +\frac{Xt^2 V}{\beta D_0+t^2X}.
+ \tag{4}
+\]
+The right side is strictly below
+$(5329/4671)(1-.117z)^2$ on the feasible domain, as certified
+next, proving the claim.
+
+\section{Rational verification}
+Run \texttt{python3 -I -B axial.py}. The only inputs to the moment
+calculation are the first root identification above and $|\psi|\le2$.
+In the variable $\lambda$, bracket the first root of the derivative
+of $j_1$ by $4.332958,4.332960$ and bisect 14 times, using the
+alternating bounds through indices 11 and 12 as in Zhang and Cui,
+Section 5. With the midpoint $\lambda_0$, integrate powers of
+\[
+ g(r)=r\sum_{j=0}^{12}c_j r^{2j},\quad c_0=1,\qquad
+ c_j=-\lambda_0 c_{j-1}/[2j(2j+3)] .
+\]
+The exact unnormalized profile has the infinite series at $\lambda$.
+Both profiles lie in $[0,1]$ by alternation. Their uniform difference
+is less than $10^{-10}$: the omitted tail is below $10^{-12}$,
+and the finite sum has parameter derivative bounded by
+$\sum j|c_j|/\lambda<1$ using the upper bracket for the numerator.
+For $1\le k\le7$, the raw moments are
+$3\int_0^1g^{2k}r^2\,dr/(2k+1)$ with error below $10^{-10}$,
+since $2k/(2k+1)<1$. Divide by the $k$th power of the raw second
+moment to enclose $\av{\psi^{2k}}$.
+
+The script uses $N=\av{f^2}$, $A'=\av{f^2\psi^2}$,
+$B'=\av{f^2(\eta\cdot\Phi)^2}$ for a unit $\eta\perp\xi$.
+For $B'$ replace each $\av{\psi^{2k}}$ in $A'$ by
+$\av{\psi^{2k}}/(2k-1)$ by angular integration. The transverse
+variance per unit squared row length is a convex combination of
+$A'-1$ and $B'$ by reflection. The projected cubic-product norm
+squared is $\av{f^4\psi^2}-2\av{f^3\psi}+N-(A'-1)^2$.
+Finally $\max_{|x|\le2}x^2(1-x^2/10)^2=40/27$.
+
+For (4) the script subdivides the unit cube in $(t,z,h)$ dyadically.
+Bound $X$ above at the lower corner; both fractions increase in $X$.
+Use lower endpoints in $D_0$ and the other denominator occurrences
+of $t$, upper endpoints in $V$ and the positive numerator factors.
+In (3) take the lower endpoint for the negative square and upper
+endpoints for the product, rounding the radical up by integer square
+root on the $2^{-18}$ grid. An upper bound $A_*\le0$ is infeasible
+or zero (in fact $J=P=0$ would require $t=1$); to avoid any
+boundary ambiguity the implementation rounds each tangent strictly
+up before discarding such boxes. All final comparisons use rational
+arithmetic. The cover has 45914 terminal boxes.
+\end{document}
