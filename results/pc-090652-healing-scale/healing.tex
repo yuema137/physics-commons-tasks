@@ -1,0 +1,210 @@
+\documentclass{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,d}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title{Canonical coherence and exchange paths at the healing scale of the planar hard-disk gas}
+\author{}\date{}
+\begin{document}
+\maketitle
+Use the hard disks, joint canonical limits and units of the
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/5018}{question}.
+Set
+\[
+ D=|\log(na^2)|,\quad A=\log D,\quad
+ T=\tau\,4\pi n/A,\quad \xi=\sqrt{D/n},
+\]
+with $\tau>0$ fixed. Here $\xi$ denotes the healing length scale,
+without a numerical prefactor. At zero twist consider three numbers:
+\begin{itemize}
+\item $g(R)$, the one-body density matrix at displacement $Re_1$
+divided by $N/L^2$, equivalently the expected per-particle
+$\cos(Rp_1)$ in momentum space;
+\item $l(R)$, the expected fraction of particles in permutation
+cycles of length $k$ with $k\beta>R^2$, $\beta=1/T$;
+\item $b(R)$, the expected fraction in cycles whose continuous
+concatenated Brownian path has torus diameter greater than $R$.
+\end{itemize}
+The latter two refer to the actual interacting canonical path law,
+not independent loops. All limits below take the joint thermodynamic
+limit first (both lower and upper envelopes), then $na^2\downarrow0$.
+For any of the three observables $u$, if
+$R^2 n=D^{s+o(1)}$, $0<s\le1$, and $R/\xi\to0$, then
+\[
+ u(R)\longrightarrow (1-\tau s)_+ .                               \tag{1}
+\]
+At $R=c\xi$, for each fixed $0<c\le1$, all limiting values satisfy
+\[
+ (1-\tau)_+-C_\tau c^2\ \le\ u(c\xi)\ \le\ (1-\tau)_+.            \tag{2}
+\]
+Thus below the proposed leading temperature, a positive fraction
+of particles take part in exchanges extending across a small
+\emph{fixed} multiple of the healing length, and there is positive
+normalized coherence there. At and above it all three vanish in
+the dilute limit at every such multiple. This distinguishes the two
+sides without a finite-size choice of $L$ tied to dilution.
+
+\paragraph{Scope and inputs.}
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/5688}{Qian}
+proved the high-temperature helicity upper threshold
+$4\pi n/(A-3\log A-6)$, using canonical loop insertion.
+\href{https://arxiv.org/abs/0904.0050}{Seiringer and Ueltschi}
+give a high-temperature grand-canonical correlation bound.
+I use the hard-disk free-energy upper bound of
+\href{https://arxiv.org/abs/2002.08281}{Mayer and Seiringer, Theorem 1}
+to control two relative entropies. The new point is to obtain
+low-temperature spatial and cycle lower bounds, including
+the diameter rather than just the duration, at the same scale.
+These are not helicity bounds. In particular, a cycle crossing
+$c\xi$ need not wind even once around the box. Neither a positive
+$\Upsilon_-$ interval nor the matching lower thresholds follow.
+
+\section{Two ideal reference measures}
+Scale lengths by $\sqrt n$ and energies by $n$, so henceforth
+$n=1$, $V=L^2$, $\beta=A/(4\pi\tau)$ and $\xi=\sqrt D$.
+Use ideal fugacity $z=1-e^{-4\pi\beta}=1-D^{-1/\tau}$, giving
+infinite-volume ideal density one. Write $\Xi_0$ for the ideal
+grand partition function and $Z_N$ for the hard-core canonical one.
+In either comparison below the relative entropy of the interacting
+law with respect to the reference is
+\[
+ H=\log\Xi_0-N\log z-\log Z_N,\qquad
+ \limsup H/V\le C_\tau\beta/D .                                    \tag{3}
+\]
+For the quantum comparison embed the hard-core state by zero
+extension in ideal bosonic Fock space. The free kinetic form agrees
+on the extended form domain, so tracing the log of the ideal
+grand-canonical state against this state gives the identity by
+cancellation of the kinetic expectation. Translation and inversion
+invariance give the momentum formula for $g$; the reduced kernel
+is continuous by absolute summability of its occupation series.
+
+For the path comparison the reference is a Poisson process of
+independent torus loops, intensity for length $k$ equal to
+$z^k V h_{k\beta}(0)/k$ times the law of a uniform-root bridge of
+duration $k\beta$ for generator $\Delta$; $h$ is the torus heat
+kernel. Condition on total particle number $N$ and no contacts at
+equal strand times, including within each cycle. The probability
+is $z^N Z_N/\Xi_0$ by killed Feynman--Kac and the permutation cycle
+sum (see also
+\href{https://github.com/QingyunQian/OpenProblemHunter/blob/cf66754bc948b060ee6dd944691cd3a0c6e66a3b/problems/PC-090652-result/proof.md}{the earlier proof, Section 1}).
+This gives (3)'s identity directly.
+
+For the inequality in (3), the first two terms divided by $V$
+tend to minus $\beta$ times the ideal canonical free energy density
+by the ideal Legendre formula. The cited upper theorem costs at most
+$C_\tau/D$ in free energy density, since the hard-disk scattering
+length is its exclusion distance. In detail, the ideal term in
+that theorem is at density $r_*=\min(1,A/(4\pi\beta))$.
+If $r_*<1$, the excess over the ideal term at density one is
+$-\beta^{-1}\int_{r_*}^1\log(1-e^{-4\pi\beta r})\dd r
+\le C/(\beta^2 D)$ by the ideal chemical potential formula.
+Even a fixed-density version
+suffices: rescale to side $\sqrt N$, multiplying $\beta$ by $N/V$
+and the exclusion distance by $\sqrt{N/V}$. For fixed $D$ both
+rescaled parameters are eventually bounded above by their targets
+times $1+\epsilon$. Increasing either decreases the partition
+function by positivity of energies and form-domain inclusion.
+Apply the theorem there and let $\epsilon\downarrow0$, using
+continuity of the ideal term and the uniform dilute upper estimate.
+
+For any observable $X$ used below, the entropy inequality gives
+\[
+ |\E X-\E_0 X|\le
+ \frac{H+\max_\pm\log\E_0\exp(\pm\lambda(X-\E_0 X))}{\lambda}.
+                                                                    \tag{4}
+\]
+Here $\E_0$ is the relevant ideal reference. In the quantum case
+the observables commute with the reference state, so this follows
+also by measuring occupations and classical relative entropy
+monotonicity. All normalizations by $V$ instead of $N$ below
+are equivalent in the prescribed first limit.
+
+\section{Coherence}
+Put $K=R^2/\beta$, which diverges in all cases of interest.
+Take $X=\sum_p w(p)n_p$ with $w(p)=1-\cos(Rp_1)$, where $n_p$
+is the occupation. For $0<\lambda=b_0/K$ with a sufficiently
+small absolute constant $b_0$, both centered log moments in (4)
+divided by $V$ have thermodynamic upper bound $C\lambda^2 K/\beta$.
+Indeed for independent geometric occupations the second derivative
+of the log moment at $t$ is
+\[
+ \sum_p w(p)^2\frac{z e^{-\beta p^2+t w(p)}}
+ {(1-z e^{-\beta p^2+t w(p)})^2}.
+\]
+Since $w\le 2\min(1,K\beta p^2)$, for $|t|\le\lambda$ the exponent
+is at most $-\beta p^2/2$. In the limiting integral with
+$u=\beta p^2$ the bound follows from
+$\int_0^1\min(1,Ku)^2u^{-2}\dd u=O(K)$ and an exponential tail;
+the zero mode contributes zero. Consequently the discrepancy in
+$g(R)$ from its thermodynamic ideal value is at most
+\[
+ C_\tau R^2/D+C/\beta                                             \tag{5}
+\]
+in either envelope. The ideal value by the heat kernel series is
+\[
+ \frac1{4\pi\beta}\sum_{k\ge1}\frac{z^k}{k}e^{-K/(4k)}
+ =\frac1{4\pi\beta}\sum_{k>K}\frac{z^k}{k}+O(1/\beta).
+\]
+Indeed the errors below and above $K$ are summable uniformly by
+dyadic grouping and $1-e^{-u}\le u$. The tail equals
+$(1-\tau s)_++o(1)$ whenever $\log K/A\to s$, since $z^k$ can
+be replaced in the harmonic sum by $\mathbf1_{k\le D^{1/\tau}}$
+with bounded absolute summed error.
+
+For the upper bound at fixed $c$ remove the constant error in (5)
+as follows. Fix $0<q<1$ and use (4) for the signed weight
+$\cos(Rp_1)\mathbf1_{\beta p^2\ge D^{-q}}$ and also for the
+indicator alone. The same moment proof with $K$ replaced by $D^q$
+gives $o(1)$ discrepancies. The ideal mass on this region tends to
+$\min(\tau q,1)$ by integrating $(z^{-1}e^u-1)^{-1}/(4\pi\beta)$
+from $D^{-q}$ to infinity. Its cosine integral tends to zero:
+the angular average of $\cos(y\cos\theta)$ tends to zero by
+Riemann--Lebesgue, uniformly here since $y\ge R D^{-q/2}/\sqrt\beta
+\to\infty$. Bound the remaining contribution by the remaining
+particle density and let $q\uparrow1$. This proves the upper bound.
+Nonnegativity follows from the positive untwisted heat kernel.
+
+\section{Duration and spatial extent}
+Now $X$ counts particles in short cycles ($k\le K$), or in
+confined cycles (diameter $\le R$). Write $P_k$ for the corresponding
+free bridge probability, including the deterministic duration case.
+For $L>8R$,
+\[
+ h_{k\beta}(0)P_k\le\frac{C}{k\beta}
+ \begin{cases}1& k\le K,\\ e^{-b k/K}&k>K,\end{cases}              \tag{6}
+\]
+with $b>0$ absolute. For the second case a confined bridge stays
+in the ball of radius $R$ about its root and hence inside the
+embedded open ball of radius $2R$. Bound the killed diagonal
+kernel by the free diagonal at half the time times the exponential
+of minus half the time times the first Dirichlet eigenvalue,
+which scales as $R^{-2}$. For short times use the free image sum.
+Thus for $\lambda=b_1/K$ with $0<b_1<b$ the Poisson formula
+and $e^y-1-y\le y^2 e^{|y|}/2$ give
+\[
+ V^{-1}\log\E_0 e^{\pm\lambda(X-\E_0 X)}
+ \le \tfrac12\lambda^2\sum_{k\ge1}k z^k h_{k\beta}(0)P_k e^{\lambda k}
+ \le C\lambda^2 K/\beta .
+\]
+The discrepancy of either complementary fraction from its ideal
+value is therefore again bounded by (5).
+
+In the first limit the ideal short particle density is
+$(4\pi\beta)^{-1}\sum_{k\le K}z^k/k$. The confined density differs
+from this by $O(1/\beta)$: the long confined tail is controlled by
+(6), while for $k\le K$ a planar bridge has probability at most
+$C e^{-b'K/k}$ of diameter exceeding $R$ by the one-dimensional
+bridge reflection estimate on each coordinate. For these finitely
+many lengths the torus bridge lifted at its root has vanishing
+probability of a nonzero endpoint image as $L\to\infty$, and
+projection cannot increase diameter. Both error sums are bounded
+before multiplication by $1/\beta$. This proves (1) and the lower
+part of (2) for cycles. For the upper part use monotonicity in $R$
+and (1) at $R=\sqrt D/A$, smaller than $c\xi$ eventually.
+
+These estimates use the fixed-density thermodynamic limit throughout.
+They do not control paths of diameter comparable to $L$ or
+cancellation between different windings in $T\E W_1^2$.
+\end{document}
