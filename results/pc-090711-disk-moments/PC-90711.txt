@@ -1,0 +1,227 @@
+Subquadratic displacement moments in the dilute equilibrium hard-disk gas
+PC-90711, partial result, version 1
+
+[1] https://github.com/OpenRSI-Foundation/physics-commons/issues/5689
+[2] F.-Y. Kuang, https://github.com/OpenRSI-Foundation/physics-commons/issues/10363
+https://github.com/fykuang02/open-problem/blob/c7196c8324efc993207572f11592a2825a62536d/problems/PC-90711/README.md
+[3] R. K. Alexander, doi:10.1007/BF01608728 (regular dynamics as in [1]).
+
+Use exactly the infinite Palm dynamics of [1] and let X(t) be the
+tagged horizontal displacement. For every fixed 1<p<=2, uniformly
+for all sufficiently small n>0, all a>=0 and T>=1/n,
+
+ (T^{-1} int_a^{a+T} E |X(t)|^p dt)^{1/p}
+       >= c_p [1/n + sqrt(log(T sqrt(n))/n)].                 (1)
+
+In particular at any such fixed density the time-averaged moments
+of every order strictly above one grow without bound. The second
+moment conclusion in [2] alone does not imply this: a second moment
+can grow on tails invisible to a given lower moment. Neither (1)
+nor the argument decides divergence of MSD(t)/t or excludes a
+finite positive diffusion constant.
+
+I use the contact-compatible momentum construction of [2]. The
+new estimate is higher integrability of its equilibrium derivative,
+including the velocity-contraction trace. We use insertion differences
+and a low-activity variance inequality, rather than estimating the
+trace by absolute summation. All constants below are independent
+of density and of the window. We may use n<=z<=2n for small n.
+
+1. A static inequality and a summation bound.
+
+Under the reduced Palm law (tag fixed at zero), for a bounded local
+position function H, write D_x H for its change upon adding x when
+allowed, and zero otherwise. Then
+
+          Var H <= (1-pi z)^{-1} z int E |D_x H|^2 dx.         (2)
+
+Here is a proof to specify the input. First take a bounded box with
+the unit exclusion around the tag removed and empty exterior. Use
+births at rate z dx when allowed and deaths at rate one per point,
+with generator L. The Gibbs weights z^k/k! on allowed tuples give
+detailed balance and -E H LH=z int E |D_x H|^2 dx. For clarity
+write b_x=z times the allowed indicator, and use ordinary insertion
+differences delta_x on allowed insertions. Expanding E(LH)^2 gives
+
+ E(LH)^2 = -E H LH
+  + E int b_x b_y 1_{|x-y|>=1} (delta_x delta_y H)^2 dx dy
+  + E int b_x b_y 1_{|x-y|<1} delta_x H delta_y H dx dy.
+
+Indeed the diagonal death term gives the first term; for compatible
+insertions put A=delta_x H, B=delta_y H, C=delta_x delta_y H.
+After replacing deaths by insertions, distinct deaths give
+(A+C)(B+C), mixed terms -A(B+C)-B(A+C), births AB. Incompatible
+pairs occur only for two births. Bounding the last term below by
+-pi z times the Dirichlet form proves the gap by spectral calculus:
+the self-adjoint generator is bounded by packing in the box, and
+its kernel consists of constants by successive deletions. This
+proves (2) in finite volume. Exhaustion gives it for bounded local
+functions: the unconditioned free-box laws converge locally to the
+unique small-activity Gibbs law, then condition on the empty unit
+disk (positive limiting probability). For detail, packing gives
+subsequential tightness, the factorial density bounds z^k exclude
+points on fixed boundaries and pairs at exact contact in any limit,
+so the finite-region Gibbs conditional integrals pass to the limit
+by dominated convergence, giving uniqueness of the limit. For the
+functions below local discontinuities, if any, are only on such
+null boundaries; alternatively local convergence for bounded
+measurable functions follows by taking the conditional integral
+in a larger box, continuous in exterior points away from box faces
+by dominated convergence. D_x vanishes outside a fixed enlargement.
+
+For q=2,4,8,... it follows that
+
+ ||H-EH||_q <= C_q [sqrt(z int ||D_x H||_q^2 dx)
+                           + (z int ||D_x H||_q^q dx)^{1/q}].  (3)
+
+Apply (2) to |H-EH|^{q/2}. The squared mean term is bounded by
+||H-EH||_{q/2}^q. The variance is bounded by C_q times
+||H-EH||_q^{q-2} z int ||D_x H||_q^2 dx + C_q z int ||D_x H||_q^q dx
+by the power difference inequality and Holder. Induct from q=2
+using interpolation on z dx and absorb by Young.
+
+Join points at distance <=2, including the tag, and write s_i for
+the component size. With any fixed number j of additional inserted
+points, all polynomial moments of s_i at a pinned root are uniformly
+bounded, with exponential tails. Indeed removing the other pins
+gives the rooted tree bound l^{l-2}(4 pi z)^{l-1}/(l-1)! for a
+connected l-set through one root by factorial density domination.
+With pins included, partition a path by its last pinned vertex:
+the union of the j+1 single-root explorations suffices. This works
+also in the boxes above, since exclusions only decrease the
+factorial upper bounds. Consequently for integer k>=1, fixed b>=0,
+nonnegative compactly supported U and a sum over non-tag points,
+
+ ||sum_i (1+s_i)^b U(x_i)||_k <= C_{k,b}(z int U + sup U).      (4)
+
+Expand the kth moment, group by distinct indices, insert the
+corresponding points using Gibbs weights, and bound their joint
+size moments by Holder. A term with j distinct points costs at
+most C (z int U)^j (sup U)^{k-j}. Here x_i is position relative
+to the tag. A tag term is separately bounded by C U(0).
+
+2. The contact observable.
+
+Set R=T, r=n^{-1/2}, l=log(R/r)>=1 for small n. Take
+u(x)=chi(log(|x|/r)/l), extended by one near zero, with smooth
+chi between zero and one, one on (-infty,0] and zero on [1,infty).
+Then |grad u|<=C/((r+|x|)l), int u^2<=C R^2/l^2 by radial
+integration. Use [2]'s independent smooth edge probabilities one
+up to 1.1 and zero from 2. Let w_i be the mark average of the
+component average of u(x_j), zeroing components of size >M
+before taking the mark average. Set
+
+ F_M=sum w_i v_{i,x},  G_M=sum v_{i,x} v_j dot grad_{q_j} w_i.
+
+The position gradients here are lab derivatives, including the
+motion of the origin q_0. For each finite M these tests are local
+and the weights agree at collisions. Thus dF_M/dt=G_M in integrated
+form by the regular collision chain rule as in [2]; the local
+finiteness and Palm stationarity argument there applies unchanged.
+We pass M to infinity at fixed R,n. Denote the untruncated versions
+by F,G,w_i. All limits below may be taken in any fixed finite
+moment: only components meeting the radius R disk can contribute,
+and the total size of their union has all moments by (4) and the
+tag bound. On this finite union the functions and derivatives
+eventually agree. Before stabilization the sum of absolute lab
+derivatives per row is bounded by C(1+s_i)^2(1+sup|grad u|):
+each edge derivative is bounded times a difference of two bounded
+conditional averages. Gaussian velocity moments and domination
+therefore justify passage also in time integrals by stationarity.
+
+For q a fixed power of two >=2 we claim
+
+ ||F||_q <= C_q(1+sqrt(n) R/l),   E[v_{0,x}F]>=1/2,
+ ||G||_q <= C_q sqrt(n/l).                                    (5)
+
+For each mark configuration, component averaging contracts the
+sum of squares, so sum w_i^2<=sum u(x_i)^2. Apply (4) and
+conditional Gaussianity. For the overlap use the tag having no
+neighbor within 2, of probability >=1-4 pi z.
+
+Define a deterministic envelope
+
+ a_R(x)=1/((r+|x|)l) for |x|<=2R,
+        exp(-c |x|)/((r+|x|)l) otherwise,
+
+where the small c>0 may depend on q. Without truncation the row
+sum of absolute lab derivatives is at most
+
+ C(1+s_i)^4 1_{|x_i|<=R+2s_i}/((r+|x_i|)l).                    (6)
+
+Indeed direct derivatives cost at most twice the largest local
+gradient, and each differentiated edge costs at most a constant
+times the oscillation of u in the component, bounded by its
+diameter times the gradient supremum within 2s_i. Use r>=1 to
+compare denominators. In particular the L^{q/2} norm of the sum
+of squared derivatives is <=C_q n/l: apply the expansion in (4)
+to the squared row bounds. For |x_i|>2R the indicator forces
+s_i>=|x_i|/4, so Holder and the pinned exponential tails allow
+U=a_R^2 in that expansion. Use int a_R^2<=C/l and
+sup a_R^2<=n/l^2, including the tag.
+
+Conditional on positions, G minus its Gaussian mean is a centered
+quadratic form. Its L^q norm in velocities is at most C_q times
+the matrix Hilbert-Schmidt norm, by diagonalizing the symmetric
+part and expanding the even moment of independent centered Gaussian
+squares (each surviving index occurs at least twice). The preceding
+bound controls this centered part as required.
+
+3. The velocity-contraction trace.
+
+The remaining term H=sum_i partial_{q_{i,x}} w_i has zero mean
+by reflection in the vertical axis. To apply (3) first use H_M
+from the truncated weights, also centered. For each allowed
+insertion at x let s be the size of the full distance-two component
+of the inserted point after insertion. Only rows of that component
+change, including for the lab derivative of the tag row: the
+relative origin is still the same tag. For s<=M the row argument
+(6) applies before and after, with all points within 2s of x.
+The change is thus bounded by
+
+ C(1+s)^6 1_{|x|<=R+2s}/((r+|x|)l).
+
+Here the cutoff indicator follows because a contributing component
+must meet the support of u. For s>M add
+C(1+s)^4 1_{s>M} 1_{|x|<=R+2s} from the crude truncated derivative
+bound. By the pinned tail estimate this proves
+
+ ||D_x H_M||_q <= C_q [a_R(x)+exp(-c M) exp(-c (|x|-R)_+)],
+
+reducing c if necessary. The last term tends to zero in both
+spatial norms in (3) at fixed R,n. Thus
+
+ ||H||_q <= C_q[(z int a_R^2)^{1/2}+(z int a_R^q)^{1/q}]
+          <= C_q sqrt(n/l),
+
+using the same supremum estimate. This completes (5) without
+assuming decorrelation of velocities along the trajectory.
+
+4. Windows and the kinetic scale.
+
+Choose q a power of two with 1/p+1/q<=1. For nonnegative smooth
+phi supported in (0,1) with integral one, integrate the derivative
+of phi((t-a)/T) X(t) F_M(t), then pass to the limit. By stationarity
+of the environment and Holder on the normalized time window times
+the probability space, the left side of (1), denoted W_p, satisfies
+
+ 1/2 <= C W_p (||F||_q/T + ||G||_q) <= C_p W_p sqrt(n/l).
+
+Here 1/T=sqrt(n) exp(-l)<=sqrt(n/l).
+
+For the other scale the probability of any tag collision in a
+time interval of length b is <=C z b. Indeed integrate over the
+incoming shell 1<|x_i|<1+epsilon the absolute radial relative
+speed divided by epsilon, summed over other particles, in that
+interval. Each interior nongrazing impact contributes at least
+one in the lower limit by its incoming free segment. Palm
+stationarity, the insertion bound z and Gaussian velocities bound
+the expectation by C z b; use Fatou, as in the impact-count
+argument of [2]. Fixed endpoints have zero contact probability.
+Take b=c/n<=T/2 with c small so that with probability bounded
+below the initial horizontal speed has magnitude >=1 and no
+collision occurs over b. Then E|X(t+b)-X(t)|^p>=c_p b^p for
+every t by stationarity of increments. Integrate over [a,a+T-b]
+and use the triangle inequality to obtain W_p>=c_p/n. Together
+these estimates give (1). They use neither interchange of a
+thermodynamic and a time limit nor a kinetic closure.
