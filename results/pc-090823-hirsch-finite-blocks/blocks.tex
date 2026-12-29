@@ -1,0 +1,161 @@
+\documentclass{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title{A two-sided finite-block test for the extensive Hirsch sign rate}
+\author{}\date{}
+\begin{document}
+\maketitle
+I use exactly the \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/4467}{specified $\pi$-flux problem},
+including its seams, $\delta=0.1$, $U=2$, $\cosh\alpha=e^{0.1}$,
+$N=L^2$ and $M=10L$. Both families including their zero endpoint
+are covered. The liminf defining $r$ is a limit, uniformly in the
+perturbation. I give a computable two-sided error and a necessary
+and sufficient finite-witness condition for strict positivity
+at a fixed parameter. In particular, for A1 failure by a sequence
+of ratios tending to zero away from zero hopping would imply an
+actual zero rate at a nonzero hopping.
+
+\paragraph{Comparison.}
+The proposer's Cauchy--Schwarz comparison gives a one-sided upper
+bound through a different signed pressure;
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/10282}{Kuang's tilt}
+gives $R_L(0,\mu)\le0.26\mu^2$ in A2.
+Neither gives a lower test or a thermodynamic approximation to the
+absolute pressure with vanishing error. Here the essential point
+is to control the absolute value \emph{outside} the trace, without
+an assumption that boundary conditions have small relative effect
+on individual determinants. This is not a positive witness at
+any particular parameter. It leaves the A1 quadratic bound and A2
+positivity open.
+
+\section{Finite test}
+On an even open square of side $b\ge4$ use the stated
+$h=-(T_x+T_x^T+T_y+T_y^T)-t'(T_x+T_x^T)(T_y-T_y^T)-\mu$
+with no wrap links. On the two-spin Fock space put
+\[
+ K=\exp[-\delta\,d\Gamma(h\oplus h)],\qquad
+ A_\sigma=K^{1/2}
+ \exp\left[\alpha\sum_i\sigma_i(n_{i\uparrow}-n_{i\downarrow})\right]
+ K^{1/2},\qquad P=\E A_\sigma ,
+\]
+where fields are independent uniform signs, also across time.
+For $k\ge1$ write $B=A_{\sigma_k}\cdots A_{\sigma_1}$ and define
+\[
+ q_{b,k}=\frac{\log\E\|B\|}{kb^2}-\frac{\log\|P\|}{b^2},
+ \qquad H_k=100 e^{4k}.
+\]
+All norms without a subscript are operator norms. The bounds are
+\[
+ q_{b,k}-\frac{2\log4}{k}-\frac{H_k}{b}
+ \ \le\ \delta r\ \le\ q_{b,k}+\frac{H_k}{b}.                 \tag{1}
+\]
+In particular $r>0$ iff for some $k,b$ the left side is positive.
+For computable parameters all finite tests with a strict positive
+margin can be certified by increasing precision; one can dovetail
+over pairs and precisions. Conversely increasing $k$ and then
+taking $b\gg H_k$ gives arbitrary absolute accuracy even at zero.
+This is not an efficient algorithm or a stopping test for equality.
+
+\section{Closing time blocks}
+Use the same definitions on the original torus, writing $q_{L,k}^{\rm tor}$
+for the corresponding difference. The dimension is $D=4^N$.
+By the exterior-power trace formula and cycling the half steps,
+the normalized signed sum is $\Tr P^M$ and the normalized
+absolute sum is $Z_a=\E|\Tr(A_{\sigma_M}\cdots A_{\sigma_1})|$;
+normalization divides both sums by $2^{MN}$.
+All slices are real symmetric positive definite. Since
+$\|h\|\le4+4|t'|+|\mu|\le6$ and $\alpha<0.5$, the slices
+and their inverses have norm at most $e^{2N}$, and likewise
+for $P$ by order bounds.
+
+Let $a_k=\E\|B\|$ and $M=2mk+s$ with $0\le s<2k$.
+Submultiplicativity gives $Z_a\le D a_k^{2m} e^{2Ns}$.
+For the reverse direction select one matrix entry with
+$\E|B_{ij}|\ge a_k/D^2$, using $\|B\|\le\sum_{ij}|B_{ij}|$.
+Let $F=\E[f(B)B]$ with $f(B)$ the sign of this entry,
+so $\|F\|\ge a_k/D^2$. Reversing the fields in a block transposes
+the product, hence a reversed sign test gives $F^T$.
+Multiplying the trace by the corresponding alternating block tests
+of modulus at most one before averaging yields
+\[
+ Z_a\ge \Tr[(F^T F)^m P^s]\ge e^{-2Ns}(a_k/D^2)^{2m}.
+\]
+This is a lower bound from a scalar function of the original
+fields, not from changing the path weights to products of norms.
+Since $|\log a_k|\le2Nk$ and
+$\|P\|^M\le\Tr P^M\le D\|P\|^M$, we get
+\[
+ -2\log4/k-(8k+\log4)/M
+ \le\delta R_L-q_{L,k}^{\rm tor}
+ \le (8k+\log4)/M .                                          \tag{2}
+\]
+
+\section{Opening space blocks}
+For clarity we compare finite $k$ products before any infinite
+time limit. Interpolate $h$ linearly to a cut hopping matrix by
+removing links with both orientations, retaining row absolute
+sums at most six. Put $J=\|\dot h\|_1$ (trace norm).
+For every fixed field sequence,
+\[
+ \left|\frac{d}{du}\log\|B\|\right|
+ \le 2\delta k e^{4k}J                                      \tag{3}
+\]
+almost everywhere in the interpolation variable $u$.
+Indeed $B=\Gamma(W)$ for the two-spin one-particle product $W$,
+with $\Gamma$ denoting all exterior powers. Differentiating the
+representation gives $\dot B B^{-1}=d\Gamma(\dot W W^{-1})$,
+whose norm is bounded by $\|\dot W W^{-1}\|_1$ by singular
+decomposition into unit creation-annihilation products.
+Each of $2k$ hopping half steps contributes by Duhamel a generator
+of trace norm $\delta J$ conjugated by a partial product including
+a fraction of that step. Its condition number is at most
+$\exp[2k(6\delta+\alpha)]\le e^{4k}$ by multiplication.
+This proves (3) by the norm difference inequality, also at the
+integrated level. It transfers to $\log a_k$ by exponentiating
+before averaging.
+
+For the signed term let $C$ be the mean of the middle exponential
+in $A_\sigma$. Then
+$\|P\|=\|K^{1/2}C^{1/2}\|^2$. Differentiating only the left
+factor in this last product by the same argument gives
+$|(\log\|P\|)'|\le 2\delta e^{4}J$.
+Thus the change in $q$ is bounded by $4\delta e^{4k}J/N$.
+
+Tile the torus by $\lfloor L/b\rfloor^2$ full squares starting
+at the origin and leave the remaining sites isolated, deleting all
+seam links, links between tiles and links touching leftover sites.
+Within each full tile the hopping is the open one above since $b$
+is even and diagonal steps change both coordinates by one.
+The fraction of leftover sites is at most $2b/L$.
+Rows changed are confined to the one-site inner boundaries of
+the squares and leftover sites, so
+$J\le6N(4/b+2b/L)$ by summing absolute entries.
+On disjoint components the even operators factor under Fock
+identification, and fields are independent. Therefore the cut $q$
+is the site-weighted average of component values. Each has
+absolute value at most four by the slice bounds. Consequently
+for $L\ge b$
+\[
+ |q_{L,k}^{\rm tor}-q_{b,k}|
+ \le H_k(1/b+b/L).                                           \tag{4}
+\]
+This comparison uses no locality assumption on the inverse of a
+fermion determinant.
+
+\section{Limits and uniformity}
+Combining (2) and (4), the difference between limsup and liminf
+of $\delta R_L$ is at most $2\log4/k+2H_k/b$ for every $k,b$.
+Let $b$ and then $k$ tend to infinity. This proves existence and
+(1). The same inequalities give uniform convergence by first
+choosing $k$, then $b$, then $L$; for instance $b$ near $\sqrt L$
+even and $k=\lfloor(\log L)/16\rfloor$ give uniform error
+$O(1/\log L)$ for large $L$. Since each finite pressure is
+continuous, so is $r$. Thus on any compact interval away from
+zero, pointwise positivity implies a uniform positive quadratic
+lower bound there. Equivalently on such an interval positivity
+can be witnessed by one common pair $b,k$ with strictly positive
+minimum of the left side of (1), by its uniform accuracy.
+This does not control the ratio as $t'\downarrow0$.
+\end{document}
