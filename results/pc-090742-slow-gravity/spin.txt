@@ -1,0 +1,218 @@
+Slow gravitational modes of every rotating subextremal Kerr-de Sitter metric
+
+Claim (Beyond (a) of Physics Commons PC-90742, proposal 5749).
+Use the metric, star coordinates, mu, b, mass m and horizon notation of
+the proposal. For each fixed admissible triple with a nonzero, there are
+infinitely many complex solutions h of D(G + Lambda g)[h] = 0 of the form
+exp(-i sigma t_*) times a smooth tensor profile across both future exterior
+horizons, not Lie derivatives of the metric. For a>0 their azimuthal
+numbers are all sufficiently large positive integers k and
+
+  sigma = k Omega + (1-i) lambda/2 + O(k^(-1/5)),
+  0 < lambda < kappa_+ < kappa_- .
+
+Thus -kappa_-/2 < Im sigma < 0 eventually. For negative a pull back by
+azimuthal reflection, using |a| in the formula. No parameter-uniform
+remainder, interior transmission or generic blow-up claim is intended.
+
+Inputs and scope of reuse.
+
+[S] The scalar solution attached to OpenRSI-Foundation/physics-commons
+issue 6310, https://github.com/wwwbxy123/physics-commons-solutions/blob/fa89060898b1c1bffe0fbfb9a713c240c344c5d2/pc-90742/PROOF.md .
+We invoke its Proposition 3.1, Lemmas 4.2, 6.1 and 6.2 as mathematical
+lemmas, not an inference from existence of scalar modes. We adapt its
+two oscillator reductions (sections 5 and 7). The other scalar solution,
+issue 6290, is not needed.
+[D] Dias, Eperon, Reall and Santos, arXiv:1801.09694, (3.14),
+(5.54a), (5.55), (5.57): separation of the extreme Weyl equation.
+[A] Araneda, arXiv:1610.00736v3, (5.39)-(5.52), Corollary 5.3:
+type D Einstein-space Teukolsky operator and metric reconstruction.
+
+1. Exact spin equation.
+
+Let L^2=3/Lambda, z=cos(theta), chi=a z, D=(1-z^2)(1+a^2 z^2/L^2),
+dx/dr=1/mu, dy/dz=1/D, with x=0 at the photon radius p below and y=0
+at z=0. Write
+
+  q=b((r^2+a^2)sigma-ak), B=b(k-a sigma(1-z^2)).
+
+Use the spin +2 equation, i.e. the decoupled equation for the component
+delta C(l,m0,l,m0), m0 denoting the complex leg in [D], not the mass.
+This is T_{+2} in [A] (no Psi_2 power for this sign). Use the corresponding
+principal frame and orientation; reversing the overall metric signature
+to that of [A] leaves the connection unchanged and only changes the
+overall sign of the all-lowered curvature component. The field to which
+we will apply reconstruction is the Teukolsky solution itself,
+
+  F = exp(-i sigma t+i k varphi) (r-i chi)^(-2) R(x) S(y),
+
+not an assertion that it already comes from a metric. With separation
+constant K, the two equations of [D] are
+
+  R_xx + (q^2-mu K + E_r)R = 0,
+  S_yy + (-B^2+D K + E_z)S = 0,
+
+  E_r = mu mu''-(mu')^2-6 mu r^2/L^2
+        + i(8 b sigma r mu - 2 mu' q),
+  E_z = D D''-(D')^2-6 D a^2 z^2/L^2
+        + 2 D' B - 8 b sigma a z D.
+
+Primes are r or z derivatives respectively. Indeed after multiplication
+by mu and by Delta_chi=a^2 D (dividing the second result by a^2),
+the derivative products become (d_x-H)(d_x+H), H=mu'+i q,
+and (d_y-J)(d_y+J), J=D'-B. In particular no first derivatives remain.
+
+2. Zeros giving exact separated solutions.
+
+Let p maximize (a+sqrt(mu))/(r^2+a^2+a sqrt(mu)) between the horizons,
+Omega be its value, s=sqrt(mu(p)), d=p^2+a^2+a s. Put
+
+  lambda=s sqrt(3m/p)/(b d),   nu=b p^2 sqrt(3m/p)/d,
+  Q(r,w)=((r^2+a^2)w-a)^2-mu(r)(1-aw)^2.
+
+By [S], Proposition 3.1, p is unique and interior, Omega exceeds both
+horizon angular velocities, Q=Q_r=0 at (p,Omega), Q_w there is 2p^2 s,
+and the stated strict gravity comparisons hold (in its (3.3) the three
+positive factors are each strictly below one).
+
+Take sigma=k Omega+zeta, K=b^2(k-a sigma)^2+k tau. The crucial
+subprincipal cancellation is exact. The k coefficient of E_z is zero
+at z=0 by oddness. That of E_r vanishes at p because for
+u=(r^2+a^2)Omega-a one has 2 mu u'=mu' u there, by the double zero
+and u(p)=s(1-a Omega)>0. Thus 8 Omega p mu-2 mu' u=0 at p.
+
+Here are details ensuring the perturbation does not merely give quasimodes.
+Use [S], Lemma 4.2: for -d_y^2+k^2 W+k V1+V0 with bounded coefficients,
+W=omega_*^2 y^2+O(|y|^3) near zero and Re(exp(i phi)W) bounded below by
+c min(y^2,1), 0<=phi<pi/2, V1= v1+O(|y|) there, |omega_*+v1|<=omega_*,
+and bounded holomorphic parameter dependence of V1,V0 as in that lemma,
+one gets a holomorphic function -(omega_*+v1)+O(k^(-1/5)) whose zeros
+give nontrivial H^2(R) kernels. Bounds must be uniform on the chosen
+parameter domains, not in the black hole. The lemma permits k-dependent
+lower coefficients with those bounds.
+
+Angularly use potential B^2-D K-E_z. The k^2 coefficient is
+nu^2 z^2+b^2(a^2 Omega^2+(a^2/L^2)(1-a Omega)^2)z^4,
+with z=z(y)=y+O(y^3) increasing to 1 and decreasing to -1 at the two
+ends. Hence phi=0 works, omega_*=nu. At zero v1=-tau. All lower
+coefficients are polynomials in bounded z,zeta,tau and Lipschitz near
+zero uniformly on |zeta|<M, |tau-nu|<nu/2, M>|(1-i)lambda/2|+lambda.
+Rouche on |tau-nu|=nu/4 gives one simple zero for each zeta, hence
+holomorphic tau_k(zeta)=nu+O(k^(-1/5)) uniformly by the zero equation.
+
+Radially use [S], Lemmas 6.1-6.2: the inverse r(x) is bounded holomorphic
+on a simply connected neighborhood containing the real axis and contour
+X(v)=v+i[(1-epsilon)eta tanh(v/eta)+epsilon v] with fixed small positive
+epsilon,eta. Write gamma=X'. For gamma^(-1/2)R(X(v)) the potential is
+
+  -gamma^2 (q^2-mu K+E_r) + 3(gamma')^2/(4 gamma^2)-gamma''/(2 gamma),
+
+evaluated along the contour. Its leading coefficient -gamma^2 b^2 Q(r,Omega)
+has the required sector bound and quadratic approximation with
+omega_*=2s^2 nu by Lemma 6.2. The lower terms are bounded holomorphic
+families on |zeta-zeta0|<lambda/4, zeta0=(1-i)lambda/2: they consist
+of polynomials in r,zeta,tau_k times bounded contour factors and the
+bounded last two terms. Local Lipschitz bounds follow by differentiation
+in v. By cancellation and gamma(0)^2=2i,
+
+  omega_*+v1 = 2s^2 nu+2i(s^2 tau_k-2 b^2 p^2 s zeta)
+              = -4i b^2 p^2 s (zeta-zeta0)+2i s^2(tau_k-nu).
+
+The first term on the last line is at most omega_*/2 in modulus and
+the second tends uniformly to zero. The lemma and Rouche on the circle
+of radius lambda/8 now give zeta_k=zeta0+O(k^(-1/5)) and the required
+kernel. Holomorphic ODE continuation with initial data at X(0)=0
+recovers R on the whole domain: its contour restriction divided by
+sqrt(gamma) agrees by uniqueness with the H^2 kernel, so R tends to
+zero at both contour ends. It cannot vanish identically on the real axis.
+
+3. The regular bundle, not scalar boundary conditions.
+
+At z=+1,-1 the limiting angular potential B^2-D K-E_z is respectively
+b^2(k+2)^2, b^2(k-2)^2. Since D' there is respectively -2b,+2b, the
+decaying Frobenius solutions for k>2 are (1-z)^((k+2)/2) and
+(1+z)^((k-2)/2) times analytic units at the respective ends. The other
+solution grows (reduction of order in y, regardless of possible log
+terms); H^2 selects the displayed ones. We use the two separate indicial
+roots, not a common exact vanishing order at both poles. In (3.14) of
+[D] m0 has polar leading part proportional to
+-(partial_theta+i csc(theta) partial_varphi); its time component vanishes
+like sin(theta), and the relative azimuthal coefficient differs from 1
+by O(sin^2(theta)) analytically in z. Thus multiplying m0 by exp(+i varphi)
+at the north and exp(-i varphi) at the south gives regular local legs
+(use Cartesian polar disks). The spin-two component acquires the squares
+of these phases. Its azimuthal numbers k+2,k-2 exactly match the powers
+of sin(theta), giving smooth sections.
+
+At horizon h=e,c put d_h=mu'(r^h) signed and q_h=q(r^h). The radial
+coefficient tends to -(d_h+i q_h)^2. In x the two solutions are
+exp(+/-(d_h+i q_h)x) times analytic units in exp(d_h x), since r-r^h
+is that variable times an analytic unit and the indicial difference
+is nonreal for large k. Re q_h is positive of order k and Im q_h=O(1).
+As Im X(v)=epsilon v+O(1), the decaying sign is minus at e, plus at c;
+the opposite grows and is excluded. These same Frobenius solutions
+apply on the real axis by analytic continuation on the end half-planes.
+In star coordinates the phase contributes exp(-i J_h q_h x) times
+a regular unit, J_e=-1, J_c=1, by the proposal's coordinate derivatives.
+This cancels the oscillations, leaving mu^(-1) at e and mu at c up
+to regular units. Boost l by sqrt(mu) at e and by 1/sqrt(mu) at c,
+with reciprocal boosts of n. These frames are regular by (3.14):
+the singular tangential numerators contain 1-J for l and 1+J for n,
+respectively, where J is the proposal's interpolation. The squared
+boost on F cancels exactly the remaining powers. The polar phases
+above can be taken using varphi_* in the star charts. This proves
+analytic extension in regular frames, also at the horizon-axis corners.
+
+4. Metric reconstruction and detection of non-gauge curvature.
+
+Apply [A], (5.52) with s=+2 to F. Explicitly the reconstructed tensor is
+
+  h_ab = nabla^c [Psi_2^(-4/3) nabla^d (W^4_{(a|c|b)d} F)],
+  W^4_{acbd}=M_{ac} M_{bd},  M=bar(m0) wedge n
+
+with legs lowered, symmetrizing a,b. Here Psi_2 is the nonzero background
+principal Weyl scalar (proportional to m/(r-i chi)^3 in the corresponding
+orientation); take a consistent smooth cube root. The frame weights of
+W^4 cancel those of F before either derivative. Thus this is globally
+smooth across both horizons, with the same frequency and azimuthal number,
+and solves the linearized Einstein equation by the cited corollary and
+analytic extension. No complex conjugation of the mode is used.
+
+It remains essential to exclude zero and pure gauge outputs. Test with
+the opposite chirality component U(h)=delta C[h](n,m0,n,m0), complex
+linear in h. This annihilates Lie derivatives: in type D the extreme
+component and all single-leg replacements vanish (only the middle Weyl
+spinor component survives; in the other chirality at least one unchanged
+pair has zero antisymmetric spinor contraction). Thus differentiating
+the zero component along a diffeomorphism gives the assertion.
+
+At the photon point (p,0) let xi=d varphi-Omega dt. The fourth-order
+symbol of F -> U(h(F)) at xi is nonzero. Indeed reconstruction gives
+up to a nonzero factor V tensor V, V=M(.,xi-sharp); V(n)=0 and
+V(m0)=bar(m0).m0 times xi(n). The linearized Riemann symbol tested on
+(n,m0,n,m0) gives up to sign half the square of
+xi(n)V(m0)-xi(m0)V(n); Weyl trace corrections vanish at symbol order
+since the testing plane is totally null. Finally xi(n) is proportional
+to a-(p^2+a^2)Omega, nonzero. This test uses m0, not bar(m0).
+
+For clarity, nonzero symbol here really implies nonzero output, without
+assuming a pointwise WKB lower bound. Strip the time and azimuthal phase,
+write h0=1/k, and use local x,y centered at the photon point. Normalize
+each of R,S separately so its value and h0 times its first derivative
+there have maximum modulus one. Along a hypothetical infinite sequence
+of zero outputs pass to limits of these two pairs. In the scaled variables
+X0=x/h0, Y0=y/h0 the radial and angular equations converge on compact
+sets with all derivatives to R''=S''=0: their scaled potentials tend
+to zero by Q(p,Omega)=0 and D(0)=1. Hence by ODE dependence the scaled
+functions converge in C^4 locally to two nonzero affine functions.
+The phase-stripped output multiplied by h0^4 therefore converges to the
+constant-coefficient principal operator with time and azimuth derivatives
+replaced by -i Omega and i, spatial derivatives by partial_X0,partial_Y0,
+acting on the product of those affine functions times p^(-2). Derivatives
+of coefficients and all lower orders disappear. On this nonzero polynomial
+the highest total degree term is multiplied by exactly the nonzero
+symbol just computed; every spatial differentiation lowers degree.
+This contradicts zero output. Consequently all sufficiently large k give
+physical metric modes. Even adding parameter variations to gauge cannot
+account for them, since those variations likewise have zero extreme
+curvature by differentiating a principal frame in the type D family.
