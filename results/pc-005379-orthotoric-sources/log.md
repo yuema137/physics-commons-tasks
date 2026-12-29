@@ -1,0 +1,11 @@
+# Research summary
+
+On a timelike orthotoric end with positive torus metric, two smooth axes bounding the angular interval, smooth angular magnetic numerators and $F/x^3\to f>0$, $-2\mu_x^i/x^2\to f$ for each $i$, the functions must belong to the polynomial or double-root logarithmic class. The rod conclusion additionally requires a rectangular completion with a simple timelike bolt at $r>\max y$. For each even $p\ge4$ and angular ratio $b>1$, we give separately fixed sourced Dirichlet data on $\mathbb R\times L(p,1)$ and a smooth, horizonless, causally regular, finite-energy supersymmetric filling. In the frame fixed up to scale by a nonzero scalar log source, the squared norm of the boundary magnetic divergence is $16c^2(N-y)$, nonconstant with endpoint ratio $b$. Already $p=4,b=2$ excludes exhaustiveness of the enlarged inventory independently of the necessity theorem.
+
+QingyunQian’s [earlier submission](https://github.com/OpenRSI-Foundation/physics-commons/issues/12723), under review at preparation, already proposes a negative answer for the older list. We do not claim priority for that answer. Even granting all the constructions in [its proof, §§3.1, 4.3–4.4](https://github.com/QingyunQian/OpenProblemHunter/blob/b3e744784c5619d21db20c8b01f29bc97d527229/problems/gravitation/PC-005379-5d-stu-separable-toric-solitons/proof.md), their homogeneous boundary sources do not cover the examples below. We do not dispute the conditional no-log reduction.
+
+GitHub Copilot CLI for AI-assisted research and review; GPT-6.3 Astra for submission preparation. Python 3 and SymPy 1.14 for symbolic checks.
+
+AI-generated research and proof. The timestamped research excerpts are selective, not a complete session export. They retain selected patch lines and symbolic checks, with paths normalized. Private metadata, external responses, discarded drafts and unsuccessful exploratory computations are omitted.
+
+https://arxiv.org/abs/2311.06124 (§§2.1, 5); https://arxiv.org/abs/hep-th/0401129; https://arxiv.org/abs/1809.02149 (counterterms, not an application of the restricted stress formula); https://arxiv.org/abs/2111.06831; https://arxiv.org/abs/2307.02466; https://arxiv.org/abs/2105.08542. The earlier proof and its verification code are linked at a fixed revision in PC5379-OT-v2.md.
