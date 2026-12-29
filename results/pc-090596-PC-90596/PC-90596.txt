@@ -1,0 +1,251 @@
+Strong drive at every observation time for the first-order ring current
+
+Partial solution of https://github.com/OpenRSI-Foundation/physics-commons/issues/4225
+
+Fix positive mass, friction and temperature and a smooth nonconstant
+periodic potential. For both signs of sufficiently large constant force,
+the conjectured inequality is strict simultaneously at ALL positive
+times and for ALL smooth weights of nonzero spatial mean. Neither the
+time nor the weight needs to be fixed as the force diverges.
+
+The starting point is https://github.com/OpenRSI-Foundation/physics-commons/issues/6090
+(https://github.com/fykuang02/PC-90596/blob/v1/README.md, henceforth [S]).
+Its theorem gives this result above a fixed time independent of force
+and weight. Its additive O(F^-4) intercept estimate does not suffice
+at short times. We prove the complementary result on every bounded
+time interval, with a relative error uniform down to zero. The
+high-friction result #5864 assumes bounded physical force/temperature,
+and #5105 and #5428 concern weak potentials or weak drives.
+
+1. Normalization and strategy
+
+Use [S]'s friction units t=gamma tau/m, F=mf/gamma^2,
+theta=mT/gamma^2, U=m(V-mean V)/gamma^2, u=U', A=mean U^2>0.
+Write e=1/F (signed), z=mv/gamma-F, nu for stationary expectation,
+P_s for the semigroup, and
+
+ L=F d_x+L0,   L0=z d_x+O-u d_z,    O=theta d_zz-z d_z.
+
+Put j=F+nu z, B(t)=t-1+exp(-t). By [S, sections 3-4],
+j/F=1-Ae^4+O(|e|^6). Normalize the weight by its spatial mean:
+the current is displacement plus an arbitrary periodic endpoint
+difference, since the zero-mean part has a periodic primitive. Its
+mean is jt. We need variance >= 2 theta (j/F) B(t).
+
+Use instead the centered velocity
+
+ g=(1+e^2 U)(F+z)-j=z+e U+e^2 zU-nu z .
+
+This just changes the endpoint primitive, since U has mean zero.
+We prove, for each fixed T0<infinity and uniformly over 0<t<=T0,
+
+ Var(integral_0^t g_s ds + h(x_t)-h(x_0))
+    >= 2 theta B(t) [1+7Ae^4+o(|e|^4)]                                (1)
+
+uniformly over smooth periodic h. We use a slow velocity eigenfunction
+to fourth order. The residual velocity is O(e^2); its integrated square
+must not be discarded before handling the endpoints.
+
+2. Stationary estimates and a short-time norm
+
+Let lambda be uniform angle times N(0,theta). In this measure
+L^dagger=-F d_x+R0, R0=-z d_x+O+u(d_z-z/theta). Write <.> for
+lambda integration and overbar for uniform angle. Use the polynomial
+p=sum_{n=0}^{15} e^n p_n from [S, section 3], so p_0=1,
+L^dagger p=e^15 R0 p_15 and mu=nu-p lambda has total variation
+O(|e|^15) with every fixed polynomial weight in z. In particular with
+W the zero-mean primitive of U,
+
+ p_1=-zU/theta,
+ p_2=z^2 U/theta+zW/theta+(z^2/theta-1)U^2/(2 theta).
+
+The angular constant added to the displayed q_2 of [S] follows by
+solving O b_2=-overline(R0 q_2). All polynomial error bounds below
+allow a fixed polynomial weight, uniformly in angle. The centered
+velocity has uniformly bounded stationary moments of all fixed orders.
+
+We give regularity details because estimating endpoint errors by
+O(|e|^15) alone would not cover times much smaller than |e|^15.
+We use these facts:
+
+(a) nu has a uniformly positive density on each fixed compact velocity
+strip. mu has a density bounded by C_k |e|^15 (1+|z|)^(-k) for any
+fixed k.
+
+(b) For angular h with zero uniform mean, H=||h||_{L^2(dx/(2 pi))},
+and D_t=h(x_t)-h(x_0), one has ||D_t||_{L^2(nu paths)} >= c t H
+on 0<t<=T0.
+
+Here are proofs. At any sufficiently small fixed time a, the lifted
+transition has a smooth Gaussian upper bound in the two endpoint
+coordinates relative to the free deterministic endpoint, and a positive
+lower bound at bounded deviations, uniformly in F. To see the bounds,
+project the driving white noise on the span of the two free endpoint
+kernels 1-exp(-(a-s)), exp(-(a-s)), 0<=s<=a, and condition on its
+orthogonal complement. In coordinates scaled by a^(-3/2), a^(-1/2)
+for position and velocity deviations, the free map of the two standard
+normals is linear with singular values bounded above and below: its
+Gram matrix tends to 2 theta times the Gram matrix of (1-s,1) on
+[0,1]. The added force changes the scaled endpoint by O(sqrt a)
+and its derivative in the two normals by O(a^2). Indeed the free
+position derivatives up to time a are O(a^(3/2)) by Cauchy-Schwarz;
+the force convolution in position has kernel bounded by a and in
+velocity by one. The variational equation with bounded u' gives the
+same position derivative bound and the stated perturbation. Thus
+the map is a global diffeomorphism by contraction after linear inversion,
+with uniformly bounded Jacobian and inverse in scaled variables.
+Change variables in the two Gaussians and wrap the angle. This proves
+the bounds (no derivative estimate on the density is needed). Stationarity
+and uniform tightness give the lower bound in (a). For the upper bound
+on mu use
+
+ mu = mu P_a + e^15 integral_0^a ((R0 p_15) lambda) P_s ds .
+
+For the first term the wrapped upper bound and weighted variation give
+the assertion since the free final velocity is exp(-a)z plus noise.
+For the second, at each fixed noise path the flow is invertible with
+Jacobian exp(-s); the velocity is exp(-s)z plus a Gaussian convolution
+and a uniformly bounded shift. Change variables in the initial smooth
+Gaussian-polynomial density and average, using all polynomial moments
+of the convolution. This proves (a); the same flow argument gives
+uniform polynomially decaying density envelopes for propagation of
+any such initial density for 0<=s<=T0. In particular pairings against
+P_s h cost O(H), or O(|e|^15 H) for mu, also with fixed polynomial
+weights at the start.
+
+For small t fix a noise path. At fixed x_0 the lifted final angle is
+x_0+Ft+(1-exp(-t))z_0 plus a common Gaussian shift and a correction
+bounded by C t^2. Its derivative in z_0 is 1-exp(-t)+O(t^3) by the
+same variational equation. Restrict z_0 to [-2,2] and use (a).
+The conditional change of variables bounds the mean square difference
+below by a constant times the uniform x_0 average and uniform shift
+average of |h(x_0+b+y)-h(x_0)|^2 for |y|<=t, with b=Ft plus the
+common noise shift. On nonzero Fourier modes the factors are at least
+2(1-|sin(nt)/(nt)|)>=c min(n^2 t^2,1). This proves (b) near zero.
+For larger t use the last fixed small interval a: the wrapped free
+angular density is bounded below at every start, and the same holds
+with the force by the preceding endpoint bound (integrate velocities
+within one of their free deterministic value). Centering h proves (b).
+
+3. The slow mode
+
+Let X be the zero-mean primitive of W. Define phi=sum_{n=0}^5 e^n f_n by
+
+ f_0=z, f_1=U, f_2=-zU-W,
+ f_3=z^2 U+zW+X-(U^2-A)/2-A,
+ f_4=-d_x^{-1}(L0+1)f_3,    f_5=-d_x^{-1}(L0+1)f_4 ,
+
+using zero-mean primitives. In fact overline((L0+1)f_3)=0 since
+overline(uW)=-A, and
+
+ d_z f_4=-3z^2 U+3(U^2-A)/2-X .
+
+Thus overline(u d_z f_4)=0 as well. The recursion gives
+
+ (L+1)phi=O(|e|^5),    nu phi=O(|e|^5),
+ (L^dagger+1)(p phi)=4 e^2 zU+O(|e|^3).                              (2)
+
+For the last identity expand
+phi L^dagger p-p L phi+2 theta (p d_zz phi+(d_z p-zp/theta)d_z phi)
++p phi, using theta d_z log p=-e U+e^2(2zU+W) through second
+order as a formal series only. No positivity of p is used.
+
+Put b=phi-nu phi and R=g-b. Then ||R||_2=O(e^2), and
+
+ nu b^2=theta(1-5Ae^4)+O(|e|^5),    nu bR=6 theta A e^4+O(|e|^5).       (3)
+
+Indeed stationarity on phi^2 gives nu b^2=theta nu[(d_z phi)^2]
++O(|e|^5). At order four the square term contributes A, and the
+linear derivative terms before doubling give -A,-2A,0 from pairing
+d_z f_2,d_z f_3,d_z f_4 with p_2,p_1,1. Lower orders vanish.
+For the cross term omit constants against b and use
+R=e^2(2zU+W)-e^3 f_3-e^4 f_4+O(|e|^5) modulo constants.
+The Gaussian mean of f_2+U p_1+z p_2 at each angle is zero, and
+
+ <zU(f_2+U p_1+z p_2)>=2 theta A,
+ <f_3(U+z p_1)>=-2 theta A,     <z f_4>=0 .
+
+These follow from the second and fourth Gaussian moments, with cubic
+U terms cancelling in the first equality. Lower orders vanish by
+centering or parity. This gives (3).
+
+4. Uniform propagation and endpoint cancellation
+
+For 0<=s<=T0 the forward estimate from (2) by Duhamel is
+P_s b=exp(-s)b+O(s |e|^5) with polynomial weight. In the other
+direction, for any fixed smooth polynomial test a (also bounded
+families of finite linear combinations),
+
+ nu(b P_s a)=exp(-s)nu(ba)+O(|e|^3).                                  (4)
+
+Indeed replace nu by p lambda, use (2) in Duhamel, and integrate
+the leading residual 4e^2 zU against P_v a with kernel exp(v-s).
+Its integral gains one power because
+zU=-e L^dagger(zW)+e R0(zW). Integration by parts in v bounds
+the resulting boundary terms and integrals by the moment estimates
+of section 2. This also bounds the integral with test h by C|e| H
+before multiplication by 4e^2.
+
+The crucial stronger estimate is
+
+ |nu(b P_s h)-nu(h P_s b)| <= o(e^2) s H                              (5)
+
+uniformly even at very small s. The common exp(-s) term cancels.
+In the adjoint Duhamel formula just used, one also has
+|<zU P_v h>|<=C v H for small v. Fix the noise and z_0 and change
+variables in the uniform starting angle. The terminal map is a
+translation by Fv plus the noise shift plus (1-exp(-v))z_0,
+up to O(v^2) in value and first derivative of the correction.
+Transporting U therefore differs from translating it by just Fv
+and the noise shift by O(v(1+|z_0|)) in sup norm. The latter
+translation integrates to zero against z_0. Together with the
+primitive bound above, the leading integral is bounded by
+C min(s^2,|e|) H <= C sqrt(|e|) s H. Higher residuals cost
+O(|e|^3 s H).
+
+For precision about the signed replacement at arbitrarily small s,
+its contribution to nu(b(P_s h-exp(-s)h)) is O(|e|^15 H)
+by (a). To obtain a factor s without differentiating h in the
+estimate, use the exact stationary product identity instead:
+
+ nu(b L P_v h) = -nu((L b) P_v h)
+                 -2 theta nu((d_z b) d_z P_v h).
+
+For the last term a derivative of the signed error density is
+needed. In fact (a) holds also for its first z derivative. For
+mu P_a differentiate the conditional Gaussian change of variables:
+the second derivatives of the endpoint map in the two normals are
+uniformly bounded at fixed a by the variational equation with bounded
+u',u'', so the derivative has the same Gaussian envelope with a
+possibly smaller exponent. For the integral term differentiate the
+inverse flow; its first derivative is bounded on the fixed interval
+by Gronwall, independently of F, and its Jacobian is constant.
+This proves the asserted derivative bound. Integrate by parts in z
+to replace nu by p lambda on the right with error O(|e|^15 H);
+L b has uniformly bounded polynomial coefficients by (2). For p
+lambda the product identity has the additional term
+<b (L^dagger p) P_v h>, also O(|e|^15 H). Thus replacing nu by
+p lambda in the derivative and the undifferentiated term of the
+exponential Duhamel formula costs O(|e|^15 s H) after integration.
+Centering phi in (2) adds only O(|e|^5 s H). This proves (5).
+All identities can be taken first for each smooth h; its derivatives
+are not used in the final bounds.
+
+5. Keeping the residual square
+
+Write Z=int_0^t b_s ds, J=int_0^t R_s ds. By (2)-(4) and stationarity,
+
+ E Z^2 + 2 E ZJ = 2 B(t) [nu b^2+2 nu bR] + O(t^2 |e|^5).
+
+Indeed each of the two cross orderings uses an O(e^2) test R, so
+even the adjoint error in (4) costs O(|e|^5). From (5) and (b),
+
+ |E Z D_t| <= o(e^2) t^2 H <= o(e^2) t ||D_t||_2 .
+
+Now ||D_t||_2 <= ||J+D_t||_2 + C e^2 t. Absorb twice the preceding
+error into ||J+D_t||_2^2 at cost o(e^4)t^2 by completing the square.
+Substitution of (3) proves (1), as B(t)/t^2 is bounded below on
+this interval. Comparing 1+7Ae^4 with j/F leaves a strictly positive
+gap for large |F|. Take T0 at least the fixed threshold of [S] and
+increase the force threshold once to cover both regimes. This does
+not resolve arbitrary intermediate drives.
