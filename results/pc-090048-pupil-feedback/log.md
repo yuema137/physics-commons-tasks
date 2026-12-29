@@ -1,0 +1,1 @@
+Retrospective summary, not a transcript. The packing replay covered 1795 vertices and 961 terminal boxes. Three feedback passes used 1147, 1238 and 1272 arc leaves. The final lower estimate exceeds the available loss budget. GitHub Copilot (GPT-6.3 Astra) assisted with derivation, implementation and review.
