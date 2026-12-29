@@ -1,0 +1,156 @@
+Short cyclic orbits in the spherical timing problem
+
+Partial result for PC-91068. Count instruments, including multiplicity,
+and identify D with -D. Under this convention:
+
+* For 19 through 23 instruments no solution has a rotational symmetry
+  of order at least five.
+* In the same range a fourfold rotation is impossible except possibly
+  at 23 with two instruments at one pole, one at the other, and five
+  nonpolar orbits. Thus with distinct sites there is no fourfold
+  possibility either. This includes the whole octahedral class but
+  needs no second symmetry axis.
+* Without any symmetry assumption, a subset consisting of the four
+  quarter-turn copies of a nonpolar instrument at axial height t
+  forces N >= 5(1+6t^2+t^4). There is also an obstruction, given
+  below, to four equal-weight latitude groups with coherent rolls.
+
+These are necessary conditions, not an increase of the unrestricted
+lower bound. The 24-instrument example of Zhang and Cui [1] has a
+proper octahedral site set; one must not automatically assign any
+site symmetry to the mounted instruments. The unrestricted count
+remains between 19 and 24 by Titov [2] and [1].
+
+1. Input and a subset inequality
+
+Choose the z axis as the putative axis. Use the moment equivalence
+of [1], Sections 1-3, and the normalized rows of [2], Section 1.
+In brief, in every diagonalizing frame the quadratic identity on
+traceless strains holds on the three zero-eigenvalue lines, hence
+on the whole traceless diagonal plane. Polarization then matches
+all moments DD times site monomials of degrees 0,1,2 to Haar.
+Contraction using D^2=I-nn^T gives all site moments through degree
+four. In particular the height moments of orders 1,2,3,4 are
+0,1/3,0,1/5.
+
+Put E=[n]_cross D, C=sqrt(3/2) Sym(D tensor n) and
+F=(sqrt(5/2) D,sqrt(5/2) E,sqrt(7) C) in the orthogonal sum of
+trace-free symmetric tensor spaces of ranks 2,2,3. Here Sym averages
+the three placements. As shown in [2], the rows F satisfy
+
+            sum F F^T=N I_17,       |F|^2=17.
+
+Indeed the block covariances are Haar by the matched moments, and
+isotropy, the block norms and D:E=0 give the formula. Thus at most
+two instruments can share a site when N<=23: all rows at that site
+lie in a fixed plane by linearity in the two roll components, so
+their squared norms sum to at most 2N.
+
+Let Q denote orthogonal projection onto the -1 eigenspace of a
+quarter turn acting on this tensor sum. For four copies of a row
+under that rotation, their Q projections coincide up to sign.
+Testing the frame on the normalized projected row gives
+4 |QF|^2 <= N. In each rank-two block Q selects exactly the planar
+traceless part in xy. Choose azimuth zero and start the roll from
+the tangent basis (t,0,-sqrt(1-t^2)), (0,1,0). The planar traceless
+parts of D and E have squared norms (1+t^2)^2/2 and 2t^2, by
+direct restriction. Rolling orthogonally mixes this pair and does
+not change the sum. Dropping the rank-three block gives
+
+               N >= 5(1+6t^2+t^4).                          (1)
+
+In particular |t|<29/40 for N<=22. Also in a fourfold array this
+eigenspace has dimension six (two real modes of order two in each
+block). Each nonpolar orbit contributes at most one dimension to
+it, as does each single polar instrument. Hence if there are m
+nonpolar orbits and p,q polar counts then m+p+q>=6.
+
+2. Four equal latitude groups
+
+Suppose the array splits into four equal groups, with constant
+height and constant roll modulo pi/2 relative to the meridian
+within each group. The argument needs no condition on azimuths.
+The first four moments and Newton identities force the four heights
+to be roots of x^4-(2/3)x^2+1/45, namely +/-a,+/-b with
+a^2=1/3+2/sqrt(45), b^2=1/3-2/sqrt(45), a>b>0.
+
+For each height put h=(1-t^2)^2 and
+
+             Z=(D_zz+i E_zz)^2,       |Z|=h.
+
+The matched moments give sum Z=0: both squared terms and their
+product are covered and have equal squared means and zero cross
+mean. Also sum t Z=0. Indeed t D_zz E_zz is covered, as is
+t D_zz^2, both with mean zero, and t h has zero sum by the paired
+heights.
+All sums here take one representative per group.
+
+Let A=Z_a+Z_{-a}=-(Z_b+Z_{-b}). Then
+a(Z_a-Z_{-a})=-b(Z_b-Z_{-b}). Taking absolute
+squares and using the parallelogram identity would give
+
+ |A|^2/4=(a^2 h_a^2-b^2 h_b^2)/(a^2-b^2)=-64/2025,
+
+impossible.
+
+3. Higher orders
+
+For rotational order k a nonpolar orbit has size k, and a polar
+orbit has size k/gcd(k,4) because roll is modulo pi/2. Multiplicities
+give sums of these sizes. For k>=5 a pole is thus possible only for
+k=8, with two instruments per occupied pole. In that case 19<=N<=23
+forces N=20 with both poles doubled. They already exhaust the fourth
+moment, forcing all other heights zero, contrary to the second moment.
+Without poles there must be at least three orbits (the Gram matrix
+of 1,t,t^2 for uniform height is positive definite). Three equal
+groups are impossible: the odd moments force heights 0,+/-a, the
+second gives a^2=1/2 and the fourth would be 1/6. Only four groups
+remain, necessarily k=5 and N=20. Their rolls are coherent, contrary
+to Section 2.
+
+4. Order four
+
+Arrange p>=q by choosing the axis direction, with 0<=q<=p<=2.
+Since N=4m+p+q and m+p+q>=6, the following table exhausts the
+possibilities. The monic polynomial of the m nonpolar heights has
+the four coefficients shown after its leading one. For m=5 the
+constant is unspecified. They follow by Newton identities from
+power sums s_j=(N 1_{j even}/(j+1)-p-(-1)^j q)/4.
+
+ N   m p q       c1       c2        c3          c4
+19   4 2 1       1/4    -37/96    -7/384     4127/92160
+20   4 2 2       0       -1/3      0            1/18
+21   5 1 0       1/4    -23/32   -13/128      807/10240
+22   5 1 1       0       -2/3      0           13/180
+22   5 2 0       1/2    -13/24    -7/48       431/5760
+23   5 2 1       1/4    -53/96   -23/384     6719/92160
+
+The first quartic cannot have four real roots. Its derivative has
+signs -, +, -, -, + at -1,-1/2,0,7/20,2/5 respectively, hence its
+last minimum lies in [7/20,2/5]. There the value is positive:
+the value at 7/20 exceeds 1/64 and the derivative is increasing
+there by the second derivative, with absolute value below 1/16.
+The second quartic is (x^2-1/6)^2+1/36.
+
+For the next two rows let P be the quintic with constant set to zero.
+At c=29/40 direct substitution gives P(-c)>0>P(c) in both rows.
+No constant shift gives the signs negative at -c and positive at c
+required by five roots strictly inside (-c,c), as (1) requires.
+
+For the fifth row P(-c)>13/1000, so the constant must be below
+-13/1000. But P' has signs +,-,+,-,+ at -1,-1/2,0,1/5,1.
+The rightmost local maximum therefore has abscissa x in (0,1/5).
+On that interval x^5+x^4/2 <= (7/250)x^2, so
+
+ P(x) <= (431/5760)x -(7/48-7/250)x^2 -(13/24)x^3.
+
+For x<=1/10 the linear term alone is below 13/1000; for x>=1/10
+bound the cubic by -(13/240)x^2 and maximize the resulting quadratic
+to obtain again less than 13/1000. Thus after shifting, the rightmost
+local maximum is negative, impossible for five real roots counted
+with multiplicity. The final row is left open.
+
+[1] X. Zhang and Z. Cui, proposal and linked note,
+https://github.com/OpenRSI-Foundation/physics-commons/issues/9467
+[2] D. Titov, accepted submission and linked proof,
+https://github.com/OpenRSI-Foundation/physics-commons/issues/11012
