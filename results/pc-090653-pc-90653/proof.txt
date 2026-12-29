@@ -1,0 +1,191 @@
+The long-range orbit term for exact-density kinetic minimizers
+
+This proves hypothesis (H2) of [O, Section 2] for every profile of
+PC-90653 without (H0). It does not evaluate the complementary short-range
+term, so it neither proves nor refutes 10/81.
+
+[O] https://github.com/sultan11th/physics-commons-research/blob/d8c777015dbc17bff9717581f5733a300eb681c0/pc-90653/proof.md
+[K] https://github.com/JD-AI-Research-Labs/physics-commons-pc90697/tree/7f07f5bed7ee6cd05108dad1fc76059189cf4568
+[W] https://github.com/JD-AI-Research-Labs/physics-commons-pc90653/blob/8bdaa24ec615f1132da6fa8d9d3c9ee4ff1c56d0/wave.md
+
+Use reference coordinates x=zeta^(1/3) x_physical, h=zeta^(-1/3),
+f=rho/2, k=(6 pi^2 f)^(1/3). Let P be any one-spin pure kinetic
+minimizer of rank N=h^(-3), density N f. For existence, initial orbitals
+sqrt(f) exp(2 pi i j G(x_1)), 1<=j<=N, use the distribution function G
+of the first marginal of f. They are orthonormal with finite kinetic
+energy since G' is bounded. A minimizing sequence of frames is compact
+in L2 along a subsequence by local Rellich and the common density tail.
+Thus orthonormality and density pass to the limit, with energy lower
+semicontinuous. Exchange is finite and continuous under this convergence
+by subsequence pointwise convergence and the integrable majorant
+N^2 f(x) f(y)/|x-y|, so the selected infimum is attained. Put
+
+ H= -h^2 Delta/2 - k^2/2,   a(x,p)=(|p|^2-k(x)^2)/2,
+ dM=(2 pi)^(-3) dx k(x) dOmega,    D=int dM.
+
+Here M is shell measure at a=0, p=k(x) Omega. Let X_t be the position
+of its Hamilton flow. For F=exp(i q.x), S_P(q)=||[P,F]||_HS^2/2,
+we prove, uniformly over choices of minimizer for each fixed q,
+
+ lim h^2 S_P(q) = (1/pi) int dM int_0^infty
+                   [1-cos(q.(X_t-x))] dt/t^2,                       (1)
+ h^2 S_P(q) <= C(1+|q|^2).
+
+In particular for every fixed K>0 and
+w(r)=[1-exp(-Kr)(1+Kr/2)]/r, w(0)=K/2,
+
+ int |P(x,y)|^2 w(|x-y|) dx dy
+ = N w(0) - h^(-2)/pi int dM int_0^infty
+                 [w(0)-w(|X_t-x|)] dt/t^2 + o(h^(-2)).             (2)
+
+This is an order-zeta term after restoring the physical Coulomb factor
+h^(-1). Unlike the total bound o(zeta^(17/15) log^(1/10) zeta) in [W],
+it resolves a component at the proposed correction scale. The kernel is
+an exact summand of bare Coulomb, not a change of the interaction in
+the benchmark. No uniformity as K increases is claimed.
+
+1. A global comparison at the threshold
+
+We use the matching sharp kinetic and pressure expansions of [K, proof.md
+Sections 3-4, slater.md and angles.md], in the normalization explained in
+[W, Sections 1 and 6]. Specifically,
+
+ Tr HP + Tr(-H)_+ = o(h^(-1)).                                      (3)
+
+Indeed the operator in [W, Section 6] is 2H, and its normalized integrated
+defect is h^3 times twice (3). The upper bound uses the identical-spin
+pure trial, not an assumption about a potential generating P. For
+Q_b=1_{H < -bh}, b>0, n_b=rank Q_b, positivity of the hole and particle
+terms of (3) gives
+
+ Tr Q_b(1-P) <= (bh)^(-1) [Tr HP + Tr(-H)_+] = o_b(h^(-2)).         (4)
+
+We establish
+
+ h^2(N-n_b) -> bD,              fixed b>0,                          (5)
+ N-n_b <= C b h^(-2),           b>=1.                              (6)
+
+Here and below limits are h down to zero. We detail the local spectral
+inputs because the energy is a continuum threshold globally. Write
+L=1+|x|. On k(x)^2>=4bh, for b fixed positive or b>=1,
+
+ h^3 Q_b(x,x) = (k^2-2bh)^(3/2)/(6 pi^2) + O(h L k^2).             (7)
+
+For fixed b the remainder is o(h) at almost every fixed x. These are
+the local step estimates of [K, local.md Sections 1-5] with the origin
+of energy shifted: in its rescaled operator add the constant bh/k(x)^2
+in [0,1/4]. For clarity, the local symbol at the center now has kinetic
+radius in [1/sqrt(2),1]; the small ball can be chosen with potential
+bounded strictly below zero there. All short-time estimates are uniform:
+the derivatives are unchanged, the flow is unchanged, the stationary
+radial momentum stays bounded away from zero and the global polynomial
+bounds in epsilon=hL/k still hold (with fixed-b constants if b<1).
+At fixed x the shift tends to zero, so the same open sets of returning
+directions for the limiting flow in local.md Section 4 suffice on every
+fixed finite time interval. The null-return property for almost every x
+is [K, angles.md and proof.md Section 2]. Thus the little-oh step estimate
+applies, also with smooth compact momentum multipliers on the source
+as in that proof. Only the unshifted limiting flow needs the property.
+
+Integrate (7) over this inner region, discarding the nonnegative exterior
+diagonal. For fixed b the error integrates to o(h) by domination by
+C L k^2 after division by h. The omitted f mass is o(h), since
+1_{k^2<4bh} k^3/h <= 4b k with pointwise limit zero. The difference
+of the two leading densities divided by h is bounded by C b k and
+converges to b k/(2 pi^2). Hence limsup h^2(N-n_b)<=bD, and the same
+bounds without little-oh give (6) uniformly, including an empty region.
+For 0<c<b, (7) on compact sets and positivity give
+liminf h^2(n_c-n_b)>=(b-c)D by exhaustion. But (4) gives
+n_c<=N+o_c(h^(-2)). Letting c decrease to zero proves (5).
+This avoids a global Weyl remainder at zero and excludes escape of mass
+for every fixed negative strip: h^2 times the diagonal measure of
+Q_c-Q_b converges tightly to (b-c) times the spatial marginal of M.
+In particular
+
+ h^2 ||P-Q_b||_HS^2 = h^2(N-n_b+2 Tr Q_b(1-P)) -> bD.              (8)
+
+2. Transitions in a strip
+
+For 0<c<b fixed and a bounded smooth order-zero symbol B with bounded
+derivatives, the strip trace satisfies
+
+ h^2 Tr (Q_c-Q_b) Op_h(B) -> (b-c) int B dM.                       (9)
+
+Here is the justification. For products g(x)m(p) with smooth compact
+factors, polarize the local step estimates on delta_x and on delta_x
+filtered by m(hD_x) (D_x=-i grad); in scaled variables the multiplier
+is m(k(x) xi). The leading phase space integral is weighted by m, and
+any smooth order-h coefficient cancels on subtracting the two steps:
+it is continuous in the energy near zero by regularity of the radial
+shell on the compact set. Equivalently use the symmetric filtered
+diagonals with weight |m|^2 and polarize. The step errors are o(h) a.e.
+in h^3 units and O(h) on the compact set by the same local estimates.
+Integrate against g and divide by h. Changing quantization costs O(h)
+in operator norm and thus o(1) here. Finite sums approximate compact
+symbols in every fixed finite number of derivatives by Fourier series
+with cutoffs; use the semiclassical L2 operator norm bound. To remove
+spatial cutoffs use trace Cauchy-Schwarz and the tightness after (7).
+Momentum tails are uniformly negligible by the same argument since
+each normalized negative eigenfunction satisfies ||h grad u||<=sup k;
+a cutoff outside radius R costs O(1/R) in norm on each such vector.
+These cutoffs can be applied as operator products on the trace side
+using cyclicity and the O(h) composition error for each fixed cutoff.
+
+Fix delta>0. For eigenpairs E_j,u_j of H below -delta h put
+r_j=-E_j/h. On strips delta<r_j<=B define a positive transition measure
+
+ h^2 sum_j delta_{r_j}(dr)
+       <F u_j, 1_{(H-E_j)/h in d omega} F u_j>.
+
+This definition includes continuous final energies. On each subinterval
+(c,b] its Fourier transform in omega with sign + is
+
+ h^2 Tr (Q_c-Q_b) F* exp(itH/h) F exp(-itH/h).
+
+By fixed-time Egorov and (9) this tends to
+(b-c) C_q(t), where C_q(t)=int exp(i q.(X_t-x)) dM.
+For Egorov one may first replace F by F times a smooth compact energy
+cutoff of H equal to one near zero, on the input side of F in both
+matrix elements. This leaves the strip vectors unchanged there and
+gives a bounded symbol with bounded momentum support since k is bounded.
+The potential is smooth with all derivatives bounded and finite-time
+flow derivatives are bounded, so the usual operator-norm O_t(h)
+remainder suffices. The cutoff equals one on the limiting shell.
+
+Consequently the measure converges weakly on this strip to dr nu_q(d omega),
+where nu_q has transform C_q: apply the continuity theorem on each
+interval (C_q is continuous at zero), then approximate in the bounded
+r coordinate by partitions, using tightness in omega from the whole
+strip. Time reversal on the shell makes nu_q even. The transition out
+of Q_delta is exactly omega >= r-delta, whose boundary has zero product
+measure even if nu_q has atoms. Thus the limit on the strip is
+int min((omega)_+,B-delta) d nu_q.
+
+3. Deep levels and removal of the auxiliary shift
+
+For r_j in (A,2A], A>=max(1,2 delta), the squared norm of the component
+of F u_j outside Q_delta is bounded by
+
+ min(1,C (|q|+h|q|^2)^2/A^2).
+
+Indeed the energy gap is at least h A/2 and
+[H,F]=F(h q dot (hD_x) + h^2 |q|^2/2).
+By (4) for b=1 and (6) there are at most C A h^(-2)
+such states. Summing dyadically from B shows a scaled tail O_q(1/B)
+for fixed q, and O(1+|q|+h|q|^2) uniformly by splitting at
+A=1+|q|+h|q|^2. For delta=1 the initial strip also has bounded scaled
+mass by (5). For a finite rank projection Q and unitary F,
+S_Q=||(1-Q)FQ||_HS^2 by cyclicity. We have proved
+
+ lim h^2 S_{Q_delta} = int omega_+ d nu_q
+ = (1/pi) int_0^infty [C_q(0)-C_q(t)] dt/t^2,
+
+using evenness and the cosine integral. This limit is independent of
+delta. The difference of h times the square roots of the variances
+for P and Q_delta is at most sqrt(2) h ||P-Q_delta||_HS. Now (8)
+and delta down to zero prove (1); taking delta=1 gives its uniform
+majorant. Finally the transform 4 pi K^4/(|q|^2 (|q|^2+K^2)^2)
+of w is integrable even multiplied by 1+|q|^2 in three dimensions.
+Fourier inversion with measure dq/(2 pi)^3, the projection identity,
+dominated convergence and Tonelli give (2). No spectral representation
+of the constrained minimizer or conjectural matrix element rule was used.
