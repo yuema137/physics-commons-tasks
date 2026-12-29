@@ -1,0 +1,337 @@
+Local splitting and denominator obstructions for inertial waves in a ball
+
+Partial result for PC-91182. All degree bounds below concern the exact
+polynomial problem, not a finite search. We distinguish pressure degree
+L, absolute azimuthal order m, and rational field degree d of a frequency.
+
+Results
+
+* No frequency match of algebraic degrees (2,2,4) is possible. For an
+  entirely irrational match the only remaining patterns are (2,2,2),
+  (2,4,4), (3,3,3), with additional field restrictions in Section 3.
+
+* If an axisymmetric mode participates in an azimuthally matched
+  resonance, one of the other two frequencies must be a nonzero
+  rational with even numerator and odd denominator. Both nonzero
+  azimuthal orders must then have the same absolute value divisible
+  by four. This exclusion of the entirely irrational axisymmetric
+  branch uses no Jacobi irreducibility theorem.
+
+* For a match with one rational frequency of reduced denominator q
+  and two irrational frequencies of degree d and pressure degrees
+  L_1,L_2, each odd prime power p^a dividing q satisfies
+
+                 p^(ad) <= 4 L_1 L_2.                           (1)
+
+  In particular if d>2 then d <= log_3(4 L_1 L_2). In the
+  axisymmetric case, using Nguyen-Dang [N, Theorem 1.5], let L be the
+  axisymmetric pressure degree, D=L-1 for odd L and L-2 for even L.
+  The two other pressure degrees R (rational), S (irrational) obey
+
+        q > (L^2+L+6)/6,    S >= 5^D/(4L),
+        |R-S| <= L-2 in a nonzero pure Euler interaction.          (2)
+
+  Both asymmetric blocks must be reducible. Thus an active triad
+  with an axisymmetric participant would need two large asymmetric
+  blocks close in pressure degree, not just one reducible block.
+
+* With three nonzero orders, if one asymmetric block is irreducible
+  of degree n=3 or n>=5, BOTH other blocks must split. In particular,
+  using the cubic irreducibility result of [S, Theorem 4], any single
+  n=3 participant forces an even-numerator rational partner and a
+  cubic partner in a reducible block. This rules out two n=3 slots
+  in any positions at arbitrary orders.
+
+These are necessary conditions only. In particular we do not rule
+out an even-numerator rational frequency, or prove that a surviving
+frequency match has nonzero coupling.
+
+1. Setup and local facts
+
+We use the reductions of Zhang and Cui [Z, Sections 3-7] and compare
+with the later partial submission by Haoyu Sun [S, Theorems 1,6].
+We include the local arguments needed here. Decompose into pure
+azimuthal components and take a nonzero term of the bilinear-dot
+Euler integral, without conjugating its target. Rotation invariance
+requires the three signed orders to sum to zero. The frequency
+equation is also a signed sum zero: we absorb any signs in the
+frequencies x,y,z so x+y+z=0. For negative orders we can use the
+negative of a positive-order frequency by conjugating the mode.
+For arithmetic arguments either sign is harmless.
+
+For the unit ball with exp(i lambda t) and twice rotation rate one,
+the necessary frequency blocks at pressure degree L are as follows.
+At m=0 use the ordinary Legendre derivative P'_L excluding zero.
+At m>0 write n=L-m>=1. Up to a scalar the block is
+
+  B=m Q+(X-1)Q',    Q=monic normalization of P_L^(m),
+  B proportional to Jacobi P_n^(m-1,m+1).                       (3)
+
+Here the superscript on the Legendre polynomial denotes a derivative.
+These are [Z, Sections 4-5]: the impermeability condition on the top
+pressure gives (1-X^2)(associated P_L^m)' - m associated P_L^m=0.
+Removing its endpoint factors yields (3); no leading homogeneous
+eigenmode assumption beyond using the top nonzero degree is needed.
+At m=0 the corresponding Jacobi polynomial is P_(L-1)^(1,1).
+All these roots are real and strictly between -1 and 1 by Jacobi
+orthogonality. No endpoint or geostrophic frequency is used.
+
+Fix an embedding of a common normal closure into the algebraic
+closure of Q_2. Call an image ordinary if it is integral with
+residue 1, and exceptional otherwise. Every frequency has at most
+one exceptional conjugate. Such an image is a pole or has residue
+zero, and itself belongs to Q_2. Indeed the coefficients of Q at
+degree n-2j are
+
+  (-1)^j binom(n,2j) (2j-1)!! / [(2L-1)(2L-3)...(2L-2j+1)].
+
+Thus Q reduces to X^eps (X+1)^(n-eps), eps=n mod 2. The same rule
+applies to the monic derivative Q'/n of degree n-1. Divide (3) by
+2^min(v2(m),v2(n)), and write m',n' for the divided integers.
+The mod-2 homogeneous reduction in affine notation is
+
+  (X+1)^(n-1) times
+    (m'+n')X+1    for n odd,
+    (m'+n')X+m'   for n even.
+
+It is nonzero; a drop in degree represents a root at infinity.
+Factoring into primitive local linear forms and reducing counts
+images with multiplicity. The unique possible exceptional root is
+fixed by local Galois, hence belongs to Q_2. In particular residue
+zero requires n even and v2(m)>v2(n)>=1. The nonzero axisymmetric
+roots are all ordinary by the monic derivative rule after removing
+the parity zero. This recovers the requisite parts of [Z] and [S].
+
+New local observation: no nonzero axisymmetric frequency belongs
+to Q_2. Indeed any such root in Q_2 would be an odd 2-adic integer,
+so by parity it would suffice to test X=1+4t, t in Z_2. Taylor
+expansion at 1 using the Legendre derivative values gives
+
+  P'_L(1+4t)/P'_L(1) =
+    sum_(j=0)^(L-1) 2^j binom(L-1,j) binom(L+1+j,j) t^j/(j+1).
+
+For j=1 the coefficient is (L-1)(L+2), even. For j>=2 one has
+j>v2(j+1). The right side is therefore 1 modulo 2 and cannot vanish.
+
+2. Axisymmetric participants
+
+All three cannot be axisymmetric since three residues 1 cannot sum
+to zero. If one is axisymmetric, the two others have the same
+absolute order m>0. In each simultaneous embedding at least one
+of those two must be exceptional. If both are irrational, the union
+bound 1 <= 1/d_2 + 1/d_3 forces both degrees to be two and each to
+have an exceptional conjugate. A quadratic with one Q_2 root splits
+over Q_2. Hence both frequencies, and therefore the axisymmetric
+frequency, belong to Q_2, a contradiction.
+
+The axisymmetric frequency itself cannot be rational. Thus exactly
+one other frequency is rational. Take a simultaneous embedding where
+the remaining irrational frequency is ordinary; one exists because
+at most one of its conjugates is exceptional. The rational frequency
+must reduce to zero by summing the two ordinary residues. The claim
+on m follows from (3) and its reduction. This argument requires no
+degree cutoff and no irreducibility input.
+
+3. Entirely irrational matches
+
+For clarity we recall the counting argument. For a uniformly chosen
+simultaneous embedding, a slot of degree d has probability at most
+1/d of being exceptional. A lone pole cannot cancel. With no poles
+there must be an odd number of zero residues. Thus, writing Z and
+P for the slots whose minimal polynomials have a zero-residue root
+or a pole respectively, one obtains [S]
+
+            sum_Z 1/d_i + (1/2) sum_P 1/d_i >= 1.              (4)
+
+The possible sorted irrational degrees before our new exclusion are
+(2,2,2),(2,2,4),(2,4,4),(3,3,3) [Z, Section 8]. To see this, use
+sum 1/d_i >= 1; two quadratics generate a field of degree 2 or 4.
+For degrees 2 and 3 the compositum has degree 6 and all six pairs
+occur. Their sums are distinct: otherwise a nonzero difference of
+two cubic conjugates has rational square, being a difference of
+quadratic conjugates. A three-cycle on the cubic conjugates then
+makes three cyclic differences of the same nonzero square sum to
+zero, impossible. The pattern (2,3,6) makes the union bound tight,
+so the exceptional images in the first two slots would have to be
+disjoint, contrary to all six pairs occurring.
+
+For (2,2,4), the two quadratic fields must differ, hence all four
+pairs occur. Neither can have a pole: fixing that pole and varying
+the other slot, if both have poles one can also reverse their roles,
+forcing at least two distinct quartic poles; with just one quadratic
+pole both its pairs force quartic poles. A quartic pole alone is
+impossible. If either quadratic has a zero-residue image, toggling
+it while the other is fixed toggles the residue of the quartic, so
+two of its four conjugates have residue zero. If neither does, all
+four quartic conjugates do. Both contradict uniqueness. This excludes
+the entire pattern, not just its pole cases.
+
+The alternatives still allowed have the following field restrictions.
+
+* (2,2,2): a single common quadratic field split over Q_2. Distinct
+  quadratic fields would give four distinct sums. Some exceptional
+  image is necessary, giving local splitting. In the absence of poles
+  exactly two slots have a zero image, in opposite embeddings: both
+  embeddings need an odd number of zeros and at most three zero
+  images exist altogether. With poles, (4) forces two poles and one
+  zero, the poles simultaneous and the zero in the other embedding.
+
+* (2,4,4): (4) forces three zero-type factors, with exactly one zero
+  per embedding. Both quartic fields coincide and contain the
+  quadratic field. Otherwise adjoining the quadratic to one quartic
+  would give all eight pairs, including simultaneous zeros. The sum
+  relation then gives equality of the two quartic fields. The two
+  embeddings over the ordinary quadratic image both land in Q_2:
+  in each, one quartic is exceptional and the other is determined by
+  subtraction. In particular each quartic has at least two Q_2 roots.
+
+* (3,3,3): again exactly one zero per embedding. Either all three
+  frequencies generate one cubic field completely split at 2, or
+  the signed frequencies are the three different conjugates of a
+  single trace-zero cubic element, each translated by a rational
+  number, with the three translations summing to zero.
+
+  Indeed the simultaneous orbit of the first two slots is a regular
+  bipartite graph between their two sets of three conjugates (each
+  vertex on either side has the same valency by transitivity).
+  Valency three is impossible by the two zeros. At valency one the
+  pair generates a cubic field, also generated by the third slot.
+  In each embedding some cubic generator has image in Q_2, proving
+  complete splitting. At valency two the missing edges are a perfect
+  matching. Label its endpoints by equal indices, so the actual orbit
+  is the six ordered pairs (i,j), i!=j. The action is diagonal S_3
+  because it preserves the matching and is transitive on six pairs.
+  The map (i,j) -> -x_i-y_j takes three values, twice each. The
+  partner of (1,2) cannot share either coordinate. It must be (2,1):
+  the only other candidates (2,3),(3,1) are obtained by three-cycles,
+  which would give fibers of size at least three by equivariance.
+  Thus x_i-y_i is constant, necessarily rational. Subtract the
+  mean of the x_i; the resulting trace-zero conjugates also give the
+  centered y_i, and the negative sum of two distinct centered roots
+  is the third. This proves the dichotomy.
+
+4. Rational translations: a denominator obstruction
+
+Let x+y be rational with reduced denominator q, and x,y irrational
+of common degree d (each generates the other's field). At any odd
+prime p, a block of pressure degree L has an integral polynomial
+model with leading coefficient binom(2L,k), k=L-m if m>0, or
+k=L-1 if m=0. Indeed take 2^k times the Jacobi polynomial and use
+its binomial expansion and Vandermonde's identity. A possible sign
+change is immaterial. Removing a zero root does not affect the
+leading coefficient.
+
+Normalize v_p(p)=1. For an integral polynomial with leading coefficient
+c and roots r_j counted with multiplicity, the sum of max(0,-v_p(r_j))
+is at most v_p(c), by multiplicativity of the nonarchimedean Gauss
+norm (or normalize the linear factors and reduce their product).
+Apply this to the two blocks at the d simultaneous embeddings of
+Q(x) into an algebraic closure of Q_p. For p^a dividing q, each pair
+of images contributes at least a to the combined sum by ultrametricity.
+Consequently
+
+  ad <= v_p binom(2L_1,k_1) + v_p binom(2L_2,k_2)
+     <= floor(log_p(2L_1)) + floor(log_p(2L_2)).
+
+The final inequality follows from the factorial valuation formula:
+each power p^j contributes at most one. This proves (1). For d>2
+the two irrational slots have a simultaneous ordinary embedding at
+2 by the union bound, so the rational frequency has even numerator,
+odd denominator. It is nonzero of magnitude less than one, so some
+odd prime divides q. This gives the stated logarithmic degree bound.
+
+5. Axisymmetric separation
+
+Only here invoke [N, Theorem 1.5]: for L>=3 the nonzero roots of
+P'_L form one irreducible orbit, of even degree D as above. Write
+alpha for the axisymmetric frequency and r for the rational one;
+the remaining root is -(r+alpha). Every conjugate of this root
+lies in (-1,1). Since the axisymmetric orbit contains both signs of
+its largest positive root t, |r|<1-t. The numerator of r is even,
+so q>2/(1-t).
+
+For f=P'_L let A=(L-1)(L+2). Summing over all roots of f, including
+the parity zero when present, the Taylor coefficients at one give
+
+  sum 1/(1-x) = f'(1)/f(1) = A/4,
+  sum 1/(1-x)^2 = (A/4)^2 - f''(1)/f(1) = A(A+8)/48.
+
+The ratio of these sums is at most 1/(1-t). Therefore
+q>(A+8)/6=(L^2+L+6)/6. In particular q>3, so some odd prime power
+dividing q is at least five. Apply (1) with L_1=L, L_2=S and d=D.
+This proves the exponential lower bound in (2). The rational slot
+has n even and positive, so its block splits. The other asymmetric
+block has a factor of mean r or -r in positive-order convention by
+the symmetric axisymmetric orbit. If irreducible its root mean would
+be 1/S by the top two coefficients of (3), impossible for a rational
+of even numerator. Thus it too splits.
+
+Finally, the last inequality of (2) uses [S, Theorem 1]. To recall
+why it applies to the specific Euler integral, the solenoidal tangent
+projection preserves degree at most j: solve the divergence Poisson
+equation by a polynomial of degree at most j+1 via harmonic expansion,
+then remove the residual normal trace by a harmonic Neumann extension
+of degree at most j+1 (zero mean by divergence). The projected
+Coriolis operator is skew-adjoint and preserves these nested spaces,
+so also each orthogonal degree increment. Rotations commute with it.
+Each polynomial eigenmode therefore splits into pure increments of
+the same frequency; velocity degree j corresponds to pressure degree
+j+1 by invertibility of the velocity matrix. A nonzero trilinear term
+requires each velocity degree to be at most the sum of the other two
+minus one: move a derivative off that slot by integration by parts
+if needed, then use degree orthogonality after projection. Complex
+conjugation preserves the polynomial increments, so orthogonality
+also works for the required bilinear dot. This gives |R-S|<=L-2
+for each active pure triple. No converse from a frequency match to
+an active interaction is being used.
+
+6. Translation rigidity of two intact asymmetric blocks
+
+Suppose a nonzero rational frequency occurs alongside two irrational
+frequencies, each from an irreducible asymmetric block. The irrational
+degrees must coincide, say n. Assume n>=3. Work with the positive-order convention
+for each block, keeping any sign in the rational relation. Their full
+root multisets are translates of one another or of each other's
+negatives, since conjugation carries the affine relation along with
+the roots. Denote a block's roots by t_i. Then
+
+  sum_i (t_i-1/L)^2 = n(n-1)(L^2-1)/(L^2(2L-1)),
+  sum_i (t_i-1/L)^3 = -n(n-1)(n-2)(L+1)/(L^3(2L-1)).
+
+Indeed the first three elementary symmetric functions from (3) are
+n/L, -(L-2)binom(n,2)/(L(2L-1)), -(n-2)binom(n,2)/(L(2L-1));
+apply Newton's identities and center. For n>=3 the cubic sum is
+strictly negative, ruling out a reflected translation. For a direct
+translation the quadratic sums force equal L: the function
+(L^2-1)/(L^2(2L-1)) has derivative of sign -(L^3-3L+1) for L>=3.
+Equal root means force the translation to be zero, also impossible.
+
+Now assume all orders nonzero and one irreducible block has n=3
+or n>=5. An entirely irrational match is impossible by Section 3:
+in the cubic case (3,3,3) would require a zero image, impossible
+for odd n. Thus another slot is rational. By Section 4 its numerator
+is even, so its block has even n>=2 and splits. The other irrational
+slot has the same degree as the given one and its block must split
+by the centered-moment argument. No assumption about how often a
+general Jacobi block is irreducible is needed for this implication.
+
+For the specific n=3 application we use the all-order cubic lemma
+of [S, Theorem 4], a separate input from a submitted partial result.
+It concerns L(2L-1)X^3-3(2L-1)X^2-3(L-2)X+3 for L>=4.
+Consequently the complementary cubic factor must occur in a block
+of degree >3, in fact odd and >=5 for an active interaction, since
+the sum of pressure degrees is even by inversion and the sum of
+absolute orders is even. With an axisymmetric slot there cannot be
+a nonaxisymmetric irreducible cubic participant either, by Section 5.
+Thus the two-cubic exclusion does not require either cubic to be
+the tested velocity in the original Euler integral.
+
+References
+
+[Z] X. Zhang and Z. Cui, Exact three-wave resonance in a rotating ball,
+OpenRSI-Foundation/physics-commons issue 10647, Sections 3-10:
+https://github.com/DelicateNorman/inertial-wave-triads/blob/edae42e97b676734a0289e169ffebf11de9b9e5d/proof.md
+[S] H. Sun, partial submission, issue 12163, Theorems 1, 4 and 6:
+https://github.com/DavetheSlayer/physics-commons-solutions/blob/3dac76f0582e1c5c1126b87d39f11479baa57b8b/pc-91182/proof.md
+[N] K.-H. Nguyen-Dang, Arithmetic of Jacobi polynomials, Theorem 1.5:
+https://arxiv.org/abs/2611.35364v2 (preprint).
