@@ -1,0 +1,167 @@
+# A two-field obstruction below the first hard-sphere activity target
+
+**Partial result (method barrier).** The two-gradient spectral certificate of
+[the previous result](https://github.com/OpenRSI-Foundation/physics-commons/issues/5838)
+proves uniqueness and pressure analyticity through dimensionless activity
+9/5. Can optimizing its kernels, even with the exact exterior square cost,
+reach 100? No: already at **800/9** there is a positive semidefinite dual
+witness against the entire certificate, not just a particular frequency
+grid or finite basis. In fact a two-point relaxation specified below has
+infimum of the uniform gap quotient at most zero even with all bounded-box
+two-field covariance tests. This does not assert a zero physical spectral
+gap, nonuniqueness or a singularity of the pressure. Neither thermodynamic
+conclusion at 100 is settled here.
+
+## The relaxation
+
+Use diameter one, measure $d\mu=3\,dx/(4\pi)$, $K=1_{|x|<1}$ and activity
+cap $L=8z$. Write $c=1/L$. As in
+[the two-field proof, Sections 1–2](https://github.com/JD-AI-Research-Labs/physics-commons-pc90636/blob/aec23aa637c8e1b727caa1eca506d436e418bc68/proof.md),
+$b_x$ is the feasible birth rate, $d_x$ the insertion difference,
+$A$ the mixed second difference on feasible pairs, $g=b d$ and $u$
+the atomic measure of deletion differences (value before deletion minus
+value after). The Dirichlet energy density is $D_x=E b_x d_x^2$ and
+$D=\int D_x\,d\mu$. In a bounded box retain the following necessary data:
+
+* The second moment kernel $G$ of $g$ is positive semidefinite with
+  $G(x,x)\le L D_x$.
+* On $|x-y|\ge1$ retain a positive semidefinite matrix $M(x,y)$ of
+  second moments of $(d_x,d_y,A)$ weighted by $b_x b_y$, respecting
+  interchange of points, with $M_{12}=G(x,y)$ and
+  $M_{11}\le L D_x,\ M_{22}\le L D_y$.
+* Require joint second moment positivity for $(g,u)$ against arbitrary
+  test functions. The $gu$ block off the core is $M_{12}+M_{23}$
+  (birth at $x$, death at $y$), the $uu$ block there is
+  $M_{12}+M_{13}+M_{23}+M_{33}$. Both densities vanish inside the
+  core, and $uu$ additionally has diagonal $D_x\delta_x(dy)$.
+
+Indeed insertion of a deleted point changes the other difference by $A$;
+inserting two deleted points gives the product $(d_x+A)(d_y+A)$.
+The cap bounds use $b\le L$. Squaring the rate-one death generator gives
+the quotient to be bounded uniformly away from zero:
+
+$$
+ \frac{D+\iint K(x-y)G(x,y)\,d\mu_x d\mu_y+
+              \iint_{|x-y|\ge1} M_{33}\,d\mu_x d\mu_y}{D}.
+$$
+
+These constraints alone define the relaxation; they do not assert
+realizability by a Gibbs law. In particular joint positivity includes
+nonstationary finite-rank quadratic tests and their convergent limits.
+The previous proof uses just these data: its positive block acts on
+$(g,u-g)$, the exterior completion of squares uses $M\succeq0$ and
+the two cap bounds, and the final multiplier estimate uses positivity
+and the diagonal bound for $G$.
+
+## The witness
+
+Set $c=9/6400$. We construct a continuous positive definite $W$ with
+$W(0)=1$, $H=KW$ and $\int H\,d\mu=-c$, such that the convolution matrix
+
+$$
+ \begin{pmatrix}W&-H\\-H&c\delta_0+H\end{pmatrix}
+$$
+
+is positive semidefinite. Restrict to any box, put $D_x=c$,
+$G(x,y)=W(x-y)$ and take the upper left two-by-two block of $M$ to have
+diagonal one and off-diagonal $W(x-y)$, all other entries zero.
+This works since $|W|\le1$ and the displayed matrix is precisely the
+required block for $(g,u-g)$. On cubes growing to space, the quotient
+tends to $1+\int H\,d\mu/c=0$ by the normalized overlap of a cube with
+its fixed translate. Thus no uniform positive bound follows. The same
+data remain feasible at every larger cap.
+
+Here is the construction. All convolutions use $\mu$, with probability
+measures acting by ordinary averaging. Let $F$ be the autocorrelation
+of the indicator of the ball of radius $1/4$, divided by its volume
+$a=1/64$. Thus $F(0)=1$, $F$ vanishes at and beyond radius $1/2$,
+and $\widehat F=a f$ with $0\le f\le1$ the squared modulus of the
+ball probability transform. Write $\sigma_R$ for uniform probability
+on the sphere of radius $R$, $J_R(x)=1_{|x|\ge R}/(3|x|)$, and set
+
+$$
+ H=F-\tfrac{109}{100}F*\sigma_{1/2},\qquad
+ W=H+\tfrac{19}{100}F*J_{3/2}+\tfrac{14}{100}F*\sigma_{3/2}.
+$$
+
+The two exterior terms vanish inside radius one, and $H$ vanishes
+at and beyond one. This gives the asserted core relation, normalization
+and integral. For the transform with phase $e^{-ik\cdot x}$ and
+$q=|k|$, $\widehat J_R=\cos(Rq)/q^2$: subtract the inner ball part
+from the Coulomb fundamental solution, or damp by $e^{-\epsilon |x|}$
+and take the distributional limit. The singularity is locally integrable
+in three dimensions. The transforms of $W,H$ are integrable since
+$f=O(q^{-4})$ by integration over the ball.
+
+Put $t=q/2$, $d=9/100$, $h=1-(1+d)\operatorname{sinc}t$,
+$e=19\cos(3t)/(400t^2)+(14/100)\operatorname{sinc}(3t)$, with
+$\operatorname{sinc}t=\sin(t)/t$. The transformed matrix divided by $a$
+has entries $f(h+e),-fh,d+fh$ in upper triangular order.
+For $t>0$, $d+fh>0$. Its Schur complement is
+
+$$
+ f\left(e+\frac{dh}{d+fh}\right)
+ \ \ge\ f\left(e+d-\frac{d^2}{(1+d)(1-\operatorname{sinc}t)}\right),
+$$
+
+since $dh/(d+fh)$ decreases in $f$. The bracket on the right is
+positive by the check below. Fourier inversion proves the required
+joint positivity; the value at a single frequency is immaterial.
+
+## Exact scalar check
+
+For $t\ge2$ a lower bound is
+$d-2d^2/(1+d)-19/1600-14/600>0$.
+For $0<t\le2$ write $x=t^2$. Use
+$1-\operatorname{sinc}t\ge x(1/6-x/120)$ and the degree-18 even
+Taylor truncations of cosine and sinc at $3t$ as lower bounds
+(the alternating tails decrease from their first omitted terms).
+Multiplying the resulting lower bound by $x(1/6-x/120)>0$ gives
+the polynomial below. Its degree-11 Bernstein coefficients on the
+four unit intervals covering $[0,4]$ all exceed $1/10000$.
+Reproduction with standard Python, exact rationals only:
+
+```python
+from fractions import Fraction as Q
+from math import comb, factorial
+
+p = [Q(0)] * 12
+p[0] = -Q(81, 10900)
+for j in range(10):
+    for k, weight in enumerate((Q(19, 400), Q(14, 100))):
+        b = weight * Q((-9)**j, factorial(2*j+k))
+        if (j, k) == (0, 1):
+            b += Q(9, 100)
+        p[j+k] += b/6
+        p[j+k+1] -= b/120
+for i in range(4):
+    # Power coefficients of p(i+y), then Bernstein on 0 <= y <= 1.
+    v = [sum(p[j]*comb(j,k)*i**(j-k) for j in range(k,12))
+         for k in range(12)]
+    for l in range(12):
+        assert sum(v[k]*Q(comb(l,k),comb(11,k))
+                   for k in range(l+1)) > Q(1,10000)
+```
+
+## Direct implication for the Fourier test
+
+For clarity, let $B,P,U$ be the cross, lower and upper entries as in
+the previous proof (upper entry a multiplier). Pair its positive block
+with our spectral matrix and integrate with the dual Plancherel measure
+$d\nu=(4\pi/3)\,dk/(2\pi)^3$. This gives
+
+$$
+ \int U\widehat W\,d\nu\ \ge\
+ \int (2B-P)H\,d\mu-cP(0).
+$$
+
+Even the relaxed scalar requirement
+$m+\widehat{K(1+2B-P)}\ge U$ implies, by integration against
+$\widehat W\,d\nu$ of total mass one, $m\ge c(1-P(0))$.
+Hence $1-P(0)-Lm\le0$ at the indicated cap. Keeping the exact
+exterior cost $T\ge0$ instead of bounding its transform cannot rescue
+the test: it adds $\int T W\,d\mu$ to the necessary lower bound on
+$m$ but charges $\int T\,d\mu$ alongside $m$, and $1+W\ge0$.
+This obstruction requires no optimization assumptions. To reach the
+first target by a uniform gap one needs information beyond these
+two-point constraints, not merely a finer spectral certificate.
