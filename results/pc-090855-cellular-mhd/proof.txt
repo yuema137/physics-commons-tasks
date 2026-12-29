@@ -1,0 +1,128 @@
+Diffusive-time rigidity for nonlinear cellular MHD equilibria
+
+Partial result for https://github.com/OpenRSI-Foundation/physics-commons/issues/7071 .
+There are smooth cellular data with u_0=alpha(a_0)b_0, with nonconstant
+ratio, for which the resistive evolution is NOT componentwise heat flow,
+but for every eta>0 and t>=0
+
+ D_eta(t) + ||u(t)-u_0||_2^2 + ||b(t)-b_0||_2^2 <= C eta t.    (1)
+
+In particular these data fail even Milestone 1 and have fixed-fraction
+loss time comparable to 1/eta by the problem's energy upper bound.
+This is an exclusion class, not a disproof of the existential Task.
+Compare Remark 2 and the proportional single-shell examples discussed
+in https://github.com/OpenRSI-Foundation/physics-commons/issues/8138 .
+No result of that submission is assumed. The argument combines a
+generalized cross helicity with a nonlinear Dirichlet ground state.
+
+1. Setup and heat budget.
+
+Use the question's norms and write R grad f=(f_y,-f_x), b=R grad a,
+j=-Delta a. Take both stream functions odd in each coordinate. This
+persists: under either axis reflection both vector fields transform as
+ordinary vectors, a symmetry of the equations, and uniqueness applies.
+Zero means persist and the mean-zero potential solves
+a_t+u.grad a=eta Delta a. In particular a vanishes on the boundary
+of Q=(0,pi)^2 and has sup norm bounded by its initial one.
+
+Let alpha be smooth even with |alpha|<=q<1 and |alpha'|<=p. Define
+Phi and G by zero value at zero and derivatives alpha and
+sqrt(1-alpha^2), respectively. Both are odd, and G is invertible.
+For lambda>2 let V(s)=-lambda s^2/2+s^4/4, and put
+
+ H = int omega Phi(a) = int u.alpha(a)b,
+ J(z) = int (|grad z|^2/2 + V(z)),
+ A = E - H + int V(G(a)) = ||u-alpha(a)b||_2^2/2 + J(G(a)).
+
+Here dots between vectors denote scalar products and all integrals
+unless indicated are over the torus. The vorticity equation is
+omega_t+u.grad omega=b.grad j+eta Delta omega. The transport terms
+cancel in H', and b.grad Phi(a)=0 removes the magnetic source. Thus
+
+ H' = eta int omega (-2 alpha(a) j + alpha'(a)|b|^2).
+
+Fix a torus constant C_L such that ||b||_4^2 <= C_L ||b||_2 ||j||_2
+by 2D interpolation, zero mean and incompressibility. Consequently
+
+ |H'| <= rho D_eta',   rho=q+p C_L sqrt(2E(0))/2.
+
+Also |(int V(G(a)))'| <= 2 eta E(0) sup |(V o G)''|,
+with supremum over the initial range enlarged to its symmetric hull.
+For rho<1 we obtain the finite-time inequality
+
+ A(t) + (1-rho) D_eta(t) <= A(0)+C eta t.                     (2)
+
+2. Minimizing data and stability.
+
+Take w a nonnegative minimizer of J on Q with zero Dirichlet values.
+It exists by coercivity, weak compactness and compact L^4 embedding;
+absolute value does not increase J. It is nonzero by testing small
+multiples of sin x sin y (lambda>2). Odd reflection across each side
+gives a periodic weak solution of -Delta w=lambda w-w^3: test on Q
+with the alternating sum of reflected tests, which has zero trace.
+Elliptic regularity gives smoothness, and the strong maximum principle
+gives w>0 inside Q. Use w also for its reflected extension.
+
+Set a_0=G^{-1}(w), b_0=R grad a_0, u_0=R grad Phi(a_0).
+These data belong to the prescribed class. For example choose
+alpha(s)=kappa s^2/(1+s^2) with kappa>0 sufficiently small:
+q,p=O(kappa) and 2E(0)<=((1+q^2)/(1-q^2))||grad w||_2^2,
+so rho<1. The ratio varies on regular levels. Since A(0)=J(w)
+and J(G(a))>=J(w) by the four reflected cells, (2) gives the
+asserted dissipation bound. More generally (2) bounds heat for
+any such symmetric data by the initial excess above J(w) plus
+C eta t, divided by 1-rho.
+
+For clarity, on Q the exact excess identity is
+
+ J_Q(z)-J_Q(w) =
+   (1/2) int_Q (|grad z|^2+(w^2-lambda)z^2)
+   + (1/4) int_Q (z^2-w^2)^2.                                 (3)
+
+This follows by testing the equation with w. The first form is
+nonnegative and has simple kernel spanned by w, by the principal
+Dirichlet eigenvalue theorem applied to the positive eigenfunction.
+On its L2 orthogonal complement it controls the squared H^1 norm
+by the spectral gap and bounded potential. Write z=G(a)=c w+y
+on Q with y orthogonal to w. If the excess is e<=1 then
+||y||_{H^1}<=C sqrt(e) and |c^2-1|<=C sqrt(e) by integrating
+z^2-w^2 and using orthogonality. For eta t sufficiently small
+(2) ensures this estimate throughout [0,t] with |c|>=1/2;
+continuity from c=1 fixes the sign. Hence ||G(a)-w||_{H^1}
+on the torus is O(sqrt(eta t)). The same holds for a-a_0 by
+the bounded first two derivatives of G^{-1} on the relevant range
+and smoothness of w (split the gradient difference at grad w).
+Use the square in A and bounded b_0 to conclude (1). For larger
+eta t the energy bound suffices after increasing C.
+
+3. Why this is not a heat-flow example.
+
+These are ideal equilibria: u_0.grad a_0=0 and
+
+ (b_0.grad)b_0-(u_0.grad)u_0
+   = ((R grad w).grad)(R grad w)
+
+is a gradient because -Delta w is a function of w (the mean of
+the convective term vanishes). Thus at t=0, u_t=eta Delta u_0
+and a_t=eta Delta a_0. Differentiating the potential equation gives
+
+ a_tt(0)-eta^2 Delta^2 a_0
+   = -eta (R grad [alpha'(a_0)|grad a_0|^2]).grad a_0.
+
+Indeed Delta Phi(a_0)=alpha(a_0) Delta a_0+alpha'(a_0)|grad a_0|^2
+and the terms containing grad Delta a_0 cancel. For the displayed
+choice of alpha this right side is not identically zero. On the
+open bottom side of Q the inward normal derivative of a_0 is
+positive by Hopf's lemma and tends to zero at the corners by
+smooth odd reflection. Thus the tangential derivative of
+|grad a_0|^2 is nonzero somewhere on that side, where grad a_0
+is normal and nonzero. The corresponding Jacobian stays nonzero
+at nearby interior points and there alpha'(a_0)>0. This proves
+the claimed distinction for every eta>0.
+
+For Beyond (b), the estimate (1) itself extends to every fixed
+viscosity/resistivity ratio r>0, taking kappa sufficiently small
+depending on r. Indeed use D'=eta(r||omega||_2^2+||j||_2^2);
+in H' the coefficient 2 becomes 1+r, so replace rho by
+((1+r)q+p C_L sqrt(2E(0)))/(2 sqrt(r)). Nothing else in
+Sections 1-2 changes. Section 3 concerns equal coefficients only.
