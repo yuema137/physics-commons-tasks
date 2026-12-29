@@ -1,0 +1,287 @@
+A two-sided density bound for the gaps of a patterned molecular tube
+
+Partial result for PC-90955
+
+For arbitrary designs in the question I obtain
+
+         4/3 <= Lambda <= 4/(3 log 2) = 1.92359338... .
+
+The upper bound improves 64/(3 pi^2) from Zhang and Cui [2].
+It does not prove that 4/3 is sharp. No period or minimum band
+width is assumed. I use the lattice and variational reduction [1,2]
+and the half-derivative energy method of [2]. The changes are to
+work in physical length, exploit a bound on positive discrepancy
+outside a gap, and localize both frequency and density in blocks
+of scales. This makes it possible to use a test extending beyond
+both ends of each gap.
+
+1. Inputs
+
+Put f=1_S, B=L/2 and M=8/3. For the inlet lattice U+sZ of [2,
+Section 2], s>0 has mean M and U is conditionally uniform modulo s.
+The retained list consists of lattice points in S and the two
+ports. Write J for consecutive open physical gaps, l=|J| and
+b_J=int_J f. By [2, (2)-(3)], with first-exit transmission as in
+the question,
+
+ B^2 T_L(S) <= E sum_J b_J^2,
+ E |D(F)|^2 <= M ||F||_2^2,    D(F)=s sum_{U+sZ} F - int F.       (1)
+
+We use the stronger version of the second bound in [2, (3)]: the
+variance equals the integral of |Fhat(w)|^2 times a multiplier
+bounded by min(M,pi^2 |w|). Fourier phases are -2 pi i w x.
+In particular the probability of no lattice point in a fixed
+measurable set of length b>0 is at most M/b. The lower bound for
+Lambda is from [1].
+
+2. Counting gaps without regularity assumptions on f
+
+At a fixed physical point x the probability that the gap covering x
+has b_J>=u is at most 4M/u. Indeed on one side of x the gap must
+contain diffuse length at least u/2. Test the deterministic portion
+of S from x in that direction up to this amount by (1); ignore a
+direction with insufficient length. Endpoints are immaterial.
+Consequently at any fixed point the expected b_J^2 restricted to
+b_J<=a is at most 8Ma, by integrating the tail. Use zero if no gap
+covers the point.
+
+In each dyadic class h<=l<2h, h>=1, a grid of spacing h/2 hits
+every gap, with O(L/h) points for h<=L. Hence:
+
+ (i) gaps with b_J<delta l cost O(M delta L) in expected sum of
+     b_J^2 per class, for any fixed 0<delta<1;
+ (ii) for the remaining dense gaps, E sum l^2 <= C M L/delta
+      per class, by the covering probability at u=delta h;
+ (iii) for any nonnegative deterministic integrable H,
+
+ E sum_dense l int_{J*} H <= C M ||H||_1/delta,                 (2)
+
+where J* is concentric with J of length 5l, in one class. For (iii)
+at each y only a bounded number of grid points within 6h of y
+need be checked, each with probability <=4M/(delta h) of lying
+in a dense gap of this class. Distinct gaps use distinct points.
+Integrate against H. All C's in the proof are absolute unless
+subscripted. The cost for l<1 is at most L deterministically.
+
+3. Two unit-gap tests
+
+Use [V]^2=int 2 pi |xi| |Vhat(xi)|^2 dxi. By the difference formula
+[2, (6)], the squared seminorm of the maximum of finitely many
+nonnegative functions is at most the sum of their squared seminorms:
+the difference of maxima is bounded in absolute value by the
+largest absolute difference. The same assertion holds for L2.
+
+For a unit gap (-1/2,1/2), a bounded nonnegative test V has total
+integral U, exterior integral P (over both caps outside the gap)
+and energy E0=[V]^2. At local diffuse density p define
+
+               Q(p)=2U-E0-2P/p.                               (3)
+
+For 0<=p<=3/8 use the semicircle of [2, (7)] on this gap, extended
+by zero: U=E0=pi/8, P=0 and Q=pi/8 also at zero.
+
+For 3/8<p<=1 put a=1/sqrt(2). Use the following test, zero outside
+[-a,a], writing x=a cos theta, 0<theta<pi:
+
+ V(x)=a sum_{n odd>=1} c_n sin(n theta),
+ c_{2k-1}= 2 (-1)^((k-1)/2)/(pi k (2k-1)),
+ c_{2k+1}=-2 (-1)^((k-1)/2)/(pi k (2k+1))      (k=1,3,5,...).
+
+The series is uniformly absolutely convergent. Its theta derivative
+divided by a is, in L2(0,pi),
+
+ (4/pi) sin theta sum_{k odd>=1} (-1)^((k-1)/2) sin(2k theta)/k.
+
+The sum is the imaginary part of arctan(exp(2i theta)) by radial
+limits, i.e. (1/4) log((1+sin(2 theta))/(1-sin(2 theta))).
+Indeed the radial series converge in L2 by square summability and
+the logarithmic formula gives the pointwise limit off the singular
+points. Thus V increases up to theta=pi/2 and decreases thereafter,
+and is nonnegative.
+
+To compute the seminorm, the map z=a cos(theta-i y) takes the
+half-strip 0<theta<pi, y>0 conformally onto the upper half-plane.
+Harmonic extension of each sine mode is by exp(-n y) with zero
+sides. Dirichlet energy is conformally invariant and equals [V]^2
+by the Fourier Poisson extension. Thus
+
+ E0=(pi/4) sum n c_n^2
+   =(1/pi) sum_{k odd>=1} (1/(2k-1)+1/(2k+1))/k^2
+   =2 log(2)/pi =: E_*.
+
+For the last evaluation the summand splits into
+4/(2k-1)+4/(2k+1)-4/k, giving 4H_{4N}-6H_{2N}+2H_N before
+division by pi for the first N odd k (H_j harmonic numbers).
+The finite sine sums converge in energy by this computation and
+in L2 on the line, justifying passage to the limit.
+
+Orthogonality gives U=pi c_1/4=1/2. Also U-2P=E_*: in the theta
+integral the sign of the core minus the caps is -sign(cos 2theta).
+Multiplying its cosine series by sin theta gives sine coefficients
+n c_n, by the square-wave series
+sign(cos 2theta)=(4/pi) sum_{k odd} (-1)^((k-1)/2) cos(2k theta)/k.
+Consequently the second Q is 1-E_*-(1/2-E_*)/p.
+
+The two choices give Q bounded away from zero and the common
+affine upper envelope
+
+ p(1-p)/Q(p) <= Z0 + m(1/2-p),   Z0=1/(4E_*),
+                                 m=(1/2-E_*)/E_*^2.            (4)
+
+Below the switch the left side increases and the right decreases,
+and at 3/8 the first left side is 15/(8 pi)<0.597 while the right
+side exceeds 0.603. Above the switch, multiplying the difference
+by p Q(p) gives
+
+ (p-1/2)^2 [p-4(1/2-E_*)(Z0+m/2)] >=0.
+
+The subtracted constant is <0.18. These loose inequalities follow
+already from 3.14159<pi<3.14160 and 0.69314<log 2<0.69315.
+
+4. Blocks of length scales and physical cells
+
+Fix a power of two K>=4 and a positive integer N. Group dyadic
+gap classes into blocks r<=l<R, where r=2^(jN), R=2^N r and
+j=0,1,... with r<=L. Use all N classes even in the last block,
+interpreting classes beyond L as empty. Partition the line on
+the dyadic grid into macro cells I of size K R, and into fine
+cells of size r/K. Extend f by zero. Write p_I for its mean in I,
+p(x) for these macro averages, and f0 for the fine averages.
+
+In each block keep only dense gaps whose J* lies in a single full
+macro cell I contained in [0,L]. The omitted boundary gaps per
+class cost O(M(L/K+R)) in expected b_J^2 for the internal grid
+boundaries, plus O(M K R) for the possibly incomplete last cell.
+Indeed within O(h) of each boundary only O(1) grid points from
+Section 2 are needed, and O(1+KR/h) suffice for the last piece,
+each costing O(Mh). Thus over all blocks the loss is
+O(M L log L/K)+O_{K,N}(M L), since sum R=O_N(L).
+
+The discrepancy H=|f0-p| changes with the block. For fixed K,N,
+
+                 sum_blocks ||H||_1 = o(L log L)               (5)
+
+uniformly in the pattern. In fact the sum of squared L2 norms is
+at most (2+2 log_2 K) ||f||_2^2: by orthogonal dyadic differences
+each scale between r/K and K R is counted at most this often.
+The union of cells meeting [0,L] at any one level has length at
+most L+2KR. Cauchy-Schwarz over space and blocks proves (5), even
+with O_{K,N}(L sqrt(1+log L)) on the right. This is the reason to
+take L large before optimizing the block parameters.
+
+5. Localized Fourier budgets
+
+In each full I let mu_I=s sum_{lattice in I} f(x) delta_x-f 1_I dx.
+Smooth by the uniform probability kernel on [-w,w], w=r+K s,
+writing nu_I for the resulting density. Use the energy
+
+ Z_I=int |nuhat_I(xi)|^2/(2 pi |xi|+1/R) dxi.
+
+Although w is random the squared smoothing multiplier is bounded
+by min(1,(2 pi r |xi|)^(-2)). In the band 1/R<=|xi|<=1/r,
+the unsmoothed expectation is at most
+
+ M |I| [p_I(1-p_I)+C(K^(-1/2)+r^(-1/2))].                     (6)
+
+Indeed split f 1_I into (f-p_I)1_I and p_I 1_I before modulation.
+For the first use (1); for the second use its multiplier version.
+Within frequency distance 1/r of the modulation the multiplier
+is O(1/r); outside, the squared transform of the interval has
+integral O(r) by the 1/(pi |xi|) bound before shifting. Thus the
+constant part costs O(|I|/r+r) in variance, with r<=|I|/K.
+Adding in root mean square proves (6).
+
+Outside the band use just M |I| and the smoothing bound. Integration
+gives, with natural logarithms,
+
+ E Z_I <= (M/pi) |I| log(R/r)
+           [p_I(1-p_I)+C(K^(-1/2)+r^(-1/2))] + C M |I|.       (7)
+
+6. Charging the gaps, including overlaps
+
+Fix a full cell and write p=p_I. If p=0 there are no retained dense
+gaps. For each kept J centered at x_J use
+
+       v_J(x)=p l V((x-x_J)/l),        v=max_J v_J
+
+with the tests chosen in Section 3 and zero for the empty maximum.
+Their supports lie in J*. By Fourier square completion,
+
+ Z_I >= 2 int (-nu_I) v - [v]^2 - ||v||_2^2/R.
+
+The two negative costs together are bounded in magnitude by
+sum_J (p^2 l^2 E0+C l^3/R) by the maximum inequality.
+
+Here are details of the linear term. On the part of a core J at
+distance >w from both ends there is no smoothed positive contact
+mass. Everywhere the smoothed positive mass density is at most
+1+s/(2w)<=1+1/K by counting lattice points. Thus for l>=w and
+on the support of v_J, the smoothed f 1_I differs from p by at most
+
+     e(x)=2/K + (uniform average of H over [x-w,x+w]).
+
+Indeed the averaging window lies in J* and replacing f by f0 loses
+at most two partial fine cells divided by 2w. In particular
+-nu_I>=p-e on the inner core, and -nu_I>=-(1-p)-e-1/K everywhere
+on this support.
+
+For precision first form the maximum only for l>=w. On a good
+inner core charge p v_J; elsewhere charge zero, and everywhere
+subtract (1-p) times the sum of the exterior caps of all tests.
+This lower bounds (-nu_I)v up to (e+1/K) sum v_J and a loss of
+at most 2 v_J on each core's two end strips of width w. Indeed
+on an inner core use v>=v_J and p>=0; outside all cores the maximum
+is bounded by the sum of caps; on an end strip the maximum is at
+most the core test plus the other caps. The cores are disjoint.
+Adding the short tests l<w changes the integral by at most
+C sum_{l<w} l^2 since |nu_I|<=2, and their desired charges are
+of this same order. Hence integration and (3) give
+
+ Z_I >= Q(p) sum_J p^2 l^2
+   - C sum_J [l^3/R + l min(l,w) + l^2/K + l int_{J*} H].      (8)
+
+Indeed the core and exterior terms before doubling are
+p l^2 [p(U-P)-(1-p)P]. For the averaged H term use Fubini and
+the support enlarged by w<=l, still inside J*. Finally
+|b_J-p l|<=2r/K+int_J H by the fine-cell argument, so (8) also
+holds with b_J^2 instead of p^2 l^2 by increasing C.
+
+In expectation the summed cubic cost in a block is O(M L/delta)
+by (ii) and summation of h/R. The strip cost is bounded using
+l min(l,w)<=r l+K s l: the first term costs O(M L/delta)
+by summing r/h with (ii), and the second costs at most K M L
+by disjointness and E s=M, without any independence assumption.
+The l^2/K term costs O(N M L/(K delta)). By (2) the H term costs
+O(N M ||H||_1/delta), negligible after summing by (5).
+
+7. Summation
+
+Divide (8) by Q(p), which has an absolute positive lower bound.
+Sum (7) using (4). The affine majorant is positive on [0,1];
+its integral over all of [0,L] using full cells and the actual f
+on the leftover piece is exactly L Z0 by half filling. Thus the
+leading term per block is at most M L Z0 log(R/r)/pi. The r^(-1/2)
+errors are summable. Combining Sections 2 and 4-6, dividing by
+M L log L and taking limsup uniformly gives
+
+ limsup sup_S E sum b_J^2/(M L log L)
+   <= Z0/pi + C [delta + K^(-1/2) + 1/(K delta)
+                           + (K+1/delta)/N].
+
+Here the number of blocks is log L/(N log 2)+O(1). Send N to
+infinity first, then K to infinity, then delta to zero. By (1)
+the resulting transmission coefficient is at most
+4 M Z0/pi = 4/(3 log 2). This argument does not require the trial
+voltage to be asymptotically optimal for nonperiodic patterns.
+
+References
+
+[1] X. Zhang and Z. Cui, proposal 8581, lattice reduction and
+fine-grating lower bound:
+https://github.com/DelicateNorman/patterned-knudsen-tubes/blob/1a7001cdac3b5fd48234163cc23971e0eb732d82/proof.tex
+[2] X. Zhang and Z. Cui, A uniform transmission bound for patterned
+vacuum tubes, accepted partial result 9435, especially Sections 2-4:
+https://github.com/DelicateNorman/pc-90955/blob/1d74f5fb0cae9bf3f7bf71dd4b3f35f39c10887d/submission/proof.md
+[3] F.-Y. Kuang, partial result 9257 on fixed periodic designs with
+a single nontrivial resonant denominator:
+https://github.com/fykuang02/open-problem/blob/f097cf17855419ecac32efd79316bc3b6597e4c1/problems/PC-90955/README.md
