@@ -1,0 +1,183 @@
+The viscosity threshold on short-subperiod invariant spaces of pipe flow
+PC-90746, partial result, version 1
+
+[1] https://github.com/OpenRSI-Foundation/physics-commons/issues/5778
+[2] Q. Chen, D. Wei and Z. Zhang, Linear stability of pipe Poiseuille
+flow at high Reynolds number regime, doi:10.1002/cpa.22054.
+[3] D. Goel, Laminar 3D Periodic Pipe Flow Resists Turbulence Below a
+Power-Law Threshold at High Reynolds Number, preprint v5,
+https://doi.org/10.5281/zenodo.25730236
+https://github.com/david44hello/paper_3d_pipe_poiseuille_stability/tree/5de6a5818084bafee9967ae0002961665728ad49
+
+Use the periodic unit pipe, fixed pressure gradient, data and solution
+notions of [1]. Fix L. There are constants C,c,d>0 depending at most
+on L such that for 0<nu<=1 and any positive integer N with
+
+                 k=2 pi N/L >= 4/sqrt(nu),
+
+the following holds. Assume the initial perturbation is invariant
+under translation by L/N and has H^2 norm on the FULL pipe <= eta nu,
+0<eta<=c. Then there is a unique global solution and
+
+ ||u(t)||_infty <= C eta exp(-d nu t),
+ ||u(t)-mean_z u(t)||_infty <= C eta nu^(2/5) exp(-t).           (1)
+
+Thus the exact small-constant conclusion of (S) holds on this family,
+including arbitrary streamwise rolls and streaks in the initial ball,
+and genuinely three-dimensional modes. No angular symmetry is needed.
+The mean need not remain small on the scale nu. We allow its axial
+component to grow to order eta and estimate the Reynolds stress back
+into the mean. A high-pass condition alone would not suffice for the
+proof: the axial frequency lattice must be preserved under addition.
+This does not settle (S) or (I) for unrestricted data. Unlike the
+general spectral results of [2] and the smaller-data thresholds claimed
+in [3], the argument below uses a viscous gap on a restricted lattice;
+it does not assume either paper's stability estimates.
+
+1. Framework.
+
+All spaces are on the fixed pipe or its unit disk D, never rescaled
+to a cell of length L/N. Use Cartesian components. Write U=1-|x|^2,
+mean_z u=(a,b) with a planar, w=u-(a,b). The mean is normalized by
+L. Translation invariance persists by uniqueness, so ||w||_2<=
+k^(-1)||grad w||_2 and initially ||w||_2<=k^(-2) eta nu.
+The divergence-free no-slip constraint holds separately, div_x a=0.
+With F=mean_z(w dot grad w), the disk equations are
+
+ a_t - nu Delta a + grad p0 = -a dot grad a - F_horizontal,
+ b_t - nu Delta b = -a dot grad(U+b) - F_axial.
+
+There is no axial mean pressure term. Split b=b1+b0, where b1 solves
+the scalar Dirichlet heat equation with source -F_axial and initial
+value b(0); b0 carries all the advection and lift-up and starts at zero.
+
+Here are the standard analytic inputs and the estimates needed from
+them. Use the positive Dirichlet Stokes operator A on the pipe
+(periodic ends identified) or disk, and the positive Dirichlet
+Laplacian for scalars. The L^2 realization by the gradient form has
+a positive spectral gap, D(A)=H^2 intersect H^1_0 with solenoidality
+in the Stokes case, by standard Stokes/Dirichlet elliptic regularity.
+The wall is smooth and there are no end edges. The L^2 Leray
+projection uses periodic potentials; it and the pipe Stokes operator
+commute with axial translations and averaging. In particular no flux
+constraint is imposed. For 0<=j<=2,
+
+ ||exp(-r A)f||_{H^j} <= C r^(-j/2) exp(-2d r) ||f||_2,
+ ||exp(-r A)f||_{H^j} <= C exp(-2d r) ||f||_{H^2}   (f in D(A)).
+
+These follow from spectral calculus, the graph estimate and Sobolev
+interpolation, with 2d strictly below all gaps and d<1/2. For scalar
+Dirichlet heat flow on D we also use
+
+ ||exp(r Delta) f||_{W^{1,infty}} <= C r^(-39/40) exp(-2d r)
+                                      ||f||_{20/9}.            (2)
+
+Indeed the standard analytic Dirichlet heat semigroup on L^p of a
+smooth bounded domain, p=20/9, has bounded L^p norm and W^{2,p}
+norm O(1/r) for 0<r<=1 by elliptic regularity. Interpolate to
+W^{39/20,p} and embed (39/20>1+2/p); for large r use L^p into L^2,
+the spectral gap and fixed-time smoothing.
+
+For clarity, local H^1 strong theory here follows by Stokes Galerkin
+approximation: testing by Au, the nonlinear term is bounded by
+C ||grad u||_2^(3/2) ||Au||_2^(3/2) by L^6 and interpolation, and
+the base terms by C ||grad u||_2 ||Au||_2. Young gives a lifespan
+depending only on nu,L and the H^1 bound, with L^2_t H^2 and
+L^2_t L^2 time derivative control. Compactness and the standard
+Hilbert triple continuity theorem give a C_t H^1 solution; testing
+differences by the difference gives uniqueness by interpolation and
+Gronwall. For D(A) data we may locally work in C_t H^{8/5}: the
+projected nonlinearity is locally Lipschitz from H^{8/5} to L^2
+by embedding into L^infty and the semigroup singularity r^(-4/5)
+is integrable, giving the mild contraction. It coincides with the
+strong solution (L^2 forcing and form-domain data give the above
+strong regularity by the linear energy estimate). The same contraction
+restarts with bounded D(A^{4/5}) norm, using interpolation
+D(A^{4/5}) embedded in H^{8/5}; bounded H^{8/5} keeps this fractional
+graph norm bounded on finite intervals by Duhamel. Positive-time
+smoothness in the open pipe follows by standard interior parabolic
+regularity for bounded strong Navier-Stokes solutions. Pressure is
+recovered by the periodic gradient part of the projection.
+
+2. Bootstrap and fast energy decay.
+
+On any finite interval of local existence put
+
+ X = sup exp(d nu t) (||a||_{H^{11/10}}+||b1||_{H^{11/10}})/nu,
+ Y = sup exp(d nu t) ||b0||_{W^{1,infty}},
+ Z = sup exp(t) ||w||_{H^{8/5}} / nu^(2/5).
+
+The first two use disk norms. These running suprema are continuous
+by the heat formulas (including (2) at zero) and strong local theory.
+Assume X+Y+Z<=delta with delta a small fixed number. All constants
+below are independent of N,nu,eta and interval length.
+
+In wave energy the advections by the total mean and by w cancel.
+The base production is <=||w||_2^2 by 2|w_horizontal||w_axial|
+<=|w|^2. The b0 gradient costs <=Y ||w||_2^2; the other mean
+gradients cost <=C nu X ||w||_4^2 <= C nu X ||grad w||_2^2
+using fixed-domain Sobolev and Poincare. Thus
+
+ (1/2) d_t ||w||_2^2 + (nu/2)||grad w||_2^2 + 2||w||_2^2 <= 0
+
+by nu k^2>=16. Multiplication by exp(2t) yields
+
+ sup exp(t)||w||_2 <= C eta nu^2,
+ ||exp(t) grad w||_{L^2_t L^2} <= C eta nu^(3/2).               (3)
+
+3. Recovering wave regularity.
+
+Write w_t+nu A w=G, projecting all advections onto solenoidal
+nonzero modes. By the mean bounds and H^{8/5} into L^infty,
+
+ ||G||_2 <= C (||w||_{H^1} + nu X ||w||_{H^{8/5}}).
+
+In particular the potentially large axial streak multiplies an
+axial derivative with bounded coefficient, not a 1/nu coefficient.
+Interpolating L^2 and H^{8/5} gives
+
+ sup exp(t)||w||_{H^1} <= C eta^(3/8) Z^(5/8) nu.
+
+For t>=nu start the mild formula at t-nu. The homogeneous part
+in H^{8/5}, times exp(t), costs C (nu^2)^(-4/5) eta nu^2 by
+(3); for t<nu start at zero and use the initial H^2 bound instead.
+The forcing kernel integrates to C nu^(-3/5) since
+int_0^nu (nu r)^(-4/5) dr=5 nu^(-3/5). Therefore
+
+ Z <= C (eta + eta^(3/8) Z^(5/8) + X Z nu^(2/5)).
+
+Absorbing the last term for small delta and applying Young proves
+Z<=C eta, and the weighted H^1 supremum is <=C eta nu.
+
+4. Feedback and continuation.
+
+Interpolate the gradient's weighted L^2_t bound (3) with its
+weighted supremum to obtain L^3_t L^2 cost C eta nu^(4/3).
+By the wave L^infty estimate and Jensen in z,
+
+ ||exp(d nu t) F||_{L^3_t L^2(D)} <= C eta^2 nu^(26/15).
+
+In X, after multiplying by the time weight, the forcing kernel is
+bounded by C (nu t)^(-11/20) exp(-d nu t). Its L^{3/2}_t norm is
+C nu^(-2/3), since 33/40<1. Thus even after dividing by nu the
+stress costs C eta^2 nu^(1/15). The term a dot grad a has weighted
+L^infty_t L^2 size C nu^2 X^2 by the two-dimensional embedding;
+the kernel has L^1 norm C/nu. Including initial data gives
+
+ X <= C (eta + eta^2 nu^(1/15) + X^2).
+
+Finally H^{11/10}(D) embeds into L^infty and W^{1,20/9}. Hence
+the weighted L^{20/9} source of b0 is bounded by
+C nu X (1+nu X+Y). Applying (2) at r=nu t costs C/nu in L^1_t,
+so Y<=C X (1+nu X+Y). Choosing delta small first gives
+X+Y+Z<=C eta. The initial sum is <=C eta; taking c sufficiently
+small closes the bootstrap by continuity.
+
+These bounds control the full H^1 norm, so the strong solution
+continues globally. More explicitly, on finite intervals the full
+advection is bounded in L^2 by the H^1 and L^infty bounds, hence
+the fractional graph continuation criterion above also applies.
+The disk embeddings and wave estimate give (1). Choosing eta
+at most min(c,epsilon/C) gives the stated restricted threshold.
+No estimate in step 2 controls arbitrary fixed low nonzero axial
+frequencies as nu tends to zero; those remain open here.
