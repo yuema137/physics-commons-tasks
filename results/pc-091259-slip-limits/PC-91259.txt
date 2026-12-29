@@ -1,0 +1,226 @@
+A sharp upper bound for budget-dependent slips with a one-way weak limit
+PC-91259, partial result, version 1
+
+1. Result and scope
+
+Use the problem's finite, even modes, with b_n=B_n/sqrt(lambda_n)
+in the unit ball of l^2, w=1-mu^2, lambda_n=n(n+1). Write J for
+the heat flux divided by 4 pi as in the question, and
+
+  zeta_B = 2 w sum B_n P_n'/lambda_n,     delta = P^(-1/2).
+
+Consider ANY sequence P tending to infinity and b weakly converging
+to b_infty in l^2. Denote its limiting wall function by zeta_infty.
+If zeta_infty has one sign a.e. on (0,1), including the zero case,
+then
+
+  limsup delta J <= 2 sqrt( |int_0^1 zeta_infty| / pi ) <= C_*.    (1)
+
+There is no common cutoff and no sign restriction on the approximating
+slips. In particular, for every nonnegative function e(P) -> 0, the
+supremum restricted only by
+
+  min(int_0^1 (zeta_B)_+, int_0^1 (-zeta_B)_+) <= e(P)
+
+has limit C_* after division by sqrt(P). Thus any fixed positive
+excess over C_* requires both signs to carry nonvanishing wall
+transport, not just a growing number of reversals. This does not
+decide the question for a genuinely sign-changing limiting profile.
+
+Sources and prior results:
+[Problem] https://github.com/OpenRSI-Foundation/physics-commons/issues/11263
+[ZC] X. Zhang and Z. Cui, Surface slip and heat removal,
+https://github.com/DelicateNorman/slip-sphere-heat/blob/0c2025a7fcfdf77468b0b226c90a86061034941b/proof.md
+[Prior] https://github.com/OpenRSI-Foundation/physics-commons/issues/12125
+and section 3 of its proof,
+https://github.com/DavetheSlayer/physics-commons-solutions/blob/1476e48d6b351f5abcf38d2bf2e7a16b407f7e17/pc-91259/proof.md
+
+I use the uniform order estimate, energy identities, far-field cutoff
+and fixed-slip lower witnesses of [ZC], and the five-dimensional
+harmonic observation of [Prior]. The main new device is an adjoint
+heat profile whose angular clock runs at the lower envelope of the
+radial streamfunction derivative across a collar. This replaces
+uniform control of wall derivatives in the mode number.
+
+2. Preliminaries
+
+Work on the north half, with volume measure dm=r^2 dr dmu after
+azimuthal integration and symmetry normalization. Put q=-psi in
+the convention of [ZC]:
+
+  q=(r^2-1) w sum (B_n/lambda_n) r^(-n) P_n',
+  q_r(1,mu)=zeta_B,    r^2 u.grad = q_mu partial_r - q_r partial_mu.
+
+The physical gradient satisfies |grad q|^2=q_r^2+w q_mu^2/r^2.
+By [ZC], 0<=T<=1, int |grad T|^2 dm=J=O(1/delta) uniformly,
+and for compactly supported Lipschitz tests with wall value one,
+
+  delta J = delta int grad T.grad Phi dm
+             - delta^(-1) int T (q_mu Phi_r-q_r Phi_mu) dr dmu.   (2)
+
+One may reflect the test evenly across the equator. Adjoint symmetry
+J(P,B)=J(P,-B) allows choosing zeta_infty>=0. Orthogonality gives
+
+  int_0^1 zeta_B^2/w = 4 sum b_n^2/(2n+1).
+
+Hence weak convergence implies strong convergence of zeta_B in this
+weighted L^2 space by a uniform tail bound. All q derivatives converge
+uniformly on compact radial intervals strictly above one, including
+the closed angular interval, by geometric decay.
+
+Suppose first zeta_infty is not zero. The limiting q is strictly
+positive for r>1, 0<mu<1, with simple zeros in mu at 0 and 1.
+Indeed q/[r^2(r^2-1)w] is the exterior five-dimensional Poisson
+extension of the odd data zeta_infty/(2w) in L^2(w dmu). This follows
+termwise from the degree n-1 zonal harmonics P_n' and exterior factors
+r^(-n-2), then by L^2 convergence. Pairing reflected boundary points
+in the Poisson kernel gives strict positivity for mu>0, including
+the pole, and positive mu derivative at zero (differentiate the
+paired kernel there; the derivative is positive for each northern
+source off the equator). Thus on each fixed shell [1+h,1+2h] the
+finite profiles eventually have q>0 in the angular interior, with
+q_mu>0 near zero and q_mu<0 near one, uniformly for that shell.
+
+We need the following uniform collar estimates for 0<h<1/4:
+
+  int_{1<r<1+2h} (|Delta q|+|grad q|) dm <= C sqrt(h),
+  int_1^(1+2h) |q_mu(r,0)| dr <= C sqrt(h),
+  ||sup_{1<=r<=1+2h}|q_r(r,.)-zeta_B||_{L^2(0,1)} <= C sqrt(h).  (3)
+
+Indeed [ZC, The physical volume weight] gives a uniform H^1 bound
+on u in 1<r<2 and an L^2 bound on the physical Laplacian of q
+via cylindrical coordinates. Also |grad q|<=r|u|. At the equator
+q_mu=r^2 u_r, so the second bound follows by the ordinary H^1 trace
+estimate on the fixed half-shell. Finally q_r=r sqrt(w) u_theta,
+so q_rr has uniformly bounded L^2(dr dmu); use the fundamental
+theorem of calculus in r and Cauchy-Schwarz.
+
+3. The adjoint test
+
+Fix 0<epsilon<1 and h as above. Choose g nonincreasing, equal to one
+through 1+h and zero at and beyond 1+2h, linear in between. Define
+
+  l(mu)=max(0,min_{1<=r<=1+2h} q_r(r,mu)),
+  tau(mu)=epsilon+int_0^mu l(s) ds,
+  f(z,t)=erfc(z/(2 sqrt(t))),      Phi=g(r) f(q/delta,tau).
+
+Use the signed argument z, not its absolute value. The test is
+bounded by two and Lipschitz for each finite profile; (2) does not
+require it to be <=1. We have f_t=f_zz, f_z(0,t)=-1/sqrt(pi t),
+and f_t has the sign of z. Uniformly epsilon<=tau<=epsilon+C
+since 0<=l<= (zeta_B)_+. By (3),
+
+  ||zeta_B-l||_1 <= C sqrt(h) + ||(zeta_B)_-||_1.                (4)
+
+Here negative subscripts denote the magnitude of the negative part.
+The last term tends to zero for fixed h. If l>0, then q_r>=l
+throughout the collar and q>=0 there by integration from the wall.
+
+In the gradient term of (2) decompose
+
+  delta grad Phi = g f_z grad q + delta (f grad g + g f_t grad tau).
+
+The second term paired with grad T is o(1) for fixed h,epsilon by
+the energy bound and ||l||_2<=C. Integrate the first by parts, moving
+the derivative off T. On the wall the resulting term is exactly
+
+  int_0^1 zeta_B/sqrt(pi tau) dmu
+    <= (2/sqrt(pi))(sqrt(tau(1))-sqrt(epsilon))
+       + C_epsilon ||zeta_B-l||_1.                              (5)
+
+The equatorial term is bounded by C_epsilon sqrt(h) by (3); there
+is no pole term. In the volume, the terms involving g f_z Delta q
+and g f_zt grad tau.grad q cost at most C_epsilon sqrt(h), by (3)
+and Cauchy-Schwarz (the L^2 of grad tau on the collar is O(sqrt h)).
+The term f_z grad g.grad q tends to zero by dominated convergence
+on the fixed shell, where q has a strictly positive interior limit.
+All integrations here only differentiate tau once.
+
+Combine the remaining second derivative of f with the transport of
+tau from (2). The resulting term is
+
+ int (Tg/delta) f_t(q/delta,tau)
+                   [q_r l - r^2 |grad q|^2] dr dmu.             (6)
+
+Where q>=0 this is nonpositive: if l>0 use q_r>=l, and otherwise
+the square alone suffices. Where q<0 necessarily l=0. This possible
+loss costs O_epsilon(sqrt h), even for arbitrarily many negative
+layers. To see this set
+
+  b(z)=1_{z<0} sup_{epsilon<=t<=epsilon+C}|f_t(z,t)|,
+  H(s)=int_0^(s/delta) b(z) dz.
+
+Gaussian decay bounds H by C_epsilon. Integration by parts on the
+collar gives int b(q/delta)|grad q|^2 dm/delta = -int H(q) Delta q dm:
+the boundary term vanishes since q=0 on the wall and equator and
+q>=0 at the outer radius for sufficiently large sequence index.
+Apply (3). This is why no nodal count or control of T derivatives
+along the wall is necessary.
+
+Finally the transport of g in (2) contributes
+
+ int (-g') T q_mu f(q/delta,tau) dr dmu/delta.                  (7)
+
+For fixed h only a neighborhood of mu=0 can give a nonvanishing
+positive contribution: q_mu<0 near 1, and q is bounded below away
+from both endpoints. On [0,eta] near zero, q_mu>0, and
+tau<=epsilon+C sqrt(eta). Replace T by one and tau by this upper
+bound, use z=q/delta as angular variable there, and int(-g')=1.
+The resulting upper bound is
+
+    int_0^infty erfc(z/(2 sqrt(epsilon+C sqrt(eta)))) dz
+       = 2 sqrt(epsilon+C sqrt(eta))/sqrt(pi).
+
+Take the sequence limsup and then eta down to zero. This cancels
+the negative sqrt(epsilon) term in (5). Since int l<=int (zeta_B)_+,
+(4)-(7) yield
+
+ limsup delta J <= (2/sqrt(pi)) sqrt(epsilon+int_0^1 zeta_infty)
+                    + C_epsilon sqrt(h).
+
+First let h decrease to zero and only then epsilon decrease to zero.
+This proves the first inequality of (1) for nonzero one-way limits.
+
+4. The zero weak limit
+
+Here every fixed coefficient tends to zero by orthogonality. We
+recall explicitly the modification needed to the adaptive cutoff
+in [ZC, Energy near the zero streamline through The square-root ceiling].
+Fix 0<k<1, put d=k delta and R=max(2,A/sqrt(max(d,|B_2|))) with
+the absolute constant A there. Use g_R equal to one up to R and
+linearly decreasing to zero at 2R. Then
+
+  int_{1<r<2R} |Delta q| dm
+    + R^(-1) int_{R<r<2R}|grad q| dm = o(1).                   (8)
+
+Indeed (3) controls a thin wall collar, on fixed compact radial
+intervals away from the wall there is smooth convergence to zero,
+and for r>=S>=2 the tail costs O(R|B_2|+1/S) by the geometric
+bound r|grad q|+r^2|Delta q|<=C(|B_2|+r^(-2)). Here R tends to
+infinity and R|B_2| tends to zero. Test the Laplacian with
+g_R^2 clip(q,-d,d) to obtain int_{|q|<d} g_R^2 |grad q|^2 dm=o(d).
+For Phi=g_R(1-|q|/d)_+ the gradient energy times delta is thus
+O(delta R)+o(delta/d)=o(1) at fixed k.
+
+By [ZC, Place the cutoff adaptively], throughout R<=r<=2R,
+int_{|q|<=d}|q_mu| dmu<=C d with C independent of k: either
+|B_2|<=d or the second mode controls monotonicity near its simple
+zeros and magnitude away from them. Since u.grad q=0, only g_R'
+contributes to transport. Applying Young's inequality in (2) gives
+limsup delta J<=C k. Sending k to zero proves (1) in this case too.
+
+5. Conclusion
+
+By [ZC, The power dual], int_0^1 zeta_infty is the scalar product
+of b_infty with the l^2 vector having entries
+-2 sqrt(lambda_n) P_n(0)/(lambda_n-2), of norm K. Thus (1) follows.
+For the restricted supremum take near-maximizers, extract a weak
+subsequence and use strong wall convergence to obtain a one-way
+limit, reversing all signs if necessary. The finite one-way lower
+witnesses of [ZC] belong to every restricted class, proving equality.
+
+For a limiting wall function with both signs the outer edge of a
+thin collar need not have q>=0. In particular the estimate of (7)
+does not extend by merely applying separate clocks on wall bands.
+The argument makes no assertion that such bands receive independent
+cold supplies, or that the unrestricted supremum equals C_*.
