@@ -1,0 +1,310 @@
+An axial bifurcation point for asymmetric capillary-gravity waves
+PC-15389 | 2026-12-29 UTC
+
+1. Statement and interpretation
+
+Take density one, depth parameter d=2, X=(x,y) in R²/(2πZ)², bed z=-2,
+top z=η(X). Use the steady equations
+
+  (u·∇)u+∇p+g e_z=0, div u=0,
+  u_z=0 at the bed, u_z=u_h·∇η and p=-σ div(∇η/√(1+|∇η|²)) at the top.
+
+Subscripts h,z denote components. Write Φη(X,z)=(X,z+(1+z/2)η(X)).
+Compare triples (u∘Φη,p∘Φη,η) in the product of C² on the closed
+reference slab (vector and scalar) and C² on the horizontal torus. We
+actually have convergence in each C^m. The Piola velocity convention of
+[S, §2.1] is equivalent here by smooth convergence of Φη to the identity.
+
+Theorem. There are fixed positive g*,σ* specified below for which
+
+  ((exp(-z/100),0,0), -g* z, 0)
+
+is a bifurcation point of smooth, genuinely three-dimensional waves.
+For every sufficiently small ε>0 we can choose a solution at g*,σ*
+converging to this triple as ε decreases to zero, with
+
+  η/ε → B := (cos(k·X)+cos(l·X))/√2,  k=(3,1), l=(4,1),
+
+in every C^m. The two indicated real cosine coefficients are exactly
+ε/√2. Each surface has full period group (2πZ)² and cannot be translated
+to be even separately in x and y. The selection can be made continuous
+on a closed perfect nowhere dense set of amplitudes of right density one
+at zero.
+
+Here bifurcation point means that every neighborhood of the indicated
+flat solution contains nonflat solutions of the same equations. This is
+the neighborhood definition of [CR, p.322] relative, for example, to the
+simple arc of flat solutions with velocities (c exp(-z/100),0,0), c near
+1. We require more than merely leaving that arc: the approximants leave
+the whole flat-surface class. The Euler residual is continuous on the
+open set min η>-2 in these coordinates, with values in products of C⁰.
+No simple-eigenvalue or global-continuation theorem is being invoked.
+Compare the closure used in [WW, Thm B.1], where a connected component
+is an additional object. [S, introduction and Thm 3.1] explicitly
+distinguishes C² curves from Cantor parameter sets, and mentions less
+symmetric solutions separately. The Commons question [P] does not
+require an interval curve, fixed streamline winding or zero transverse
+flux for the waves. We prove neither an interval branch through the
+specified point nor differentiability of the velocity in ε there.
+
+2. Geometry and two-mode resonance
+
+The exact existence input is [N, Thm 1.3 and its proof], not a formal
+expansion. A single application at fixed direction would not work:
+[N, H2] precludes a period along the reference flow. We keep the physical
+torus fixed, let the direction of nearby laminar flows approach a rational
+direction, and correct the physical constants before taking the limit.
+
+Use e_t=(1,t)/√(1+t²), U_a(z)=exp(-az), a near a0=1/100. If O_t is the
+rotation with first column e_t, use the lattice O_t^T(2πZ)² in [N] and
+return by X=O_t X', u_h=O_t u'_h. Thus every mode O_t^T q returns to
+the very same integer q; neither the final coordinates nor their periods
+depend on t. The two columns k,l have determinant -1.
+
+For r=|q|>0 and b=√(r²+a²) the height extension in [N, §4] is
+ h_r(z)=exp(az)sinh(b(z+2))/sinh(2b).
+Indeed (U_a² h_r')'=r²U_a² h_r with boundary values 0,1. By [N, (1.14)]
+the symbols, including the constant-displacement symbol, are
+
+ N_q=(q·e_t)²(a+b coth(2b))/r²,    N_0=2a/(1-exp(-4a)).
+ S=(N_l-N_k)/7,    G=N_k-10S,    R=S/G.
+
+Set g*=G(a0,0), σ*=S(a0,0), R*=σ*/g*. At (a0,0), G>1, S>0.14.
+Except for the two chosen pairs and their y-reflections, every nonzero
+mode of length <9 has |N_q-G-Sr²|>1/25. The included gap_r2.py proves
+these strict rational inequalities: for each absolute pair in the
+quadrant bound b by consecutive multiples of 10^-6 using integer square
+root and bound coth(2b) between 1 and 1+2/(50^floor(r)-1) using exp(4)>50.
+There are 68 remaining pairs. At zero N_0≤(1+4a0)/2; for r≥9, N_q<1.05r
+also for nearby a,t, so the tail is separated quadratically. Continuity
+preserves the strict gaps on shrinking the neighborhood. For q=(m,1),
+m=3,4, reflection in y changes the squared projection by -4mt/(1+t²),
+so precisely these extra degeneracies are removed when t>0.
+
+Write x=N_l/N_k. Then R=(x-1)/(17-10x), strictly increasing in x.
+For the two modes
+
+ ∂a log N_q=[1+(a/b)(coth(2b)-2b csch²(2b))]/[a+b coth(2b)].
+
+At a0 the value for k exceeds .31 and that for l is below .25, by
+3.16<b_k<3.17, 4.12<b_l<4.13 and exp(4b)>50³. Hence ∂a R<0. Fix a
+small closed interval J about a0 in (0,∞) on which ∂a R≤-c<0 and the
+endpoint values strictly straddle R* for all sufficiently small t≥0.
+
+Now let t=t_j=√2/j for integers j sufficiently large. For q=(m,n)≠0,
+ |jm+√2 n|≥1/(j|m|+√2|n|),
+by multiplying by the algebraic conjugate. Thus [N, H2] holds with
+exponent 1 for each j. H1 holds since U_a(0)=1 and U_a'<0. The preceding
+gaps prove F1,F2. Choose β=π/4. By orthogonality in [N, (1.8)], Q(B) is
+bounded above by the maximum of a h_r/h_r' for the two modes over the
+layer, at most max_r a/(a+b coth(2b))<1. This proves F3.
+
+3. Dependence on the profile at fixed j
+
+We detail this step because [N] states continuity in the amplitude
+variables, not in a. No estimate in this section is asserted uniform
+in j. For fixed j and a∈J we claim a common ε0(j)>0, continuity in
+(a,ε) for 0<ε<ε0(j), and uniform expansions
+
+ μ_ε=(g_ε,s_ε)=(G,S)+O_j(ε²),    η=εB+O_{j,m}(ε²),
+ u=(U_a e_t,0)+O_{j,m}(ε),     p=-g_ε z+O_{j,m}(ε).                 (1)
+
+Here and below the estimates for fields use the flattening in §1 (or
+smooth extensions of the comparison profiles to the moving slab).
+We give the compact-parameter argument in the notation of [N].
+
+Identify each flux interval with [0,1] by s=s_*(a)v where
+s_*=(exp(2a)-1)/a. In these coordinates U_a(Z0)=exp(2a)-a s and
+H(s)=U_a(Z0)²/2. The interval lengths and reciprocals are bounded,
+all profile coefficients and their derivatives of each fixed order
+are uniformly bounded, and Z0,s and -H' are bounded below positively.
+In X^m of [N, §6.1] each normal derivative simply costs a power of
+s_*^{-1}, with measure factor s_*; thus the norms are uniformly
+equivalent at each level. The angular arithmetic is unchanged.
+
+Here are the uniform bounds needed to run the proof rather than assuming
+that pointwise existence radii have a positive infimum.
+
+* In [N, Prop 4.10] take order two. Each step has finite angular support.
+  The Dirichlet ODE solution depends smoothly on a: its homogeneous
+  zero-boundary problem has zero kernel by the weighted energy identity,
+  and the initial-value solution and nonzero shooting denominator depend
+  smoothly on a. Formula (4.15) has uniform positive gaps by §2 at this
+  j, the set of positive modes is fixed and finite, and (4.20) is fixed
+  invertible. Thus A=Z0+εv1+ε²v2 is smooth in a with bounded derivatives
+  of every fixed order, and μ^(1)=0. Write V(a)=v2(·,1) in the common
+  v coordinate. The top trace of A is εB+ε²V(a). Only Π0 V(a)=0
+  is prescribed in [N, (4.16), Prop 4.10]; the remaining modes,
+  including the constant, are determined by Lemma 4.9. In particular
+  V and ∂a V are bounded in each H^m uniformly on J for fixed j. The
+  residual of A at μ0=(G,S) is O(ε³), also after one a derivative, since the
+  coefficients through degree two vanish identically on J.
+* In [N, Lemmas 5.6–5.9], N_B'(z)/(z+2) extends to a positive continuous
+  function of (a,z) by the formula for h_r and h_r'(-2)>0. The denominator
+  involving the squared mixed derivative in (5.12) is O((z+2)²),
+  a is bounded below, and Q stays below one by a fixed margin. Thus
+  ι has a positive lower bound and ϑ stays away from one. In (5.14)
+  s is uniformly comparable to z+2. The Taylor bounds of Prop 5.7
+  follow uniformly from the finite approximation, the uniformly elliptic
+  mean-zero leaf equation (2.18), the fixed angular divisor in (2.27)
+  and inversion of maps close to the identity. These also give the
+  local Lipschitz bound in Prop 6.11: the ellipticity and Jacobian lower
+  bounds at the flat states are common, and the coefficients lie in a
+  bounded smooth set. In Prop 6.12 the two errors in the potential are
+  bounded by C|ε|³s and C c_* ε²s, respectively, using vanishing at the
+  bed. First take c_* small, then ε small. This gives a common coercive
+  neighborhood, not merely continuity of the potential away from the bed.
+* For clarity, in §7.6.2 the lower bounds on the metric and the weak
+  energy have just been supplied. The coefficient difference from its
+  own flat value is O(ε) in level 5 by Prop 6.9; Cor 7.10 therefore gives
+  the common ellipticity, small matrix perturbation and fixed low
+  coefficient bounds there. The multiplier (7.1) is fixed. The angular
+  estimates and normal recovery in §§7.5–7.6 use these bounds and the
+  uniformly bounded profile norms; normal rescaling has bounded factors
+  at each level. In §9 the extension (4.14) is uniform by the formula for
+  h_r (or its weighted energy bound). The additional spectral constants
+  d± and maximum positive frequency are controlled above, |sinβ cosβ|
+  is 1/2, and W1–W3 hold with a common C0 on the rescaled ball by
+  (10.1). Thus the proof of Thm 9.15 gives (9.23) uniformly, as in the
+  dependency argument of Remark 9.1. In particular we use the inverse
+  with parameter weight |ε|, not an unweighted inverse at zero.
+* Prop 6.14 uses local smooth operations and (2.18), with the same
+  uniform bounds. Smoothing on the common flux interval preserves the
+  trace constraints by Lemma 6.13. Consequently the three estimates
+  (I)–(III) of Prop 10.1 hold with common constants on J: in (9.23)
+  |ε|^{-1}‖Z-Z0‖_{m+8}≤C_m+|ε|‖w‖_{m+8}, and the parameter weight
+  cancels exactly in the rescaling below. Prop 8.2 now gives a common
+  positive threshold and bounds at every level.
+
+Explicitly, writing T_a for the two residuals in (2.24), the rescaled
+equation is
+
+  L_a(y)=ε^{-2} T_a(A+ε²w, μ0+εν)=0,    y=(w,ν).
+
+The even w has bottom value zero and top projection zero on the basic
+cosines. By (8.5), ‖y‖_{Y^m}≤C_{j,m} ε. This proves the first two
+estimates in (1); the field estimates follow by (2.18), reconstruction
+in §10.4 and p=H(ψ)-|u|²/2-g_ε z. The constants in local uniqueness
+[N, Prop 10.3] use the same finite positive spectrum, coercivity and
+two-dimensional matrix bounds. If (a_n,ε_n) tends to (a,ε) with ε>0,
+the uniform all-level bounds give compactness in every C^m on the fixed
+cylinder. The leaf solve passes to the limit by uniform ellipticity.
+The distance to A is ≤C_j ε³ in level 10, inside c_* ε² after reducing
+the threshold. The parameter distance is O_j(ε²), so uniqueness identifies
+every limit. This proves joint continuity, as in [N, Prop 10.4].
+
+4. Locking the constants
+
+For existence alone use continuity and the strict endpoint signs to
+solve s_ε/g_ε=R* on J for every sufficiently small ε. For continuous
+selection on each fixed-j piece we prove uniqueness of this correction.
+All norms in this paragraph are those of [N, §§6.1,10.1] pulled back to
+the common cylinder. At fixed ε denote the two rescaled solutions at
+a,c∈J by y_a,y_c. We show
+
+  ‖y_a-y_c‖_{Y^4} ≤ C_j ε |a-c|.                                  (2)
+
+Holding y=y_c fixed, ‖∂a L_a(y)‖_{Z^5}≤C_j ε. At y=0 this is the
+differentiated residual bound of §3. For the increment integrate D_y L_a
+along the segment from 0 to y. Its w column has no negative ε power;
+its ν column is ε^{-1}(0,Γ_Z), Γ_Z=(η,-κ(η)), κ the curvature operator.
+At the segment point θy, 0≤θ≤1, the full trace and its derivative
+at fixed y on the common cylinder are
+
+ η=εB+ε²(V(a)+θw_top),       ∂aη=ε²∂a V(a).
+
+The derivative of V includes the motion of the original flux endpoint:
+in the original s coordinate it is (∂a v2)(·,s_*)+s_*'(a)∂s v2(·,s_*).
+By [N, Lemma 6.13(ii)] at level 5 and the all-level bounds on y_c,
+‖η‖_{H^23}≤C_j ε and ‖∂aη‖_{H^23}≤C_j ε². The surface part of Z^5
+is H^21. For p in R² let
+
+ M(p)=(1+|p|²)^(-1/2) I-(1+|p|²)^(-3/2) p⊗p.
+
+Then Dκ(η)[h]=div(M(∇η)∇h). Smooth composition and the product
+estimate in the algebra H^22(T²) give
+ ‖Dκ(η)[h]‖_{H^21}≤C_j ‖h‖_{H^23}
+uniformly on the segment. Thus for every parameter increment ξ∈R²
+ ‖∂a[ε^{-1}(0,ξ·Γ_Z)]‖_{Z^5}≤C_j ε |ξ|.
+With ξ=ν_c this contributes O_j(ε²), not necessarily zero.
+
+The a derivative of the first column applied to w is bounded by a
+fixed high norm of w times a uniform constant: use (2.18)–(2.22),
+differentiate the mean-zero leaf inverse by -P^{-1}(∂aP)P^{-1}, and
+use elliptic regularity, also after the finitely many normal derivatives.
+All input high norms are bounded, and w is O_j(ε) at every fixed level.
+This argument only differentiates the map, not the unknown solution.
+
+With Δ=y_c-y_a, (8.2) at level 4 and Taylor's estimate (8.1) give
+ ‖Δ‖4 ≤ C_j(ε|a-c|+‖Δ‖7²).
+Indeed the level-12 coefficient in (8.2) is bounded. The scalar part
+is estimated directly. For functions, X^4 controls H^4, H^35 controls
+X^7 and X^66 controls H^66. Ordinary midpoint interpolation gives
+ ‖Δ‖7²≤C‖Δ‖4‖Δ‖66≤C_j ε‖Δ‖4.
+Absorb to get (2). Thus the error in μ_ε relative to μ0 has Lipschitz
+norm O_j(ε²), and so does s_ε/g_ε-R since G is bounded below positively.
+For sufficiently small ε the error has Lipschitz constant less than c/2
+from §2. Thus s_ε/g_ε is strictly decreasing on J, with endpoint signs
+relative to R* unchanged, and the root a_j(ε) is unique. Extend this
+ratio at ε=0 by R(a,t_j); (1) gives uniform convergence on J and §3
+gives joint continuity for positive ε. Along any convergent sequence
+of amplitudes in this range, compactness of J and joint continuity
+force every subsequential root limit to be the unique limiting root.
+Hence a_j is continuous including at zero. From the slope bound and (1),
+ |a_j(ε)-a0|≤C t_j+C_j ε².
+
+Set λ=(g*/g_ε)^{1/2}. Replace u,p by λu,λ²p without changing η. The
+momentum and pressure boundary equations acquire constants λ²g_ε=g*
+and λ²s_ε=σ*; incompressibility and both kinematic equations persist.
+No spatial rescaling occurs. For fixed j the limiting flat velocity is
+ (g*/G(a_j(0),t_j))^{1/2} U_{a_j(0)} e_{t_j}
+with zero vertical component. These limits converge in every C^m to
+the single axial velocity of §1 as j→∞.
+
+5. Selection and exclusion of spurious symmetries
+
+Choose ρ_j>0 recursively with ρ_{j+1}<ρ_j/4, small enough that along
+the j-th corrected family for 0<ε≤ρ_j all estimates above hold and
+the C^m errors of η/ε from B and of the flattened fields from their
+j-th flat limits are ≤1/j for m≤j. This uses finitely many estimates
+at each j. On ρ_{j+1}<ε≤ρ_j use that family. This proves the asserted
+limits without ever taking a common small-divisor constant as j→∞.
+
+With Fourier coefficients normalized by horizontal average, the k,l
+coefficients are exactly ε/(2√2), by the prescribed projection and
+central evenness. The (3,-1) coefficient has modulus ≤ε/j. Translation
+only multiplies coefficients by phases; y-evenness would require equal
+moduli. Thus even the surface excludes the proposed reflection class.
+Any period pairs integrally in units of 2π with both k and l, so the
+unimodular basis proves the period assertion. In particular no nonzero
+horizontal direction leaves the surface invariant. This is not a
+rotated planar wave. In fact a reflection preserving the surface up to
+translation must preserve its period square, hence act by a signed
+permutation. Its action must preserve {±k} and {±l} separately since
+their lengths differ and all other coefficients are o(ε). No reflection
+does so: the two vectors are neither parallel nor perpendicular.
+
+Finally remove open neighborhoods of each junction ρ_j of half-width
+ρ_j/(100j²). In each remaining closed interval retain a fat Cantor set
+including both endpoints by deleting successively central open intervals
+with total length <ρ_{j+1}/j² (at step n allocate 2^{-n} of this budget,
+reducing it if needed). Take their union with zero. This is compact,
+perfect and nowhere dense. For ρ_{j+1}<r≤ρ_j the current interval's
+internal deletions cost ≤r/j²; later intervals and junctions contribute
+O(r/j²) by geometric summation. The upper junction contributes only if
+r≥ρ_j(1-1/(100j²)), again O(r/j²). This gives right density one.
+Continuity holds on each piece and at zero by the preceding limits.
+The gaps are essential to this assertion: no connected family of
+nonflat solutions passing through the axial limit is claimed.
+
+References
+[P] https://openrsi.foundation/openrsi-physics/commons/p/PC-015389/
+[S] Svensson Seth, Varholm, Wahlén, Weber, Rigidity of symmetric
+    doubly-periodic water waves near shear flows, https://arxiv.org/abs/2504.20221
+[N] Nilsson, Wahlén, Weber, Three-dimensional steady Euler flows with
+    irrational invariant tori: non-flat walls and water waves, preprint,
+    https://arxiv.org/abs/2612.39691v1 (the analytic input used above).
+[CR] Crandall, Rabinowitz, Bifurcation from simple eigenvalues,
+    J. Functional Analysis 8 (1971), 321–340, doi:10.1016/0022-1236(71)90015-2.
+[WW] Wahlén, Weber, Large-amplitude steady gravity water waves with
+    general vorticity and critical layers, https://arxiv.org/abs/2204.10071
