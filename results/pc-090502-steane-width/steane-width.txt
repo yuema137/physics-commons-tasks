@@ -1,0 +1,138 @@
+An eight-live-qubit obstruction to deterministic Steane magic preparation
+
+Partial result for the seven-site instance of PC-90502
+
+[1] https://github.com/OpenRSI-Foundation/physics-commons/issues/3717
+[2] https://github.com/OpenRSI-Foundation/physics-commons/issues/4926
+    Qian and Yu, fault location capacities, sections 1-4:
+    https://github.com/QingyunQian/OpenProblemHunter/blob/90ba4ad3645d52cfbb620506205cbfa8368a5004/problems/PC-090502-steane-fault-graph/README.md
+
+Theorem. In the deterministic, nonadaptive model of [1], every valid
+seven-site circuit has at least nine simultaneously live qubits in its
+data component at some cut. Thus even unlimited sequential reuse of one
+ancilla cannot suffice, regardless of CX count. Moreover the unrestricted
+CX count is at least 14, narrowing [2]'s [13,26] to [14,26] using the
+reported benchmark in [1]. This does not settle the exact minimum.
+
+Width counts lifetimes between preparation and destructive measurement
+(or final output), not the total number ever prepared. We can serialize
+disjoint operations in any legal order; the bound holds for every such
+schedule. Separate lifetimes on reused wires, and connect lifetimes by
+CXs. Restrict to the component containing all data, as justified below.
+Other components contribute scalar factors of modulus one on the ideal
+record. The width proof uses only CX-location faults and even works for
+arbitrary two-qubit unitaries with a full post-gate Pauli fault set.
+The CX-specific graph count is a separate step.
+
+Output obstruction. Write r for any of the twelve rays, normalized.
+As in [2], each one- or two-site marginal is maximally mixed: the
+plaquette columns are the distinct nonzero binary triples, so every
+nonidentity Pauli there has nonzero syndrome. No product cut exists:
+even a pure triple cannot have a rank-four pair marginal. This proves
+the data component assertion. For distinct sites i,j we will use
+
+   A_i Y_j r in V_1(r)  ==>  A=0                         (1)
+
+for any traceless two-by-two complex A. Indeed the syndrome pair indexes
+just one ray in V_1, since each component has a unique correction of
+weight at most one. For the nine products of nonidentity single-site
+Paulis on i,j the syndrome pairs are all distinct by independence of
+the two columns. A repeated X component leaves a logical X after the
+single-site correction: the residual triple has zero syndrome and odd
+weight, hence is in the nontrivial coset of the even plaquette span.
+The same holds for Z. The residual logical Pauli when either component
+repeats is nonidentity, and no prescribed magic ray is its eigenvector
+(transversal Cliffords permute logical Pauli axes). Thus only XZ and ZX
+are allowed among the nine. This proves (1) by linearity and separation
+of syndromes. In particular V_1 is always in the physical CSS frame.
+
+Backward invariant. At a cut let K be the linear map of the remaining
+circuit from live wires to the seven outputs, fixing the ideal readouts
+and including future preparations. It is a contraction. For the unit
+ideal prefix state psi we have K psi = r, choosing phase once. Since
+the ideal record is certain, K^* r = psi by norm equality. At a cut
+immediately after a two-qubit gate on a,b, fault tolerance implies
+
+                  K O_ab K^* r in V_1(r)                 (2)
+
+for every operator O on that pair: identity and all fifteen faults span
+the matrix space, with rejection represented by zero. This step would
+not follow just from a nonzero probability of ideal postselection.
+
+Assume at most eight live wires. Work backwards from the outputs.
+We maintain that W=K^* encodes the seven individual output factors by
+disjoint isometries, one block per output, with a possible extra fixed
+pure qubit. Thus either all blocks are singletons, or exactly one block
+uses two wires and there is no extra qubit. Initially W is identity.
+
+Reversing a readout appends a fixed pure qubit; reversing a local unitary
+preserves the form. Reversing a preparation contracts with its bra. The
+wire must be pure in the prepared state on W r. It cannot be a singleton
+block, whose marginal is maximally mixed. In a two-wire block with
+isometry B its block marginal is B B^*/2. Purity of the prepared wire
+therefore puts the entire range of B in that fixed factor tensored with
+the other qubit (the complementary projection has zero trace against
+B B^*). Removing the factor leaves a unitary. A free prepared qubit is
+simply removed, with an immaterial phase.
+
+Reverse a two-qubit gate. Acting inside a block or on a free qubit and
+a singleton just changes the block isometry. If the gate joins distinct
+blocks, one operand b must belong to a singleton j. On this wire one can
+choose a physical operator compressing to Y_j because the singleton map
+is unitary. Let B encode the other output i and let a be its gate wire.
+For every matrix C, (2) for a product operator gives
+
+                (B^* C_a B)_i Y_j r in V_1(r).
+
+Subtracting the scalar part times Y_j r and using (1) shows that B^* C_a B
+is scalar for every C. This excludes a singleton i. For a two-wire block
+write B=sum_p |p>_a tensor B_p in a basis diagonalizing the scalar
+functional (a density matrix by positivity and normalization). Then
+
+                   B_p^* B_q = delta_pq lambda_p I_2.
+
+Each positive lambda_p makes B_p invertible, so only one can be positive.
+Thus a is actually a fixed pure factor and the other wire carries i
+unitarily. Regroup a as free before applying the inverse gate to a,b.
+This gives a two-wire encoding of j and keeps the invariant. The argument
+does not assume any block is aligned with the original data labels.
+
+The invariant requires at least seven live wires all the way back to
+the empty input, a contradiction. In particular the component has at
+least nine lifetimes, not merely the eight used in [2]. The conclusion
+excludes a width class at all gate budgets, not just small circuits.
+
+Gate count. We specify the use of [2] to account for one additional
+lost location. Denote component lifetime count by m, CX count by g.
+Use the accepted trivalent graph reduction of [2, sections 2-4]: split
+each CX into two copy-type vertices linked by a binary bond, absorb
+one-port ends, suppress two-port matrices and remove degenerate links.
+There are seven distinct output marks and u other surviving vertices.
+Write x for locations with a surviving mark and surviving unmarked half,
+y for locations with two surviving unmarked halves. The inequalities
+needed from [2] are
+
+                 u <= 2(g-m),      14 <= 2u-x-2y.         (3)
+
+Indeed the cycle rank drops from g-m+1 to at most that value, with
+final rank 1+u/2. Each mark needs two unmarked neighbors. By the joint
+replacement capacity in [2] a mark-unmarked pair serves at most one
+mark incidence, two paired unmarked halves serve at most two together,
+and a lone unmarked half at most two. No two marks are paired. These
+facts apply to arbitrary reduced invertible links, not only unitaries.
+
+The first CX in this component has BOTH input legs terminated by
+preparations and local gates. Absorb both input vectors at their own
+halves first: this leaves two two-port matrices in series on the bond,
+equivalently a single two-port tensor on the outgoing legs. Suppress
+it (split if rank one). Neither half survives. This is an allowed order
+of the reductions in [2]; it cannot raise cycle rank and contracts only
+fixed tensors for all replacements at other locations. Thus counting
+surviving locations gives the strengthened inequality
+
+                   g >= 1 + 7 + u - x - y.
+
+By (3) this implies g >= 15-x/2. If g<=13, width gives m>=9, hence
+u<=8 and x<=2u-14<=2. This forces g>=14, a contradiction.
+
+No construction or claim about the seventeen-site optimum is made.
