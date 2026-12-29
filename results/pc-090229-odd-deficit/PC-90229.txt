@@ -1,0 +1,147 @@
+Retaining the collinear deficit in the odd-viscosity threshold test
+PC-90229, partial result, version 1
+
+[1] Problem and baseline rectangles, X. Zhang and Z. Cui:
+https://github.com/OpenRSI-Foundation/physics-commons/issues/2015
+https://github.com/DelicateNorman/pc-open-questions-20261216/tree/e287931d261c27c75e78c62847c3b84f5fa62911/odd
+[2] J. Li, Y. Li and H.-Y. Sun, arXiv:2611.12862v1, pp. 60-61;
+https://github.com/DavetheSlayer/OVNS-Lean/tree/9bd811d918c2387b82f482ce15b7cf6df1ccf3a6/OddViscousNS/Closed
+[3] Finite-time witnesses, X. Zhang and Z. Cui:
+https://github.com/OpenRSI-Foundation/physics-commons/issues/2771
+
+In the precise normalization and regularity class of [1], zero is
+sufficient (in particular R_*=0) throughout each closed rectangle
+with upper right corner (initial H^2 radius, steady force H^2 radius):
+
+ (2.045, 2.045)     (2.085, 1.8765)     (2.126, 1.7008)
+ (2.166, 1.5162)    (2.246, 1.123)      (2.346, 0.5865)
+ (2.405, 0.2405)    (2.440, 0.009).
+
+The first seven enlarge both coordinates compared with the corresponding
+rows of [1, regions.md]. The last retains the initial radius and
+multiplies its force allowance by 45. No interpolation between corners
+is asserted. This does not settle the existential sign question or
+exhibit the nonzero-coefficient breakdown required by [3].
+
+1. Spectral deficit.
+
+We use the row theorem of [2] in the form specified in [1, cubic.md],
+not an independent verification of the row tables. Set A=-Delta,
+B(w,w)=P((w dot grad)w). Use the same scalar multiplier h(j),
+j=|k|^2, as [1]: the first 32 values are H in odd.py divided by
+1000, thereafter h(j)=.29j+.234. For a nonzero real solenoidal
+mean-zero Fourier polynomial let X,J,Y,Z be the quadratic forms
+of I,A,h(A),Ah(A), respectively. Put t=Y/Z in (0,1], and
+
+ P_k=j h(j)|w_hat(k)|^2/Z,  Q_k=P_k/(t j)   (zero at k=0),
+ R_k=sum_{p+l=k, p cross l nonzero} P_p P_l.
+
+Both P and Q are probabilities and P is even. The row bound gives
+
+ |<B(w,w),h(A)w>| <= sqrt(Y) Z sqrt(M) sum sqrt(Q_k R_k),
+ M=.185955292.
+
+The non-collinearity convention is essential (see [2], Gram.lean,
+Rk, and RowChain.lean, cubic_le_rowchain). We use [1, affinity.md]
+with its certified positive function
+
+ f(x)=.014+.200(1+23x/24000)^(-24)+1.074(1+231x/24000)^(-24).
+
+Specifically its inequalities (2)-(3) imply
+sum Q_k/f(t j)+sum (P*P)_k f(t j) <= 2(.9503).
+Instead of discarding the slack on replacing R by P*P, use AM-GM
+with R itself. Subtract from the last bound the sum of f(t j)
+against the deleted ordered pairs. It is at least
+
+ f(0) sum P_k^2 + f(4t) sum_{|k|=1} P_k^2,
+
+from (k,-k) and unit (k,k), disjoint since P_0=0. Here f(0)=1.288
+and f(4t)>=f(4)>.630. By Cauchy, sum P_k^2 >= t^2/17 since
+sum_{k nonzero} |k|^(-4)<17. The latter check sums the cube of
+max norm <=30 rounded upwards and bounds the rest by integrating
+24/x^2+2/x^4 from 30 (shell size 24j^2+2 at max norm j).
+Also the first-shell mass is at least (2t-1)_+ by t=sum P_k/j,
+and its squared mass divided by six bounds the first-shell sum of
+squares from below. Applying these two estimates separately gives
+
+ |<B(w,w),h(A)w>| <= sqrt(Y) Z [k0 - D(t)],                    (1)
+ k0=.4098,  D(t)=max(.016 t^2, .068 (2t-1)_+^2).
+
+Indeed sqrt(M) times .9503 is below k0 and the two savings are
+at least sqrt(M) times 1.288/34 and 1.918/12 respectively as
+coefficients of the indicated squares. All decimals are exact.
+
+2. Invariant faces.
+
+As in [1, regions.md], use a symmetric Galerkin truncation, divide
+the velocity and force by the initial radius s of the row and
+write w,G for the results and b for the force radius divided by s.
+The odd term is skew and commutes with the tests for all real r.
+Thus X'/2<=-X+b sqrt(X), so X<=1, and
+
+ Y'/2 <= -[1-s sqrt(Y)(k0-D(t))] Z + <G,h(A)w>.
+
+Initially Y<=1. For the last rectangle, on Y=1 divide by Z and
+bound the forcing by b sqrt(X)/Z<=bt. Then
+1-s k0 + .016 s t^2 - b t >0 by the negative discriminant
+check in odd.py. Hence Y<=1 and the uniform dissipation coefficient
+1-s k0 is positive.
+
+For the other rows take u in [0,1] and use either supporting line
+D(t)>=d t-l with
+
+ (l,d)=(.016 u^2,.032 u) or (.068 u(u+2),.272 u).
+
+On a face with Y between y and y+delta let
+H0=1-s(k0+l) sqrt(y+delta), D0=s d sqrt(y).
+Then Y'/2<=-H0 Z-D0 Y+<G,h(A)w>. The checker rounds the first
+square root upwards and the second downwards at scale 10^12.
+
+The data odd.json are triples (1000s,100b,rows). Start at x=y=1.
+Each ordinary row (10000m,index,10^9 eps,10^9 c) represents
+X=x-m(Y-y), delta=1/500. Advance x by -m delta and y by delta.
+A zero slope uses only X<=1 at x=1. The final row starts with -1
+and means Y=y, 0<=X<=x, delta=0. For the outward test r0 X'+m Y'
+use r0=1 on ordinary positive rows and r0=0,m=1 on the last.
+Index 0 through 20 selects the first supporting line, 21 through
+41 the second, with u=(index mod 21)/20.
+
+The combined force pairing costs at most
+b^2/(4 eps)+eps ||A^{-1}(r0 I+m h(A))w||_0^2. Thus it suffices
+to verify H0>0, eps,c>0, cap=c y-b^2/(4 eps)>0 and
+
+ x [eps ((r0+m h(j))/j)^2-r0 j-m h(j)(H0 j+D0)+c h(j)] < cap
+
+for every j>=1: multiply by squared Fourier amplitudes and sum,
+using X<=x and Y>=y. The checker tests j through 64, after which
+the squared ratio decreases and the remaining forward difference
+is .29(c-m D0)-r0-m H0(.234+.29(2j+1)), checked nonpositive at
+64. This gives strict inward derivatives, including both incident
+tests at corners. The kinetic bound already holds independently
+on any vertical segment. Hence the region below the terminal height
+and to the left of this graph above Y=1 is invariant by first exit.
+
+3. Uniform estimates and reproduction.
+
+The terminal height Ymax has 1-s k0 sqrt(Ymax)>0. Dropping D in
+(1) now gives Y'/2+(1-s k0 sqrt(Ymax)) Z<=b, so the H^1 norm
+and sliding unit integrals of the squared H^2 norm are bounded
+uniformly in r and the truncation since h(j)>=.29 j. Apply the
+continuation argument of [1, regions.md]: for the original v,
+U=||v||_2^2 satisfies U'+||v||_3^2<=8(sum |k|^-4)U^2+2(sb)^2
+by Fourier convolution and Young. Gronwall with coefficient
+8(sum |k|^-4)U starting at zero or a mean-value point in the
+preceding unit interval bounds U; integration bounds sliding H^3.
+For fixed r the Galerkin time derivatives are bounded locally in
+L^2 H^1. Compactness in L^2 H^2, the H^3,H^2,H^1 energy triple
+and the usual L^2 difference estimate give the unique strong
+solution. For zero force the convolution estimate
+||B(v,v)||_{a-1}<=C_a ||v||_2 ||v||_a for a>=2 gives persistence
+and the next order in local time L^2, hence positive-time smoothing
+by restarting. This includes r=0 without any blow-up assumption.
+
+Run python3 -I -B odd.py with odd.json alongside. All seven tables
+must pass (207,180,157,132,89,41,15 rows, respectively); the direct
+rectangle and spectral constants are checked before the tables.
+The face strategy follows [1]; no floating search is needed for
+verification. The external row and affinity results remain inputs.
