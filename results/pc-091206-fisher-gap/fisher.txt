@@ -1,0 +1,167 @@
+A uniform gap below the concave-envelope bound for pulsar timing arrays
+
+Theorem. In the normalization of Physics Commons PC-91206, every
+density-one periodic pattern, with arbitrary lattice and any finite
+number of positively weighted sites, has score
+
+       S <= 1/2 + pi/8 - 1/20000.
+
+By the periodic reduction of Zhang and Cui [1, Sections 7,14,15], this
+also bounds the limit of 2 I_N / sqrt(3N/2). This partial result does
+not show equality with the triangular score or give a better pattern.
+It improves the unrestricted upper bound, not a Bravais-only bound.
+
+Idea. A small deficit at frequencies of norm below one forces near
+diagonality there in a weighted norm. On translating frequencies, the
+normalized Gram entries are unchanged. Ten translations then constrain
+the resolvent on an outer annulus, where saturation of the envelope
+would instead require a large deviation from the diagonal model.
+
+1. Frequency representation and deficit.
+
+Use [1, Section 7]. For reciprocal-cell variable xi, index rows by
+k=xi+g over the reciprocal lattice. Write d_k=|k|^(-4), D=diag(d_k),
+and
+
+   T_kl = sqrt(d_k d_l) sum_j (m_j/V) exp(i(l-k).x_j).
+
+The site weights sum to V. This is the frequency Gram matrix, with
+the same nonzero spectrum as the site matrix B. Away from the null
+set of poles, it is positive, finite rank and trace class, with
+diagonal D. Denote cell integration divided by pi by brackets < >.
+In particular <sum_k f(k)> = integral_R^2 f(k) dk/pi when integrable.
+Set R=(I+T)^(-1), F(x)=x^2/(1+x)^2 and J(x)=x/4 for x<=1, F(x)
+otherwise. Define
+
+  delta_k = J(d_k) - F(T)_kk,    Delta = <sum_k delta_k>.
+
+These quantities are nonnegative by scalar spectral Jensen, since
+J is concave and majorizes F. Unfolding gives
+Delta=1/2+pi/8-S [1, Sections 5-7]. All estimates below are fiberwise
+unless integrated. The matrices are bounded at each nonpole fiber;
+nonnegative sums can be unfolded by Tonelli.
+
+For d=d_k>1, use the exact tangent remainder
+
+ F(d)+F'(d)(x-d)-F(x)
+   = (x-d)^2 (2dx+d-1)/((1+d)^3(1+x)^2).
+
+Since the k-th spectral mean is d, this gives
+
+ delta_k >= c(d) ||(I+T)^(-1/2)(T-D)e_k||^2,
+ c(d)=(d-1)/(1+d)^3.                                      (1)
+
+For d<=1, the identity x/4-F(x)=x(1-x)^2/[4(1+x)^2] gives
+
+ |d(1-d)/(1+d) - 2(R_kk - 1/(1+d))| <= 2 sqrt(d delta_k).   (2)
+
+Indeed the expression inside the absolute value is the spectral
+mean of x(1-x)/(1+x); apply Cauchy-Schwarz.
+
+2. Removing a small disk.
+
+Let H={1.3<=|k|<=1.6}, C={|k|>=.1}. Use subscript C for compression
+and write U=(I+T_C)^(-1) on C. By the Schur complement R_CC-U is
+positive, bounded by I and of rank at most the number of deleted
+indices. Its integrated trace is at most .01. Put
+
+   I_H=<sum_H d_k>,   J_H=<sum_H d_k(1-d_k)/(1+d_k)>.
+
+Thus (2) implies
+
+ J_H/2 <= sqrt(I_H Delta) + .01 + <sum_H (U_kk-1/(1+d_k))>. (3)
+
+Two useful estimates follow. For k in C with d_k>1, (1) also bounds
+the compressed squared norm, since for A positive invertible the
+quadratic form b* A^(-1) b is the supremum of
+2 Re(b* y)-y* A y, and restricting y to C only lowers it. Therefore
+
+ sum_{l in C, l!=k} |U_lk|^2 <= (1+d_k)/(d_k-1) delta_k.     (4)
+
+Indeed U(T_C-D_C)e_k=e_k-(1+d_k)U e_k and U^2<=U.
+For k in H, U_kk>=1/(1+d_k)>1/2 by scalar Jensen. Each of
+sum_{l!=k}|U_lk|^2 and (U T_C U)_kk=(U-U^2)_kk is at most
+U_kk-U_kk^2 <= d_k/(1+d_k)^2. The integrated sum over H of this
+last bound is less than .152, since
+
+ I_H=100/169-25/64 < .202,    I_H/(1+1/1.6^4)^2 < .152.     (5)
+
+3. Transferring the inner estimate.
+
+Divide H into ten equal sectors. In each sector translate the whole
+fiber by subtracting the vector of length .8 along the sector bisector.
+Write k' for the translated k, and T',D' for the new fiber under this
+identification. With W_l=(|l'|/|l|)^2 on C we have the exact identities
+
+ T_C=W T'_CC W,             D_C=W D'_CC W.                  (6)
+
+Here C in primed coordinates denotes the same indices as before
+translation. The identities use only the dependence of the normalized
+Gram entries on differences. We ignore the finitely many translated
+pole classes, a null set.
+
+For the target row k in its sector, .5<=|k'|<.88, since the angular
+deviation is at most pi/10 and cos(pi/10)>.95. Hence 5/3<d'_k<=16.
+The translated sectors overlap at most threefold. In fact the new
+angle relative to the bisector has absolute value below pi/4:
+the tangent is bounded by .31/(.95-.8/1.3)<1. Four consecutive
+bisectors span 3pi/5. Unfolding each translated sector therefore gives
+
+  <sum_H delta'_{k'}> <= 3 Delta.                           (7)
+
+In (7) the notation means the row deficit at the translated fiber,
+with the translation chosen separately for each target sector.
+Relabeling a fiber by a reciprocal lattice vector does not affect it.
+
+Let b_k be W U e_k extended by zero outside C, with W chosen for k.
+The resolvent identity, (6), Cauchy-Schwarz and (1) yield
+
+ U_kk-1/(1+d_k)
+   = - W_k/(1+d_k) <(T'-D')e_k,b_k>_Hilbert
+   <= 2 sqrt(delta'_{k'}) ||(I+T')^(1/2)b_k||.             (8)
+
+The square of the coefficient before rounding up is
+ d_k/(1+d_k)^2 * (1+d'_k)^3/[d'_k(d'_k-1)] < 4:
+the first factor is maximal at d_k=1/1.3^4 and the second at 16
+on [5/3,16] (the sole interior critical point is a minimum).
+
+We now bound B=<sum_H ||(I+T')^(1/2)b_k||^2>. The T' contribution
+equals <sum_H (U T_C U)_kk> by (6), hence is below .152. For the
+identity contribution sum W_l^2 |U_lk|^2 as follows:
+
+ * l=k: at most (1.6^2-1.3^2)(.88/1.3)^4 < .19 after integration.
+ * l!=k, |l|>=.8: W_l^2<=(1+.8/.8)^4=16; use (5) for the
+   integrated off-diagonal column sum.
+ * .1<=|l|<.8: W_l^2<=9^4. After removing this weight bound,
+   sum first over k in H and use (4) for row l by self-adjointness.
+   Since (1+d_l)/(d_l-1)<2.4, this costs at most 6561*2.4 Delta.
+
+In particular no factor of ten is needed in this last sum: U is
+the original compressed resolvent, independent of the sector. Thus
+
+ B <= 17*.152 + .19 + 6561*2.4 Delta.
+
+4. Contradiction.
+
+Apply Cauchy-Schwarz to (8) using (7), then substitute into (3):
+
+ J_H/2 <= sqrt(.202 Delta) + .01
+          + sqrt(12 Delta (17*.152 + .19 + 6561*2.4 Delta)).
+
+For Delta<=1/20000 the first square root is below .0032 and the
+second below .0463, giving less than .0595. But with u=100/169,
+v=25/64 and x=(u-v)/(1+uv), radial integration gives
+
+ J_H/2 = atan(u)-atan(v)-(u-v)/2
+       >= x-x^3/3-(u-v)/2 > .061.
+
+All terminating decimals denote rationals. This rules out that
+deficit uniformly and proves the claimed bound on the supremum.
+
+[1] X. Zhang and Z. Cui, proposal and periodic reduction:
+https://github.com/OpenRSI-Foundation/physics-commons/issues/10781
+https://github.com/DelicateNorman/pulsar-fisher-limit/blob/b8a825101570e6a99c6fae3ffa99285d13c577a5/proof.md
+
+Problem: https://openrsi.foundation/openrsi-physics/commons/p/PC-091206/
+Related local and restricted-pattern results (not used):
+https://github.com/OpenRSI-Foundation/physics-commons/issues/12162
