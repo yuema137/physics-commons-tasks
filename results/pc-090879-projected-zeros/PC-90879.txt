@@ -1,0 +1,140 @@
+Actual zeros, vorticity cost and an early-time conversion criterion
+
+Partial result for PC-90879. The model, projection and admissibility are
+those of https://github.com/OpenRSI-Foundation/physics-commons/issues/7242 .
+The accepted partial https://github.com/OpenRSI-Foundation/physics-commons/issues/7987
+(Theorems 1 and 3) gives the projected momentum law and an initial
+near-vacuum obstruction. Small positive minima are not zeros. Here we
+use translated contractible loops to detect actual zeros; no assumption
+on their regularity is needed except for the sharper length statement.
+
+Write E for conserved energy, Q and I for quantum and internal energies,
+Z for the zero set of the continuous representative, H^1 for length
+(Hausdorff measure when applied to sets), and E0=||w0||_2^2/2.
+For every admissible family there exist a coordinate direction n, tau>0
+and b>0 depending only on w0 such that for all sufficiently large k
+and EVERY t in [0,tau],
+
+  min(Q(t),I(t)) + |proj_n Z(t)| >= b.                         (1)
+
+Here proj_n means projection ONTO the coordinate circle, and bars
+denote Lebesgue length. In particular at time zero the zeros project
+onto a set of length bounded below, not just a nonempty set. If for
+a fixed 0<T<=tau the projection length tends to zero on a subsequence,
+the Main Task holds for that family: BOTH Q and I are bounded below
+there, not just their sum. This includes disappearance of all zeros.
+
+If at each time under consideration psi is C^1 with 0 a regular value
+(including empty preimage), one may replace |proj_n Z| in (1) by
+2 pi epsilon H^1(Z), changing b. More sharply, at any times t_k where
+Q I -> 0 and P w_k(t_k) converges weakly in L^2 to u,
+
+  |curl u|(O) <= liminf 2 pi epsilon_k H^1(Z_k(t_k) intersect O) (2)
+
+for every open O under that regularity hypothesis. The left side is
+distributional total variation, possibly infinite. This applies at
+time zero with u=w0; non-measure initial curl forces divergence of
+the scaled lengths. No multiplicity-one assertion is made at degenerate
+zeros. The coefficient in (2) is the circulation quantum itself.
+
+Loop estimate. Work first at one time. For a unit vector n and fixed
+0<r<1 let D be the oriented radius-r disk normal to n, A=pi r^2,
+L=2 pi r. Use ordinary volume on the torus. Put
+
+  C(x)=integral_{boundary D} w(x+y) dot dy,
+  B={x: min_{boundary D} |psi(x+y)| <= 1/2}.
+
+Fubini gives ||C||_2 <= L sqrt(2E). The restrictions are H^1 curves
+for almost every translate, with the expected tangential derivatives:
+approximate in H^2 by smooth fields and use Fubini in x and arclength
+to get convergence in L^2_x H^1_curve, also uniform convergence by
+Sobolev embedding in space. The same slicing argument in H^1 applies
+to the modulus s=|psi|. Denote the line integrals of the energy densities
+by Q_x,I_x. If the maximum on a bad loop is below 3/4 then
+I_x >= L(7/16)^2/(2 epsilon^2). Otherwise
+
+  2 sqrt(Q_x I_x) >= integral |1-s^2| |d s|
+                   >= integral_{1/2}^{3/4} (1-z^2) dz = 29/192.
+
+Consequently by integration and Cauchy-Schwarz,
+
+  |B| <= 16 epsilon^2 I + 16 L sqrt(Q I).
+
+On good loops let d(x) be the integer phase degree, and set d=0
+on B. Since w/s is epsilon times the phase derivative in the
+tangential direction, |w-w/s| <= 2 |w| |1-s| there. Integrating,
+
+  ||C-2 pi epsilon d||_1
+    <= 4 L epsilon sqrt(E I) + L sqrt(2E |B|) =: R.            (3)
+
+This uses ||1-s||_2 <= epsilon sqrt(2I). In particular R tends to
+zero at fixed r when E stays bounded, epsilon -> 0 and Q I -> 0.
+The degree vanishes whenever the translated disk misses Z, by
+extension over the disk. For coordinate n, the centers of disks
+meeting Z lie in a slab of volume at most (2 pi)^2 |proj_n Z|.
+On that slab use the L^2 bound for C directly, and off it use (3):
+
+  ||C||_1 <= R + 2 pi L sqrt(2E |proj_n Z|).                  (4)
+
+For regular zeros the alternative estimate is
+
+  integral_U |C| <= R + 2 pi epsilon A H^1(Z intersect U_r),   (5)
+
+where U_r is the open r-neighborhood of the open center set U.
+Indeed on good loops the absolute degree is bounded by the number
+of transverse intersections inside the disk (planar degree theorem).
+For almost every center all intersections are transverse: apply the
+area formula to (z,y) -> z-y from Z times D to the torus, with
+Jacobian |tangent_Z dot n| <= 1; critical images and the boundary
+image have zero volume. The same formula integrates the count and
+gives (5). This uses only compact C^1 regular level curves.
+
+Persistence. For smooth scalar f put
+  Phi_r = curl(n A^{-1} integral_D f(.-y) dS_y).
+Stokes and translation give integral f C/A = integral w dot Phi_r,
+first for smooth fields and then by L^2 density. Since w0 is nonzero,
+solenoidal and mean free, its curl is nonzero by Fourier expansion.
+Choose a coordinate n and smooth real f so that the pairing with
+curl(n f) is positive, then fix r small enough that
+m=integral w0 dot Phi_r > 0. The exact projected momentum identity is
+
+  d/dt integral j dot Phi_r
+    = integral epsilon^2 Re(grad bar(psi) tensor grad psi) : grad Phi_r.
+
+Indeed differentiating j by the equation leaves the divergence of
+the negative displayed stress plus gradients of scalars, which pair
+to zero; smooth approximation gives the integrated identity in H^2.
+The derivative is bounded by 2E ||grad Phi_r||_{infty,op}, and
+||j-w||_1 <= epsilon E. Thus by preparation and E -> E0, choosing
+tau small makes the pairing with w at least m/2 throughout [0,tau]
+for all large k. In particular ||C||_1 >= A m/(2||f||_infty).
+If (1) failed along a sequence of indices tending to infinity and
+times in that interval with the left side tending to zero, then
+Q I <= E min(Q,I) -> 0 and (4) would contradict this bound. The
+same argument with (5) proves the regular version. When the geometric
+term tends to zero at fixed T we have Q,I >= b/2 eventually, hence
+the liminf ratio is at most 1-b/E0 by conservation (shrink b if needed).
+
+Vector variation. For (2) take a subsequence realizing the liminf;
+if finite, extract on O a vague limit mu of the scaled length measures,
+with mu(O) at most that liminf. For smooth f compactly supported in O,
+apply (5) with U={f != 0}, bounding the length term by the measure of
+the closed r-neighborhood of supp f compactly contained in O.
+Phi_r is solenoidal and mean free, so weak convergence of P w suffices.
+Using (3) and the compact-set upper bound for vague convergence gives
+
+  |integral u dot Phi_r| <= ||f||_infty mu(closed r-neighborhood of supp f).
+
+Let r decrease to zero AFTER taking the sequence limit. For each n,
+the resulting scalar distribution n dot curl u has variation bounded
+by mu on every open subset of O by the test-function characterization.
+The three coordinate measures therefore have densities against mu;
+testing a countable dense set of unit n bounds the Euclidean norm of
+the vector density by one mu-a.e. This proves (2) without a dimension
+factor or a strong convergence assumption at the observation times.
+
+These are necessary geometric constraints for absence of conversion
+and a sufficient early-time scenario for conversion. They do not
+establish that any admissible evolution reaches that scenario, nor
+exclude conversion in the presence of many zeros. The Main Task and
+the weak-defect Milestone remain open here.
