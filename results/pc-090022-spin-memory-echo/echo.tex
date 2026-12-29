@@ -1,0 +1,214 @@
+\documentclass{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\M}{\mathcal M}
+\newcommand{\A}{\mathcal A}
+\newcommand{\pp}{\mathrm{pp}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\title{A necessary continuous sector for loss of spin memory under a finite inclusion}
+\author{}\date{}
+\begin{document}
+\maketitle
+I use the \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/506}{common-phase Heisenberg chain}
+with the specified $J,W,\alpha$ and fixed finite $b$.
+There is a diagnostic involving only the relative dynamics of a
+boundary quench, with no distant spin in its definition. Erasure
+requires a whole conserved corner of the initial system on which
+\emph{every} relative spectral measure is continuous. A continuous
+component of a single echo is not enough.
+
+\section{Statement}
+Work at a fixed phase in the infinite-temperature tracial von
+Neumann algebra $\M$ of the half-chain including the $b$ extra
+sites, with product trace $\tau$. Let $\alpha_t^0$ denote the
+unseeded dynamics on the strong chain with the added sites idle;
+$\alpha_t^b$ includes the seed. In particular the Hamiltonian
+difference $D$ consists of the missing bonds through $(0,1)$
+and the seed fields $(J/2)\cos(2\pi\alpha j+\phi)S_j^z$.
+The relative unitary group on $L^2(\M,\tau)$ is
+\[
+ U_t X=u_t\alpha_t^0(X),\qquad
+ u_t=e^{itH_b}e^{-itH_0}
+\]
+in finite-volume notation. In infinite volume $u'_t=i u_t
+\alpha_t^0(D)$, $u_0=1$, a bounded local-perturbation cocycle;
+finite-volume convergence on compact time intervals follows from
+the integral equation and finite-range dynamics.
+Thus $\alpha_t^b=\operatorname{Ad}u_t\circ\alpha_t^0$ and
+$U_t(AXB)=\alpha_t^b(A)(U_t X)\alpha_t^0(B)$.
+Let $P_{\pp}$ be its pure point projection, taken \emph{before}
+phase averaging, and let $\A_0,\A_b$ be the two fixed algebras.
+
+Define $p$ as the join of the right supports of the relative
+eigenvectors, i.e. the support projection of the pure point
+space on the input side. Set $e=1-p$, $d=\int\tau(e)\,d\phi/(2\pi)$.
+Then $e$ is central in $\A_0$, and $L^2(\M)e$ is the largest
+right-support subspace of this form with conserved support on
+which $U$ has purely continuous spectrum. With $Q$ the phase
+average of the full-line strong-chain spin atom, and $d_k$
+the mean trace left uncovered by the first $k$ orthogonal input
+pieces constructed below, $d_k\downarrow d$ and
+\[
+ k q_b\ \ge\ q_0-Qd_k,\qquad
+ d\ \le\ 1-\int\|P_{\pp} X\|_2^2\,\frac{d\phi}{2\pi}
+ \quad\text{for every unitary probe }X.                       \tag{1}
+\]
+There is also a quantitative test for a single unitary $X$:
+\[
+ |q_b-q_0|\le Q\left(1-\int\|P_{\pp}X\|_2^2\,\frac{d\phi}{2\pi}\right).
+                                                               \tag{3}
+\]
+In particular $X=1$ uses just the trace echo $\tau(u_t)$:
+the squared norm in (1) is the sum of all atom masses of its
+spectral probability measure, not the sum of their squares.
+If $q_0>0$ and $q_b=0$, necessarily $d\ge q_0/Q>0$.
+If $\A_0$ is a factor almost surely and there is even one
+relative eigenfrequency almost surely, then $q_0>0$ implies $q_b>0$.
+No factor assumption enters (1). Full relative pure point
+spectrum gives equality by using the identity probe as explained
+below; even full right support alone suffices for positivity transfer.
+
+\paragraph{Comparison.}
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/1545}{The response test}
+gives $q_b\ge(q_0-s_b)_+^2/q_0$ from iterative inverse commutator
+costs. \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/5580}{The packet bound}
+gives $Q\ge q_0$ and mass approaching $Q$ in a window of width
+$o(1/r)$, which need not be at zero. Here one excludes erasure
+even with a continuous relative component, provided no conserved
+input corner of sufficient trace is completely invisible to
+relative atoms. The bound transfers the true zero-frequency
+projection, not mass at a shrinking cutoff. This is a sufficient
+test and a necessary obstruction; I do not prove the test holds
+for all mismatched fields.
+
+\section{Matching the conserved corners}
+Write $E_i$ for the trace-preserving conditional expectation
+onto $\A_i$, equivalently the mean ergodic projection in $L^2$.
+The memory at site $r$ is $\|E_i Z_r\|_2^2$; idle spins do not
+affect $E_0Z_r$. If $U_t X=e^{it\omega}X$, then
+$\alpha_t^0(X^*X)=X^*X$ in $L^1$. Polar decomposition therefore
+gives a bounded partial isometry $v$ with $U_t v=e^{it\omega}v$,
+$v^*v\in\A_0$ and $vv^*\in\A_b$. This uses the usual realization
+of tracial $L^2$ vectors by affiliated operators, or follows by
+cutting off the modulus above and below and taking the support
+limit. Multiplying an eigenvector on the right by any fixed-algebra
+unitary preserves its frequency. Thus their right support join
+is invariant under conjugation by all such unitaries, proving
+centrality. Right multiplication by any $\A_0$ projection
+commutes with $U_t$ and its spectral projections. It annihilates
+the pure point space exactly when that projection is below $e$.
+Also $P_{\pp}X=P_{\pp}(Xp)$, proving the unitary-probe inequality.
+
+Choose countably many relative eigen-partial-isometries $v_j$
+with orthogonal initial projections $p_j$ summing to $p$.
+Indeed choose eigenvectors spanning the pure point space and
+successively multiply each on the right by the remaining projection
+before taking the polar part. At each step the enlarged projection
+supports every vector processed so far. No orthogonality on the
+output side is required.
+
+For each $v=v_j$ the corner map $A\mapsto vAv^*$ intertwines
+the two automorphism groups because its phases cancel. Thus
+\[
+ E_b(vZ_rv^*)=v E_0(Z_r)v^*.
+\]
+For each fixed bounded $B\in\M$, $\|[Z_r,B]\|_2\to0$ by local
+approximation in the tracial $L^2$ norm. In particular
+$vZ_rv^*=vv^*Z_r+o_{L^2}(1)$, and the bimodule property of
+conditional expectation gives, after multiplication by $v^*,v$,
+\[
+ p_j E_0(Z_r)p_j = v_j^* E_b(Z_r)v_j+o_{L^2}(1).
+\]
+Moreover $[p_j,E_0 Z_r]=E_0[p_j,Z_r]\to0$ in $L^2$.
+Set $e_k=1-\sum_{j\le k}p_j$ and let $d_k$ be its phase-averaged
+trace. Orthogonality of the input pieces gives
+\[
+ \|E_0Z_r\|_2^2
+ \le k\|E_b Z_r\|_2^2+\|e_k E_0 Z_r\|_2^2+o(1).               \tag{2}
+\]
+The factor $k$ allows coincident output supports. More generally
+one may use $\|\sum_{j\le k} v_jv_j^*\|$ instead of $k$ by
+bounding each output compression by its left multiplication
+norm on the vector $E_b Z_r$.
+
+\paragraph{Measurability.}
+All spaces can be realized in the same separable tracial Hilbert
+space. The groups are strongly measurable by local approximation,
+so spectral projections on fixed Borel sets are measurable by
+functional calculus. For an explicit enumeration take a probability
+measure formed by summing the spectral measures of an orthonormal
+basis with weights $2^{-j}$, $j\ge1$. Its inverse distribution
+function at rational levels in $(0,1)$ lists every atom, possibly
+with repetitions and non-atoms. These values are measurable; at
+each value the modulated mean ergodic averages on all basis vectors
+give the corresponding measurable eigenvectors, zero for non-atoms.
+Enumerate these pairs of indices. Support and polar operations
+are measurable, for example by bounded local truncation of the
+input vectors: here the basis can be Pauli words, and the modulated
+averages are uniformly operator-norm bounded by one. Their $L^2$
+limits are contractions; multiplication on bounded sets is
+$L^2$ continuous and the polar part is the limit of
+$X(X^*X+\varepsilon)^{-1/2}$. This also avoids unbounded operators
+in constructing the join. Zero terms are allowed.
+
+\section{The price of the uncovered input}
+For fixed $k$ and finite $T$ let
+$Y_{r,T}=T^{-1}\int_0^T\alpha_t^0(Z_r)\,dt$.
+Then $e_k E_0 Z_r=E_0(e_k Y_{r,T})$. For fixed phase,
+\[
+ \|e_k Y_{r,T}\|_2^2
+ =\tau(e_k)\|Y_{r,T}\|_2^2+o_r(1)
+\]
+by approximating $e_k$ in $L^2$ by a local observable and
+$Y_{r,T}$ uniformly by an observable within a large fixed radius
+of $r$ using finite-range propagation and product trace.
+The errors after phase integration vanish by bounded convergence.
+The squared norm on the right differs uniformly by $o_r(1)$
+from $g_T(\phi+2\pi\alpha r)$, the corresponding full-line
+strong-field squared norm centered at zero. The remote block
+average of this function tends in phase $L^2$ to its mean by
+irrational rotation (subtract two initial Cesaro sums). Thus
+the phase-integrated remote limsup of the last squared norm
+in (2) is at most $d_k\int g_T\,d\phi/(2\pi)$. Send $T$ to
+infinity to get $d_k Q$ by the mean ergodic theorem. Here $T$
+is only a variational bound on the exact fixed projection; the
+memory order of limits was not interchanged. Taking windows
+realizing the seeded liminf in (2) proves (1).
+
+\section{A single-echo consequence}
+For a unitary $X$ take a finite list of its relative spectral
+components $X_j$ at distinct frequencies $\omega_j$, omitting
+repetitions in the measurable enumeration above. Then
+\[
+ \sum_j X_j^*X_j\le1,\qquad \sum_j X_j X_j^*\le1 .
+\]
+Indeed average the positive square of
+$U_t X-\sum_j e^{it\omega_j}X_j$ in both orders. The constant
+term from $U_tX$ is one in both orders, cross frequencies vanish,
+and modulated means converge in $L^2$. The limits of the products
+are valid in $L^1$. This Bessel estimate avoids counting coincident
+output supports.
+
+Put $A_r=E_0Z_r$, $B_r=E_bZ_r$. For each fixed $j$,
+$X_j A_r-B_r X_j\to0$ in $L^2$. Indeed the corner comparison
+above applies to its polar part, since the input and output
+projections asymptotically commute with $A_r,B_r$ respectively;
+the modulus is in $\A_0$ and asymptotically commutes with $A_r$.
+Hence for $D=1-\sum_j X_j^*X_j\in\A_0$,
+\[
+ \|A_r\|_2^2=\|D^{1/2}A_r\|_2^2+\sum_j\|X_j A_r\|_2^2
+ \le \|D^{1/2}A_r\|_2^2+\|B_r\|_2^2+o(1).
+\]
+The uncovered-input proof applies verbatim with $D^{1/2}$ in
+place of $e_k$ and mean trace of $D$ in place of $d_k$.
+Exhaust the frequencies by monotone convergence. Reversing the
+roles with $X^*$ gives the same loss since adjunction interchanges
+the two relative groups and negates frequencies; the seeded
+finite-time bulk comparison has the same full-line limit.
+This proves (3).
+For example if erasure occurs with $q_0>0$, for every unitary
+probe the phase-averaged continuous spectral weight must be at
+least $q_0/Q$. The stronger corner statement identifies a common
+input projection of at least this mean trace on which \emph{all}
+probes have no atomic component after right restriction.
+\end{document}
