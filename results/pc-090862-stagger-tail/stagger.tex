@@ -1,0 +1,164 @@
+\documentclass{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\av}[1]{\langle #1\rangle}
+\title{An exponential upper tail for staggered spin at strong column coupling}
+\author{}\date{}
+\begin{document}
+\maketitle
+For the
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/7207}{random exchange question}
+put $N=L^2$, $\mathbf Z=N^{-1}\sum_x\epsilon_x\mathbf S_x$.
+For $Q>0$ and $0\le\lambda\le1$ define
+\[
+ r=\frac{2101}{5376}+\frac{5+3\lambda}{28Q}.
+\]
+For every $\delta>0$ there is $a>0$ depending on the parameters
+and $\delta$, such that for all sufficiently large even $L$,
+\[
+ \E\av{\mathbf1_{\{\mathbf Z^2\ge(r+\delta)^2\}}}\le e^{-aN},
+ \qquad
+ \limsup_{L\to\infty}m_L^2\le\min(1/4,r^2).
+ \tag{1}
+\]
+In particular the large-$Q$ upper bound tends to less than $.153$
+uniformly in disorder strength. This partial result excludes only
+large moments, not weak order. It decides neither the interior
+question nor either milestone.
+
+I use the singlet property in the question, also proved in
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/7964}{the earlier partial result}.
+That work gives energy envelopes and a gap--order trade-off.
+Here the input to the tail argument is instead an operator bound
+in a staggered field, combined with a four-site singlet trial and
+a weighted star estimate. No lower bound on the spin gap is assumed.
+
+\section{Three local comparisons}
+Write $-H=J_{\rm tot}+Q C_{\rm tot}$ for the weighted bond sum and
+the unweighted column sum respectively. First, on each star let
+$s_x$ be the sum of its four bond weights and $d_x$ their maximum.
+Then
+\[
+ J_{\rm tot}\le NB_L I,\qquad B_L=\frac1{4N}\sum_x(s_x+d_x),
+ \qquad \E B_L=\frac54+\frac{3\lambda}{20}.
+ \tag{2}
+\]
+Indeed the star sum is $T^*T$ for the stack of operators
+$\sqrt{J_i}P_i$ with incident weights $J_i$. For two distinct
+incident bonds $P_iP_jP_i=P_i/4$ by tracing one spin in a
+singlet, so $\|P_iP_j\|=1/2$. The quadratic form of $TT^*$ on
+the vector of blocks is bounded by that of
+$(\operatorname{diag}J+vv^{\mathsf T})/2$, $v_i=\sqrt{J_i}$,
+on the vector of block norms. This costs at most $(s_x+d_x)/2$.
+Count each bond twice, and use the mean $3/5$ of the maximum of
+four independent uniform variables on $[-1,1]$.
+
+Second, tile by disjoint $2\times2$ squares. Use on each the
+normalized sum of the horizontal and vertical dimer states, both
+oriented from even to odd sites. Their overlap is $1/2$ by direct
+expansion, so the normalization divisor is $\sqrt3$.
+Every internal bond has singlet probability $3/4$: projecting
+either covering onto this bond leaves a multiple of the covering
+containing the bond. Two opposite internal bonds jointly also
+have probability $3/4$. Between tiles a bond has probability $1/4$.
+For this product trial write $F_L=\av{J_{\rm tot}}_{\rm trial}/N$;
+then $\E F_L=1$. For even $L\ge6$ one has exactly
+\[
+ \av{C_{\rm tot}}_{\rm trial}/N=115/192 .
+ \tag{3}
+\]
+Half the columns run along internal bonds: two in one square
+and one in a second, giving $9/16$. In the other half two bonds
+join the same two squares and the third joins two fresh squares.
+The two-bond expectation is $7/48$: expand each projector as
+$(1-\boldsymbol\sigma_i\cdot\boldsymbol\sigma_j)/4$ and use
+$\av{\sigma_i^a\sigma_j^b}=-2\delta_{ab}/3$ within each square
+on neighboring sites. Multiply by $1/4$ for the third bond.
+There are $N$ columns of each type. This improves the $73/128$
+column coefficient of the earlier columnar dimer trial.
+
+Third, the deterministic field comparison is
+\[
+ C_{\rm tot}/N+\tfrac75 Z^3\le \tfrac{2934}{2560}I .
+ \tag{4}
+\]
+Here $Z^3$ denotes the third component, not a cube.
+Use the open $4\times4$ square with coordinates $0,\ldots,3$.
+For horizontal columns whose bonds start at coordinate $i$ along
+the bond direction, weight each projection by $9/64$ for $i=0,2$
+and $7/32$ for $i=1$; use the rotated rule for vertical columns.
+Add the staggered third components with coefficients $-3/80$ at
+corners, $3/40$ at other boundary sites, $19/80$ in the interior.
+Call this operator $K$. The column weights sum to one per direction,
+and the site coefficients sum to $7/5$. Averaging translates
+with the staggered sign always taken in global coordinates gives
+the left side of (4); reversing all signs preserves the spectral
+bound by spin rotation.
+
+For reproducibility, run \texttt{python3 stagger.py} with NumPy.
+After the Marshall sign change $A=2560(I+K)$ is entrywise
+nonnegative. On each column the three pairs must be antiparallel;
+for each assignment of the ten other spins its block is an
+eight-by-eight all-ones matrix times $45$ or $70$, and it vanishes
+otherwise. The field contributes signed diagonal entries of
+magnitudes $48,96,304$ per site. The script constructs a strictly
+positive integer vector $x$ over all $65536$ configurations
+and checks $Ax\le5494x$ at step 156. Diagonal conjugation by $x$
+and the row-sum bound prove (4); how the vector is found is immaterial.
+The index groups are disjoint within each column. Signed 64-bit
+arithmetic suffices: the input maximum is checked against $10^{13}$
+at each step, and the row sums are below $5000+12\cdot8\cdot70$.
+
+\section{From a field inequality to the full moment}
+Combining (2)--(4) with the ground energy $E_0$ bounded above
+by the trial energy gives the operator inequality
+\[
+ H-E_0\ge N\tfrac75 Q(Z^3-r_L),\quad
+ r_L=\tfrac57\left(\tfrac{2934}{2560}-\tfrac{115}{192}
+                  +\frac{B_L-F_L}{Q}\right),\qquad \E r_L=r .
+ \tag{5}
+\]
+Changing one random variable changes $B_L$ by at most $2/N$
+and $F_L$ by at most $2/N$. The bounded differences inequality
+on $2N$ variables gives $\Pr(r_L>r+\eta)\le e^{-c_{\eta,Q}N}$
+for any $\eta>0$.
+
+To avoid losing a factor three, first obtain a tail rather than
+just an expectation bound in (5). For a normalized ground vector
+$\psi$ set $D=NZ^3$, $\phi=e^{sD}\psi$, $0\le s\le1$.
+Then
+\[
+ \av{\phi,(H-E_0)\phi}\le C(1+Q)Ns^2\|\phi\|^2.
+\]
+Indeed both conjugates $e^{\pm sD}(H-E_0)e^{\mp sD}$ have zero
+quadratic form on $\phi$, one by the right eigenvector equation
+and one by the left. Their average differs from $H-E_0$ by at most
+the stated norm bound: for each local term only the restriction
+of $D$ to its support matters, of norm at most three, and the
+commutator series starts at order two with norms bounded by
+$\sum_{k\ge2}(6s)^k/k!$ times the term norm.
+By (5),
+\[
+ \frac{d}{ds}\log\|\phi\|^2
+ \le 2N(r_L+C_Q s^2).
+\]
+Integrate and apply the exponential Markov inequality with fixed
+small $s>0$. The ground probability of $Z^3\ge r_L+\eta$ is
+exponentially small in $N$, uniformly in the sample. Combining
+with concentration gives the same averaged conclusion at $r+2\eta$.
+
+Finally split into the two sublattices with total spins
+$\mathbf A,\mathbf B$. The singlet is supported on equal sublattice
+spin labels $j$, and conditionally on $j$ its $A^3$ is uniform on
+$-j,\ldots,j$ by rotation invariance, also in the presence of
+multiplicities. On this singlet component $\mathbf Z^2$ equals
+$4j(j+1)/N^2$ and $Z^3$ has outcomes $2m/N$ for these labels $m$.
+There is no interference between different $j$ since the sublattice
+Casimirs commute with both observables. If $2\sqrt{j(j+1)}/N\ge
+r+\delta$, then $2j/N\ge r+\delta-1/N$; even the single top
+outcome has probability at least $1/(N+1)$. Use $\eta=\delta/4$
+and absorb that polynomial factor into the exponential. This proves
+the first assertion of (1); the second follows by boundedness
+since $j\le N/4$, then letting $\delta$ decrease to zero.
+\end{document}
