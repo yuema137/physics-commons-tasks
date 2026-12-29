@@ -1,0 +1,330 @@
+\documentclass{article}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\dd}{\,d}
+\title{The total-hopping penalty as a one-sided half-derivative problem}
+\author{}\date{}
+\begin{document}
+\maketitle
+I give a limiting extremal characterization for the
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/11327}{two-orbital problem}.
+Use its Euclidean disk, complex Euclidean coefficient norm, both
+directions and the zero mode, $a=\operatorname{arcosh}3$ and
+$C_0=a^2/(2\pi)$. Let
+\[
+ k(x)=\mathbf1_{x>0}/\sqrt{\pi x},\qquad
+ D^{1/2}\beta=k*\beta',\qquad c=\sqrt{8/\pi}.
+\]
+The answer is
+\[
+ \boxed{\displaystyle\lim_{M\to\infty}M^2(L(M)-C_0)=2C_0\,\mathfrak m},
+ \qquad
+ \mathfrak m=\inf_\beta \int_0^\infty x\beta(x)\dd x ,
+ \tag{1}
+\]
+where $\beta\in C_c^\infty((0,\infty);\R)$ is extended by zero,
+and the constraints are
+\[
+ \int\beta=1,\qquad
+ \left|\int e^{-itx}\beta(x)\dd x\right|\le1\quad(t\in\R),\qquad
+ \|D^{1/2}\beta\|_1\le c .
+ \tag{2}
+\]
+The kernels need not be nonnegative. This one-dimensional problem
+has no hopping range or budget limit. For orientation,
+$1/12\le\mathfrak m\le\pi^2/24$; no closed-form evaluation is claimed.
+
+\paragraph{Inputs.}
+I use Zhang and Cui's
+\href{https://github.com/DelicateNorman/chern-hopping-budget/blob/0bb7f2f091a23449e0a2186e666c281c5cea781a/proof.md}{pinned analysis [ZC]},
+including its reduction using
+\href{https://arxiv.org/abs/2603.25361v1}{Rupflin and Woodward, Theorem 1.1}.
+The input for the lower bound is [ZC, Sections 3--10]. For each
+fixed $M$ with finite $L(M)$ there are $b\ge a$, an even real-axis
+function $|f|\le1$, and a real signed measure $\gamma$ on $[0,1]$
+of variation at most $M$, such that
+\setcounter{equation}{2}
+\begin{align}
+ L(M)&\ge b^2/(2\pi),\nonumber\\
+ f(r)&=3+2\int J_0(r\rho)\dd\gamma(\rho)+O(r^{-2}),\qquad r\ge1,
+ \label{eq:field}\\
+ \cosh b-3&=b\sinh b\left(\frac{1-f(0)}{b^2}
+ +2\sum_{j\ge1}\frac{1-(-1)^jf(j\pi)}{b^2+j^2\pi^2}\right).
+ \label{eq:sampling}
+\end{align}
+Here the error in (\ref{eq:field}) is uniform for bounded $b$;
+take the radial pushforward of the third component and its real part.
+The separate
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/12395}{block-sampling bound}
+gives $C_0/6$ on the lower side. Instead of estimating blocks
+separately, I retain a common complex envelope and recover it by
+signed mixtures of circular waves. The upper bound uses the support
+and gluing arguments of [ZC, Sections 13, 15--20], with a sharp
+coefficient estimate below in place of a fixed localization loss.
+
+\section*{1. Extracting the whole edge profile}
+Take a sequence $M\to\infty$ along which the scaled penalty tends
+to its lower limit, assuming it finite. Put $R=M^2$. Then
+$b=a+O(R^{-1})$. Push $\gamma/M$ forward by $\rho\mapsto R(1-\rho)$
+and pass to a vaguely converging subsequence on $[0,\infty)$;
+call the limit $\mu$, with $\|\mu\|_{\TV}\le1$. For $\Re z>0$ put
+\[
+ B(z)=c z^{-1/2}\int_0^\infty e^{-zx}\dd\mu(x)
+\]
+using the principal branch, with continuous boundary values at $it$,
+$t\ne0$. For any fixed real $\theta$, any smooth test $\psi$
+compactly supported in $(0,\infty)$, and $t_j=(j\pi+\theta)/R$,
+\[
+ \frac{\pi}{R}\sum_{j\ge1}\psi(t_j)(-1)^jf(Rt_j)
+ \ \longrightarrow\
+ \int_0^\infty\psi(t)\Re(e^{i\theta}B(it))\dd t .
+ \tag{5}
+\]
+Indeed the alternating constant vanishes in the limit, as does the
+error in (\ref{eq:field}). For $\rho\le1/2$ use the integral of
+$e^{ir\rho\cos v}$ over uniform angles for $J_0$; after modulation
+the successive phase ratios stay uniformly away from one. Summation
+by parts gives $O_\psi(1/R)$ before multiplying by the measure
+variation $M$. For $\rho>1/2$ use the
+\href{https://dlmf.nist.gov/10.17}{Hankel asymptotic}
+$J_0(u)=\sqrt{2/(\pi u)}\cos(u-\pi/4)+O(u^{-3/2})$.
+The integrated error is $O(MR^{-3/2})$. In the main term
+$(-1)^j e^{iRt_j\rho}=e^{i\theta}e^{-it_j x}$ with $x=R(1-\rho)$.
+The resulting Riemann sums with weight $\psi(t)/\sqrt t$
+converge uniformly on compact $x$-sets, where $\rho^{-1/2}\to1$.
+For $1\le x\le R/2$ their moduli are $O_\psi(1/x)$ by summation
+by parts since $|1-e^{-i\pi x/R}|\gtrsim x/R$.
+This justifies vague convergence even with mass escaping to infinity.
+The factor $2M\sqrt{2/(\pi R)}=c$ gives (5).
+
+Testing all phases in (5) shows $|B(it)|\le1$ for $t>0$ and
+by reality also for $t<0$. Nonnegativity in (\ref{eq:sampling})
+and (5) at $\theta=0$, first with smooth cutoffs away from zero
+and infinity and then by exhaustion, give
+\[
+ \liminf R(b-a)\ge a\,m_B,\qquad
+ m_B=\frac2\pi\int_0^\infty\frac{1-\Re B(it)}{t^2}\dd t<\infty .
+ \tag{6}
+\]
+Indeed $R^2/(b^2+R^2t^2)\to1/t^2$ uniformly on each such compact
+interval, and $(\cosh b-3)/\sinh a=(b-a)+O(R^{-2})$.
+As $|B(it)|\le\min(1,c/\sqrt{|t|})$, integration from $c^2$ gives
+$m_B\ge 2/(3\pi c^2)=1/12$.
+
+\section*{2. Recovery of smooth kernels from a boundary envelope}
+I show $\mathfrak m\le m_B$. The following details address the
+boundary normalization and the modulus constraint, which need not
+survive a plain truncation.
+
+The function $B$ is the Laplace transform of the locally integrable
+real function $b_0=c\,k*\mu$ on the positive half-line.
+It is the Poisson extension of $B(it)$: for each fixed point of the
+right half-plane this follows by convolving the boundary values of
+$B(\epsilon+it)$ with the Poisson kernel, then sending $\epsilon$
+to zero. Indeed $e^{-\epsilon x}b_0$ is integrable, and the Fourier
+transform of the Poisson kernel of width $v$ is $e^{-v|x|}$.
+Pass to the limit using $c|t|^{-1/2}$ against the Poisson kernel.
+Thus $|B|\le1$ in the half-plane. By reality and the Poisson formula,
+\[
+ \frac{1-B(v)}v=\frac2\pi\int_0^\infty
+ \frac{1-\Re B(it)}{v^2+t^2}\dd t\longrightarrow m_B
+ \qquad(v\downarrow0).
+ \tag{7}
+\]
+In particular $\mu([0,\infty))=0$. Also
+$(1-B(\delta z))/\delta\to m_B z$ locally uniformly for $\Re z>0$,
+with derivatives. To see this, the functions have nonnegative real
+part and bounded real values at $1$ by (7), so are locally bounded
+by the half-plane Schwarz lemma (map the value at $1$ to zero by
+a Cayley transform). Convergence on the positive axis identifies
+every normal-family limit.
+
+Set $U_\delta(z)=B(\delta+z)/B(\delta)$ for small $\delta>0$.
+Its inverse Laplace density has half derivative of variation at most
+$c+o(1)$. Indeed in the Laplace domain the half derivative multiplies
+by $\sqrt z$, so its representing measure is
+\[
+ \frac c{B(\delta)}(\delta_0-\nu_\delta)*(e^{-\delta x}\mu),
+ \quad
+ \mathcal L\nu_\delta(z)=1-\sqrt{z/(z+\delta)} .
+ \tag{8}
+\]
+Here $\delta_0$ denotes the unit atom. Expanding
+$1-\sqrt{1-w}$ at $w=\delta/(z+\delta)$ gives positive coefficients
+summing to one, so $\nu_\delta$ is a mixture of gamma densities
+of common rate $\delta$, a dilation of an $L^1$ probability density.
+Its convolution with $\mu$ tends to zero in $L^1$: subtract the
+untranslated density using zero total mass, use continuity of
+translations after scaling, and integrate by dominated convergence.
+Replacing $\mu$ by $e^{-\delta x}\mu$ costs $o(1)$ in variation.
+This proves the assertion. For nonsmooth densities the half derivative
+here means the distributional derivative of $k*b_0$ with the
+corresponding density in place of $b_0$; all convolutions are causal.
+
+Fix $H>1$ and set $A=16(1+m_B)$, $\epsilon=A\delta$, $r=H\delta$.
+Multiply $U_\delta$ by
+\[
+ V_\delta(z)=1-\epsilon+\epsilon r/(r+z).
+\]
+This convolves with a probability and adds $A/H$ to the first moment.
+For sufficiently small $\delta$ the product $W_\delta$ has mass one
+and satisfies, for some $\kappa_\delta>0$,
+\[
+ 1-|W_\delta(it)|^2\ge \kappa_\delta\min(t^2,1).
+ \tag{9}
+\]
+In fact $|V_\delta(it)|^2=1-(2\epsilon-\epsilon^2)t^2/(r^2+t^2)$.
+For $|t|\ge r$ use $|U_\delta(it)|^2\le B(\delta)^{-2}
+=1+2m_B\delta+o(\delta)$ and the loss at least $\epsilon/2$.
+For $|t|\le r$ write $t=\delta u$. On $[-H,H]$,
+$U_\delta(i\delta u)=1-im_B\delta u+o(\delta)$ in $C^2$
+by (7) and its locally uniform version. Consequently
+$|U_\delta(i\delta u)|^2=1+o(\delta)u^2$ uniformly, since its
+value and derivative at zero are one and zero. The loss from $V_\delta$
+is at least $A\delta u^2/(2H^2)$. These estimates prove (9).
+The first moment of $W_\delta$ tends to $m_B+A/H$ by the same
+derivative convergence. Its density has an exponential moment in
+absolute value, by the tilt and the exponential convolution.
+
+Now convolve with a smooth nonnegative probability supported in
+$(\eta,2\eta)$ for small $\eta>0$. This preserves (9), increases
+the moment by at most $2\eta$ and does not increase half-derivative
+variation. The density and its first derivative are exponentially
+integrable. Cut off smoothly at large $x$ and normalize to integral
+one. This converges in $W^{1,1}$ and in $L^1$ with weight $1+x^2$.
+The half derivatives converge in $L^1$ by splitting $k$ at one:
+the near part is integrable and the far part has finite derivative
+measure including the jump. Squared Fourier moduli converge in
+$C^2$ uniformly, with matching values and zero derivatives at zero,
+so (9) ensures (2)'s modulus bound for sufficiently late cutoffs.
+Finally dilating the variable $x$ by a factor $l>1$ multiplies the
+moment by $l$ and the half-derivative norm by $l^{-1/2}$.
+Choosing $H$ large, then $\delta,\eta$ small, the cutoff late,
+and $l$ arbitrarily close to one makes the norm strictly below $c$
+and the moment at most $m_B$ plus any prescribed error. This proves
+the lower comparison in (1) by (6).
+
+\section*{3. Circular waves with sharp vector cost}
+Conversely fix any kernel (2), imposing strict norm slack by an
+arbitrarily small dilation. Write $m_1=\int x\beta(x)\dd x$ and
+suppose its support lies in $[p,q]\subset(0,\infty)$. For $R=M^2>2q$
+put
+\[
+ f_R(u)=(1-R^{-2})\int\beta(x)\cos((1-x/R)|u|)\dd x,
+ \qquad S_R=(3-f_R)/2 .
+\]
+On the real plane $|f_R|\le1-R^{-2}$ by (2), by taking the real
+part after multiplication by the carrier $e^{i|u|}$. Evaluation
+at an imaginary radius gives $f_R(ib_R)=3$ for a root
+\[
+ b_R=a+a m_1/R+O_\beta(R^{-2}).
+ \tag{10}
+\]
+This follows by implicit differentiation at $1/R=0$ with nonzero
+derivative $\sinh a$ in $b$. With
+$N_b(u)=(2bu_1,2bu_2,b^2-|u|^2)/(b^2+|u|^2)$ set
+$F_R=S_R N_{b_R}$. By the entire division argument in [ZC, Section 13]
+both $S_R$ and $F_R$ have spectral support within radius $1-p/R$:
+the radial entire numerator vanishes at squared radius $-b_R^2$,
+and the exponential type bound follows by integrating the individual
+cosines against $|\beta|$. For fixed $R$, $S_R-3/2$ is Schwartz
+by integration by parts in $x$.
+
+Use the convention $g(u)=\int e^{iu\cdot\xi}\dd\widehat g(\xi)$.
+The radial mass density of the transform of $\sin(t|u|)/|u|$
+is $\rho\,\mathbf1_{\rho<t}/\sqrt{t^2-\rho^2}$, by projecting
+the uniform sphere ([ZC, Section 14]). Differentiating in $t$
+and integrating by parts in $x$ therefore gives the radial density
+of $\widehat f_R$:
+\[
+ (1-R^{-2})R\int_{x<R(1-\rho)}
+ \frac{\rho\,\beta'(x)}{\sqrt{(1-x/R)^2-\rho^2}}\dd x .
+\]
+This calculation is distributional before the integration by parts.
+In $y=R(1-\rho)$ the density divided by $\sqrt R$, including the
+Jacobian, becomes on $0<y<R$
+\[
+ (1-R^{-2})\int_{x<y}
+ \frac{(1-y/R)\beta'(x)}{\sqrt{y-x}\sqrt{2-(x+y)/R}}\dd x .
+\]
+Extended by zero, it tends in $L^1$ to
+$\sqrt{\pi/2}\,D^{1/2}\beta(y)$. On bounded intervals use dominated
+convergence; for $y>2q$ subtract the kernel value at $x=0$ since
+$\int\beta'=0$. Its $x$ derivative is $O(y^{-3/2})$ there since
+$2-(x+y)/R\ge1-q/R$ and $1/R\le1/y$. Thus
+\[
+ \|\widehat f_R\|_{\TV}/\sqrt R\longrightarrow
+ \sqrt{\pi/2}\,\|D^{1/2}\beta\|_1 .
+ \tag{11}
+\]
+
+Put $e_-=(0,0,-1)$. The Fourier transform of $N_b-e_-$ is an
+$L^1$ vector density continuous in $b$ in that norm near $a$:
+the dyadic annulus proof in [ZC, Section 15] gives a summable
+series of $L^1$ densities, and changing $b$ is a dilation.
+The measures $\widehat f_R/\sqrt R$ have bounded variation,
+common compact support and converge weakly to zero by their
+pointwise transforms (or Stone--Weierstrass). Their convolutions
+with a fixed $L^1$ function tend to zero in $L^1$, by uniform
+approximation of the continuous translation map on the compact
+support by finite sums of continuous scalar functions times fixed
+$L^1$ vectors. This also works for the convergent densities above.
+Therefore the constant vector $e_-$ alone contributes at leading order:
+\[
+ \lim_{R\to\infty}
+ \frac{\|\widehat{F_R-\tfrac32 e_-}\|_1}{\sqrt R}
+ =\sqrt{\pi/8}\,\|D^{1/2}\beta\|_1<1 .
+ \tag{12}
+\]
+
+\section*{4. Returning to the lattice}
+At fixed $R$ use exactly the precursor and disk truncation of
+[ZC, Sections 16--20] with $s=b_R/d$, $S=S_R$, $F=F_R$.
+The required hypotheses hold: positive frequency slack, strict
+amplitude margins, the rational degree-one core, and rapid decay
+of $S-3/2$ and its derivatives. In particular the target is the
+periodic corrected pole of [ZC, Section 16], of degree $+1$ in the
+outward orientation. Their uniform and gradient estimates imply
+degree $+1$, $1\le |h|\le2$ and
+$d^2T(h)\to b_R^2/(2\pi)$ after truncation.
+
+For clarity, the coefficient norm must not incur an arbitrary
+cutoff factor in (12). The precursor consists of $\tfrac32e_-$,
+$\chi(k)(F_R(dk)-\tfrac32 e_-)$, and the smooth gluing correction
+$s S_d J(B_{\rm tor})$ in [ZC, Section 17]. The latter has coefficient
+sum $O_R(d^{-1})$ by their localization estimate. If $g$ is the
+vector density in (12), the middle term has coefficients
+$\int\widehat\chi(j-d\xi)g(\xi)\dd\xi$, with
+$\widehat\chi(v)=(2\pi)^{-2}\int\chi(k)e^{-iv\cdot k}\dd k$.
+Their norm sum tends to $\|g\|_1$. Indeed the maps into $\ell^1$
+are uniformly bounded on $L^1$ by rapid decay. For smooth compactly
+supported $g$ change variables to $v=j-d\xi$ and compare with
+$d^{-2}g(j/d)$ using $\int\widehat\chi=\chi(0)=1$.
+For fixed $v$ the sum of the norm differences of samples, with
+factor $d^{-2}$, tends to zero by uniform continuity and is bounded
+uniformly in $v,d\ge1$ by counting lattice points in translated
+supports. Dominated convergence and then density prove the claim.
+
+By (12), for all sufficiently large $M$, the full sum including
+the constant is below $M$ for all sufficiently large $d$ at this
+fixed $M$. Truncation preserves conjugate symmetry and only reduces
+the sum. Thus $L(M)\le b_R^2/(2\pi)$, and (10) gives the upper
+comparison $2C_0m_1$ after scaling. Taking the infimum proves (1).
+
+\paragraph{Explicit bracket.}
+For a kernel (2), integrating $1-\cos(tx)$ against $2/(\pi t^2)$
+on the positive half-line gives its first moment by Fubini.
+The Fourier modulus is at most $c/\sqrt{|t|}$ by the half derivative,
+so the argument after (6) gives $m_1\ge1/12$.
+For an upper test take the probability density
+$\mathbf1_{0<x<w}/(2\sqrt{wx})$. Its convolution with $k$ jumps
+at zero to $\sqrt\pi/(2\sqrt w)$, stays there up to $w$ and decreases
+to zero afterwards (substitute $x=y\sin^2\theta$ in the convolution
+at $y$). Its half derivative thus has variation $\sqrt{\pi/w}$.
+Taking $w=\pi^2/8$ and convolving with a smooth probability supported
+in $(\eta,2\eta)$ gives (2) and first moment tending to $w/3$.
+This also supplies a finite upper comparison independently of the
+lower-limit subsequence.
+\end{document}
