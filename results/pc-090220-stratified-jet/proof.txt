@@ -1,0 +1,186 @@
+One horizontally stratified instant determines the flow from a temperature jet
+
+Partial result for https://github.com/OpenRSI-Foundation/physics-commons/issues/2248
+
+Use exactly the problem's smooth, complete, uniformly H^2-bounded,
+mean-zero solutions on the 2pi square torus, periodic pressure, ordinary
+Laplacians and arbitrary common strictly positive nu,kappa,mu,beta,gamma.
+Write components as superscripts 1,2 in coordinates x,z.
+
+1. Result and comparison
+
+If at ONE instant the temperatures and their first two time derivatives
+agree on an open patch, and the first temperature is independent of x
+there at that instant, the two complete trajectories agree. No condition
+on the spectrum of any time derivative, the number of critical levels,
+or the past label distribution is needed. In particular a counterexample
+with a common full history must have horizontal temperature variation
+at every instant. Even the zero temperature snapshot is allowed.
+
+The closest comparison is Zhang and Cui,
+https://github.com/OpenRSI-Foundation/physics-commons/issues/2460
+https://github.com/DelicateNorman/temperature-slice/tree/e771a85eb9c59595786f2c46e3f5b4854525d65b
+(slice.md and frames.md, ZC). Their single-jet theorem requires a
+trigonometric polynomial with NONZERO horizontal dependence and a
+polynomial first derivative of radius below three times the initial
+radius. Their pressure-gradient argument for horizontal stratification
+requires it at all times. Here it need not persist even to first order.
+The eight-column test in the proposal cannot pass at this slice:
+A and H are constant along each regular horizontal contour. Nor do we
+require the small backward mean label oscillations of
+https://github.com/OpenRSI-Foundation/physics-commons/issues/2344
+or the regular-window dissipation bounds of
+https://github.com/OpenRSI-Foundation/physics-commons/issues/2467 .
+We also give a finite three-image version testing only the first image
+for near-stratification, with nonzero contrast (Section 4). We adapt
+the compactness and sampling argument of ZC, with credit under CC BY 4.0.
+The new step is a signed elliptic equation for the missing horizontal
+shear. We do not assert that a nonstationary complete trajectory has
+to visit such a slice, or prove unrestricted injectivity.
+
+2. The shear equation
+
+Write U,T for the averages and w,xi for the differences of the two
+velocities and temperatures. The differences, also after division of
+both by any common positive constant, solve
+
+ w_t + U.grad w + w.grad U + grad pi = nu Delta w - mu w + beta xi e_z,
+ xi_t + U.grad xi + w.grad T = kappa Delta xi + gamma w^2.
+
+Both velocities in these equations are solenoidal. We use the calculation
+also for any smooth mean-zero solution of this linear system around a
+single base solution U,T. At the observation time suppose globally
+xi=xi_t=xi_tt=0 and T=T(z) is the actual common temperature. Then
+
+ a(z) w^2=0,    a=gamma-T'(z).
+
+Spatial analyticity holds at every interior time (justified below).
+The mean of a is gamma, so w^2=0 by continuity off the isolated zeros
+and then everywhere. Hence w=(h(z),0). Write V=U^2. Each actual vertical
+velocity equals V at this time, and the heat equation gives
+
+ T_t=kappa T''+a V.
+
+Differentiating the difference heat equation once now gives
+a (w_t)^2=h partial_x T_t=h a partial_x V. Thus
+
+ (w_t)^2=h partial_x V,    (w_t)^1=-partial_z(h V)+q(z)
+
+by continuity and incompressibility. Importantly, w_t need not be a
+shear. At this slice w_t+U.grad w+w.grad U is
+
+ (-2h partial_z V+q, 2h partial_x V).
+
+Take its curl, using that viscosity and drag on w are horizontal
+shears and the buoyancy difference is zero. Thus div(h grad V)
+depends only on z. Its horizontal mean vanishes: the horizontal mean
+of V is independent of z by incompressibility and zero by the mean
+constraint. Therefore
+
+                         div(h grad V)=0.                     (1)
+
+If h is nonzero somewhere, take any connected component of {h!=0}
+on the vertical circle. Integrate (1) against V on this strip.
+There is no boundary term since h vanishes at the endpoints (or by
+periodicity on a full circle). The fixed sign of h gives grad V=0
+on the strip, hence V=0 there by its horizontal mean. Analyticity
+implies V=0 everywhere. This sign-by-strip argument does not assume
+uniform ellipticity or divide by h. In particular when V is nonzero
+the linearized observation already has trivial velocity kernel at
+the slice, whether or not the base extends to a bounded past.
+
+3. Completing the argument
+
+When V=0 both actual velocities are horizontal shears at the slice.
+Translate each solution separately by an arbitrary horizontal shift.
+It has identical state to its translate at the slice, hence at all
+times by two-sided uniqueness below. Thus each is x-independent
+throughout; vertical velocity vanishes by the mean condition. The
+temperature solves the mean-zero heat equation and the horizontal
+velocity solves the damped heat equation (average the first momentum
+component in x). Boundedness in the infinite past forces both zero.
+If instead h=0 the two states coincide directly, so two-sided
+uniqueness again finishes. The same translation argument for a single
+complete base shows that at a nonzero stratified temperature slice
+its V cannot vanish identically.
+
+For clarity, the analytic continuation and propagation used here are
+the standard arguments in the proposal's propagation.md and ZC.
+After pressure projection, for a pair difference y=(w,xi) let
+L=diag(-nu Delta,-kappa Delta). Then y_t+Ly=F with
+||F||_2 <= C(||y||_2+||L^(1/2)y||_2) on compact intervals since
+the coefficients are smooth. The energy estimate gives forward
+uniqueness. Until a first zero, Q=<Ly,y>/||y||_2^2 satisfies
+Q' <= ||F||_2^2/||y||_2^2 <= C'(1+Q) by completing the square
+against (L-Q)y. Thus (log ||y||_2^2)' is bounded below, excluding
+a first zero. This also applies to translated trajectories.
+
+For spatial analyticity start at an earlier time and take the Fourier
+l1 norm with weight exp(t min(|k|,K)), t elapsed. Initial l1 is
+bounded by H^2. The weight is submultiplicative, and the heat kernel
+with one derivative and weight increment has bound C t^(-1/2)
+for 0<t<=1. The projected nonlinearities are divergences of products,
+with bounded projection symbols. Thus the weighted norm X obeys
+X(t)<=C X(0)+C integral_0^t (t-s)^(-1/2)(X+X^2)(s) ds.
+A short uniform first-crossing bound and K tending to infinity give
+an exponential Fourier moment. This works also for the joint system
+including a smooth linearized difference, on an interior interval.
+Time derivatives through order two retain a smaller exponential
+weight by the equations. Consequently all patch equalities, including
+partial_x T=0, extend over the torus.
+
+4. Intermittent finite observations near the degenerate slice
+
+Fix a common H^2 bound, parameters, a rectangular open coordinate
+patch, contrast b>0 and upper density threshold 0<rho<=1. For n>=5
+use its n by n cell centers. For each selected negative integer j
+sample at j+1/2+i/n, i=0,1,2. There are epsilon>0 and n0 such that
+for any n>=n0 equality on these arrays implies identical trajectories
+if the selected integers have upper density at least rho in [-m,-1]
+as m tends to infinity, and on each first array:
+
+ * the maximum difference in temperature within any horizontal row
+   is at most epsilon (for every row);
+ * the maximum minus minimum over the array is at least b.
+
+No approximation by a prescribed profile or first derivative is
+required. The contrast excludes the zero base whose linearization
+has invisible shear modes over a finite interval.
+
+Proof. Let d be the spatial L2 norm of the joint difference. Uniform
+smooth bounds from Section 3 give d(t)<=exp(K(t-s))d(s) for t>=s
+with fixed K>0. On a selected unit block we claim d(j+1)<=delta d(j)
+for any prescribed 0<delta<1, by taking epsilon small and n0 large.
+Otherwise translate violating blocks to [0,1], with epsilon tending
+to zero and n tending to infinity. Both bases converge subsequentially
+on all compact time intervals in smooth norms by uniform exponential
+moments, the equations and diagonal compactness. The limits remain
+complete bounded solutions. Divide differences by their nonzero
+initial d(0). The normalized differences converge subsequentially
+smoothly on [1/4,1], with final norm at least delta. Indeed their
+L2 norms are bounded by exp(K), and differentiated energy tests give
+E_m'+c E_(m+1)<=C_m E_m for squared H^m norms: integrate the
+top transport term by parts and use uniform coefficient bounds on
+the others. Successive interior intervals give each next norm by
+time averaging then propagation; the projected equations give time
+derivatives. The same extraction works on all compact subintervals
+of (0,1]. The limit solves the displayed linear system with limiting
+average coefficients.
+
+Array equality persists under normalization. Taking first and second
+forward differences on the three arrays, uniform third time derivative
+bounds and spatial grid density give xi=xi_t=xi_tt=0 on the patch
+at 1/2 in the normalized limit. The unscaled limits have equal
+temperature jets there too since the normalizing factors were bounded.
+The row and contrast conditions give a common x-independent nonzero
+temperature there, globally x-independent by analyticity. Sections
+2-3 first make the two limiting bases identical; for that single
+complete base V is not identically zero. Equation (1) now forces
+the normalized velocity difference to vanish at 1/2 as well. Forward
+uniqueness contradicts the final norm. This proves the block claim.
+
+Choose delta with K+(rho/2) log delta<0. On arbitrarily long past
+prefixes ending at zero at least rho/2 of the blocks are selected.
+Multiplication of the bounds gives d(0)=0 by boundedness in the
+past. Two-sided uniqueness concludes. No effective mesh bound or
+existence of recurrent near-stratified states is asserted.
