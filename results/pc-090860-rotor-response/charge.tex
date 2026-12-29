@@ -1,0 +1,190 @@
+\documentclass{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,d}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title{Zero activation energy for the zero-bias compressibility of Gaussian Josephson rotors}
+\author{}\date{}
+\begin{document}
+\maketitle
+For the connected signed Gaussian rotor torus of the
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/7200}{question},
+at every fixed mean (including zero) and standard deviation
+$\Delta>0$, I obtain
+\[
+ \chi(T)=\liminf_{L\to\infty}\frac{\beta}{L^2}\E\av{N^2}
+ \ \ge\ \exp(-C\beta^{5/6}),\qquad \beta=1/T\ge\beta_0.             \tag{1}
+\]
+Together with $\chi\le1$ this gives $\lim_{T\downarrow0}T\log\chi(T)=0$.
+Constants may depend on the bond law. The result rules out an
+Arrhenius upper bound with any fixed positive activation energy,
+not incompressibility: a vanishing response slower than activation
+is still possible. Neither the conductivity nor a metallic open set
+is established.
+
+\paragraph{Comparison.}
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/8096}{Sun}
+gives the diamagnetic ceiling for the full model and low-temperature
+estimates for disconnected clusters.
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/9144}{Kuang}
+proves a vanishing unit-charge gap in probability and a pressure gain
+at nonzero bias of at least $c|\mu|^2\exp(-C|\mu|^{-5})$ for
+$T\le c|\mu|^4$. This does not bound the zero-bias curvature at
+fixed $T$. I use the coherent-square idea of that
+\href{https://github.com/fykuang02/open-problem/blob/15ac31cabeabe1738db94836fb65fe7e0c8ed72c/problems/PC-90860/README.md}{proof},
+but use a thermal spectral filter and a Gibbs trace identity to
+sum responses in the original coupled system. No thermal clustering,
+independence of the charges, or removal of small couplings is assumed.
+
+\section{A local low-frequency transition}
+Write $H=\sum n_x^2/2-\sum_e J_e\cos(\theta_x-\theta_y)$,
+$N=\sum n_x$, and use finite-volume Gibbs expectations at zero bias.
+For an open square $S$ of side $\ell\ge2$, $v=\ell^2$, set
+$M=C_0 v^2$ with a sufficiently large fixed $C_0$. Call it good
+if all internal bonds lie in $[M,2M]$ and boundary-crossing bonds
+have absolute value at most one. For $L>2\ell$ this event has
+probability at least $\exp(-C v^5)$ by independence and the Gaussian
+density. With $F=v^{-1}\sum_{x\in S}e^{i\theta_x}$, on this event
+\[
+ \av{F^* F}\ge 3/4\qquad(\beta\ge1).                              \tag{2}
+\]
+Indeed shift internal bond energies to $J_e(1-\cos)$, and write
+the shifted Hamiltonian as $H_S+H_{\rm out}+W$, where
+$H_S=K_S+V_S$ is the positive internal Hamiltonian with kinetic
+part $K_S$, and $\|W\|\le4\ell$. Denote Gibbs free energy by
+$\mathcal F$. A pure product trial on the square times the exterior
+Gibbs state gives
+\[
+ \mathcal F(H_S+H_{\rm out}+W)
+ \le\mathcal F(H_{\rm out})+C v\sqrt M+4\ell .
+\]
+Use normalized cosine bumps $\cos(\pi\theta/(2d))$ on $[-d,d]$,
+zero outside, $d=M^{-1/4}$: kinetic cost $O(d^{-2})$ per site
+and potential cost $O(Md^2)$ per bond. Conversely evaluating the
+free-energy functional in the actual state and using the variational
+principle for $K_S+H_{\rm out}$ gives the lower bound
+$\av{V_S}-4\ell+\mathcal F(K_S)+\mathcal F(H_{\rm out})$,
+where $\mathcal F(K_S)\ge-Cv$ for $\beta\ge1$. Thus
+$\sum_{xy\subset S,\ x\sim y}\av{|e^{i\theta_x}-e^{i\theta_y}|^2}
+\le C v/\sqrt M$. The square graph Poincare inequality bounds
+$1-|F|^2$ by $C\ell^2/v$ times this edge sum before expectation
+(the first nonzero graph eigenvalue is $2-2\cos(\pi/\ell)$).
+This proves (2).
+
+Let $H|a\rangle=E_a|a\rangle$, $p_a=e^{-\beta E_a}/Z$.
+For the positive measure
+$\nu=\sum_{a,b}p_a|F_{ba}|^2\delta_{E_b-E_a}$ one has
+\[
+ \int \omega(1-e^{-\beta\omega})\dd\nu(\omega)
+ =\av{[F^*,[H,F]]}=1/v .                                         \tag{3}
+\]
+The identity follows by expansion and the kinetic product rule:
+the double commutator is $\sum_x|\partial_x F|^2$. All traces
+are finite by boundedness of the potential at fixed volume and
+the free kinetic heat trace; smooth multiplication preserves the
+form domain with kinetic form bounded by a constant times $1+K$
+for total kinetic energy $K$. Thus both first absolute spectral
+moments in (3) are finite. The integrand is nonnegative. For
+$\beta\ge v$, outside $|\omega|\le 8/v$ it is at least $4/v$.
+Consequently the mass inside is at least $1/2$ on good squares.
+
+\section{A trace identity that adds local signals}
+Fix a real even smooth cutoff $f$ equal to one on $[-8,8]$ and
+zero outside $[-16,16]$. Define $A,D$ by multiplying $F_{ba}$
+respectively by $f(v\omega)$ and $e^{-\beta\omega}f(v\omega)$,
+where $\omega=E_b-E_a$. These are bounded operators: both are
+integrals of $\tau_t(F)=e^{itH}Fe^{-itH}$ against scalar kernels
+$k(t)$ with, for any fixed integer $m\ge0$,
+\[
+ \int (1+|t|)^m|k(t)|\dd t
+ \le C_m v^m e^{C_m\beta/v}.                                      \tag{4}
+\]
+Indeed Fourier invert $f(s)$ or $e^{-(\beta/v)s}f(s)$, integrate
+by parts $m+2$ times for large Fourier variable and rescale time
+by $v$. The integrals can be taken strongly. Both operators raise
+total charge by one. Charge inversion commutes with $H$ and maps
+$A$ to $A^*$ by evenness. Hence on good squares
+$\av{AA^*}=\av{A^*A}\ge1/2$.
+
+Writing $\rho$ for the Gibbs matrix, we have $\rho A=D\rho$
+entrywise. Put $B=AA^*-A^*D$. For bounded $Y$, cyclicity gives
+\[
+ \av{BY}=\av{A^*[Y,D]},\qquad
+ \av B=0,\qquad \av{BN}=\av{A^*D}=\av{AA^*}.                      \tag{5}
+\]
+For the last identity use clipped charge in place of $Y$ and
+pass to the limit: the commutator is $D$ times a bounded first
+difference tending strongly to one, and $\av{N^2}<\infty$.
+In particular the signal is not a finite difference at a nonzero
+chemical potential. Also $\av{B_i B_j^*}$ for two squares reduces
+to a commutator with $D_i$ even in a state with long-range order.
+
+\section{Summability with unbounded random bonds}
+For bounded operators $P,Q$ of norm at most one supported on
+disjoint squares of size $v$ at graph distance $r\ge1$, we use
+\[
+ \E\|[\tau_t(P),Q]\|
+ \le C v(1+|t|)^8(1+r)^{-4}.                                     \tag{6}
+\]
+Here the operators can be taken deterministic. For completeness,
+remove onsite kinetic terms by the interaction picture, so the
+time-dependent bond operators have norms at most $|J_e|$.
+The final onsite rotation preserves support and norm. For the
+interaction-picture evolution $\alpha_t$ define $C_X(t)$ as the
+supremum of $\|[\alpha_t(O),Q]\|$ over unit-ball operators on
+$X$. For positive times,
+\[
+ C_X(t)\le C_X(0)+2\sum_{e\cap X\ne\emptyset}|J_e|
+ \int_0^t C_e(s)\dd s .
+\]
+Indeed differentiate the commutator for fixed $O$; only incident
+bonds enter the derivative of $\alpha_t(O)$. Jacobi gives a
+homogeneous commutator with their evolved sum, removed by unitary
+conjugation, and a source bounded by the displayed integrand.
+Bounded strongly continuous interactions suffice by the integral
+equation. Negative times obey the same bound with reversed time.
+Iterating gives paths of successive overlapping edges reaching
+the second support, hence length $j\ge r$. The remainder vanishes
+by the factorial at each fixed finite sample. There are at most
+$v\,8^j$ paths at length $j$, and even with repetitions Holder's
+inequality bounds the expected product by
+$\E|J_e|^j\le(C\sqrt j)^j$. Thus the result is bounded by
+$2v\sum_{j\ge r}(C|t|/\sqrt j)^j$, using $j!\ge(j/e)^j$.
+For $r\ge 4C^2 t^2$ this is exponentially small in $r$; otherwise
+use the trivial bound two. This proves (6) uniformly in $L$.
+
+For the filtered operators and their adjoints apply (6) at time
+difference $t-s$ by unitary invariance, and integrate using (4)
+with $m=8$. Expanding the commutator in (5) by the product rule
+and using the uniform norm bounds (4) on all remaining factors gives
+\[
+ \E|\av{B_i B_j^*}|
+ \le C v^{17} e^{C\beta/v}(1+r)^{-4}                              \tag{7}
+\]
+for disjoint squares, and the same bound with $r=0$ for $i=j$
+by norms alone. Importantly (7) requires no conditioning on a
+rare bond event.
+
+\section{The thermodynamic lower bound}
+Tile as many disjoint $\ell$-squares as possible in a regular grid
+on the torus, obtaining $m=\lfloor L/\ell\rfloor^2$ squares.
+Let $X=\sum_i\mathbf1_{\{i\ {\rm good}\}} B_i$.
+By (5), $\E\av{XN}\ge m e^{-Cv^5}/2$. By absolute values we may
+discard both indicators when using (7), so
+$\E\av{XX^*}\le C m v^{18} e^{C\beta/v}$. Indeed for a fixed
+square the number of other squares at distance $r$ is at most
+$C v(1+r)$ by counting possible nearest sites from its support.
+Thermal and disorder Cauchy--Schwarz now give
+\[
+ \E\av{N^2}\ \ge\
+ \frac{|\E\av{XN}|^2}{\E\av{XX^*}}
+ \ \ge\ c m v^{-18}\exp(-C v^5-C\beta/v).
+\]
+Take $L\to\infty$ at fixed $\beta$ and $\ell$, with $m/L^2\to1/v$.
+Finally choose $\ell=\lceil\beta^{1/12}\rceil$ for large $\beta$,
+so $v\asymp\beta^{1/6}\le\beta$. This yields (1) after absorbing
+polynomial factors. All dynamics and expectations in the argument
+use the original Hamiltonian.
+\end{document}
