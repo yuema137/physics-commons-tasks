@@ -1,0 +1,161 @@
+Reflection rigidity and an annular footprint for a hypothetical stable handle
+
+Use the exact hypotheses and notation of Zhang and Cui,
+https://github.com/OpenRSI-Foundation/physics-commons/issues/3564 .
+This is a partial result, not an existence or nonexistence decision.
+Their note (especially Sections 6-8)
+https://github.com/DelicateNorman/liquid-bridge-genus/blob/ab3bc8ba02e03275f07d89ce5fbe0d5e8092a57b/proof.md
+excludes axial rotations and gives at most eight rim zeros in total
+for the rotational field. Titov
+https://github.com/OpenRSI-Foundation/physics-commons/issues/4261
+requires a<3.7 and a lower bound on the sum of chord distortions.
+Here there is no separation or chord restriction.
+
+Theorem. Suppose a stable genus-one liquid is invariant under reflection
+in the midplane z=0 OR in any plane through the centers. Then on EACH
+rim the distance from the centers' line has exactly two critical points,
+both nondegenerate. In particular neither wet disk can be centered in
+the sense of having its surface centroid on the axis, nor can its
+horizontal projection have planar centroid on the axis. Thus a single
+centered patch, or even one additional stationary radius, rules out
+both types of mirror symmetry. No symmetry of the tests is assumed.
+
+In the midplane case there is also a global reduction: the liquid is
+between opposite graphs over a planar annulus containing the origin,
+with the upper solid patch included in the upper graph. Its hole is
+off-axis. Both waist curves have exactly two stationary radii as well.
+On the upper free surface the rotational zero set consists of three
+disjoint simple arcs, one joining each pair of its three boundary
+circles. In the axial-plane case the two wet patches bulge to the
+SAME side: their maximum radii occur on the same horizontal ray in
+projection, and the minima on the opposite ray.
+
+1. Nodal facts.
+
+Let v=(k cross X).N. As in Sections 6-8 of the note, v is nonzero,
+solves (Delta+|A|^2)v=0 with (partial_eta+1)v=0 at the rims, and
+has exactly two sign domains. Indeed it changes sign on each rim
+by the height derivative formula there; if there are three domains
+one can combine two nodal restrictions to have integral zero and
+Q=0. Stability by polarization makes this combination solve the
+Jacobi equation with constant right side in the interior. Vanishing
+on the third domain forces first the constant and then the entire
+combination to vanish. The same argument by polarization and unique
+continuation applies to any nonzero mean-zero test with Q=0 vanishing
+on an open set.
+
+On the upper sphere write w=X-c_+=sin(beta)e_r-cos(beta)k,
+and use the opposite vertical sign on the lower sphere. In both
+cases 0<beta<pi/2 on the rim. Gnomonic projection centered at the
+facing pole gives a strictly convex planar disk with the origin inside,
+so the rim is a regular polar graph beta(phi), transverse to the
+meridians (a supporting line cannot contain the origin). The liquid
+normal there is the outward conormal to the wet patch on the sphere:
+the inward direction along the patch goes into the liquid side of
+the free face. Thus N is a positive multiple of
+e_beta - (beta'/sin beta)e_phi in the unit spherical frame, and
+v is a strictly negative multiple of beta'. In particular
+N.k>0 on the upper rim. The orders of the zeros of v on a rim are
+exactly those of the radius derivative, as cos(beta)>0.
+
+2. Reflection through the axis.
+
+Take the plane y=0. The field v is odd, so vanishes there. On
+the interior in y>0 it has just one strict sign: both signs there
+would also occur in y<0 and give at least four domains. A zero
+off the plane in the interior is excluded by the strong minimum
+principle applied with the appropriate sign. At a rim point off
+the plane the boundary point lemma and Robin condition likewise
+exclude a zero. At either intersection of a rim with the plane
+the rim tangent is perpendicular to the plane by the even polar
+graph, so the fixed plane cuts the surface transversely there.
+An order j zero on the rim emits j interior arcs (the leading
+harmonic polynomial has Neumann data). Just one arc is possible
+since all these arcs must lie in that transverse plane section.
+Thus the two zeros are simple. The common sign in y>0 and the
+formula in Section 1 give the same direction of strict monotonicity
+for both beta functions on (0,pi), proving alignment.
+
+3. Midplane reflection forces a graph.
+
+At points of the free surface in z=0 reflection preserves the
+outward normal, hence N.k=0 and the cut is transverse. It consists
+of closed smooth curves. The upper half M including the cut is
+connected: it is the image of the connected surface under folding.
+Its interior is connected too. Put h=N.k on M. This vertical
+translation Jacobi field solves (Delta+|A|^2)h=0, is positive at
+the upper rim and vanishes on the cut. Its negative part vanishes
+on the entire boundary of M and has zero Dirichlet Jacobi form
+by testing the equation. Extend this negative part oddly across
+the cut. It is H^1, has zero mean and Q=0, and vanishes near the
+upper rim. Section 1 forces it to vanish everywhere. The strong
+minimum principle gives h>0 throughout the interior of M.
+
+On the upper solid face the outward liquid normal -w also has
+positive vertical component. Thus along a rising vertical line
+every meeting with the boundary above z=0 is an exit, including
+at a seam: both defining faces have positive upward derivative
+of their outward signed distances, and the liquid is locally on
+the inner side of both. Consequently every such line has at most
+one upper meeting. At a point of the cut the upward line cannot
+enter liquid just above the cut: in local coordinates with horizontal
+outward direction n=N at that point write the surface as a graph
+in the n direction over the tangent plane. Its graph function
+decreases strictly with positive z by h>0, so the line is outside.
+This also excludes an upper meeting above any cut point.
+
+It follows that the closed upper boundary (including its disk)
+projects bijectively onto the closure of the planar liquid section
+at z=0, with the cut mapping to its boundary. Indeed points inside
+the section have an exit by boundedness; points strictly outside
+cannot enter. This continuous bijection is a homeomorphism by
+compactness. In particular the section is connected and planar,
+and contains the projected wet disk in its interior, including
+the origin. Doubling its closure along its boundary gives the
+closed liquid boundary, of genus one after capping the two rims.
+Thus its Euler characteristic is zero and it has two boundary
+circles. Removing the open projected wet disk shows M is a pair
+of pants. The inner complementary component cannot contain the axis.
+
+4. Saturation on the pair of pants.
+
+Now v is even across the cut and has Neumann data there. Each of
+its two sign domains folds to a connected sign region on M, with
+connected interior (paths can be pushed off the boundary within
+the strict sign region). Along each cut circle the normal is
+horizontal, so v equals up to sign the arclength derivative of
+|X|^2/2. Neither trace is constant zero, by Neumann data and
+analytic continuation. Thus each of the three boundary circles
+has at least two zeros with multiplicities.
+
+Include the boundary in the nodal graph. As in Section 6 of the
+note, an interior zero of order j contributes j-1 to edges minus
+vertices and a boundary zero contributes j/2, valid also for
+Neumann data. Add bivalent vertices as needed. Since chi(M)=-1,
+the sum of the Euler characteristics of the cut-open sign regions
+is -1 plus these contributions. It is at most 2. The six required
+boundary zeros already give equality, so there are exactly two
+simple zeros per boundary, no interior crossings and both sign
+regions are disks. There is no interior closed nodal curve: it
+would separate this planar surface and leave at most one region
+on each side, impossible with sign changes at a boundary on one
+side. Thus there are three arcs. The graph including the boundary
+is connected since attaching the two disk faces along their
+connected boundaries cannot connect separate graph components.
+Contracting each boundary to a vertex gives a connected graph
+with three vertices of degree two, necessarily a triangle.
+
+5. Exclusion of centered patches.
+
+For either reflection, write the angular positions of minimum and
+maximum of beta as 0 and b in (0,2pi) after a change of origin.
+Every strictly intermediate superlevel arc is (l,r) with
+0<l<b<r<2pi. Its integral of e_r is a positive multiple of the
+unit vector at angle (l+r)/2, whose dot product with the vector
+at angle (b+pi)/2 is strictly positive. Therefore
+int e_r F(beta(phi)) dphi is nonzero for every smooth F with
+positive derivative on the rim range, by layer cake (the constant
+part integrates to zero). The horizontal first moments of the
+spherical patch and the projected disk use respectively
+F(t)=int_0^t sin^2(s) ds and F(t)=sin^3(t)/3. This proves both
+centroid assertions, independently of rim distortion or volume.
