@@ -1,0 +1,181 @@
+A uniform small-fraction comparison up to the critical decoupling law
+
+Partial result for Physics Commons PC-91271
+
+Theorem. In the model and normalization of [1],
+
+       Re Z_a > Z_0 > 0,  hence P_a > P_0,
+       for 0<f<=1/500, 0<p<=1 and every a>0.
+
+In particular there is no lower cutoff on a at p=1, and the fraction
+threshold does not degenerate at either endpoint of the p range.
+The argument also gives a positive collisionless adjoint weight for
+0<f<=1/8. It does not settle the conjecture for all fractions.
+
+We use the Wick-ray formulation and two positive operator estimates
+from [2]. The new ingredients are a backward comparison and averaging
+over a multiplicative interval of incoming times. The latter estimates
+the real gain even when the attenuation is a pure phase. No small-a
+expansion or truncation of the infinite-time observable is used.
+
+1. Notation and inputs.
+
+Put B(w)=K(-iw), k(w)=exp(-w)B(w), theta=pi p/2,
+ E(s,t)=exp(-a exp(i theta)(s^(-p)-t^(-p))), 0<s<t.
+Write G(t)=((t-1)+(t+1)exp(-2t))/t, and
+ M(t,u)=((t-1)+(t+1)exp(-2(t-u)))/(2tu), 0<u<t.
+For a two-variable input b define
+
+ T b(t) = 24 f int_0^t M(t,u) int_0^u k(u-s)b(s,u) ds/s du,
+ L b    = 12 f int_0^infty int_0^u k(u-s)b(s,u) ds/s du/u.
+
+A one-variable argument means b(s,u)=b(s). On the rotated ray
+g_a(t)=2t exp(-t) d[h_a(-it)]/dt, and
+
+             g_a=G-T(E g_a),       Z_a=1-L(E g_a).          (1)
+
+Use [2, Theorem 1a-c] in the following precise form:
+ T G <= (5f/9) G,  L G=5f/9,  T(G b_1) <= (5f/6) G b_1,
+ b_1(s)=3+1/s. The kernels T,L are positive. By Holder,
+ T(G b_1^p) <= (5f/6) G b_1^p for 0<=p<=1. Here and below T
+on weighted spaces uses the supremum of the ratio to the weight.
+Also k(0)=1/15, int k=1/12, int w k(w) dw=1/6 by the angular
+formula, and B' >=0. G is positive and G(s)/s^2 decreases, by
+G(s)/s^2=2 int_0^1 v^2 int_{-1}^1 exp(-(1-vy)s) dy/2 dv.
+
+For clarity on (1), the full feedback can be rotated, not just the
+first variation. Here are details supplementing [1,2]. On rays
+z=t exp(-i alpha), 0<=alpha<=pi/2, |E|<=1. Near zero iterate
+
+ h'(z)=-z^(-2) int_0^z [w^2 h(w)+24f int_0^w
+            K(w-v) E_a(v,w) h'(v) dv] dw,   h=1+int_0^z h',
+
+with E_a in original complex coordinates, using straight segments.
+In sup |h'(z)/z| the Lipschitz bound on radius r is
+r^2/10+4f sup_{|w|<=r}|K(w)|<1 for small r. This gives a
+holomorphic solution in the open sector continuous on both rays,
+by locally uniform convergence; radial integrals use real fractions
+of z. The same iteration continues on each finite disk: differences
+of consecutive iterates decay geometrically on the small disk, and
+on the remaining radii satisfy a Volterra bound C times the integral
+of the previous absolute difference plus a geometrically decaying
+term from the small disk. Summation and Gronwall give convergence
+uniform in angle (use the supremum in angle before integrating).
+
+For Y=zh, the oscillator propagator on each ray has norm bounded
+by C exp((t-s)sin alpha). By three integrations by parts in the
+angular kernel, |K(z)|<=C exp(t sin alpha)/(1+t)^3. Thus, with
+N(t)=1+sup_{1<=s<=t} exp(-s sin alpha)(|Y|+|Y'|) along that ray,
+the memory integral at t>=2 has modulus <=C exp(t sin alpha)N(t)/t:
+split at t/2 and use h'=O(z) at zero and |h'|<=C exp(s sin alpha)
+N(t)/s above one. Variation of constants gives
+N(t)<=C+C int_2^t N(s)ds/s^2 and hence a uniform bound. The
+amplitude integrand in [1, Eq. (5)] is consequently O(t^-2)
+on the outer arc and O(t) on the inner arc. Rotation to -it is
+valid, yielding L in (1), while the sinh propagator gives T as
+in [2, Eqs. (5)-(11)]. In particular g_a/G is bounded.
+
+2. A positive backward weight.
+
+For 0<f<=1/8 let
+ F_d(t)=(24f/t)[ B(0)d(t)/t +
+                  int_0^infty exp(-w)B'(w)d(t+w)/(t+w) dw ].
+Solve backwards
+
+ d(t)=1-(1/2) int_t^infty (1-exp(-2(s-t))) F_d(s) ds.       (2)
+
+Since B(0)+int exp(-w)B'(w)dw=int k=1/12, one has
+|F_d(t)|<=2f sup_{s>=t}|d(s)|/t^2. Thus (2) contracts on a
+sufficiently distant tail and extends uniquely to every [epsilon,
+infinity) by successive short backward intervals. It gives
+d=1+O(1/t), d'=int_t^infty exp(-2(s-t)) F_d(s) ds=O(t^-2)
+at infinity. In fact
+
+         0<d<=1,    0<d'/d<1/(2t),    d(t)>=1-f/t.           (3)
+
+The first two strict differential bounds hold on a tail. As long
+as they and positivity hold from t onward, d(s)<=d(t)sqrt(s/t).
+In particular d(s+w)/(s+w)<=d(s)/s, so F_d(s)<=2f d(s)/s^2.
+Hence d'(t)/d(t)<2f int_t^infty sqrt(s/t) ds/s^2=4f/t<=1/(2t).
+Strictness uses the exponential in the derivative. At a putative
+positive left endpoint d cannot vanish by integration of the log
+bound, and both derivative bounds remain strict there. This proves
+continuation down to zero. Equation (2) then gives the last bound.
+
+Let W(t)=int_t^infty k(u-t)d(u)du/u. Equation (2) is equivalent to
+
+ d(u)=1-24 f u int_u^infty M(t,u) W(t) dt/t.                 (4)
+
+Indeed V(t)=exp(-t)W(t) has -V'(t)=t exp(-t) F_d(t)/(24f).
+Multiply (2) by exp(-u) and integrate by parts using
+ d/dt [sinh(t-u)/t]=cosh(t-u)/t-sinh(t-u)/t^2.
+The boundary terms vanish since W(t)<=1/(12t) and sinh(0)=0.
+
+Write L_d for L with an extra factor d(u) in the integrand.
+Then (4) and Fubini give L_d b=L b-L_d(T b). This use of Fubini
+is absolute for |b(s,u)|<=C G(s), by the positive T and L bounds.
+Set b=g_0-E g_a. Equation (1) gives T b=g_a-g_0, so exactly
+
+              Z_a-Z_0=L_d((1-E)g_a).                        (5)
+
+3. Averaging the real gain.
+
+Use the finite positive measure
+ dmu=G(s) k(t-s) d(t) ds dt/(s t),    0<s<t,
+and put I=int (1-Re E) dmu, v(s)=ap s^(-p),
+j(s)=min(1,v(min(s,1))).
+We claim
+
+             I >= (1/225) int_{s<=1} j(s)^2 dmu.             (6)
+
+For fixed t make the substitution s_old=s exp(-h) for h>=0,
+retaining only 0<s<min(t,1). Compared with the displayed measure
+the new G factor is at least exp(-2h) times the old one. Since
+B is increasing, the new k factor is at least exp(-h) times the
+old one: s(1-exp(-h))<=h. Average these lower bounds with probability
+density 2 exp(-2h) dh. Set y=(exp(ph)-1)/p. Then h<=y and
+dh=exp(-ph)dy, so 2 exp(-5h)dh>=2 exp(-6y)dy. The shifted E is
+exactly E(s,t) exp(-exp(i theta)v(s)y). Nonnegativity permits
+the weight replacement. The resulting inner integral is
+
+  1/3 - 2 Re [E(s,t)/(6+exp(i theta)v(s))]
+    >= (1/3)(1-1/sqrt(1+v(s)^2/36)) >= j(s)^2/225.
+
+The last inequality follows by concavity in v^2 up to one and
+monotonicity thereafter. This proves (6), in particular I>0.
+
+Suppose now f<=1/500. The full mass is at most 5/108 by L G.
+For s<=1, (3) implies d(t)/t decreases, and so
+ W(s)>=W(1)>=(1-f) int k(w)/(1+w) dw >= (1-f)/36
+by Jensen with the probability density 12k. Since G(1)=2 exp(-2)
+> .27, mu{s<=1} >= .135(1-f)/36. The full mass is thus less
+than 13 times this restricted mass. As j decreases, (6) implies
+
+                  int j^2 dmu <= 13*225 I.                   (7)
+
+4. Feedback and conclusion.
+
+Let beta=5f/9, gamma=5f/6. From (1),
+ |g_a|<=G/(1-beta), |g_a-G|<=beta G/(1-beta),
+so Re(g_a/G)>.99 and Z_0>0 is real (use L G=beta).
+Moreover |Im E|<=min(1,(pi/2)ap s^(-p)) by sin(theta)<=pi p/2.
+Taking imaginary parts of (1), the operator with kernel Re E has
+norm at most gamma on G b_1^p. The other term, T((Im E) Re g_a),
+is bounded by (pi/2) ap gamma G b_1^p/(1-beta). Consequently
+
+ |Im g_a|/G <= min(beta/(1-beta),
+        (pi/2) ap gamma b_1^p/((1-beta)(1-gamma))) <= 5.4 f j(s).
+
+Here b_1(s)^p<=4 max(1,s^(-p)), which explains the cutoff at
+s=1 in the definition of j.
+
+Finally |Im E|^2<=2(1-Re E). By (5), (7) and Cauchy-Schwarz,
+
+ Re(Z_a-Z_0)/(12 f) >= [.99 - 5.4 f sqrt(2*13*225)] I > 0.
+
+This proves the theorem at the same fraction f for both amplitudes.
+
+[1] https://github.com/OpenRSI-Foundation/physics-commons/issues/11399
+https://github.com/DelicateNorman/tensor-damping-overshoot/blob/dd0732332d129e65821e46ea4a3e49f16e8711b2/proof.md
+[2] https://github.com/OpenRSI-Foundation/physics-commons/issues/12350
+https://github.com/DavetheSlayer/physics-commons-solutions/blob/9a6eb51240ec8ccb56e9a96252d364ad50512052/pc-91271/proof.md
