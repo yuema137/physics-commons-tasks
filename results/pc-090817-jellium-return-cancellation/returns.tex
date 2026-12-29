@@ -1,0 +1,174 @@
+\documentclass{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\title{An exponential cancellation threshold for the canonical pair kernel of degenerate jellium}
+\author{}\date{}
+\begin{document}
+\maketitle
+Consider the \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/6398}{three-dimensional jellium question}
+with the stated zero-mode-deleted periodic Coulomb interaction,
+kinetic energy $-\Delta/2$, both spins and no spin restriction.
+Write $V=L^3$, $d=(V/N)^{1/3}=(4\pi/3)^{1/3}r_s$,
+$E_F=(3\pi^2)^{2/3}/(2d^2)$, $\theta=T/E_F$, $\beta=1/T$.
+I address a limitation of the known high-temperature proof, not
+the existence of superconductivity.
+
+\paragraph{Statement.}
+Take the diagonal matrix element of the trace-$N(N-1)$ pair
+matrix on the ordered product of the two constant orbitals with
+spins up and down, extending the matrix by zero off the antisymmetric
+space. It is $\langle n_{0\uparrow}n_{0\downarrow}\rangle\in[0,1]$.
+In its exact first-return expansion, let $C_{j,N-j}$ be the
+contribution in which the two open chains use respectively $j$
+and $N-j$ time steps, with no spectator particles. Then for even
+$N$, all $1\le j<N$, $0<r_s,\theta\le1$,
+\[
+ \left|\frac{\theta}{N}\log C_{j,N-j}-\frac35\right|
+ \le C\{r_s+\theta\log(e/\theta)\}+o_N(1).                     \tag{1}
+\]
+The error tends to zero at fixed density and temperature, uniformly
+in the split. Every term here is positive. Thus in the degenerate
+high-density regime the rest of this very same pair observable
+must cancel an exponentially large contribution, with leading
+rate $3E_F/(5T)$ as $r_s,\theta\to0$ after the thermodynamic
+limit. In particular both chains can have macroscopic length.
+
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/7204}{The earlier no-order theorem}
+proves bounded pair norm for $T\ge2.11 E_F$ at sufficiently high
+density, using
+\href{https://github.com/wwwbxy123/physics-commons-solutions/blob/4f960a15d232cede89690c240d73b02a62651014/pc-90817/PROOF.md}{section 3, Lemmas 3.1--3.3}
+and an absolute sum over first returns. Its quantitative bounds
+at lower temperatures do not prove absence at fixed density.
+Equation (1) rules out extending the absolute first-return
+majorization into any window $\theta(r_s)\to0$ by sharpening
+the estimates on individual chains, even with exact Coulomb
+weights and after summing \emph{all} splits at total length $N$.
+This is not just failure of a sufficient scalar inequality.
+The familiar \href{https://arxiv.org/abs/1906.00635}{average-sign
+comparison} of fermionic and bosonic partition functions concerns
+a sum over permutations. It does not locate an exponential loss
+in each specified two-chain split of a pair matrix element.
+It does not rule out a signed resummation, and supplies no
+lower bound on the actual pair occupation.
+
+\section{Normalization and reduction}
+Let $Z_N$ be the fermionic canonical partition function.
+In the permutation expansion follow each of the first two labels
+until it next hits one of these two. Their different spins require
+return to the original label. For lengths $j,N-j$ there are
+$(N-2)!$ orders of the internal labels, all with sign
+$(-1)^{N-2}=1$ and all internal spins forced. This cancels the
+factor $N(N-1)/N!$. Concatenate the bridges along each chain.
+With two independent free torus Brownian motions $B^1,B^2$
+starting uniformly, run for $j\beta,(N-j)\beta$, respectively,
+let $X(s)$ list the $N$ positions at times $k\beta+s$ on the
+two paths, $0\le k<j$ or $0\le k<N-j$, $0\le s\le\beta$.
+Then exactly
+\[
+ C_{j,N-j}=Z_N^{-1}\E\exp\left[-\int_0^\beta
+       \mathcal V(X(s))\,ds\right],\qquad
+ \mathcal V(x)=\sum_{i<l}v_L(x_i-x_l).
+\]
+Indeed the four constant wave functions supply $V^{-2}$,
+absorbed by the two uniform starts, and both final positions are
+integrated freely. This is the heat-kernel permutation identity
+before any absolute estimate. Equivalently first truncate the
+Coulomb singularity from above and pass to the limit by monotone
+form convergence and dominated convergence of the finitely many
+path integrals at fixed $N$ (the potential is bounded below).
+
+\section{Electrostatic estimates}
+We use $\mathcal V\ge-CN/d$. For a direct proof convolve $v_L$
+with the heat kernel at time $d^2$ for the Laplacian. The smoothed
+kernel is positive definite with value $O(1/d)$ at zero by
+Fourier summation, and the difference is
+$4\pi\int_0^{d^2}(p_t-1/V)\,dt\ge-4\pi d^2/V$.
+Summing gives the bound.
+
+Here is a complementary upper estimate in expectation. Partition
+the torus into $N$ rectangular cells of volume $d^3$, side lengths
+comparable to $d$, in a sequence of adjacent cells. Such a
+partition exists for all large $N$: take $\lfloor N^{1/3}\rfloor$
+slabs assigned nearly equal integer counts summing to $N$, with
+width proportional to count. In a slab of count $m$ take
+$\lfloor\sqrt m\rfloor$ rows with nearly equal integer counts
+and proportional widths, then split each row equally according
+to its count. Traverse successive rows in alternating directions,
+starting each new slab at the corner just reached. Consecutive
+centers are within $Cd$.
+
+Suppose independent random points have densities $q_i$ bounded
+by $Cd^{-3}$ and supported within $Cd$ of their respective cells.
+Then their mean interaction is at most $CN/d$, also after adding
+independent identical Gaussian displacements of arbitrary variance.
+Indeed put $b_i=q_i-d^{-3}{\bf1}_{\text{cell }i}$. In a cube
+of side $C'd$ enclosing both supports solve
+$\operatorname{div}F_i=b_i$ with zero normal flux by the Neumann
+Poisson equation, extending the field by zero. The mean is zero
+and Poincar\'e gives $\|F_i\|_2^2\le Cd^2\|b_i\|_2^2\le C/d$.
+The cubes have bounded overlap by the cell volumes and diameters.
+Thus the Fourier Coulomb energy of $\sum q_i$ is at most
+$4\pi\|\sum F_i\|_2^2\le CN/d$, since the background drops out.
+Common Gaussian smoothing contracts it, and subtracting the
+nonnegative self energies gives the assertion for pairs.
+
+\section{Open chains cost no Fermi-scale energy}
+For the lower bound change the path law. Assign the first $j$
+cells in sequence to one chain and the rest to the other.
+At each step start use an independent uniform point in the assigned
+cell. For the last endpoint of each chain use another independent
+point in its final cell. Between consecutive endpoints use ordinary
+Euclidean Brownian bridges projected to the torus, choosing nearby
+lifts. The relative entropy of this law with respect to the free
+one is at most
+\[
+ 2\log N+N\left[\log((2\pi\beta)^{3/2}/d^3)+Cd^2/\beta\right].
+\]
+Each initial cell restriction costs $\log N$. For the chosen lift
+the free transition density is bounded below by
+\[
+ (2\pi\beta)^{-3/2}\exp(-Cd^2/\beta).
+\]
+Keeping the winding label
+until projection justifies the comparison of the bridge laws.
+
+At fraction $s/\beta$ of each step the positions are linear
+interpolations of independent endpoint variables plus independent
+Gaussian bridge noises. Before the noises each marginal has
+density at most $8d^{-3}$ since one coefficient is at least
+$1/2$, with support as in the electrostatic estimate. The only
+dependent pairs are consecutive steps on a chain. Their difference
+before smoothing has density at most $8d^{-3}$ too, by using
+one of the two unshared endpoints. After smoothing this bound
+persists. Each such pair therefore costs at most $C/d$ in
+absolute expectation, since $|v_L(x)|\le C(1/\operatorname{dist}
+(x,0)+1/L)$ by scaling the unit-torus Green function and one
+can split at distance $d$. The same holds for the independent
+replacement pairs. Correcting these $O(N)$ pairs gives
+$\E_{\rm new}\mathcal V(X(s))\le CN/d$ uniformly in time.
+The entropy variational inequality now bounds the log of the
+path expectation from below by
+\[
+ -C\beta N/d-CN\log(e/\theta)-2\log N .
+\]
+Stability bounds it above by $C\beta N/d$.
+
+\section{Fermionic denominator}
+The lowest free kinetic energy is
+$K_{\min}=(3/5+o_N(1))NE_F$ by filling both spin species.
+A free minimizing Slater determinant has nonpositive interaction
+expectation by the missing zero mode and nonnegative Fourier
+coefficients (only negative exchange remains). Thus
+$\log Z_N\ge-\beta K_{\min}$. Conversely stability and min--max
+give
+\[
+ Z_N\le e^{C\beta N/d-(\beta-1/E_F)K_{\min}}
+ \frac{(2\sum_p e^{-|p|^2/(2E_F)})^N}{N!},
+\]
+where $p$ runs over torus momenta. The sum is $O(N)$ by Gaussian
+summation. Combining both estimates with the open-chain bounds
+proves (1), with universal constants and no exchange of limits.
+\end{document}
