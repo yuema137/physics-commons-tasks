@@ -1,0 +1,277 @@
+Attainment, finite contact and the exceptional set for binary horizons
+
+Partial results for Physics Commons PC-91018
+
+For every 0<q<=1 in [1] the following statements hold.
+
+* 1<=D_*(q)<=40(1+q), and the supremum is attained. The outermost
+  common surface there has simple zero principal eigenvalue.
+* In the full normal graph space there is an analytic scalar reduction
+  b(t,D)=0. At D=D_* its first nonzero t term is positive and of
+  finite even order. The separation derivative b_D is nonnegative.
+  Two explicit surface integrals below suffice, when both positive,
+  for the ordinary quadratic fold. When just b_D>0 there is one
+  analytic regular curve with finite even contact.
+* On each compact mass-ratio interval away from zero the threshold
+  is upper semicontinuous and piecewise real analytic, and the set of
+  ratios failing the precise fold assertion is a finite union of
+  intervals and points. In particular that set cannot have an infinite
+  discrete accumulation at positive mass ratio.
+
+This does NOT exclude exceptional intervals or isolated exceptions.
+The small-q result reported in [1] is not used.
+
+1. Selection, bounds and compactness.
+
+Use the end at infinity, the outward sign H=div nu, and the unscaled
+coordinates of the question. We use the barrier and outer boundary
+construction of [1, Section 2], based on Andersson-Metzger [2].
+The ends are cut at tiny puncture spheres with negative outward mean
+curvature (normal toward the ordinary exterior) and a large sphere
+with positive outward mean curvature. These strict signs persist
+through the respective collars. If a common minimal or strictly
+outer trapped surface exists, a connected component of the outermost
+minimal boundary encloses both punctures and every common surface.
+It is stable against all normal variations. For D<1 the unit sphere
+about zero is a strict inner barrier: writing g=psi^4 delta, its
+psi^3 H is 2q(D^2-1)/|X-De|^3.
+
+The area of the selected component is at most 64 pi (1+q)^2 by the
+Riemannian Penrose inequality [3], applied to the total outermost
+boundary. These data are complete, harmonically flat at the three
+ends, scalar flat, with mass 2(1+q) at the chosen end. The boundary
+is the exterior boundary of the trapped region, not just a stable
+candidate: any compact embedded minimal surface farther out would
+bound a weakly trapped region (take its bounded side, adjoining
+missing inner collars if needed). The same selection applies if
+there are additional components; only an upper bound on one
+component is used.
+
+The selected surface meets the plane X.e=D/2 since it is connected
+and encloses both points. A Euclidean ball of radius D/4 about such
+a meeting point stays at distance >=D/4 from both punctures.
+In the ball |H_flat|=4|n log psi|<=64(1+q)/D^2, with n the
+Euclidean unit normal. Euclidean bounded-mean-curvature monotonicity
+gives area at least pi(D/4)^2 exp(-16(1+q)/D), also a lower bound
+in g. Indeed the divergence theorem for the tangential position
+field in concentric balls gives r A'(r)>=(2-r sup|H_flat|)A(r)
+at regular radii. The area bounds are incompatible with D>40(1+q).
+
+Here is the compactness fact we will use several times. For parameters
+in a compact positive rectangle, the set of connected embedded stable
+common surfaces with a fixed upper area bound is compact with smooth
+graph convergence, allowing variation of the parameters. The end
+barriers above can be chosen uniformly, so tangency at extrema keeps
+the surfaces in a common compact region off the moving poles (pass
+to a converging parameter subsequence). There are uniform bounds on
+the ambient geometry on a slightly larger region. The interior
+two-sided stable curvature estimate [4] gives uniform second
+fundamental form bounds. Two-sidedness follows from separation.
+
+For detail on the resulting convergence: after Hausdorff subselection,
+the curvature bounds give local sheets of uniform graphical radius
+about points in adapted coordinates, by continuing the tangent-plane
+projection while the angle stays small. The area bound bounds the
+number crossing a smaller ball. Local elliptic estimates give smooth
+subsequential sheet limits. They cannot cross by embeddedness; touching
+sheets coincide by the minimal surface maximum principle. Thus the
+limit support is a smooth embedded compact surface, connected by
+Hausdorff convergence. It is two-sided in Euclidean three-space.
+Normal projection of a sufficiently close approximant is a covering
+by smooth convergence of the sheets. Ordering the sheets by signed
+height splits that covering, hence connectedness makes it one sheet.
+The resulting normal isotopy preserves enclosure of the two punctures,
+and stability passes to the limit.
+
+Apply compactness to selected surfaces with D tending to the supremum.
+This proves attainment; select the outermost surface anew at the
+limit. The same proof along a limsup sequence proves upper
+semicontinuity in q, without identifying a limit of selected surfaces
+with the new outermost one.
+
+2. Analytic reduction and signs.
+
+Work in C^{2,alpha} graphs in the fixed background metric, with
+0<alpha<1, and pull mean curvature back to the base surface. Denote
+this map by F(f,D,q), with values in C^{0,alpha}. It is real analytic
+locally: the ambient coefficients and normal exponential are analytic
+off the punctures, the base minimal surface is analytic by elliptic
+regularity, and the graph formula on a finite atlas uses derivatives,
+products and analytic operations on uniformly nonsingular matrices.
+Its graph derivative at the base is the self-adjoint Jacobi operator
+
+       J = -Delta - (Ric(nu,nu)+|B|^2)
+
+where B is the second fundamental form with positive principal
+curvatures for outward Euclidean spheres. At the outermost threshold
+surface J is nonnegative by stability. Invertibility would continue
+the surface to larger D by the implicit function theorem, impossible.
+The zero principal eigenvalue is simple on a connected surface,
+with positive eigenfunction phi normalized by integral phi^2 dA=1.
+
+More generally, at any degenerate stable common surface use this
+same splitting. Solve the L^2-orthogonal complement equation by
+the analytic implicit function theorem, using elliptic Fredholm
+invertibility on the complement. All nearby solutions are exactly
+
+ f=t phi+w(t,D,q),   w perpendicular to phi,   F=b(t,D,q) phi,
+                         b=0,
+
+with w=w_t=0 at the base. This is the full graph problem, not a
+symmetry restriction. At an invertible surface there is simply an
+analytic graph over (D,q). All small graphs retain enclosure.
+
+At the threshold with fixed q, b>0 for all small t and D>D_*
+nearby: zero is impossible and a negative value gives a strictly
+outer trapped common surface, which forces a common minimal surface
+by Section 1. Hence b(t,D_*,q)>=0 and b_D(0,D_*,q)>=0.
+The germ in t is not identically zero since f_t=phi>0 at the base
+and an outward family would contradict outermost selection. Thus
+
+              b(t,D_*,q)=a t^(2k)+O(t^(2k+1)),  a>0, k>=1.
+
+If b_D>0 the entire local set at fixed q is one analytic curve
+D(t)=D_*-(a/b_D)t^(2k)+O(t^(2k+1)), f=t phi+O(t^2).
+In particular k=1 suffices in this case. A zero b_D alone is NOT
+asserted to disprove the stated geometric conclusion.
+
+3. Two surface tests.
+
+All quantities in the following integrals are on the threshold
+surface. To compute b_D one may hold Y=X/D fixed instead: the
+extra surface velocity contributes a Jacobi image orthogonal to
+phi, and the tangential term differentiates zero mean curvature.
+In Y coordinates write U=D+1/|Y|+q/|Y-e|. The metric is
+D^(-2) U^4 delta, and the physical mean curvature is
+D U^(-2)(H_E+4 n log U). Differentiating at minimality gives
+
+         b_D = (1/D) integral phi U H_E dA_E >= 0,            (1)
+
+where E denotes Euclidean geometry in Y coordinates. Here the
+measure converting the derivative is D^(-2) U^4 dA_E. In
+particular Euclidean mean convexity would suffice for strict
+transversality, since H_E cannot vanish identically on a closed
+surface. We do not assume it.
+
+In original physical geometry let R_n be the tangent endomorphism
+entering the parallel shape equation B'=-B^2-R_n (as endomorphisms).
+Then
+
+ b_tt = integral [phi^3 (2 tr(B R_n) - (nabla_nu Ric)(nu,nu))
+                   - 6 phi B(grad phi,grad phi)] dA >= 0.     (2)
+
+Indeed, use the third area derivative of the geodesic normal graph
+t phi. In Fermi coordinates ds^2+g_s the parallel area ratio j
+has j'/j=H_s. At s=0, H=0 and tr B^3=0, so
+j'''=H''=2 tr(B R_n)-(nabla_nu Ric)(nu,nu). The graph density
+is j(t phi) sqrt(1+t^2 |grad phi|^2_{g_{t phi}}); the derivative
+of the inverse metric is -2 B with both indices raised. This
+gives (2), since H=J phi=0 along the variation at order zero and
+one, and the complementary acceleration contributes zero after
+pairing with phi. Nonnegativity follows from Section 2. Thus
+strict positivity of (1) and (2) proves the required fold with
+c=b_tt/(2 b_D).
+
+4. Finite families and exceptional parameters.
+
+First, for a fixed positive parameter pair and fixed upper area
+bound there are only finitely many stable common surfaces. Otherwise
+compactness gives an accumulation surface in that set. It cannot
+be invertible; its scalar analytic germ in t at fixed parameters
+must vanish identically. The resulting family consists of stable
+surfaces: its positive normal velocity remains positive nearby,
+and is Jacobi, so zero stays principal. Their areas are constant
+by first variation. In the compact set of stable surfaces under
+the given bound, the subset of accumulation points is closed. Take
+one maximizing enclosed Euclidean volume. The same family argument
+there produces outward neighbors still in the accumulation subset
+with larger volume, impossible. This also shows finite vertical
+order for stable surfaces without assuming they are outermost.
+
+For the parameter assertions use globally subanalytic sets, equivalently
+the real field with restricted analytic functions. We use the standard
+closure under Boolean operations and projections, analytic cell
+decomposition in dimension one for definable functions (piecewise
+analyticity), and that definable subsets of a bounded real interval
+are finite unions of points and intervals. See [5].
+
+Fix q in a closed interval [epsilon,1], epsilon>0. Restrict D to
+[1/2,81]; this contains the thresholds in its interior. All selected
+surfaces lie in the compact family of Section 1 with area <=256 pi.
+Cover that family in graph topology by finitely many of the local
+charts of Section 2, taking smaller closed parameter boxes inside
+the analytic domains whose relative interiors still cover the family.
+This is possible since the coordinates t,D,q on solutions are
+continuous in each graph neighborhood. Use boxes small enough that
+every zero in a box is a common surface. For each chart retain
+the scalar zero set (the entire box in the invertible case), with
+its enclosed Euclidean volume as an additional analytic coordinate.
+The latter is analytic by the normal tube volume formula. No
+infinite-dimensional definability assumption is needed.
+
+The projected union is precisely the parameter set admitting common
+surfaces in the rectangle: it includes the selected representative
+whenever one exists and has no false positives. Extra nonselected
+surfaces in the boxes do no harm. Taking the largest D in each
+fiber defines D_*; maximizing volume there identifies exactly the
+outermost representative, possibly repeated across charts, since a
+properly enclosed distinct region has strictly smaller volume.
+These are definable operations. Thus D_* is piecewise analytic.
+
+For precision, one can also test the exact geometric fold in these
+charts without presupposing transversality. In a degenerate-base
+chart the t-velocity of the parametrized graphs has positive normal
+component throughout a sufficiently small box, by shrinking before
+the finite cover. Use the scalar equation on a slightly larger
+relatively compact open chart, not clipped to the box. At a
+selected threshold zero, the
+solution germ at fixed q is a fold as asked if and only if it is
+locally the graph D=d(t) on an open t interval, with d smooth,
+d'=0 and d''<0 at that zero. Invertible-base charts can be chosen
+to contain only invertible solutions, hence no thresholds.
+Indeed in the forward direction the t-coordinate differentiates
+nontrivially on the positive kernel direction (the base projection
+is against a positive function and the graph normal change has
+positive factor). Conversely, such a graph gives positive normal
+velocity at its peak because d'=0; it parametrizes all solutions
+nearby by the chart construction. Smooth changes of normal graph
+base along these solution curves are legitimate: a smooth curve
+of C^{2,alpha} minimal graphs is smooth into every higher spatial
+norm by differentiating the elliptic equation and applying local
+Schauder estimates successively to the graph and its parameter
+derivatives. Equivalently repeat the complementary implicit
+function theorem at the selected solution in each higher Holder
+space; uniqueness identifies the lifts of the curve. Thus smooth
+normal projection and reparametrization along a family suffice;
+no differentiability of chart changes on an entire Holder ball
+is being assumed.
+
+To test smoothness uniformly, on each chart form the partial
+function of (q,L,U,t) equal to the unique D in (L,U) with
+b(t,D,q)=0 whenever there is exactly one such D in the chart.
+Its graph and domain are definable. By the main theorem of [6]
+there is a fixed finite N>=2 such that on any open t interval
+in a fiber of its domain, C^N regularity implies analyticity.
+Here only restricted analytic functions are needed, a subclass
+of the functions covered by that theorem. Thus one may quantify
+over intervals (L,U) containing the selected D and t intervals
+about its t-coordinate, requiring existence and uniqueness on
+that rectangle, C^N regularity there in t, and the two derivative
+tests at the peak. These are finite real quantifiers since limits
+and continuity of derivatives of any fixed finite order are
+definable. This proves the exceptional-set assertion.
+
+References
+[1] https://github.com/OpenRSI-Foundation/physics-commons/issues/9115
+https://github.com/DelicateNorman/binary-horizon-fold/blob/1cece297cfecce3e5238d38aa89a83917bf9a979/proof.tex
+[2] Andersson and Metzger, The area of horizons and the trapped region,
+Definitions 7.1-7.2 and Theorem 7.3, arXiv:0708.4252v3.
+[3] Bray, Proof of the Riemannian Penrose inequality using the positive
+mass theorem, arXiv:math/9911173.
+[4] Rosenberg, Souam and Toubiana, General curvature estimates for stable
+H-surfaces in 3-manifolds and applications, arXiv:0902.3572v2.
+[5] van den Dries and Miller, Geometric categories and o-minimal structures,
+Duke Math. J. 84 (1996), 497-540.
+[6] van den Dries and Miller, Extending Tamm's theorem,
+Ann. Inst. Fourier 44 (1994), 1367-1395, Main Theorem.
+https://www.numdam.org/item/AIF_1994__44_5_1367_0/
