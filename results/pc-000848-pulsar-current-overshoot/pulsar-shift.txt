@@ -1,0 +1,177 @@
+Translated stress and necessary current overshoot in the point-dipole pulsar problem
+
+Partial answer to PC-848
+[1] https://github.com/OpenRSI-Foundation/physics-commons/issues/15
+[2] https://github.com/OpenRSI-Foundation/physics-commons/issues/3700
+    https://github.com/hmyuuu/OP/blob/52a2117632f6d9bd0276c5066324867805874a74/problems/PC-000848-pulsar-spindown-lower-bound/proof.md
+
+Use exactly the admissible class in [1]. Write P for open flux, B(p)=-A(p)
+for current magnitude with its open endpoint value a=B(P), M=max B, and
+k=int_0^P B(p) dp. Constants C,c below are positive universal constants
+which may change between lines.
+
+Theorem. For every admissible solution,
+
+  a [1-(1-x_Y^2)^(3/2)] <= 6,                         (A)
+  k >= c P^2/log(2+P).                               (B)
+
+In particular along x_Y -> 1 the following are necessary:
+if P -> infinity then k/P -> infinity and M/a -> infinity;
+if P -> 0 then M/a -> infinity as well. More quantitatively for x_Y>=1/2,
+
+  M/a >= c max(1/P, P/log(2+P)).
+
+For every fixed D, the subfamily M <= D a has (P,k) in a compact
+rectangle inside (0,infinity)^2 for x_Y>=1/2. This includes all currents
+with B nondecreasing, without any prior bound on their amplitudes or
+derivatives. In fact each degenerate flux sequence must eventually have
+an interior current maximum and unbounded total variation in current
+magnitude (variation >= 2M-a). This is a necessary return-current
+constraint, not an assumption of any current shape in (A) or (B).
+
+Comparison. [2] gives k>=c and k>=cP, which allow bounded mean current
+at arbitrarily large P. Its bounded-amplitude observation at small P
+does not bound the sheet current. We use the corrected version of [2],
+including its polar energy estimate; the new step is a second stress
+estimate with its center high above the star. An additive vertical
+translation suppresses the cost of the lower cut without changing
+the stress production. This converts a polynomial loss into a logarithm.
+
+1. The closed component.
+
+Put r^2=x^2+z^2, q=1/x-x, u=psi_IN-P. By [2, section 1], B is positive
+on (0,P], and the closed component and its separatrix stay in x<1
+(the bulk inequality and stress jump give this once a>0). The closed
+equation is div(q grad u)=0. Write g=|grad u| on the separatrix S.
+Green's identity with x^2, for which div(q grad x^2)=-4x, gives
+
+  int_S x^2 q g dl + 4 int_IN x u dx dz = 2.           (1)
+
+Indeed integrate div(q(x^2 grad u-u grad x^2)) outside a small circle.
+The equator contributes zero and the outer normal derivative of u on S
+is -g. On the small circle, s=sin(theta), u=s^2/r-P+O(r),
+partial_n u=s^2/r^2+O(1), partial_n x^2=-2rs^2. The integrand including
+arc length tends to 3s^3 dtheta with uniform O(r s) error; the missing
+polar interval shrinks to zero. The integral is 2. Positivity justifies
+the improper limits. Now g>=a/sqrt(1-x^2) by the jump. Project the arc
+onto x, counting at least the interval from 0 to x_Y:
+int_S x sqrt(1-x^2) dl >= int_0^{x_Y} x sqrt(1-x^2) dx. This proves (A).
+
+We also need
+
+  int_{IN, 1<z<2} q |grad u|^2 dx dz <= C.             (2)
+
+For clarity u<=d_+=x^2(r^(-3)+4/r+4). Indeed the operator div(q grad)
+on x^2 U equals x times [(1-x^2)(U_xx+3U_x/x+U_zz)-2x U_x-4U].
+For U=r^(-3)+4/r+4 the bracket is
+(6x^2/r^2-4)r^(-3)-8r^(-3)+16(x^2/r^2-1)/r-16 < 0.
+On small circles u<=d_+ since P>0; reflect evenly at the equator and
+compare on the excised closed zone with zero u on S. Testing with
+u times the square of a fixed z cutoff supported in (1/2,3) and equal
+to one on [1,2] proves (2) by Cauchy-Schwarz since d_+<=C x^2 there.
+
+2. A lower cut and the stress.
+
+Only k<P^2 and P>=1 require proof of (B), by [2]'s positive lower bound.
+In this case [2, (1)] gives eta>=c/P: otherwise (eta P)^3+eta P
+would be too small. Thus [2, (17)] with R=eta/L gives
+
+  int_{OUT, x<1, z>1} Q_0(grad psi) dx dz <= C P^3.    (3)
+
+Here for h real put t=z-h, rho=sqrt(x^2+t^2), e_h=(x,t)/rho,
+e_h^perp=(t,-x)/rho, and
+
+  Q_h(p)=(x/rho)(p.e_h)^2 + (1/(x rho))(p.e_h^perp)^2.
+
+The multiplier in [2] in (3)'s region is e_0/2, accounting for a factor
+two. In 1<z<2, 0<x<1, Q_0 controls p_x^2/x + x p_z^2 up to an absolute
+factor, by resolving p along these two directions. By (2),(3), there is
+a regular cut z=b in (1,2) with
+
+  int_0^1 q (psi_x^2+x^2 psi_z^2)(x,b) dx <= C P^3.    (4)
+
+Use the two one-sided gradients, taking a transverse level of the C^1 arc
+by Sard in dimension one. No uniform control of A' is involved.
+
+Let V=B(psi)^2/(2x) on the open side, zero on the closed side, and
+T=q(grad psi tensor grad psi - |grad psi|^2 I/2)+V I.
+The equation div(q grad psi)=-AA'/x on the open side and the closed
+equation give, as in [2, (4)], with e_z the vertical unit vector,
+
+  div(T e_h)=Q_h(grad psi),    div(T e_z)=0.            (5)
+
+Indeed div e_h=(e_h)_x_component/x=1/rho so the V coefficient cancels.
+The normal traction agrees on S by constant trace and the pressure
+condition. Across x=1 the traction is V times the normal by regularity.
+
+3. The translated estimate.
+
+Fix H>=5. First integrate (5) with e_H on x>1,z>0. The wall contributes
+-int_0^infty V(1,z)/sqrt(1+(z-H)^2) dz. On the equator the contribution
+is nonnegative: psi_x=0 and T_zz=V+q psi_z^2/2>=0 by magnetic dominance
+and the trace, while (e_H)_z<0. The outer arc flux tends to k. Indeed on
+r=N the multiplier differs from e_0 by O(H/N) for fixed H, and the arc
+integral of |T| stays bounded by the angular and radial bounds in [1]:
+N |T| <= C_solution [sin(theta)+sin(theta)^3] for x>1, using B(0)=0.
+The e_0 limit is [2, section 2], including both contributions k/2.
+To bound the positive equatorial contribution, first integrate (5)
+with e_z on the same truncated exterior. The wall contributes zero,
+so int_1^N T_zz(x,0) dx equals the vertical traction on the arc.
+Its limit is int_0^(pi/2) cos(theta) B(F(theta))^2/sin(theta) dtheta
+<= k, where F=psi_infinity: the tangential traction tends to zero
+after multiplication by N since N psi_r -> 0, and the radial density
+is B(F)^2/sin(theta) by [2, (3)]. The same arc majorant applies.
+Since |(e_H)_z|<=1, dropping the nonnegative bulk now gives
+
+  int_0^infty V(1,z)/sqrt(1+(z-H)^2) dz <= 2k.         (6)
+
+Next integrate on 0<x<1, z>b with X=e_H+e_z. The wall costs at most
+2k by (6). The bottom contributes -T_zx X_x - T_zz X_z integrated in x.
+Here subscripts on X denote components. Crucially,
+
+  0<=X_z=1-(H-b)/rho <= C x^2/H^2,    |X_x|<= C x/H.
+
+Thus the V term has favorable sign and the bottom contribution is at
+most C P^3/H by (4) and 2x |psi_x psi_z|<=psi_x^2+x^2 psi_z^2.
+This proves
+
+  int_{0<x<1, z>b} Q_H(grad psi) dx dz <= 2k+C P^3/H.  (7)
+
+Here are details of the limiting boundaries in (7). On compact axis
+segments away from zero, psi=O(x^2), grad psi=O(x) locally uniformly,
+as in [2, section 5]: lift psi/x^2 to four radial coordinates and z.
+The equation from section 1 above has an additional bounded coefficient
+AA'/psi. The C^1 trace first gives O(1/x) for the lift and O(1/x^2)
+for its gradient, so the tube boundary term vanishes and the lift is
+locally L^3. Interior elliptic regularity (or the Newton potential for
+the initially L^(3/2) drift source followed by local bootstrapping)
+gives bounded lift and first derivatives. Thus T=O(x) and the axis
+cost vanishes even at the multiplier center since X is bounded.
+At the top z=N, the far wind bounds give psi=O(x^2/N^2) and
+|grad psi|=O(1/N) on the strip. To handle the singular weight at zero,
+on 0<x<1/4 the lifted function is O(N^(-2)) on fixed-radius balls by
+the ratio bound; interior gradient estimates give |grad psi|<=C x/N^2
+there. Hence the top integral tends to zero. Constants in these limits
+may depend on the individual solution, with H fixed.
+
+4. Extracting the growth order.
+
+Set H=5 P^3 in (7). The right side is <= C k by [2]'s k>=c.
+On z>=H+1, apply horizontal Cauchy-Schwarz to min(psi,P), which is
+continuous, zero at the axis and has derivative zero in the closed zone.
+Since |p_x|^2 <= x(1+t^2) Q_H(p)/rho and t=z-H>=1, this gives
+
+  int_{H+1}^infty psi(1,z)^2 dz/(z-H) <= C k.          (8)
+
+Indeed int_0^1 x(1+t^2)/rho dx <= 2t. Magnetic dominance outside the
+cylinder gives (P-psi(1,z))^2 <= k(3+log z) for z>=1 [2, section 7]:
+the gradient of int_{psi}^P dp/B(p) is bounded by 1/sqrt(x^2-1);
+go up from (1+z,0) and then horizontally to the wall, and use
+Cauchy-Schwarz in p. Thus if k(3+log(2H)) >= P^2/4 we already have
+(B). Otherwise psi(1,z)>=P/2 for H+1<=z<=2H. Equation (8) then gives
+P^2 log H <= C k, again proving (B).
+
+Finally k<=PM, so (A),(B) and k>=c give the stated consequences.
+Nothing here constructs a solution or rules out degenerate cluster
+points with increasingly strong interior currents relative to the
+sheet. Nor does it select a unique positive limit.
