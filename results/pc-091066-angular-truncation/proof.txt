@@ -1,0 +1,249 @@
+Uniform angular truncation for the long linked-sphere swimmer
+
+Partial result for PC-91066
+
+I obtain 0.70 < R < 1.30 and, more importantly for the requested
+precision, a reduction
+
+                 |R - R_6| < 0.0000011.                        (1)
+
+R_6 below still uses an INFINITE half-line of sites but only the
+first six stream-function degrees per sphere. No finite chain ratio
+is substituted for R_6. The bound includes the shape derivative,
+towing profile and power metric, not just the undifferentiated
+mobility. It does not determine the sign of R-1. The remaining
+problem is spatial, not angular, truncation of the two norms.
+
+1. Inputs and normalization
+
+I use the fixed-n small-stroke reduction and predictor results of
+Zhang and Cui [Z], and the accepted half-line theorem of Kuang [K],
+including its normalization and local convergence. Thus the amplitude
+limit is taken first, not uniformly in chain length. Write A for the
+RPY matrix on the half-line, indexed from 0, with r_0=1 and
+r_k=1/(8k)-1/(1728k^3) at positive distances. Write C for the
+half-line local inverse limit in [K, (5)]. The endpoint weight is
+v_i=1-sum_{1<=j<=i} beta_j where beta is the nonnegative predictor
+of sum one in [Z, (2)]. In particular 0<=v_i<=1 and beta_j<=r_j
+by its limiting equations. By [K, (5)], C has infinity norm at most
+4/(1-r_1)<4.6: the triangular factors have absolute sum at most two
+and s_infty>=1-r_1.
+
+For a mobility M=A+P, define
+
+ w_M=(I+C P)^(-1) v,   x=M p,
+ L_M(p,q)=w_M^T M'[x] q,       K_M=(L_M-L_M^T)/2,
+ N_M=sup |K_M(p,q)|/(||p||_M ||q||_M).
+
+The supremum uses nonzero finite sequences, ||p||_M^2=p^T M p.
+For B the no-slip mobility, R=N_B/N_A by [K, Sections 3-4].
+Here differentiation is in physical site coordinates, so even the
+RPY derivative includes the factor 1/8. The representation below
+computes the same half-line B and derivative by local limits of
+finite clusters. R_J means N_{B_J}/N_A with P and P' formed from
+only the paths specified below. Even if just using the symmetric
+part for the quadratic metric, the following estimates suffice.
+
+2. Exact reflection in five-dimensional notation
+
+Use lengths in radii locally. With cylindrical distance s and axial
+coordinate z, use the axisymmetric stream function s^2 u/2, giving
+axial velocity u+s u_s/2 and transverse velocity -s u_z/2. Thus
+constant u is uniform translation. The Stokes stream equation is
+(partial_ss-s^(-1)partial_s+partial_zz)^2(s^2 u)=0, equivalently
+Delta_5^2 u=0 with s the radius in four transverse dimensions.
+This is the stream separation of [Z, Section 16] in different variables.
+Let Y_m=P'_{m+1}(cos theta)/P'_{m+1}(1) be the axis-normalized zonal
+harmonic in dimension five (by the differentiated Legendre equation).
+In mode m>=0 write regular incoming and outgoing fields respectively
+
+     (A_m r^m+B_m r^(m+2))Y_m,
+     (U_m r^(-m-1)+V_m r^(-m-3))Y_m.
+
+Matching the value to a constant and the radial derivative to zero
+at r=1 is exactly rigid translation. The force f fixes U_0=3f/2
+by the axial Stokeslet coefficient; incident regular fields have zero
+resultant by the divergence theorem and faster decays carry no force.
+Solving the two trace equations gives
+
+ V_0=-f/2+(2/3)B_0,     velocity=f+A_0+(5/3)B_0,
+ U_m=-[(2m+3)A_m+(2m+5)B_m]/2,                              (2)
+ V_m= [(2m+1)A_m+(2m+3)B_m]/2                 (m>=1).
+
+To translate a unit outgoing coefficient at m, put t=0 for U, 1 for
+V, d=m+1+2t, and let k be signed target minus source spacing in the
+original units. Write h=12|k|, sigma=sign(k). Set
+
+ b_n=(1-t)(2m+1) binom(m+n+2,n)/(2n+5),  b_n=0 for n<0,
+ a_n=binom(d+n-1,n)+b_{n-2}.
+
+The incident coefficients at n are
+
+ (A_n,B_n)=sigma^m (-sigma)^n
+                 (a_n h^(-d-n), -b_n h^(-d-n-2)).             (3)
+
+Indeed Delta_5 multiplies the outgoing U power by -2(2m+1)
+and the regular B power by 2(2n+5), lowering powers by two;
+it kills V and A. Expand the Laplacian on the axis by the binomial
+series to get B_n. Expanding u itself on the axis then determines
+A_n after subtracting B_{n-2}. These two axis series determine the
+regular expansion, by harmonic separation for the Laplacian and then
+the harmonic remainder. In particular the imposed source (3f/2,-f/2)
+at m=0 read directly at another center gives exactly r_|k| f.
+
+All other paths consist of an imposed source, at least one scattering
+by (2) after translation, then a final translation and velocity read.
+Intermediate channels are V_0 and U_m,V_m for m>=1. Call the initial
+scatter F, further scatters S and final read T, so P=T(I-S)^(-1)F.
+Adjacent sites along a path must differ but returns are allowed.
+For B_J keep exactly paths whose intermediate indices m are all <J.
+This is angular degree m+1<=J in [Z]. Differentiate each inverse
+power of spacing along each path, including internal reflections.
+
+3. Absolute budgets and the certificate check.py
+
+For each fixed list of offsets and channels take the absolute product
+of the individual terms, before cancellations. The sum of these
+products bounds row and column sums and the l2 norm, since the
+endpoints differ by a fixed shift for each list and missing sites
+only delete paths. The derivative budget sums the same products
+times the sum of the exponents q of all factors |k|^(-q). This
+accounts for |k| times the absolute separation derivative on a marked
+edge, not for a derivative in units of the sphere radius.
+
+Use channel l1 weights 1 on U and 1/4 on V. Additionally multiply
+each edge by rho^(m+n) for its source and target angular indices,
+rho=1 or 4. The script bounds the induced column sums, summing all
+signed offsets using 2 zeta(q) <= 2(sum_{k=1}^8 k^(-q)
++ 8^(1-q)/(q-1)). All retained powers have q>=2: the q=1 term
+is only a direct read or has zero scattering coefficient. For each
+column the two incident terms in (3) are summed separately. At
+n>=1 the weighted sum of the two scattered outputs is
+(10n+13+10j)/8 for j=0,1 denoting incident A,B respectively.
+At n=0 it is j/6. The read weights are 1 and 5/3. Divide by the
+source channel weight; for F combine columns with weights 3/2,1/8.
+
+The code sums m+n=l<120 exactly. A common omitted bound per column
+for any one of these sums including its exponent-weighted version is
+
+       sum_{l>=120} 10^5 (l+4)^4 (2/3)^l
+        <= 4 * 10^5 * 124^4 * (2/3)^120.
+
+Indeed each a_n,b_n is <= 16(l+4)2^l by the binomial theorem,
+q<=l+5, the scattering or read weight before rho is <=3(l+4),
+the source inverse weight <=4, the signed zeta sum <=4, there are
+two incident terms, and 4^l/12^l supplies the remaining geometric
+factor. At fixed source there is at most one target n per l. The
+successive majorant ratio is <3/4. The code overcounts this tail
+also for the scalar read.
+
+Denote the resulting bounds by s,r,f for S,T,F and their marked
+versions by s1,r1,f1. Geometric summation gives
+
+  e=r f/(1-s),    g=(r1 f+r f1)/(1-s)+r f s1/(1-s)^2.
+
+The rational checks give s<1 in both cases, and
+
+                e             g
+   rho=1      0.00261       0.0109       (upper bounds)
+   rho=4      0.105         0.79.
+
+In particular these are convergent solutions, not just formal
+reflections. For finite clusters the sum of the outgoing weighted
+channel norms over sites is bounded for any imposed force vector.
+The rho=4 estimate supplies exponential decay in m, which controls
+all fixed derivatives up to the spheres (normalized zonal polynomials
+are bounded by one and polynomial derivative costs follow by Markov's
+inequality). Incident expansions converge there by separation.
+The stream equation gives a Stokes field with single-valued pressure
+by simple connectivity, with the imposed force and rigid traces;
+uniqueness identifies the mobility. The strict geometric bounds persist
+for small spacing perturbations: replace 12 by 12(1-delta) in the
+majorants and use continuity with geometric domination. Hence termwise
+differentiation is valid. Every omitted path for J visits some m>=J,
+which contributes at least 4^(2J) across its entering and leaving
+edges. The two budgets of B-B_J are therefore <=(0.105,0.79)/16^J.
+
+For clarity on passing to [K], differentiated finite matrix elements
+against fixed finite forces and finite directions converge locally
+by the absolute path sums. In [K, (4)] the same local limit follows
+from the summable majorants for the lifted coordinates and differentiated
+blocks. This identifies the half-line derivative on those tests.
+For finite q,p, x=Bp is bounded and vanishes at infinity; it may be
+truncated uniformly. For fixed finite q the derivative output is
+absolutely summable by the path bounds and bounded x, and likewise
+in the lifted formula by the summable block majorants of [K].
+Thus finite testing extends to the bounded left weight by truncation,
+and then to x by uniform approximation. No drag limit is interchanged
+with a shape derivative here.
+
+4. A lower bound for the denominator
+
+The function trial() uses two integer forces p,q of length m=12
+as listed there, x=Ap, y=Aq. For i<N=256 the coefficient of v_i
+in K_A is exactly
+
+  c_i=sum_{j<m,j!=i} r'_{i-j} [(x_i-x_j)q_j-(y_i-y_j)p_j]/2,
+
+with signed derivative of the even kernel. Use the worse endpoint
+of [max(0,1-sum_{j=1}^i r_j),1] for each v_i. For i>=N,
+|x_i-x_j|<=X=max_{j<m}|x_j|+||p||_1/(8(N-m)), and likewise Y
+for q. Since |r'_k|<=1/(8k^2), the total omitted contribution is
+bounded by (X||q||_1+Y||p||_1)/(16(N-m)) by integral comparison.
+The exact squared test after this deduction gives N_A>0.18.
+
+5. Transfer to the norm quotient
+
+Use the A metric for both inputs of unit norm; their l2 norms are
+at most i0=1.155 by A>=m0 I, m0=0.75. Put a=0.00261, g=0.0109,
+d=4.6 and W=1/(1-da). For any of A,B,B_J, ||w_M||_infty<=W,
+and for two models with difference budgets b,c their weights differ
+by at most d W^2 b by the resolvent identity.
+
+On present sites ||Delta_k Ap||_2<=2.2 sqrt(|k|). Indeed use zero
+extension and the symbol in [Z, Section 4], bounded above for
+0<t<=pi by 1.01+(1/4)log(pi/(2t)). Multiply by min(4,k^2 t^2):
+on t<=2/|k| the product increases, beyond that it decreases, and
+at the junction it is <=4.04+log |k| <= 2.2^2 |k|. Parseval gives
+the assertion. Thus ||Delta_k Mp||_2 <= H sqrt(|k|), H=2.2+2a i0.
+For a difference of mobilities the velocity difference across any
+offset has l2 norm <=2b i0.
+
+In each marked path the edge velocity difference and the shifted
+right force can be paired by Cauchy-Schwarz in the starting site.
+The factor sqrt(|k|)/|k|<=1 is absorbed by the marked budget.
+For the direct pair term use sum |r'_k|<0.42 and
+sum sqrt(|k|)|r'_k|<0.25*2.7 over nonzero signed offsets, by
+integral comparison after eight terms. Thus for left weight of sup
+norm one the absolute form bound is
+
+  P0=2.2*0.25*2.7*i0 + 2a*0.42/m0 + g H i0.
+
+Changing in turn the weight, velocity and derivative, the difference
+of skew forms in the A metric is bounded by
+
+  D(b,c)=d W^2 b P0 + W[2b(0.42+g)/m0 + c H i0].
+
+For M,N with these difference budgets, division by the M metric
+and comparison with the N metric give
+
+ |N_M/N_A-N_N/N_A| <= [D(b,c)/0.18 + (N_N/N_A)b/m0]/(1-a/m0).
+
+Indeed on A-unit inputs each squared metric is >=1-a/m0 and the
+two squared metrics differ by <=b/m0. The product of the two norm
+ratios lies between the same bounds as the individual squared ratios.
+First use N=A, b=a,c=g: the right side is <0.30. This also applies
+to every B_J. Now use N=B_6, M=B, N_N/N_A<=1.30 and the omitted
+budgets from Section 3: the right side is <0.0000011, proving (1).
+
+Reproduction: python3 check.py (standard library, assertions enabled).
+All numerical tests use rational arithmetic; printed floats are for
+orientation only. No strict comparison to one is inferred.
+
+References
+
+[Z] X. Zhang and Z. Cui, proposal 9150, especially Sections 3-9
+and the independent finite multipole calculation:
+https://github.com/DelicateNorman/long-sphere-swimmer/blob/360d3d900b11b1f57db3227845614bd01ae0a958/proof.tex
+[K] F.-Y. Kuang, accepted partial result 10388, Sections 1-4:
+https://github.com/fykuang02/open-problem/blob/a417e057060ea503d3fa66a6e9277c2ca0ac9e59/problems/PC-91066/README.md
