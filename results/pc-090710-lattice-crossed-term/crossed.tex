@@ -1,0 +1,229 @@
+\documentclass{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\mathcal T}
+\title{The full lattice crossed term and an exact remainder for broadened transport}
+\author{}\date{}
+\begin{document}
+\maketitle
+Use the spinless square-lattice Gaussian model and the normalization of
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/5686}{the weak-localization question}.
+Write $a(p)=2(\cos p_1+\cos p_2)$, $v=\partial_1a$,
+$H=a+\lambda V$, $G=(H-E-\ii\eta)^{-1}$, $t=\lambda^2$,
+$E\in(-4,4)\setminus\{0\}$ fixed. Integrals on momentum tori
+use $d^2p/(2\pi)^2$. Write $\tr$ for expected trace per site.
+
+\paragraph{Partial result.}
+Below I isolate by one Gaussian integration by parts and exact
+linear inversion a deterministic part $D$ of the conductivity
+$\sigma=\pi^{-1}\tr(v\operatorname{Im}G\,v\operatorname{Im}G)$.
+For all sufficiently small $t$ and $0<\eta\le c t$,
+\[
+ D(\eta)=C_E(t)-\frac1{4\pi^2}\log(t/\eta)
+ +O_E\left(\eta/t^2+(\eta/t)\log(et/\eta)\right).             \tag{1}
+\]
+This is a full Brillouin-zone estimate; in particular all other
+momentum regions in this term, including possible translated
+Fermi-surface contacts, contribute no further logarithm.
+The coefficient comes from an exact identity between the numerator
+and the curvature of the kernel at every $t,\eta$, not an assumed
+diffusion coefficient. I give the remaining random observable
+explicitly. I do \emph{not} bound its difference to the precision
+required for the full conductivity.
+
+The Gor'kov--Larkin--Khmel'nitskii
+continuum fan calculation (JETP Lett. 30, 228--232, Eq. 6,
+as cited in the question) motivates the term. The question gives
+a small-momentum diffusion integral, not control of the lattice
+kernel outside that approximation.
+\href{https://arxiv.org/abs/2506.06468v2}{Black, Drogin and Hern\'andez}
+(reference 4 in the question, Theorems 1.1--1.2) treat diffusion
+on polynomial scales with two-dimensional time exponent
+$2+2/13-\delta$, not this subleading difference. The result here
+settles the lattice kernel and its broadening error even on the
+exponential scales, not the validity of discarding the residual.
+
+\section{An exact inhomogeneous equation}
+Define
+\[
+ r(p)=(a(p)-E-\ii\eta-t m)^{-1},\quad m=\int r,\quad
+ e=E+t\operatorname{Re}m,\quad w=\eta+t\operatorname{Im}m .
+\]
+Use the branch near the upper boundary value of the free transform.
+Indeed the free density is real analytic on an interval about $E$
+(e.g. the elliptic integral formula in the question); splitting
+the Cauchy integral there and deforming that interval locally
+downward continues the upper transform analytically. The implicit
+function theorem at $t=\eta=0$ gives this branch with
+$\operatorname{Im}m\to\pi\rho_0(E)>0$, bounded first derivatives
+and $w\asymp t$ on our range. This is a choice of splitting, not
+an assertion about the random self-energy.
+
+Let $K_{xy,uv}=\E G_{xy}\overline{G_{uv}}$ (indices $u,v$ here
+denote sites), $F_{xy,uv}=r_{xy}\bar r_{uv}$ and set
+\[
+ (LX)_{xy,uv}=t\sum_i r_{xi}\bar r_{ui} X_{iy,iv}.
+\]
+The even symbols give symmetric kernels. Exactly,
+$K=F+LK+R$, where
+\begin{align*}
+ R_{xy,uv}={}&r_{xy}(\E\bar G_{uv}-\bar r_{uv})\\
+ &+t\sum_i r_{xi}\E\left[(G_{ii}-m)G_{iy}\bar G_{uv}
+       +G_{iy}(\bar G_{ui}-\bar r_{ui})\bar G_{iv}\right].
+\end{align*}
+Indeed $G=r-r(\lambda V+tm)G$ and differentiating both random
+factors in the potential term gives the two products by Gaussian
+integration by parts. All entries and their single-site derivatives
+are bounded at fixed $\eta>0$ by resolvent bounds, and $r$ decays
+exponentially there by contour shift. On bounded arrays
+$\|L\|\le t\int |r|^2=1-\eta/w<1$ by Cauchy--Schwarz and the
+imaginary part equation. Thus this inversion requires no summability
+assumption on random diagrams.
+
+Write $JX=\sum_{x,y,u}v_{0x}v_{yu}X_{xy,u0}$, now using $v$
+for the velocity. To avoid applying an infinite contraction to
+arbitrary bounded arrays, use it only on the actual kernels below.
+Set
+\[
+ D=\frac1{2\pi}\operatorname{Re}
+ \left[J(1-L)^{-1}F-\tr(vrvr)\right],\qquad
+ \mathcal R=\frac1{2\pi}\operatorname{Re}
+ \left[J(1-L)^{-1}R-\tr(vGvG-vrvr)\right].
+\]
+Then $\sigma=D+\mathcal R$ by expanding the two imaginary parts,
+cyclicity and symmetry. The random $JK$ converges absolutely by
+row and column $\ell^2$ bounds. For the deterministic series the
+successive coincident-index propagations are convolutions with
+$t|r_{0i}|^2$ of total mass $1-\eta/w$; all external $r$ kernels
+are in $\ell^1$, and velocity has finite range. This gives absolute
+convergence even after summing the absolute values in the contraction.
+The residual contraction exists by subtraction. If desired its
+same-sign part is just $\tr(vGvG-vrvr)=\tr((\partial_1v)(G-r))$
+by differentiating simultaneous momentum translations under the
+trace ($\partial_1G=-GvG$); the bounded hopping derivatives justify
+this at each $\eta$.
+
+\section{Fourier formula and separation of the pole}
+Put $f=|r|^2$ and
+\[
+ \Pi(Q)=\int r(p)\bar r(Q-p),\qquad
+ B(Q)=\int v(p)v(Q-p)f(p)f(Q-p).
+\]
+Then
+\[
+ 2\pi D=\int v^2(f-\operatorname{Re}r^2)
+      +\int\frac{tB(Q)}{1-t\Pi(Q)} .                           \tag{2}
+\]
+Indeed the term with $k\ge1$ applications of $L$ joins two external
+legs at a site $i$ and the other two at $j$, with intermediate kernel
+$(t|r_{0\cdot}|^2)^{*(k-1)}(i-j)$ and initial factor $t$.
+In the trace per site each of the two velocity contractions gives
+$(v f)_{ji}$: explicitly they are
+$\sum_{x,z}\bar r_{jz}v_{zx}r_{xi}$ and
+$\sum_{y,u}r_{jy}v_{yu}\bar r_{ui}$, averaging the trace origin
+$z$ by translation. Their product is a square, not an absolute
+square. Fourier transformation gives $B$, and the propagation
+symbol is $t\Pi$. In particular $B(0)<0$.
+
+The following identities are exact:
+\[
+ 1-t\Pi(Q)=\eta/w+\tfrac t2\int|r(p)-r(p-Q)|^2,\quad
+ b=\tfrac t2\int v^2 f^2,\qquad t B(0)=-2b .                    \tag{3}
+\]
+Evenness makes $\Pi$ real. Since $\partial_1r=-v r^2$,
+square symmetry gives quadratic term $b|Q|^2$ in (3).
+Uniformly $b\asymp t^{-2}$ by coarea near the regular level,
+where the integral of $v^2$ against surface measure divided by
+$|\nabla a|$ is positive. We claim for each fixed $d>0$
+\[
+ \inf_{|Q|\ge dt}(1-t\Pi(Q))\ge c_d>0                         \tag{4}
+\]
+using torus distance. Otherwise take a subsequence with
+$t\downarrow0$, $Q\to Q_*$, $w/t$ convergent and positive.
+If $Q_*\ne0$, there is an open arc of $a=E$ on which
+$a(p-Q_*)\ne E$. Indeed equality everywhere, by reflecting each
+coordinate, forces $\sin Q_{*,i}=0$; varying $\cos p_1$ then
+forces both cosines equal and $E\ne0$ forces both to be one.
+On a smaller arc thickened to $|a-e|\le w$ the shifted resolvent
+is bounded, contradicting (3) since the tube has area comparable
+to $w$ and $|r|\gtrsim1/w$ there. If $Q_*=0$, pass to a limiting
+direction and take an arc on which the directional derivative
+is bounded away from zero (the normals span the plane by reflection).
+On the same tube $|a(p)-a(p-Q)|\gtrsim |Q|$, so the resolvent
+difference has modulus at least $c|Q|/[w(w+|Q|)]$.
+This again contradicts vanishing in (3). This argument needs no
+transversality at other intersections.
+
+\section{Uniform error in the difference}
+Use $s=\eta/t$ and fixed $t$. The first integral of (2) has
+$s$-derivative $O(1/t)$ since $|\partial_s r|\le Ct|r|^2$
+and $\int f=O(1/t)$. On $|Q|\ge dt$ the second integral has
+derivative $O(1/t)$ too: $\|\partial_s(t\Pi)\|_\infty=O(1)$,
+and $\int t(|B|+|\partial_s B|)\le Ct(\int f)^2$ by convolution.
+Here and below one may take $s=0$ for regular terms.
+
+On $Q=tq$, $|q|\le d$ with $d$ fixed sufficiently small, write
+\[
+ 1-t\Pi(tq)=a_s+b_s|q|^2+U_s(q),\qquad
+ t^3B(tq)=-2b_s+V_s(q),\qquad
+ a_s=\eta/w,\quad b_s=t^2 b .
+\]
+The coefficients and their first $s$ derivatives are bounded,
+$b_s\asymp1$, $a_s\asymp s$, and
+$U_s=O(|q|^4), V_s=O(|q|^2)$ also after one $s$ derivative.
+Indeed for up to four momentum derivatives scaled by $t$,
+each differentiated resolvent is bounded by $C|r|$ also with
+one $s$ derivative, by $w\asymp t$. Cauchy--Schwarz and
+$\int f^2=O(t^{-3})$ give uniform Taylor bounds; both functions
+are even. Thus the denominator is comparable to $s+|q|^2$.
+Subtract $-2b_s/(a_s+b_s|q|^2)$ from the rescaled integrand.
+The difference is bounded and its $s$ derivative costs at most
+$C/(s+|q|^2)$, by the two remainder orders. Its integral therefore
+changes from $s=0$ by $O(s\log(e/s))$. The subtracted integral is
+\[
+ -\frac1{2\pi}\log\frac{a_s+b_s d^2}{a_s}
+ =-\frac1{2\pi}\log(1/s)+C_1(t)+O(s)
+\]
+since $a_s/s=t/w$ is uniformly Lipschitz and bounded away from zero.
+This proves (1) after the outer factor $1/(2\pi)$.
+
+Consequently for $\eta_j=t e^{-jK}$ the deterministic difference
+divided by $K$ tends to $-1/(4\pi^2)$ whenever $K\to\infty$
+and $e^{-K}=o(tK)$, including both extensions in the question.
+For $K=1/\lambda$ the outstanding condition is precisely
+$\mathcal R(\eta_2)-\mathcal R(\eta_1)=o(1/\lambda)$.
+
+\section{A source test without exponential amplification}
+The inverse on unrestricted arrays can grow as $w/\eta$. Here
+is a sufficient test involving no such factor. Define
+\[
+ h(d)=\sum_{x,y,u,i}v_{0x}v_{yu} r_{xi}\bar r_{0i}
+ R_{i+d,y;\,i+d,0},\qquad
+ A=JR-\tr((\partial_1 v)(G-r)).
+\]
+At each fixed $\eta>0$ these sums converge absolutely and
+$h\in\ell^1$: the resolvent entries decay exponentially uniformly
+in the diagonal potential by conjugating with a truncated exponential
+distance weight (only hopping changes, by $O(\text{rate})<\eta/2$).
+In the coincident source this gives decay from $i+d$ to both $y$
+and zero, possibly through one convolution, by the displayed formula
+for $R$. Iterating the coincident kernel as in (2) gives exactly
+\[
+ 2\pi\mathcal R=\operatorname{Re}\left[A+
+ t\int\frac{\widehat h(Q)}{1-t\Pi(Q)}\right].
+\]
+In particular the iterated part inside brackets is bounded by
+\[
+ C t\int_{|Q|\ge dt}|\widehat h(Q)|
+ +C t^3\log(et/\eta)\sup_{|Q|<dt}|\widehat h(Q)| ,
+\]
+where $d$ now denotes the fixed small radius parameter. This follows
+from (4) and the inner quadratic lower bound. For the main task it
+therefore suffices that the difference of $A$ be $o(t^{-1/2})$,
+and at both endpoints the outer integral be $o(t^{-3/2})$ and the
+inner supremum $o(t^{-3})$. These are polynomial targets on the
+uniterated source, not estimates established here. In particular
+(1) is not an asymptotic for $\sigma$ alone.
+\end{document}
