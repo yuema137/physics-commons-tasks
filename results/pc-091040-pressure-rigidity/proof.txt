@@ -1,0 +1,275 @@
+Hausdorff-local pressure rigidity with sharp gap scales
+
+Partial result for PC-91040
+
+Use the normal, decaying solutions, viscosity and signed coordinate
+symmetries in the question. Center at the symmetry center and dilate
+to mean radial function one. Write r=1+h, d=||h||_infty, and use
+ordinary sphere area in ||h||_1^2=int(h^2+|grad_S h|^2).
+For smooth convex bodies of the question there are universal c,C,d0>0
+such that for 0<d<d0,
+
+        c d^2/log(1/d) <= P-aS <= C d.                         (1)
+
+Both orders occur along smooth strictly convex sequences in this
+class. Here d is precisely Hausdorff distance to the closed unit ball:
+the two inclusions between concentric balls of radii 1-d and 1+d
+characterize this distance for convex bodies by support functions.
+In particular no sequence of nonspherical exceptions can approach
+the sphere in Hausdorff distance. No control of radii of curvature
+or higher derivatives is imposed.
+
+More precisely, put b=||h||_{W^{1,infinity}}. Even without convexity,
+for smooth symmetric radial graphs with b small,
+
+ P-aS = (3/2) sum_{l>=4} (l-1)(l-3)(2l-1)/(2l+1) ||h_l||_2^2
+         + O(b ||h||_1^2).                                     (2)
+
+The fixed-direction coefficient here is Zhang and Cui's [Z, (1)].
+The new point is the uniform error in the small-slope topology,
+in place of their H^16 neighborhood. In particular the sharp limiting
+lower and upper ratios to ||h||_1^2 are 1/6 and 3/2. The proof uses
+the fact that the nonsmooth normal in a pressure measurement need
+only be paired against a first-order traction change.
+
+1. A small-slope Stokes estimate
+
+Let X_h(w)=(1+h(w))w. Write T_h g for the exterior resisting traction
+of the decaying Stokes solution with boundary values g in these
+coordinates, pulled back WITH the area Jacobian. On even vector
+data g(-w)=g(w), we need
+
+ ||T_h||_{H^1 -> L^2} <= C,
+ ||T_h-T_0||_{H^1 -> L^2} <= C b.                              (3)
+
+All geometries used below are smooth; the assertion concerns
+uniform constants. Here are details of the layer argument, including
+the singular integral estimate used for the norm difference.
+
+Use the Stokes single layer with density per reference area. Its
+boundary velocity operator V_h has matrix kernel
+
+ G(X_h(w)-X_h(v)),      G(z)=(I/|z|+zz^T/|z|^3)/(8 pi).
+
+Its exterior resisting traction operator L_h has the jump term
+I/2 and the principal value stress kernel contracted with the
+area normal N_h=(1+h)^2 w-(1+h)grad_S h at the target. Specifically
+the integral kernel is 3 zz^T(z dot N_h)/(4 pi |z|^5) with
+z=X_h(w)-X_h(v). These are the classical smooth single-layer
+formulas: differentiating G with pressure z_j/(4 pi |z|^3) in
+column j gives the indicated negative stress. The exterior jump
+can also be seen by replacing the surface locally by its tangent
+plane: at normal distance t>0 the integral of
+3t zz^T/(4 pi |z|^5) over that plane is I/2. Subtraction of the
+constant local density and the tangent plane leaves integrable
+errors for smooth data (the graph departs quadratically and its
+normal linearly). The density and area factors cancel in the jump.
+
+We claim
+
+ ||V_h-V_0||_{L^2 -> H^1} + ||L_h-L_0||_{L^2 -> L^2} <= C b.    (4)
+
+For the undifferentiated G this follows by Schur integration of
+C b/|w-v|. Tangential differentiation gives principal values with
+odd degree -2 kernels partial_j G times target derivatives of X_h.
+There is no jump in this differentiation: the leading boundary
+term on a small parameter circle is odd. The same type of kernel
+occurs for the stress before contraction. The external multipliers
+are uniformly bounded and differ from the old ones by O(b).
+
+For completeness, localize the near diagonal by smooth cutoffs
+on small fixed coordinate disks, using a slightly larger chart for
+each source cutoff. Separated parts are smooth-kernel estimates
+using only first derivatives. Rotate coordinates so a chart is
+X_h(x)=Jx+constant+A_h(x), J the standard plane inclusion, with
+Lip(A_0) as small as desired by shrinking charts, and
+Lip(A_h-A_0)<=Cb. The corrections can be extended with these bounds
+up to absolute factors by subtracting their center values and
+cutting off on a larger disk. Fixed chart densities and cutoffs
+are multipliers. For any odd kernel K above, polar differences
+y=x-t theta, theta on the unit circle, t signed, give the operator
+as half the angular integral of
+
+ pv int K(J theta+(A_h(x)-A_h(x-t theta))/t) f(x-t theta) dt/t.
+
+The rational-power kernels are real analytic uniformly about
+J theta, with sums of absolute Taylor coefficients at degree j
+bounded by C0^(j+1). On each parallel line the term of degree j
+is a sum of multilinear Calderon commutators, having j divided
+differences and one L^2 input. The bound needed is C1^(j+1)
+times the product of Lipschitz seminorms times ||f||_2. This
+follows from [M, Theorem 1.1, (2)-(6)] with one exponent 2 and
+the others infinity (or polarize (3), losing at most j^j/j!).
+For j=0 use the Hilbert transform. Integrating the line estimates
+in the transverse coordinate and averaging directions preserves
+the bounds. Subtraction replaces one of the j factors by A_h-A_0,
+at cost j choices. The series therefore sums to O(b) for sufficiently
+small fixed charts and b. For smooth inputs the expansion agrees
+with the principal value: pair positive and negative t near zero;
+the divided differences have the same limit and their differences
+are O(|t|) with a finite smoothness-dependent constant, so the
+Taylor series and its first derivatives converge there after
+cancellation. Uniform bounds then extend by density. This proves (4).
+
+On the unit sphere V_0 is an isomorphism from even L^2 onto even
+H^1. Here is one standard ellipticity argument to specify the
+invertibility being used. The smooth-surface single layer is a
+classical order -1 operator: in a chart expand the kernel and area
+factor at the diagonal in homogeneous terms of degrees -1,0,1,...
+in the two displacement variables (Taylor remainders satisfy the
+corresponding differentiated power bounds). In orthonormal tangent
+coordinates its principal symbol, by plane Fourier transform with
+phase -i x dot xi, is
+
+      [2 I_tan - xi_hat xi_hat^T + n n^T]/(4 |xi|).
+
+Indeed the transform of 1/|x| is 2 pi/|xi| and the tangential
+product term follows from partial_ij |x|. Thus it is elliptic.
+By the elliptic parametrix theorem on compact smooth manifolds it
+is Fredholm between the indicated Sobolev orders, with smooth
+kernel and smooth distributional cokernel. It is self-adjoint in
+the area pairing and commutes with the antipodal pullback. A null
+density gives zero boundary velocity, hence zero velocity on both
+sides by energy uniqueness. Only a constant interior pressure jump
+is possible, so the density is a multiple of w, odd. This eliminates
+both kernel and cokernel on even data. Since h is even, the perturbed
+operators preserve parity. Now (4) and the inverse perturbation
+identity give (3) via T_h=L_h V_h^(-1). For smooth data the density
+is smooth by the same local ellipticity on the smooth graph, so
+these are the physical tractions. In particular (3) does not assume
+an H^1 bound on the normal.
+
+2. A double cancellation for pressure
+
+For a translation let t_i(h)=T_h e_i, with unit exterior normal
+from the body denoted by n. Use R=P+S. By cubic symmetry take
+traces as in [Z, Section 1]; the normal viscous stress is zero
+on the translating boundary. Therefore
+
+ 3(P-R/3)=sum_i int t_i(h) dot (n_i n-e_i/3) dw.
+
+Introduce the explicit auxiliary exterior Stokes velocity
+
+ W_i(x)=-(1/3) grad(x_i/|x|^3)=|x|^(-3)(w_i w-e_i/3).
+
+It is harmonic, solenoidal, has zero pressure and zero resultant
+by decay. Lorentz reciprocity with the translating flow gives
+int t_i(h) dot W_i(X_h) dw=0. Also t_i(0)=(3/2)e_i and both
+matrices n n^T-I/3 and (W_i)_i are pointwise trace free. Hence
+the exact identity
+
+ 3(P-R/3)=sum_i int (t_i(h)-t_i(0)) dot F_i(h) dw,
+ F_i(h)=n_i n-e_i/3-W_i(X_h).                                 (5)
+
+Both factors vanish at zero. In particular F_i has linearization
+F_i' h in L^2 of size C||h||_1, with error C b ||h||_1, by the
+pointwise smooth formulas in h and its first derivatives.
+
+For the traction factor let u_i^0,p_i^0 be the exact translating
+sphere fields continued on the punctured space [Z, Section 6].
+Subtract them on the actual exterior. The remaining boundary data
+g_i=e_i-u_i^0(X_h) are even and satisfy
+
+ g_i=-h partial_r u_i^0|_1 + O_{H^1}(b ||h||_1).
+
+The explicit resisting stress -Sigma_i^0(X_h) N_h has a pointwise
+smooth formula in h,grad h. Its L^2 Taylor error is O(b ||h||_1).
+The remaining traction is T_h g_i and by (3) differs from
+T_0(-h partial_r u_i^0|_1) by O_{L^2}(b ||h||_1). This proves
+the identical linearization bounds for t_i(h)-t_i(0) as for F_i.
+Multiplying in (5) gives a continuous quadratic form in h with
+error O(b ||h||_1^2). It also gives R=6 pi+O(||h||_1).
+
+3. Added mass and identification of the quadratic form
+
+Let V be the body volume. As in [Z, Section 5], completing the
+Dirichlet square with phi_i^0=x_i/(2|x|^3) gives
+
+ 3V(a-1/2)=4 pi - (1/2) int [(1+h)^(-3)+(1+h)^3] dw
+                 + sum_i int_E |grad(phi_i-phi_i^0)|^2.
+
+The explicit part is quadratic up to O(b ||h||_1^2). Pull back
+the scalar residual by (r,w) -> (r+chi(r)h(w),w), with a fixed
+smooth cutoff equal to one near 1 and zero beyond 2. Its energy
+matrix is I+O_{L^infinity}(b). The boundary load in the weak
+problem is (e_i+grad phi_i^0(X_h)) dot N_h, with zero constant
+term and linearization error O_{L^2}(b ||h||_1). The exterior
+trace into L^2 is bounded by the gradient norm by radial integration
+from infinity. Thus coercivity first gives an O(||h||_1) gradient
+bound and then, subtracting the identity-matrix problem with the
+linearized load, an O(b ||h||_1) gradient error. Squaring gives
+a quadratic expansion of the residual energy to the same precision
+as the explicit part. V=4 pi/3+O(b), so division is harmless.
+
+Now P-aS=(3/2)(P-R/3)-(a-1/2)S with S=4 pi+O(b). This proves
+the stated error with a continuous quadratic leading term. To
+identify it use precisely the fixed-ray coefficient [Z, (1)],
+not their uniform remainder estimate: replace h by t h for each
+fixed smooth symmetric h, divide by t^2 and let t tend to zero.
+Such rays are strictly convex near zero. Equivalently [Z, (8)]
+gives the coefficient of 3(P-R/3) and [Z, (5)] that of 3V(a-1/2);
+take half the former minus the latter. This gives (2).
+
+There are no degrees 1,2,3 by signed permutation symmetry and no
+mean by normalization. Dividing each coefficient by 1+l(l+1)
+gives a product of (3/2), (2l-1)/(2l+1) and
+(l-1)(l-3)/(l^2+l+1), increasing from 1/6 to 3/2. The quartic
+harmonic realizes the limiting minimum. There are invariant
+harmonics of arbitrarily large degree, for example the highest
+harmonic parts of (x_1^4+x_2^4+x_3^4)^j, nonzero since the
+polynomial is not divisible by x_1^2+x_2^2+x_3^2 (test (1,i,0)).
+Taking arbitrarily small amplitudes on these rays gives the
+limiting supremum even with strict convexity.
+
+4. From convexity to Hausdorff distance; sharpness
+
+The inner ball of radius 1-d implies X_h dot n>=1-d by support.
+Since w dot n=(1+|grad h|^2/(1+h)^2)^(-1/2), we have
+||grad h||_infinity<=C sqrt(d). Thus (2) applies and gives the
+upper bound in (1). For the lower bound average h on geodesic
+circles centered at a point where |h|=d, changing sign if needed.
+At radius r=c sqrt(d) for a small absolute c the average is >=d/2.
+At some radius in [1,2] it has absolute value <=C||h||_2 by
+integration. The difference is at most
+
+ C ||grad h||_2 (int_r^2 ds/sin s)^(1/2)
+
+by the fundamental theorem of calculus and Cauchy-Schwarz in polar
+coordinates. This proves d^2<=C log(1/d)||h||_1^2 and hence (1).
+
+For the two examples use a small geodesic disk with disjoint images
+under all signed permutations, about a point with trivial stabilizer.
+Sum the transported copies of the indicated bump, then subtract
+the spherical mean. A fixed sufficiently small positive multiplier
+ensures strict convexity whenever the C^2 norms before multiplication
+are uniformly bounded: the radial second fundamental form has sign
+given by R_b^2 g+2 dR_b tensor dR_b-R_b Hess R_b, R_b=1+h, with
+g the round metric. This multiplication changes none of the orders.
+
+For the upper scale use j^(-2) chi(x) cos(j x_1) in fixed smooth
+disk coordinates with a nonzero smooth interior cutoff chi. Its
+mean is rapidly decreasing by integration by parts, d is comparable
+to j^(-2), and the squared gradient integral is comparable to j^(-2)
+by averaging sine squared. For the lower scale use, in geodesic
+distance s from the disk center,
+
+       chi(s) [t/log(1/t)] log(1/(s^2+t)),       t down to zero,
+
+with smooth compact cutoff one near zero and disk radius <1/2.
+The mean is O(t/log(1/t)) by integrability of the logarithm.
+The supremum is comparable to t. The Hessian is uniformly bounded
+by differentiating (the angular term uses cot(s) times the radial
+derivative). The squared L^2 norm is O(t^2/log^2(1/t)), while the
+squared gradient norm is comparable to t^2/log(1/t) by integrating
+s^3/(s^2+t)^2 near zero. Formula (2) now proves the claimed two
+sharp orders. These examples and estimates concern a full local
+neighborhood only, not the sign on convex bodies far from a ball.
+
+References
+
+[Z] X. Zhang and Z. Cui, Can pressure drag diagnose a departure
+from a sphere?, proposal 9296, fixed-direction calculation:
+https://github.com/DelicateNorman/pressure-drag/blob/0063bc785fa74b4a33d85a4c82fb9d7313f18ff9/proof.md
+[M] C. Muscalu, Calderon commutators and the Cauchy integral on
+Lipschitz curves revisited II, Theorem 1.1:
+https://arxiv.org/abs/1201.3850v2
