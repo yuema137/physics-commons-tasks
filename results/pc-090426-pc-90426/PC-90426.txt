@@ -1,0 +1,176 @@
+# A robust invariant-enumerator converse for quantum erasures
+
+**Partial theorem.** For the unassisted qubit problem with arbitrary
+CPTP codes and natural logarithms, write $J_p(x)=D_{\rm bin}(x\|p)$
+for $x>p$, zero otherwise. For every fixed $0<r<1$,
+$$
+ E(r,p)\le (1-r)\ln2+J_p(3/8).                              \tag{1}
+$$
+In consequence, for **every** such rate and all sufficiently small
+positive $p$ (depending on the rate),
+$$
+ E(r,p)<D_{\rm bin}((1-r)/2\|p).                            \tag{2}
+$$
+This excludes sphere-packing equality throughout a low-noise region
+reaching arbitrarily low positive rates. It does not determine the
+exponent or prove convergence of the sequence.
+
+The [problem](https://github.com/OpenRSI-Foundation/physics-commons/issues/3510)
+and [Mao and Fang, Proposition 3.5](https://arxiv.org/abs/2611.24054)
+give the general sphere-packing converse. The
+[sphere-pair](https://github.com/OpenRSI-Foundation/physics-commons/issues/3991)
+and [tilted-mean](https://github.com/OpenRSI-Foundation/physics-commons/issues/5363)
+improvements require $a<1/8$, where
+$H_4(a)=-a\ln(a/3)-(1-a)\ln(1-a)=(1-r)\ln2$ on the increasing
+branch. This misses all $r\le 1-H_4(1/8)/\ln2\simeq0.2583$.
+For example at $r=0.01,p=0.001$ (1) gives less than 2.616 versus
+more than 2.726 nats/use for sphere packing. The main input we develop
+is a **quantitative** version of the invariant-polynomial argument of
+[Rains, Lemma 5.4 and Theorem 5.5](https://arxiv.org/abs/math/0104145).
+The exact-distance theorem, or even the sharper exact shadow bound
+there, would only give a nonzero defect, with no exponential scale.
+
+## A weight with substantial average defect
+
+Let $V$ be any isometric encoder of dimension $K\ge2$ into $n$ qubits.
+For the phase-free Paulis define
+$$
+ A(Q)=|\operatorname{Tr}(V^*QV)/K|^2,\qquad
+ B(Q)=\|V^*QV\|_F^2/K,\qquad \Delta(Q)=B(Q)-A(Q)\ge0 .
+$$
+Write $A(x,y),B(x,y)$ for their sums with factors
+$x^{n-|Q|}y^{|Q|}$, and $\bar\Delta_j$ for the uniform mean defect
+on weight $j$. We prove, with absolute constants for large odd $n$,
+$$
+ \max_{j\le 3n/8+O(1)}\bar\Delta_j\ \ge\ K\,2^{-n}/\operatorname{poly}(n).
+                                                               \tag{3}
+$$
+No minimum distance, stabilizer structure or nondegeneracy is assumed.
+
+Under $M:(x,y)\mapsto((x+3y)/2,(x-y)/2)$ one has $B=K A\circ M$:
+expand $VV^*$ in Paulis in $\operatorname{Tr}(VV^*QVV^*Q)$ and sum
+the commutation signs site by site. Since $M^2=1$, the polynomials
+$$
+ C=(KA+B)/(K+1),\qquad D=(KA-B)/(K-1)
+$$
+are invariant and anti-invariant. At $x=1,y=t$ their constant terms
+are one; $C_j=[t^j]C(1,t)\ge0$ and
+$$
+ L_j=[t^j](C-D)(1,t)=
+ \frac{2K}{K^2-1}3^j\binom nj\bar\Delta_j\ge0 .
+$$
+For $n=2m+1$, put $w=t(1-t)/(1+t)^2$. Then
+$C(1,t)/(1+t)^n$ and $D(1,t)/[(1-3t)(1+t)^{n-1}]$ are polynomials
+in $w$ of degree at most $m$: the eigenforms are $x+y,x-3y$ and
+their squared ratio is $1-8w$. In each polynomial take the coefficient
+of $w^{m+2}$ minus nine times that of $w^{m+1}$, and combine the
+two zero relations with factors $3,-1$. Add $\eta$ times the
+$w^{m+2}$ relation of the second polynomial. Equivalently,
+$$
+ 0=\sum_{j=0}^{m+2}\{G_j C_j+H_j L_j\},\quad
+ (G_j,H_j)=[t^{m+2-j}]\frac{(G(t),H(t))}{(1-t)^{m+3}},
+$$
+where
+$$
+ G(t)=2(1-2t)(1-5t)^2+\eta(1+t)^3,\qquad
+ H(t)=(1+t)(1-2t)(1-5t)-\eta(1+t)^3 .
+$$
+Indeed coefficient extraction uses
+$tw'/w=(1-3t)/[(1-t)(1+t)]$ in the change of variable for a
+formal residue. The perturbation keeps a positive margin at both
+zeros of the first polynomial at the expense of a bounded weight shift.
+
+Here are uniform sign and size details. Put $l=m+2-j$,
+$U_j=\binom{m+2+l}{l}$ and $v=l/(m+2+l)\in[0,1/2]$.
+After division by $U_j$, a monomial $t^i$ contributes the ratio of
+falling factorials $(l)_i/(m+2+l)_i$, zero for $l<i$.
+For $0\le i\le3$ it differs from $v^i$ by at most $3/(m+2)$:
+compare drawing with and without replacement, bounding the probability
+of a repeat. For $\eta=1000/(m+2)\le1$ both coefficient absolute
+sums are at most 224, so both normalized errors are at most
+$672/(m+2)$. Hence $G_j\ge U_j/(m+2)$ for all $j$. Moreover $H_j<0$
+requires $v>1/5-O(1/m)$, since for $v\le1/5$ the unperturbed $H(v)$
+is at least $3(1/5-v)$. Solving for $j$ gives
+$j\le 3(m+2)/4+O(1)=3n/8+O(1)$.
+
+Keeping just $C_0=1$ on the positive side and using $|H_j|\le224U_j$
+now gives
+$$
+ \frac{U_0}{m+2}\le
+ \frac{448K}{K^2-1}\max_{H_j<0}\bar\Delta_j
+ \sum_{j=0}^{m+2} U_j 3^j\binom nj .
+$$
+The crucial normalization is that this last sum is at most
+$$
+ \sum_j\binom{2m+4-j}{m+2-j}\binom{2m+4}{j}3^j
+ =U_0\,4^{m+2}.
+$$
+This proves (3), since $4^{m+2}=2^{n+3}$. In particular the price
+for going from exact distance to approximate recovery here is only
+$(1-r)\ln2$ in the exponent, not a bound on the smallest nonzero
+matrix entry.
+
+## From the certificate to arbitrary channel codes
+
+We recall the two reductions used in
+[the earlier finite converse](https://github.com/QingyunQian/OpenProblemHunter/blob/2f7792d7510ec0f0bfeb83b53f9fb3283972b6cd/problems/PC-090426-sphere-erasure-converse/README.md).
+Given infidelity $e$, decompose the encoded Choi state into pure
+branches and choose a normalized branch achieving at least the average
+fidelity after the fixed channel and recovery. Its reference marginal
+has purified distance at most $\sqrt e$ from the uniform state by
+monotonicity. By Uhlmann, on the same physical space (dimension at
+least $K$) there is a purification of the uniform state within that
+distance. It is an isometric encoding, with infidelity at most $4e$
+by contractivity and the triangle inequality.
+
+For any erased set containing the support of $Q$, dilate this conditional
+recovery retaining the erased systems in the environment. The resulting
+isometry is within normalized Frobenius distance $\sqrt{2e_E}$ of
+identity tensored with an environment unit vector, by Bell projection,
+where $e_E$ is conditional isometric infidelity. Compressing $Q$ on the
+erased systems gives $V^*QV$ for the actual isometry and a scalar for
+the ideal one. Expanding their difference in two terms gives
+$\Delta(Q)\le8 e_E$ by projection off the scalar part.
+
+Choose the weight from (3) and extend a uniform support of that weight
+uniformly to a mask whose size has the binomial $(n,p)$ law conditioned
+to be at least that weight. Its marginal is the conditional erasure law.
+Thus $32e\ge\bar\Delta_j\Pr\{\mathrm{Bin}(n,p)\ge j\}$. This proves
+(1) for odd lengths by the binomial tail exponent and $K\ge2^{nr}$.
+For even lengths append a dummy physical qubit and ignore its output,
+using the odd-length estimate with the original $K$ and unchanged
+error. This costs only a bounded length shift, so the limsup is covered.
+
+## Closing the rate overlap
+
+For $r<1/4$, $3/8<(1-r)/2$, proving (2) there by comparing slopes
+in $\ln(1/p)$. To avoid any gap we give the small extension of the
+earlier sphere argument needed for $r\ge1/4$. Here $a<.13$ since
+$H_4(.13)>.76\ln2$. Choose $a<x<.13$, weight $t=\lfloor nx\rfloor$,
+sphere size $M_t=3^t\binom nt$, intersection size $f(Q)$ with its
+translate, and commutation character sum $H(Q)$ on the sphere.
+Then $f(Q)/M_t\le(H(Q)/M_t)^2$. Indeed with $i=|Q|\le2t$, the
+normalized character sum $u_i$ obeys
+$3(n-i)u_{i+1}=(3n-4t-2i)u_i-i u_{i-1}$ by summing over weight-one
+neighbors. Starting from $1,1-4t/(3n)$ the successive ratios are at
+least $.69$ since
+$$
+ 1-\frac{4(.13)}{3(.74)}-\frac{.26}{3(.74)}(1/.69-1)>.69 .
+$$
+For a uniform sphere word, the probability of zero weight change on
+adding $Q$ is at most the expectation of $.23$ raised to that change.
+Averaging the nonzero letters and applying Maclaurin's inequality for
+sampling sites without replacement gives at most
+$[.87(.23)+.13(2+1/.23)/3]^i\le .69^{2i}$. Beyond $2t$ the intersection
+vanishes.
+
+Under the pair law $f/M_t^2$, Pauli expansion and the convolution
+identity $\widehat f=H^2$ give mean defect at least
+$K2^{-n}-1/M_t$ by the pointwise inequality and the identity Pauli.
+This is at least $K2^{-n}/2$ eventually since $H_4(x)>(1-r)\ln2$.
+Some weight at most $2t$ therefore has this mean defect. The same
+mask argument gives $(1-r)\ln2+J_p(2a)$ as an upper bound by decreasing
+$x$ to $a$. Since $H_4(a)>4a\ln2$ by concavity on $(0,.13]$,
+$2a<(1-r)/2$, proving (2). The sharper tilted-mean estimate remains
+preferable where already available. The substantive new regime is
+the low-rate range of (1), not the small overlap adjustment.
