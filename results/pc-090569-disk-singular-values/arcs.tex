@@ -1,0 +1,185 @@
+\documentclass{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\title{Subsurface counts of very small singular values on a clean lattice disk}
+\author{}\date{}
+\begin{document}
+\maketitle
+For the \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/4141}{disk Ronkin problem}
+suppose $a_m=a_{-m}$, without complex conjugation. Put
+$g(\theta)=f(e^{i\theta})-E$ and assume its torus zeros are
+nonempty and simple (the real Jacobian to $\C$ is invertible at each).
+Write $A_L=T_L-EI$, $N_L=|\Lambda_L|$, $\Lambda_L=\Z^2\cap\{|x|\le L\}$,
+and $s_j$ for its singular values. Then
+\[
+ \#\{j:s_j\le h_L\}=o(L)\quad\text{if }h_L=o(L^{-1/2}),\ h_L>0.
+                                                               \tag{1}
+\]
+In particular, for \emph{every fixed} $c>0$,
+\[
+ \frac1{N_L}\sum_j\log\max(s_j,e^{-cL})
+ \longrightarrow \int_{\T^2}\log|g|=\inf_\mu R_E(\mu),          \tag{2}
+\]
+where Haar measure is normalized. The last equality uses the
+evenness and convexity of the Ronkin function. The same statements
+apply to the tilted sections if reciprocity holds after a fixed
+real exponential tilt.
+
+\paragraph{New regime.}
+For $f=z_1+z_1^{-1}+i(z_2+z_2^{-1})$ all energies
+$|\operatorname{Re}E|,|\operatorname{Im}E|<2$ satisfy these assumptions.
+No zero-free zero-winding tilt exists: such a tilt would minimize
+the Ronkin function (its derivatives are the windings) and be
+locally flat, hence by evenness and convexity give a flat
+neighborhood at zero. But simple zeros persist for all nearby
+tilts and the Ronkin Laplacian there is positive. Indeed in log
+coordinates the complex Laplacian of $\log|F|$ for
+$F(w)=f(e^w)-E$ is a positive multiple of
+$\delta^{(2)}(F)\sum_i|\partial_{w_i}F|^2$ near regular zeros,
+by using $F$ as a holomorphic coordinate and the planar log
+identity. Integrating over imaginary parts kills their second
+derivatives, and the real torus Jacobian gives strictly positive
+density. Compactness excludes other zeros outside these charts
+for small tilts.
+
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/4840}{The earlier surface reduction}
+allows clipping at $e^{-a_L}$ with $\log L\ll a_L\ll L$ and
+leaves $O(L)$ singular values. Its exterior argument and the
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/5424}{finite-row hole test}
+require regular tilts for their determinant conclusions.
+Here a surface density of exponentially small modes is impossible,
+and even all modes down to any fixed exponential depth cannot
+produce a bulk defect. Failure of the unclipped law would require,
+on a subsequence, singular values smaller than $e^{-cL}$ for
+every fixed $c$ (in the sense $-\log s_{\min}/L\to\infty$).
+I do not rule out that deeper tail.
+
+\section{An irrational straight cut has no kernel}
+Let $G$ be convolution on $\Z^2$ with multiplier $g$, using
+Fourier series with positive exponents. Let $D$ be an open or
+closed half-plane cut on the lattice with normal $\nu$ such that
+$\nu\cdot m\ne0$ for nonzero lattice vectors. Orient $\nu$ so
+that $\nu\cdot x$ is bounded below on $D$. The compression of
+$G$ to $D$ is injective.
+
+Indeed, extend a kernel vector by zero and let $U$ be its Fourier
+series. Then $gU$ has frequencies outside $D$. The $L^1$ function
+$(gU)(\theta)U(-\theta)$ has only frequencies with strictly
+negative $\nu$ projection, since they are differences of an
+outside and an inside frequency. This follows also by $L^2$
+approximation of the two factors. By reciprocity the product is
+even, so vanishes. A nonzero $U$ cannot vanish on a set of
+positive measure, as detailed next. Since $g$ is nonzero almost
+everywhere this proves the claim.
+
+For the uniqueness assertion restrict to $\theta+t\nu$ and
+multiply $U(\theta+t\nu)$ by $e^{-iat}/(1-it)$ where $a$ is a
+lower bound on its projected frequencies. For almost every $\theta$
+the result belongs to the upper half-plane Hardy space in boundary
+form: finite Fourier truncations have nonnegative real-line
+frequencies after this operation, and converge in
+$L^2(d\theta\,dt)$ by translation invariance, hence along a
+subsequence in $L^2(dt)$ almost surely. The classical one-variable
+Hardy uniqueness theorem (equivalently Jensen's formula after
+mapping to the disk) says such a function is either zero almost
+everywhere or nonzero almost everywhere. The irrational flow is
+ergodic by its Fourier characters, so if both the zero set and
+its complement had positive measure, almost every orbit would
+spend positive time in both by the ergodic theorem. This is
+impossible.
+
+\section{Boundary mass is negligible at surface order}
+Let $P_L$ project onto the right singular subspace in (1).
+For any fixed width $w$ and the inner boundary layer $B_L$ of
+that width,
+\[
+ \sum_{x\in B_L}(P_L)_{xx}=o(L).                               \tag{3}
+\]
+In fact if $x_L/L\to\nu$ with irrational normal as above, then
+$(P_L)_{x_Lx_L}\to0$. Otherwise translate the normalized
+$P_L\delta_{x_L}$ to the origin and extend by zero. Its origin
+value stays bounded below along a subsequence, and its compressed
+residual has norm at most $h_L$. Extract a weak limit and a limit
+of $L-|x_L|$. The translated disks converge locally after further
+extraction to a half-plane: expanding $|x_L+y|^2\le L^2$ decides
+each fixed $y$ except possibly one lattice point on the limiting
+line, which can be kept or dropped. Finite range passes the
+equation to the nonzero limit, a contradiction.
+
+For precision, if (3) fails, the measures assigning mass
+$(P_L)_{xx}/L$ at the directions $x/|x|$ have a nonzero weak
+subsequential limit. It is absolutely continuous in angle:
+unit cells bound counts in any arc of length $d$ by $C_w(Ld+1)$.
+Equivalently the same holds for the unweighted measures.
+Restrict first to entries above a small fixed threshold, retaining
+positive limiting mass since $|B_L|=O_w(L)$. A support point of
+this latter limit outside the countably many rational directions
+gives a forbidden sequence of entries above threshold.
+
+\section{Preventing escape from the boundary}
+Equation (3) alone need not control the rank, since bulk zeros
+permit spreading. Work on an auxiliary periodic square of side
+$M=4L+1$, extending an input $u$ on the disk by zero. The periodic
+convolution gives
+\[
+ Gu=r+b,\quad r={\bf1}_{\Lambda_L}Gu,\quad b={\bf1}_{\Lambda_L^c}Gu .
+\]
+Here $\|r\|\le h_L\|u\|$ on $\operatorname{ran}P_L$ and
+$\|b\|\le C\|{\bf1}_{B_L}u\|$ for a sufficiently wide fixed
+layer. There is no wrap in these outputs for large $L$.
+
+Fix a large integer $D$ independent of $L$. Partition the exterior
+output layer into patches by a grid of boxes of side $D$.
+At most $C L/D$ boxes meet it for $L\gg D$, by thickening the
+circle by $O(D)$ and comparing area. For each patch $Q$ and
+each torus zero $\xi$ impose on $u$ the linear constraint
+\[
+ \sum_{x\in Q} b_x e^{i\xi\cdot x}=0 .
+\]
+There are finitely many zeros by compactness and simplicity.
+With unitary discrete Fourier normalization these constraints give
+\[
+ \sum_{p:g(p)\ne0}\frac{|\widehat b(p)|^2}{|g(p)|^2}
+ \le C_D\|b\|^2 .                                               \tag{4}
+\]
+To verify this near $\xi$, write $x=y+d$ with $y$ the box corner
+and $0\le d_i<D$. In the transform replace $e^{ip\cdot d}$ by
+$e^{ip\cdot d}-e^{i\xi\cdot d}$, which is exact by the box
+constraint. Each difference divided by $g(p)$ is bounded by
+$C D$ there because $|g(p)|\gtrsim |p-\xi|$. For each $d$ the
+remaining sum $M^{-1}\sum_y b_{y+d}e^{ip\cdot y}$ has squared
+grid norm $\sum_y|b_{y+d}|^2$ by Parseval (use zero for absent
+entries). Summing the finitely many offsets proves (4) near the
+zeros; elsewhere ordinary Parseval suffices.
+
+Finally impose $\widehat u(p)=0$ whenever $|g(p)|\le2h_L$.
+This costs $O((1+Lh_L)^2)=o(L)$ further dimensions by simplicity.
+On remaining frequencies the $r$ term after division by $g$
+has norm at most $\|u\|/2$. Hence (4) gives
+$\|u\|\le C'_D\|{\bf1}_{B_L}u\|$ on the constrained subspace.
+Summing over an orthonormal basis and using (3) shows that
+subspace has dimension $o_D(L)$. Thus
+$\limsup\operatorname{rank}(P_L)/L\le C/D$ with $C$ independent
+of $D$. Letting $D$ grow proves (1).
+
+\section{Clipped logarithms}
+For a fixed floor $\delta>0$ the normalized clipped log converges
+to the corresponding torus integral: approximate
+$x\mapsto\log\max(\sqrt{x},\delta)$ uniformly by polynomials on
+$[0,\|g\|_\infty^2]$ and note that each fixed power of $A_L^*A_L$
+has the full convolution diagonal except at $O(L)$ sites.
+The direct sum of the disk and complementary sections differs
+from periodic convolution by rank $O(L)$. Thus by singular-value
+interlacing, for small $t$ the disk count below $t$ is at most
+$O(L)+O((1+Lt)^2)$ by the same grid estimate as above.
+Integrating this count against $dt/(tN_L)$ from $1/L$ to $\delta$
+costs $O((\log L)/L+\delta^2)$. Sending $\delta$ to zero and
+using log integrability gives convergence with floor $1/L$.
+By (1) with $h_L=1/L$, lowering that floor
+to $e^{-cL}$ changes the normalized sum by at most
+$cL\,o(L)/N_L=o(1)$. This proves (2).
+\end{document}
