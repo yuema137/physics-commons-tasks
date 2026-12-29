@@ -1,0 +1,174 @@
+Perimeter, conformal speed and a capacity obstruction for dilating
+Hele-Shaw bubbles
+
+Partial results for PC-91151
+
+In the normalization of the question, let A be logarithmic capacity
+and L be perimeter divided by 2 pi. The following statements require
+no smallness of the deformation.
+
+1. If curvature is nonnegative, every noncircular solution has C>6.
+   In fact this holds under the speed bound max |F'| <= 2A below,
+   without requiring nonnegative curvature.
+2. With nonnegative curvature and rotational symmetry of order n>=7
+   about the origin, every noncircular solution has C>24.
+3. Without either convexity or symmetry, a noncircular solution with
+   C<=6 must have negative curvature somewhere and
+
+                  8 C A^2 > L >= A >= 1.
+
+   Thus as C tends to zero any hypothetical nondisk family must
+   escape to unbounded capacity and perimeter, at least on the scale
+   1/C. In particular the disk is unique when C<=min(6,1/(8A)).
+
+These do not exclude general nonconvex profiles at the requested
+fluxes, or all convex profiles up to 24.
+
+Setup and a completed square
+
+Use the exterior conformal normalization of Zhang and Cui [Z, Sections
+4-5]. Thus F(z)=Az+O(1) at infinity, A>0; on z=exp(i theta) write
+v=|F'|, h=Re(conj(F) z F'), and use normalized angular measure for
+all means < > and Fourier coefficients. Then h>0, <h>=1, <v>=L.
+The smooth exterior map is regular up to the boundary. The area
+formula gives A>=1 and the mean of log v is log A because F' is
+zero free and log(F'/A) is holomorphic with value zero at infinity.
+Consequently L>=A; equality in this last inequality forces constant
+speed and hence constant F' by harmonic uniqueness for log v.
+
+Set D=|partial_theta| and define E(f,g)=<f D^{-1}g> on real
+mean-zero functions, E(f)=E(f,f). All inverse multipliers suppress
+the constant. Pulling back the exterior potential gives C log|z|
+plus the bounded harmonic extension of curvature k. Thus
+
+ D k=C(1-h),       k v=1-D log v.                              (1)
+
+The first equation uses the normal pointing into the liquid; the
+second follows by differentiating the tangent angle using log F'.
+The first variation under dilation, or integration of the arclength
+derivative of position dotted with unit tangent, gives <k h>=L.
+It follows as in [Z, (4)] that K=<k>=L+C E(h-1).
+
+Now set w=v/L. Total turning gives <k w>=1/L. Subtract this from
+the dilation identity and use (1) to obtain
+
+ L-1/L = C [E(h-1,w-1)-E(h-1)]
+       = C [E(w-1)/4 - E(h-1-(w-1)/2)].                         (2)
+
+In particular C E(w-1)>=4(L-1/L). A circle has area radius one
+and (1) forces h=1, hence center zero. Below assume a noncircle.
+
+Conformal speed bounds
+
+Write p=1-A/L in (0,1), and V=< (w-1)^2 >. If v/A<=B with B>1,
+
+ V <= B-1,    V <= p/J(B),    J(B)=integral_0^1 t/(1+(B-1)t) dt. (3)
+
+Indeed w^2<=B(1-p)w. For u=v/A<=B the quotient
+(u-1-log u)/(u-1)^2 equals the same integral with u in place of B,
+decreasing in u. Taking means, <log u>=0 and <u>=1/(1-p), so
+V=(1-p)^2 Var(u) <= p(1-p)/J(B) <= p/J(B).
+In particular if v<=2A then
+
+              V <= min(1-2p, (163/50)p(1-p)).                  (4)
+
+Here w<=2(1-p), and J(2)=1-log 2>50/163, for instance by the
+series 2 sum_{j>=0} 3^(-2j-1)/(2j+1) for log 2, summing through
+j=5 and bounding the tail by a geometric series.
+
+For a convex boundary the turning probability measure dnu=k v
+dtheta/(2 pi) is nonnegative. Inverting the second equation of (1)
+using the Fourier series of log chord gives
+
+ log(v(z)/A)=2 integral log|z-y| dnu(y),     |z|=|y|=1.          (5)
+
+Since F'/A=1+O(z^-2), log v has no first harmonic, so nu has zero
+first moment. Jensen gives v/A <= integral |z-y|^2 dnu(y)=2.
+For n-fold symmetry the normalized map commutes with the rotation
+by uniqueness, and nu is invariant. Averaging the logarithm over
+the n rotations replaces log|z-y| by (1/n)log|z^n-y^n|. Hence
+v/A<=2^(2/n)=B. Also w has only modes divisible by n and
+E(w-1)<=V/n. By (2)-(3), since L>=1/(1-p),
+
+               C >= 4 n J(B)(L-1/L)/p > 8 n J(B).
+
+For n>=7, B<1.22 since 1.22^7>4. Jensen with density 2t on [0,1]
+gives J(B)>=1/[2(1+2(B-1)/3)]>3/7. This proves statement 2.
+
+No symmetry: resolving the first two speed harmonics
+
+Suppose v<=2A. Take the analytic square root
+
+ b(z)=sqrt(F'(z)/L)=sum_{j>=0} b_j z^(-j),
+ b_0=sqrt(1-p),    b_1=0,    sum_{j>=2}|b_j|^2=p.
+
+These follow from the expansion at infinity and |b|^2=w. Put
+x=|b_2|. The exterior area identity, applied to F'=L b^2, reads
+
+  1/L^2 = (1-p)^2 - sum_{j>=2} |(b^2)_j|^2/(j-1)
+         <= (1-p)^2 - 4(1-p)x^2.
+
+Indeed the coefficient of z^(1-j) in F is L(b^2)_j/(1-j).
+It follows by multiplying the deficit by L>=1/(1-p) that
+
+             L-1/L >= 2p + p^2/(1-p) + 4x^2.                   (6)
+
+Correlation of the coefficients of b and Cauchy-Schwarz give
+|w_1|<=p and |w_2|<=sqrt(1-p)x+p<=x+p. In either correlation
+the tail with both indices >=2 costs at most p. Parseval yields
+
+ E(w-1) <= V/2 + |w_1|^2,
+ E(w-1) <= V/3 + (4/3)|w_1|^2 + (1/3)|w_2|^2.
+
+For p>=2/9, (4) and the first bound give
+
+ (3/2) E(w-1) <= (3/4)(1-2p)+(3/2)p^2 < 2p+p^2,
+
+since the gap is 1/324 at 2/9 and increasing up to 1. For p<=2/9
+use the second bound, (4), and (x+p)^2<=4x^2+(4/3)p^2:
+
+ (3/2) E(w-1) <= (163/100)p(1-p)+(8/3)p^2+2x^2
+                < 2p+p^2+4x^2.
+
+The last gap is at least p(37/100-11p/300)>0. Thus in both cases
+(3/2) E(w-1)<L-1/L by (6). Equation (2) proves statement 1.
+
+Strict star shape: a logarithmic potential estimate
+
+No speed bound will now be used. Define probability measures
+
+ dmu=Re(z F'/F) dtheta/(2 pi),       dH=h dtheta/(2 pi)=|F|^2 dmu.
+
+The first is positive by strict star shape and has mass one by
+winding. For a measure M put U_M(z)=integral log(2/|z-y|) dM(y).
+The exterior holomorphic logarithm of F/(Az) is regular and zero
+at infinity since the origin is enclosed. Its radial derivative
+in the log radius has real part Re(z F'/F)-1 on the circle.
+Fourier inversion as in (5) therefore gives
+
+ |F|=4A exp(-2 U_mu),       k=K+2C(log 2-U_H).                 (7)
+
+Fix z and write M(t)=mu{y: |z-y|<2 exp(-t)}, t>=0. If y is in
+this cap at depth t+log 2, the triangle inequality gives
+
+ U_mu(y) >= integral_0^t M(s+log 2) ds:
+
+for every s<=t the cap at z of depth s+log 2 lies inside the cap
+at y of depth s. This is the layer-cake formula for the nonnegative
+kernel. Write B(t)=integral_0^t M(s+log 2) ds. Applying layer cake
+again and then (7),
+
+ U_H(z) <= log 2 + 16A^2 integral_0^infty exp(-4B(t)) B'(t) dt
+         <= log 2 + 4A^2.
+
+Consequently min k >= K-8 C A^2 >= L-8 C A^2. If C<=6, a nondisk
+must have min k<0 by statement 1. This proves statement 3. In
+particular a fixed upper bound for capacity suffices for a uniform
+small-flux rigidity interval, with no smoothness bound beyond the
+question's assumptions. The estimate does not bound A itself.
+
+Reference
+
+[Z] X. Zhang and Z. Cui, Is 24 the onset of radial fingers?,
+Physics Commons proposal 10016, especially Sections 4-5:
+https://github.com/DelicateNorman/radial-fingers/blob/db9b5cdaf016809c5858f700bf4230028d3f106b/proof.md
