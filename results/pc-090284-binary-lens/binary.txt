@@ -1,0 +1,128 @@
+Uniform all-source bounds at the decoupling end of a two-plane binary lens
+
+Partial result. Use the equations and reduced masses of Physics Commons
+PC-90284 (OpenRSI-Foundation/physics-commons, issue 2674). Let K be any
+compact set of the four complex pole positions and four positive masses,
+with distinct poles within each plane. Cross-plane coincidences are allowed.
+Write P(z)=sum M_j/(z-A_j), S(y)=sum N_k/(y-B_k). Count distinct physical
+solutions of
+
+    y=z-beta conjugate(P(z)),
+    w=z-conjugate(P(z))-conjugate(S(y)).
+
+There is an epsilon(K)>0 such that for 1-epsilon(K)<beta<=1 there
+are at most 25 images for EVERY complex source. Also, for any b>0
+there is an R(K,b) such that for b<=beta<=1 and |w|>R there are at
+most 13 images. Both constants 25 and 13 are sharp, even counting only
+regular images with beta strictly below 1. Here beta=1 is an auxiliary
+endpoint. Neither threshold is asserted uniform over noncompact families.
+
+The point of the first bound is uniformity even across caustics of both
+binaries and for moving, possibly divergent sources. No reflection symmetry
+is needed. This differs from the fixed-witness neighborhood in issue 2674
+and the perpendicular centered family of issue 2874. The product idea is
+related to Keeton, Lundberg and Perry (arXiv:2302.11735, Theorem I.3);
+we need an upper bound, not just continuation of regular images.
+
+Local counting convention. Complexify each complex variable by adjoining
+an independent partner for its conjugate and include both each equation
+and its conjugate, conjugating coefficients as well. Work only near
+physical points in pole-free charts. An isolated holomorphic zero of
+local degree d admits at most d nearby distinct zeros under small
+holomorphic perturbations. Indeed take a small ball free of boundary
+zeros; the real Brouwer degree is unchanged by uniform small boundary
+perturbations, and the new zero set inside is compact analytic, hence
+finite, with positive local degrees. Nonsingular eliminations preserve
+degree. For triangular blocks (F(u),G(u,v)) with isolated zeros of F
+and G(u0,.) at u0 and v0, the degree is the product: on a small product
+neighborhood freeze u in G by linear homotopy to u0. A zero would already
+require u=u0, so none crosses the boundary. These facts count physical
+zeros from above only; each has its own distinct conjugate lift.
+
+For a binary rational deflection D and finite target c, the map
+L_D(x)=x-conjugate(D(x)) has total complex local degree at physical
+preimages at most five. Indeed with D*(X)=conjugate(D(conjugate(X))),
+eliminate X=conjugate(c)+D(x); then x=c+D*(conjugate(c)+D(x)).
+The right hand side is a degree-four rational map on the sphere (both
+residues are nonzero and poles distinct), so its fixed point equation
+has degree at most five in the finite chart and is not an identity.
+At physical points all substitutions are regular, including at critical
+images.
+
+Bounded sources. In a sequence with data in K, beta tending to 1 and
+w bounded, pass to limiting parameters and source. Use the equivalent
+second equation
+
+    y-(1-beta)z-beta conjugate(S(y))=beta w.                 (1)
+
+No sequence of images can have z tending to infinity, since then y=z+o(1)
+and w=z+o(1). Thus y stays bounded by (1), which also excludes its poles;
+the first equation excludes poles of z. At beta=1 the system is triangular:
+L_S(y)=w and L_P(z)=y. The sum of local degrees is at most 5 times 5 by
+the preceding argument. All images eventually lie in the chosen disjoint
+local neighborhoods, or a subsequence outside would give another physical
+limit. Thus even 26 images along such a sequence are impossible.
+
+Divergent sources. Fix b>0 and take any sequence with |w| tending to
+infinity and beta in [b,1]. Pass to converging lens data and beta, and put
+t=1/w. In the charts below limits use those limiting data. All chart
+equations include their conjugates, and extend holomorphically in the
+independent variables near the specified limits. The parameter partner
+of t is its actual conjugate.
+
+1. If y stays bounded then z stays bounded by the first equation.
+Consequently z stays off its poles and (1) forces y toward some B_k
+after subselection. Use q=(conjugate(y)-conjugate(B_k))/t, so
+y=B_k+conjugate(t) conjugate(q). Multiplying (1) by t gives
+
+    t[y-(1-beta)z-beta conjugate(S_rest(y))]-beta N_k/q=beta,
+
+where the indicated pole is omitted. Thus q tends to -N_k. The limiting
+q equation is simple and the other block is z-beta conjugate(P(z))=B_k,
+of total local degree at most five per k. This costs at most ten.
+
+2. If y diverges and z stays bounded, (1) gives ty tending to beta,
+and z must approach some A_j. Set Y=ty and
+p=(conjugate(z)-conjugate(A_j))/t. The first equation becomes
+
+    Y=t[z-beta conjugate(P_rest(z))]-beta M_j/p,
+
+so p tends to -M_j. Equation (1) multiplied by t uses
+conjugate(S(y))=sum N_k conjugate(t)/(conjugate(Y)-conjugate(t) conjugate(B_k)).
+At t=0 it reads Y=beta. The resulting triangular zero is simple per j,
+costing at most two.
+
+3. If z diverges, y=z+o(1) and w=z+o(1). Use Z=tz, Y=ty.
+The first and original source equations multiplied by t reduce at zero
+to Y=Z and 1=Z, a single simple zero by the same reciprocal formulas.
+
+All alternatives are subsequentially exhaustive. For example, given
+14 distinct images per source, label them and take common subsequences
+on the sphere for both coordinates of every label. In each case the
+rescaled limits just proved place every label in a local degree budget;
+the charts are injective for nonzero t. This contradicts 10+2+1=13.
+Combining this with the bounded-source argument by contradiction proves
+both uniform assertions.
+
+Sharpness. Take P(z)=z/(z^2-a^2), a=1/2. At target zero the images
+0, +/-sqrt(1+a^2), +/-i sqrt(1-a^2) are regular: |P'| there is
+1/a^2, 1+2a^2 and |1-2a^2| respectively, and the determinant is
+1-|P'|^2. Hence every target sufficiently close to zero has five
+regular preimages. Set S(y)=s P(y/s) for fixed sufficiently small
+positive s (masses s^2/2 each). For w=0 and beta=1 the five scaled
+second-plane images all lie in that target neighborhood, yielding
+25 regular pairs. They persist for beta just below 1. The two B_k
+also lie in the neighborhood, so for fixed beta sufficiently near
+1 from below the two limiting first-plane equations in case 1 each
+have five regular images. All thirteen limiting chart zeros then
+persist for sufficiently large |w| by the real implicit function
+theorem. They are distinct by the limits and pole labels. For nonzero
+t the chart transformations and equation scalings are invertible;
+eliminating y by the first equation has identity y block, so regular
+pairs give regular images in the required two-real-dimensional sense.
+
+This leaves Jung's global 31 versus 33 question (doi:10.5281/zenodo.25340120,
+section 5, item 1) open. In particular a sequence with 33 images and
+beta tending to 1 must leave every compact set of admissible lens data,
+even after any choice of common translations, rotations and changes of
+length unit (with masses scaled as length squared).
