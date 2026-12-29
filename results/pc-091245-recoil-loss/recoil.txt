@@ -1,0 +1,215 @@
+Low-storage exclusion for diurnal recoil, uniform in the store spectrum
+
+PC-91245, partial result. In the notation of Zhang and Cui [1],
+there exists an absolute B_*>0 such that
+
+    0<B<B_*,   A >= 256 B/log(1/B)   imply   J<J_0(B).       (1)
+
+Thus along any enhancing sequence with B tending to zero, A/B must
+tend to zero, even allowing the number and rates of stores to vary.
+The logarithm is natural. No numerical value of B_* is claimed.
+This leaves smaller losses and does not decide the general question.
+The proposal reports a central band; [2,3] give high-storage and
+large-loss restrictions. I use the odd-part method of [2, Sec. 3]
+but not any interval certificate. The key here is to control the
+variation of temperature in the wrong direction on each half-cycle.
+
+1. Setup and the reference
+
+Use period averages < >, normalized L^p norms, and unnormalized
+integrals for variation. Write q=max(cos t,0), Q=q^(1/4),
+D=d/dt, P f=f-<f>, a_j=g_j/(1+r_j^2), so
+
+    A=sum a_j,    B=c+sum a_j r_j,
+    Y=cD+sum g_j(I-H_j),    H_j=r_j/(r_j+D).
+
+H_j averages past translates with exponential density r_j exp(-r_j s)
+on s>=0. The periodic solution satisfies YT+T^4=q, U_j=H_j T.
+The unit cube is forward invariant, so the period map has a fixed
+point by Brouwer. Subtracting two nonnegative periodic solutions,
+testing each nodal heat balance by the nodal difference (store
+capacity g_j/r_j), and integrating gives zero summed edge squares
+and zero quartic monotonicity term. This proves uniqueness. The
+same applies to B S'+S^4=q. Both fourth-power means equal 1/pi.
+Solutions are C^1 with Lipschitz derivatives for each finite system.
+
+Testing the first harmonic gives exactly
+
+ J/B=<T cos t>-(A/B)<T sin t>,    J_0/B=<S cos t>.
+
+Put C_0=<Q cos t> >= <q^2>=1/4. Then
+
+                 J_0/B=C_0+O(B^(1/3)).                       (2)
+
+Indeed differentiating the scalar equation and testing by sign S'
+gives integral |(S^4)'| <= integral |q'|=2. Also S' changes from
+positive to negative at most once on [0,pi] and from negative to
+positive at most once on [pi,2pi], with no reverse changes there:
+use the integrating factor for B(S')'+4S^3 S'=q'. Hence S has
+bounded total variation. On daylight q|S-Q|<=|S^4-q|=B|S'|
+by the quartic secant, and at night u after sunset S<=(B/(3u))^(1/3)
+by direct integration. This proves (2).
+
+2. A sign-sensitive bound for the sine penalty
+
+Write Y=R+K for its symmetric and skew parts. On harmonic n,
+
+ R_n=sum g_j n^2/(r_j^2+n^2),   K=D F,
+ F=c I+sum g_j r_j (r_j^2-D^2)^(-1).
+
+On odd functions R>=A I in quadratic form. Let T_e,T_o be the even
+and odd parts under t -> -t, and l the quartic secant between T(t)
+and T(-t), using the derivative at equality. Put d=min T. Then
+
+ (R+l)T_o=-K T_e,   l>=4d^3,   p=(R+l)^(-1) sin t.
+
+On 0<t<pi one has
+
+              0<=p<=sin t/(A+4d^3).                           (3)
+
+Indeed G_j=(r_j^2-D^2)^(-1) on odd functions is the Dirichlet
+inverse on (0,pi), positivity preserving by the maximum principle,
+with sup norm <=1/r_j^2. Since R=sum g_j(I-r_j^2 G_j), solving
+for p by iteration with diagonal l+sum g_j is a positive contraction
+when d>0 (shown below for A>0). The upper test follows by applying
+R+l to the proposed majorant. Also F preserves half-interval
+positivity on odd functions and F sin t=B sin t. Consequently
+
+ 0<=F p/B<=sin t/(A+4d^3)   on (0,pi).
+
+For W the total wrong-way variation
+
+ W=integral_0^pi (T')_+ dt + integral_pi^{2pi} (-T')_+ dt,
+
+self-adjointness and parity give
+
+ -(A/B)<T sin t>= A <(F p/B) T'> <= A W/[2 pi (A+4d^3)].     (4)
+
+The upper estimate needs no sign assumption on T_o. In particular
+for A>=4 the differentiated equation tested on T' gives
+(A+4d^3)||T'||_2<=||q'||_2=1/2. Thus
+<T cos t>=-<T' sin t> <=1/(2 sqrt(2) A), W/(2 pi)<=1/(2A).
+Their sum is below 1/4 for A>=4, sufficient by (2).
+
+3. Uniform control of the reversed variation
+
+Now take 256 B/log(1/B)<=A<=4 and B tending to zero. All constants
+below are absolute unless a dependence is indicated. At least A/2
+of the a_j weight has r_j<=2B/A. The periodic exponential kernel
+on [0,2pi] is bounded below by exp(-2 pi r_j)/(2 pi), and
+<T> >= <T^4>=1/pi. At a minimum of T every U_j>=d. Keeping only
+the indicated rates, whose total conductance is at least A/2, gives
+
+ d^4 >= (A/2)(exp(-4 pi B/A)/pi-d)_+.
+
+In particular d>0. For a sharper bound use the same kernel lower
+bound on T-d, whose mean is >=1/pi-d. If d<=1/(2pi) this gives
+d^4 >= A exp(-4 pi B/A)/(4 pi); otherwise use A<=4. Hence
+
+ d^4 >= C A exp(-4 pi B/A) >= C A B^0.05,
+ d^4 >= C' B^1.08,     B/d^3=O(B^0.19).                      (5)
+
+Here C,C'>0 may decrease, since 4 pi/256<0.05 and
+1/log(1/B) dominates B^0.03.
+
+We first justify an absolute positive lower bound for T near noon.
+The shift estimate |T(t+h)-T(t)|<=|h|^(1/4) follows at a positive
+maximum of the difference: Y of the difference is nonnegative
+there, and the quartic difference dominates the fourth power of
+the difference. Interchange the two translates for the other sign.
+If A stays bounded away from zero the minimum estimate suffices.
+If A tends to zero, then T tends uniformly to Q: by equicontinuity
+take a uniform subsequential limit and test the equation against
+smooth periodic functions. The terms with r_j<=1 have summed
+conductance <=2A, while for r_j>1 use
+g_j(T-U_j)=(g_j/r_j)U_j' and sum g_j/r_j<=2B over these rates.
+Thus YT tends weakly to zero, identifying the only possible limit.
+This subsequence argument proves the asserted uniform lower bound
+on, say, [-pi/4,pi/4].
+
+Testing the differentiated equation by T' also gives
+<4T^3 (T')^2> <= <q'T'> <= C by integration by parts against
+the bounded-variation function q' and 0<=T<=1. Thus on [0,e]
+the variation is O(sqrt(e)) for 0<e<pi/4.
+
+Let V be the total variation of T over a period. Keep only fast
+stores (r_j>1) in the following energies:
+
+ E_+ = c (T')_+ + sum_{fast} (g_j/r_j)(U_j')_+,
+ E_- = c (-T')_+ + sum_{fast} (g_j/r_j)(-U_j')_+.
+
+On any interval where q'<=0,
+
+        E_+' + 4 T^3 (T')_+ <= 2B   a.e.
+
+This follows by differentiating the nodal equations, multiplying
+by indicators of positive derivatives and summing: each fast edge
+contributes -g_j(T'-U_j')(1_{T'>0}-1_{U_j'>0})<=0. The remaining
+terms cost at most sum_{slow} g_j |U_j'|<=2B since |U_j'|<=r_j
+and g_j<=2a_j for r_j<=1. For q'>=0
+the corresponding statement holds for E_-. Furthermore
+
+             integral (E_+ + E_-) dt <= 3 B V
+
+by integral |U_j'|<=V (averaging translates) and the fast capacity
+bound above.
+
+Choose s in [0,e] with truncated E_+(s)<=3BV/e and u in
+[pi,pi+e] with truncated E_-(u)<=3BV/e. On [s,u] we have q'<=0
+because the night extends to 3pi/2, and on [u,2pi] we have q'>=0.
+Thus the positive variation on the first and the negative variation
+on the second are together O(B(1+V)/(e d^3)). Each interval's
+total variation is at most one plus twice the controlled variation
+there. Including [0,s] gives
+
+        V <= 2 + O(sqrt(e)) + O(B(1+V)/(e d^3)).
+
+Take e=B^0.12. By (5) the last coefficient is O(B^0.07), so V=O(1).
+The negative variation on [pi,u] is bounded by the positive
+variation there plus |T(u)-T(pi)|. To avoid any loss from that
+last difference, choose instead u in [pi-e,pi] and apply the same
+two estimates. Together the two choices cover all required signs:
+use the first for [s,pi] and the second for [pi,2pi]. Therefore
+
+                  W=O(B^0.06).                               (6)
+
+4. Strict comparison
+
+First consider any sequence with A tending to zero in the range
+of Section 3. The sine penalty in (4) is bounded above by
+O(d B^0.01)=o(d) by (5)-(6). On the day use q|T-Q|<=|YT|,
+and estimate ||YT||_1=O(A+B) by the slow conductance bound and
+the fast capacity bound times V. At night T>=d. Hence
+
+              <T cos t> <= C_0 - d/pi + O(A+B).
+
+Here A+B=o(d): for A>=B use d^4>=C A exp(-4 pi), and for A<B
+use (5). Also B^(1/3)=o(d) by (5). This proves strict loss
+eventually by (2).
+
+Finally suppose A tends to a positive a<=4. Along a subsequence
+T converges uniformly to H by the same shift estimate. The limiting
+equation is
+
+               H^4+a(H-<H>)=q.
+
+Indeed for slow stores ||U_j-<T>||_infty<=2 pi r_j by the derivative
+bound and equality of means; replacing g_j by a_j costs at most
+sum_{slow} a_j r_j^2<=B. The omitted fast a_j sum is <=B and fast
+fluxes vanish weakly as before. Thus H is constant, say h, at night
+and H>=h on the day. For q>0,
+
+      q=H^4-h^4+a(H-h) > (H-h)^4.
+
+Consequently <H cos t>=<(H-h)q> < C_0. The possible adverse sine
+term tends to zero by (4),(6). This again gives eventual strict
+loss. Any violating sequence B -> 0 would have a subsequence in
+one of the cases just treated, proving (1).
+
+References (OpenRSI-Foundation/physics-commons)
+[1] X. Zhang and Z. Cui, proposal 11141 and linked proof.
+https://github.com/OpenRSI-Foundation/physics-commons/issues/11141
+[2] D. Titov, submission 12184, especially Sections 2-3.
+https://github.com/OpenRSI-Foundation/physics-commons/issues/12184
+[3] Submission 12272, high-inertia and large-loss exclusions.
+https://github.com/OpenRSI-Foundation/physics-commons/issues/12272
