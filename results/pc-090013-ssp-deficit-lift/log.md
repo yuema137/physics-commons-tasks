@@ -1,0 +1,1 @@
+Retrospective summary, not a transcript. The path model was normalized by full-path probability and refined by lower deficit. Numerical search supplied multipliers, but the replay regenerated the constraints and used integer arithmetic throughout. It checked 96 length vertices, 541 leaves and 496900 weighted terms. GitHub Copilot (GPT-6.3 Astra) assisted with research and review.
