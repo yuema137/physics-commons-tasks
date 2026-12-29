@@ -1,0 +1,211 @@
+The positive kinetic plateau of the four-point hard-sphere integral
+
+Partial result for https://github.com/OpenRSI-Foundation/physics-commons/issues/5806 .
+Use exactly its infinite-volume equilibrium, Palm tag, units and D2.
+Set a=8 sqrt(pi)/3. Then
+
+   lim_{s -> infinity} lim_{n -> 0} n^3 D2(n,s/n) = B > 1/(25 a^3).    (1)
+
+In particular there are S finite and H(n) -> infinity such that
+for every sufficiently small n and ALL S <= nt <= H(n),
+
+                   D2(n,t) >= 1/(50 a^3 n^3).                       (2)
+
+This is the opposite sign to the proposed eventual divergence. If
+even the negative-sign Milestone 2 holds, then for each such n there
+is a later zero, the first zero after S/n has n times its time tending
+to infinity, and a contribution of at least 1/(50 a^3 n^3) in absolute
+value with negative sign must accumulate outside the kinetic simplex
+nt_3<=H(n) by that zero. No particular rate for H(n) is asserted.
+
+Comparison. Van Beijeren, Lanford, Lebowitz and Spohn (1980), Theorem
+3.2, eq. (3.9) and the unbounded-region remark before it,
+https://doi.org/10.1007/BF01008050
+https://people.math.harvard.edu/~knill/history/lanford/papers/LanfordBeijerenLebowitzSpohn.pdf
+give the fixed kinetic time self correlation, not a sign estimate for
+the limiting fourth-order transport coefficient. De Schepper, van
+Beyeren and Ernst (1974), https://doi.org/10.1016/0031-8914(74)90290-0 ,
+eqs. (2.17),(4.29), predict a negative divergent correction in another
+order of limits. Here the exact kinetic coefficient is bounded from
+below, including the connected subtraction and the error of inverting
+the full collision operator. No closure or Sonine truncation assumption
+is used. This does not settle any of the fixed-density milestones.
+
+1. Transfer without a four-time convergence hypothesis.
+
+By symmetry of the three integration variables and multilinearity,
+
+  n^3 D2(n,s/n) = cum(v_x(0),Y,Y,Y)/6,  Y=n integral_0^{s/n} v_x(u)du.
+
+Thus only initial velocity and final displacement are required. Rescale
+space and time by epsilon=z(n), the activity: the scaled diameter is
+epsilon, the activity epsilon^(-2), the density n/epsilon^3, and
+n/epsilon -> 1. This is the unit collision prefactor in (3.9) above.
+By the Campbell formula the same-particle correlation there, divided
+by the scaled density, integrates tests of initial and final phase
+points against Lebesgue initial position and the Palm law of the
+initial velocity, displacement and final velocity. Dividing by activity
+instead gives the same limit. Products of compactly supported continuous
+tests suffice by uniform approximation on compact sets, with the
+initial position cut off by a nonnegative function of integral one.
+Tightness follows from the Gaussian marginals and the L^p bound
+||integral_0^s v_x||_p <= s ||v_x(0)||_p in scaled time, also for
+the other components. Hence the theorem transfers the needed moments
+by uniform integrability to the stationary Rayleigh-Boltzmann velocity
+process with generator L_s of the question. The same bound on increments
+permits replacing epsilon by n in both time and displacement, and gives
+local uniform convergence of the cumulants in s by equicontinuity.
+
+Here is detail on identifying the thermodynamic-limit prescription
+with the regular flow of Alexander (https://doi.org/10.1007/BF01608728).
+Work at fixed sufficiently small unscaled activity and any fixed finite
+unscaled duration T before taking the kinetic limit. Couple equilibrium
+in large reflecting cubes and in space to agree initially in a ball of
+radius R with probability approaching one, taking cube size to infinity
+first. For fixed R local total variation convergence follows from
+low-activity finite-volume convergence (or DLR uniqueness and the
+bounded hard-core conditional densities: in a fixed ball the conditional
+factorial density is z^k times the compatibility indicator divided by
+the local partition function. This is bounded and continuous in exterior
+data off contacts and boundary hits, null by absolute continuity; the
+partition function is continuous there by dominated convergence. Local
+weak convergence by uniqueness thus gives convergence of the averaged
+densities for a.e. interior tuple and then in L^1). Match marks as well.
+
+Divide T into O_T(log R) slabs of length at most 1/log R. Except with
+probability o(1), in both flows every path visiting the radius R ball
+moves by less than one from its slab-start position throughout that
+slab. Indeed failure entails a subpath of length at least 1/2 inside
+the radius R+3 ball (use the visit point, or the first crossing from
+outside). At least 1/4 of that length is at speeds above (log R)/4.
+Expected total such fast length is at most C T (R+3)^3 z times the
+Gaussian first-moment tail by invariance and the one-point bound.
+At each slab start every distance-3 graph component meeting the radius
+R/2 ball has diameter O(log R) with probability 1-o(1), simultaneously:
+the expected count of ordered distinct chains of k links starting
+there is at most C R^3 z (z |B_3|)^k by the factorial density bound
+z^(k+1), and k can be a sufficiently large multiple of log R. These
+estimates hold in both ensembles. Components relevant in the interior
+therefore evolve as isolated finite systems in that slab, since every
+collision there requires initial distance <=3. Starting with agreement
+on the radius R/2 ball one loses at most O(log R) of agreement radius
+per slab, including a unit buffer for arrivals. This leaves agreement
+on any fixed compact region for the whole duration, with probability
+tending to one. The number of particles in compact initial support
+is bounded by packing, so the same-particle tests have the claimed
+thermodynamic limit. This argument needs no estimate uniform in T.
+
+2. The connected kinetic integral.
+
+Write X=v_x, L=-L_s, P_t=exp(-tL), Q for projection off constants,
+chi=L^(-1)X and d=<X,chi>, all in Gaussian L^2. In the limiting process
+the ordered four times have gaps r,s,t>=0. After the nearest-pair
+subtraction the fourth moment becomes
+
+              <Q(X P_r X), P_s Q(X P_t X)>.
+
+This follows by the Markov property and reversibility. It is absolutely
+integrable: use the gap in s and Holder in the other factors with
+||P_r X||_4 exponentially decaying by interpolation between L^2 decay
+and L^8 contraction. For C(t)=<X,P_t X>, the other two products are
+C(r+s)C(s+t) and C(r+s+t)C(s). Their integrals sum to d ||chi||^2:
+in the two correlation arguments u,v the first weight is min(u,v),
+the second (u-v)_+, summing to u. Now integrate over all gaps by
+dominated convergence as the simplex grows. This gives
+
+       B=<Q(X chi), L^(-1) Q(X chi)> - d ||chi||^2.             (3)
+
+The strict sign does not follow from positivity of an inverse alone.
+
+3. Coercivity and a one-test lower bound.
+
+Normalize A=L/a and h=A^(-1)X. The gap of A is at least 1/3. Indeed
+in a uniform random direction theta a collision replaces the component
+u along theta by an independent standard normal w, with rate factor
+2 pi |u-w| after antipodal pairing. In the Dirichlet form at fixed
+transverse velocity, center the test in u. The cross integral with
+kernel |u-w| is nonpositive on centered functions by the representation
+as the integral of squared differences of half-line indicators. The
+diagonal frequency E_w |u-w| is >=sqrt(2/pi). Hence L dominates
+2 pi sqrt(2/pi) times the average conditional variance form. On Hermite
+chaos of degree k>=1 conditional expectation onto the transverse plane
+acts by (I-theta tensor theta) to tensor power k (expand the Gaussian
+exponential). This projection is dominated by the one on the first
+factor only, whose average is 2/3 times identity. Thus the normalized
+gap is >=sqrt(2)/4>1/3.
+
+Use the trial X^2-1 in the first term of (3). Its A-energy is 14/5.
+Indeed at fixed center velocity c=(v+w)/2 and relative speed R=|v-w|,
+the outgoing relative direction is uniform independent of the uniform
+incoming direction at total rate pi R. The angular variance of X^2
+is c_x^2 R^2/3 + R^4/180. Average using E c_x^2=1/2,
+E R^3=32/sqrt(pi), E R^5=384/sqrt(pi). Therefore
+
+ a^3 B >= (5/14)<X^3-X,h>^2 - <X,h> ||h||^2.                 (4)
+
+4. An exact residual certificate for h.
+
+Run python3 -I -B kinetic787.py (standard library only; SHA256
+198a9a5af659667a76ea4b0ea378db4bcb256630bb91ab38426a4feddcf184c6).
+Here are the derivation and the infinite tail estimate. Write E_u(v)
+=exp(u dot v-|u|^2/2). Use polynomials P_j defined by
+<E_u,P_j>=u_x |u|^(2j), i.e. the Wick versions of X|v|^(2j).
+They span the x component of rotation-equivariant vector functions:
+on each chaos the vector polynomial in u must be parallel to u and
+homogeneous, hence a multiple of u |u|^(2j). This suffices by rotational
+invariance of A. For l=2j+1,
+
+   P_j=l!(l+2) [s^l] E_eta eta_x E_{s eta},
+   ||P_j||^2=l!(l+2)/3,
+
+where eta is uniform on the sphere. Both follow by pairing first
+with E_u and then with P_j. In particular P_0=X, P_1=X(|v|^2-5).
+
+For u=r e_x, w=s eta, U=u dot theta, W=w dot theta, direct Gaussian
+tilting in the directional replacement formula gives
+
+ <E_u,A E_w> = (3/2) exp(u dot w)
+       E_theta [F(U+W)-exp(-UW) F(U-W)],
+ F(t)=E|N(t,2)|/(2/sqrt(pi))
+     =sum_{j>=0} (-1)^(j+1) t^(2j)/[(2j-1)4^j j!].
+
+The gain lacks the shared longitudinal covariance, explaining exp(-UW);
+the series follows by differentiating twice. Consequently entry(i,j)
+in the script is the P_i coefficient of A P_j: extract r^(2i+1)s^l,
+multiply by l!(l+2) eta_x and average. If p powers come from the outer
+exponential, q=2i+1-p and r'=l-p, the angular factor is the expectation
+of theta_x^q (eta dot theta)^r' eta_x^(p+1). Conditional on independent
+uniform [-1,1] variables x=theta_x,z=eta dot theta, write
+eta_x=xz+sqrt((1-x^2)(1-z^2)) cos(phi), phi uniform on the circle.
+This gives exactly angle() by binomial expansion.
+
+The script solves the seven projected equations for H=sum b_j P_j,
+0<=j<=6. It sums the squared residual in modes 7 through 79. For
+i>=80 major=True instead bounds each angular factor by one and takes
+absolute values before summation. In each term with k powers from
+exp(-UW) (also k=0 for the loss), the series index J=i+j+1-p-k
+is >=i-12, p+k<=l<=13. Going from i to i+1 the absolute F coefficient
+ratio including the binomial is at most (10/9)^2/[4(i-12)]:
+the binomial lower index is fixed <=13 and both successive ratios
+are <=10/9 since 2J>=136. The norm-squared ratio is (2i+2)(2i+5).
+Thus consecutive squared majorants have ratio at most
+[(165/272)(10/9)^2]^2<4/5, justifying five times row 80.
+
+The rational checks give ||AH-X||<1/600, hence ||H-h||<1/200,
+and ||H||<11/10. By equivariance <X^3-X,H>=2b_0+6b_1 and the
+projection of X^3-X on this sector has norm sqrt(4+36/10)<3.
+Thus subtract 3/200 from the positive trial pairing before squaring.
+Use b_0+1/200 and ||H||^2+2(11/10)/200+1/200^2 as upper bounds
+for the two factors of the subtraction in (4). The script checks
+their resulting difference from the positive term is strictly above
+1/25 with rational arithmetic. This proves (1).
+
+Finally choose S so the kinetic integral exceeds 3/(100 a^3) for all
+s>=S. Local uniform convergence on [S,S+j] for each positive integer
+j yields decreasing thresholds n_j tending to zero below which (2)
+holds on that interval. Take H(n)=S+max{j:n<n_j} for n<n_1 here
+(the thresholds may all be chosen below the problem's density cutoff).
+Continuity and eventual negativity give the stated zero and cancellation
+by subtraction of the two nested simplex integrals. This argument
+does not give a power-law window or justify passing the kinetic limit
+through the fixed-density long-time limit of the question.
