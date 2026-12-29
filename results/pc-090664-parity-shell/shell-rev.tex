@@ -1,0 +1,263 @@
+\documentclass{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,d}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\R}{\mathbb R}
+\title{A shell bound for the many-body parity gap of a dilute attractive gas}
+\author{}\date{}
+\begin{document}
+\maketitle
+For a class of fixed potentials described below and Dirichlet
+boundary conditions in the
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/5231}{question},
+write $k=k_F=(3\pi^2\rho)^{1/3}$. I obtain for all sufficiently
+small $k$, with constants allowed to depend on the fixed potential,
+\[
+ -C k^{5/2}\le\liminf G_{N,L}\le\limsup G_{N,L}\le C k^{8/3},
+ \qquad
+ G_{N,L}=\tfrac12(E_{N+1}+E_{N-1}-2E_N).
+ \tag{1}
+\]
+Here $E_n$ is the exact ground energy in the same cube,
+and the limits have $N$ even, $L\to\infty$, $N/L^3\to\rho$.
+In particular $\Delta/E_F\le C k^{2/3}$.
+I also get a zero-temperature bound on pair occupation:
+$\limsup\|\Gamma^{(2)}\|/N\le C\sqrt k$, with pair trace
+$\binom N2$. These are partial results: they give neither a
+positive gap nor exclusion of pair order at fixed density, and
+do not reach the exponential scale or the Gor'kov--Melik-Barkhudarov
+correction. No quasi-free ansatz is imposed on the minimizing state.
+
+\section{A bound for close particles}
+Use $T=\sum_i-\Delta_i$, $X_R$ the number of particles having
+another particle within distance $R$, and $Y_R$ the number of
+unordered pairs within this distance. Here $R$ is fixed.
+We use the fermionic nearest-neighbor Hardy bound, cf.\
+\href{https://arxiv.org/abs/2403.12640}{Frank, Hoffmann-Ostenhof,
+Laptev and Solovej, Section 2.5}. For clarity here is the argument
+needed with two spin states, after zero extension to $\R^3$:
+\[
+ \av{X_R}\le R^2\av{\sum_i d_i^{-2}}\le C R^2\av T ,
+ \tag{2}
+\]
+where $d_i$ is nearest-other distance, infinity if none.
+Color particle labels independently red or blue with equal
+probabilities. For fixed blue positions $b$, put
+$W(x)=\operatorname{dist}(x,\{b\})^{-2}$ and let $r_b$ be one
+quarter the nearest other blue distance. For at least two blue
+points the balls of radii $r_b$ are disjoint. On their inner
+halves apply the ordinary three-dimensional Hardy inequality
+after cutting off in these balls, with gradients bounded by
+$C/r_b$. Consequently as forms
+\[
+ W\le C(-\Delta)+U,\qquad
+ \int U^{5/2}\le C\sum_b r_b^{-2}.
+\]
+Indeed take $U$ to be the cutoff errors $C r_b^{-2}$ on the
+balls plus $W$ outside the inner halves; for the latter integrate
+$|x-b|^{-5}$ outside each half-ball in its Voronoi cell.
+One blue point needs only Hardy, and no blue points give zero.
+For arbitrarily small $\delta>0$, apply the standard
+three-dimensional Lieb--Thirring bound on the negative trace
+of $-\Delta-\delta U$ to the red fermions, including spin
+degeneracy two. This bounds the conditional expectation of
+$\sum_{\rm red} W$ by $(C+\delta^{-1})$ times red kinetic
+energy plus $C\delta^{3/2}\sum_b r_b^{-2}$, with the last term
+multiplied by the conditional squared norm if unnormalized.
+Integrate and average the coloring. Each particle is red with
+a nearest neighbor blue with probability $1/4$, and
+$\sum_b r_b^{-2}\le16\sum_i d_i^{-2}$. Absorb for small $\delta$.
+All inverse-square expectations are finite at fixed particle
+number by ordinary pair Hardy.
+
+The important refinement uses only kinetic energy \emph{above}
+a cutoff. For $P=\mathbf1_{-\Delta\le4k^2}$ in the cube including
+spin, $Q=1-P$, one has
+\[
+ \av{X_R}\le C_R\left(\av{d\Gamma(Q(-\Delta))}+Nk^3\right).
+ \tag{3}
+\]
+Here $d\Gamma$ denotes summation over particles. To prove this,
+embed each particle isometrically by $f\mapsto(Pf,Qf)$ into
+two channels. In the embedded state the expected number with
+a neighbor, ignoring channels, is at least $\av{X_R}/4$.
+Indeed change channel basis to the sum and difference divided
+by $\sqrt2$. This leaves the position observable unchanged.
+In the sum channel the map is $f\mapsto f/\sqrt2$ and in the
+difference channel it is the unitary $P-Q$ divided by $\sqrt2$.
+Counting only sum-channel particles with a sum-channel neighbor
+thus amounts to independently retaining labels with probability
+$1/2$: for each specified retained subset integrate out all
+discarded variables by unitarity. Each original nonisolated
+particle is counted with probability at least $1/4$.
+
+Return to the $P,Q$ channels. High particles with a high
+neighbor cost at most $C_R$ times high kinetic energy by (2)
+in each channel-number sector, conditioning on the low particles.
+All other contributions are bounded by twice the number of pairs
+with a low member. Their expectation is $O_R(Nk^3)$: fixing
+one particle leaves the other low particles antisymmetric in
+the range of $P$, with one-body density bounded by the spin-summed
+diagonal of $P$. This diagonal is $O(k^3)$ by the Dirichlet
+sine modes (squared amplitudes $\le8/L^3$ per spatial mode and
+at most $C(kL)^3$ modes). This proves (3).
+
+\section{A fixed admissible interaction}
+Choose a real radial nonzero smooth compactly supported function
+$f$ and set $W=-\Delta(f*f)$, so $\widehat W\ge0$ and
+$\int W=0$. Choose $R$ larger than its support radius and
+$B=\mathbf1_{|x|\le R}$. For fixed small $\eta>0$ take
+\[
+ V=\varepsilon W+\eta\varepsilon^2 B
+\]
+with $\varepsilon>0$ fixed sufficiently small. The bounded step
+at $R$ is harmless. With $G(x)=1/(8\pi|x|)$ the zero-energy
+integral equation is $\psi=1-G*(V\psi)$, convergent by the
+Neumann series on the support for small $\varepsilon$. It gives
+\[
+ 8\pi a=\int V\psi=\varepsilon^2
+ \left(\eta\int B-\int W(G*W)\right)+O(\varepsilon^3)<0
+\]
+by choosing $\eta$ first, since the second integral is strictly
+positive by Fourier transformation. A decaying zero-energy
+solution would satisfy the homogeneous equation (subtract the
+Newton potential and use Liouville), hence vanishes. The same
+argument excludes a zero eigenstate.
+
+Writing $\mathcal V=\sum_{i<j}V(x_i-x_j)$, positive type applied
+only to the nonisolated particles gives pointwise
+\[
+ \mathcal V\ge-\tfrac12\varepsilon W(0)X_R+\eta\varepsilon^2Y_R .
+ \tag{4}
+\]
+Indeed all omitted interactions of $W$ vanish, and its full
+double sum including the diagonal on the retained set is
+nonnegative. This proves classical stability. By (2),
+$H\ge T/2$ for small $\varepsilon$, uniformly in particle number
+also in free space. Thus there are no negative-energy clusters
+or zero-energy bound clusters, the breakup threshold being zero
+by separated packets. For the two-body spatial operator the same
+bound follows from ordinary Hardy independently of spin. Positive
+two-body eigenvalues are excluded as well: outside the support
+each radial partial wave is a linear combination of free spherical
+waves, none square integrable at infinity unless zero, and radial
+ODE uniqueness then applies.
+There is no self-bound liquid in the dilute limit: Lieb--Thirring
+gives a lower bound $c\int n(x)^{5/3}\dd x$ for the energy
+with spatial density $n$. In particular a nonvanishing fraction
+of the mass in regions of fixed positive mean density costs a
+positive energy per particle by Jensen, while the dilute trial
+energy per particle tends to zero. The bound applies also to a
+droplet confined in its own box, independently of its location.
+Even without fixing a droplet location, for every fixed distance
+$R'$ the fraction of nonisolated particles tends to zero in
+expectation by (2) and $\av T/N=O(k^2)$ below. Thus a randomly
+translated positive-density liquid containing a positive mass
+fraction is excluded too: in a cube of volume $O(N)$ at most
+$O(N/(R')^3)$ particles can be isolated by packing, for large $N$.
+
+\section{Excitations and pair occupations}
+Let $T_0$ be the sum of the lowest $N$ free eigenvalues including
+spin, and $\mathcal E=\av T-T_0$ in any ground state.
+Below, estimates are uniform for all sufficiently large boxes
+at each fixed small $k$ along the specified sequences, also for
+$N\pm1$ with the same $k$. The last occupied free energy $\mu_N$
+tends to $k^2$ by lattice counting. Writing occupations as $n_p$
+and free energies as $e_p$, $\mathcal E$ is the sum of
+$(e_p-\mu_N)n_p$ above the free sea and
+$(\mu_N-e_p)(1-n_p)$ inside it. Hence the high kinetic energy in
+(3) is at most $2\mathcal E$. The free sea trial has
+$\av{Y_R}\le C_R Nk^3$ by the same conditional Pauli bound as
+above, so $E_N\le T_0+C Nk^3$. Insert (3) into (4), reducing
+$\varepsilon$ once more independently of $k$ to absorb the
+excitation term. We obtain
+\[
+ \mathcal E+\av{Y_R}\le C_V Nk^3 .
+ \tag{5}
+\]
+In particular the expected number $D$ of particles above the
+sea, equal to the expected number of holes, is at most
+$C_V N\sqrt k$: within $\sqrt k\,k^2$ of $\mu_N$ use free
+mode counting, outside use (5).
+
+For a unit antisymmetric pair vector let $A$ be its pair
+annihilator, with coefficients of squared sum one over unordered
+mode pairs. Terms with at least one above-sea index have norm
+on the state at most $\sqrt D$: put a high annihilator on the
+right, group by that index, use the CAR norm for each remaining
+linear annihilator, then Cauchy--Schwarz. For the low-low part
+$A_0$, the adjoint similarly costs $\sqrt D$ by counting holes.
+Write $A_0^*=\sum_{i<j}C_{ij}a_i^*a_j^*$ with $C$ extended
+antisymmetrically and $t=\sum_{i<j}|C_{ij}|^2\le1$. The CAR give
+\[
+ [A_0,A_0^*]=t-d\Gamma(CC^*)\ge -t\ge-1,
+\]
+since in an eigenbasis of $CC^*$ each occupation is at most one,
+so $0\le d\Gamma(CC^*)\le\Tr(CC^*)=2t$. Thus for a normalized
+ground vector $\Psi$ we have
+$\|A_0\Psi\|^2\le\|A_0^*\Psi\|^2+1\le D+1$, and hence
+$\av{A^*A}\le(\sqrt D+\sqrt{D+1})^2\le4(D+1)$.
+Taking the supremum gives the stated pair bound.
+
+\section{Adjacent shells}
+For any set $I$ of $m$ free spin modes write $P_I$ for its
+projection and $a_p$ for the annihilators. A useful uniform
+error estimate for both addition and removal is
+\begin{align}
+ (E_{N+1}-E_N)\sum_I(1-n_p)&\le\sum_I e_p(1-n_p)+C\sqrt{Nm}\, k^3,\notag\\
+ (E_{N-1}-E_N)\sum_I n_p&\le-\sum_I e_p n_p+C\sqrt{Nm}\, k^3 ,
+ \tag{6}
+\end{align}
+where we only need $m\le C N$. Indeed use the unnormalized
+trials $a_p^*\Psi,a_p\Psi$ on a ground vector $\Psi$ and sum.
+For the removal interaction term the negative of the error is
+\[
+ \sum_I\av{a_p^*[a_p,\mathcal V]}
+ =\sum_{i\ne j}\av{(P_I)_i V(x_i-x_j)} .
+\]
+This is the one-leg contraction of the two-body operator, by
+the CAR or integration of the removed coordinate. Cauchy--Schwarz
+with weight $|V|$ bounds its modulus by
+\[
+ \left(2\|V\|_\infty\av{Y_R}\right)^{1/2}
+ \left(\sum_{i\ne j}\av{(P_I)_i|V(x_i-x_j)|(P_I)_i}\right)^{1/2}.
+\]
+For each fixed $j$, condition on its coordinate. The other
+particles have one-body matrix bounded by identity, so the
+second squared factor is at most $8Nm\|V\|_1/L^3$ by the mode
+bound. This proves the required estimate by (5).
+For addition commute the extra annihilator across
+$[\mathcal V,a_p^*]$ using the anticommutator. Besides minus the
+conjugate of the preceding term one obtains the direct minus
+exchange contraction with $P_I$ and the one-body matrix.
+Each costs at most $8Nm\|V\|_1/L^3$: for the exchange term
+decompose the one-body matrix into natural orbitals and bound
+the exchanged product by the half-sum of the two direct absolute
+products. This proves (6).
+
+Partition $[k^2/2,3k^2/2]$ into $\lceil k^{-2/3}\rceil$ equal
+energy bins. Each has between constant multiples of $Nk^{2/3}$
+modes for sufficiently large $L$ by the free counting law.
+By (5) the first is more than half occupied and the last less
+than half occupied: wrong occupations there total $O(Nk)$.
+Take consecutive bins where the mean occupation crosses from
+at least half to below half; no monotonicity is needed.
+Use removal in the first and addition in the second. The kinetic
+contributions after division sum to at most twice the bin width,
+and both errors are $O(k^3 k^{-1/3})$. This proves the upper
+bound in (1) directly on the exact energies.
+
+For the lower bound start instead from $N-1$ for addition and
+$N+1$ for removal, ending at $N$ in both cases. Use the energy
+intervals at distances between $A k^{5/2}$ and $2A k^{5/2}$
+above and below $k^2$, respectively. Each has at least
+$c A N\sqrt k$ modes for fixed large $A$ and small $k$,
+and the wrong occupations total at most $C N\sqrt k/A$
+by (5) and $\mu_{N\pm1}\to k^2$. Thus both denominators are
+at least half the corresponding mode counts. The kinetic
+sum is at most $4A k^{5/2}$, the errors $O_A(k^{11/4})$,
+giving the other side of (1). All bins here are fixed before
+taking the thermodynamic limit; only afterwards is $k$ sent to zero.
+\end{document}
