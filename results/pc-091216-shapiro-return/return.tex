@@ -1,0 +1,173 @@
+\documentclass{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\dd}{\,d}
+\title{A uniform high-index velocity difference for Shapiro closures}
+\author{}\date{}
+\begin{document}
+\maketitle
+For the
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/10904}{normalized spacing question}
+write $b=a^2/4$ and $S_k(b)=s_{\ell,k}(2\sqrt b)$, with the spectral
+continuation at zero. For every fixed nonnegative integer $\ell$
+and every fixed $A>0$ I obtain, uniformly for $0\le b\le Ak$,
+\[
+ S_k'(b)-S_{k+1}'(b)=
+ \frac{\log k+O_{\ell,A}(1)}{\pi k^2}\qquad(k\to\infty).
+ \tag{1}
+\]
+Thus the requested derivative in $a$ is negative for all sufficiently
+large $k$ in $0<a\le2\sqrt{Ak}$, since it is $-a/2$ times (1).
+This is partial: it gives no uniform conclusion when $b/k$ grows
+unboundedly or when $\ell$ varies with $k$, and does not handle
+all finite indices.
+
+I use the graph, slope and transport results of Zhang and Cui
+\href{https://github.com/DelicateNorman/josephson-step-spacing/blob/6cc5e7578e7c80cf1ccdcd9f310cd8f5ac30f290/proof.md}{[ZC, Sections 3--5 and 19--22]}.
+In particular their transport uses the isomonodromic flow of
+\href{https://arxiv.org/abs/2308.04310v1}{Glutsyuk, (1.10)}
+and conjugacy preservation in
+\href{https://arxiv.org/abs/2011.07839v5}{Bibilo and Glutsyuk, Lemma 6.7}.
+The prior
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/11836}{partial result}
+includes a Bessel endpoint formula and several certified intervals.
+Here the key is to propagate \emph{two} graph derivatives in a
+coordinate almost preserved at returns, then undo the change of
+frequency. We do not differentiate an asymptotic for the gaps.
+
+\section*{1. Slopes in the return coordinate}
+Put $s=S_k(b)$ and $t=b/s$. The nonzero real square-summable
+solution with $g_0=0$ obeys
+\[
+ g_{n+1}+g_{n-1}=2r_n g_n,\qquad
+ r_n=(n+\ell)/s+t/n .
+\]
+Write $U=\sum(n+\ell)g_n^2$, $V=\sum g_n^2/n$.
+By the slope formula of [ZC], $S_k'=sV/(U+bV)$, so $dt/db>0$.
+The coordinate covers $[0,\infty)$ on each branch since
+$S_k(b)\sim2\sqrt b$ at fixed $k$ by [ZC, Sections 9--12].
+Write $s=X_k(t)$, $P_k=X_k'$, $Q_k=X_k''$. Thus
+\[
+ P_k=s^2V/U,\qquad S_k'(b)=\frac{P_k(t)}{X_k(t)+tP_k(t)} .
+ \tag{2}
+\]
+The graphs are analytic, also near $t=0$.
+
+On every fixed $0\le t\le T$ we first prove $P_k=O_T(\log s)$
+for large $s$ (dependence on $\ell$ suppressed). Fix an integer
+$N>8(T+1)$. For $N\le n\le m=\lfloor s/2\rfloor$, $0\le r_n\le3/4$
+for large $s$, and $\sum_{n=N}^{m-1}|r_{n+1}-r_n|\le1+T/N$.
+The quantity $E_r(x,y)=x^2+y^2-2rxy$ is preserved by
+$(x,y)\mapsto(2rx-y,x)$. On this interval it is comparable to
+$x^2+y^2$ and $|\partial_r\log E_r|\le4$ off the origin.
+Applying these facts successively gives
+\[
+ g_n^2+g_{n-1}^2\asymp_T H:=g_N^2+g_{N-1}^2>0
+ \quad (N\le n\le m).
+\]
+Backward recursion through the finitely many earlier sites also
+gives an upper bound $O_T(H)$ there. Summing pairs in
+$s/4\le n\le s/2$ gives $U\gtrsim_T s^2H$, whereas
+$V\lesssim_T H\log s+U/s^2$ by splitting at $m$.
+This proves the slope estimate.
+Now $X_k(0)=j_{\ell,k}=\pi k+O_\ell(1)$ by the
+\href{https://dlmf.nist.gov/10.21}{fixed-order Bessel zero asymptotic}.
+Since $X_k$ increases, integrating the slope bound gives uniformly
+\[
+ X_k(t)=\pi k+O_T(\log k),\qquad P_k(t)=O_T(\log k).
+ \tag{3}
+\]
+Indeed the bound prevents even doubling over the fixed interval
+for large $k$.
+
+\section*{2. A return asymptotic with derivatives}
+The return theorem of [ZC] starts from $(s,a)$ on branch $k$.
+In the independent variable $\sigma$ solve
+\[
+ u''+\sigma^{-1}u'+\sin u\cos u-
+ \ell^2\sigma^{-2}\sin u/\cos^3u=0,\quad
+ u(s)=0,\quad u'(s)=a/s .
+\]
+At its next zero $\sigma=Y$, $a_1=Y|u'(Y)|$ and
+$(Y,a_1)$ lies on branch $k+1$. Put $Z=a_1^2/(4Y)$.
+The return in coordinates $(s,t)$ satisfies
+\[
+ Y=s+\pi+\pi t/s+s^{-2}F(1/s,t),\qquad
+ Z=t+s^{-2}G(1/s,t),
+ \tag{4}
+\]
+where $F,G$ and their derivatives through order two are bounded
+near $\{0\}\times[0,T]$ for each fixed $T$.
+
+Indeed set $\epsilon=1/s$, $\tau=\sigma-s$,
+$u=2\sqrt{\epsilon t}\,v$. After division the equation is analytic
+in $(\epsilon,t)$ even at $t=0$ by oddness of both nonlinearities.
+It has $v(0)=0$, $v'(0)=1$, and
+\[
+ v''+v=\epsilon[-v'+(8/3)t v^3]+O_T(\epsilon^2)
+\]
+on bounded state sets. At zero parameter $v=\sin\tau$; the next
+zero near $\pi$ is simple and remains first by $C^1$ convergence
+on a fixed interval slightly beyond $\pi$. Analytic dependence
+and the implicit function theorem apply uniformly by compactness.
+For $w=\partial_\epsilon v|_0$ the zero-data forced oscillator gives
+\[
+ w(\pi)=\int_0^\pi \sin r[-\cos r+(8/3)t\sin^3r]\dd r=\pi t,
+ \quad
+ w'(\pi)=\int_0^\pi(-\cos r)[-\cos r+(8/3)t\sin^3r]\dd r=\pi/2 .
+\]
+Thus $Y-s=\pi+\epsilon\pi t+O_T(\epsilon^2)$ and
+$v'(Y-s)=-1+\epsilon\pi/2+O_T(\epsilon^2)$.
+In $Z=t(Y/s)v'(Y-s)^2$ the linear corrections cancel.
+Analytic remainders give (4), including the extension at zero.
+
+\section*{3. Iterating on a bounded strip}
+Set $z_k(t)=Z(X_k(t),t)$, $y_k(t)=Y(X_k(t),t)$.
+Then $X_{k+1}(z_k(t))=y_k(t)$. In the following identities
+$P=P_k(t)$, $Q=Q_k(t)$, $s=X_k(t)$. By (3)--(4),
+\begin{align*}
+ z_k(t)&=t+O_T(k^{-2}),&z_k'&=1+O_T(k^{-2}),\\
+ y_k'&=P+\pi/s+O_T(k^{-2}\log k),\\
+ z_k''&=O_T(k^{-3})Q+O_T(k^{-2}),&
+ y_k''&=(1+O_T(k^{-2}))Q+O_T(k^{-2}\log k).
+\end{align*}
+For instance each $s$ derivative on $s^{-2}G(1/s,t)$ gains a
+power of $s^{-1}$, and the mixed derivative of $\pi t/s$ is
+$-\pi/s^2$. Differentiating the graph identity twice therefore gives
+\begin{align}
+ P_{k+1}(z_k(t))&=P_k(t)+1/k+O_T(k^{-2}\log k),\nonumber\\
+ Q_{k+1}(z_k(t))&=(1+O_T(k^{-2}))Q_k(t)+O_T(k^{-2}\log k).
+ \tag{5}
+\end{align}
+In the second line use
+$Q_{k+1}(z_k)(z_k')^2=y_k''-P_{k+1}(z_k)z_k''$.
+
+For a terminal point in $[0,T]$ apply these estimates on $[0,T+1]$.
+Choose a fixed starting index $k_0$ large enough that all $z_j$
+are increasing there and $\sum_{j\ge k_0}\sup|z_j(t)-t|<1/2$
+on that larger interval. Since $z_j(0)=0$, each inverse step exists
+and the whole chain stays within $[0,T+1/2]$. At $k_0$ both
+derivatives are bounded by compactness. Summing the first line
+of (5) and iterating the second with the convergent product
+$\prod_{j\ge k_0}(1+C_T/j^2)$ proves uniformly
+\[
+ P_k(t)=\log k+O_T(1),\qquad Q_k(t)=O_T(1).
+ \tag{6}
+\]
+
+\section*{4. Comparison at equal frequency}
+Let $b=tX_k(t)\le Ak$. Since $X_k\ge j_{\ell,k}$, these $t$ stay
+in a fixed compact interval. Put $z=z_k(t)$ and define $v$ by
+$v X_{k+1}(v)=b$. From (3)--(4), $zY-b=O_A(1)$.
+The derivative of $w X_{k+1}(w)$ is at least $j_{\ell,k+1}$, so
+$|v-z|=O_A(1/k)$. Equations (4)--(6) now imply
+\[
+ P_{k+1}(v)=P_k(t)+O_A(1/k),\qquad
+ X_{k+1}(v)=X_k(t)+\pi+O_A(k^{-1}\log k).
+\]
+In particular the denominators in (2) at the same $b$ differ by
+$\pi+O_A(k^{-1}\log k)$ and each is $\pi k+O_A(\log k)$.
+Subtracting the two fractions gives (1). Controlling the second
+derivative in (6) is essential here: the return does not land at
+the original frequency.
+\end{document}
