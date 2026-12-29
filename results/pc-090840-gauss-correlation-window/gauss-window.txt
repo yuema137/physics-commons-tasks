@@ -1,0 +1,223 @@
+Uniform weak-electric-coupling limit of spin and bond correlations
+in the Gauss-projected compact square-lattice model
+
+Partial answer to PC-90840
+[1] https://github.com/OpenRSI-Foundation/physics-commons/issues/6364
+[2] https://github.com/OpenRSI-Foundation/physics-commons/issues/8455
+    https://github.com/DavetheSlayer/physics-commons-solutions/blob/2295f611de76396909d03788976190e316b9629c/pc-90840/proof.md
+[3] Macris and Nachtergaele, On the flux phase conjecture at half-filling:
+    an improved proof, https://arxiv.org/abs/cond-mat/9604043
+    (Theorem 1.4 and the square cylinder example).
+
+Theorem. Use the Hamiltonian, physical ground-space trace, C and connected
+B of [1] without any change. Let Cpi and Bpi be the infinite static pi-flux
+Slater answers at the same N, in the notation of [2, Theorem 5]. Put
+
+  t = J^(1/4) + (JN)^(1/3).
+
+For all even N>=2, positive J with t sufficiently small, and every even
+L >= C/t, we have, with absolute constants,
+
+  sup_x ( |C_L(x)-Cpi(x)| + max_jk |B_L,jk(x)-Bpi,jk(x)| )
+      <= C t^(1/12).                                             (1)
+
+Here x ranges over centered representatives of the torus. In particular
+the estimate is uniform in distance, not just for a fixed local limit.
+On every scale R0 <= R <= c t^(-1/48) the spin shell maximum is at least
+c' R^(-4), and throughout 1 <= |x| <= 2c t^(-1/48) both upper bounds
+hold with exponent 4. Constants including R0 are independent of N.
+For example at fixed J'>0 and J=J'/N^2 the window grows at least as
+const(J') N^(1/144), with L allowed to go to infinity first.
+
+Thus the order of taking the physical thermodynamic limit and approaching
+the static answer is controlled for these observables, and any long-range
+order visible in either correlation has amplitude at most C t^(1/12).
+In contrast [2] proves the static answers, a sign law and a conditional
+positive-J reduction requiring Euclidean moment bounds. We do not assume
+any of those bounds. An additive error cannot exclude a small plateau,
+or a crossover to exponential decay, at fixed positive J. Neither the
+Milestone nor the full Task follows.
+
+1. Free comparison energies.
+
+Write e for the infinite pi-flux hopping ground energy per site and
+flavour. In Landau gauge (horizontal links 1, vertical links (-1)^r1)
+the one-particle hopping h has square with symbol
+4(cos^2 k1+cos^2 k2): the two directed-axis hopping sums anticommute.
+Thus on an even m by m periodic square the filled negative sea has
+energy per site e_m=e+O(1/m) by a Lipschitz Riemann sum (bipartite
+spectral symmetry gives -Tr |h|/2). We use m=2 mod 4 to avoid zeros
+when specifying a Slater vector.
+
+For every static link configuration the hopping alone on the full Fock
+space is bounded below by N L^2 (e-C/L). Indeed cut one seam of the
+torus to get the cylinder of [3]. The hopping moduli are constant, the
+circumference even, and the square and winding circuits are exactly
+the basic set in its cylinder example. The spinless half-filled minimum
+is attained with pi plaquettes and canonical winding. Half filling costs
+nothing relative to the unrestricted Fock minimum by bipartite symmetry,
+including possible zero modes. Changing the winding on a seam and closing
+the cylinder to the periodic Landau square costs O(L) in operator norm
+per flavour (flat differences with trivial holonomies are site gauges).
+Sum over flavours. This avoids specifying an optimal torus twist. The
+bound applies fibrewise in the compact angle representation.
+
+2. A physical upper bound without small denominators.
+
+Choose m=2 mod 4 comparable to 1/t, and tile as many full m-squares
+as possible in a rectangular grid. A simple leftover-area estimate
+O(m/L) would not suffice for (1). Instead, partition each coordinate
+into even lengths comparable to m, all 2 mod 4. This is possible for
+L>=C m: choose a number of pieces near L/m with parity L/2 mod 2,
+and divide L among them in lengths 2 mod 4 differing by at most four.
+Use the resulting rectangles. The periodic free energy estimate above
+holds with error O(1/m) on each by the same argument.
+
+Inside a rectangle use a comb tree (all horizontal edges and the first
+column of vertical edges). In additive angles write
+
+  theta_rs = theta^pi_rs + phi_r - phi_s + y_rs  mod 2pi,
+
+where phi_root=0 and y=0 on the tree. The remaining chord variables y
+and nonroot phi are Haar product coordinates by recursive substitution.
+Take the periodic half-filled Landau sea Phi of that rectangle for each
+flavour. Only internal physical edges will be evaluated in it; periodic
+seams are auxiliary. The rectangle wave function is
+
+  exp(i sum_r phi_r (n_r-N/2)) Phi  times  product_chords f_delta(y),
+
+where n_r is total occupation and f_delta is a normalized real even
+smooth packet supported in |y|<delta, of derivative norm O(1/delta),
+delta^2=t. Take the product over rectangles in a fixed fermionic order,
+and constant functions on all crossing links. This is single-valued
+since N is even. Under theta_rs -> theta_rs+lambda_r-lambda_s the
+change of phi is lambda_r-lambda_root in each rectangle and y is
+unchanged. The root term cancels by exact rectangle neutrality.
+Differentiation gives precisely div E=n_r-N/2 on the vector. No
+noncompact photon or soft Gauss penalty has been introduced.
+
+After cancelling the site phases, internal hopping expectations differ
+from their static values by O(t) per edge per flavour since the packet
+average of exp(i y) differs from one by O(delta^2). Internal plaquettes
+cost O(t) above their minimum per flavour by the cosine at pi. Crossings
+and auxiliary periodic seams cost O(1/m) per site per flavour.
+
+For a tree edge the angle derivative of the site phase inserts, up
+to sign, the charge of the subtree cut off from the root. Its squared
+norm is at most C N m^2: the mean vanishes by chiral symmetry (diagonal
+occupation 1/2), and for each independent flavour number variance on a
+set S is Tr P_S(1-P_S)<=|S| with P_S the restricted sea covariance.
+The derivative on the packet product has squared norm O(m^2/delta^2)
+since each chord changes with coefficient 0 or +/-1 and the individual
+packet derivatives are orthogonal by integration by parts. Chord edges
+cost only O(delta^(-2)). Hence the electric cost per site per flavour
+is O(J N m^2 + J m^2/t)=O(t). Altogether
+
+  E_phys/(N L^2) <= e-1/2+C t.
+
+By section 1, nonnegativity of electric energy, and translation invariance
+of the specified trace, this implies
+
+  <|exp(i Theta_p)+1|^2> <= C t,    <H_F>/(N L^2) <= e+C t,        (2)
+
+where H_F denotes hopping alone. Both bounds are for the actual ground
+trace. No vector in the trial family is presumed to describe that trace.
+
+3. Local excitation density in the actual state.
+
+Take a test square of side n=2 mod 4 comparable to t^(-1/4). In the
+angle fibres undo its comb site phases on the fermionic state and
+average the resulting reduced state over angles with their actual
+probability. This defines an ordinary positive CAR state: equivalently
+integrate expectations using the finitely many ground wave functions
+and their squared norms. All spin and bond operators are unchanged
+by the site rotations. Each chord discrepancy exp(i y)-1 is bounded
+in modulus by the sum of |exp(i Theta_p)+1| over at most n plaquettes
+in the single row between that vertical edge and the tree spine, by
+telescoping the unit phases. No choice of small real flux lifts is
+needed, even on rare large-field configurations.
+
+In the rotated state the expectation of ordinary periodic pi hopping
+on the square divided by N n^2 is at most
+
+  e + C(t + n sqrt(t) + 1/n) <= e_n + C/n.                        (3)
+
+Indeed internal physical hopping gives (1-1/n) times the per-site
+torus hopping by translations, removing discrepancies costs at most
+C n sqrt(t) by (2) and bounded fermion operators, and inserting the
+periodic seams costs O(1/n). This works at every square location.
+
+Count particles above and holes below zero in this periodic comparison
+Hamiltonian. Their expected total divided by N n^2 is at most
+
+  C [ (lambda+1/n)^2 + 1/(n lambda) ] <= C n^(-2/3)              (4)
+
+with lambda=n^(-1/3). Indeed the low spectrum |h|<=lambda lies in
+four momentum disks of radius C lambda by the symbol of h^2. All other
+excitations cost at least lambda each in (3), an operator identity
+independent of particle number or quasi-freeness of the rotated state.
+
+4. From density to two separated observables.
+
+For one flavour decompose each site annihilator into its positive
+and negative spectral parts. The positive annihilator and the adjoint
+of the negative part are quasiparticle annihilators d at that site.
+The sum of their <d^*d> over sites and flavours is exactly the count
+in (4), by projection. Each norm is at most one. The rotated state
+remains flavour symmetric, so each flavour has the same spatial average.
+
+For a product of at most eight site CAR factors, its difference from
+the periodic sea expectation is bounded by a numerical constant times
+the sum of sqrt(<d^*d>) for the involved site/flavour annihilators.
+To see this, expand into quasiparticle factors, normal order by the CAR
+(all contractions bounded by one), and cancel the scalar terms. Every
+remaining word has a creator at the left or an annihilator at the right;
+state Cauchy-Schwarz gives the assertion. The identical argument works
+on two disjoint squares, each rotated on its own tree in the same
+fibres, comparing with their product sea. Cross contractions vanish
+there, but the actual two-square state need not factorize.
+
+If |x|_infty <= n/2, place the sites of both observables in one square,
+averaging over all simultaneous translations inside it that fit their
+supports, including bond endpoints. There are at least c n^2 placements.
+The actual expectations are independent of placement by translation
+and gauge invariance. The periodic comparison expectations are as well:
+translation of the Landau signs is a periodic site gauge for even n.
+For each involved site the placement map is injective. Thus (4) and
+Cauchy-Schwarz give error O(n^(-1/3)). For |x|_infty > n/2 instead
+use two squares of equal side n' comparable to n/4, also 2 mod 4,
+offset by x on the original torus. They are disjoint by centered
+distance. Average over matching placements, using (3)-(4) at n'.
+The comparison spin correlation is now zero and the two bond means
+factorize. The same estimates apply separately to the means for
+connected subtraction. Constants do not grow with N: expanding a spin
+entry gives coefficient absolute sum <=2, a normalized bond <=4 and
+a product of two bonds <=16. This proves the comparison for exactly
+the observables in [1], not replacements by hopping energies.
+
+5. Removing the comparison seams.
+
+The periodic covariance is (1-h/|h|)/2. Its entries are combinations of
+grid Fourier coefficients of cos k_j / sqrt(cos^2 k1+cos^2 k2) with
+bounded Landau signs and the identity term. For displacements y with
+|y|_infty<=n/2+2 these coefficients differ from their infinite versions
+by O(1/n) uniformly. Indeed extending the sampled symbol constantly
+over centered mesh cells costs O(1/n) in L^1 by its derivative bound
+C/dist(k,nodes), treating cells within two mesh widths by boundedness
+and summing the other annuli. The extended Fourier coefficient equals
+the discrete one times product_j sinc(pi y_j/n), sinc(u)=sin(u)/u.
+This product stays bounded away from zero for large n and differs from
+one by O(|y|^2/n^2). The continuum coefficient is O(1/(1+|y|)) by
+one integration by parts with the integrable derivative. These facts
+give the asserted uniform estimate. Wick expansion transfers it to all
+bounded-degree products above. At larger separation the infinite
+connected answers are O(n^(-4)) by [2, Theorem 5]: the Dirac covariance
+is O(|x|^(-2)) and connected even products require two cross lines.
+All these constants are uniform by the same absolute coefficient sums.
+
+This proves (1). Finally [2, Theorem 5] gives the static spin witness
+at (2 floor(R/2)+1,0) of size >= c0 R^(-4) for R>=R0, uniformly since
+1-1/N^2>=3/4. Choose c small so the additive error in (1) is at most
+half this lower bound up to c t^(-1/48). The static upper bounds and
+(1) give the claimed upper window as well. The proof never exchanges
+a nonuniform finite-volume spectral gap with the thermodynamic limit.
