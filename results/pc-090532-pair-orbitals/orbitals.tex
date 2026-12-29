@@ -1,0 +1,168 @@
+\documentclass{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title{Can a macroscopic pair orbital evade the onsite zero mode?}
+\author{}\date{}
+\begin{document}
+\maketitle
+Consider the \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/3836}{doped attractive Hubbard question}
+on the periodic cubic lattice of even side $L\ge4$, volume $V=L^3$,
+with real nearest-neighbor hopping $-t$, onsite energy
+$-u n_{x\uparrow}n_{x\downarrow}$, $u,t>0$, and the canonical
+Gibbs state at $N_\uparrow=N_\downarrow=V/4$, $T>0$.
+Write $b_x=c_{x\downarrow}c_{x\uparrow}$,
+$P=\sum_x b_x$, $m=\av{P^\dagger P}/V^2$ and $h=t/u$.
+
+Use the full two-particle density matrix $\Gamma$ in the orthonormal
+unordered spin-orbital pair basis: its quadratic form is
+$\av{B_f^\dagger B_f}$ for
+$B_f=\sum_{a<b} f_{ab}c_b c_a$, ordering all up orbitals first.
+Thus $\sum_{a<b}|f_{ab}|^2=1$ for a unit test and
+$\Tr\Gamma=\binom{V/2}{2}$.
+Let $\lambda$ be its largest eigenvalue and $\lambda_{ud}$ the
+largest in the opposite-spin block. Then
+\begin{align}
+ m\le\lambda_{ud}/V&\le\sqrt m &&\text{at every coupling and temperature},\label{exact}\\
+ 0\le\lambda/V-m&\le C h^2+16/V &&(0<T\le t^2/u).\label{strong}
+\end{align}
+Here $C$ is absolute. In fact the second upper bound holds for the
+entire spectrum in decreasing order, subtracting the corresponding
+eigenvalues of the onsite compression divided by $V$, padded by zeros.
+No range, momentum, spin symmetry of the orbital, or simplicity
+assumption is imposed.
+
+\paragraph{Consequences and comparison.}
+In the same sector
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/4851}{Qian}
+proved a nearest-neighbor lower bound
+$1/8-(Tu/t^2)\log(4)/12-O(h)$, singles density $O(h^2)$
+and extensive total weight in a fixed momentum region.
+That weight could be spread over order $V$ modes.
+Here we address instead whether the particular order parameter
+in the question imposes an extra obstruction beyond
+\href{https://doi.org/10.1103/RevModPhys.34.694}{Yang's}
+macroscopic pair eigenvalue criterion. It does not for the stated
+uniform-window question: replace $m$ by $\lambda/V$ in the question
+without changing the answer. Indeed given a lower bound $\eta$ for
+the latter, decrease $c$ to at most one and increase $u_0$ until
+$C/u_0^2\le\eta/2$; then the original liminf is at least $\eta/2$.
+For opposite spins even the window need not change, by
+\eqref{exact}. Conversely test $P/\sqrt V$.
+In particular a condensate of uniform strength hidden entirely in
+extended or equal-spin orbitals cannot account for a failure at
+arbitrarily strong coupling. The bounds do not establish that
+any macroscopic eigenvalue exists, or exclude a small additional
+condensate of strength $O(h^2)$ at fixed $h$.
+
+\section{A positive map in the balanced canonical trace}
+Identify opposite-spin coefficients with complex $V\times V$
+matrices $F$ with the Hilbert--Schmidt inner product. Their Gram
+operator $G$ has entries
+\[
+ G_{ij,kl}=\av{c_{i\uparrow}^\dagger c_{k\uparrow}
+                 c_{j\downarrow}^\dagger c_{l\downarrow}} .
+\]
+We give the spin-reflection argument explicitly. In the two
+identical fixed-number spin factors the kinetic exponential is
+$A\otimes A$ with $A$ real. Each interaction exponential on a
+time slice of length $\tau$ is
+$I\otimes I+(e^{\tau u}-1)n_x\otimes n_x$.
+Products and sums in the Trotter formula therefore give nonnegative
+combinations of $M\otimes M$ with $M$ real, not necessarily
+symmetric. The even bilinears above act separately on the factors.
+After taking the trace each term, apart from a positive scalar,
+acts on $F$ by
+\[
+ F\longmapsto X F X^*,\qquad X_{ik}=\Tr(M c_i^\dagger c_k)
+\]
+with real $X$. Normalization and the finite-dimensional limit
+preserve positivity on positive semidefinite matrices. In particular
+the onsite matrix $K_{ik}=G_{ii,kk}$ is entrywise nonnegative.
+Translation invariance makes its row sum constant, so
+$\|K\|=\av{P^\dagger P}/V=Vm$.
+
+As a Hilbert--Schmidt space operator $G$ is also self-adjoint
+and nonnegative by its Gram definition. Its top eigenspace contains
+a positive semidefinite unit $F$: for a positive top eigenvalue take
+the limit of $(G/\lambda_{ud})^n$ applied to a positive semidefinite
+matrix with nonzero top projection (such matrices span over
+$\mathbb C$), then normalize. The zero case is immediate.
+By spectral decomposition of $F$, $B_F$ is a sum of products of
+two unit-orbital annihilators with weights the eigenvalues of $F$
+(the down orbital has conjugate coefficients). Thus
+$\sqrt{\lambda_{ud}}\le\|B_F\|\le\Tr F$ by CAR.
+Spectral projection onto this one eigenvector gives
+\[
+ V^2m=(I,G I)\ge\lambda_{ud}|(I,F)|^2\ge\lambda_{ud}^2 .
+\]
+This proves \eqref{exact}. In particular mere entrywise positivity
+of the onsite matrix is not the only input: the trace of a top
+orbital is forced to grow if its occupation grows.
+
+\section{Controlling all distinct-site orbitals at once}
+Let $S$ count singly occupied sites. For any state and any unit
+$f$ supported on distinct sites we claim
+\[
+ \av{B_f^\dagger B_f}\le 32\av S+16.                          \tag{3}
+\]
+This is an operator estimate before thermal averaging. Split
+$c_a=p_a+q_a$ with $p_a=c_a(1-n_{\bar a})$ and
+$q_a=c_a n_{\bar a}$, where $\bar a$ is the other spin at the
+same site. Then
+$\sum_a p_a^\dagger p_a=\sum_a q_a q_a^\dagger=S$.
+For any one family $r=p,q,p^\dagger,q^\dagger$,
+$\|\sum_b z_b r_b\|\le\sqrt2\|z\|_2$:
+for each spin separately the cross anticommutators with adjoints
+vanish on different sites and the diagonal ones are projections;
+then add the two spin norms.
+
+On the $S=s$ subspace, each of the three terms containing a $p$
+can be arranged with $p$ on the right, since the sites differ.
+For a unit vector $\psi$ there, each such norm is at most
+\[
+ \sum_a\left\|\sum_b z_{ab} r_b\right\|\|p_a\psi\|
+ \le\sqrt{2s},\qquad \sum_{a,b}|z_{ab}|^2=1,
+\]
+where the coefficient array is just reordered with signs and
+zero padded. The $qq$ term maps $s$ to $s+2$; bound its adjoint
+on $s+2$ in exactly the displayed way with $q^\dagger$ on the
+right, giving $\sqrt{2(s+2)}$ (zero if the target is absent).
+Each of the four terms separately has a fixed change of $S$,
+so the squared estimates sum over input sectors for that term.
+Using $\|\sum_{i=1}^4 v_i\|^2\le4\sum_i\|v_i\|^2$ gives
+$4(3\cdot 2\av S+2(\av S+2))$, proving (3).
+
+To see the spectral implication, map pair coefficients to
+$B_f\sqrt{\rho}$ in Hilbert--Schmidt space for the state $\rho$.
+Write this map as a block row $[A\ D]$ for onsite and distinct-site
+inputs. The nonzero spectrum of $\Gamma$ is that of
+$AA^*+DD^*$, while $A^*A=K$. Thus by min--max each ordered
+eigenvalue increases from the padded onsite list by between zero
+and $\|D\|^2\le32\av S+16$. In particular this argument avoids
+a square-root loss from the off-diagonal blocks.
+Moreover, for every normalized eigenvector $f$ of $\Gamma$ with
+eigenvalue $\mu>0$, its distinct-site part is
+$D^*[A\ D]f/\mu$, of squared norm at most $(32\av S+16)/\mu$.
+Thus every orbital occupied at scale $\mu\ge\epsilon V$ has
+distinct-site probability at most $(Ch^2+16/V)/\epsilon$ in the
+window below, even in a degenerate eigenspace.
+
+\section{Thermal scale}
+For completeness a short independent singles estimate suffices.
+After adding $uV/4$ the interaction equals $uS/2$.
+A product of $V/4$ doubles and otherwise empty sites has shifted
+energy zero, so the shifted Gibbs energy is at most $TV\log4$.
+For each bond and spin let $Q$ project onto at least one single
+at the endpoints. The hopping without $t$ has norm one and
+vanishes when compressed to $1-Q$. Splitting off $Q$ on the left
+and then on the right bounds its absolute expectation by
+$2\sqrt{\av Q}\le2\sqrt{2d}$, $d=\av S/V$, by translation
+invariance. Summing the $6V$ bond-spin terms gives
+\[
+ ud/2\le T\log4+12t\sqrt{2d}.
+\]
+Hence $d\le C' h^2$ throughout the specified window. Combining
+with the spectral estimate proves \eqref{strong}.
+\end{document}
