@@ -1,0 +1,193 @@
+\documentclass{article}
+\usepackage[margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\title{An explicit cutoff for homogeneous Ising ring thermometers}
+\author{}\date{}
+\begin{document}
+\maketitle
+For the nearest-neighbor classical ring in
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/9177}{the question},
+with arbitrary finite real fields and bonds, I obtain
+\[
+ \mathcal C_n=\mathcal U_n \qquad(n\ge4096)
+\]
+with uniqueness up to site flips. This is a partial result:
+in view of the
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/10058}{three-spin solution}
+it leaves $4\le n\le4095$. The
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/10259}{finite parameter box}
+is not needed here.
+
+I rely on Zhang and Cui's
+\href{https://github.com/DelicateNorman/ising-ring-thermometry/blob/9043954126cfaede96c99fcde7079a091d326245/proof.pdf}{pinned argument [ZC]},
+which establishes the large-size result without a cutoff.
+In particular their computer-assisted single-table estimates are inputs,
+not recalculated here. The new estimates control the local curvature
+and determinant slope by a common logarithmic loss, and bound the
+loop Hessian explicitly. Run \texttt{python3 -IBS cutoff.py} for
+the new finite scalar comparisons (positive exponential series through
+degree 120, with twice the next term bounding the tail at $4.4$).
+
+\paragraph{Inputs and notation.}
+Use [ZC, Sections 2--8]. For a joint table $P$ with margins $r,c$
+write $W_{ij}=P_{ij}/\sqrt{r_i c_j}$, $\rho=\det W$,
+$F=(\log\|W^{\circ t}\|_2)''_{t=1}$ using entrywise powers.
+Let $V$ be the variance of the log probabilities. The formula
+[ZC, (4)] reads
+\[
+ F=V(P)-[V(r)+V(c)]/2+
+ \frac{D_1^2+D_2^2+2\rho D_1D_2}{1-\rho^2},
+\]
+where $D_1,D_2$ are covariances of standardized indicators with
+the conditional entropy given their respective states.
+We use $0\le F\le M$, $0.69628807823532<M<0.697$.
+Outside the copies under row and column flips of
+\[
+ Q:\quad P\propto\begin{pmatrix}1&b\\c&d\end{pmatrix},\quad
+ \|(b,c,d)-2^{-30}(58560960,58560960,120757401)\|_\infty\le2^{-13}
+\]
+one has $F\le0.6962880782353$; on $Q$, $\nabla^2 F\le-I$.
+Here $c$ inside the ratio coordinates denotes a scalar, not the margin.
+The transpose symmetry of $Q$ removes the need for separate transposes.
+
+For the compatible tables of [ZC, Section 2], let $q=\prod_i\rho_i$,
+$A=\sum_i F_i$, $B=\sum_i B_i$, $D=\sum_i D_i^{\rm loop}$, where
+$B_i=d_i'(1)-2g_i'(1)$, $D_i^{\rm loop}=d_i''(1)$,
+$d_i(t)=\log|\det W_i^{\circ t}|$ and $g_i(t)=\log\|W_i^{\circ t}\|_2$.
+Then $-n\le D\le0$ and
+\[
+ C\le\mathcal A=A+\frac q{1+q}(D-2A)+\frac q{(1+q)^2}B^2 .
+ \tag{1}
+\]
+For $q=0$ use $C\le A$. Equality in (1) holds for repeated symmetric
+tables. By [ZC, Section 11] a fixed homogeneous design exceeds $nM$
+for every $n\ge58$. Hence we need only consider $C>nM$.
+
+\paragraph{A logarithmic majorant.}
+For a nonsingular table put $l=-\log|\rho|$.
+Orient columns so that the determinant is positive. The forward and
+reverse conditional kernels have determinants $1-p$ and $1-p'$,
+where $p,p'$ are the sums of their respective off-diagonal
+probabilities. Their product is $\rho^2$, whence $p+p'\le2l$.
+Put $h(x)=x\log(e/x)$ on $(0,1]$, extended by $h(0)=0$ and
+$h(x)=1$ for $x\ge1$. This is nondecreasing and concave.
+The forward conditional entropy in each row is at most $h(p)$,
+and likewise for the reverse kernel.
+
+Suppose $l\le.012$, and write $L=\log(1/l)$.
+For the forward log conditional probability $Z$ one has
+\[
+ V(P)-V(r)\le p\log^2 p+p^2/(1-p)+.71h(p).
+\]
+Indeed in a row with error probability $u\le p\le.024$ the conditional
+second moment of $Z$ is bounded by the first two terms by monotonicity
+and $-\log(1-u)\le u/(1-u)$. Twice its covariance with the log row
+mass is at most $2\sqrt{V(r)}h(p)/2$ since the conditional means
+range over an interval of length at most $h(p)$, and $V(r)\le1/2$.
+Average with the reverse bound. Concavity and monotonicity of
+$u\log^2u$ on this range, and $p^2/(1-p)\le p$, give
+$lL^2+l+.71h(l)$ as an upper bound for the variance difference in $F$.
+
+The remaining term is at most
+\[
+ \frac{h(p)^2+h(p')^2}{4(1-e^{-l})}
+ \le\frac{h(l)^2}{1-e^{-l}}\le l(1+l)(1+L)^2 .
+\]
+Here $|D_1|\le h(p)/2$ by the range bound, similarly for $D_2$,
+and $h(p)+h(p')\le2h(l)$. Adding gives
+\[
+ F\le 2l(1+L)^2 .
+\]
+Indeed $2L-.71(1+L)-l(1+L)^2>0$ for $L\ge4.4$,
+using $l=e^{-L}$. The function on the right is increasing and
+concave up to $.012$ and there exceeds $.697$, so its constant
+extension is a concave global majorant. Thus with
+$\ell=-\log|q|$, $u=\ell/n\le.012$ we have
+\[
+ A/n\le 2u\log^2(e/u).
+ \tag{2}
+\]
+
+We also have $|B|\le2\ell+2nh(\ell/n)$ for every $\ell$.
+In fact $-2g_i'(1)$ is the sum of both conditional entropies,
+at most $2h(l)$. For diagonal and off-diagonal products $a>b'>0$
+of the oriented $W$, set $z=b'/a$. Then $1\ge a\ge e^{-l}$,
+$d_i'(1)=\log a-z\log z/(1-z)$.
+The positive term is at most $\sqrt z$ by $2\sinh(v/2)\ge v$
+for $v=-\log z$. Since the singular values are $1,e^{-l}$,
+$2(a+b')\le1+e^{-2l}$ and $a-b'=e^{-l}$.
+Hence $\sqrt z\le(1-e^{-l})e^{l/2}/2\le l$ for $l\le1$;
+for $l\ge1$ simply use $\sqrt z\le1$. Summation and Jensen give
+the stated bound.
+
+\paragraph{Excluding appreciable loop products.}
+Set $N=4096$, $\gamma=47/N$, $n\ge N$.
+For $0<\ell<1$ use the failure count $k$ of [ZC, Section 9].
+There $\mathbb E k^2\le2(1+\ell)^2$ and
+$(-\log\mathbb P(\sigma)-(k+1)\log(2n))_+$ has second moment at most
+two. The triangle inequality gives $C\le(4\log(2n)+2)^2<.69n$
+by checking $N$ and monotonicity of the ratio.
+
+For $1\le\ell\le\gamma n$ use (2). The following bounds $A/n<c_0$
+use the upper endpoint divided by $N$ in the first three rows,
+and $\gamma$ in the fourth.
+\[
+\begin{array}{c|cccc}
+\ell &[1,1.2]&[1.2,2]&[2,8]&[8,\gamma n]\\\hline
+c_0 &.050&.073&.205&.687
+\end{array}
+\]
+If $q<0$, for each left endpoint $a_0$,
+$C/n\le c_0+(2c_0+1)/(e^{a_0}-1)<.695$.
+If $q>0$, the increase over $A/n$ is at most
+$4(2+\log n)^2\ell^2e^{-\ell}/n$.
+This is below $.105$ in the first three rows and $.003$ in the
+last, since $\ell^2e^{-\ell}\le1$ and decreases past two.
+All these cases are excluded.
+
+For $\ell\ge\gamma n$ the entropy estimate yields $|B|\le13\ell$
+since $\log(1/\gamma)<4.47$. For either sign the increase over $A$
+is at most
+\[
+ \max\{3n/(e^{\gamma n}-1),\ (13\gamma n)^2e^{-\gamma n}\}
+ <2\cdot10^{-15}
+\]
+by monotonicity and evaluation at $N$. This is less than the loss
+from even one edge outside the copies of $Q$. Hence all edges can
+be placed in $Q$ simultaneously: the larger margin state is unique
+on each end there, and shared margins agree.
+
+\paragraph{Quantitative symmetrization.}
+On $Q^n$ allow independent triples. The correction $\mathcal A-A$
+extends holomorphically to coordinate polydisks of radius $10^{-5}$
+about every real point there. Here are explicit bounds. On these disks
+$|b-.05454|,|c-.05454|<.0002$ and $|d-.11246|<.0002$.
+Write $L=1+b,R=1+c,r=c+d,s=b+d,T=1+b+c+d$ as in [ZC, (5)].
+Then $|\rho|=|(d-bc)/\sqrt{LrRs}|<.7$,
+$|bc/d|<.03$, $|bc+bd+cd+bcd|>.01$ and $|T|>1$.
+All cell ratios and margin sums $1,b,c,d,L,R,r,s,T$ have positive
+real part, modulus between $.05$ and $2$, and principal logs of
+modulus below $5$. Use the product of the principal square roots.
+For $d_i'$ use $\log a=\log d-\tfrac12\sum_{v=L,r,R,s}\log v$
+and $\log z=\log b+\log c-\log d$;
+$D_i^{\rm loop}=-z\log^2 z/(1-z)^2$. For $g_i'$ use the
+table average of $\log W$ expressed by the same individual logs.
+These give $|B_i|,|D_i^{\rm loop}|<10^4$.
+For $F$ use [ZC, (4)--(5)] with the algebraic variance
+(no complex conjugation). Each unnormalized $v\log v$ has modulus
+below 10, so each of the two numerators $U,V$ in [ZC, (5)]
+has modulus below 120; the variance terms each have modulus below
+$200+40^2$. Thus $|F|<10^{10}$.
+
+Consequently (1) gives $|\mathcal A-A|\le10^{26} n^2(.7)^n$.
+Cauchy estimates for two coordinate derivatives and the row sum
+bound give Hessian norm at most $6\cdot10^{36}n^3(.7)^n<1$.
+Thus $\mathcal A$ is strictly concave by the single-table Hessian
+bound. Average over edge permutations and simultaneous transpose:
+invariance and strict concavity give an identical symmetric triple
+on every edge, strictly improving the bound unless already of this form.
+The averaged tables attain (1) by a homogeneous design.
+Maximizing over the compact product therefore proves the claim,
+including uniqueness since the distinct spin monomials determine
+all fields and bonds from the log probabilities.
+\end{document}
