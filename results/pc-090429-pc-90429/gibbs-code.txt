@@ -1,0 +1,166 @@
+Low-temperature amplification of single-copy testing hardness
+
+Partial answer to PC-90429
+[1] https://github.com/OpenRSI-Foundation/physics-commons/issues/3516
+[2] https://github.com/OpenRSI-Foundation/physics-commons/issues/3971
+    https://github.com/QingyunQian/OpenProblemHunter/blob/f70ab7247b73e934aee19254c711d437afb6f807/problems/PC-090429-dense-gibbs-testing/README.md
+[3] https://github.com/OpenRSI-Foundation/physics-commons/issues/5196
+[4] Tight Bounds for Quantum State Certification with Incoherent Measurements,
+    https://arxiv.org/abs/2204.07155v2, (15), Lemma 6.2, Theorem 6.3.
+
+Theorem. For every fixed k>=2, all sufficiently large n and
+0<epsilon<=1/288, the minimax total copy count in [1] satisfies
+
+  N*_sc >= c_k n^(3k/4) / epsilon^2
+
+whenever beta >= C_k n (n^(2k) + log(1/epsilon)). For even k=2l
+it suffices that beta >= C_k (log(n/epsilon) + epsilon n^(l-1)).
+In particular logarithmic inverse temperature suffices for k=2.
+No efficiency restriction is made on the adaptive single-copy POVMs.
+
+Comparison. [2] gives the lower order n^(k/2)/epsilon^2 above the
+separation threshold and matches it if beta n^(k-1) is small. [3]
+extends the upper bound with endpoint promises, not uniformly. Thus
+the high-temperature minimax rate cannot extend to the whole class,
+even up to polylogarithms: take epsilon=n^(-k), beta_high=n^(-k)
+and beta_low=n^(2k+2), for example. Both regimes are nonvacuous and
+the lower-to-upper ratio is at least c_k n^(k/4). We do not identify
+the crossover or prove a matching low-temperature upper bound.
+
+1. Hard inputs and the precision needed.
+
+Use [4] with A=I and parameter 24 epsilon. Its alternatives are
+tau=(I+24 epsilon M)/d with M the conditioned traceless GOE of
+Lemma 6.2, ||M||<=3, ||M||_1>=d/12. The null is tau0=I/d. Thus
+||tau-tau0||_1>=2 epsilon and Y=-log(d tau) has ||Y||<=C epsilon
+uniformly (unsubscripted norms are operator norms). By [4] even
+adaptive incoherent testing with any fixed success above 1/2 requires
+Omega(d^(3/2)/epsilon^2) copies. We construct Hamiltonians depending
+on Y, but the encoding isometry V is fixed independently of Y.
+
+We work with dimensionless Hamiltonians K=beta H. Scalar terms can
+always be removed. Every other Pauli coefficient must be at most
+beta in modulus. Let T=ceil(d^(3/2)/epsilon^2). We ensure that for
+0<=s<=T, the s-fold physical Gibbs state differs from the s-fold
+encoded state V tau V^* by o(1) in trace norm, uniformly in the
+prior, and that the one-copy error is o(epsilon). Idle qubits tensor
+both states with the same maximally mixed factor. All little-oh bounds
+are as n grows, uniform in the specified epsilon range.
+
+This suffices: use the physical Gibbs null on source one and the null
+or an alternative on source two. The physical pairs satisfy exactly
+the promises by the triangle inequality. Simulate source one locally
+and use the isometry on each incoming unknown copy for source two,
+which merely pulls each POVM back to a single-copy POVM. The full
+adaptive transcript changes by o(1) by trace contraction on the
+preallocated T copies, also when the number requested is random.
+Thus a tester using at most T total copies would give a logical
+tester with success at least 3/5 for large n. Apply [4]; if the
+cost exceeds T there is nothing to prove.
+
+2. All k, including odd k.
+
+Use k registers of m=2b^2-b qubits each, b=floor(sqrt(n/(2k))).
+The logical dimension is d=b^k. On C^b take the m unit vectors
+
+  e_i;  (e_i +/- e_j)/sqrt(2), (e_i +/- i e_j)/sqrt(2), i<j.
+
+Their projectors sum to (2b-1)I. Let W have their adjoint rows divided
+by sqrt(2b-1); it is an isometry into the one-excitation space C^m.
+Take V=W tensor ... tensor W. Write n_a=|1><1|_a, Q=sum_a n_a on a
+register. The compressed n_a are the listed projectors divided by
+2b-1. There exist real coefficients y_a (multi-index a) such that
+
+  Z=sum_a y_a n_{1,a1} ... n_{k,ak},   V^* Z V=Y,
+  max |y_a| <= C_k b^k epsilon.
+
+Indeed expand Y in tensor products of the Hermitian orthogonal basis
+of diagonal matrix units and real and imaginary off-diagonal pairs.
+Each basis element is a projector or a difference of two listed
+projectors; these lists are disjoint between basis elements. Each
+expansion coefficient is bounded by ||Y|| since each basis tensor
+has trace norm equal to its squared Hilbert-Schmidt norm. Rescale by
+(2b-1)^k. Thus ||Z||<=C_k epsilon n^(3k/2) globally and <=C_k epsilon d
+on the sector with one excitation in each register, where Z is diagonal
+with entries y_a.
+
+For a one-body matrix A write D(A)=sum_ab A_ab s_a^+ s_b^- with
+s^+=|1><0|, s^- its adjoint. This is positive for A>=0 by factoring A,
+preserves number and acts as A at number one. Set
+
+  K=B sum_registers [(Q-1)^2+D(I-WW^*)] + Z,
+  B=C_k' (n^(2k)+log(1/epsilon)).
+
+All terms have locality at most k. Each nonscalar Pauli coefficient
+of the sum multiplying B is O_k(n) by expansion (a given one-site
+term in Q^2 collects O(m) contributions); those of Z are at most
+||Z||. Taking the theorem's constant sufficiently large suffices.
+The unperturbed operator vanishes precisely on the code (ignoring idle
+qubits), with gap at least B. By the norm bound and min-max, all but
+the lowest d eigenvalues are >=B/2, and these d belong to the sector
+with one excitation per register. Their eigenvalues are in [-z,z]
+where z=C_k epsilon d bounds the perturbation on that sector.
+The normalized thermal weight outside these d is at most
+2^n exp(-B/2+z)=o(epsilon^2/d^(3/2)).
+
+We detail why subspace leakage is harmless even for tiny epsilon.
+Let P=VV^*, P' the low spectral projection, and U=P'V(V^*P'V)^(-1/2).
+Then
+
+  ||U-V|| <= C z/B,       ||U^* K U-Y|| <= C z^2/B.
+
+Indeed on ran P' the unperturbed operator applied to unit vectors has
+norm <=2z by subtraction, so ||(I-P)P'||<=2z/B. The singular values
+of the overlap of the equal-dimensional spaces are therefore at least
+sqrt(1-4z^2/B^2), giving the first claim by the polar formula. In
+the compression of the unperturbed part one can subtract V on the
+left since it annihilates V; its norm is thus O(z^2/B), and the
+compression of Z changes by the same order.
+
+Normalized Gibbs matrices for two Hamiltonians at operator distance
+h differ by at most 2h in trace norm: differentiate along the segment
+and use Schatten Holder on rho^u Delta rho^(1-u) and the normalization
+term. Thus on s copies dropping the tail and replacing the compressed
+Hamiltonian by Y costs o(1)+O(T z^2/B)=o(1), since d^(7/2)/n^(2k)
+=O_k(n^(-k/4)). Changing the isometry costs only O(sqrt(T) z/B):
+use the same purification on each copy; its overlap after the two
+isometries has real part >=1-||U-V||^2/2, then take tensor powers
+and use pure-state trace distance. This too is o(1). At one copy
+all three errors are o(epsilon). This proves the reduction in section 1.
+
+3. Lower inverse temperatures for even k.
+
+Take l=k/2 active registers each of m=floor(n/(2l)) qubits, and
+m-2 reference qubits per register. Encode one excitation per active
+register and zeros on all references, so d=m^l. Denote active and
+reference counts by Q_i,R_i. Use
+
+  K=B sum_i [(Q_i-R_i-1)^2+R_i] + Z,
+  Z=sum_{a,b} Y_ab product_i s^+_{i,ai} s^-_{i,bi},
+  B=C_k' (log(n/epsilon)+epsilon m^(l-1)).
+
+Here a,b are l-tuples. The square has bounded nonscalar coefficients
+because Q_i-R_i-1 is a signed sum of Pauli Z's divided by two with
+zero constant. Any nonscalar string in Z has at least one specified
+register with its pair of indices fixed up to order (including the
+one-site diagonal case); each unspecified register contributes at
+most m choices of a diagonal index. Hence its coefficient is bounded
+by C_k epsilon m^(l-1). These are admissible k-local terms. On the code
+the Hamiltonian is exactly Y and no coupling out is possible.
+
+In each sector of counts q_i,r_i put h=sum_i [(q_i-r_i-1)^2+r_i].
+Outside the code h>=1. On that sector ||Z||<=||Y|| product_i q_i:
+the map with components product_i s^-_{i,bi} has squared norm
+product_i q_i by summing over b, and Z is the compression through
+this map of Y tensor identity. Since q_i<=1+r_i+(q_i-r_i-1)^2,
+the product is at most 2h m^(l-1) off the code. Thus K>=Bh/2 there
+by choice of constant. The sector dimension is at most m^(l+2h)
+by binomial counting, and the number of count tuples is <=(m+1)^(2l).
+Dividing by the code partition function d, the total outside weight
+is at most
+
+  (m+1)^(2l) sum_{h>=1} (m^2 exp(-B/2))^h
+    = o(epsilon^2/d^(3/2))
+
+for a sufficiently large fixed constant. Tensor telescoping proves
+both precision requirements, completing the even-k improvement.
