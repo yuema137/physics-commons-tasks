@@ -1,0 +1,265 @@
+A projection-sensitive lower bound on the time to strong compactness
+
+PC-90283 [1], partial result. Use the fixed 5/4 star, spherical
+symmetry, polar areal time normalized at infinity and orthonormal
+momenta of the question. Suppose there is a growing spherical energy
+mode. Let gamma be the fastest rate. This note builds on Zhang and
+Cui [2], in particular their integrated field estimate and transfer
+of the spectral gap, and the moving-boundary argument of Chen [3].
+It concerns ALL small perturbations on any given common compact set,
+not just smooth seeds inside the star. It proves no trapping event.
+
+1. Result
+
+Write h0=f0-f*, delta=||h0||_infty>0, where f0 is regular nonnegative
+C^1 data as in [1]. For each fixed compact initial support bound
+there is a bounded linear map P to the fastest eigenspace, defined
+below, and constants 0<nu<gamma, b>0, C such that while
+
+        d(t)=||P h0||_infty exp(gamma t)+delta exp(nu t) <= b,   (1)
+
+the solution exists regularly, with uniformly bounded momenta and
+
+ ||f(t)-f*||_infty + sup_r |2(m(t,r)-m*(r))/r| <= C d(t).        (2)
+
+The constants need no initial derivative bound. The support may
+include unbound particles. In particular, for any fixed positive
+compactness departure threshold, after decreasing b, there is no
+such departure on the interval
+
+ 0 <= t <= min{ log(b/(2||P h0||))/gamma, log(b/(2 delta))/nu }. (3)
+
+A zero projection gives an infinite first entry. There is a uniform
+untrapped margin throughout this regular slab. Thus the earliest
+fixed compactness departure is bounded below by
+gamma^(-1) log(1/delta)-O(1), with strictly improved logarithmic
+coefficient for P h0=0. For a sequence with h0/delta weak-star
+null in L^infty the delay over gamma^(-1) log(1/delta) tends to
+infinity, including for the increasingly moment-matched data of
+[2]. This is an additive delay, not a change to the leading time
+ratio proved there. These are statements in the indicated gauge,
+not an assignment of finite Schwarzschild time to a trapped sphere.
+
+2. Linear input
+
+Use [2], equations (3)-(6),(14) and Sections 2-4.1. In particular
+write e=sqrt(1+|v|^2), w=x.v/r, beta=w/e, a=exp(mu-lambda),
+E=exp(mu*) e, f*=phi(E), q=-phi'(E), E0 the cutoff. Let V(t) be
+static backward pullback, preserving E. Choose E0<E1<1 and let Y
+be the continuous spherical functions supported in K={E<=E1},
+with sup norm; Y0 is the corresponding space for E<=E0. With
+rho,p,j,p_T the velocity moments against e,w^2/e,w,(|v|^2-w^2)/(2e)
+respectively, and m_h the enclosed energy, the linear source is
+
+ Lh=-E q a* exp(2 lambda*) beta
+       [(1+2r mu*') m_h/r^2 +4 pi r(p_h-beta j_h)].              (4)
+
+The Duhamel group U on Y for free flow V and source L satisfies
+||U(t)||<=C exp(gamma t) for t>=0. On Y0 it is exp(gamma t) Pi
+plus O(exp(nu0 t)), with Pi the bounded fastest projection and
+0<nu0<gamma. These are precisely the sup estimates in [2], Section
+4.1, based on the energy-space theorem [4]. On Y0, Pi agrees with
+the energy projection in L^2(exp(lambda*)/q dx dv) on {E<E0}.
+
+For the unrestricted initial difference let b0(t)=V(t)h0 (the
+subscript labels free evolution, not a time derivative). Its sup
+norm is delta and momenta are uniformly bounded by static energy.
+Since L uses only a fixed compact region, ||L b0||_Y0<=C delta.
+Put
+
+ P h0 = integral_0^infinity exp(-gamma s) Pi L b0(s) ds,
+ g_lin(t)=integral_0^t U(t-s)L b0(s) ds.
+
+Thus ||g_lin(t)-exp(gamma t) P h0||<=C delta exp(nu0 t) by the
+gap and the omitted tail. On Y0 the map P equals Pi by variation
+of constants and division by exp(gamma t). For bounded weak-star
+null input, V(s) preserves weak-star convergence at fixed s by
+change of variables. L of these inputs converges weakly to zero
+in the energy space: pair (4) with an energy test, use Fubini
+for the mass primitive and velocity moments; the resulting tests
+are L^1 since absolute input bounded by one on the velocity ball
+gives an energy-majorant C q on the star. Finite rank and dominated
+convergence now give norm convergence under P. Local matching of
+integrals against e times polynomials in v/e to increasing degrees
+implies precisely such weak-star nullity after normalization, by
+uniform polynomial density on the compact velocity ball in the
+injective coordinates v/e, tensoring with continuous spatial tests
+and using L^1 density.
+
+3. Two transported pieces
+
+Denote actual backward transport by V_f(t,s). Split
+
+ b_f(t)=V_f(t,0)h0,    g(t)=V_f(t,0)f*-f*,    h=g+b_f.
+
+Only g needs compact energy support. Bootstrap ||g||<=M d(t),
+support of g in K and a fixed large momentum bound for b_f.
+Here M is fixed large before b is made small. The latter piece has
+sup norm delta and spatial radius at most R0+t for a fixed R0.
+The constraint equations, as in [2], (3),(8), give
+
+ ||mu-mu*|| + ||lambda-lambda*|| + ||mu'-mu*'|| +
+ ||lambda'-lambda*'|| + ||lambda_t|| + ||2m_h/r||
+     <= C (M d(t)+(1+t)^2 delta) <= C_M d(t).                   (5)
+
+All unmarked norms are sup norms. Indeed a bounded density of
+size delta out to radius R costs O(delta R^2) in m/r and the
+integrated potential and O(delta R) in m/r^2 and local radial
+forces. The core has fixed radius. These estimates first ensure a
+uniform margin in 1-2m/r, then bound the metric coefficients. Along
+actual trajectories the derivative of log E is
+a beta(mu*'-mu')-lambda_t beta^2, hence bounded by C_M d(t).
+Its integrated absolute value is at most C_M d(t)/nu. This
+strictly improves both support bounds for small b, starting the
+outer velocity bound with slack in static energy. For g use the
+gap between E0 and E1. Only the norm bootstrap remains.
+
+On a block [j,j+tau], j integer, 0<=tau<=1, put d_j=d(j).
+We use the following form of [2], (7):
+
+ g(j+tau)=V_f(j+tau,j)g(j)+D_tau+O_M(d_j^(5/4)),
+ D_tau=integral_0^tau V(tau-s)L h(j+s) ds+O_M(d_j^(5/4)),
+ D_tau in Y0,   ||D_tau||_{C^(1/4)}<=C_M d_j.                   (6)
+
+Here and below C^alpha is the Cartesian Holder norm. To justify
+the extension to the outer population, the transport source of g
+is exactly that of h since b_f is transported. It is (4) plus
+O_M(d_j^2) by (5), supported on the star. All involved unit paths
+from this support stay in a fixed compact set, actual and static
+paths with the same endpoint differing by O_M(d_j). For the only
+nonlocal step of [2], Sections 3.1-3.2, localize their primitives
+with a smooth fixed radial cutoff chi equal to one on a larger
+ball than all such paths. Specifically, if
+
+     partial_t j_h + partial_r(a p_h)=G_h,
+
+with G_h as in [2], (10), use
+
+ J(r)=integral_r^infinity chi j_h dy,
+ G(r)=integral_r^infinity (chi G_h + chi' a p_h) dy.
+
+Then J_t=a p_h+G, J_r=-j_h on the paths. The signs follow by
+integration by parts. On the fixed ball |G_h|<=C_M d_j(1+1/r)
+by (5) and (10); J is O_M(d_j) and Lipschitz in r at that scale,
+and |G|<=C_M d_j(1+|log r|). Thus the argument of [2], (12)-(13)
+applies unchanged: integrate the pressure term by parts with
+multiplier 4 pi exp(2 lambda*) x.v/e, vanishing at the centre.
+Its product with G has 1/2-Holder bound O_M(d_j) using the last
+two estimates, and the mass term is Lipschitz at this scale.
+Replacing paths costs O_M(d_j^(3/2)); freezing E q at the endpoint
+costs O_M(d_j^(5/4)) by the cutoff exponent. The terminal factor
+E q times the static-path primitive expression, with negative
+sign, gives D_tau. This explains why the constant in (6) does not
+grow with the spatial radius of the escaping particles.
+
+4. Replacing the exterior forcing without differentiating initial data
+
+We claim there are fixed beta0>0 and L0>0 such that
+
+ ||integral_0^tau V(tau-s)L(b_f-b0)(j+s) ds||
+    <= C_M delta min(1,(delta exp(L0 j))^beta0).                (7)
+
+Here the crude bound follows from (4). For the finer bound use
+d(t)<=C delta exp(gamma t), (5), and Gronwall on forward flows
+from the common initial support. Static force is uniformly Lipschitz
+on bounded momenta, globally in x by regularity and the Schwarzschild
+exterior. Thus actual and static positions and momenta differ by
+at most eta=C_M delta exp(L0 j) up to j+tau, for some L0 independent
+of M (only the static Lipschitz constant enters the exponent).
+Their phase-volume Jacobians differ by O(eta): each is the ratio
+of exp(lambda) at the start and end of that flow by invariant
+transport volume, and (5) and the static Lipschitz bound apply.
+Take eta small; larger values use the crude bound.
+
+Here are details for testing this closeness against the radial
+primitives, since the distributions need not be equicontinuous.
+Each b_i, i=f,0, satisfies
+
+ partial_t j_i+partial_r(a_i p_i)
+  = a_i' p_i-2 lambda_{i,t} j_i-a_i mu_i'(rho_i+p_i)
+                      -2a_i(p_i-p_T,i)/r,
+
+by integrating its homogeneous transport equation, with static
+coefficients for i=0. Use the same cutoff primitives J_i,G_i as
+above with this right side. In G_f replacing coefficients by
+static ones costs O(delta eta (1+|log r|)), by (5). For the
+remaining comparisons use the pushforward of h0 by the two flows
+with the preceding Jacobians. At radii r>=l, 0<eta<l/2<1/2,
+the three quantities
+
+              m_i(r)/r^2,   J_i(r),   G_i(r)
+
+with static coefficients differ by O(delta eta l^(-4)) on the
+fixed ball. Indeed radial integrals dy of moments use the volume
+weight 1/(4 pi |x|^2) in dx dv by spherical symmetry. Outside
+|x|>=l/2 the resulting smooth weights including 1/|x| and w
+are O(l^-3) with first derivatives O(l^-4), on bounded momenta;
+the enclosed mass uses just e/(r^2) inside the ball of radius r.
+Crossings of the indicator boundary lie in a shell of thickness
+2 eta and bounded radius, costing O(delta eta l^-3) by the
+bounded pushed densities. Smooth-weight and Jacobian errors are
+integrated on a fixed volume. At r<l the mass quotient is O(delta l);
+compare J at l and use its O(delta) Lipschitz bound; G is needed
+only multiplied by a factor O(r), giving O(delta l(1+|log l|)).
+
+Finally integrate along the same static characteristic for both
+terms of (7), using the primitive identity of [2], (13). For b_f
+the speed in J_t is a_f instead of a*, an O(delta eta) error in
+the pressure product. In this identity J occurs with the smooth
+multiplier above and its static derivative, G only with the
+multiplier itself. The centre passage is legitimate as in (6).
+The factor E q is constant on this static path. Taking l=eta^(1/6)
+for sufficiently small eta proves (7), for example with beta0=1/8.
+
+5. Closing the estimate
+
+Choose 0<alpha<=1/4 so that V(1) on C^alpha supported in K has
+norm at most exp(gamma/2), using the Lipschitz static flow as in
+[2], Section 4.2. Choose 0<theta<=beta0 with theta L0<gamma,
+then nu between max(nu0,gamma/2,gamma/(1+alpha),gamma/(1+theta))
+and gamma. All earlier choices of support and L0 can be made
+uniform for nu>=gamma/2.
+
+For clarity the pullback replacement in (6) uses g(0)=0. Starting
+with p_0=0, set p_{j+1}=V(1)p_j+D_1 on complete blocks. Summing
+the geometric bounds gives ||p_j||_{C^alpha}<=C_M d_j. The two
+unit pullbacks on p_j differ by O_M(d_j^(1+alpha)) by (5) and
+static Lipschitz comparison. Thus ||g(j)-p_j|| increases by at
+most this error each step by the isometry of actual pullback and
+(6), so is itself O_M(d_j^(1+alpha)). This justifies replacing
+V_f by V in (6) to that accuracy even on partial blocks.
+
+Subtract the Duhamel equation for g_lin. Using (7) and Gronwall
+on one block, the difference at j+tau equals U(tau) applied to
+the difference at j, up to a sup error in Y bounded by
+
+           C_M [d_j^(1+alpha)+delta^(1+theta) exp(theta L0 j)].
+
+Both g and g_lin are supported in K. Sum with the growth bound
+on Y. Since (1+alpha)nu>gamma and theta L0<gamma, this gives
+
+ ||g(t)-g_lin(t)|| <= C_M [d(t)^(1+alpha)+delta^(1+theta) exp(gamma t)]
+                    <= C_M [d(t)^(1+alpha)+d(t)^(1+theta)].
+
+The last step uses (1+theta)nu>gamma. Choose M larger than twice
+the linear bound relative to d, then b sufficiently small. This
+improves the bootstrap strictly. The regular continuation criterion
+of Rein and Rendall with erratum, as detailed in [2], Section 2,
+now gives (1)-(2), using (5) and ||b_f||=delta.
+
+The coefficient 1/gamma for the fastest possible small fixed
+departure is attained: take any one fixed interior seed exciting
+the fastest space from [2], Sections 5-6, with their sign choice
+and scale it down. Their signed annular estimate gives departure
+at gamma^(-1) log(1/delta)+O(1). This sharpness concerns small
+departure only. The subsequent large excursion needed for a trapped
+sphere is not supplied by either estimate.
+
+References
+[1] https://github.com/OpenRSI-Foundation/physics-commons/issues/2743
+[2] X. Zhang and Z. Cui, submission 2815,
+https://github.com/DelicateNorman/pc-90283/blob/29d77dff6aebe9c3b16864e3da86239bbbb8be2b/proof.pdf
+[3] B. Chen, https://github.com/OpenRSI-Foundation/physics-commons/issues/2362
+[4] M. Hadzic, Z. Lin and G. Rein, Stability and instability of
+self-gravitating relativistic matter distributions, arXiv:1810.00809v3,
+especially Theorems 4.25 and 4.28.
