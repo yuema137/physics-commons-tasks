@@ -1,0 +1,293 @@
+\documentclass{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\,d}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\Op}{\mathcal P}
+\title{Resolving the rational-flux ground cluster by a reciprocal Harper matrix}
+\author{}\date{}
+\begin{document}
+\maketitle
+For the \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/4485}{infinite fibre in the question},
+fix any $B_0=2\pi p/q\in(0,\pi)$ in lowest terms. There are
+$S,c,C,h_0>0$ depending on this rational such that for every
+$0<h<h_0$, uniformly in both components of $k$,
+\[
+ c\sqrt h\,e^{-S/h}\le E_2(k;B,h)-E_1(k;B,h)
+ \le C\sqrt h\,e^{-S/h}
+ \quad\text{if}\quad |B-B_0|\le c h^{3/2}e^{-S/h}.                \tag{1}
+\]
+In particular the direct gap is positive all the way down to
+arbitrarily weak confinement at each fixed rational in this interval.
+The neighborhoods include irrational fluxes but give no uniform
+small-$h$ assertion at a fixed irrational.
+
+\paragraph{Inputs and distinction.}
+\href{https://arxiv.org/abs/2610.21462v2}{Guo, Appendix A.3}
+gives exponential clustering of the first $q$ levels, not separation
+inside that cluster. I use his matrix-well method (Sections 2--3,
+where the splitting is treated at $\pi$), and the classical rational
+almost Mathieu gap theorem below. The leading matrix here has flux
+given by the modular inverse of $p$, not generally $p$.
+The \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/6752}{all-flux bound for $h\ge1/7$ and small-field wedge}
+and the \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/5852}{joint weak-field asymptotic}
+do not cover $h\downarrow0$ at fixed nonzero rational flux.
+This partial result leaves intermediate confinement and general
+irrationals open.
+
+\section{Lift and geometry}
+Write $l=2\pi/q$, $S_0v(r)=v(r+1\bmod q)$,
+$V=\operatorname{diag}(e^{irl})$, $U=S_0^p$. Fourier transform with
+positive exponents, collect the values at $(x+\pi,y+\pi+rl)$,
+and remove the momentum connection by multiplying by $e^{-ik\cdot(x,y)}$.
+The operator on the cover becomes
+\[
+ \Op=-h^2\Delta+M,\qquad
+ M=-\tfrac12(e^{ix}U+e^{iy}V+\text{adjoints}).
+\]
+The boundary conditions are translation by $2\pi$ in $x$ with
+factor $e^{-2\pi i k_1}$ and by $l$ in $y$ with factor
+$e^{-il k_2}S_0$. Indeed the positive horizontal hop translates
+the second Fourier argument by $B_0$. Write $d p=1\bmod q$ and
+$D=V^{-d}$. Two unitary symmetries on the plane are
+\[
+ Xf(z)=D f(z-le_1),\qquad Yf(z)=S_0 f(z-le_2),\qquad
+ XY=\zeta YX,\quad\zeta=e^{idl}.
+\]
+Only $X^q$ and $Y$ are used as deck generators; their prescribed
+eigenvalues are $a=e^{2\pi i k_1}$ and $b=e^{il k_2}$.
+There is also a quarter-turn symmetry: conjugate $U,V$ to
+$V,U^{-1}$ respectively and rotate the plane by $(x,y)\mapsto(-y,x)$.
+The constant unitary exists since both Weyl pairs have the same
+primitive commutation factor and $q$th powers one (cycle an
+eigenvector of the second generator by the first). This symmetry
+conjugates $X$ to $Y$ since $U^d=S_0$.
+
+Put $e_0=\min\operatorname{spec} M(0,0)$,
+$\mu=\min\operatorname{spec}M-e_0$. The determinant formula
+of Guo (A.4) reads, with $\lambda_j$ the eigenvalues at zero,
+\[
+ \det(M-E)=\prod_j(\lambda_j-E)+2^{1-q}(2-\cos qx-\cos qy).
+\]
+The first $\lambda_j$ is simple by Perron--Frobenius.
+Thus $\mu$ has nondegenerate isotropic wells precisely at
+$l\Z^2$. It is strictly increasing as a function of
+$2-\cos qx-\cos qy$: increasing this scalar makes the determinant
+strictly positive everywhere up to and including the previous
+lowest root. Along $x=0$ the lowest eigenvalue is simple by
+Perron--Frobenius, and along $y=0$ by rotation. In particular
+$\mu_{xx}(0,y)>0$ by implicit differentiation.
+
+Let $\rho_j$ be distance from well $j$ on the plane for the length
+element $\sqrt\mu\,|dz|$ (indices here are positions), and put
+\[
+ S=\int_0^l\sqrt{\mu(0,y)}\dd y .
+\]
+Projection onto the vertical axis decreases length for paths
+starting at zero. Thus $\rho_0(0,y)=\int_0^y\sqrt{\mu(0,t)}\dd t$
+for $0\le y\le l$, with unique minimizing segment, and similarly
+on the other axes. Equality in projection requires no transverse
+motion away from the discrete wells. Diagonal neighbors have
+distance strictly greater than $S$. These distances are attained:
+the length metric induces the ordinary topology (near a well the
+weight is comparable to radius), and balls are compact by the
+two projection bounds, so the proper length space is geodesic.
+
+We spell out smoothness needed for tunneling. Near zero the usual
+nondegenerate well eikonal construction (Guo, Proposition 2.5)
+gives a smooth distance with positive Hessian. Its outgoing
+graph for $|\nabla\rho|^2=\mu$ continues along the positive vertical
+ray to every compact subsegment before the next well. Indeed for
+the Hamiltonian $(|\xi|^2-\mu)/2$ the transverse variation satisfies
+$\ddot J=\mu_{xx}(0,y)J/2$, with $J>0,\dot J>0$ initially
+by the positive Hessian and reflection symmetry. Hence there is
+no focal point and $\rho_{xx}=\dot J/J>0$. The longitudinal
+flow has speed $\sqrt\mu>0$ there. The resulting local eikonal
+is the distance: minimizing paths to points approaching the ray
+converge along subsequences to its unique minimizer by compactness
+in the length metric; at an intermediate small regular distance
+sphere they leave normally, hence belong to the same invertible
+flow chart by continuous dependence. This also gives tubes
+invariant backwards to the initial well by shrinking the initial
+angular patch and adjoining a small well neighborhood. The same
+holds for the opposite well. In particular on the intervening
+segment $\rho_0+\rho_{le_2}=S$ with strictly positive transverse
+second derivative.
+
+\section{One-well estimates}
+Take a square centered at zero of half-side $0.85l$, smoothing
+its corners symmetrically outside the square of half-side $0.75l$.
+Let $u$ be a normalized first Dirichlet state there, energy $e(h)$.
+For small $h$ this level is simple, and on the physical cell
+there are precisely $q$ levels near $e(h)$ separated from the
+rest by at least $c_1h$, uniformly in the boundary characters.
+These are the harmonic approximation statements of Guo,
+Propositions 3.3, 3.5 and Appendix A.3. To recall the counting:
+localize at radius $h^{2/5}$ about each well by a smooth square
+partition, with IMS cost $O(h^{6/5})$ and exterior potential
+excess $\gtrsim h^{4/5}$. In a smooth local unitary eigenframe
+for the first line and its complement the kinetic energy differs
+from the free one by at most $O(h^{1/4})$ times that form plus
+$O(h^{7/4})$ in norm as a form error, by Young's inequality.
+The complement has a fixed potential gap and the first potential
+has quadratic Taylor error $O(h^{6/5})$ on these balls.
+Comparison with the full-plane scalar oscillator by zero extension
+gives the lower count bound by imposing orthogonality to its
+ground mode in each localized first component. Cutoff oscillator
+trials give the matching ground cluster, at $e_0+h\Lambda+o(h)$
+with $\Lambda$ the oscillator ground energy. This argument is
+local and the deck matrices are constant unitaries.
+
+We detail the accuracy of the one-well WKB step since errors
+merely small in powers of $h$ in the unweighted norm would not
+suffice. On compact subsets of a thin tube from zero through
+$0\le y\le0.65l$, up to an overall phase,
+\[
+ u=h^{-1/2}e^{-\rho_0/h}(a_0+O(h)),                                \tag{2}
+\]
+with the same expansion differentiable after taking out the
+exponential. Here $a_0(0)$ is a positive multiple of the positive
+unit eigenvector. Along the axis $a_0$ remains a positive
+multiple of the positive ground vector. Indeed Guo's local
+matrix WKB construction (Proposition 2.4) applies by simplicity,
+smooth eikonal and the nondegenerate minimum just verified.
+The transport equations extend through the tube by ordinary
+differential equations along the outgoing flow: at each order
+invert $M-e_0-\mu$ on the complement and solve the projected
+transport on the line. In particular the first equation is
+\[
+ \Pi(2\nabla\rho_0\cdot\nabla+\Delta\rho_0-\Lambda)a_0=0,
+\]
+where $\Pi$ is the first eigenprojection. The real positive
+eigenframe on the axis has zero scalar connection there, proving
+the positivity assertion.
+
+Here are details transferring the expansion to the Dirichlet
+state, as in the weighted argument of Guo, Proposition 3.8.
+Cut off the all-orders WKB solution inside the tube, equal to
+one near the well and the indicated segment, and normalize it
+by Laplace expansion. Its residual at its approximate energy
+is $e^{-\rho_0/h}O(h^\infty)$ except on the compact cutoff
+transition $F$, where it is $e^{-\rho_0/h}O(h^{-m})$ for some $m$.
+The spectral gap just proved gives energy error and unweighted
+state error $O(h^\infty)$ after phase choice. To suppress the
+transition in the weighted estimate, use
+\[
+ r(z)=\min\{\rho_0(z),\inf_{w\in F}(\rho_0(w)+\operatorname{dist}_\mu(w,z)-\delta)\}.
+\]
+For small fixed $\delta>0$ this equals $\rho_0$ on a neighborhood
+of the segment by uniqueness of its minimizing paths and compactness,
+and is positive off zero. It satisfies $|\nabla r|^2\le\mu$ a.e.,
+and $\mu\ge c_2 r$ on the closed one-well domain.
+Use weight $\phi=r-Ch\log\max(1,r/(Ch))$.
+For $r>Ch$, $\mu-|\nabla\phi|^2\ge c_2 Ch$, so for large $C$
+this dominates $e(h)-e_0$ by at least $h$. On $r\le Ch$ the
+weight exponential is bounded. For the difference $v$ of the
+two states, $e^{\phi/h}(\Op-e(h))v=O(h^\infty)$ in norm by
+the transition saving. The real part identity
+\[
+ \Re\av{e^{\phi/h}v,e^{\phi/h}(\Op-e(h))v}
+ = h^2\|\nabla(e^{\phi/h}v)\|^2+
+ \av{e^{\phi/h}v,(M-e(h)-|\nabla\phi|^2)e^{\phi/h}v}
+\]
+therefore gives weighted norm $O(h^\infty)$, using the unweighted
+error on $r\le Ch$. The logarithmic loss is only polynomial.
+Interior elliptic estimates on balls of radius $h$ give (2)
+with derivatives on a slightly smaller tube. The same identity
+with $r=\rho_0$ and the normalized exact state gives global
+$L^2$ and scaled gradient bounds with weight $e^{\rho_0/h}$
+up to polynomial losses. All distances used here are plane
+distances, so no boundary regularity of the eikonal is required.
+
+\section{The interaction matrix}
+Choose an even cutoff $f$ equal to one up to $0.55l$ in absolute
+value, decreasing to zero by $0.60l$ on the positive side.
+Extend $w=f(x)f(y)u$ by zero and write $r_0=(\Op-e(h))w$.
+On the derivative supports $\rho_0\ge S/2+\epsilon$ for fixed
+$\epsilon>0$ by projection. Thus $\|r_0\|=O(e^{-(S/2+\epsilon')/h})$
+for some $\epsilon'>0$; the same holds for every translated copy.
+Overlaps with distinct copies are $O(h^{-m}e^{-S/h})$ by the
+triangle inequality, and diagonal-neighbor interactions gain
+a fixed extra exponential. More distant supports are disjoint.
+The on-site entry $\av{w,r_0}$ is exponentially smaller than
+$e^{-S/h}$ by the same derivative support bound.
+
+With inner products linear in the second slot put
+$t_y=\av{Yw,r_0}$ and $t_x=\av{Xw,r_0}$. They are equal by the
+quarter-turn symmetry and simplicity of $u$ on the invariant
+domain. We have
+\[
+ t_y=-(c_3+o(1))\sqrt h\,e^{-S/h},\qquad c_3>0 .                    \tag{3}
+\]
+In fact only the positive $y$ cutoff strip near the axis can
+contribute at action $S$, by uniqueness of the minimizing segment.
+Off any such tube there is strict excess on the compact overlap.
+In the tube the translated cutoff is one and the residual is
+$-h^2(f''u+2f'\partial_y u)$. Insert (2) for $u$ and its translate
+(on the negative ray use the same initial phase and transport).
+After removing $e^{-(\rho_0+\rho_{le_2})/h}$ the leading integrand
+on axis is
+\[
+ 2 f'(y)\sqrt{\mu(0,y)}
+ \av{S_0 a_0(0,y-l),a_0(0,y)} .
+\]
+It is nonpositive and strictly negative where $f'<0$.
+Transverse Laplace integration multiplies this by
+$\sqrt{2\pi h/\partial_{xx}(\rho_0+\rho_{le_2})}$, uniformly
+on the strip. This proves (3); reverse directions give conjugates.
+
+Periodize compactly supported functions by
+$P f=\sum_{m,n\in\Z}a^{-m}b^{-n}X^{qm}Y^n f$.
+Use $w_j=P X^j w$, $0\le j<q$. Their Gram matrix is identity
+up to exponentially small errors by unfolding against one lift.
+The residual norms retain the above bound since only boundedly
+many copies meet a cell. Project onto the lowest $q$ states.
+On the complementary space the inverse of $\Op-e(h)$ has norm
+$O(1/h)$, so the matrix of $\Op-e(h)$ changes by at most
+$O(\|r_0\|^2/h)$ entrywise, and the Gram matrix still differs
+exponentially little from identity. Orthonormalization therefore
+changes the residual matrix by $o(\sqrt h e^{-S/h})$.
+
+Explicitly, with $A e_j=e_{j+1}$ for $j<q-1$, $A e_{q-1}=a e_0$
+(here $e_j$ are coordinate vectors), and $B e_j=b\zeta^j e_j$,
+the resulting matrix of $\Op$ is
+\[
+ e(h)I-c_3\sqrt h\,e^{-S/h}(A+A^*+B+B^*)+o(\sqrt h\,e^{-S/h}).      \tag{4}
+\]
+Indeed unfold the bra copies against the ket $X^j r_0$.
+The right neighbor is $X^{j+1}w$, giving the wrap factor $a$
+in the last column. The upper neighbor is $X^jYw=\zeta^j YX^jw$,
+so the bra copy $b^{-1}YX^jw$ contributes $b\zeta^j t_y$
+to the diagonal. This self-image is essential. Opposite neighbors
+give the adjoints; all errors are uniform since characters have
+modulus one.
+
+\section{First gap and detuning}
+The rational Harper theorem of P. van Mouche, \emph{The coexistence
+problem for the discrete Mathieu operator}, CMP 122 (1989), 23--33,
+and Choi, Elliott and Yui, \emph{Gauss polynomials and the rotation
+algebra}, Invent. Math. 99 (1990), 225--246, states that at reduced
+rational frequency all spectral gaps of the critical almost Mathieu
+operator are open except the central one for even denominator
+(see also \href{https://arxiv.org/pdf/1602.08624v2}{Krasovsky,
+pp.~2--3}, for the discriminant formulation).
+It applies to (4): the hopping has unit magnitude and the diagonal
+is $2\cos(2\pi dj/q+\arg b)$ up to signs, absorbable by changing
+the two phases. Equivalently the Chambers discriminant takes values
+in $[-4,4]$ at the fibre eigenvalues, with critical values outside
+this interval except possibly at the central touching. Since
+$q\ge3$ the first two never coincide. Compactness of the two
+characters gives a strictly positive minimum gap. The min--max
+principle in (4) proves (1) at $B_0$.
+
+Finally in the original lattice representation the first two
+energies are bounded above uniformly for $h\le1$ by two coordinate
+trials. On their joint low spectral space at either flux, every
+unit vector has $\|n u\|\le C/h$ by the quadratic trap and hopping
+norm at most two. The difference of hopping expectations is at
+most $|B-B_0|\|nu\|$ by $|e^{inB}-e^{inB_0}|\le |n||B-B_0|$.
+Two-sided min--max for each level now gives (1) after reducing $c$.
+\end{document}
