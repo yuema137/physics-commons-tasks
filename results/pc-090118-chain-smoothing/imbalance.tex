@@ -1,0 +1,177 @@
+\documentclass{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,d}
+\newcommand{\R}{\mathbb R}
+\title{Chain-number smoothing and a many-sector requirement for ballistic revivals}
+\author{}\date{}
+\begin{document}
+\maketitle
+Use exactly the open chains and the $2L$-particle sector of the
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/1634}{question}.
+Let $Q$ count chain-one particles, $p_j$ be its probability in the
+preparation, extended by zero to $j\in\mathbb Z$, and $P_j$ its
+spectral projections. I obtain
+\[
+ \sum_j |p_{j+1}-p_j|\le C L^{-1/2}.                               \tag{1}
+\]
+The distribution is preserved in the quench. This gives the following
+restrictions on the \emph{nonzero-time} experiment:
+\begin{enumerate}
+\item Removing sectors from the exact signal changes the normalized
+contrast by $o(1)$ whenever the removed set has $o(\sqrt L)$
+members in every consecutive $\lfloor\sqrt L\rfloor$ labels, uniformly
+in position. This holds even for time-dependent selections. It covers
+all shrinking relative fractions of a root-length window, as well as
+combs with diverging spacing regardless of total size.
+\item If the liminf in the question is positive, then for each flank
+there must be order at least $\sqrt L$ distinct sectors
+contributing a positive order-one raw window advantage at the
+\emph{same} peak center, even after restriction to a fixed
+ballistic energy-difference band by a smooth filter. In fact a
+positive fraction of some consecutive root-length block must
+do so. The two sets need not coincide.
+\end{enumerate}
+Thus neither an anomalous balanced sector nor a sparse collection
+of resonant sectors can account for a positive limiting contrast.
+There is also at least $\frac12\log L-O(1)$ chain entanglement
+min-entropy at every time: the reduced density matrix is block
+diagonal with block traces $p_j$, each $O(L^{-1/2})$ by (1).
+This does not determine the signs for a dense family of sectors.
+
+\paragraph{Comparison.}
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/1720}{Qian}
+proved initial positivity and an aggregate ballistic spectral
+criterion; \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/1752}{Zhang and Cui}
+and \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/5670}{Kuang}
+improved the initial bound, the latter to $\liminf A_L(0)\ge10/111$.
+I use that bound and the filtering idea of
+\href{https://github.com/QingyunQian/OpenProblemHunter/blob/a6ce214ba3df18d9c6384f4b9aaf3efee14024a5/problems/PC-090118-revival-normalization/proof.md}{Qian}.
+Neither a positive denominator nor a restriction on total energy
+differences alone bounds the weight of selected chain numbers.
+The input here is a current fluctuation estimate combined with
+a resolvent on the full preparation sector; a lower bound on
+number variance alone would not exclude even a single large atom.
+
+\section{Two current moments}
+Write $\psi$ for the prepared unit vector, $E$ for its energy,
+$H=H(4)$, $H_0=H(0)$, and put
+\[
+ A=\sum_i b_{1,i}^\dagger b_{2,i},\qquad
+ X=A+A^\dagger,\quad Y=i(A-A^\dagger),\quad H=H_0-4X .
+\]
+Use a subscript $i$ for the rung terms, $m_i=n_{1,i}+n_{2,i}$,
+$Z_i=n_{1,i}-n_{2,i}$, and denote the full interaction by
+$V=\sum_i(m_i^2+Z_i^2-2m_i)/4$. The horizontal hopping is bounded
+below by $-4L$ by the one-particle norm. Also $\|X_i\|\le m_i$
+on each rung-number block by symmetric and antisymmetric modes.
+The trial condensate in the uniform orbital on all $2L$ sites
+has horizontal energy $-4(L-1)$, vertical energy $-8L$, and
+interaction $L-1/2$. Hence $E\le-10L$ for $L\ge4$ and
+\[
+ G=H_0-E\ge V+6L,\qquad
+ \sum_i m_i^2\le4(V+L)\le4G,\qquad \av V_\psi\le 2L.              \tag{2}
+\]
+The last inequality uses $H\ge V-12L$.
+
+The preparation ground state is simple by positivity and connected
+hopping. In an eigenbasis of $H$, let $\omega_a=E_a-E>0$ for
+excited states. Since $[H,Q]=-4iY$, $\av Y_\psi=0$ and
+\[
+ \sum_{a>0}\frac{|Y_{a0}|^2}{\omega_a}
+ =\frac1{32}\av{[Q,[H,Q]]}_\psi
+ =\frac18\av X_\psi\le L/4 .
+\]
+The horizontal hopping commutes with the global chain rotation
+$Y$. The rung commutators give
+\[
+ [Y,[H,Y]]=16X+2\sum_i(X_i^2-Z_i^2).
+\]
+Indeed $[Y_i,Z_i]=-2iX_i$ and $[Y_i,X_i]=2iZ_i$.
+By (2) the positive first spectral moment, half the expectation
+of this double commutator, is at most $28L$.
+Cauchy--Schwarz therefore gives $\|Y\psi\|^2\le\sqrt7 L$.
+
+\section{Removing the sector energy weight}
+We need to compare $G^{-1}A$ and $AG^{-1}$ even though the
+operator norm of the bare interaction is quadratic in $L$.
+The horizontal hopping commutes with $A$ and
+$[V,A]=\frac12\sum_i(Z_i A_i+A_i Z_i)$.
+On rung number $m_i$ this summand including its half has norm
+at most $2m_i^2$ (and vanishes on zero). Thus, as a bilinear
+estimate by Cauchy--Schwarz over rungs,
+\[
+ |\av{u,[V,A]v}|
+ \le 2\Big(\sum_i\|m_i u\|^2\sum_i\|m_i v\|^2\Big)^{1/2}
+ \le 8\|G^{1/2}u\|\|G^{1/2}v\|.
+\]
+Consequently $\|[G^{-1},A]\|\le8/(6L)$.
+The ground equation gives $G\psi=4X\psi$, so that
+\[
+ \psi=8G^{-1}A\psi+4iG^{-1}Y\psi
+      =8G^{-1}A^\dagger\psi-4iG^{-1}Y\psi .
+\]
+Set $\psi_j=P_j\psi$. Since $G$ preserves $Q$ and $A$ raises
+it by one, these identities give
+\begin{align*}
+ p_{j+1}&=8\Re\av{\psi_{j+1},G^{-1}A\psi_j}+r_{j+1}^+,\\
+ p_j&=8\Re\av{\psi_{j+1},AG^{-1}\psi_j}+r_j^-,
+ \qquad \sum_j|r_j^\pm|\le 4\|G^{-1}Y\psi\|.
+\end{align*}
+The remainder estimate is Cauchy--Schwarz on the orthogonal
+blocks. Subtracting and summing, using
+$\sum_j\|\psi_{j+1}\|\|\psi_j\|\le1$, proves (1), with bound
+$64/(6L)+8\cdot7^{1/4}/(6\sqrt L)$.
+
+\section{Actual time windows}
+Put $m=\lfloor\sqrt L\rfloor$ and for any set $S$ define
+$d_m(S)=\sup_j|S\cap[j,j+m)|/m$. Partition the integers into
+blocks of $m$. Within each block its maximum probability is at most
+its mean plus its internal total variation. Thus
+\[
+ p(S)\le d_m(S)(1+m\sum_j|p_{j+1}-p_j|)\le C_0 d_m(S).            \tag{3}
+\]
+Let $O$ be the Hermitian part of the pair average in the question.
+It has norm at most one and commutes with $Q$, as does $H_0$.
+For $p_j>0$ put
+\[
+ f_j(s)=p_j^{-1}\av{e^{-isLH_0}\psi_j,Oe^{-isLH_0}\psi_j}.
+\]
+Then $A_L(sL)=\sum p_j f_j(s)$, $|f_j|\le1$. Omitting $S(s)$
+costs at most $C_0\sup_s d_m(S(s))$ uniformly in the raw signal,
+and at most twice that if renormalizing the retained state.
+Taking means and maxima is nonexpansive in sup norm; the difference
+of maxima costs at most twice the error. The initial denominator
+is bounded away from zero by the cited theorem, so the conclusion
+persists even if the denominator is recomputed after deletion.
+
+For explicit quantifiers suppose $\liminf R_L>0$. For some
+$0<\delta<1$ and all large $L$, at a maximizing center $s_L$
+the raw peak mean exceeds both raw flank means by at least
+$\delta$, by the same normalization theorem. Write $D_I$ for the
+linear difference of means over $[s_L-.025,s_L+.025]$ and flank
+$I=[.25,.40]$ or $[.90,1.05]$. Then
+$\sum p_j D_I f_j\ge\delta$.
+
+Choose a real even smooth Fourier multiplier equal to one on
+$[-1,1]$ and supported in $[-2,2]$, with inverse transform $k$,
+$\int k=1$. Put $k_b(s)=b k(bs)$ and $g_j=(k_b-k_a)*f_j$
+for $0<a<b$. Uniformly in $j,L$,
+\[
+ |D_I(f_j-g_j)|\le 80 b^{-1}\int |s k(s)|\dd s+
+ a\|k'\|_1 .
+\]
+Indeed translation by $u$ changes a mean of a bounded unit signal
+over width $w$ by at most $2|u|/w$, and the slow part has derivative
+bounded by $a\|k'\|_1$ on a total span less than one.
+Fix $a,b$ to make this error less than $\delta/4$. For each flank
+the sectors with $D_I f_j\ge\delta/2$ have mass at least
+$\delta/4$ since $D_I f_j\le2$. Every one of them has
+$D_I g_j\ge\delta/4$ at that same center. The latter difference
+uses only within-sector energy differences satisfying
+$a<L|E-E'|<2b$ by finite-dimensional spectral expansion.
+By (3) at least $\delta m/(4C_0)$ such labels occur in some
+block of $m$. No assertion about the actual sign of the limiting
+contrast is made.
+\end{document}
