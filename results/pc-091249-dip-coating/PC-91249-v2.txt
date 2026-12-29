@@ -1,0 +1,218 @@
+Strict logarithmic convexity through compliance 64 in soft dip coating
+PC-91249, version 2, computer-assisted partial result
+
+For the positive outgoing orbit in the problem, write G(mu) for the
+terminal q and g(t)=log G(exp t). I obtain
+
+        g''(t)>0,   0<g'(t)<1/2        for 0<exp(t)<=64.          (1)
+
+In particular the strict product inequality holds if mu*r<=64,
+for every r>1 including arbitrarily close triples. This does not
+cover the whole positive axis. The soft-end asymptotic result in the
+prior submission has no explicit onset that I can join to 64.
+
+Sources
+* Problem: https://github.com/OpenRSI-Foundation/physics-commons/issues/11184
+* [ZC] Zhang and Cui, How does a soft plate pick up liquid?, sections
+  3 and 7, https://github.com/DelicateNorman/soft-dip-coating/blob/8baf5bdfec534fe37ece16742bb963569dcfb334/proof.md
+* Prior submission https://github.com/OpenRSI-Foundation/physics-commons/issues/12144
+  reports a continuous interval up to 1/16 and tests at 1/8 and 1/4,
+  besides a non-quantified soft end. I do not use its conclusions.
+
+The certificate dip.py uses exact integer polynomial defects on
+rectangles in gap and compliance. Stability is proved in a relative
+error norm on two parameter derivatives. In particular no signs
+are inferred by interpolation from sampled crossover curvatures.
+
+1. Coordinates
+
+Let d=p-mu f(u), f(u)=u/(1+u)^3. Along the specified orbit d>0
+since initially it is positive and at any first zero d_x=q>0.
+Both p,q increase; u becomes unbounded. Thus u is a coordinate,
+
+        d_u=q/d-mu f'(u),       q_u=f(u)/d.
+
+As in [ZC], the orbit is analytic near its outgoing end in the
+amplitude exp(lambda x) and locally in mu (simple positive root,
+one-dimensional unstable manifold). The gap has unit linear
+coefficient in that amplitude, so local analytic inversion gives
+d/u -> lambda and q/u -> 1/lambda including parameter derivatives;
+lambda^3+mu lambda^2=1. Thus the normalization does not introduce
+a translation derivative. Put z=d/u, v=q/u, dot=u partial_u, L=1+dot.
+Then
+
+       z Lz=v-mu f' z,        z Lv=(1+u)^(-3).                  (2)
+
+Each strip is mu=m+h t, -1<=t<=1, h>0. Here t is only a local
+affine coordinate, NOT log mu. For each t work in the real algebra
+of Taylor jets through degree two in an increment X, modulo X^3,
+with norm |a0|+rho |a1|+rho^2 |a2|, rho=10^(-5); a2 includes 1/2.
+It is submultiplicative. A subscript 0 below denotes the scalar
+part. All inequalities about derivatives refer to enclosing these
+jets at every t simultaneously.
+
+2. What the integer checks certify
+
+Polynomials Z,V approximate z,v. Each chart u=a+l x, 0<=x<=1,
+uses k=a/l. First a=0,l=1/32, then l=a/k for positive integers k.
+At a join the new left polynomials equal the previous right ones
+identically in t. In this chart L=1+(k+x) partial_x. Define
+
+ A=V/Z^2, B=LZ/Z, C=1/((1+u)^3 Z V),
+ R=B-A+mu f'/Z, S=LV/V-C.
+
+Here capital S in the formulas denotes the second defect, not the
+integer scaling constant in the code. The checks give:
+
+ (i) Z,V,LZ positive; for each, the norm of its nonscalar part is
+     <=0.6 rho times its scalar value.
+ (ii) ||R||, ||S|| <= 2*10^(-23).
+ (iii) On the first chart B0,C0>=1/2, A0<=900. On subsequent charts
+     A0+B0+C0<=10 k. There are at most 600 charts per strip.
+
+Details for checking the implementation: coefficients have denominator
+10^75. `pack` encodes x^i t^j by degree 53i+j. No degree in t in a
+defect product exceeds 50, so there is no carry between exponents.
+The code forms the two exact polynomial numerators
+
+ (Z LZ-V)(1+u)^4 + mu(1-2u)Z,   (Z LV)(1+u)^3 - 1,
+
+clearing the two coefficient scales and respectively four and three
+powers of the gap denominator. Denominators before that clearing are
+Z^2(1+u)^4 and Z V(1+u)^3. For each polynomial `bounds` uses the
+constant coefficient plus/minus the sum of absolute nonconstant
+coefficients. Its third entry is the sum weighted by t degree. A
+weighted sum <= half the lower bound proves (i), since
+rho(1+rho)^25/2 < 0.6 rho. For (ii) the coefficient sums for the
+numerators are tested against 10^(-23) times the denominator lower
+bounds. The jet factor (1+rho)^50/(1-0.6 rho)^2 is <2, using the
+geometric series for inversion. The comparison in the k>0 branch
+of `check` clears denominators for (iii), with the same absolute
+coefficient lower bound on 1+u. The approximating series, rounding
+in the predictor, and floating initial guesses and step choices
+have no evidentiary role: only the exact checks and joins matter.
+
+3. Stability from the singular start through the last chart
+
+Write z=Z(1+e), v=V(1+j). Direct subtraction of (2) gives
+
+ dot e=A(j-e)/(1+e)-B e-R,
+ dot j=C(-e/(1+e)-j)-S(1+j).                                    (3)
+
+Set E=max(||e||,||j||). Whenever E<=10^(-12), these equations
+have linear part A0(j-e)-B0 e, C0(-e-j), plus errors bounded by
+
+  10 rho (A0+B0) E + 3*10^(-23),   10 rho C0 E + 3*10^(-23).    (4)
+
+Indeed each of A,B,C differs in norm from its scalar part by at
+most 2 rho times that part, by (i) and
+(1+0.6 rho)/(1-0.6 rho)^2 < 1+2 rho. Replacing 1/(1+e) by 1
+costs at most E/(1-E) in norm. In taking upper right derivatives
+of norms, a term -b times the unknown for real b>=0 contributes
+exactly -b times its norm before bounding other terms by norms.
+
+On chart zero use the box ||e||<=H, ||j||<=(1+c)H, where
+H=10^(-18), c=2*10^(-4). On the first face the upper derivative
+divided by H is at most
+
+  (c+10 rho(1+c)) A0 - (1-10 rho(1+c)) B0 + 3*10^(-5) < 0;
+
+on the second it is at most
+
+  (-c+10 rho(1+c)) C0 + 3*10^(-5) < 0.
+
+These follow from (iii). To justify starting inside at u=0 rather
+than presupposing a small initial error, freeze (3) there as a
+finite-dimensional continuous vector field on the jet box. It has
+a zero inside by Brouwer: a sufficiently small positive Euler step
+maps the box into itself. Explicitly, take the step small enough
+to leave the diagonal linear multipliers nonnegative; the triangle
+inequality on each component then uses the same two strict face
+bounds uniformly throughout the box. This zero must give the true
+outgoing jets. Its scalar values for z,v are positive and satisfy
+z(z+mu)=v, zv=1, whose positive root is unique, and the higher jet
+coefficients are unique successively by the simple root. Thus the
+actual limiting jets are strictly inside. Starting sufficiently far
+back in log u and using the strict inequalities proves invariance.
+
+On every subsequent chart the linear part has nonpositive maximum
+norm growth. By (4) and (iii),
+
+       D^+ E <= 0.001 k E + 3*10^(-23).
+
+The length in log u is log(1+1/k)<=1/k. Over all charts Gronwall
+therefore bounds E by
+
+  exp(0.6) ((1+c) H + 600 * 3*10^(-23)) < 2*10^(-18).            (5)
+
+The bootstrap closes strictly. No error reset is made at joins.
+
+4. Passage to the bath in the same norm
+
+The final gap U is >=2^46. The terminal tests give
+U Z >= sqrt(U)/2 and 1/2 <= U V <= 5 for scalar values, with
+the same small relative nonscalar bounds as (i). Denote the true
+jets of d,q by D,Q. At U their scalar parts are >=.49 sqrt(U)
+and >=.49, respectively, by (5). Both scalar parts are nondecreasing
+after U since f'<0. For a jet W let W*=W-W0.
+
+At U both nonscalar norms are less than 10^(-5) times their scalar
+parts by (i) and (5). For u>=U use the moving bounds
+
+ ||D*|| <= H_D(u) := .09 D0(u) + rho h (f(U)-f(u)),
+ ||Q*|| <= .01 Q0(u).
+
+Here h is the strip half-width, so h<=32 even though h can exceed
+the current scalar parameter mu0=m+h t. Since f decreases on the
+tail, 0<=rho h (f(U)-f(u))<=32 rho/U^2<.01 D0(u) by the lower
+bound on D0 and U>=2^46. Thus .09 D0<=H_D<.1 D0. Under these bounds,
+
+ int_U^infty ||Q_u|| du <= int_U^infty u^(-2)/(.441 sqrt(U)) du
+                          < 4*10^(-21).
+
+This preserves the Q bound (the same finite integral estimate holds
+on any bootstrap interval). For D use
+
+ (D*)_u = -Q0 D*/D0^2 + (Q0/D0)(D*/D0)^2/(1+D*/D0)
+          + Q*/D - mu* f'.
+
+At ||D*||=H_D the damping term contributes at most -.09 Q0/D0
+to the upper right derivative of the norm. The next two terms
+each cost at most (.01/.9) Q0/D0 since ||D*/D0||<.1. As
+||mu*||=rho h, the entire upper right derivative is at most
+
+ (-.09+.01/.9+.01/.9) Q0/D0 + rho h |f'|
+    < .09 (D0)_u + rho h |f'| = (H_D)_u.
+
+The forcing cancels even at mu0=0. Thus both bounds persist. Uniform
+integrability through degree two gives the jet of G by passage to
+the limit (also by uniform convergence of the derivatives).
+Since ||1/(U V)||<=3, (5) and the last integral imply
+
+       ||log G - log(U V)|| < 6*10^(-18)                         (6)
+
+by the power series for log(1+error). Consequently ordinary first
+and second t derivatives differ by less than 6*10^(-13) and
+1.2*10^(-7), respectively.
+
+5. Sign checks and reproduction
+
+Let W=log(U V), s=mu/h in [0,65]. The last three polynomial signs
+in `run`, with denominators cleared, give
+
+ W_t+s W_tt > 10^(-5),   W_t > 10^(-8),   s W_t < .499.
+
+For example V^2 h (W_t+s W_tt)=h V V_t+mu(V V_tt-V_t^2).
+By (6), 6*10^(-13)+65*1.2*10^(-7)<10^(-5). The same signs with
+thresholds 0,0,1/2 follow for log G. Multiplication of the first
+by s>0 gives exactly g''(log mu); the third gives the upper bound
+on g' and the second gives positivity. This proves (1).
+
+Use Python 3.9+ with python-flint 0.6.0. Run `python3 dip.py 3`
+(three workers; omit the argument for one worker). Do not disable
+assertions. A failed strip may be subdivided; only successful
+closed strips are counted, and their rational endpoints are
+checked for a gapless cover from zero to 64. A full run must end
+with `Continuous cover [0,64] PASS` and the strip count.
+The recorded run (dip.log) used 38 strips and 10,605 charts in
+total, at most 371 on any strip. Parallel output order may vary.
