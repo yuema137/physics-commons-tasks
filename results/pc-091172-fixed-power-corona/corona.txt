@@ -1,0 +1,271 @@
+No escape at a fixed power for positive bipolar force-free coronae
+
+Partial answer to Physics Commons PC-91172
+
+Theorem. For each fixed m >= 3 there is a finite constant C_m such
+that every admissible field in the question satisfies
+
+   sup A <= C_m,    c A^(m-1) dist((rho,z),(1,0)) <= C_m,
+   H/F_p^2 <= C_m.                                            (1)
+
+Here rho=r sin(theta), z=r cos(theta) are cylindrical coordinates.
+There is no dependence on c, on a surface norm other than the given
+normalization and monotonicity, or on a continuation branch. In fact
+for c>=1 the helicity is O_m(c^(-2/(m-1))) if m>3, and
+O_m((1+log c)/c) if m=3. Thus any sequence with helicity ratio
+tending to infinity must have m tending to infinity. The proof is
+nonquantitative in m. It does not determine the unrestricted
+supremum or decide whether it exceeds 1/2.
+
+Use q=2m-1, p=2/(q-1)=1/(m-1), k=sqrt(m)c and write u=A.
+Constants below may depend on m. On rho>0, r=sqrt(rho^2+z^2)>1,
+the equation in the question becomes
+
+   L u := u_{rho rho}+u_{zz}-u_rho/rho = -k^2 u^q.             (2)
+
+We use the full meridional domain by reflection. The trace on the
+axis is zero; on the unit semicircle it is at most one. Area divided
+by rho transforms as d rho dz/rho = dr dx/(1-x^2). The key is to
+control concentration at the axis and the sphere simultaneously.
+
+1. Local facts and scaling.
+
+For M=k u^(1/p), normalization by the value u(P)>0 and rescaling
+length by 1/M(P) gives coefficient one in (2). Translation in z
+does not change the operator. If centered coordinates send the axis
+to minus infinity, the rescaled operator converges locally to the
+ordinary Laplacian. Keeping the axis at zero instead gives L itself.
+
+Here is the selection argument used below. To estimate M times a
+nonnegative 1-Lipschitz distance d, suppose M(P)d(P)>4j. If within
+2j/M(P) there is a point with M more than twice as large, move there
+and repeat. The total motion is at most 4j/M(initial P), and the
+process terminates by local boundedness on the closed region in
+question. At the final point the rescaled function equals 1 and is
+bounded by 2^p in a ball of radius 2j intersected with the domain.
+When d measures distance from an excluded boundary take the initial
+product >8j, so that this boundary is absent on every fixed rescaled
+ball. When a physical boundary is included, use its actual trace
+in the argument. A uniformly bounded product on that boundary
+precludes selecting it for large j.
+
+We give details of the compactness used with this argument. For
+bounded nonnegative rescaled solutions with bounded right hand side,
+ordinary interior elliptic estimates give local C^2 convergence on
+a subsequence off the axis and boundaries (first W^{2,s}, s>2,
+then Schauder estimates for the equation). At a smooth boundary away
+from the axis with uniformly vanishing traces and locally uniformly
+smooth geometry the limit has zero trace, and a point of value one
+cannot approach it. Indeed in a small fixed patch with bounded drift
+use the trace supremum plus C|X-X_0|^2 + K(1-exp(-a d_b)) as upper
+barrier, where X_0 is a nearest boundary point and d_b is inward
+distance. Choose C to dominate on the patch rim, a larger than a
+bound for |L d_b| plus one, then K sufficiently large. This only
+requires a fixed tubular patch. Limits with homogeneous smooth
+boundary data have the usual local boundary gradient estimates.
+
+At the axis, in a unit strip 0<rho<1, |z-z_0|<1, possibly cut by
+a zero or small-trace boundary, an upper barrier is
+
+     epsilon + C rho^(3/2) + C_0 (z-z_0)^2.
+
+Here epsilon bounds the traces on the physical boundary and axis,
+C_0 bounds the solution, and C is sufficiently large, since
+L rho^(3/2)=-(3/4)rho^(-1/2). Apply comparison first at rho>delta
+and let delta decrease to zero, using continuity on the axis for
+each solution (or the interior maximum principle at a positive
+maximum of the difference). The same estimate holds on fixed smaller
+patches after scaling. Thus the axis cannot capture a normalized
+peak. A bounded limit with zero traces satisfies u=O(rho^(3/2))
+near the axis, uniformly on such patches. Its gradient is
+O(rho^(1/2)) by scaling balls of radius comparable to rho, using
+zero Dirichlet boundary estimates if they meet a straight edge or
+a smooth circle of fixed positive radius. In particular no boundary
+gradient estimate on the original varying surface traces is used.
+
+2. Liouville facts for coefficient one.
+
+(a) There is no nonzero bounded nonnegative solution of -Delta u=u^q
+on the plane. A disk containing positive source mass forces the
+circular mean eventually to decrease at least logarithmically, by
+the divergence theorem. Consequently in an ordinary half-plane
+such solutions obey u<=C y^(-p) at height y: failure, by selection
+with d=y and rescaling, would give a nonzero entire limit. Interior
+gradient estimates give |grad u|<=C y^(-p-1) for y>=1.
+
+There is also no such solution on the half-plane with zero trace.
+For coordinates (x,y), y>0, put
+
+   T = grad u tensor grad u - I |grad u|^2/2 + I u^(q+1)/(q+1).
+
+Then div T=0. Integrate the y column against a radial cutoff equal
+to one on radius R and zero outside 2R, gradient bounded by C/R,
+nonnegative and <=1. The boundary term has magnitude one half
+the cutoff integral of u_y^2 on y=0. It is bounded by
+
+   (C/R) integral_{R<|X|<2R} (|grad u|^2+u^(q+1)).
+
+This is bounded uniformly for R>=1, since the integrand is bounded
+on the bottom strip by boundary estimates and O(y^(-2-2p)) above.
+Thus u_y on the boundary is in L^2. Translates in x tending to
+either infinity converge to zero locally up to the boundary: any
+subsequential limit has both zero trace and zero normal derivative
+by boundary compactness and the L^2 tail, hence is zero by the
+strong minimum principle and Hopf lemma. In the last annular
+estimate the part y<=K now tends to zero for each fixed K, and
+the rest is O(K^(-1-2p)). Thus the boundary integral vanishes,
+proving the assertion.
+
+(b) Consider L u=-u^q on rho>0 with z arbitrary, or additionally
+z>0. Suppose u is bounded, nonnegative, zero at the axis and zero
+on the optional flat boundary. First u<=C rho^(-p): otherwise
+selection with d=rho, including the optional flat boundary, sends
+the axis to infinity and gives a forbidden plane or half-plane
+limit by (a). At large rho one has |grad u|<=C rho^(-p-1) by
+scaling, including up to the optional edge. At small rho the
+axis estimates in Section 1 apply.
+
+For the same tensor T in (rho,z) variables, now
+
+      div T_{. rho} = u_rho^2/rho.
+
+The flux of this column at z=0, if present, is zero because the
+tangential derivative is zero. Its axis flux tends to zero by
+Section 1. With the preceding cutoff, the integral of u_rho^2/rho
+over the radius R disk is therefore bounded by C/R times the
+integral of |grad u|^2+u^(q+1) over the annulus. This is O(1)
+since the integrand is bounded for rho<=1 and O(rho^(-2-2p))
+above. Hence u_rho^2/rho is globally integrable. Translations
+to infinity in the allowed z directions have only zero local
+limits: the integrable tail makes each limit independent of rho,
+and the uniform axis estimate makes the constant in rho zero.
+As in (a), split the annulus at fixed rho=K, using convergence
+on bounded strips (at zero use the uniform gradient estimate).
+The bound tends to zero. Thus u_rho=0 everywhere and u=0.
+
+It follows immediately from (a),(b) that on the exterior of ANY
+semicircle about the origin, with zero trace on the axis but no
+prescribed bound on the semicircle, one has
+
+                k u^(1/p) (r-R_0) <= C,                    (3)
+
+where R_0 is the semicircle radius. Otherwise selection with
+d=r-R_0 excludes the circle. According as the scaled distance to
+the axis diverges or stays bounded, one obtains the plane in (a)
+or the axial domain in (b). The axis estimate ensures the normalized
+point survives. The argument uses only local bounds after selection.
+
+(c) There is no bounded nonzero nonnegative solution with coefficient
+one and homogeneous data on both the axis and the semicircle of
+fixed radius R_0>0. By (3) it is O(r^(-p)) at infinity. On annuli
+of radius R much larger than R_0, rescale u to R^p u(R X).
+Section 1 gives uniform gradient bounds for this rescaled function
+and, close to the axis, bounds C rho^(3/2), C rho^(1/2) respectively
+for function and gradient in the scaled coordinates.
+
+In two dimensions direct differentiation using (2) gives
+
+ div(T X/rho) = (|grad u|^2/2 + u^(q+1)/(q+1))/rho,
+                   X=(rho,z).
+
+The outer arc flux is O(R^(-1-2p)) by the annular estimates,
+including the integrable angular factor at the axis. The inner
+arc flux is -R_0 (normal derivative)^2/(2 rho) per unit length.
+The axis contributes zero: on a compact truncation at rho=delta
+the mixed term is O(rho)/rho before using the vanishing tangential
+derivative more precisely. To avoid a borderline estimate, use
+rho^(7/4) instead of rho^(3/2) in the barrier of Section 1
+(L rho^(7/4)=-(7/16)rho^(-1/4)); this gives gradient O(rho^(3/4))
+and flux O(rho^(1/2)) there. These estimates hold at the arc
+endpoints as well, by homogeneous boundary scaling. First let delta
+go to zero and then R go to infinity. Positivity forces u=0.
+
+3. Two global bounds.
+
+If the maximum M_0 of u escaped to infinity, divide by M_0 and
+use length 1/(k M_0^(1/p)) at a maximum point, which exists by
+the decay assumption. Now the normalized solution is bounded by
+one globally and its trace on the rescaled semicircle is <=1/M_0.
+In the rescaled coordinates the radius b=k M_0^(1/p) has, after
+subselection, limit zero, finite positive, or infinity.
+
+For clarity, if the rescaled distance to the circle diverges, use
+(a) or (b) directly. Otherwise if b stays bounded the rescaled
+peak stays in a compact set. A positive limiting radius gives (c);
+if b tends to zero the obstacle disappears into the axis, giving
+(b), since the small-trace axis barrier applies even at the
+shrinking obstacle. For b tending to infinity the circle becomes
+locally flat. If the scaled distance to the axis tends to infinity
+this gives (a) with a flat boundary; otherwise the peak is near
+a pole of that circle and translation in z gives (b) with a flat
+edge perpendicular to the axis (reflect z if necessary). All
+limits are nonzero by Section 1, a contradiction. This proves
+the amplitude bound uniformly in k.
+
+Next, for 0<y<=1 let a=u(1,y) in the original (r,x) coordinates.
+On |x|<=y, r>=1 compare with
+
+       a exp(-pi(r-1)/(2y)) cos(pi x/(2y)).
+
+Its linear operator in the question is nonnegative because
+1-D/r^2>=0. The boundary inequality follows from evenness and
+surface monotonicity, and both functions vanish at infinity.
+Comparison gives u(1+y,0)>=a exp(-pi/2). By (3),
+k a^(1/p) y<=C. On the sphere the distance d to (rho,z)=(1,0)
+is at most sqrt(2)|x|, so k u^(1/p) d is bounded on the boundary.
+
+This bound propagates throughout the exterior. Otherwise use
+selection with this d and M=k u^(1/p), starting with product >8j.
+The product still diverges at the selected point. By (3) its
+scaled distance to the circle is bounded, and the scaled radius
+must tend to infinity since d<=r+1. On every fixed scaled patch
+the normalized circle trace tends uniformly to zero by the
+boundary product bound (d varies there by O(1/M)). The flat
+half-plane or axial quarter-plane limits just excluded give the
+contradiction. This proves the second estimate of (1).
+
+4. Integrating, including the poles.
+
+Write B_R=min(1,(kR)^(-p)). On r>=2 the two estimates give
+u<=C B_r. On a shell R<=r<=2R, R>=2, divide by B_R and scale
+length by R. Both solution and right hand side are uniformly
+bounded on a slightly enlarged shell, since kR B_R^(1/p)<=1.
+The axis barrier therefore adds a factor (rho/r)^(3/2) close to
+the axis. Consequently the far contribution, omitting fixed
+normalization factors, is bounded by
+
+       C integral_2^infty k min(1,(kr)^(-p(q+3)/2)) dr
+         <= C min(1,k^(-2p)),
+
+since p(m+1)=1+2p. In particular no logarithm of 1/k is lost
+when the field extends over many shells.
+
+For 1<r<2 and rho>=1/2 use polar area about (1,0) and bound by
+
+       C integral_0^3 k min(1,(kd)^(-1-2p)) d dd.
+
+This is bounded for all k; for k>=1 it is O(k^(-2p)) if p<1/2
+and O((1+log k)/k) if p=1/2.
+
+For 1<r<2 and rho<1/2, d>=1/2, hence u<=C B_1. At t=r-1>0
+one has the improved estimate
+
+       u <= C B_1 min(1,(rho/t)^(3/2)).
+
+Indeed for rho<t/16 center an axis patch at the same z of size
+t/4: |z|>=r-rho and the patch misses the sphere and stays away
+from (1,0). Divide by B_1, rescale by t/4 and apply the axis
+barrier; elsewhere enlarge the constant. On these polar caps
+|dz/dr| at fixed rho is bounded. Integrating first in rho with
+weight 1/rho costs at most C(1+|log t|) after taking out
+k B_1^(m+1), and this logarithm is integrable. Thus this last
+part is O(min(k,k^(-2p))). Combining proves (1).
+
+Context. The lower bound 1/2 is from Zhang and Cui [1]. The
+unrestricted bound in [2] depends on the surface Dirichlet energy,
+which is not uniformly bounded here. No radial convexity, angular
+separation or assumption about interior level sets was used.
+
+[1] https://openrsi.foundation/openrsi-physics/commons/p/PC-091172/
+    https://github.com/OpenRSI-Foundation/physics-commons/issues/10585
+[2] https://github.com/OpenRSI-Foundation/physics-commons/issues/12168
