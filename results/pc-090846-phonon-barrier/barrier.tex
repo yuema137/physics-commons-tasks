@@ -1,0 +1,308 @@
+\documentclass{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\e}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\ac}{\operatorname{arcosh}}
+\title{A phonon-number barrier and parameter exclusion for the free-electron lifetime}
+\author{}\date{}
+\begin{document}
+\maketitle
+Use the infinite zero-momentum fibre and lifetime of the
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/6884}{question}.
+I build on the growing compression and sector estimate of
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/9065}{F.-Y. Kuang}
+(\href{https://github.com/fykuang02/open-problem/blob/3a71890227962ab04405d57bed4859b1e19d9446/problems/PC-90846/README.md}{pinned proof},
+Sections 1--4), following the earlier
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/8384}{dressed-vacuum bounds}.
+The two changes are a classical variational bound on macroscopic
+number shells and a monotone exterior Schur complement. The latter
+lets us square the small residual at the cost of exceptional parameters.
+
+Use normalized Haar measure, $E(p)=2\sum_j(1-\cos p_j)$,
+$\omega=\sqrt{1+\kappa E}$, $g_y(p)=e^{-ip\cdot y}/\sqrt{2\omega(p)}$.
+For a unit electron vector $f\in\ell^2(\mathbb Z^3)$ put
+$t_f=\av{f,E(-i\nabla)f}$ (Fourier multiplier) and
+$g_f=\sum_y|f_y|^2g_y$. For $x>0$ set
+\[
+ G(x)=\inf_{\|f\|=1,\ \|z\|^2\le x}
+ \frac{t_f+x+\av{z,(\omega-1)z}}{2|\av{g_f,z}|},
+ \quad h=\inf\{x>0:G(x)\le\alpha\},
+ \quad I=\int_0^h\ac(G(x)/\alpha)\,dx .
+\]
+Zero denominators mean infinity. For every fixed $\kappa>0$ and
+$\alpha>\alpha_c(\kappa)$ I obtain
+\[
+ \liminf_{\e\downarrow0}\e\log T(\e)\ \ge I\
+ >\frac{2048}{3\pi^4\alpha^4}.
+ \tag{1}
+\]
+For each fixed $\kappa$ and any prescribed sequence $\e_j\downarrow0$
+with $\sum_j e^{-c/\e_j}<\infty$ for every $c>0$, for almost every
+supercritical $\alpha$,
+\[
+ \liminf_{j\to\infty}\e_j\log T(\e_j)\ \ge 2I .
+ \tag{2}
+\]
+In particular this bounds the unrestricted limsup from below a.e.
+In both results survival tends uniformly to one up to any strictly
+smaller exponential scale (along the indicated limit).
+This is partial: $I$ is not identified with the configuration-space
+action $S$, (2) does not control parameter-dependent resonant sequences,
+and there is no upper bound on the lifetime or solution of either milestone.
+
+\section{The profile}
+Writing $z=\sqrt{x}\,v$ shows continuity: on compact positive
+intervals numerator and denominator change by uniformly small relative
+amounts under small changes of $x$. Testing a single site and a fixed
+unit $v$ parallel to $g_0$ gives $G(x)=O(x^{-1/2})$ at zero.
+The set defining $h$ is nonempty: minimizing the classical energy
+over real displacements for fixed $f$ gives
+$t_f-\alpha^2\|\omega^{-1/2}g_f\|^2$, negative for some $f$ by
+supercriticality. Use $z=\alpha\omega^{-1}g_f$, $x=\|z\|^2$.
+
+Put $J(x)=\int(E+x)^{-2}$. The Fourier transform of $|f|^2$
+is an autocorrelation. Cauchy--Schwarz in its convolution integral,
+inserting the weights $E(p)+x,E(p+k)+x$, bounds its square at $k$
+by $J(x)$ times
+$\int (E(p)+x)|\widehat f(p)|^2(E(p+k)+x)|\widehat f(p+k)|^2\,dp$,
+since the integral of the reciprocal weight product is at most $J(x)$.
+Integrating in $k$ gives $2\|g_f\|^2\le J(x)(t_f+x)^2$. Thus
+\[
+ G(x)\ge(2xJ(x))^{-1/2},\qquad
+ J(x)<\pi^2/(64\sqrt x)
+\]
+by $E(p)\ge4|p|^2/\pi^2$ and integrating over all of $\R^3$
+with measure $d^3p/(2\pi)^3$. Hence $h>h_0=1024/(\pi^4\alpha^4)$
+and $I>\int_0^{h_0}\ac((h_0/x)^{1/4})\,dx=2h_0/3$
+by integrating $\operatorname{sech}^4$.
+
+\section{A shell estimate in the exact fibre}
+Write $N$ for number, $D=E(P)+\e d\Gamma(\omega)$,
+$V=\sqrt\e(a(g_0)+a^*(g_0))$. On any compact interval of $x>0$
+with bounded positive $\beta$ and $\beta/G(x)\le1-\eta$, $\eta>0$,
+the compression of $D-\beta V$ to $|\e N-x|\le l$ is bounded below
+by a strictly positive constant for sufficiently small $l,\e$,
+uniformly in these parameters.
+
+Indeed the defining classical form
+$t_f+x+\av{z,(\omega-1)z}-2\beta\re\av{g_f,z}$
+is at least $\eta x$ on $\|z\|^2\le x$. This persists with half the
+margin for $\|z\|^2\le x+2l$ by radial rescaling, and with a further
+arbitrarily small loss on replacing $\omega-1$ by a nonnegative
+finite-valued step multiplier $b\le\omega-1$ uniformly close to it.
+
+To pass to operators, embed a fibre vector $\psi$ as the electron-field
+vector $F_y=\chi_y e^{-iy\cdot P}\psi$ with $\chi$ a normalized
+indicator of a large finite cube. The hopping energy for the electron
+Laplacian differs from $\av{\psi,E(P)\psi}$ by $O(1/\text{side})$
+for unit $\psi$, by counting boundary bonds. The field energy is
+unchanged and the site fields with $g_y$ give exactly the fibre
+interaction by conjugation. Fix the cube large enough for this error
+to be small. Keep $\e N\ge x-l$ and bound the rest of the field
+energy below by $\e d\Gamma(b)$ restricted to the finite-dimensional
+one-particle subspace spanned by the step projections of all $g_y$
+in the cube. This subspace reduces $b$ and contains the couplings.
+
+Use normalized coherent vectors of amplitude $z/\sqrt\e$ in these
+$d$ modes, with resolution measure $d^{2d}z/(\pi\e)^d$, leaving
+the other modes untouched. The symbols integrated against the
+coherent projectors for the scaled linear field and scaled quadratic
+energy are $2\re\av{g_y,z}$ and $\av{z,bz}-\e\operatorname{Tr} b$
+(trace on these modes), respectively, by Gaussian monomial integration.
+The classical lower bound applies to the resulting electron matrix
+tensored with identity. The part $\|z\|^2>x+2l$ costs $o(1)$ for
+fixed $l$: its negative part is bounded by $C(1+\|z\|)$, and the
+radial law of $\|z\|^2$ is a mixture of gamma laws of scale $\e$
+and shape $m+d$, $m\le(x+l)/\e$. Indeed angular integration removes
+cross terms between different occupations and the remaining radial
+density is proportional to $r^{m+d-1}e^{-r/\e}$ in $r=\|z\|^2$.
+The variance is $O(\e)$, so Chebyshev and Cauchy--Schwarz suffice.
+This proves the shell estimate without truncating the physical field.
+
+\section{Uniformly invertible interior}
+Fix $0<H<h$ and a nonnegative Lipschitz function $s$ supported
+inside $(0,H)$ with $\alpha\cosh s(x)<G(x)$ on $(0,H]$.
+Write $a=\int_0^H s(x)\,dx>0$. These choices allow $a$ arbitrarily
+close to $I$ from below by cutting off and approximating on compact
+subintervals. All strict margins persist on a small closed interval
+of $u=1/\alpha$ around the chosen point. Constants below are uniform
+there. Work with
+\[
+ L(u)=uD-V=u(H_\e+6),\quad M=\lfloor H/\e\rfloor,\quad
+ W_n=\exp\left(\sum_{j<n,\ j\ge0}s(\e j)\right).
+\]
+Let $Q$ project on $1\le N\le M$, $R$ on $N>M$. Use subscripts
+for blocks. Put $B=\int |g_0|^2/E$ and $\lambda_0=-\e B/u$.
+We claim, for either sign and also without weights,
+\[
+ \re\, W^{\pm1}(L_{QQ}-\lambda_0)W^{\mp1}\ \ge cD_Q .
+ \tag{3}
+\]
+Real part here means Hermitian part, and $D_Q$ denotes restriction.
+It replaces edge fields by their multiples $\cosh s(\e n)$.
+On shells away from zero use the previous estimate with
+$\beta=\cosh s(x)/u$: freezing the edge multipliers costs $O(l+\e)$
+by the creation norm on the compression, and $D_Q$ is bounded above.
+
+Here are details near zero to retain a strict relative margin.
+With $D'_n=E(P)+\e n/2$ and $A^*=\sqrt\e a^*(g_0)$ the sector
+estimate of Kuang cited above gives
+\[
+ \|(D'_{n+1})^{-1/2}A^*v\|^2
+ \le\e B\|v\|^2+C\sqrt{\e n}\av{v,D'_n v}.
+ \tag{4}
+\]
+Indeed the direct term is bounded by translating $1/E$ against
+$|g_0|^2$ (nested superlevel sets maximize the integral at zero).
+Each of the $n$ exchanges, after division on both sides by
+$(D'_n)^{1/2}$ and removal of the factor $\e/2$, is dominated at
+fixed spectator momentum $q$ by the kernel
+$F(p)^{1/2}F(p')^{1/2}F(p+p'-q)$ in the two old total momenta,
+$F=(E+\e n/2)^{-1}$. Its Hilbert--Schmidt norm is at most
+$\int F^2=J(\e n/2)$ by Cauchy--Schwarz on the convolution.
+
+Divide (3) by $u$. Charge a fraction $1-\delta$ of $D'_{n+1}$
+to the incoming edge by Young's inequality, leaving an outgoing
+cost at $n$ of the right side of (4) divided by $(1-\delta)u^2$.
+Choose $\delta>0$ so small that the excess scalar cost after
+subtracting $\e B/u^2$ is at most $\e/4$. Since $n\ge1$,
+the spare $\e n/2$ covers this with room. For $\e n$ sufficiently
+small the exchange costs at most $\delta D'_n/2$, proving (3)
+there since $\omega$ is bounded. Combine regions with a fixed finite
+Lipschitz partition of unity in $\e n$ with sum of squares one.
+The localization error is $O(\e^2)$ in norm: each edge is multiplied
+in the localized sum by one minus half the sum of squared cutoff
+differences. This is absorbed since $D_Q\ge\e$. This proves (3).
+
+All inverses below on $Q$ are controlled in the $D_Q$ form norm:
+for $F=L_{QQ}-\lambda$ we have
+\[
+ \|D_Q^{1/2}W^{\pm1}F^{-1}W^{\mp1}D_Q^{1/2}\|\le C
+ \tag{5}
+\]
+also without weights, for $|\lambda-\lambda_0|\le c_1\e$,
+by (3) after sandwiching by $D_Q^{-1/2}$ (strict accretivity also
+for the adjoint). This persists under small complex changes of $u$
+of fixed radius, measured from the real center with its original
+$\lambda_0$, since the perturbation is a multiple of $D_Q$.
+
+Let $b_0=QV\Omega$. The vacuum Schur equation is
+$\lambda=-\av{b_0,F^{-1}b_0}$. At real $u,\lambda=\lambda_0$,
+$v_0=(uD_1-\lambda_0)^{-1}b_0$ has norm $O(\e^{1/4})$
+by the $J$ bound, $D_1^{1/2}$-norm $O(\sqrt\e)$, and
+$\av{b_0,v_0}=\e B/u+o(\e)$ by dominated convergence.
+By (4) its defect $Fv_0-b_0$ has $D_Q^{-1/2}$-norm $O(\e^{3/4})$.
+Thus (5) gives $\|F^{-1}b_0\|=O(\e^{1/4})$ and the Schur equation
+holds up to $o(\e)$ there, since $\|D_Q^{-1/2}b_0\|=O(\sqrt\e)$.
+The real function $\lambda+\av{b_0,F^{-1}b_0}$ has derivative
+$1+\|F^{-1}b_0\|^2\ge1$, so there is a real root
+$\lambda=\lambda_0+o(\e)$ and $v=F^{-1}b_0=o(1)$ in norm there
+by the resolvent identity. The root is holomorphic on uniform
+complex neighborhoods: in variables $(u,\lambda/\e)$ the equation
+divided by $\e$ is uniformly bounded on fixed polydiscs by (5),
+with derivative in the second variable at least one at the real
+root. Cauchy bounds on second derivatives give a uniform implicit
+radius (freeze the linear derivative and use contraction).
+In particular $\lambda'=O(\e)$.
+
+The vector $\phi=\Omega+v$ has residual
+$r=(L-\lambda)\phi=L_{RQ}v$ supported on $M+1$.
+By (5) with positive weight, $W_1=1$ and
+$\log W_M=a/\e+O(1)$, we have uniformly even on smaller complex
+neighborhoods
+\[
+ \|r\|+\|r'\|\le C e^{-a/\e}
+ \tag{6}
+\]
+using Cauchy's estimate and the bounded boundary edge. Unitarity
+and Duhamel now prove (1) by letting $a$ increase to $I$.
+
+\section{A monotone exterior and spectral averaging}
+Eliminate only $Q$, not the vacuum. On $R$ set
+\[
+ K=D_R^{-1/2}
+ (L_{RR}-\lambda-L_{RQ}F^{-1}L_{QR})D_R^{-1/2}.
+\]
+This bounded operator is uniformly holomorphic locally in $u$:
+$D_R\ge H$, the sandwiched field is bounded by the sector creation
+norm, and the boundary touches $Q$ only where $D_Q\ge H/2$.
+For real $u$ it is self-adjoint and
+\[
+ K'\ge\tfrac12\,1 .
+ \tag{7}
+\]
+Indeed for $y\in R$ (identifying projections with their ranges)
+put $w=D_R^{-1/2}y$, $z=-F^{-1}L_{QR}w$. Differentiating the form
+gives $\av{y,K'y}=\|y\|^2+\|D_Q^{1/2}z\|^2
+-\lambda'(\|w\|^2+\|z\|^2)$; terms from $z'$ cancel by stationarity.
+We have $\|z\|\le C\|y\|$: (5) bounds its $D_Q^{1/2}$-norm,
+and on $\e n$ below the support of $s$, (5) with negative weight
+bounds its ordinary norm by $C\e^{-1/2}W_M^{-1}\|y\|$.
+Elsewhere $D_Q$ is bounded below by a fixed positive number.
+This proves (7). The two uses of opposite weights are important
+because the interior gap alone is only of order $\e$.
+
+On a smaller real interval $J_0$ about the chosen point, for any
+fixed vector $b$ and $0<d<1$,
+\[
+ \int_{J_0}\|\mathbf1_{[-d,d]}(K(u))b\|^2\,du
+ \le C d\|b\|^2 .
+ \tag{8}
+\]
+Here is a local proof. By (7) and uniform Cauchy estimates,
+$\im K(u+it)\ge t/4$ on a fixed small upper half-disc centered
+at the point. The function
+$-\im\av{b,(K(u+it)+id)^{-1}b}$ is positive harmonic there
+(nonnegative if $b=0$), and at the center of the vertical radius
+is bounded by a constant times $\|b\|^2$ by accretivity of the
+imaginary part. Its integral on the middle half of the diameter
+is bounded by the same up to constants, by harmonic measure:
+after rescaling to the unit half-disc the map
+$((1+\zeta)/(1-\zeta))^2$ to the upper half-plane has nonzero
+derivative there and the Poisson density is bounded below.
+On the real line the integrand dominates the spectral mass in
+$[-d,d]$ divided by $2d$. This proves (8).
+For $b(u)=D_R^{-1/2}r(u)$ the right side becomes $Cd e^{-2a/\e}$:
+write $b(u)$ as its left endpoint value plus the integral of its
+derivative up to $u$, then use Cauchy--Schwarz, (8) and (6).
+
+\section{Correcting the residual}
+Set $d=e^{-p/\e}$ with $0<p<2a$, and on the real interval take
+$y=-\mathbf1_{\{|K|>d\}}K^{-1}b$ (bounded spectral multiplier,
+zero on the removed band). With $w,z$ as above set $\Phi=\phi+w+z$.
+The $Q$ residual vanishes. On $R$ the residual in $D_R^{-1/2}$
+norm is $\|\mathbf1_{[-d,d]}(K)b\|$. The vacuum component has
+absolute value $|\av{b,y}|$ by self-adjointness of $F^{-1}$ and
+$v=F^{-1}b_0$. Summing (8) over dyadic shells from $d$ to one,
+and using (6) beyond one, gives
+\[
+ \int_{J_0}\|y\|^2\,du\le C e^{-2a/\e}/d,\qquad
+ \int_{J_0}|\av{b,y}|\,du\le C(1+|\log d|)e^{-2a/\e}.
+\]
+Thus along the stated sequence, for almost every $u$,
+$\|y\|=o(1)$ and the residual in $(1+D)^{-1/2}$ norm is $o(d)$:
+use summability of the first bound, the second divided by $d$,
+and (8) divided by $d^2$ for the squared exterior error.
+In particular $\Phi=\Omega+o(1)$.
+
+For clarity this form residual suffices without any operator-domain
+assumption on the correction. Uniformly $L+C\ge c(1+D)$ for
+large fixed $C$ by the annihilation bound
+$\|\sqrt\e a(g_0)\xi\|\le\|g_0\|\|(\e N)^{1/2}\xi\|$ and Young's
+inequality, with equivalent form norms. Therefore the spectral
+measure of $\Phi$ for $L$ integrates $(t-\lambda)^2/(t+C)$ to
+$o(d^2)$, by duality of form norms. Outside $|t-\lambda|\le1$
+its mass is $o(d^2)$, while inside, the second moment about
+$\lambda$ is $o(d^2)$. The spectral theorem gives norm error
+$o(1)$ from pure phase evolution through times $1/d$, also
+for $\Omega$ and after the bounded time rescaling by $1/u$.
+Finally one can use countably many rational $H$, piecewise linear
+rational cutoffs $s$, rational $p$ and a countable interval cover
+of their strict validity regions. These approximate the full
+integral pointwise, so taking the supremum and changing variables
+back to $\alpha$ proves (2).
+\end{document}
