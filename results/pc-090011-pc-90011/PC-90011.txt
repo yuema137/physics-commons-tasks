@@ -1,0 +1,264 @@
+Two nonempty rate regimes for postselection in the two-layer monitored chain
+
+Partial answer to https://github.com/OpenRSI-Foundation/physics-commons/issues/300
+
+Use exactly the open qubit chain of the question: L steps, each with odd
+then even Haar matchings, measurement slots only AFTER the even matching,
+and the product input. Write E for the problem's log PPT quantity.
+
+Results. There exist absolute p_low>0, r_low>0 such that for every fixed
+0<p<=p_low and 0<r<=r_low, the pair is admissible. In fact, except on
+circuits of exponentially small probability, the qualifying Born mass
+is 1-exp(-Omega(L)) or larger. This answers the existence part. It is
+an application of the fixed-mask estimates in a recent solution of a
+different problem, not a new low-rate entanglement mechanism.
+
+At the other end there exists p_high<1 such that for p_high<=p<1,
+
+             E_circuit sum_m p_m exp(E(rho_m)) <= K                 (1)
+
+uniformly in even L, for an absolute finite K. Thus for EVERY r>0
+the probability of the half-mass event is at most 2K exp(-rL).
+The proof of (1) uses a two-copy component expansion. It does not
+delete any wire between the two matchings by an assumed measurement.
+In particular an entire interval of rates admits no positive target,
+not just a decreasing sequence of positive finite-depth ceilings.
+
+For the low-rate pairs this makes the known conditional bounds on cost
+nonvacuous: rL <= -log P* <= (p log 2 + o(1)) L^2 with high probability
+by the proposal (and better upper coefficients in [5]). Neither (1)
+nor admissibility decides if exp(-O(L)) success is possible there.
+The optimal order for unrestricted acceptance remains open.
+
+1. Low rates: transfer of the fixed-mask estimate
+
+We invoke the qubit estimates of Damböck [1], specifically network.md
+(N1),(N3) and qubits.md sections 2-4 through (Q2), at the pinned
+revision below. The final theorem there has a DIFFERENT mask law,
+so it is important where the averaging enters. We spell out the transfer.
+
+Use t=2L individual layers. Regard odd-layer slots as deterministic
+zeros, even-layer slots as independent Bernoulli(p), including at the
+ends. An edge through an idle layer is deleted if any of its slots is
+measured, with repeated outcomes identified. For a fixed mask with d
+deleted edges, the conditional density of the gates given one effective
+record is 2^d times its Born probability relative to product Haar:
+the normalized Bell wires and basis product replacements give amplitude
+factor 2^(d/2), and integrating each gate's rank-one Choi measurement
+gives identity [1, network.md section 1]. This also shows the effective
+records have equal probability after averaging gates, not for fixed gates.
+Nothing in this conditioning requires positive probabilities for odd slots.
+
+For clarity, the estimates used from [1] are as follows. With compression
+rank D<=2^(L/2), the mean largest eigenvalue of the normalized trajectory
+reduction given mask and effective record is <= 1/D + epsilon by (N1).
+The error is bounded by a sum over geometric paths of the triangle of
+qubits.md sections 2-3. For fixed large cell width b and m the largest
+even integer <= L/(4b), the count at n axial crossings is <= 2*4^n,
+n>=m/8. Each path costs at most
+
+ sqrt(D) exp((C6 n log^2(2b) - c6 b n + C7 b^2 B)/2)
+
+by (N3),(Q2), uniformly in the record. Here B counts bad selected
+cells, including the possible exceptional terminal cell and cells
+incident to deletions. This is a bound before sampling any mask.
+The triangle is interior and fits at t=2L. For each geometric path
+B<=1+2Y where Y counts measured slots among at most C8 b^2 n specified
+slots; a slot affects at most two cells. The slot set is geometric,
+not selected after observing measurements. Consequently
+
+ E exp(C7 b^2 Y) <= exp(C8 b^2 n p (exp(C7 b^2)-1)).
+
+This is the only probabilistic mask estimate needed; deterministic
+zeros can only reduce this upper bound. We do NOT assume monotonicity
+of entanglement under changing the mask. Choose b so that log 4 +
+C6 log^2(2b)/2 <= c6 b/8, then p_low>0 so the last exponent per n is
+<= c6 b/8. Summing the geometric series gives mean epsilon <=
+sqrt(D) exp(-aL) for some 0<a<=log 2 and large L. With D=floor(exp(aL/2))
+we obtain E_{circuit,Born} lambda_max <= exp(-alpha L) for some alpha>0.
+
+For a normalized pure vector the projector divided by its largest
+reduced eigenvalue has expectation <=1 on normalized PPT states:
+its partial transpose has largest eigenvalue one, by the Schmidt
+decomposition. Testing a PPT majorant gives E>=-log lambda_max.
+Thus the expected Born mass failing E>=alpha L/2 is <=exp(-alpha L/2).
+Markov bounds that mass by exp(-alpha L/4) outside an equally small
+exceptional circuit set. By [2] the unselected state in this very
+two-layer model is fully separable except with probability exp(-Omega_p(L)).
+Intersect the events and take r_low=alpha/2. This passage is to fixed
+circuits with their own Born weights, as required.
+
+2. High rates: why a two-copy expansion
+
+For each record use the unnormalized ket v, so ||v||^2=p_m. If its
+Schmidt coefficients are s_i, set N(v)=(sum_i s_i)^2. Then
+p_m exp(E(rho_m)) <= N(v): the diagonal separable operator with
+weights s_i sum_j s_j on the paired Schmidt vectors dominates vv^*
+by Cauchy-Schwarz. Zero vectors cost zero. Denote the sum of Schmidt
+coefficients across all left versus all right legs by ||.||_*.
+Let S_A swap the left outputs of two copies. Exactly
+
+ N(v) = ||v||^2 + ||(I-S_A) v^{tensor 2}||_* .                        (2)
+
+Indeed each i<j gives one singular value 2 s_i s_j in the normalized
+antisymmetric bases. Also ||v^{tensor 2}||_*=N(v). Keeping the first
+term in (2) intact avoids paying for disconnected fluctuations.
+
+Use a rectangular graph with a vertex (i,t) for pair (2i-1,2i) at
+step t. Its odd gate is inside the vertex. The even gate U joining
+neighboring pairs is a horizontal edge. Wires after that matching
+are assigned to their original spatial pair. Between successive rows
+there are two parallel vertical edges per pair, present precisely for
+unmeasured wires. Measured wires split at the fixed outcome into bra
+and ket; the final measured outputs are product factors. The two
+possible final unmeasured terminals at a top vertex are marked by
+their actual sides of the cut, allowing a split pair.
+
+Set delta=1/4. A horizontal edge is weak when ||U-I||_op<=delta,
+an event of Haar probability h>0. Other edges are always open.
+In the two-copy ket expand a weak edge as
+
+ U tensor U = I tensor I + Delta_U,
+ Delta_U = (U-I) tensor U + I tensor (U-I).                         (3)
+
+The first option closes the edge, the second opens it. Both options
+commute with simultaneous exchange of the copies on the gate, though
+the individual summands of Delta_U need not. For a fixed assignment
+the tensor factors over connected components: closed horizontal edges
+are identity wires, measured vertical edges have already been split.
+Each component tensor is invariant under swapping all its output
+copies, since its inputs and measured bras are identical in both copies.
+Thus only components touching unmeasured final terminals of BOTH sides
+can contribute a nontrivial left swap. Call these bridges.
+
+3. Exact regrouping and a deterministic bound
+
+At fixed gates, mask and record, a specified component C includes its
+vertices and the open/closed status of every internal horizontal edge;
+all its outgoing horizontal edges must be closed and no present vertical
+edge can leave it. Use only connected specifications. Let u(C) count
+its unmeasured final terminals and w(C) its open weak edges. Put
+
+                    a(C) = 2^{u(C)} (2 delta)^{w(C)}.
+
+We claim, for the fixed circuit,
+
+ sum_m N(v_m) <= 1 + sum_{k>=1} 4^k
+                   sum_{ordered compatible bridges C_1,...,C_k}
+                          product_j a(C_j).                          (4)
+
+Compatibility means vertex-disjoint and simultaneously realizable as
+components. To verify the bound, expand the swap difference in (2)
+for each assignment using
+
+ I - product_C S_{A,C} =
+    sum_{nonempty J subset of bridges} (-1)^{|J|+1}
+                       product_{C in J}(I-S_{A,C})
+
+on that assignment's tensor. Here swaps on other components act as
+identity on their factors. Regroup by the chosen family J, NOT by
+the full list of bridges. Fixing just these components fixes their
+internal edges and closes their horizontal boundary. All remaining
+weak edges are free and sum back to the original doubled gates.
+Thus outside J one has exactly two copies of an ordinary residual
+ket with the fixed measured boundary data. Its nuclear norm is N
+of that ket. On each selected component the swap difference costs
+at most 2 in Euclidean norm, and the conversion to nuclear norm
+costs at most 2^{u(C)} by the doubled output dimension.
+
+Apply (2) again only to the residual ket. It has the same graph rule
+on the remaining vertices with cut identity wires and fixed product
+boundary data. This terminates by removing vertices. At a leaf the
+residual factor is its squared Euclidean norm; the other factors are
+the Euclidean norms of the selected doubled tensors times the above
+dimension and swap factors. This argument is for each fixed record;
+we do not normalize a residual conditional state or assume that
+boundary outcomes are independent. The ordered nonempty batches J
+can be encoded by listing their members in a fixed within-batch order
+and marking breaks, at most 2^k possibilities for a given ordered
+list. Together with the swap factors this costs at most 4^k.
+
+To sum the leaf norms over records, expand each selected open weak
+edge by the two summands in (3) only now. For a choice of summands
+the product of Euclidean norms is the product of norms of two full
+single-copy circuit branches: rejoin the measured boundary bras and
+kets at the same outcome, use identity on closed gates, and use the
+original gates on the residual graph. This equality holds because
+the fixed-outcome projectors are rank one and norms multiply on
+tensor products. Each selected open weak edge inserts U-I in exactly
+one copy. Summing squared branch norms in either copy over records
+costs at most delta^2 per such insertion in that copy, by ordinary
+chronological norm contraction and completeness of each measurement.
+Cauchy-Schwarz over the common record gives delta per insertion in
+the product. The summand choices supply 2 per insertion, proving (4).
+The empty leaf costs one by Born normalization. In particular the
+estimate does not raise the Born probabilities to a smaller power.
+
+4. Summability of bridges
+
+Write q=1-p and a=1-h(1-2 delta)<1. For a specified component with
+N vertices and H open horizontal edges, the average weight from
+those edges, including admissibility of their open options, is a^H.
+Closed horizontal requirements may be dropped for an upper bound.
+The terminal factor averages to at most (1+q)^{2N}. Present vertical
+connections will be charged separately. All these variables are
+independent, including the terminal slots versus earlier slots.
+
+Here is a rooted counting bound with an exponential size weight z^N.
+Choose 1<z<1/a. Split a component into maximal horizontal runs of
+open edges, including singleton vertices. The runs determine the
+internal open horizontal pattern, even for adjacent runs separated
+by a closed edge. They are connected by present vertical wires.
+Root at a specified vertex and choose a spanning tree of runs with
+one distinct vertical wire per tree edge. Overcounting by all such
+trees is harmless; no other vertical status needs to be prescribed.
+For a run of length l containing its attachment vertex there are at
+most l positions and at most 4l vertical wire slots to children.
+Each chosen slot costs q and specifies the child's attachment vertex.
+Consequently the total rooted expected weight including z^N is <= M
+provided
+
+ sum_{l>=1} l a^{l-1} [z(1+q)^2]^l (1+q M)^{4l} <= M.              (5)
+
+Indeed induct on tree height, using a subset of the distinct slots
+for children. Actual tree embeddings have disjoint runs and distinct
+charged wires, so the product weights apply before enlarging the
+numerical sum to allow collisions. The same upper bound M^k holds
+for ordered disjoint components at prescribed roots by the same
+forest count: requirements on shared closed boundaries were dropped,
+not counted as independent. At q=0 the left side is z/(1-az)^2.
+Take M twice this number. By continuity of the convergent series
+(5) holds for all 0<=q<=q_0 for some q_0>0.
+
+Root each bridge at its leftmost top-row pair carrying an unmeasured
+left terminal. Let j be the distance in pair columns from this root
+to the rightmost pair meeting the left half. The bridge must reach
+at least that column, so N>=j+1. Different disjoint bridges have
+distinct j>=0. Removing z^N from the forest bound thus bounds the
+expectation in (4), including its empty term, by
+
+ sum_{k>=0} (4M)^k k! sum_{0<=j_1<...<j_k} z^{-sum_i(j_i+1)}
+ <= sum_{k>=0} (4M)^k k! z^{-k(k+1)/2} (1-1/z)^{-k} < infinity.
+
+The inequality drops the ordering after subtracting 0,1,...,k-1
+from the j_i. This proves (1) with p_high=1-q_0 (decrease q_0 if
+needed). Since E of the reference is nonnegative, the claimed
+half-mass probability follows by Markov. This bound is on Born mass;
+it does not assert absence of exceptional individual records.
+
+Sources and scope
+
+[1] https://github.com/OpenRSI-Foundation/physics-commons/issues/5915
+https://github.com/JD-AI-Research-Labs/physics-commons-pc90566/tree/04eb9297b6993b94c38f86ad32f1e4319bc82ebc
+The every-layer theorem alone is not used as a monotonicity result.
+[2] https://github.com/OpenRSI-Foundation/physics-commons/issues/412
+https://github.com/misterjac/physics-commons-pc90011/blob/ecd49a9c1541439ca6aa2d17513f99bd2512b73c/proof.md
+[3] https://github.com/OpenRSI-Foundation/physics-commons/issues/316
+Finite strips bound every record, unlike the Born-weighted (1).
+[4] https://github.com/OpenRSI-Foundation/physics-commons/issues/1433
+The matching quadratic order there restricts reader memory.
+[5] https://github.com/OpenRSI-Foundation/physics-commons/issues/5959
+The single-record upper bound assumes admissibility; the list lower
+bound does not cover unrestricted mixing. The finite verifier
+https://github.com/OpenRSI-Foundation/physics-commons/issues/1530
+does not address large-L probabilities.
