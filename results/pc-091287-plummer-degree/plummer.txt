@@ -1,0 +1,178 @@
+Imaginary-plane degree bounds for centrally symmetric Plummer lenses
+
+Partial answer to Physics Commons PC-91287
+
+Four components. Suppose the centers are c,-c,d,-d, all distinct,
+with identical strength and squared core radius within each opposite
+pair. The two pairs need not match. At the center of symmetry as source,
+there are at most 19 images for a regular source, at ANY angle between
+the two axes. If the central image has positive parity there are at
+most 17. These assertions also hold after translating the whole system.
+
+This extends the perpendicular-pair restriction in [1, Theorem 2].
+The 19 bound is sharp even if perpendicularity is forbidden. It does
+not exclude 21 for general four-component data.
+
+General form. Let n>=2 and assume central symmetry about the source,
+with positive strengths and squared cores and distinct centers. Put
+l=2 floor(n/2), the number of noncentral components, and let sigma
+be the sign of the real Jacobian determinant at the origin after
+translation. For a regular source the number N of images satisfies
+
+          N + (l - 1 + sigma) <= n^2+n+1.                 (1)
+
+Proof.
+
+1. Complex root budget. Complexify the two Cartesian variables, using
+the bilinear dot product in the denominators, not conjugation. For
+arbitrary complex source and the original real lens parameters the
+number of simple pole-free complex solutions is at most n^2+n+1. This
+uses exactly the elimination in [1, Section 2], with the following
+detail about complex perturbations.
+
+Indeed take any finite collection of simple pole-free solutions, and
+rotate real coordinates to separate their first coordinates and the
+second coordinates of the centers. A nonzero complex difference vector
+excludes at most two directions for the first projection. The roots
+persist separately by the implicit function theorem. Perturb the real
+cores to make the pair-denominator resultant product B squarefree as
+in [1], and the complex source (u,v) to avoid the finitely many
+hyperplanes a_j-u +/- i(b_j-v)=0, where (a_j,b_j) are the centers.
+For clarity, let W be the product of the denominators D_j and F,G
+the two lens residuals multiplied by W in Cartesian order. The
+polynomial R=Res_y(G,F) has degree at most 2n^2+1 in x by [1, Section
+2]: G is monic of degree 2n+1 in y. The degree bound, being vanishing
+of polynomial coefficients for generic real data, extends identically
+to complex source parameters. Likewise the leading coefficient of R/B
+in [1, Eq. (3)] extends with squared norms interpreted bilinearly;
+equivalently multiply that coefficient by the leading coefficient
+of B to obtain the polynomial identity for R. Thus R is not zero for
+the indicated generic data. Every root of B forces F=G=0 at a shared
+denominator zero, so B divides R. Its degree is n(n-1).
+
+In counting complex solutions one must not simply assume their
+projections avoid the roots of B. After the lens perturbation, vary
+the complex source once more: every selected solution is locally an
+invertible holomorphic function of the source, so its first coordinate
+avoids this fixed finite set generically. Hence all selected projections
+are distinct zeros of R/B, proving the budget. No genericity is
+required of the original data.
+
+2. The imaginary plane. Assume first the noncentral pairs have mutually
+distinct A_j=|c_j|^2+h_j, different also from the squared core h_0 of
+the central component if present. Here j indexes PAIRS with centers
++/-c_j and total strengths P_j. These open restrictions can later be
+removed by persistence. Let L denote the complexified lens map.
+For real q in R^2 the map L(iq)=i V(q) is purely imaginary. Direct
+addition of the two fractions in each pair gives
+
+ V(q)=q + sum_j (P_j/4) grad log U_j(q) - m_0 q/(h_0-|q|^2),
+ U_j(q)=(A_j-|q|^2)^2+4(c_j.q)^2,                         (2)
+
+omitting the last term when n is even. The two punctures for each
+pair are precisely the points perpendicular to c_j of length sqrt(A_j).
+All l punctures are distinct. Near a puncture z, the two functions
+A_j-|q|^2 and 2 c_j.q have independent gradients. Thus U_j(z+w)
+has a positive definite quadratic leading part, and
+w.grad log U_j(z+w) tends uniformly to 2 as |w| tends to zero.
+All other contributions are bounded there. Consequently V points
+outward from each puncture on its small circle, with winding +1.
+On a sufficiently large circle V=q+O(1/|q|), also of winding +1.
+
+If n is odd, also delete a thin annulus around |q|=sqrt(h_0).
+The last term in (2) dominates uniformly on both boundary circles;
+one field is inward radial and the other outward radial up to a
+bounded error. Both have winding +1 in counterclockwise orientation,
+so the two contributions cancel in the oriented boundary.
+
+Finally delete a small disk about zero. Since DV(0)=DL(0) is
+invertible, its counterclockwise winding is sigma. The remaining
+bounded region Omega, possibly disconnected, therefore has
+
+              deg(V,Omega,0) = 1 - l - sigma.             (3)
+
+All boundary circles are chosen disjoint, with puncture disks and
+the origin disk disjoint from the deleted annulus. The degree is
+the sum of boundary windings with inner boundaries taken negatively.
+
+3. Spending the budget. The real images form a finite set by properness
+on the real plane and regularity. For sufficiently small real eta,
+the N original images continue to N separate simple COMPLEX solutions
+of L(p)=i eta. Their neighborhoods can be chosen disjoint from
+i closure(Omega), since the real and imaginary planes meet only at
+zero and the zero disk was removed.
+
+Choose eta arbitrarily small and a regular value of V on Omega by
+Sard's theorem, avoiding the boundary image and preserving (3).
+The signed count then forces at least l-1+sigma further solutions
+q in Omega. Each iq is pole-free and simple over C because
+DL(iq)=DV(q) by differentiating (2) in real directions. Applying
+the complex budget to this one perturbed source proves (1). The
+imaginary shift is only a counting device, not a physical source.
+In particular no assumption of isolated imaginary roots at eta=0
+is necessary.
+
+To remove the restrictions on the A_j, perturb the positive cores
+within central symmetry. The N real simple images persist and sigma
+is unchanged. No extra real images occur under sufficiently small
+perturbations: the real map is uniformly p+O(1/|p|) at infinity,
+and on a fixed compact set away from the chosen root neighborhoods
+the residual is bounded away from zero. This proves (1) generally.
+
+4. Sharpness for four. For l=n=4 the costs are 2 or 4. The centered
+19-image example of [1, Sections 6 and 8] has centers (+/-1,0),
+(0,+/-1/2), strengths 1/4 and 3/10 per partner respectively, and
+all squared cores 1/100. Its 19 simple images persist under a small
+rotation of the second pair alone. The same compactness argument
+ensures regularity and no additional images. This supplies oblique
+examples, not just the perpendicular limiting case.
+
+For an independent rational example change the second pair to
++/-(1/1000,1/2), leaving all strengths and cores unchanged. In the
+similarity coordinates (X,Y)=1000(x+2y,y-2x), the centers are
++/-(1000,-2000) and +/-(1001,498), strengths 1250000 and 1500000,
+and squared cores 50000. The following exact check (Python 3.12,
+python-flint 0.9.0) gives a squarefree quotient with 19 real roots.
+The second coordinates are distinct so B has no real root. At each
+real projected root, simplicity of R implies a unique common Y,
+necessarily real by conjugation, and transverse intersection: the
+order of a monic resultant is the sum of the local intersection
+lengths over that coordinate (equivalently use multiplication by F
+modulo monic G over the local PID in X and Smith normal form).
+Thus this check includes all images and excludes singular ones.
+
+from flint import fmpz_mpoly_ctx, fmpz_poly, fmpq_poly
+X,Y = fmpz_mpoly_ctx.get(('X','Y')).gens()
+D = []
+F = G = 0
+W = B = 1
+for a,b,m in [(1000,-2000,1250000),(-1000,2000,1250000),
+              (1001,498,1500000),(-1001,-498,1500000)]:
+    u,v = X-a,Y-b
+    d = u*u+v*v+50000
+    for e in D:
+        B *= d.resultant(e,'Y')
+    D.append(d)
+    F,G,W = F*d+m*u*W,G*d+m*v*W,W*d
+R = (Y*W-G).resultant(X*W-F,'Y')
+H = R//B
+assert H*B == R and H.degrees() == (21,0)
+a = fmpq_poly(fmpz_poly([H.to_dict().get((i,0),0) for i in range(22)]))
+b = a.derivative()
+pos,neg = [],[]
+while a:
+    c = a.leading_coefficient()
+    pos.append(c)
+    neg.append(c*(-1)**a.degree())
+    if not b:
+        break
+    a,b = b,-(a%b)
+def variations(s):
+    return sum(i*j<0 for i,j in zip(s,s[1:]))
+assert a.degree() == 0 and variations(neg)-variations(pos) == 19
+
+[1] X. Zhang and Z. Cui, Four smooth gravitational lenses: nineteen
+images or twenty-one?, fixed version accompanying the proposal:
+https://github.com/DelicateNorman/four-plummer-images/blob/97d496a8311d031c8015af16e13b445cc83af145/proof.md
+https://github.com/OpenRSI-Foundation/physics-commons/issues/11499
+https://openrsi.foundation/openrsi-physics/commons/p/PC-091287/
