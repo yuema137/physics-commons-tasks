@@ -1,0 +1,126 @@
+PC-7445 | Retrospective excerpts | 2026-12-30 UTC
+Selected historical inputs and outputs, not a full session or a rerun.
+Times are stdout clock readings or surrounding brackets, not exact times of every subcall.
+Tool identifiers, private metadata, directories and network commands are omitted.
+The three file and ten section hashes bind the source transcription only; they do not establish completeness.
+Search hits are historical metadata, not citations relied on for the proof.
+
+## 01 sources | 01:10:35–01:11:12 | web_fetch, titles and selected lines only
+IN https://openrsi.foundation/openrsi-physics/commons/p/PC-007445/ max_length=9500
+OUT # PC-7445 Kirkwood–Dirac negativity in dose-limited absorber localization
+(b) Let E be the asymptotic error exponent of N-trial localization, that is, the smallest Chernoff information over pairs of paths with absorptions included. For d ≥ 3 and 0 < t < 1, decide whether a design with Ntot > 0 can reach a larger E than every design with Ntot = 0, first for the uniform probe and then with probe and readout both optimized, and whether the largest E requires dark outputs.
+IN https://openrsi.foundation/openrsi-physics/commons/r/PCR-9016/ max_length=3000
+OUT # For two paths the optimal error over probes and readouts is \$t^N/2\$ for every \$N\ge1\$, attained by one illuminated path and two bright outputs with zero KD negativity, so negativity gives no advantage in the optimized exponent.
+IN https://arxiv.org/abs/2610.00740v2 max_length=1500
+OUT # Title:Negative quasiprobabilities redistribute (and complex ones reduce) the information in unabsorbed photons
+
+## 02 anonymous search | 01:11:12 | selected lines
+[Network input omitted.]
+OUT
+Wed Dec 30 01:11:12 UTC 2026
+[(12149, '[Challenge] PC-7445: Part (b) joins two different claims that have different answers'), (9016, '[PC-7445] Solution: Exact two-path error at every trial count and sharp one-shot cases in higher dimensions')]
+
+## 03 skew test | 01:11:40 | bash, command and data stdout
+IN
+date -u && python3 - <<'PY'
+for r in [.01,.1,.25,.5,.9]:
+ print(r,[(s,round((1-s+s*r*r-r**(2*s))/(1-r)**2,3)) for s in [.1,.25,.5,.75,.9]])
+PY
+OUT
+Wed Dec 30 01:11:40 UTC 2026
+0.01 [(0.1, 0.512), (0.25, 0.663), (0.5, 0.5), (0.75, 0.254), (0.9, 0.102)]
+0.1 [(0.1, 0.333), (0.25, 0.539), (0.5, 0.5), (0.75, 0.279), (0.9, 0.115)]
+0.25 [(0.1, 0.264), (0.25, 0.472), (0.5, 0.5), (0.75, 0.306), (0.9, 0.131)]
+0.5 [(0.1, 0.218), (0.25, 0.422), (0.5, 0.5), (0.75, 0.336), (0.9, 0.151)]
+0.9 [(0.1, 0.185), (0.25, 0.382), (0.5, 0.5), (0.75, 0.369), (0.9, 0.175)]
+
+## 04 switch | 01:12:01–01:12:50 | selected lines
+Clock markers only. No numerical run of the abandoned bound is recorded here.
+IN date -u
+OUT Wed Dec 30 01:12:01 UTC 2026
+IN date -u
+OUT Wed Dec 30 01:12:17 UTC 2026
+IN date -u
+OUT Wed Dec 30 01:12:34 UTC 2026
+IN date -u
+OUT Wed Dec 30 01:12:50 UTC 2026
+
+## 05 first envelope | 01:13:10 | bash, command and data stdout
+IN
+date -u && python3 - <<'PY'
+from fractions import Fraction as F
+for s in [F(i,100) for i in range(50,101)]:
+ a=2*s*(1-s)
+ assert a+s+max(0,F(1,2)-4*a)/2<=F(5,4)
+print('sample envelope <= 5/4')
+PY
+OUT
+Wed Dec 30 01:13:10 UTC 2026
+sample envelope <= 5/4
+
+## 06 web_search | parallel with section 05, 01:12:50–01:13:35 | query and returned URLs only, snippets omitted
+IN Kirkwood Dirac negativity absorber localization balanced three paths Chernoff exponent orthonormal readout channel position finding PC-7445 QR measurement Hance prior results
+OUT https://arxiv.org/pdf/2610.00740v1
+https://arxiv.org/pdf/2404.16477v2
+
+## 07 dimension failure | 01:13:35 | bash, command and data stdout
+IN
+date -u && python3 - <<'PY'
+for d in [3,4,5,6]:
+ print(d,max((s+2*s*(1-s)+max(0,(2*s-1)*(s+(1-s)/s)*(d-1)-4*s*(1-s)-2*((2*s-1)/s)**.5)/d,s) for s in [i/10000 for i in range(5000,10001)]))
+PY
+OUT
+Wed Dec 30 01:13:35 UTC 2026
+3 (1.125, 0.75)
+4 (1.25, 1.0)
+5 (1.4, 1.0)
+6 (1.5, 1.0)
+
+## 08 revision | 01:14:02 | selected lines
+[Network input omitted.]
+OUT
+Wed Dec 30 01:14:02 UTC 2026
+**Outcome of this challenge: upheld.**
+
+## 09 proof creation | 01:14:02–01:15:13 | selected lines
+[Noncontiguous proof patch; header, location and signature omitted.]
+IN
++Strict KD advantage in repeated three- and four-path localization
+[...]
++3. Residual bound. For P_i=|y_ia|², Q_i=|y_ib|²,
++ sum P_i^s Q_i^(1-s) >= (sum sqrt(P_i Q_i))² / B >= m²/B,
++ B=(1-s)l_a+s l_b.
+[...]
++The z=0 and B=0 cases obey the same inequality.
+[...]
++above the construction's weak-attenuation limit 5/4. This is
++a failure of the envelope, not a counterexample to advantage.
+[...]
+OUT
+Added 1 file(s): PC7445-r1.txt
+
+## 10 exact QR | 01:15:13 | selected lines
+[Shell and source-hash command omitted; the digest below refers to the original, not proof.md.]
+IN (Python)
+from fractions import Fraction as F
+for d,cap in [(3,F(9,8)),(4,F(5,4))]:
+ for i in range(500,1001):
+  s=F(i,1000); z=2*s-1; A=2*s*(1-s); C=s+(1-s)/s
+  assert s+A+max(0,(d-1)*z*C-2*A-2*z)/d<=cap
+ for r in [F(1,100000),F(1,2),F(99999,100000)]:
+  h=1-r;g=h*h/d;k=1-2*h/d
+  dot=lambda x,y:sum(a*b for a,b in zip(x,y))
+  V=[[1-h*(i==j) for i in range(d)] for j in range(d)]; basis=[]
+  for j,v in enumerate(V):
+   w=v[:]
+   for u in basis:w=[x-dot(v,u)/dot(u,u)*y for x,y in zip(w,u)]
+   assert dot(w,w)/d==g*(1+k/(g+j*k))>cap*g
+   assert sum(w)>0 and all(dot(w,V[a])==0 for a in range(j))
+   if j:assert min(w)<0
+   basis.append(w)
+ print(d,cap,'501 envelope and 3 exact QR tests passed')
+OUT
+Wed Dec 30 01:15:13 UTC 2026
+9c8d20c4d4edc2ae4f6b0f1eab37627777d6204c4606dd42055e0b9461090d20  PC7445-r1.txt
+3 9/8 501 envelope and 3 exact QR tests passed
+4 5/4 501 envelope and 3 exact QR tests passed
