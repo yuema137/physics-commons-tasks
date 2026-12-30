@@ -1,0 +1,10 @@
+# Sources and limits of comparison
+
+This is the comparison for [§6 of the proof](proof.md), corresponding to Chinese L189–205. Links locate sources, not redistributed copies.
+
+- [PC-14354](https://openrsi.foundation/openrsi-physics/commons/p/PC-014354/) asks about all finite-horizon tables. The stated dense Gδ result for negligible singularities in the C³⁺ᵅ topology does not prove a claim for every parameter here.
+- [Baladi–Demers, v4](https://arxiv.org/pdf/1807.02330v4), §1.2, (1.4)–(1.5), Definition 2.1 and Theorem 2.3 for the cell entropy limit; (2.3) for natural entropy; §2.4 already gives a no-triple-grazing frequency criterion, a natural-entropy sufficient condition and periodic tangency examples. We rule out dynamically reachable consecutive triple grazings on the lattice, not all algebraic triple tangents.
+- [Carrand, v3](https://arxiv.org/pdf/2403.13626v3), §5, Proposition 5.4 and Lemma 5.5 for the frequency bound; Appendix A.1 for the existing examples, including the equilateral unit-radius lattice with 2.15<d<4/√3 and square two-radius case (R,.4), .1<R<.25. Our triangle has sides 10,√106,√106. Affine stretching need not preserve disks or specular reflection.
+- [Blokh–Misiurewicz–Simányi](https://arxiv.org/pdf/math/0508300v1), §2, conditions (3),(4) before Theorem 2.2: whole-obstacle hull clearance and non-betweenness. Shortest chains and unobstructed three-body coding are not claimed as new.
+- [Hansen](https://arxiv.org/pdf/chao-dyn/9301003), §§2.1, 3.1: the equal-spacing three-disk numerical critical distance 2.04821419… and pruning front do not certify all lifts and word lengths on this isosceles lattice.
+- [Titov, PC-14355, issue 9612](https://github.com/OpenRSI-Foundation/physics-commons/issues/9612), [fixed proof §§1–2](https://github.com/DTitovAI/physics-commons-research/blob/b3e6246b38b9a540a0151f2a5165a2be4b7a3538/pc-14355-odd-even-deviations/proof.md): ten microdisks in a region protected by large disks allow alternating four-way choices, giving log 4 rather than log 2. The distinction in Theorem 2 is h_SRB→0 together with ρ≥1/2 and h*>ρ log 2 in the same family, not a stronger code.
