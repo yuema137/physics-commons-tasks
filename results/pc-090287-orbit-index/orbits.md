@@ -4,6 +4,15 @@ For [Liang Yan's one-mode question](https://github.com/OpenRSI-Foundation/physic
 
 I use [Gundlach's stellar sector](https://arxiv.org/abs/1708.07191), the realization, reconstruction and instability theorem of [Xinglang Zhang and Zhiqing Cui](https://github.com/OpenRSI-Foundation/physics-commons/issues/2853) ([ZC, Sections 2–4](https://github.com/DelicateNorman/pc-90287/blob/df911cbbd30cc9e6c90c49b06f245a9bf148317e/submission/proof.md)), and compare with the radial Sturm bound in ZC (6) and [Qingyun Qian, Theorem 3](https://github.com/OpenRSI-Foundation/physics-commons/issues/2876). The distinction here is between imposing one integrated endpoint constraint and imposing the endpoint constraint on almost every orbit.
 
+The index formula adapts the Einstein–Vlasov Birman–Schwinger principle
+of [S. Günther, G. Rein and C. Straub](https://arxiv.org/abs/2204.10620),
+Theorem 1.1, Definition 6.12, Proposition 6.14 and §6.3. Counting negative
+directions by eigenvalues above one (with multiplicity), radial reduction
+and projection onto the transport kernel are prior work. Here the
+adaptation to massless shells uses the closure of the derivative range
+without a uniform period bound. The orbitwise projection yields the
+infinite-rank trace-class correction and the truncation bounds below.
+
 ## Setup
 
 Use ZC notation on the shell \([i,o]\): metric lapse \(\alpha\), radial metric factor \(a\), \(c=\alpha/a,\ d=\alpha a,\ U=\alpha^2/r^2,\ v=\sqrt{1-U/Q},\ V=cv\). Integrate only over occupied bound orbits, writing \(I\) for the integral in \(dQ\) at fixed radius. Put \(W=-QK_Q\) for the integrated distribution \(K\), \(A=I(W/v),\ B=I(Wv),\ \kappa=8\pi^2/(rc^2)\). We use
