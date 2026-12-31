@@ -12,6 +12,17 @@ $$
 
 The pairing family is $\sum_z a_{|z|}|z\rangle_A|z\rangle_{B_{1:m}}$ with unused qubits in state zero. [Dong et al.](https://arxiv.org/pdf/2612.20358), Theorem 2, supply the all-edge four-qubit bound. We use that theorem, not a general conversion of an all-edge sum to a matching. Compare [the marginal and graph restrictions](https://github.com/OpenRSI-Foundation/physics-commons/issues/2011) and [the single-excitation results, W-type equality family and obstruction to general spectrum-preserving compression](https://github.com/OpenRSI-Foundation/physics-commons/issues/2045). Our hypothesis is local to a specified B block, not a rank condition across the entire cut.
 
+**Prior work.** The basic compression lemma is known.
+[Bai, Ye and Wang, Phys. Rev. A 80, 044301 (2009)](https://arxiv.org/abs/0906.0430),
+Eqs. (2b)–(2c), use a rank-two two-qubit block as one qubit and apply
+monogamy. For arbitrary block size, mixed-state Osborne–Verstraete
+monogamy bounds the row sum by the tangle across the row qubit and
+the block. The support isometry preserves this convex roof, which
+by Wootters is the squared logical concurrence. This gives the lemma
+with factor one. The common channel factor below refines that estimate;
+the contributions claimed here are its applications to PC-90138,
+including the two-block bound and restrictions on minimal counterexamples.
+
 ## Exact compression
 
 **Lemma.** For any state and any nonempty $S\subseteq B$ with $\operatorname{rank}\rho_S\le2$, replace $S$ by one logical qubit $L$. One can preserve $\rho_A$, every edge not meeting $S$, and purity of the full state when initially pure, with a common $0\le\eta_S\le1$ such that simultaneously for all $i$
