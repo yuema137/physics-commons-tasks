@@ -18,6 +18,27 @@ No differentiability at the zero state is used. A weaker interpretation
 requiring only smooth local maps or only variations on fixed compact
 sets would not imply the result.
 
+\paragraph{Scope: a conflict between requirements.}
+Even ordinary Dirac exchange fails this interpretation of condition 2.
+In one spin channel write $E_x(\rho)=-C_x\int\rho^{4/3}$ with $C_x>0$.
+Add $t$ times the projector onto a translated normalized smooth compact
+orbital, of density $u_y$, to a small Gaussian state of density $\rho$.
+The kinetic trace norm of the addition is $t$ times a fixed constant
+independent of the translation, and the small initial occupation leaves
+room for this addition. The directional derivative forces the linear term
+$-(4C_x/3)t\int\rho^{1/3}u_y$. At fixed $t$, translation to infinity
+and dominated convergence on the translated support give
+\[
+ E_x(\rho+t u_y)-E_x(\rho)+(4C_x/3)t\int\rho^{1/3}u_y
+ \longrightarrow -C_x t^{4/3}\int u_0^{4/3}.
+\]
+This rules out a translation-uniform $O(t^2)$ remainder. Thus the
+obstruction below concerns compatibility of this strong reading of
+condition 2 with the uniform-electron-gas (UEG) requirement in the
+specified architectures, not a defect specific to neural corrections.
+It does not exclude models under a weaker smoothness condition
+compatible with ordinary exchange.
+
 \paragraph{Result.}
 Assume that each point-network anchor $Z_0^{(l)}$ and each optional
 local kernel gate is continuous in its feature arguments. This is
