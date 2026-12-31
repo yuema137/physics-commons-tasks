@@ -18,7 +18,8 @@ Write $g=\gamma_{\rm lat}$, $B=n_B$, $\Omega=\hbar\omega_0$,
 $d=2N$, $c=N\|A_q\|_{\op}\le N\chi(t+\lambda_{\rm soc})$ by block
 row and column sums. Let $a_Q,b_Q$ denote emission and absorption,
 respectively, and $\delta_Q=g+b_Q-a_Q$. At any physical electronic
-SCBA solution with prescribed nonnegative occupations,
+SCBA solution with prescribed nonnegative occupations, the rates
+\emph{as printed} satisfy
 \[
  a_Q\sqrt{1+n_{-Q}}\le c,\qquad b_Q\sqrt{n_{-Q}}\le c. \tag{1}
 \]
@@ -31,7 +32,9 @@ put $r=c/g$. Then throughout the problem domain
 \]
 Thus even along arbitrary sequences varying the wire and the bias,
 the two modes cannot approach zero total damping simultaneously.
-This is not a bound on the smaller damping throughout the domain.
+For the printed rates this argument does not bound the smaller damping
+throughout the domain. For the conserving rates matched to the
+Hamiltonian, (2) holds for \emph{each} $\delta_Q$ separately.
 
 \paragraph{Spectral conventions.}
 Use the physical positive correlation matrices $F=-iG^<$,
@@ -90,7 +93,24 @@ mean, energy translation and the spectral bound. This proves (1)
 for emission and, exchanging $F,H$, for absorption. No positive
 lower bound on a wire linewidth was assumed.
 
-\paragraph{Closing the occupations.}
+\paragraph{Vertex mismatch and conserving rates.}
+The Hamiltonian multiplies $b_Q$ by $A_Q$, so emission uses
+$A_Q^\dagger$ on the electron going from high to low energy.
+The printed rates labelled $Q$ instead use the vertex of $-Q$
+relative to both this Hamiltonian and the printed $\Sigma_{\rm ph}$.
+Keeping the electronic equations fixed, the conserving emission and
+absorption integrands for $Q$ are respectively
+\[
+ \Tr(A_Q H_l A_Q^\dagger F_h),\qquad
+ \Tr(A_Q F_l A_Q^\dagger H_h).
+\]
+These are the printed integrands at $-Q$ for the same electronic
+state. Thus (1) with index $-Q$ gives
+$a_Q\sqrt{1+n_Q}\le c$ and $b_Q\sqrt{n_Q}\le c$ for conserving
+rates, since the two vertex norms agree. The fixed points of the
+two closures need not coincide.
+
+\paragraph{Closing the occupations: printed rates.}
 The rate equation gives $\delta_Q n_Q=a_Q+gB$ and
 $\delta_Q(1+n_Q)=g(1+B)+b_Q$.
 Hence $\delta_Q\ge g-c\sqrt{\delta_{-Q}/[g(1+B)]}$.
@@ -101,12 +121,24 @@ If one damping tends to zero, the opposite one has lower limit
 at least the lattice damping in the sense
 $\liminf\delta_{-Q}/g\ge1$.
 
+\paragraph{Conserving closure.}
+Now use the conserving rates throughout the rate equation.
+Since $\delta_Q(1+n_Q)=g(1+B)+b_Q\ge g(1+B)$, one has
+\[
+ \delta_Q\ge g-a_Q\ge g-c\sqrt{\delta_Q/[g(1+B)]}.
+\]
+For each $Q$, $x_Q=\delta_Q/g$ therefore satisfies
+$x_Q+r\sqrt{x_Q/(1+B)}\ge1$. Solving for $\sqrt{x_Q}$ gives
+exactly the right side of (2) as a lower bound on $\delta_Q$.
+
+\paragraph{Both conventions.}
 One also obtains explicit bounds useful for a search. Define
 \[
  m=\left(\frac{2B}{\sqrt{r^2+4B}+r}\right)^2,\qquad
  \eta=1-\frac{r}{\sqrt{1+m}} .
 \]
-At the smaller occupation $n$, (1) gives $B\le n+r\sqrt n$,
+At the smaller occupation $n$, either absorption bound gives
+$gB\le gn+b_Q n\le gn+c\sqrt n$,
 so both occupations exceed or equal $m>0$. Thus
 $|\gamma^e_{+q}-\gamma^e_{-q}|\le c(m^{-1/2}+(1+m)^{-1/2})$.
 Whenever $\eta>0$, both dampings are at least $g\eta$ and both
@@ -120,9 +152,10 @@ $0.9$ meV and $n_Q\le5B+4$. These exclusions are uniform in handedness
 and do not assume a straight chain has equal electronic dampings.
 
 These are necessary bounds, not existence or convergence of the
-joint fixed point. They exclude a simultaneous near-runaway and,
-on the indicated subdomain, even a single runaway. They neither
-exclude single-mode near-runaway elsewhere nor decide whether the
+joint fixed point. The printed convention leaves single-mode
+near-runaway outside the indicated subdomain undecided; the conserving
+convention bounds both dampings away from zero throughout the stated
+domain at subthreshold fixed points. Neither result decides whether the
 drain polarization can reach ten percent. No numerical fixed point
 or spin-current witness is claimed.
 \end{document}
