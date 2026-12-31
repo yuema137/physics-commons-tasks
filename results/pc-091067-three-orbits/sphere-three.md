@@ -141,11 +141,37 @@ The count forces two rectangles and at least three contacts in the
 third group. Put the common site at zero. For the first rectangle
 take perpendicular sides of lengths $a,B$, each at least one.
 The separation $H$ of lattice planes parallel to it satisfies
-$H=\det L/(aB)\ge3/(2\sqrt2)>1$. The second rectangle cannot be
-parallel: then both offsets project to the same half-diagonal modulo
-the plane lattice, and the third group has at most two contacts
-(only the zero planar projection works on a nonzero-height layer;
-on a zero-height layer the two sites would coincide).
+$H=\det L/(aB)\ge3/(2\sqrt2)>1$.
+
+**Parallel rectangles.** In the same plane lattice each perpendicular
+generating pair gives the same half-diagonal class: the four nearest
+points are a four-way tie in a rectangular grid, possible only at a
+cell center. Thus the two offsets have representatives
+$p=(a/2,B/2,h)$ and $-p$, with $h^2=1-(a^2+B^2)/4$; equal heights
+would give the same site. Their separation gives $2h\ge1$.
+Now $aB\le2(1-h^2)\le3/2$, so $H\ge\sqrt2$ and
+$2h\le\sqrt2$. For third-group contacts consider the layers of
+$2p+L$ at heights $2h+jH$. Only $j=0,-1$ can meet the unit ball,
+since $2H-2h\ge\sqrt2$. The first contributes at most one, only
+when $2h=1$. In the shifted layer the nearest grid points can
+number one, two or four. Four would require a half-diagonal
+projection and $H-2h=h$, hence $2p\equiv-p$ modulo $L$ and
+$3p\in L$. Translation by $p$ would then be a period, contrary
+to using the full period lattice.
+
+Thus the only remaining contact count is $4,4,3$ with $k=1$.
+Here $h=1/2$, and since $H>1$ the unit translation is planar:
+up to interchange $a=1,B=\sqrt2$. Writing the third generator as
+$(u,v,H)$ reduced to the centered grid cell, the shifted layer must
+tie on exactly one edge: $|u|=a/2$ or $|v|=B/2$, not both, and
+$u^2+v^2+(H-1)^2=1$. All these candidates fail the primitive test.
+Orient the two rectangles consecutively from $-p$ to zero to $p$.
+They have identical contact vectors. Subtract corresponding rows:
+the strain terms cancel, leaving only the three components of the
+second velocity difference. The eight rows therefore have rank at
+most seven; the other three and the self row bring this to at most
+eleven in twelve variables. A nonzero kernel vector with trace
+nonpositive follows by choice of sign.
 
 Thus the second rectangle occupies two levels with two vertices each:
 there are at most two levels in the unit ball and the rectangle is
@@ -218,7 +244,7 @@ thus $a=1$. Now $r=\sqrt3/2$, $\cos\theta=1/3$.
 By simultaneous inversion and choice of representative take
 $q=(0,r)$. Necessarily $p=(B/2,t)$: the other sign gives vertical
 difference $r+t$, which is not $\pm Y$ modulo $H$ since
-$Y<r+t<H-Y$ (use $2r<H$).
+$(r+t-Y)/H=3/8$ and $(r+t+Y)/H=9/8$, neither an integer.
 
 ### Last phase check
 
