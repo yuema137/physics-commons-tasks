@@ -40,8 +40,12 @@ arbitrarily small. In this class five is sharp: the orthogonal
 Gaussian completion of [Yu and Qian, §4.2](https://github.com/hmyuuu/OP/blob/de00dead34851150af188b8d5a829bd7d4f46414/problems/PC-090388-l2-pure-state-tomography/proof.md)
 has \(K_{jl}=I\) (the scalar compression follows by Gaussian independence
 on weakly null orthonormal sequences, or Bessel on centered quadratic
-coordinates). For the unrestricted problem the interval remains
-\(\{3,4,5\}\).
+coordinates). This sharpness is **only within the stated class**.
+[Liehr, Omer, Pineau and Taylor, Theorem 2](https://arxiv.org/abs/2612.01251v2)
+(20 December 2026) give three uniformly stable unitary settings on a
+nonatomic space with separable \(L^2\), including our detector space.
+Together with the two-setting obstruction this puts the unrestricted
+minimum at three.
 
 The closest result is [Titov, Theorem A and §§2–3](https://github.com/DTitovAI/physics-commons-research/blob/48d529d715bc1485d1f4841ca09edfd5f7cb8087/pc-90388-detector-profiles/submission/proof.md),
 allowing a scalar density per incoming label, even with zeros and
@@ -315,6 +319,6 @@ to phase multiples of \(u_n\) up to vanishing errors at all settings,
 we would have \(\|S_j u_n\|\le\|R_j v_n\|+o(1)\). Summing squares
 would give \(3\le1\).
 
-What remains open here is how to handle arbitrary unitaries without
-the local mask algebra relation (1), or to build a stable triple or
-quartet outside it.
+Thus a stable triple or quartet must violate at least one hypothesis
+of our theorem. In particular, under the other hypotheses it cannot
+satisfy the local mask algebra relation (1).
