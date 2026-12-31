@@ -18,6 +18,15 @@ not a criterion for a non-translation-invariant Gibbs state.
 It does not establish a rough interval, existence of stiffness on
 such an interval, or the conjectured jump.
 
+[S. Miracle-Solé, J. Stat. Phys. 79 (1995)](https://doi.org/10.1007/BF02179386),
+[Section 3, Theorems 3–4 and Example 1](https://web.ma.utexas.edu/mp_arc/e/94-326.tex),
+already gives a positive (001) facet slope for
+\(\beta>\beta_c(2)=\tfrac12\log(1+\sqrt2)\simeq0.440687\).
+The extension is the interval \(b\le\beta\le\beta_c(2)\), of width
+about 0.00112. The gain comes from using additional paths in the
+agreement layer to dominate a planar model at \(K>\beta_c(2)\)
+even at \(b\), then converting disconnection into a cost per height step.
+
 The numerical input is Huai-Ming Yu's [planar bond comparison,
 Sections 2–5](https://github.com/hmyuuu/OP/blob/8bdff4f10e22a063d820ef467ec957f3a7aea78a/problems/PC-646/proof.md)
 for [PC-646](https://github.com/OpenRSI-Foundation/physics-commons/issues/4695).
