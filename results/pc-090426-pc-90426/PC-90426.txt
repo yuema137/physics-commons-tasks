@@ -11,9 +11,11 @@ positive $p$ (depending on the rate),
 $$
  E(r,p)<D_{\rm bin}((1-r)/2\|p).                            \tag{2}
 $$
-This excludes sphere-packing equality throughout a low-noise region
-reaching arbitrarily low positive rates. It does not determine the
-exponent or prove convergence of the sequence.
+The new exclusion claimed here is only for $0<r<\alpha_1(4)$,
+where $\alpha_1(4)\simeq0.0028$ is the threshold in Ashikhmin,
+Barg, Knill and Litsyn (ABKL), Theorem 12. Above and at that
+threshold (1) is an independent but weaker low-noise bound.
+We do not determine the exponent or prove convergence.
 
 The [problem](https://github.com/OpenRSI-Foundation/physics-commons/issues/3510)
 and [Mao and Fang, Proposition 3.5](https://arxiv.org/abs/2611.24054)
@@ -23,8 +25,10 @@ and [tilted-mean](https://github.com/OpenRSI-Foundation/physics-commons/issues/5
 improvements require $a<1/8$, where
 $H_4(a)=-a\ln(a/3)-(1-a)\ln(1-a)=(1-r)\ln2$ on the increasing
 branch. This misses all $r\le 1-H_4(1/8)/\ln2\simeq0.2583$.
-For example at $r=0.01,p=0.001$ (1) gives less than 2.616 versus
-more than 2.726 nats/use for sphere packing. The main input we develop
+This gap in those two comparisons is not a gap in all prior work.
+For example at $r=0.01,p=0.001$ ABKL gives about 2.227 versus
+2.616 from (1) and over 2.726 nats/use for sphere packing.
+The main input we develop
 is a **quantitative** version of the invariant-polynomial argument of
 [Rains, Lemma 5.4 and Theorem 5.5](https://arxiv.org/abs/math/0104145).
 The exact-distance theorem, or even the sharper exact shadow bound
@@ -141,7 +145,35 @@ For even lengths append a dummy physical qubit and ignore its output,
 using the odd-length estimate with the original $K$ and unchanged
 error. This costs only a bounded length shift, so the limsup is covered.
 
-## Closing the rate overlap
+## Comparison with the undetected-error converse
+
+The mask argument above holds for **each** weight $j$ for the same
+isometric code. In particular $32e$ dominates each term of
+$$
+ P_{\rm ue}(p)=\sum_{j=0}^n {n\choose j}p^j(1-p)^{n-j}\bar\Delta_j,
+$$
+the depolarizing undetected-error probability in
+[ABKL (1999), Eq. (1) and Theorem 12](https://arxiv.org/abs/quant-ph/9906131).
+Thus $32(n+1)e\ge P_{\rm ue}(p)$, with no exponential loss.
+For $r\ge\alpha_1(4)$ set $h=H_4/\ln4$ (our $H_4$ uses nats),
+$x=h^{-1}((1+r)/2)$ on the increasing branch and
+$\delta=\tau_0(x)=(\sqrt{3(1-x)}-\sqrt{x})^2/4$.
+Converting the base-four entropy and cross-entropy terms in their
+(21) to nats gives, in the low-noise range,
+$$
+ E(r,p)\le(1-r)\ln2+J_p(\delta).
+$$
+Indeed the constant term is $(1-r)\ln4/2$ and the difference
+of cross-entropy and entropy contributes binary divergence for
+$p<\delta$, zero on the other branch. Since $x>0.189$ and
+$\tau_0$ decreases, $\delta<0.317<3/8$, improving (1) for $p<3/8$.
+Moreover $\delta=4(3/4-x)^2/(\sqrt{3(1-x)}+\sqrt{x})^2
+\le(4/3)(3/4-x)^2$ by concavity of the denominator's square root
+and its endpoint values on $[0,3/4]$. By Pinsker,
+$(1-r)/2=D_{\rm bin}(x\|3/4)/\ln4\ge2(3/4-x)^2/\ln4>\delta$.
+So ABKL already excludes equality at sufficiently small $p$ there.
+
+## Closing the rate overlap independently
 
 For $r<1/4$, $3/8<(1-r)/2$, proving (2) there by comparing slopes
 in $\ln(1/p)$. To avoid any gap we give the small extension of the
@@ -172,5 +204,5 @@ Some weight at most $2t$ therefore has this mean defect. The same
 mask argument gives $(1-r)\ln2+J_p(2a)$ as an upper bound by decreasing
 $x$ to $a$. Since $H_4(a)>4a\ln2$ by concavity on $(0,.13]$,
 $2a<(1-r)/2$, proving (2). The sharper tilted-mean estimate remains
-preferable where already available. The substantive new regime is
-the low-rate range of (1), not the small overlap adjustment.
+preferable where already available. Relative to ABKL the extension
+of the exclusion is only $0<r<\alpha_1(4)$, not this overlap adjustment.
