@@ -80,11 +80,14 @@ for \(0<a'<a\)
 \]
 The loss in exponent integrates out \(Z\). The second coefficient
 without \(\tau^{1+\gamma}\) also bounds the left side directly.
-Balancing the terms, or using this direct bound if the balancing
-radius exceeds one in scaled units, gives
+Put \(U=l^{-3/2}\rho(x)^{1/2}\) and
+\(V_*=b(x)e^{-a'\sqrt{|x|^2+|y|^2}}\). Balancing at
+\(\tau=(U/V_*)^{2/(5+2\gamma)}\) gives the bound
+\(C U^{1-q}V_*^q\) on the square root. If \(U>V_*\), the direct
+bound \(CV_*\) suffices instead. Squaring and dividing gives
 \[
  \frac{\rho_2(x,y)}{\rho(x)}
- \le C\left(\frac{l^{-3} b(x)^2 e^{-2a'\sqrt{|x|^2+|y|^2}}}
+ \le C l^{-3(1-q)}\left(\frac{b(x)^2 e^{-2a'\sqrt{|x|^2+|y|^2}}}
  {\rho(x)}\right)^q,\qquad q=\frac{3}{5+2\gamma}.
  \tag{1}
 \]
@@ -187,8 +190,8 @@ squared corresponding coordinate gives
 whenever the mean is positive. Near zero take \(l=r/8\) and
 \(b(x)=r^{m-\delta}\) in (1) by (3). In the product bound for \(k^2\)
 the radial integral of the one-variable factor near zero is therefore
-bounded by \(C\int_0^{r_0}r^{2-(3+2\delta)q}dr\) by (2), finite
-for small \(\delta>0\).
+bounded by \(C\int_0^{r_0}r^{2-3(1-q)-2\delta q}dr\) by (2).
+The exponent is \(-1+(3-2\delta)q>-1\) for \(0<\delta<1\).
 
 At infinity take \(l=b=1\). By [Yukimi Goto, Theorem 1.1 and
 Proposition 3.1, preprint](https://arxiv.org/html/2611.17969v1),
