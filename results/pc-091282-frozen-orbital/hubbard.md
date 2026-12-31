@@ -1,14 +1,13 @@
-# A compulsory frozen-orbital bow and a quadratic no-go for PC-91282
+# Frozen-orbital relaxation cost and a necessary condition on quadratics for PC-91282
 
 For [PC-91282](https://github.com/OpenRSI-Foundation/physics-commons/issues/11283) suppose both requirements hold. I prove:
 
 1. For some open dimer with potentials $(h,-h)$, $0<h<1$, a two-electron minimizer has rank-one blocks $P,Q$ and (after spin relabelling) the **unrelaxed** energy obeys
 $$
- {\cal E}_h(P,Q/2)-
- \tfrac12[{\cal E}_h(P,0)+{\cal E}_h(P,Q)]>1/64 .
+ \tfrac12[{\cal E}_h(P,0)+{\cal E}_h(P,Q)]-E_h^*(3/2)>1/64 ,
 $$
-Thus even exact linearity of the relaxed minimum requires a quantitatively nonlinear removal path. This applies to the full unrestricted class, without a Hessian or an assumed spin pattern.
-2. No admissible functional whose energy is polynomial of degree at most two in the real matrix coordinates can pass. It suffices to assume this polynomial property on chains of one, two and three sites. This refers to degree in the **matrices**, not in the seven features.
+where the star denotes the relaxed minimum. This compares a frozen endpoint chord with a relaxed value, not with the energy at the frozen midpoint.
+2. If the energy is polynomial of degree at most two in the real matrix coordinates on chains of one, two and three sites, its homogeneous quadratic part on these chains can contain only mixed up-down terms. We withdraw the previous exclusion of all quadratics.
 
 This is partial: the general nonlinear $C^1$ existence question remains open. The motivation is the distinction between the [PPLB condition](https://doi.org/10.1103/PhysRevLett.49.1691) and testing prescribed orbitals. For background on the asymmetric Hubbard dimer see [Cohen and Mori-Sánchez](https://arxiv.org/abs/1506.02230). All dimer bounds used here are derived below.
 
@@ -53,9 +52,12 @@ Taking $t=1/4$ gives
 $$
  {\cal E}_h(P,0)-e(h)>0.2805/4-1/28>1/32 .
 $$
-At trace $3/2$ the trial energy is at least $(e(h)+E_2(h))/2$. This proves assertion 1.
+Relaxed linearity gives $E_h^*(3/2)=(e(h)+E_2(h))/2$.
+Subtracting this from the frozen chord gives exactly half the last
+excess, proving assertion 1. The trial at $(P,Q/2)$ is bounded below
+by the relaxed value, not by the chord. It could equal the chord.
 
-## Why even general matrix quadratics fail
+## Necessary restriction on matrix quadratics
 
 Assume the polynomial property in assertion 2. The homogeneous quadratic part on a single spin block $X$ has the form
 $$
@@ -73,4 +75,4 @@ on an interval with fixed sign, forcing $A=B=D$ and $C=0$.
 
 Finally the uniform open trimer has a strictly positive first gap even after tolerance. In the two-electron sector the kinetic operator above $-2\sqrt2$ dominates $\sqrt2(I-|b_0\rangle\langle b_0|)$ where $b_0$ doubly fills the lowest spatial orbital. The interaction is four times the doublon projection $R$, with $\|Rb_0\|^2=3/8$. Thus the energy excess is at least $1-\sqrt{5/8}$: replace both coefficients by one and diagonalize $I-|b_0\rangle\langle b_0|+R$ on the span of $Rb_0,(I-R)b_0$ (the complement costs at least one). For sectors $m\ge3$ the kinetic excess above $-m\sqrt2$ is at least $(m-2)\sqrt2$ by Pauli exclusion. Therefore every chord from one to $m\ge2$ exceeds the first slope by more than $\epsilon$, including after taking the lower convex envelope.
 
-The trimer lowest orbital has absolute entries $(1/2,1/\sqrt2,1/2)$, so $\sum n_i^2=3/8$ and $\sum\tau_i^2=3/4$. Hence $W(X)=D/8=0$. With the single-spin quadratic gone, only mixed bilinear terms remain at degree two. The energy is affine along every single-spin removal path, contradicting assertion 1. No restriction to real trial matrices or symmetry-preserving minimizers was imposed.
+The trimer lowest orbital has absolute entries $(1/2,1/\sqrt2,1/2)$, so $\sum n_i^2=3/8$ and $\sum\tau_i^2=3/4$. Hence $W(X)=D/8=0$. With the single-spin quadratic gone, only mixed bilinear terms remain at degree two. The energy is then affine along the frozen path $(P,tQ)$, which is compatible with assertion 1: this path need not minimize at intermediate traces. Whether the remaining mixed terms can meet both requirements is not settled here.
